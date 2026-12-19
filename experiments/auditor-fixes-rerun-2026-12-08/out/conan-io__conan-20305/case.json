@@ -1,0 +1,331 @@
+{
+  "task_id": "conan-io__conan-20305",
+  "repo": "conan-io/conan",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Refused",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "outline": "Whole",
+    "files_left_out": [
+      {
+        "path": "conan/tools/cmake/cmakeconfigdeps/cmakeconfigdeps.py",
+        "reason": "InPartForSize"
+      },
+      {
+        "path": "conan/internal/model/workspace.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "conan/internal/model/conan_file.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "conan/internal/model/requires.py",
+        "reason": "ForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "RequirementChanges",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "`wrapper-Targets-release.cmake` should contain a block like:",
+        "kind": "Requirement"
+      },
+      {
+        "sentence": "set_property(TARGET wrapper::wrapper APPEND PROPERTY INTERFACE_LINK_LIBRARIES \"$<$<CONFIG:RELEASE>:leaf::leaf>\")",
+        "kind": "Example"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "Example",
+        "topic": "The ticket gives this only as an example: set_property(TARGET wrapper::wrapper APPEND PROPERTY INTERFACE_LINK_LIBRARIES \"$<$<CONFIG:RELEASE>:leaf::leaf>\")",
+        "choices": [
+          "The software must give exactly this form.",
+          "Any form that says the same is acceptable."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Collapsed graph output (printed graph and --format=json)",
+        "choices": [
+          "The collapsed graph shows separate root edges to the host and build nodes of the dependency, each with its own correct context.",
+          "The printed 'Collapsed graph', the binaries analysis and the --format=json graph list each unified package once, not as duplicates."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Same package reached with different package_ids",
+        "choices": [
+          "Do not merge nodes whose package_id differs; only identical reference, context and package_id are unified. Package_ids that genuinely differ are left as they are, without any new error.",
+          "Keep the existing behaviour: the first resolved node is used and no new error is added. No silent mixing of nodes."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Build-context files for the duplicated dependency",
+        "choices": [
+          "Build-context generated files (e.g. with build_context_activated) keep using the build-context node and package folder, unchanged."
+        ]
+      },
+      {
+        "topic": "Components and explicit cpp_info.requires",
+        "choices": [
+          "Apply the same resolution to component-level requires such as 'leaf::leaf' declared in cpp_info.requires. Explicit requires and implicit requires produce the same result."
+        ]
+      },
+      {
+        "topic": "Generated link entry for the wrapper target",
+        "choices": [
+          "wrapper-Targets-<config>.cmake emits the normal requirement block for leaf::leaf (Full link: True, config-wrapped). It is identical to what a non-workspace install would produce."
+        ]
+      },
+      {
+        "topic": "Generators affected by the fix",
+        "choices": [
+          "Every generator that relies on the transitive-requires lookup gets the restored requirement in the workspace case, not only CMakeConfigDeps (e.g. CMakeDeps, PkgConfigDeps)."
+        ]
+      },
+      {
+        "topic": "How a dependency's own requirement is matched against the workspace consumer",
+        "choices": [
+          "Keep matching on the exact same graph node, not on name or reference alone. A cached package then never links against a same-named package with a different context or binary."
+        ]
+      },
+      {
+        "topic": "Merging duplicate requirements from several editable packages in the same context",
+        "choices": [
+          "Aggregate the requirement traits as today, but keep a single consistent node for that context so every consumer of the reference shares it."
+        ]
+      },
+      {
+        "topic": "Non-workspace installs",
+        "choices": [
+          "Regular `conan install` behaviour and the generated files stay byte-identical; only `conan workspace super-install` changes."
+        ]
+      },
+      {
+        "topic": "Order of INTERFACE_LINK_LIBRARIES entries",
+        "choices": [
+          "Restored requirements appear in the same order as in a non-workspace install, which is the dependency's direct requires order."
+        ]
+      },
+      {
+        "topic": "Skipped dependencies",
+        "choices": [
+          "Dependencies marked skip in the consumer view are still left out of the link properties, unchanged."
+        ]
+      },
+      {
+        "topic": "User-facing messages",
+        "choices": [
+          "No new warning or error is emitted. The fix silently produces the correct link information."
+        ]
+      },
+      {
+        "topic": "Which leaf package the workspace root sees when the same dependency is reached in both host and build context",
+        "choices": [
+          "After collapsing, the root's host requirement points to the host-context node and its build requirement to the build-context node. A host requirement is never re-pointed to the build-context node of the same reference."
+        ]
+      },
+      {
+        "topic": "find_dependency for the restored requirement",
+        "choices": [
+          "The wrapper targets file also emits the find_dependency(leaf ...) call, so the leaf::leaf target is defined before it is linked."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "`wrapper-Targets-release.cmake` should contain a block like:"
+      }
+    ],
+    "requirement_changes": [
+      {
+        "sentence": "`wrapper-Targets-release.cmake` should contain a block like:",
+        "fate": "Unchanged",
+        "quote": "",
+        "quote_from": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "RefusedAtTheSeal",
+        "told": "",
+        "faults": [
+          {
+            "kind": "TestsAnExampleLiteral",
+            "subject": "test/integration/workspace/test_workspace_cmakeconfigdeps_transitive_link.py::test_workspace_wrapper_targets_file_links_leaf",
+            "detail": "$<$<CONFIG:RELEASE>:leaf::leaf>"
+          }
+        ]
+      },
+      {
+        "attempt": "Rewrite",
+        "state": "RefusedAtTheSeal",
+        "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- sentences: TestsAnExampleLiteral on test/integration/workspace/test_workspace_cmakeconfigdeps_transitive_link.py::test_workspace_wrapper_targets_file_links_leaf: $<$<CONFIG:RELEASE>:leaf::leaf>\nThe end of pytest's output for that set on the code as it is today:\n.F                                                                       [100%]\n=================================== FAILURES ===================================\n________________ test_workspace_wrapper_targets_file_links_leaf ________________\n\n    def test_workspace_wrapper_targets_file_links_leaf():\n        \"\"\"In the workspace super-install, wrapper-Targets-release.cmake links wrapper::wrapper to leaf::leaf.\n    \n        Checks the answer on: R1\n        \"\"\"\n        content = super_install_wrapper_targets()\n>       assert \"# Requirement wrapper::wrapper -> leaf::leaf (Full link: True)\" in content\nE       assert '# Requirement wrapper::wrapper -> leaf::leaf (Full link: True)' in 'set(wrapper_PACKAGE_FOLDER_RELEASE \"/tmp/tmpa_71ddx5conans/path with spaces/.conan2/p/b/wrapp671fa313860ff/p\")\\n\\n# D...:wrapper APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)\\n\\n\\n\\n\\n################# Exes information ##############\\n'\n\ntest/integration/workspace/test_workspace_cmakeconfigdeps_transitive_link.py:87: AssertionError\n=========================== short test summary info ============================\nFAILED test/integration/workspace/test_workspace_cmakeconfigdeps_transitive_link.py::test_workspace_wrapper_targets_file_links_leaf\n1 failed, 1 passed in 1.56s\n\n",
+        "faults": [
+          {
+            "kind": "GuardDoesNotPass",
+            "subject": "test/integration/workspace/test_workspace_cmakeconfigdeps_transitive_link.py::test_workspace_wrapper_targets_file_is_generated_for_wrapper_target",
+            "detail": "Failed"
+          }
+        ]
+      }
+    ],
+    "files": {
+      "test/integration/workspace/test_workspace_cmakeconfigdeps_transitive_link.py": "import os\nimport textwrap\n\nfrom conan.test.assets.genconanfile import GenConanfile\nfrom conan.test.utils.tools import TestClient\n\n\nLINK_PREFIX = \"set_property(TARGET wrapper::wrapper APPEND PROPERTY INTERFACE_LINK_LIBRARIES\"\n\n\ndef _find_file(folder, filename):\n    for root, _, files in os.walk(folder):\n        if filename in files:\n            return os.path.join(root, filename)\n    return None\n\n\ndef super_install_wrapper_targets():\n    c = TestClient(light=True)\n    c.save({\"leaf/conanfile.py\": GenConanfile(\"leaf\", \"1.0\"),\n            \"lic/conanfile.py\": GenConanfile(\"lic\", \"1.0\").with_requires(\"leaf/1.0\"),\n            \"wrapper/conanfile.py\": GenConanfile(\"wrapper\", \"1.0\").with_requires(\"leaf/1.0\")})\n    c.run(\"create leaf\")\n    c.run(\"create lic\")\n    c.run(\"create wrapper\")\n\n    conanws = textwrap.dedent(\"\"\"\\\n        from conan import ConanFile, Workspace\n        from conan.tools.cmake.cmakeconfigdeps.cmakeconfigdeps import CMakeConfigDeps\n\n        class MyWs(ConanFile):\n            settings = \"os\", \"compiler\", \"build_type\", \"arch\"\n\n            def generate(self):\n                deps = CMakeConfigDeps(self)\n                deps.generate()\n\n        class Ws(Workspace):\n            def root_conanfile(self):\n                return MyWs\n        \"\"\")\n    c.save({\"conanws.yml\": \"\",\n            \"conanws.py\": conanws,\n            \"core/conanfile.py\": GenConanfile(\"core\", \"1.0\").with_requires(\"lic/1.0\"),\n            \"app/conanfile.py\": GenConanfile(\"app\", \"1.0\")\n                                 .with_requires(\"core/1.0\", \"wrapper/1.0\")\n                                 .with_tool_requires(\"core/1.0\")})\n    c.run(\"workspace add core\")\n    c.run(\"workspace add app\")\n    c.run(\"workspace super-install\")\n    path = _find_file(c.current_folder, \"wrapper-Targets-release.cmake\")\n    assert path is not None\n    with open(path) as f:\n        return f.read()\n\n\ndef _link_blocks(content):\n    blocks = []\n    start = content.find(LINK_PREFIX)\n    while start != -1:\n        end = content.find(\")\", start + len(LINK_PREFIX))\n        blocks.append(content[start:end])\n        start = content.find(LINK_PREFIX, start + len(LINK_PREFIX))\n    return blocks\n\n\ndef test_workspace_wrapper_targets_file_is_generated_for_wrapper_target():\n    \"\"\"In the workspace super-install, the wrapper-Targets-release.cmake file is generated for the wrapper::wrapper target.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    content = super_install_wrapper_targets()\n    assert \"wrapper::wrapper\" in content\n\n\ndef test_workspace_wrapper_targets_file_links_leaf():\n    \"\"\"In the workspace super-install, wrapper-Targets-release.cmake appends leaf::leaf to the INTERFACE_LINK_LIBRARIES of wrapper::wrapper.\n\n    Checks the answer on: R1\n    \"\"\"\n    content = super_install_wrapper_targets()\n    blocks = _link_blocks(content)\n    assert any(\"leaf::leaf\" in b for b in blocks), content\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "test/integration/workspace/test_workspace_cmakeconfigdeps_transitive_link.py::test_workspace_wrapper_targets_file_is_generated_for_wrapper_target",
+      "behaviour": "In the workspace super-install, the wrapper-Targets-release.cmake file is generated for the wrapper::wrapper target.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard"
+    },
+    {
+      "test": "test/integration/workspace/test_workspace_cmakeconfigdeps_transitive_link.py::test_workspace_wrapper_targets_file_links_leaf",
+      "behaviour": "In the workspace super-install, wrapper-Targets-release.cmake appends leaf::leaf to the INTERFACE_LINK_LIBRARIES of wrapper::wrapper.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour"
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "NoSealedSuite",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "NoSealedSuite",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-2",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "NoSealedSuite"
+  },
+  "spend": {
+    "calls": 10,
+    "usd": 1.854896,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 10,
+        "usd": 1.854896
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

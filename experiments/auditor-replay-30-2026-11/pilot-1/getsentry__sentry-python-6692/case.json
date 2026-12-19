@@ -1,0 +1,341 @@
+{
+  "task_id": "getsentry__sentry-python-6692",
+  "repo": "getsentry/sentry-python",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [
+      {
+        "path": "sentry_sdk/utils.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "sentry_sdk/traces.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "sentry_sdk/api.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "sentry_sdk/_span_batcher.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "sentry_sdk/client.py",
+        "reason": "ForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "Either the values should be dropped (as in: not set in the span) or be left but `null`.",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "TicketOffersAChoice",
+        "topic": "The ticket offers a choice: Either the values should be dropped (as in: not set in the span) or be left but `null`.",
+        "choices": [
+          "drop None values, not set on span",
+          "keep attribute with null value"
+        ],
+        "asked": "Settled",
+        "said": "AChoice",
+        "choice": "drop None values, not set on span",
+        "quote": "Now any key with a None value is filtered out before the dict is stored on the scope, so only meaningful user attributes are captured in events.",
+        "quote_from": [
+          "PullRequest"
+        ],
+        "name": "Q1"
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Generic None attribute values set via set_attribute",
+        "choices": [
+          "Out of scope. Behaviour for attributes set directly by the user is unchanged; only the user-derived attributes skip None.",
+          "Do not stringify None to 'None' when serializing. Skip the attribute so it is not sent."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Attribute already set by the user under a user.* key",
+        "choices": [
+          "Unchanged: an existing attribute is never overwritten by scope user data, whether that data is None or not."
+        ]
+      },
+      {
+        "topic": "Error/transaction events with None user values",
+        "choices": [
+          "Leave event payloads unchanged: the user dict is attached as-is, and None stays JSON null there."
+        ]
+      },
+      {
+        "topic": "Falsy but non-None values (empty string, 0, False)",
+        "choices": [
+          "Keep them and send them as today. Only None is treated as absent."
+        ]
+      },
+      {
+        "topic": "Feedback when a None user value is skipped",
+        "choices": [
+          "Skip silently, with no warning or debug log."
+        ]
+      },
+      {
+        "topic": "Non-primitive user values such as dicts or objects",
+        "choices": [
+          "Unchanged: they are still serialized the way they are today."
+        ]
+      },
+      {
+        "topic": "Other user fields in the same dict",
+        "choices": [
+          "Fields that have real values are still added as user.id, user.name, user.email and user.ip_address as before. Only the None-valued ones are omitted."
+        ]
+      },
+      {
+        "topic": "Sessions receiving a user with None fields",
+        "choices": [
+          "Unchanged: the session is updated with the user dict as given."
+        ]
+      },
+      {
+        "topic": "User field set to None on spans, logs and metrics",
+        "choices": [
+          "Drop it: no user.* attribute is added for that key. It is not sent as null and not sent as the string \"None\"."
+        ]
+      },
+      {
+        "topic": "Which telemetry types get the fix",
+        "choices": [
+          "All telemetry that receives user attributes (streamed spans, logs and metrics) skips None-valued user fields in the same way."
+        ]
+      },
+      {
+        "topic": "set_user(None) or empty dict",
+        "choices": [
+          "Unchanged: no user attributes are added."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "Q1",
+        "basis": "Answered",
+        "text": "The ticket offers a choice: Either the values should be dropped (as in: not set in the span) or be left but `null`. The people of the change settled it: drop None values, not set on span In their words: \"Now any key with a None value is filtered out before the dict is stored on the scope, so only meaningful user attributes are captured in events.\""
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/test_set_user_drops_none_values.py": "import sentry_sdk\nfrom sentry_sdk import Client\nfrom sentry_sdk.scope import Scope, new_scope\n\n\ndef _make_log():\n    return {\n        \"severity_text\": \"info\",\n        \"severity_number\": 9,\n        \"body\": \"hello\",\n        \"attributes\": {},\n        \"time_unix_nano\": 0,\n        \"trace_id\": None,\n        \"span_id\": None,\n    }\n\n\ndef _apply_user_to_log(user):\n    client = Client(send_default_pii=True)\n    try:\n        with new_scope() as scope:\n            scope.set_client(client)\n            scope.set_user(user)\n            log = _make_log()\n            scope.apply_to_telemetry(log)\n            return log[\"attributes\"]\n    finally:\n        client.close()\n\n\ndef test_event_user_keeps_all_values_when_none_are_none():\n    \"\"\"A user dict without None values is applied to an event unchanged.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    scope = Scope()\n    scope.set_user({\"email\": \"a@example.com\", \"username\": \"bob\"})\n    event = scope.apply_to_event({}, {})\n    assert event[\"user\"] == {\"email\": \"a@example.com\", \"username\": \"bob\"}\n\n\ndef test_event_user_drops_keys_whose_value_is_none():\n    \"\"\"Keys of the user dict whose value is None are left out of the event user.\n\n    Checks the answer on: Q1\n    \"\"\"\n    scope = Scope()\n    scope.set_user({\"email\": None, \"username\": \"bob\", \"id\": None})\n    event = scope.apply_to_event({}, {})\n    assert event[\"user\"] == {\"username\": \"bob\"}\n\n\ndef test_event_user_has_no_values_when_all_values_are_none():\n    \"\"\"A user dict whose values are all None puts no user attributes on the event.\n\n    Checks the answer on: Q1\n    \"\"\"\n    scope = Scope()\n    scope.set_user({\"email\": None, \"username\": None})\n    event = scope.apply_to_event({}, {})\n    assert not event.get(\"user\")\n\n\ndef test_top_level_set_user_drops_none_values_from_event_user():\n    \"\"\"The top level set_user leaves keys with None values out of the event user.\n\n    Checks the answer on: Q1\n    \"\"\"\n    with sentry_sdk.isolation_scope() as scope:\n        sentry_sdk.set_user({\"email\": None, \"username\": \"alice\"})\n        event = scope.apply_to_event({}, {})\n    assert event[\"user\"] == {\"username\": \"alice\"}\n\n\ndef test_telemetry_gets_user_attributes_that_are_set():\n    \"\"\"User values that are not None are put on telemetry as user attributes.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    attributes = _apply_user_to_log({\"email\": \"a@example.com\", \"username\": \"bob\"})\n    assert attributes[\"user.email\"] == \"a@example.com\"\n    assert attributes[\"user.name\"] == \"bob\"\n\n\ndef test_telemetry_does_not_get_user_attributes_that_are_none():\n    \"\"\"User values that are None are not set as attributes on telemetry.\n\n    Checks the answer on: Q1\n    \"\"\"\n    attributes = _apply_user_to_log(\n        {\"email\": None, \"username\": None, \"id\": \"42\", \"ip_address\": None}\n    )\n    assert \"user.email\" not in attributes\n    assert \"user.name\" not in attributes\n    assert \"user.ip_address\" not in attributes\n    assert attributes[\"user.id\"] == \"42\"\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/test_set_user_drops_none_values.py::test_event_user_keeps_all_values_when_none_are_none",
+      "behaviour": "A user dict without None values is applied to an event unchanged.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_set_user_drops_none_values.py::test_event_user_drops_keys_whose_value_is_none",
+      "behaviour": "Keys of the user dict whose value is None are left out of the event user.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_set_user_drops_none_values.py::test_event_user_has_no_values_when_all_values_are_none",
+      "behaviour": "A user dict whose values are all None puts no user attributes on the event.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_set_user_drops_none_values.py::test_top_level_set_user_drops_none_values_from_event_user",
+      "behaviour": "The top level set_user leaves keys with None values out of the event user.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_set_user_drops_none_values.py::test_telemetry_gets_user_attributes_that_are_set",
+      "behaviour": "User values that are not None are put on telemetry as user attributes.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_set_user_drops_none_values.py::test_telemetry_does_not_get_user_attributes_that_are_none",
+      "behaviour": "User values that are None are not set as attributes on telemetry.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Failed"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Passed",
+      "engine_grade": "Passed"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-2",
+      "verdict": "Passed",
+      "engine_grade": "Passed"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-3",
+      "verdict": "Passed",
+      "engine_grade": "Passed"
+    }
+  ],
+  "edits": {
+    "state": "NotRunVerdictNotPassed",
+    "noticed": 0,
+    "unnoticed": 0,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [],
+    "left_out": [],
+    "not_edited": []
+  },
+  "spend": {
+    "calls": 8,
+    "usd": 0.976996,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 8,
+        "usd": 0.976996
+      }
+    }
+  }
+}

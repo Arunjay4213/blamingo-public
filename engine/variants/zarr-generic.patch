@@ -1,0 +1,38 @@
+diff --git a/AGENTS.md b/AGENTS.md
+new file mode 100644
+index 0000000..6f3ec21
+--- /dev/null
++++ b/AGENTS.md
+@@ -0,0 +1,32 @@
++# AGENTS.md
++
++## Project
++
++zarr-python is the Python implementation of the Zarr storage format: compressed, chunked, N-dimensional arrays that can be stored in memory, on disk, in a zip file or in object storage, and organised into groups.
++This repository holds the main `zarr` package (`src/zarr/`) and three sub-packages under `packages/` (`zarr-metadata`, `zarr-indexing`, `zarr-http-server`), each with its own project file.
++
++## Layout
++
++- `src/zarr/api/`: the public functions, in `asynchronous.py` and `synchronous.py`.
++- `src/zarr/core/`: arrays (`array.py`), groups (`group.py`), indexing, chunk grids, the codec pipeline, configuration and metadata.
++- `src/zarr/codecs/`: the built-in codecs (bytes, blosc, gzip, zstd, sharding, transpose and others) and the numcodecs wrappers.
++- `src/zarr/storage/`: store implementations (local, memory, zip, fsspec, obstore and wrappers).
++- `src/zarr/abc/`: abstract base classes for stores, codecs, buffers and metadata.
++- `src/zarr/core/dtype/`: the data type system.
++- `src/zarr/testing/`: shared test helpers and Hypothesis strategies.
++- `src/zarr/errors.py`: the package's exception and warning classes.
++- `tests/`: the test suite, laid out to follow the source (`tests/test_array.py`, `tests/test_codecs/`, `tests/test_store/` and so on).
++- `docs/`: the user guide and API docs; `changes/`: release note fragments.
++
++## Coding style
++
++- Python 3.12 or newer, with type annotations on public functions.
++- Follow the style of the surrounding code; keep changes small and focused on the task.
++- Keep public behaviour backwards compatible unless the task asks for a change.
++- Add or update tests in `tests/` for every behaviour you change.
++- Write docstrings for new public functions and classes.
++
++## Running tests
++
++- Run tests only with the test command named in the task, followed by pytest arguments, for example `tests/test_array.py` or `tests/test_codecs/ -k blosc`.
++- Run the test files that cover the code you changed before you stop. The full suite is slow; `tests/test_array.py` alone can take over a minute.

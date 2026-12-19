@@ -1,0 +1,643 @@
+{
+  "task_id": "tox-dev__tox-4014",
+  "merged_at": "2026-08-09T23:39:24Z",
+  "authorship": "NotStated",
+  "ticket_source": "PullRequestText",
+  "ticket_chars": 1915,
+  "other_items": 0,
+  "repo_notes_chars": 33533,
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "ConfigSet.get type mismatch",
+          "choice": "Raise TypeError naming the key, the expected type and the actual value's type"
+        },
+        {
+          "topic": "ConfigSet.get unknown key",
+          "choice": "Raise KeyError for the key, same as conf[\"key\"]"
+        },
+        {
+          "topic": "Depth of runtime check in ConfigSet.get",
+          "choice": "Check only the outer type (e.g. list, dict, Path); do not check element types of generics"
+        },
+        {
+          "topic": "ConfigSet.get with a union or None-able type",
+          "choice": "Accept the value if it matches any member of the union, including None when the union contains None"
+        },
+        {
+          "topic": "ConfigSet.get subclass values",
+          "choice": "Accept instances of subclasses of the declared type (isinstance semantics)"
+        },
+        {
+          "topic": "ConfigSet.get vs declared type disagreement",
+          "choice": "Verify against the of_type passed to get, not the type registered with add_config"
+        },
+        {
+          "topic": "add_config with default=None",
+          "choice": "Value is None when not configured; post_process receives None and is not skipped"
+        },
+        {
+          "topic": "Non-table tool.tox in pyproject.toml",
+          "choice": "Fail with a tox configuration error naming the file and saying tool.tox must be a table; no traceback"
+        },
+        {
+          "topic": "Non-table env_base entry",
+          "choice": "Fail with a configuration error naming the offending env_base key and saying it must be a table"
+        },
+        {
+          "topic": "Non-list exclude in product form",
+          "choice": "Fail with a configuration error saying the product exclude must be a list"
+        },
+        {
+          "topic": "Colorama color reporting fix",
+          "choice": "Keep output identical; colors stay ANSI escape strings and only the annotation changes to str"
+        },
+        {
+          "topic": "InstallArguments members",
+          "choice": "Union of PythonDeps, PythonConstraints, Sequence[PythonPackage] and Pylock, the things tox already passes"
+        },
+        {
+          "topic": "InstallArguments import location",
+          "choice": "Expose InstallArguments from tox.tox_env.installer so plugins can import it"
+        },
+        {
+          "topic": "Package mode literal values",
+          "choice": "Literal of the existing strings: \"wheel\", \"sdist\", \"sdist-wheel\", \"editable\", \"editable-legacy\", \"skip\", \"external\""
+        },
+        {
+          "topic": "Invalid package or run mode value",
+          "choice": "Keep the existing error message and behaviour unchanged"
+        },
+        {
+          "topic": "Parsed undeclared attribute access",
+          "choice": "No runtime change; attributes added by plugins stay readable at runtime even if not declared"
+        },
+        {
+          "topic": "JsonValue alias name and location",
+          "choice": "Name it JsonValue and make it importable from tox.journal"
+        },
+        {
+          "topic": "conf[\"key\"] behaviour",
+          "choice": "Unchanged: returns the value untyped with no runtime check"
+        },
+        {
+          "topic": "typing-extensions requirement",
+          "choice": "Depend on typing-extensions>=4.4 only when python_version < \"3.13\""
+        },
+        {
+          "topic": "type environment command failure",
+          "choice": "Run ty, mypy --strict and pyrefly as separate commands; any one failing fails the env"
+        }
+      ]
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "ConfigSet.get on a type mismatch",
+          "choice": "Raise TypeError naming the key, the expected type and the actual type of the loaded value"
+        },
+        {
+          "topic": "ConfigSet.get on an unknown key",
+          "choice": "Raise KeyError for the key, the same as conf[\"key\"]"
+        },
+        {
+          "topic": "How strictly ConfigSet.get checks the type",
+          "choice": "Use an isinstance check, so subclasses pass; for generics like list[str] check only the outer container type, not the elements"
+        },
+        {
+          "topic": "ConfigSet.get with a union or Optional type",
+          "choice": "Accept the value if it is an instance of any member of the union; None passes only when the union includes None"
+        },
+        {
+          "topic": "Which value ConfigSet.get returns",
+          "choice": "The same loaded and post-processed value that conf[\"key\"] returns, without converting it"
+        },
+        {
+          "topic": "Contents of the InstallArguments union",
+          "choice": "The kinds tox already installs: requirement/dependency files (PythonDeps), constraint files, package objects (sequence of Package) and plain requirement string sequences, exported from tox.tox_env.installer"
+        },
+        {
+          "topic": "Name of the Installer second type parameter",
+          "choice": "Call it the arguments type; omitting it defaults to InstallArguments"
+        },
+        {
+          "topic": "Error for a non-table tool.tox or env_base in pyproject.toml",
+          "choice": "Report a normal tox configuration error, not a traceback, e.g. \"tool.tox must be a table, got <type>\", and exit with a non-zero code"
+        },
+        {
+          "topic": "Error for a non-list exclude in the { product = ... } form",
+          "choice": "Raise a configuration error stating that exclude must be a list of tables/lists, naming the type that was given"
+        },
+        {
+          "topic": "Value type of colorama colors in reporting",
+          "choice": "Treat them as str ANSI escape sequences; the colored output is unchanged"
+        },
+        {
+          "topic": "add_config with default=None",
+          "choice": "The value resolves to None when nothing is configured, and no error is raised"
+        },
+        {
+          "topic": "Value type inferred from a callable default",
+          "choice": "Take the callable's return type when of_type is not given; an explicit of_type still wins"
+        },
+        {
+          "topic": "Package and run mode values after the switch to Literal types",
+          "choice": "Keep the existing accepted strings and the existing error for unknown values unchanged"
+        },
+        {
+          "topic": "Parsed attribute that does not exist",
+          "choice": "Runtime still raises AttributeError as before; only the type checkers flag the typo"
+        },
+        {
+          "topic": "Order of commands in the type environment",
+          "choice": "Run ty first, then mypy --strict, then pyrefly, each as a separate command"
+        },
+        {
+          "topic": "typing-extensions dependency bounds",
+          "choice": "Require typing-extensions>=4.12 with the marker python_version<\"3.13\""
+        }
+      ]
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "ConfigSet.get value of the wrong type",
+          "choice": "Raise TypeError naming the key, the expected type and the actual type of the loaded value."
+        },
+        {
+          "topic": "ConfigSet.get on a key that is not registered",
+          "choice": "Raise KeyError, the same as conf[\"key\"] does today."
+        },
+        {
+          "topic": "ConfigSet.get with generic or optional types (e.g. list[str], str | None)",
+          "choice": "Check only the outer container type with isinstance, do not check elements, and accept None when the declared type includes None."
+        },
+        {
+          "topic": "ConfigSet.get when the value fails to load",
+          "choice": "Let the existing loading error propagate unchanged; only add the type check after a successful load."
+        },
+        {
+          "topic": "pyproject.toml with a non-table tool.tox",
+          "choice": "Report a tox configuration error such as 'tool.tox must be a table, got <type>' with no traceback, using the normal failed-config exit code."
+        },
+        {
+          "topic": "pyproject.toml with a non-table env_base entry",
+          "choice": "Report a tox configuration error naming the offending env_base.<name> and the type found, with no traceback."
+        },
+        {
+          "topic": "Structured { product = ... } with a non-list exclude",
+          "choice": "Reject it with a configuration error stating that exclude must be a list, naming the type given, instead of silently accepting it."
+        },
+        {
+          "topic": "Accepted package and run mode values under the Literal types",
+          "choice": "Keep exactly the strings accepted today; invalid values produce the same error as before."
+        },
+        {
+          "topic": "Members of the InstallArguments union",
+          "choice": "Cover what tox installs today: PythonDeps, PythonConstraints, Pylock and Sequence[Package]."
+        },
+        {
+          "topic": "Import names plugin authors type",
+          "choice": "Expose InstallArguments from tox.tox_env.installer and JsonValue from a public tox module, under exactly those names."
+        },
+        {
+          "topic": "add_config with default=None",
+          "choice": "When the key is not set, the value is None; when set, it is converted to the declared of_type."
+        },
+        {
+          "topic": "typing-extensions requirement",
+          "choice": "Require typing-extensions>=4.12 only when python_version < '3.13'."
+        },
+        {
+          "topic": "Colorama color annotation fix",
+          "choice": "Change only the annotation to str; colored output stays the same."
+        },
+        {
+          "topic": "Accessing an undeclared attribute on Parsed at runtime",
+          "choice": "Keep the current runtime AttributeError; the declarations only add static types."
+        }
+      ]
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": ""
+  },
+  "stand_in": {
+    "state": "Done",
+    "detail": ""
+  },
+  "agreed": [
+    {
+      "topic": "Colorama color reporting fix",
+      "choices": [
+        "Keep output identical; colors stay ANSI escape strings and only the annotation changes to str"
+      ],
+      "readers_by_choice": {
+        "Keep output identical; colors stay ANSI escape strings and only the annotation changes to str": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "ConfigSet.get type mismatch",
+      "choices": [
+        "Raise TypeError naming the key, the expected type and the actual value's type"
+      ],
+      "readers_by_choice": {
+        "Raise TypeError naming the key, the expected type and the actual value's type": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "ConfigSet.get unknown key",
+      "choices": [
+        "Raise KeyError for the key, same as conf[\"key\"]"
+      ],
+      "readers_by_choice": {
+        "Raise KeyError for the key, same as conf[\"key\"]": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Depth of runtime check in ConfigSet.get",
+      "choices": [
+        "Check only the outer type (e.g. list, dict, Path); do not check element types of generics"
+      ],
+      "readers_by_choice": {
+        "Check only the outer type (e.g. list, dict, Path); do not check element types of generics": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Non-list exclude in product form",
+      "choices": [
+        "Fail with a configuration error saying the product exclude must be a list"
+      ],
+      "readers_by_choice": {
+        "Fail with a configuration error saying the product exclude must be a list": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Non-table tool.tox in pyproject.toml",
+      "choices": [
+        "Fail with a tox configuration error naming the file and saying tool.tox must be a table; no traceback"
+      ],
+      "readers_by_choice": {
+        "Fail with a tox configuration error naming the file and saying tool.tox must be a table; no traceback": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Package mode literal values",
+      "choices": [
+        "Literal of the existing strings: \"wheel\", \"sdist\", \"sdist-wheel\", \"editable\", \"editable-legacy\", \"skip\", \"external\""
+      ],
+      "readers_by_choice": {
+        "Literal of the existing strings: \"wheel\", \"sdist\", \"sdist-wheel\", \"editable\", \"editable-legacy\", \"skip\", \"external\"": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Parsed undeclared attribute access",
+      "choices": [
+        "No runtime change; attributes added by plugins stay readable at runtime even if not declared"
+      ],
+      "readers_by_choice": {
+        "No runtime change; attributes added by plugins stay readable at runtime even if not declared": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "add_config with default=None",
+      "choices": [
+        "Value is None when not configured; post_process receives None and is not skipped"
+      ],
+      "readers_by_choice": {
+        "Value is None when not configured; post_process receives None and is not skipped": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    }
+  ],
+  "questions": [
+    {
+      "topic": "ConfigSet.get subclass values",
+      "choices": [
+        "Accept instances of subclasses of the declared type (isinstance semantics)"
+      ],
+      "readers_by_choice": {
+        "Accept instances of subclasses of the declared type (isinstance semantics)": [
+          "reader-1"
+        ]
+      },
+      "silent_readers": [
+        "reader-2",
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "ConfigSet.get vs declared type disagreement",
+      "choices": [
+        "Verify against the of_type passed to get, not the type registered with add_config"
+      ],
+      "readers_by_choice": {
+        "Verify against the of_type passed to get, not the type registered with add_config": [
+          "reader-1"
+        ]
+      },
+      "silent_readers": [
+        "reader-2",
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "ConfigSet.get when the value fails to load",
+      "choices": [
+        "Let the existing loading error propagate unchanged; only add the type check after a successful load."
+      ],
+      "readers_by_choice": {
+        "Let the existing loading error propagate unchanged; only add the type check after a successful load.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-2"
+      ]
+    },
+    {
+      "topic": "ConfigSet.get with a union or None-able type",
+      "choices": [
+        "Accept the value if it matches any member of the union, including None when the union contains None"
+      ],
+      "readers_by_choice": {
+        "Accept the value if it matches any member of the union, including None when the union contains None": [
+          "reader-1",
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "InstallArguments import location",
+      "choices": [
+        "Expose InstallArguments from tox.tox_env.installer so plugins can import it"
+      ],
+      "readers_by_choice": {
+        "Expose InstallArguments from tox.tox_env.installer so plugins can import it": [
+          "reader-1",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-2"
+      ]
+    },
+    {
+      "topic": "InstallArguments members",
+      "choices": [
+        "Union of PythonDeps, PythonConstraints, Sequence[PythonPackage] and Pylock, the things tox already passes",
+        "The kinds tox already installs: requirement/dependency files (PythonDeps), constraint files, package objects (sequence of Package) and plain requirement string sequences, exported from tox.tox_env.installer"
+      ],
+      "readers_by_choice": {
+        "Union of PythonDeps, PythonConstraints, Sequence[PythonPackage] and Pylock, the things tox already passes": [
+          "reader-1",
+          "reader-3"
+        ],
+        "The kinds tox already installs: requirement/dependency files (PythonDeps), constraint files, package objects (sequence of Package) and plain requirement string sequences, exported from tox.tox_env.installer": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Name of the Installer second type parameter",
+      "choices": [
+        "Call it the arguments type; omitting it defaults to InstallArguments"
+      ],
+      "readers_by_choice": {
+        "Call it the arguments type; omitting it defaults to InstallArguments": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "Non-table env_base entry",
+      "choices": [
+        "Fail with a configuration error naming the offending env_base key and saying it must be a table"
+      ],
+      "readers_by_choice": {
+        "Fail with a configuration error naming the offending env_base key and saying it must be a table": [
+          "reader-1",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-2"
+      ]
+    },
+    {
+      "topic": "Value type inferred from a callable default",
+      "choices": [
+        "Take the callable's return type when of_type is not given; an explicit of_type still wins"
+      ],
+      "readers_by_choice": {
+        "Take the callable's return type when of_type is not given; an explicit of_type still wins": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "Which value ConfigSet.get returns",
+      "choices": [
+        "The same loaded and post-processed value that conf[\"key\"] returns, without converting it"
+      ],
+      "readers_by_choice": {
+        "The same loaded and post-processed value that conf[\"key\"] returns, without converting it": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "conf[\"key\"] behaviour",
+      "choices": [
+        "Unchanged: returns the value untyped with no runtime check"
+      ],
+      "readers_by_choice": {
+        "Unchanged: returns the value untyped with no runtime check": [
+          "reader-1"
+        ]
+      },
+      "silent_readers": [
+        "reader-2",
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "type environment command failure",
+      "choices": [
+        "Run ty, mypy --strict and pyrefly as separate commands; any one failing fails the env"
+      ],
+      "readers_by_choice": {
+        "Run ty, mypy --strict and pyrefly as separate commands; any one failing fails the env": [
+          "reader-1",
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "typing-extensions requirement",
+      "choices": [
+        "Depend on typing-extensions>=4.4 only when python_version < \"3.13\"",
+        "Require typing-extensions>=4.12 with the marker python_version<\"3.13\""
+      ],
+      "readers_by_choice": {
+        "Depend on typing-extensions>=4.4 only when python_version < \"3.13\"": [
+          "reader-1"
+        ],
+        "Require typing-extensions>=4.12 with the marker python_version<\"3.13\"": [
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    }
+  ],
+  "answers": [
+    {
+      "topic": "ConfigSet.get subclass values",
+      "choice": "Accept instances of subclasses of the declared type (isinstance semantics)",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "ConfigSet.get vs declared type disagreement",
+      "choice": "Verify against the of_type passed to get, not the type registered with add_config",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "ConfigSet.get when the value fails to load",
+      "choice": "Let the existing loading error propagate unchanged; only add the type check after a successful load.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "ConfigSet.get with a union or None-able type",
+      "choice": "Accept the value if it matches any member of the union, including None when the union contains None",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "InstallArguments import location",
+      "choice": "Expose InstallArguments from tox.tox_env.installer so plugins can import it",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "InstallArguments members",
+      "choice": "Union of PythonDeps, PythonConstraints, Sequence[PythonPackage] and Pylock, the things tox already passes",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Name of the Installer second type parameter",
+      "choice": "Call it the arguments type; omitting it defaults to InstallArguments",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Non-table env_base entry",
+      "choice": "Fail with a configuration error naming the offending env_base key and saying it must be a table",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Value type inferred from a callable default",
+      "choice": "Take the callable's return type when of_type is not given; an explicit of_type still wins",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Which value ConfigSet.get returns",
+      "choice": "The same loaded and post-processed value that conf[\"key\"] returns, without converting it",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "conf[\"key\"] behaviour",
+      "choice": "Unchanged: returns the value untyped with no runtime check",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "type environment command failure",
+      "choice": "Run ty, mypy --strict and pyrefly as separate commands; any one failing fails the env",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "typing-extensions requirement",
+      "choice": "Require typing-extensions>=4.12 with the marker python_version<\"3.13\"",
+      "basis": "Assumed"
+    }
+  ],
+  "tests": {
+    "state": "NotTried",
+    "detail": "tests were not asked for in this run",
+    "files": {},
+    "behaviours": {}
+  },
+  "usd": 0.33116
+}

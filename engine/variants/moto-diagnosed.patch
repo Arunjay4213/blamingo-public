@@ -1,0 +1,114 @@
+diff --git a/AGENTS.md b/AGENTS.md
+new file mode 100644
+index 0000000..9ab881c
+--- /dev/null
++++ b/AGENTS.md
+@@ -0,0 +1,13 @@
++# AGENTS.md
++
++## Adding or changing an AWS operation
++
++- The contract of an operation is its botocore model, not the task text. Accept every request member and return every response member the model lists, tags included, even when the task names only some of them.
++- botocore is installed in the test environment only. Its `service-2.json` files are not in this checkout, so do not search for them. To print the request members, response members and errors of an operation, run the test command named in the task with these arguments in place of test files: `-p scripts.aws_operation --aws-operation pipes.UpdatePipe` (the boto3 service name, a dot, the operation name).
++- Read the sibling operations of the same resource in `moto/<service>/responses.py` and `models.py`, for example `create_pipe` when you add `update_pipe`. A member they already read, store or return must be handled by the new operation too.
++
++## Running tests
++
++- Before you stop, run the test file of the service you changed with the test command named in the task, for example `tests/test_pipes/test_pipes.py`. Add `-k <word>` to select tests.
++- Do not run the whole folder of a large service. `tests/test_sqs` takes about 100 seconds, and `tests/test_batch` takes minutes because its job tests need Docker, which the test environment does not have.
++- Do not pass `-n auto`. The test environment has 2 GB of memory, and a parallel run of a service folder is killed.
+diff --git a/scripts/aws_operation.py b/scripts/aws_operation.py
+new file mode 100644
+index 0000000..1e8b92d
+--- /dev/null
++++ b/scripts/aws_operation.py
+@@ -0,0 +1,89 @@
++"""Print the request members, response members and errors of an AWS operation from the botocore model.
++
++botocore is installed in the test environment and is not part of this checkout, so this runs as a pytest plugin:
++
++    <test command> -p scripts.aws_operation --aws-operation pipes.UpdatePipe
++
++Give `--aws-operation` more than once for several operations. `<service>` is the boto3 client name, and the operation
++may be written `UpdatePipe` or `update_pipe`. No test runs.
++"""
++
++import botocore.session
++from botocore import xform_name
++
++
++def pytest_addoption(parser):
++    parser.addoption(
++        "--aws-operation",
++        action="append",
++        default=[],
++        metavar="SERVICE.OPERATION",
++        help="print the botocore request and response members of an operation, then exit",
++    )
++
++
++def _describe(shape, depth):
++    if shape.type_name == "structure":
++        if depth == 0:
++            return "structure"
++        inner = ", ".join(
++            f"{name}: {_describe(member, depth - 1)}"
++            for name, member in shape.members.items()
++        )
++        return "{" + inner + "}"
++    if shape.type_name == "list":
++        return f"[{_describe(shape.member, depth)}]"
++    if shape.type_name == "map":
++        return f"map of {shape.key.type_name} to {_describe(shape.value, depth)}"
++    if getattr(shape, "enum", None):
++        return f"{shape.type_name}, one of {' | '.join(shape.enum)}"
++    return shape.type_name
++
++
++def _members(title, shape):
++    lines = [title]
++    if shape is None or not shape.members:
++        return lines + ["  (none)"]
++    required = set(shape.required_members)
++    for name, member in shape.members.items():
++        location = member.serialization.get("location")
++        notes = ["required"] if name in required else []
++        if location:
++            wire_name = member.serialization.get("name", name)
++            notes.append(f"in the {location} as {wire_name}")
++        suffix = f"  ({', '.join(notes)})" if notes else ""
++        lines.append(f"  {name}: {_describe(member, 1)}{suffix}")
++    return lines
++
++
++def _operation_text(spec):
++    service, _, wanted = spec.partition(".")
++    model = botocore.session.get_session().get_service_model(service)
++    by_python_name = {xform_name(name): name for name in model.operation_names}
++    name = wanted if wanted in model.operation_names else by_python_name.get(wanted)
++    if name is None:
++        known = ", ".join(sorted(model.operation_names))
++        return f"{spec}: no such operation. Operations of {service}: {known}"
++    operation = model.operation_model(name)
++    http = operation.http
++    lines = [
++        f"{service}.{name} ({model.protocol} protocol, {http.get('method')} {http.get('requestUri')})"
++    ]
++    lines += _members("request members:", operation.input_shape)
++    lines += _members("response members:", operation.output_shape)
++    errors = ", ".join(shape.name for shape in operation.error_shapes) or "(none)"
++    lines.append(f"errors in the model: {errors}")
++    return "\n".join(lines)
++
++
++def pytest_cmdline_main(config):
++    specs = config.getoption("--aws-operation")
++    if not specs:
++        return None
++    for spec in specs:
++        try:
++            print(_operation_text(spec))
++        except Exception as error:  # an unknown service name, for example
++            print(f"{spec}: {type(error).__name__}: {error}")
++        print()
++    return 0

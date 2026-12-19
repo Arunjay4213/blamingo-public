@@ -1,0 +1,98 @@
+ruff 0.17.5
+--- 29815 python bin/test quality
+sympy/testing/quality_unicode.py:104: in _test_this_file_encoding
+    assert False, message_unicode_B % (fname, idx + 1)
+           ^^^^^
+E   AssertionError: File contains a unicode character : /tmp/w/sympy/physics/mechanics/lagrange.py, line 68. But not in the whitelist. Add the file to the whitelist in /tmp/w/sympy/testing/quality_unicode.py
+                                DO *NOT* COMMIT!                                
+=========================== short test summary info ============================
+FAILED sympy/testing/tests/test_code_quality.py::test_files - AssertionError:...
+========================= 1 failed, 6 passed in 5.17s ==========================
+RESULT 29815 | python bin/test quality: 1 | python -We:invalid -We::SyntaxWarning -m compileall -f -q sympy/: 0 | test ! -f bin/test_setup.py || python bin/test_setup.py: 0 | ruff check sympy: 0 | test ! -f .flake8 || flake8 sympy: 0 | test ! -f bin/slotscheck || python bin/slotscheck: 0
+--- 29887 ruff check sympy
+  |
+7 |
+  - from sympy.polys.domains import ZZ
+8 |
+  |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.
+--- 29887 test ! -f .flake8 || flake8 sympy
+sympy/polys/solvers.py:8:1: F401 'sympy.polys.domains.ZZ' imported but unused
+sympy/polys/solvers.py:54:9: F811 redefinition of unused 'ZZ' from line 8
+RESULT 29887 | python bin/test quality: 0 | python -We:invalid -We::SyntaxWarning -m compileall -f -q sympy/: 0 | test ! -f bin/test_setup.py || python bin/test_setup.py: 0 | ruff check sympy: 1 | test ! -f .flake8 || flake8 sympy: 1 | test ! -f bin/slotscheck || python bin/slotscheck: 0
+--- 29961 test ! -f .flake8 || flake8 sympy
+sympy/logic/algorithms/lra_theory.py:742:43: F821 undefined name 's2'
+sympy/logic/algorithms/lra_theory.py:743:37: F821 undefined name 'x'
+sympy/logic/algorithms/lra_theory.py:743:41: F821 undefined name 'y'
+sympy/logic/algorithms/lra_theory.py:743:45: F821 undefined name 's1'
+sympy/logic/algorithms/lra_theory.py:743:49: F821 undefined name 'z'
+sympy/logic/algorithms/lra_theory.py:743:53: F821 undefined name 'y'
+sympy/logic/algorithms/lra_theory.py:743:57: F821 undefined name 's2'
+sympy/logic/algorithms/lra_theory.py:744:66: F821 undefined name 'y'
+RESULT 29961 | python bin/test quality: 0 | python -We:invalid -We::SyntaxWarning -m compileall -f -q sympy/: 0 | test ! -f bin/test_setup.py || python bin/test_setup.py: 0 | ruff check sympy: 0 | test ! -f .flake8 || flake8 sympy: 1 | test ! -f bin/slotscheck || python bin/slotscheck: 0
+--- 30007 ruff check sympy
+help: Insert required import: `from __future__ import annotations`
+  |
+1 + from __future__ import annotations
+2 | from sympy.external.mpmath import repr_dps
+  |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.
+RESULT 30007 | python bin/test quality: 0 | python -We:invalid -We::SyntaxWarning -m compileall -f -q sympy/: 0 | test ! -f bin/test_setup.py || python bin/test_setup.py: 0 | ruff check sympy: 1 | test ! -f .flake8 || flake8 sympy: 0 | test ! -f bin/slotscheck || python bin/slotscheck: 0
+--- 30172 ruff check sympy
+   |
+67 | from sympy.ntheory.factor_ import primefactors
+   - from sympy.simplify.fu import TR1, TR2
+68 | from sympy.polys.polytools import degree, factor_list, lcm_list, gcd_list, Poly
+   |
+
+Found 2 errors.
+[*] 2 fixable with `--fix`.
+--- 30172 test ! -f .flake8 || flake8 sympy
+sympy/integrals/manualintegrate.py:68:1: F401 'sympy.simplify.fu.TR1' imported but unused
+sympy/integrals/manualintegrate.py:68:1: F401 'sympy.simplify.fu.TR2' imported but unused
+RESULT 30172 | python bin/test quality: 0 | python -We:invalid -We::SyntaxWarning -m compileall -f -q sympy/: 0 | test ! -f bin/test_setup.py || python bin/test_setup.py: 0 | ruff check sympy: 1 | test ! -f .flake8 || flake8 sympy: 1 | test ! -f bin/slotscheck || python bin/slotscheck: 0
+--- 30180 ruff check sympy
+   -     residue_reduce, splitfactor, residue_reduce_derivation, DecrementLevel,
+   -     recognize_log_derivative)
+26 +     residue_reduce, splitfactor, residue_reduce_derivation, DecrementLevel)
+27 | from sympy.polys import Poly, lcm, cancel, sqf_list
+   |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.
+--- 30180 test ! -f .flake8 || flake8 sympy
+sympy/integrals/prde.py:25:1: F401 'sympy.integrals.risch.recognize_log_derivative' imported but unused
+RESULT 30180 | python bin/test quality: 0 | python -We:invalid -We::SyntaxWarning -m compileall -f -q sympy/: 0 | test ! -f bin/test_setup.py || python bin/test_setup.py: 0 | ruff check sympy: 1 | test ! -f .flake8 || flake8 sympy: 1 | test ! -f bin/slotscheck || python bin/slotscheck: 0
+--- 30227 ruff check sympy
+    -         B_flat = list({} for _ in range(deg_b +1))
+894 +         B_flat = [{} for _ in range(deg_b +1)]
+895 |
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 6 errors.
+[*] 1 fixable with `--fix` (5 unsafe fixes available with `--fix --unsafe-fixes`).
+--- 30227 test ! -f .flake8 || flake8 sympy
+sympy/polys/zippel.py:22:1: F401 'sympy.polys.sparsetools.smp_leading_expv' imported but unused
+sympy/polys/zippel.py:158:9: F402 import 'monom' from line 46 shadowed by loop variable
+sympy/polys/zippel.py:835:15: C400 Unnecessary generator - rewrite as a list comprehension.
+sympy/polys/zippel.py:893:18: C400 Unnecessary generator - rewrite as a list comprehension.
+sympy/polys/zippel.py:894:18: C400 Unnecessary generator - rewrite as a list comprehension.
+RESULT 30227 | python bin/test quality: 0 | python -We:invalid -We::SyntaxWarning -m compileall -f -q sympy/: 0 | test ! -f bin/test_setup.py || python bin/test_setup.py: 0 | ruff check sympy: 1 | test ! -f .flake8 || flake8 sympy: 1 | test ! -f bin/slotscheck || python bin/slotscheck: 0
+--- 30323 ruff check sympy
+   |
+67 | from sympy.ntheory.factor_ import primefactors
+   - from sympy.simplify.fu import TR1, TR2
+68 | from sympy.polys.polytools import degree, factor_list, lcm_list, gcd_list, Poly
+   |
+
+Found 2 errors.
+[*] 2 fixable with `--fix`.
+--- 30323 test ! -f .flake8 || flake8 sympy
+sympy/integrals/manualintegrate.py:68:1: F401 'sympy.simplify.fu.TR1' imported but unused
+sympy/integrals/manualintegrate.py:68:1: F401 'sympy.simplify.fu.TR2' imported but unused
+RESULT 30323 | python bin/test quality: 0 | python -We:invalid -We::SyntaxWarning -m compileall -f -q sympy/: 0 | test ! -f bin/test_setup.py || python bin/test_setup.py: 0 | ruff check sympy: 1 | test ! -f .flake8 || flake8 sympy: 1 | test ! -f bin/slotscheck || python bin/slotscheck: 0

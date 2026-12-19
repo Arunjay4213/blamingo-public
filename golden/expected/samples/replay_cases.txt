@@ -1,0 +1,661 @@
+Two made-up cases in cases.json: T-1 (a bank transfer, two graded attempts) and T-2 (rests on an outside document).
+$ ls -R trees
+trees:
+T-1
+T-2
+
+trees/T-1:
+attempts
+base
+gold
+
+trees/T-1/attempts:
+attempt-1
+attempt-2
+
+trees/T-1/attempts/attempt-1:
+bank.py
+
+trees/T-1/attempts/attempt-2:
+bank.py
+
+trees/T-1/base:
+bank.py
+
+trees/T-1/gold:
+bank.py
+
+trees/T-2:
+base
+gold
+
+trees/T-2/base:
+ledger.py
+
+trees/T-2/gold:
+ledger.py
+
+$ blamingo-auditor replay-cases --cases cases.json --tasks T-1 T-2 --trees trees --out out --cap-usd 0 --runner local --replies replies.json --timeout 120 --max-edits 20
+{
+  "state": "Replayed",
+  "cases": [
+    {
+      "task_id": "T-1",
+      "repo": "made-up/bank",
+      "ticket_source": "Issue",
+      "state": "SuiteWritten",
+      "suite": {
+        "ending": "SealableAfterRewrite",
+        "auditable": "Yes",
+        "outside_documents": [],
+        "outline": "Whole",
+        "files_left_out": [],
+        "steps": [
+          {
+            "step": "Prepare",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Requirements",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-1",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-2",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-3",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Grouping",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Answers",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "RequirementChanges",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Writing",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Writing",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          }
+        ],
+        "requirements": [
+          {
+            "sentence": "Add transfer<signature #1> to bank.py, which returns the amount moved.",
+            "kind": "Requirement"
+          },
+          {
+            "sentence": "A negative amount is refused with ValueError.",
+            "kind": "Requirement"
+          },
+          {
+            "sentence": "The message could be e.g. 'negative amount'.",
+            "kind": "Example"
+          },
+          {
+            "sentence": "The balance stays as it is.",
+            "kind": "Requirement"
+          }
+        ],
+        "questions": [
+          {
+            "kind": "Example",
+            "topic": "The ticket gives this only as an example: The message could be e.g. 'negative amount'.",
+            "choices": [
+              "The software must give exactly this form.",
+              "Any form that says the same is acceptable."
+            ],
+            "asked": "Settled",
+            "said": "AChoice",
+            "choice": "Any form that says the same is acceptable.",
+            "quote": "The wording of the message is free.",
+            "quote_from": [
+              "PullRequest"
+            ],
+            "name": "Q1"
+          },
+          {
+            "kind": "ReadingsDiffer",
+            "topic": "zero amount",
+            "choices": [
+              "allowed",
+              "refused"
+            ],
+            "asked": "NobodySettledIt",
+            "said": "Nothing",
+            "choice": "",
+            "quote": "",
+            "quote_from": [],
+            "name": ""
+          }
+        ],
+        "assumptions": [],
+        "answers": [
+          {
+            "name": "R1",
+            "basis": "Stated",
+            "text": "Add transfer<signature #1> to bank.py, which returns the amount moved."
+          },
+          {
+            "name": "R2",
+            "basis": "Stated",
+            "text": "A negative amount is refused with ValueError."
+          },
+          {
+            "name": "R3",
+            "basis": "Stated",
+            "text": "The balance stays as it is."
+          },
+          {
+            "name": "Q1",
+            "basis": "Answered",
+            "text": "The ticket gives this only as an example: The message could be e.g. 'negative amount'. The people of the change settled it: Any form that says the same is acceptable. In their words: \"The wording of the message is free.\""
+          }
+        ],
+        "requirement_changes": [
+          {
+            "sentence": "Add transfer<signature #1> to bank.py, which returns the amount moved.",
+            "fate": "Unchanged",
+            "quote": "",
+            "quote_from": []
+          },
+          {
+            "sentence": "A negative amount is refused with ValueError.",
+            "fate": "Unchanged",
+            "quote": "",
+            "quote_from": []
+          },
+          {
+            "sentence": "The balance stays as it is.",
+            "fate": "Unchanged",
+            "quote": "",
+            "quote_from": []
+          }
+        ],
+        "overruled_assumptions": [],
+        "attempts": [
+          {
+            "attempt": "First",
+            "state": "RefusedAtTheSeal",
+            "told": "",
+            "faults": [
+              {
+                "kind": "PassesBeforeChange",
+                "subject": "tests/test_bank.py::test_balance",
+                "detail": ""
+              },
+              {
+                "kind": "NoGuardInFile",
+                "subject": "tests/test_bank.py",
+                "detail": ""
+              }
+            ]
+          },
+          {
+            "attempt": "Rewrite",
+            "state": "HeldAtTheSeal",
+            "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- checks_something: PassesBeforeChange on tests/test_bank.py::test_balance\n- sentences: NoGuardInFile on tests/test_bank.py\nThe end of pytest's output for that set on the code as it is today:\n<the start, cut>\n=================================== FAILURES ===================================\n_____________________________ test_returns_amount ______________________________\n\n    def test_returns_amount():\n        \"\"\"A transfer returns the amount moved.\n    \n        Checks the answer on: R1\n        \"\"\"\n        import bank\n    \n>       assert bank.transfer(5) == 5\n               ^^^^^^^^^^^^^\nE       AttributeError: module 'bank' has no attribute 'transfer'\n\ntests/test_bank.py:11: AttributeError\n________________________________ test_negative _________________________________\n\n    def test_negative():\n        \"\"\"A negative amount raises ValueError.\n    \n        Checks the answer on: R2\n        \"\"\"\n        import bank\n    \n        with pytest.raises(ValueError):\n>           bank.transfer(-1)\n            ^^^^^^^^^^^^^\nE           AttributeError: module 'bank' has no attribute 'transfer'\n\ntests/test_bank.py:22: AttributeError\n______________________________ test_message_free _______________________________\n\n    def test_message_free():\n        \"\"\"A negative amount gives some message.\n    \n        Checks the answer on: Q1\n        \"\"\"\n        import bank\n    \n        with pytest.raises(ValueError) as raised:\n>           bank.transfer(-1)\n            ^^^^^^^^^^^^^\nE           AttributeError: module 'bank' has no attribute 'transfer'\n\ntests/test_bank.py:43: AttributeError\n=========================== short test summary info ============================\nFAILED tests/test_bank.py::test_returns_amount - AttributeError: module 'bank...\nFAILED tests/test_bank.py::test_negative - AttributeError: module 'bank' has ...\nFAILED tests/test_bank.py::test_message_free - AttributeError: module 'bank' ...\n3 failed, 1 passed in <seconds>s\n\n",
+            "faults": []
+          }
+        ],
+        "files": {
+          "tests/test_bank.py": "import pytest\n\n\ndef test_returns_amount():\n    \"\"\"A transfer returns the amount moved.\n\n    Checks the answer on: R1\n    \"\"\"\n    import bank\n\n    assert bank.transfer(5) == 5\n\n\ndef test_negative():\n    \"\"\"A negative amount raises ValueError.\n\n    Checks the answer on: R2\n    \"\"\"\n    import bank\n\n    with pytest.raises(ValueError):\n        bank.transfer(-1)\n\n\ndef test_balance():\n    \"\"\"The balance is unchanged.\n\n    Checks the answer on: R3\n    Guards existing behaviour.\n    \"\"\"\n    import bank\n\n    assert bank.balance() == 0\n\n\ndef test_message_free():\n    \"\"\"A negative amount gives some message.\n\n    Checks the answer on: Q1\n    \"\"\"\n    import bank\n\n    with pytest.raises(ValueError) as raised:\n        bank.transfer(-1)\n    assert str(raised.value)\n"
+        }
+      },
+      "tests": [
+        {
+          "test": "tests/test_bank.py::test_returns_amount",
+          "behaviour": "A transfer returns the amount moved.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Passed",
+            "attempt-2": "Passed"
+          }
+        },
+        {
+          "test": "tests/test_bank.py::test_negative",
+          "behaviour": "A negative amount raises ValueError.",
+          "answer": "R2",
+          "basis": "Stated",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Passed",
+            "attempt-2": "Failed"
+          }
+        },
+        {
+          "test": "tests/test_bank.py::test_balance",
+          "behaviour": "The balance is unchanged.",
+          "answer": "R3",
+          "basis": "Stated",
+          "role": "Guard",
+          "outcomes": {
+            "base": "Passed",
+            "gold": "Passed",
+            "attempt-1": "Passed",
+            "attempt-2": "Passed"
+          }
+        },
+        {
+          "test": "tests/test_bank.py::test_message_free",
+          "behaviour": "A negative amount gives some message.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Passed",
+            "attempt-2": "Failed"
+          }
+        }
+      ],
+      "trees": [
+        {
+          "tree": "base",
+          "attempt": "",
+          "verdict": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "gold",
+          "attempt": "",
+          "verdict": "Passed",
+          "shape": "Has"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-1",
+          "verdict": "Passed",
+          "engine_grade": "Passed",
+          "shape": "Has"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-2",
+          "verdict": "Failed",
+          "engine_grade": "Failed",
+          "shape": "Has"
+        }
+      ],
+      "edits": {
+        "state": "Ran",
+        "noticed": 3,
+        "unnoticed": 1,
+        "not_run": 0,
+        "not_valid_python": 0,
+        "edits": [
+          {
+            "path": "bank.py",
+            "scope_kind": "Function",
+            "scope": "transfer",
+            "first_line": 6,
+            "last_line": 6,
+            "kind": "Negated",
+            "state": "Noticed"
+          },
+          {
+            "path": "bank.py",
+            "scope_kind": "Function",
+            "scope": "transfer",
+            "first_line": 7,
+            "last_line": 7,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "bank.py",
+            "scope_kind": "Function",
+            "scope": "transfer",
+            "first_line": 8,
+            "last_line": 8,
+            "kind": "Removed",
+            "state": "Unnoticed"
+          },
+          {
+            "path": "bank.py",
+            "scope_kind": "Function",
+            "scope": "transfer",
+            "first_line": 9,
+            "last_line": 9,
+            "kind": "Removed",
+            "state": "Noticed"
+          }
+        ],
+        "left_out": [],
+        "not_edited": []
+      },
+      "spend": {
+        "calls": 10,
+        "usd": 0.0,
+        "by_origin": {
+          "EarlierRun": {
+            "calls": 0,
+            "usd": 0.0
+          },
+          "ThisRun": {
+            "calls": 10,
+            "usd": 0.0
+          }
+        }
+      },
+      "shape": {
+        "proposed": [
+          {
+            "name": "bank.transfer",
+            "kind": "function",
+            "signature": "<signature #1>",
+            "change": "New"
+          }
+        ],
+        "state": "Offered",
+        "faults": [],
+        "agreed": "Agreed"
+      },
+      "origin": "RunNow"
+    },
+    {
+      "task_id": "T-2",
+      "repo": "made-up/bank",
+      "ticket_source": "Issue",
+      "state": "SuiteWritten",
+      "suite": {
+        "ending": "NotAuditable",
+        "auditable": "RestsOnAnOutsideDocument",
+        "outside_documents": [
+          "https://specs.example.org/ledger-export"
+        ],
+        "outline": "Whole",
+        "files_left_out": [],
+        "steps": [
+          {
+            "step": "Prepare",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          }
+        ],
+        "requirements": [],
+        "questions": [],
+        "assumptions": [],
+        "answers": [],
+        "requirement_changes": [],
+        "overruled_assumptions": [],
+        "attempts": [],
+        "files": {}
+      },
+      "tests": [],
+      "trees": [
+        {
+          "tree": "base",
+          "attempt": "",
+          "verdict": "NoSealedSuite",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "gold",
+          "attempt": "",
+          "verdict": "NoSealedSuite",
+          "shape": "NotChecked"
+        }
+      ],
+      "edits": {
+        "state": "NoSealedSuite"
+      },
+      "spend": {
+        "calls": 1,
+        "usd": 0.0,
+        "by_origin": {
+          "EarlierRun": {
+            "calls": 0,
+            "usd": 0.0
+          },
+          "ThisRun": {
+            "calls": 1,
+            "usd": 0.0
+          }
+        }
+      },
+      "shape": {
+        "proposed": [],
+        "state": "NothingProposed",
+        "faults": [],
+        "agreed": "NotProposed"
+      },
+      "origin": "RunNow"
+    }
+  ],
+  "not_run": [],
+  "stopped_spend": {
+    "calls": 0,
+    "usd": 0.0
+  },
+  "totals": {
+    "cases": 2,
+    "by_ending": {
+      "NotAuditable": 1,
+      "SealableAfterRewrite": 1
+    },
+    "merged_change": {
+      "tests": 4,
+      "passed": 4,
+      "not_passed": 0,
+      "not_run": 0
+    },
+    "attempts": {
+      "total": 2,
+      "table": [
+        {
+          "engine_grade": "Failed",
+          "sealed": "Failed",
+          "attempts": 1,
+          "lacking_shape": 0,
+          "failed_only_at_the_shape": 0
+        },
+        {
+          "engine_grade": "Passed",
+          "sealed": "Passed",
+          "attempts": 1,
+          "lacking_shape": 0,
+          "failed_only_at_the_shape": 0
+        }
+      ]
+    },
+    "attempts_stated_only": {
+      "total": 2,
+      "table": [
+        {
+          "engine_grade": "Failed",
+          "sealed": "Failed",
+          "attempts": 1,
+          "lacking_shape": 0,
+          "failed_only_at_the_shape": 0
+        },
+        {
+          "engine_grade": "Passed",
+          "sealed": "Passed",
+          "attempts": 1,
+          "lacking_shape": 0,
+          "failed_only_at_the_shape": 0
+        }
+      ]
+    },
+    "edits": {
+      "noticed": 3,
+      "unnoticed": 1,
+      "not_run": 0,
+      "not_valid_python": 0,
+      "total": 4,
+      "cases": {
+        "NoSealedSuite": 1,
+        "Ran": 1
+      }
+    },
+    "spend": {
+      "calls": 11,
+      "usd": 0.0
+    }
+  },
+  "left_out": []
+}
+exit status 0
+
+$ ls out out/T-1 out/T-2
+out:
+T-1
+T-2
+report.json
+
+out/T-1:
+calls.jsonl
+case.json
+
+out/T-2:
+calls.jsonl
+case.json
+$ jq -c '{call, reply_chars: (.reply | length), spend}' out/T-1/calls.jsonl
+{"call":"prepare","reply_chars":62,"spend":[]}
+{"call":"requirements","reply_chars":342,"spend":[]}
+{"call":"reading","reply_chars":58,"spend":[]}
+{"call":"reading","reply_chars":58,"spend":[]}
+{"call":"reading","reply_chars":58,"spend":[]}
+{"call":"grouping","reply_chars":75,"spend":[]}
+{"call":"stand_in","reply_chars":166,"spend":[]}
+{"call":"stand_in_requirements","reply_chars":171,"spend":[]}
+{"call":"writing","reply_chars":833,"spend":[]}
+{"call":"writing","reply_chars":865,"spend":[]}
+
+Started again, every case is read back and no call is made, so an empty replies file is enough.
+$ blamingo-auditor replay-cases ... --replies no-replies.json ... | jq '{state, cases: [.cases[] | {task_id, origin}], totals}'
+exit status 0
+{
+  "state": "Replayed",
+  "cases": [
+    {
+      "task_id": "T-1",
+      "origin": "WrittenBefore"
+    },
+    {
+      "task_id": "T-2",
+      "origin": "WrittenBefore"
+    }
+  ],
+  "totals": {
+    "cases": 2,
+    "by_ending": {
+      "NotAuditable": 1,
+      "SealableAfterRewrite": 1
+    },
+    "merged_change": {
+      "tests": 4,
+      "passed": 4,
+      "not_passed": 0,
+      "not_run": 0
+    },
+    "attempts": {
+      "total": 2,
+      "table": [
+        {
+          "engine_grade": "Failed",
+          "sealed": "Failed",
+          "attempts": 1,
+          "lacking_shape": 0,
+          "failed_only_at_the_shape": 0
+        },
+        {
+          "engine_grade": "Passed",
+          "sealed": "Passed",
+          "attempts": 1,
+          "lacking_shape": 0,
+          "failed_only_at_the_shape": 0
+        }
+      ]
+    },
+    "attempts_stated_only": {
+      "total": 2,
+      "table": [
+        {
+          "engine_grade": "Failed",
+          "sealed": "Failed",
+          "attempts": 1,
+          "lacking_shape": 0,
+          "failed_only_at_the_shape": 0
+        },
+        {
+          "engine_grade": "Passed",
+          "sealed": "Passed",
+          "attempts": 1,
+          "lacking_shape": 0,
+          "failed_only_at_the_shape": 0
+        }
+      ]
+    },
+    "edits": {
+      "noticed": 3,
+      "unnoticed": 1,
+      "not_run": 0,
+      "not_valid_python": 0,
+      "total": 4,
+      "cases": {
+        "NoSealedSuite": 1,
+        "Ran": 1
+      }
+    },
+    "spend": {
+      "calls": 11,
+      "usd": 0.0
+    }
+  }
+}
+
+The totals again from the records alone, with nothing run: the attempts table with every sealed test, then with the Stated tests only.
+$ blamingo-auditor replay-totals --out out | jq -c '.state, .cases, .not_written, .totals.attempts.table[], .totals.attempts_stated_only.table[]'
+exit status 0
+"Totalled"
+["T-1","T-2"]
+[]
+{"engine_grade":"Failed","sealed":"Failed","attempts":1,"lacking_shape":0,"failed_only_at_the_shape":0}
+{"engine_grade":"Passed","sealed":"Passed","attempts":1,"lacking_shape":0,"failed_only_at_the_shape":0}
+{"engine_grade":"Failed","sealed":"Failed","attempts":1,"lacking_shape":0,"failed_only_at_the_shape":0}
+{"engine_grade":"Passed","sealed":"Passed","attempts":1,"lacking_shape":0,"failed_only_at_the_shape":0}
+
+(the script's exit status 0)

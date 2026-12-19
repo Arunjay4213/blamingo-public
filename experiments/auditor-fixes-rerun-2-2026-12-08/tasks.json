@@ -1,0 +1,10 @@
+{
+  "tasks": [
+    "conan-io__conan-20208",
+    "zarr-developers__zarr-python-4316"
+  ],
+  "questions": {
+    "conan-io__conan-20208": "#521, #522, #523: are the two overruled assumptions gone from the writer's prompt; does a sealed test make the `path/to/conanfile.py` call as well as the `whatever/*` one; is no test of the final suite refused AssertsOnlyAbsences; and is the planted change caught?",
+    "zarr-developers__zarr-python-4316": "#524: does a sealed test try a value the answer's 'only when' excludes, and do attempts 3, 11 and 12 now fail the sealed tests as they fail the team's?"
+  }
+}

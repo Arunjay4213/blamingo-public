@@ -1,0 +1,69 @@
+10861:
+  [pull_request] 3 passed. The `machine-learning-workspace`, `ai_foundry`, and provider suites still pass (38 passed). `ruff check` is clean.
+10882:
+  [pull_request] - `ruff check c7n/tags.py tests/test_filters.py` -> clean
+10885:
+  [pull_request] - `uvx ruff@0.11 check c7n/resources/awslambda.py tests/test_lambda.py` -> All checks passed.
+10927:
+  [pull_request] - Targeted Ruff checks passed.
+10972:
+  [pull_request] Tests use recorded flight data from a live S3 Files file system. s3files-mount-target is exempted in the arn info meta lint since mount targets have no ARN (same as efs-mount-target).
+11006:
+  [pull_request] Added a case to the `ScheduleParserTest` parser table for `"off=(m-f,19); on=(m-f,7)"`. It fails before this change (key ` on`) and passes after. Full `tests/test_offhours.py` passes (33 tests); `ruff
+11015:
+  [pull_request] - `tools/c7n_gcp/tests/test_vertexai.py` passes (43 tests); `ruff check` clean.
+11016:
+  [pull_request] `ruff check` clean.
+11039:
+  [pull_request] `ruff check` clean on all changed files.
+11044:
+  [pull_request] Hygiene: Ruff passed; Black left 150 files unchanged.
+11050:
+  [pull_request] - `ruff check` on all four changed files — clean.
+11116:
+  [pull_request] - [x] ruff check c7n/resources/budgets.py tests/test_budgets.py
+11117:
+  [pull_request] - Ruff, shell syntax, cassette privacy scans, and `git diff --check` passed
+11126:
+  [pull_request] $ ruff check c7n_azure/resources/storage.py tests_azure/tests_resources/test_storage.py
+11153:
+  [pull_request] - `uv run --group lint ruff check tools/c7n_gcp/c7n_gcp/filters/metrics.py tools/c7n_gcp/c7n_gcp/resources/resourcemanager.py tools/c7n_gcp/tests/test_resourcemanager.py`
+11178:
+  [pull_request] - Ruff passed for `c7n` and `tests`; `git diff --check` passed.
+11182:
+  [pull_request] - `pytest tests/test_secretsmanager.py` passes (15 tests), and `ruff check c7n tests` is clean.
+11186:
+  [pull_request] - `ruff check` clean on the changed files.
+11187:
+  [pull_request] - `ruff check` clean on the changed files.
+11198:
+  [pull_request] - `pytest -n auto tests`: 3397 passed, 23 skipped. ruff and black are clean.
+11215:
+  [pull_request] - `ruff check` is clean.
+11217:
+  [pull_request] `tests_azure/tests_resources/test_entraid_application.py` (16 tests): schema validation, missing `days` raising `PolicyValidationError`, resource type and permission mapping, paging, the 403 path, a f
+11219:
+  [pull_request] - Ruff on changed Python files, shell syntax, and `git diff --check`: passed.
+11221:
+  [pull_request] - `UV_PYTHON=3.12 make lint`: passed.
+11226:
+  [pull_request] - `ruff check` on the changed files: clean
+11229:
+  [pull_request] - Storage-related tests: 94 passed; Ruff passed.
+11239:
+  [pull_request] Tested with `pytest tests/test_ebs.py` (52 passed) and `ruff check`. The new unit test fails with the `KeyError` without the change. Not tested against a real ECS-managed volume.
+11242:
+  [pull_request] `pytest -n auto tests tools`, as `make test` runs it, collects cleanly; the full c7n_gcp suite passes, and ruff is clean.
+11243:
+  [pull_request] The existing send override tests in `test_azure_utils.py` now pass a request with a method and url, as real requests have, rather than an empty string. All 572 generated client configurations in the i
+11259:
+  [pull_request] - Ruff, Terraform formatting, and `git diff --check`: passed.
+11264:
+  [pull_request] **Test:** `test_describe_get_resources_in_batches_of_20` checks that 45 ARNs are queried as 20 + 20 + 5 and that all resources are returned, and that names still use the `Names` parameter. `ruff check
+11294:
+  [pull_request] - `ruff check c7n tests tools` and `black --check .` pass.
+11301:
+  [pull_request] **Test:** `test_copy_related_tag_resourcegroupstaggingapi_batches` checks 250 arns go out as 100 + 100 + 50 with every arn's tags in the result, and that an empty set makes no call. fails on main (`[2
+11317:
+  [pull_request] uv run ruff check c7n tests                                  # All checks passed
+cloud-custodian/cloud-custodian: 34 of 165 Validated statements name a gated rule; lines by part: {'pull_request': 34}

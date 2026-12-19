@@ -1,0 +1,512 @@
+{
+  "task_id": "tox-dev__tox-4319",
+  "repo": "tox-dev/tox",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [
+      {
+        "path": "src/tox/session/cmd/run/common.py",
+        "reason": "ForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "Expected: The parser must keep every value of the same flag with that flag.",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Values consumed by a '+' or '*' option",
+        "choices": [
+          "Every token after the flag counts as one of its values until the next token that looks like an option (starts with '-' and is longer than one character) or until '--'. This holds even when a value matches a subcommand name or alias, matching argparse's own greedy matching.",
+          "Treat every following token as a value of that flag until the next token that starts with '-'. This matches argparse's greedy behaviour, so `tox -f py legacy` selects factors py AND legacy."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Abbreviated long options (e.g. `--disc a legacy`)",
+        "choices": [
+          "Resolve unambiguous prefixes of long options the same way argparse does, so their extra values also stay with the flag.",
+          "Keep exact option-name matching, as today. Abbreviations are not expanded during command detection."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "'*' or '?' flag immediately followed by a command name",
+        "choices": [
+          "Keep the current behaviour: the command name is the subcommand and the flag gets no value. If the first token after a '*' flag is not a command, the flag takes tokens greedily as above."
+        ]
+      },
+      {
+        "topic": "Errors and messages",
+        "choices": [
+          "Add no new error or warning. Any leftover tokens still produce the existing 'unrecognized arguments' message with its '--' hint."
+        ]
+      },
+      {
+        "topic": "First value of a '+' flag that equals a command name (e.g. `tox -m run`)",
+        "choices": [
+          "Keep it as the flag's value, as today. Only a later token that comes after an option-like token can be taken as the subcommand."
+        ]
+      },
+      {
+        "topic": "Optional-value flags (nargs '?', e.g. legacy -p) followed by a command name",
+        "choices": [
+          "Keep the current behaviour: if the next token is a command name, it is the command, not the flag's value."
+        ]
+      },
+      {
+        "topic": "Options with a fixed integer nargs",
+        "choices": [
+          "Skip exactly that many following tokens as values before looking for a subcommand."
+        ]
+      },
+      {
+        "topic": "Repeated multi-value flags (`-f py -f legacy x`)",
+        "choices": [
+          "Handle each occurrence on its own, so each one keeps all of its values and the 'OR' meaning of repeated -f is unchanged."
+        ]
+      },
+      {
+        "topic": "Shell completion and preliminary option parsing",
+        "choices": [
+          "Use the same rule when tox pre-parses options and when it completes on the command line, so they agree with the real run."
+        ]
+      },
+      {
+        "topic": "Subcommand name written after a multi-value flag's values (e.g. `tox -f py run`)",
+        "choices": [
+          "Treat it as another value of the flag, not as the command. The default legacy command runs with that word as a factor. To pick a command, the user puts it first or after another option."
+        ]
+      },
+      {
+        "topic": "Value attached to the flag (`--discover=a`, `-fpy`)",
+        "choices": [
+          "Only the attached value belongs to the flag. A following command name is still taken as the subcommand, as argparse does."
+        ]
+      },
+      {
+        "topic": "Which options get multi-value handling",
+        "choices": [
+          "Every value-taking option known to the root and legacy parsers, including -f, -m, --discover and multi-value options added by plugins."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "Expected: The parser must keep every value of the same flag with that flag."
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/config/cli/test_parser_multi_value_flag_keeps_values.py": "from __future__ import annotations\n\nfrom tox.config.cli.parser import ToxParser\nfrom tox.session.cmd.legacy import tox_add_option as add_legacy\nfrom tox.session.cmd.run.parallel import tox_add_option as add_run_parallel\nfrom tox.session.cmd.run.sequential import tox_add_option as add_run\n\n\ndef make_parser() -> ToxParser:\n    parser = ToxParser.core()\n    add_legacy(parser)\n    add_run(parser)\n    add_run_parallel(parser)\n    parser.fix_defaults()\n    return parser\n\n\ndef parse(*args: str):\n    return make_parser().parse_known_args(list(args))\n\n\ndef test_factor_values_in_the_usual_order_stay_with_the_flag():\n    \"\"\"Factors given as -f legacy py are all kept with the -f flag and the default command is used.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    parsed, remainder = parse(\"-f\", \"legacy\", \"py\")\n    assert parsed.command == \"legacy\"\n    assert parsed.factors == [[\"legacy\", \"py\"]]\n    assert remainder == []\n\n\ndef test_explicit_command_first_keeps_all_factor_values():\n    \"\"\"With the command given first, every value after -f stays a factor even if it names a command.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    parsed, remainder = parse(\"run\", \"-f\", \"py\", \"legacy\")\n    assert parsed.command == \"run\"\n    assert parsed.factors == [[\"py\", \"legacy\"]]\n    assert remainder == []\n\n\ndef test_second_factor_value_named_legacy_stays_a_factor():\n    \"\"\"A second -f value that is the name of the legacy command stays a factor of that flag.\n\n    Checks the answer on: R1\n    \"\"\"\n    parsed, remainder = parse(\"-f\", \"py\", \"legacy\")\n    assert parsed.factors == [[\"py\", \"legacy\"]]\n    assert parsed.command == \"legacy\"\n    assert remainder == []\n\n\ndef test_second_factor_value_named_run_is_not_taken_as_the_command():\n    \"\"\"A second -f value that is the name of the run command stays a factor and does not select that command.\n\n    Checks the answer on: R1\n    \"\"\"\n    parsed, remainder = parse(\"-f\", \"py\", \"run\")\n    assert parsed.factors == [[\"py\", \"run\"]]\n    assert parsed.command == \"legacy\"\n    assert remainder == []\n\n\ndef test_third_factor_value_named_a_command_stays_a_factor():\n    \"\"\"A later -f value after several others that names a command alias stays a factor of the flag.\n\n    Checks the answer on: R1\n    \"\"\"\n    parsed, remainder = parse(\"-f\", \"py\", \"x\", \"p\")\n    assert parsed.factors == [[\"py\", \"x\", \"p\"]]\n    assert parsed.command == \"legacy\"\n    assert remainder == []\n\n\ndef test_second_label_value_named_a_command_stays_a_label():\n    \"\"\"A second -m value that names the run command stays a label of that flag.\n\n    Checks the answer on: R1\n    \"\"\"\n    parsed, remainder = parse(\"-m\", \"lint\", \"run\")\n    assert parsed.labels == [\"lint\", \"run\"]\n    assert parsed.command == \"legacy\"\n    assert remainder == []\n\n\ndef test_second_discover_value_named_a_command_stays_a_path():\n    \"\"\"A second --discover value that names the run-parallel command stays a path of that flag.\n\n    Checks the answer on: R1\n    \"\"\"\n    parsed, remainder = parse(\"--discover\", \"/usr/bin/python3\", \"run-parallel\")\n    assert parsed.discover == [\"/usr/bin/python3\", \"run-parallel\"]\n    assert parsed.command == \"legacy\"\n    assert remainder == []\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/config/cli/test_parser_multi_value_flag_keeps_values.py::test_factor_values_in_the_usual_order_stay_with_the_flag",
+      "behaviour": "Factors given as -f legacy py are all kept with the -f flag and the default command is used.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/cli/test_parser_multi_value_flag_keeps_values.py::test_explicit_command_first_keeps_all_factor_values",
+      "behaviour": "With the command given first, every value after -f stays a factor even if it names a command.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/cli/test_parser_multi_value_flag_keeps_values.py::test_second_factor_value_named_legacy_stays_a_factor",
+      "behaviour": "A second -f value that is the name of the legacy command stays a factor of that flag.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/cli/test_parser_multi_value_flag_keeps_values.py::test_second_factor_value_named_run_is_not_taken_as_the_command",
+      "behaviour": "A second -f value that is the name of the run command stays a factor and does not select that command.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/cli/test_parser_multi_value_flag_keeps_values.py::test_third_factor_value_named_a_command_stays_a_factor",
+      "behaviour": "A later -f value after several others that names a command alias stays a factor of the flag.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/cli/test_parser_multi_value_flag_keeps_values.py::test_second_label_value_named_a_command_stays_a_label",
+      "behaviour": "A second -m value that names the run command stays a label of that flag.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/cli/test_parser_multi_value_flag_keeps_values.py::test_second_discover_value_named_a_command_stays_a_path",
+      "behaviour": "A second --discover value that names the run-parallel command stays a path of that flag.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Passed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 14,
+    "unnoticed": 7,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ToxParser.parse_known_args",
+        "first_line": 467,
+        "last_line": 467,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ToxParser.parse_known_args",
+        "first_line": 468,
+        "last_line": 468,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ToxParser._find_command",
+        "first_line": 479,
+        "last_line": 479,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ToxParser._find_command",
+        "first_line": 480,
+        "last_line": 480,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ToxParser._find_command",
+        "first_line": 482,
+        "last_line": 489,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ToxParser._find_command",
+        "first_line": 490,
+        "last_line": 490,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ToxParser._find_command",
+        "first_line": 492,
+        "last_line": 492,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ToxParser._find_command",
+        "first_line": 493,
+        "last_line": 493,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ToxParser._find_command",
+        "first_line": 494,
+        "last_line": 494,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ToxParser._find_command",
+        "first_line": 495,
+        "last_line": 495,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ToxParser._find_command",
+        "first_line": 496,
+        "last_line": 496,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ToxParser._find_command",
+        "first_line": 497,
+        "last_line": 497,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ToxParser._find_command",
+        "first_line": 499,
+        "last_line": 501,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ToxParser._find_command",
+        "first_line": 503,
+        "last_line": 503,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ToxParser._find_command",
+        "first_line": 504,
+        "last_line": 504,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ToxParser._find_command",
+        "first_line": 505,
+        "last_line": 505,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ToxParser._find_command",
+        "first_line": 507,
+        "last_line": 507,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ToxParser._find_command",
+        "first_line": 507,
+        "last_line": 507,
+        "kind": "Negated",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ToxParser._find_command",
+        "first_line": 508,
+        "last_line": 508,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ToxParser._find_command",
+        "first_line": 509,
+        "last_line": 509,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ToxParser._find_command",
+        "first_line": 510,
+        "last_line": 510,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": [
+      "docs/changelog/4228.bugfix.rst"
+    ]
+  },
+  "spend": {
+    "calls": 8,
+    "usd": 0.8684959999999999,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 8,
+        "usd": 0.8684959999999999
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

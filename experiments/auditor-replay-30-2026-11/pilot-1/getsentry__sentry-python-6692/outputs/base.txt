@@ -1,0 +1,94 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0 -- /opt/venv/bin/python
+rootdir: /work
+configfile: pyproject.toml
+plugins: forked-1.6.0, cov-7.1.0, localserver-0.10.0, asyncio-1.4.0, anyio-4.14.1, timeout-2.4.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 6 items
+
+tests/test_set_user_drops_none_values.py::test_event_user_keeps_all_values_when_none_are_none PASSED
+tests/test_set_user_drops_none_values.py::test_event_user_drops_keys_whose_value_is_none FAILED
+tests/test_set_user_drops_none_values.py::test_event_user_has_no_values_when_all_values_are_none FAILED
+tests/test_set_user_drops_none_values.py::test_top_level_set_user_drops_none_values_from_event_user FAILED
+tests/test_set_user_drops_none_values.py::test_telemetry_gets_user_attributes_that_are_set PASSED
+tests/test_set_user_drops_none_values.py::test_telemetry_does_not_get_user_attributes_that_are_none FAILED
+
+=================================== FAILURES ===================================
+________________ test_event_user_drops_keys_whose_value_is_none ________________
+tests/test_set_user_drops_none_values.py:51: in test_event_user_drops_keys_whose_value_is_none
+    assert event["user"] == {"username": "bob"}
+E   AssertionError: assert {'email': None, 'username': 'bob', 'id': None} == {'username': 'bob'}
+E     
+E     Common items:
+E     {'username': 'bob'}
+E     Left contains 2 more items:
+E     {'email': None, 'id': None}
+E     
+E     Full diff:
+E       {
+E     +     'email': None,
+E           'username': 'bob',
+E     +     'id': None,
+E       }
+____________ test_event_user_has_no_values_when_all_values_are_none ____________
+tests/test_set_user_drops_none_values.py:62: in test_event_user_has_no_values_when_all_values_are_none
+    assert not event.get("user")
+E   AssertionError: assert not {'email': None, 'username': None}
+E    +  where {'email': None, 'username': None} = <built-in method get of dict object at 0xffde02cd7580>('user')
+E    +    where <built-in method get of dict object at 0xffde02cd7580> = {'contexts': {'trace': {'trace_id': 'f575a57c3b7643f180b424c8ff37c6e5', 'span_id': '8ce1283f4262a989', 'parent_span_id': None, 'dynamic_sampling_context': {}}}, 'user': {'email': None, 'username': None}, 'transaction_info': {}, 'breadcrumbs': {'values': []}}.get
+__________ test_top_level_set_user_drops_none_values_from_event_user ___________
+tests/test_set_user_drops_none_values.py:73: in test_top_level_set_user_drops_none_values_from_event_user
+    assert event["user"] == {"username": "alice"}
+E   AssertionError: assert {'email': None, 'username': 'alice'} == {'username': 'alice'}
+E     
+E     Common items:
+E     {'username': 'alice'}
+E     Left contains 1 more item:
+E     {'email': None}
+E     
+E     Full diff:
+E       {
+E     +     'email': None,
+E           'username': 'alice',
+E       }
+__________ test_telemetry_does_not_get_user_attributes_that_are_none ___________
+tests/test_set_user_drops_none_values.py:95: in test_telemetry_does_not_get_user_attributes_that_are_none
+    assert "user.email" not in attributes
+E   AssertionError: assert 'user.email' not in {'user.id': '42', 'user.name': None, 'user.email': None, 'user.ip_address': None}
+============================= slowest 5 durations ==============================
+0.27s call     tests/test_set_user_drops_none_values.py::test_telemetry_gets_user_attributes_that_are_set
+0.15s call     tests/test_set_user_drops_none_values.py::test_telemetry_does_not_get_user_attributes_that_are_none
+0.00s call     tests/test_set_user_drops_none_values.py::test_event_user_drops_keys_whose_value_is_none
+0.00s setup    tests/test_set_user_drops_none_values.py::test_event_user_keeps_all_values_when_none_are_none
+0.00s call     tests/test_set_user_drops_none_values.py::test_top_level_set_user_drops_none_values_from_event_user
+=========================== short test summary info ============================
+FAILED tests/test_set_user_drops_none_values.py::test_event_user_drops_keys_whose_value_is_none - AssertionError: assert {'email': None, 'username': 'bob', 'id': None} == {'username': 'bob'}
+  
+  Common items:
+  {'username': 'bob'}
+  Left contains 2 more items:
+  {'email': None, 'id': None}
+  
+  Full diff:
+    {
+  +     'email': None,
+        'username': 'bob',
+  +     'id': None,
+    }
+FAILED tests/test_set_user_drops_none_values.py::test_event_user_has_no_values_when_all_values_are_none - AssertionError: assert not {'email': None, 'username': None}
+ +  where {'email': None, 'username': None} = <built-in method get of dict object at 0xffde02cd7580>('user')
+ +    where <built-in method get of dict object at 0xffde02cd7580> = {'contexts': {'trace': {'trace_id': 'f575a57c3b7643f180b424c8ff37c6e5', 'span_id': '8ce1283f4262a989', 'parent_span_id': None, 'dynamic_sampling_context': {}}}, 'user': {'email': None, 'username': None}, 'transaction_info': {}, 'breadcrumbs': {'values': []}}.get
+FAILED tests/test_set_user_drops_none_values.py::test_top_level_set_user_drops_none_values_from_event_user - AssertionError: assert {'email': None, 'username': 'alice'} == {'username': 'alice'}
+  
+  Common items:
+  {'username': 'alice'}
+  Left contains 1 more item:
+  {'email': None}
+  
+  Full diff:
+    {
+  +     'email': None,
+        'username': 'alice',
+    }
+FAILED tests/test_set_user_drops_none_values.py::test_telemetry_does_not_get_user_attributes_that_are_none - AssertionError: assert 'user.email' not in {'user.id': '42', 'user.name': None, 'user.email': None, 'user.ip_address': None}
+========================= 4 failed, 2 passed in 0.54s ==========================

@@ -1,0 +1,12 @@
+diff -ruN a/src/tox/util/file_view.py b/src/tox/util/file_view.py
+--- a/src/tox/util/file_view.py	2026-12-03 02:40:58.852635332 +0000
++++ b/src/tox/util/file_view.py	2026-12-03 02:41:10.085084379 +0000
+@@ -88,7 +88,7 @@
+                     path=trust_root.joinpath(*parts[: index + 1]),
+                     mode=mode,
+                     # a fresh work dir is owner-only, which also hides group-writable environments left inside it
+-                    private_mode=mode & ~(0o077 if index == work_index else stat.S_IWGRP),
++                    private_mode=mode if index == work_index else mode & ~stat.S_IWGRP,
+                 )
+             )
+             directory = child

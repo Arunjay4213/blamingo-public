@@ -1,0 +1,302 @@
+{
+  "task_id": "tox-dev__tox-4333",
+  "ticket_source": "Issue",
+  "ticket_chars": 6829,
+  "auditable": "Yes",
+  "prepare": {
+    "state": "Done",
+    "detail": "",
+    "outside_documents": [],
+    "alternatives": [],
+    "files": [
+      "src/tox/config/cli/parser.py",
+      "src/tox/session/cmd/run/common.py",
+      "src/tox/config/cli/env_var.py",
+      "src/tox/config/cli/ini.py",
+      "src/tox/tox_env/python/virtual_env/package/cmd_builder.py",
+      "src/tox/config/cli/parse.py",
+      "src/tox/tox_env/python/runner.py",
+      "src/tox/tox_env/python/package.py"
+    ],
+    "files_not_in_the_repo": []
+  },
+  "notes": {
+    "writer_chars": 125545,
+    "reading_chars": 87754,
+    "files_left_out_for_size": []
+  },
+  "requirements": {
+    "state": "Done",
+    "detail": "",
+    "listed": [
+      {
+        "sentence": "Expected: The path used for package inspection must also be the path installed.",
+        "kind": "Requirement",
+        "name": "R1"
+      }
+    ]
+  },
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": 11
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": 12
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": 12
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": "",
+    "points": 12
+  },
+  "assumptions_given_no_test": [
+    {
+      "topic": "Alternate variable spelling TOXINSTALL_PKG",
+      "choice": "Normalize it the same way as TOX_INSTALL_PKG."
+    },
+    {
+      "topic": "Base directory for a relative TOX_INSTALL_PKG",
+      "choice": "Resolve it once, at option parsing, against the directory tox was started from, exactly as --installpkg does. The result is an absolute path used for both inspection and installation."
+    },
+    {
+      "topic": "Both the env var and --installpkg given",
+      "choice": "The command-line value wins, as it does today. The env var is still only a default."
+    },
+    {
+      "topic": "Commands without the --installpkg option (e.g. devenv, depends)",
+      "choice": "Do not validate or error on TOX_INSTALL_PKG for them. The variable is ignored as it is today."
+    },
+    {
+      "topic": "Empty TOX_INSTALL_PKG value",
+      "choice": "Treat it as unset: no external package is used and tox packages the project normally, with no error."
+    },
+    {
+      "topic": "Env var points to a path that does not exist",
+      "choice": "Fail with a usage error, '<path> does not exist', naming the env var as the source. Do not silently fall back to building the project."
+    },
+    {
+      "topic": "Error exit style",
+      "choice": "Report it as an argument error for --installpkg (exit code 2) and mention that the value came from the environment variable."
+    },
+    {
+      "topic": "Path shown in help, logs, the pip command and the result JSON",
+      "choice": "Show the absolute resolved path everywhere. The help default shows the absolute path with '-> from env var TOX_INSTALL_PKG'."
+    },
+    {
+      "topic": "Scope to other path options",
+      "choice": "Change only install_pkg. Other path defaults such as --workdir, --root and --conf keep their current behaviour."
+    },
+    {
+      "topic": "Symlinks in the path",
+      "choice": "Make the path absolute without resolving symlinks, the same as the CLI flag."
+    },
+    {
+      "topic": "file: URI in the env var",
+      "choice": "Accept it and convert it to an absolute local path, as --installpkg does."
+    },
+    {
+      "topic": "installpkg set in the user config file (config.ini)",
+      "choice": "Apply the same normalization: resolve relative values against the invocation directory, matching the CLI flag and the env var."
+    }
+  ],
+  "stand_in": {
+    "state": "NotTried",
+    "detail": "nothing to ask"
+  },
+  "questions": [],
+  "tests": {
+    "answers": 1,
+    "attempts": [
+      {
+        "attempt": "first",
+        "state": "Done",
+        "detail": "",
+        "checks": {
+          "claims": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "checks_something": {
+            "state": "Faults",
+            "reason": "",
+            "faults": [
+              {
+                "kind": "GuardDoesNotPass",
+                "subject": "tests/config/cli/test_install_pkg_env_var_relative_path.py::test_installpkg_flag_relative_path_is_resolved_against_current_directory",
+                "detail": "Failed"
+              }
+            ]
+          },
+          "steady": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names_from_the_top_of_the_workspace": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names": {
+            "root": "src",
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "files_without_a_guard": [],
+          "held": false,
+          "tests_that_name_no_sentence": []
+        }
+      },
+      {
+        "attempt": "rewrite",
+        "state": "Done",
+        "detail": "",
+        "checks": {
+          "claims": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "checks_something": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "steady": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names_from_the_top_of_the_workspace": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names": {
+            "root": "src",
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "files_without_a_guard": [],
+          "held": true,
+          "tests_that_name_no_sentence": []
+        }
+      }
+    ],
+    "files": {
+      "tests/config/cli/test_install_pkg_env_var_relative_path.py": "from __future__ import annotations\n\nimport os\nimport subprocess\nimport sys\nfrom pathlib import Path\n\nimport tox\n\nWHEEL = \"demo-1.0-py3-none-any.whl\"\n\nSCRIPT = (\n    \"import sys\\n\"\n    \"from tox.config.cli.parse import get_options\\n\"\n    \"options = get_options(*sys.argv[1:])\\n\"\n    \"print('INSTALL_PKG=' + str(options.parsed.install_pkg), flush=True)\\n\"\n)\n\n\ndef _setup(tmp_path: Path) -> tuple[Path, Path, Path]:\n    project = tmp_path / \"project\"\n    tests_dir = project / \"tests\"\n    tests_dir.mkdir(parents=True)\n    (project / \"tox.ini\").write_text(\"[testenv]\\ncommands = python -c pass\\n\", encoding=\"utf-8\")\n    project_dist = project / \"dist\"\n    project_dist.mkdir()\n    project_wheel = project_dist / WHEEL\n    project_wheel.write_bytes(b\"project wheel\")\n    planted_dist = tmp_path / \"dist\"\n    planted_dist.mkdir()\n    planted_wheel = planted_dist / WHEEL\n    planted_wheel.write_bytes(b\"planted wheel\")\n    return tests_dir, project_wheel, planted_wheel\n\n\ndef _parsed_install_pkg(cwd: Path, tmp_path: Path, args: list[str], extra_env: dict[str, str]) -> str:\n    env = {k: v for k, v in os.environ.items() if not k.upper().startswith(\"TOX\")}\n    env.pop(\"_ARGCOMPLETE\", None)\n    src_dir = str(Path(tox.__file__).resolve().parent.parent)\n    existing = env.get(\"PYTHONPATH\", \"\")\n    env[\"PYTHONPATH\"] = src_dir + (os.pathsep + existing if existing else \"\")\n    env[\"TOX_USER_CONFIG_FILE\"] = str(tmp_path / \"no-such-user-config.ini\")\n    env.update(extra_env)\n    result = subprocess.run(\n        [sys.executable, \"-c\", SCRIPT, *args],\n        cwd=str(cwd),\n        env=env,\n        capture_output=True,\n        text=True,\n        check=False,\n    )\n    assert result.returncode == 0, result.stdout + result.stderr\n    lines = [line for line in result.stdout.splitlines() if line.startswith(\"INSTALL_PKG=\")]\n    assert lines, result.stdout + result.stderr\n    return lines[-1][len(\"INSTALL_PKG=\") :]\n\n\ndef test_installpkg_flag_relative_path_is_resolved_against_current_directory(tmp_path: Path) -> None:\n    \"\"\"A relative --installpkg path is turned into an absolute path naming the file next to the current directory.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    tests_dir, project_wheel, planted_wheel = _setup(tmp_path)\n    value = _parsed_install_pkg(tests_dir, tmp_path, [\"run\", \"-e\", \"py\", \"--installpkg\", f\"../dist/{WHEEL}\"], {})\n    path = Path(value)\n    assert path.is_absolute()\n    assert path.resolve() == project_wheel.resolve()\n    assert path.resolve() != planted_wheel.resolve()\n\n\ndef test_install_pkg_env_var_relative_path_is_made_absolute_for_run(tmp_path: Path) -> None:\n    \"\"\"A relative TOX_INSTALL_PKG path is stored as an absolute path naming the file the current directory points to.\n\n    Checks the answer on: R1\n    \"\"\"\n    tests_dir, project_wheel, planted_wheel = _setup(tmp_path)\n    value = _parsed_install_pkg(tests_dir, tmp_path, [\"run\", \"-e\", \"py\"], {\"TOX_INSTALL_PKG\": f\"../dist/{WHEEL}\"})\n    path = Path(value)\n    assert path.is_absolute()\n    assert path.resolve() == project_wheel.resolve()\n    assert path.resolve() != planted_wheel.resolve()\n\n\ndef test_install_pkg_env_var_matches_installpkg_flag(tmp_path: Path) -> None:\n    \"\"\"TOX_INSTALL_PKG with a relative path yields the same absolute package path as the --installpkg flag.\n\n    Checks the answer on: R1\n    \"\"\"\n    tests_dir, _, _ = _setup(tmp_path)\n    flag_value = _parsed_install_pkg(\n        tests_dir, tmp_path, [\"run\", \"-e\", \"py\", \"--installpkg\", f\"../dist/{WHEEL}\"], {}\n    )\n    env_value = _parsed_install_pkg(\n        tests_dir, tmp_path, [\"run\", \"-e\", \"py\"], {\"TOX_INSTALL_PKG\": f\"../dist/{WHEEL}\"}\n    )\n    assert Path(env_value).is_absolute()\n    assert Path(env_value).resolve() == Path(flag_value).resolve()\n\n\ndef test_install_pkg_env_var_relative_path_is_made_absolute_for_legacy(tmp_path: Path) -> None:\n    \"\"\"A relative TOX_INSTALL_PKG path is also made absolute when tox runs its default legacy command.\n\n    Checks the answer on: R1\n    \"\"\"\n    tests_dir, project_wheel, _ = _setup(tmp_path)\n    value = _parsed_install_pkg(tests_dir, tmp_path, [\"-e\", \"py\"], {\"TOX_INSTALL_PKG\": f\"../dist/{WHEEL}\"})\n    path = Path(value)\n    assert path.is_absolute()\n    assert path.resolve() == project_wheel.resolve()\n"
+    },
+    "tests": [
+      {
+        "test": "tests/config/cli/test_install_pkg_env_var_relative_path.py::test_installpkg_flag_relative_path_is_resolved_against_current_directory",
+        "behaviour": "A relative --installpkg path is turned into an absolute path naming the file next to the current directory.",
+        "topic": "R1",
+        "role": "Guard",
+        "basis": "Stated",
+        "base": "Passed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/cli/test_install_pkg_env_var_relative_path.py::test_install_pkg_env_var_relative_path_is_made_absolute_for_run",
+        "behaviour": "A relative TOX_INSTALL_PKG path is stored as an absolute path naming the file the current directory points to.",
+        "topic": "R1",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/cli/test_install_pkg_env_var_relative_path.py::test_install_pkg_env_var_matches_installpkg_flag",
+        "behaviour": "TOX_INSTALL_PKG with a relative path yields the same absolute package path as the --installpkg flag.",
+        "topic": "R1",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/cli/test_install_pkg_env_var_relative_path.py::test_install_pkg_env_var_relative_path_is_made_absolute_for_legacy",
+        "behaviour": "A relative TOX_INSTALL_PKG path is also made absolute when tox runs its default legacy command.",
+        "topic": "R1",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      }
+    ]
+  },
+  "seal": "SealedAfterRewrite",
+  "runs": {
+    "base": {
+      "state": "Completed",
+      "detail": "stallpkg_flag _______________\n\ntmp_path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_install_pkg_env_var_match0')\n\n    def test_install_pkg_env_var_matches_installpkg_flag(tmp_path: Path) -> None:\n        \"\"\"TOX_INSTALL_PKG with a relative path yields the same absolute package path as the --installpkg flag.\n    \n        Checks the answer on: R1\n        \"\"\"\n        tests_dir, _, _ = _setup(tmp_path)\n        flag_value = _parsed_install_pkg(\n            tests_dir, tmp_path, [\"run\", \"-e\", \"py\", \"--installpkg\", f\"../dist/{WHEEL}\"], {}\n        )\n        env_value = _parsed_install_pkg(\n            tests_dir, tmp_path, [\"run\", \"-e\", \"py\"], {\"TOX_INSTALL_PKG\": f\"../dist/{WHEEL}\"}\n        )\n>       assert Path(env_value).is_absolute()\nE       AssertionError: assert False\nE        +  where False = is_absolute()\nE        +    where is_absolute = PosixPath('../dist/demo-1.0-py3-none-any.whl').is_absolute\nE        +      where PosixPath('../dist/demo-1.0-py3-none-any.whl') = Path('../dist/demo-1.0-py3-none-any.whl')\n\ntests/config/cli/test_install_pkg_env_var_relative_path.py:97: AssertionError\n______ test_install_pkg_env_var_relative_path_is_made_absolute_for_legacy ______\n\ntmp_path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_install_pkg_env_var_relat1')\n\n    def test_install_pkg_env_var_relative_path_is_made_absolute_for_legacy(tmp_path: Path) -> None:\n        \"\"\"A relative TOX_INSTALL_PKG path is also made absolute when tox runs its default legacy command.\n    \n        Checks the answer on: R1\n        \"\"\"\n        tests_dir, project_wheel, _ = _setup(tmp_path)\n        value = _parsed_install_pkg(tests_dir, tmp_path, [\"-e\", \"py\"], {\"TOX_INSTALL_PKG\": f\"../dist/{WHEEL}\"})\n        path = Path(value)\n>       assert path.is_absolute()\nE       AssertionError: assert False\nE        +  where False = is_absolute()\nE        +    where is_absolute = PosixPath('../dist/demo-1.0-py3-none-any.whl').is_absolute\n\ntests/config/cli/test_install_pkg_env_var_relative_path.py:109: AssertionError\n=========================== short test summary info ============================\nFAILED tests/config/cli/test_install_pkg_env_var_relative_path.py::test_install_pkg_env_var_relative_path_is_made_absolute_for_run\nFAILED tests/config/cli/test_install_pkg_env_var_relative_path.py::test_install_pkg_env_var_matches_installpkg_flag\nFAILED tests/config/cli/test_install_pkg_env_var_relative_path.py::test_install_pkg_env_var_relative_path_is_made_absolute_for_legacy\n3 failed, 1 passed in 3.23s\n"
+    },
+    "gold": {
+      "state": "Completed",
+      "detail": "....                                                                     [100%]\n4 passed in 3.20s\n"
+    }
+  },
+  "edits": {
+    "state": "Ran",
+    "verdict": "Passed",
+    "not_edited": [
+      "docs/changelog/4224.bugfix.rst",
+      "docs/reference/config.rst"
+    ],
+    "left_out": [],
+    "edits": [
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ArgumentParserWithEnvAndConfig.fix_default",
+        "first_line": 67,
+        "last_line": 67,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Function",
+        "scope": "ArgumentParserWithEnvAndConfig.fix_default",
+        "first_line": 68,
+        "last_line": 68,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/cli/parser.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.config.cli.parser",
+        "first_line": 639,
+        "last_line": 646,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/session/cmd/run/common.py",
+        "scope_kind": "Function",
+        "scope": "InstallPackageAction.normalize_default",
+        "first_line": 86,
+        "last_line": 86,
+        "kind": "Removed",
+        "state": "Noticed"
+      }
+    ]
+  },
+  "usd": 1.262924
+}

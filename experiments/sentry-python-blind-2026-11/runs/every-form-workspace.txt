@@ -1,0 +1,48 @@
+start 2026-11-19T14:07:05Z load 8.64 8.64 8.11
+workspace: /var/tmp/sentry226-ws8302
+sealed
+image blamingo-env/getsentry__sentry-python:324d66693778863c: Ready in 13.9s, 296 MB; 9 Blamingo images; docker disk use: Images 23.93GB, Containers 20.48kB, Local Volumes 0B, Build Cache 12.99GB
+image blamingo-lint/getsentry__sentry-python:c7bd02da0322a620: Ready in 65.3s, 848 MB; 8 Blamingo images; docker disk use: Images 19.77GB, Containers 20.48kB, Local Volumes 0B, Build Cache 6.195GB
+shell: /var/tmp/sentry226-ws8302.tools/bash
+run a line in the container: /var/tmp/sentry226-ws8302.tools/bash --line '<line>'
+=== ruff --version
+ruff 0.17.5
+=== python -m ruff --version
+ruff 0.17.5
+=== /opt/venv/bin/python -m ruff --version
+ruff 0.17.5
+=== uv run ruff --version
+ruff 0.17.5
+=== /opt/lint/bin/ruff --version
+ruff 0.17.5
+=== mypy --version
+mypy 2.4.1 (compiled: yes)
+=== python -m mypy --version
+mypy 2.4.1 (compiled: yes)
+=== /opt/venv/bin/python -m mypy --version
+mypy 2.4.1 (compiled: yes)
+=== uv run mypy --version
+mypy 2.4.1 (compiled: yes)
+=== uv run --group typing mypy --version
+mypy 2.4.1 (compiled: yes)
+=== /opt/lint/bin/mypy --version
+mypy 2.4.1 (compiled: yes)
+=== python -m ruff check tests sentry_sdk; echo exit=$?
+All checks passed!
+exit=0
+=== uv run ruff format --check tests sentry_sdk; echo exit=$?
+512 files already formatted
+exit=0
+=== python -m mypy sentry_sdk; echo exit=$?
+Success: no issues found in 203 source files
+exit=0
+=== uv run --group typing mypy sentry_sdk; echo exit=$?
+Success: no issues found in 203 source files
+exit=0
+=== python scripts/find_raise_from_none.py; echo exit=$?
+exit=0
+=== python -m pytest -q -p no:cacheprovider tests/test_basics.py 2>&1 | tail -1
+====================== 125 passed, 18 warnings in 11.31s =======================
+=== uv run pytest -q -p no:cacheprovider tests/test_basics.py 2>&1 | tail -1
+====================== 125 passed, 18 warnings in 11.19s =======================
+end 2026-11-19T14:10:08Z load 10.69 9.60 8.56

@@ -1,0 +1,58 @@
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4333/base/docs/changelog/4224.bugfix.rst /var/tmp/auditor-pilot/tox-dev__tox-4333/gold/docs/changelog/4224.bugfix.rst
+--- /var/tmp/auditor-pilot/tox-dev__tox-4333/base/docs/changelog/4224.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4333/gold/docs/changelog/4224.bugfix.rst	2026-11-23 19:21:12.297959020 +0000
+@@ -0,0 +1,2 @@
++A relative ``TOX_INSTALL_PKG`` or user configuration ``install_pkg`` path is now resolved against the invocation
++directory, as ``--installpkg`` already was, so tox inspects and installs from the same path.
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4333/base/docs/reference/config.rst /var/tmp/auditor-pilot/tox-dev__tox-4333/gold/docs/reference/config.rst
+--- /var/tmp/auditor-pilot/tox-dev__tox-4333/base/docs/reference/config.rst	2026-11-23 19:21:11.851948118 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4333/gold/docs/reference/config.rst	2026-11-23 19:21:12.297959020 +0000
+@@ -2437,6 +2437,9 @@
+ explicit ``--workdir`` flag takes precedence. ``TOX_OVERRIDE`` sets the ``--override`` option. For options accepting
+ more than one argument, use ``;`` to separate the values.
+ 
++Relative ``TOX_INSTALL_PKG`` and user configuration ``install_pkg`` defaults are resolved from the invocation directory,
++like an explicit ``--installpkg`` path.
++
+ All configuration inside the configuration file may be overwritten via the ``TOX_OVERRIDE``, note in this case the
+ configuration file and its access (section/table + key) are needed. Here we demonstrate with a ``tox.ini`` file:
+ 
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4333/base/src/tox/config/cli/parser.py /var/tmp/auditor-pilot/tox-dev__tox-4333/gold/src/tox/config/cli/parser.py
+--- /var/tmp/auditor-pilot/tox-dev__tox-4333/base/src/tox/config/cli/parser.py	2026-11-23 19:21:11.854345280 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4333/gold/src/tox/config/cli/parser.py	2026-11-23 19:21:12.298457273 +0000
+@@ -64,6 +64,8 @@
+                 outcome = self.file_config.get(key, of_type=of_type)
+             if outcome is not None:
+                 action.default, default_value = outcome
++                if action.default is not None and callable(normalize := getattr(action, "normalize_default", None)):
++                    action.default = normalize(action.default)
+                 _ACTION_DEFAULT_SOURCE[action] = default_value
+         if isinstance(action, argparse._SubParsersAction):  # ruff:ignore[private-member-access]
+             for values in action.choices.values():
+@@ -634,11 +636,11 @@
+     )
+ 
+ 
+-__all__ = (
++__all__ = [
+     "CORE",
+     "DEFAULT_VERBOSITY",
+     "ENV",
+     "HelpFormatter",
+     "Parsed",
+     "ToxParser",
+-)
++]
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4333/base/src/tox/session/cmd/run/common.py /var/tmp/auditor-pilot/tox-dev__tox-4333/gold/src/tox/session/cmd/run/common.py
+--- /var/tmp/auditor-pilot/tox-dev__tox-4333/base/src/tox/session/cmd/run/common.py	2026-11-23 19:21:11.857733190 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4333/gold/src/tox/session/cmd/run/common.py	2026-11-23 19:21:12.298457273 +0000
+@@ -82,6 +82,9 @@
+             path = Path(raw)
+         return path.absolute()
+ 
++    def normalize_default(self, value: Path) -> Path:
++        return self._resolve_path(value.as_posix())
++
+ 
+ def env_run_create_flags(
+     parser: ArgumentParser, mode: Literal["run", "run-parallel", "legacy", "devenv", "config", "depends", "exec"]

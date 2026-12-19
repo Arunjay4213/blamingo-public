@@ -1,0 +1,68 @@
+# stage.sh in its no-cost form on a scratch copy of sentry-python v3 (issue #282), 2026-11-19, no slot (no container):
+#   THREE_RUNS=<scratch>/runs bash stage.sh sentry <stage> <arms> <round> 0.50
+# A cap of $0.50 is below the agent config's $1.00 per attempt, so run-set starts nothing and ends StoppedByBudget
+# (exit 2). Each log is as stage.sh wrote it; in the two main logs the lines "not Graded in every arm", one per cell,
+# are left out after the first (23 and 69 of them). "Blamingo containers left" counts every Blamingo container on the
+# machine, those of other sessions' commands included; these commands started none.
+
+== pilot-ab-round1.log (stage.sh sentry pilot ab 1 0.50: exit 2)
+=== start 2026-11-19T20:07:23Z engine cba5436 load 17.91 18.51 14.89 free 103G
+model calls through provider Foundry, with the key of ~/.config/blamingo/foundry.env
+2026-11-19T20:07:24+00:00 base image python:3.14-slim@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f; host programs: docker client 29.9.2, server 29.9.2; git version 2.43.0; uv 0.13.9 (aarch64-unknown-linux-gnu); gh version 2.45.0 (2025-07-18 Ubuntu 2.45.0-1ubuntu0.3); Python 3.12.13
+2026-11-19T20:07:24+00:00 run-set three-pilot-a (variant none, shell ContainerShell, test command NotNamed, statement PullRequestWithInterface), three-pilot-b (variant sentry-write-tests, shell ContainerShell, test command NotNamed, statement PullRequestWithInterface): 6 tasks x 2 arms x 1 rounds, 0 already Graded, 12 to run; model claude-sonnet-5-5, effort medium, statement PullRequestWithInterface, Claude Code 2.1.326 at ~/.local/share/blamingo/claude/2.1.326/claude (sha256 98d56f6ffe53), auth ApiKey, provider Foundry, remote flags Off, jobs 2, cap $0.5, per attempt $1.0 / 30 turns / 2340s
+2026-11-19T20:07:24+00:00 StoppedByBudget: no new attempts start; 0 running attempts finish
+2026-11-19T20:07:25+00:00 run-set three-pilot-a, three-pilot-b: StoppedByBudget; 0 attempts finished, 12 not started; measured $0.0000; cap $0.5; Blamingo containers left: 5
+2026-11-19T20:07:25+00:00 cells Graded per arm: three-pilot-a 0/6, three-pilot-b 0/6; Graded in every arm: 0/6
+2026-11-19T20:07:25+00:00   not Graded in every arm: getsentry__sentry-python-7144 #1: three-pilot-a Missing, three-pilot-b Missing
+2026-11-19T20:07:25+00:00   not Graded in every arm: getsentry__sentry-python-7295 #1: three-pilot-a Missing, three-pilot-b Missing
+2026-11-19T20:07:25+00:00   not Graded in every arm: getsentry__sentry-python-7150 #1: three-pilot-a Missing, three-pilot-b Missing
+2026-11-19T20:07:25+00:00   not Graded in every arm: getsentry__sentry-python-7422 #1: three-pilot-a Missing, three-pilot-b Missing
+2026-11-19T20:07:25+00:00   not Graded in every arm: getsentry__sentry-python-7430 #1: three-pilot-a Missing, three-pilot-b Missing
+2026-11-19T20:07:25+00:00   not Graded in every arm: getsentry__sentry-python-7184 #1: three-pilot-a Missing, three-pilot-b Missing
+2026-11-19T20:07:25+00:00   Repeat the same command, with every arm, to run these cells again. compare counts the arms only on cells Graded in every arm.
+result: StoppedByBudget
+=== exit 2 2026-11-19T20:07:25Z load 17.91 18.51 14.89
+
+== pilot-c-round1.log (stage.sh sentry pilot c 1 0.50: exit 2)
+=== start 2026-11-19T20:07:25Z engine cba5436 load 17.91 18.51 14.89 free 103G
+model calls through provider Foundry, with the key of ~/.config/blamingo/foundry.env
+2026-11-19T20:07:26+00:00 base image python:3.14-slim@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f; host programs: docker client 29.9.2, server 29.9.2; git version 2.43.0; uv 0.13.9 (aarch64-unknown-linux-gnu); gh version 2.45.0 (2025-07-18 Ubuntu 2.45.0-1ubuntu0.3); Python 3.12.13
+2026-11-19T20:07:27+00:00 run-set three-pilot-c (variant none, shell ContainerShell, test command NotNamed, statement PullRequestWithInterface): 6 tasks x 1 arms x 1 rounds, 0 already Graded, 6 to run; model claude-opus-5-5, effort medium, statement PullRequestWithInterface, Claude Code 2.1.326 at ~/.local/share/blamingo/claude/2.1.326/claude (sha256 98d56f6ffe53), auth ApiKey, provider Foundry, remote flags Off, jobs 2, cap $0.5, per attempt $1.0 / 30 turns / 2340s
+2026-11-19T20:07:27+00:00 StoppedByBudget: no new attempts start; 0 running attempts finish
+2026-11-19T20:07:27+00:00 run-set three-pilot-c: StoppedByBudget; 0 attempts finished, 6 not started; measured $0.0000; cap $0.5; Blamingo containers left: 5
+2026-11-19T20:07:27+00:00 cells Graded per arm: three-pilot-c 0/6; Graded in every arm: 0/6
+2026-11-19T20:07:27+00:00   not Graded in every arm: getsentry__sentry-python-7144 #1: three-pilot-c Missing
+2026-11-19T20:07:27+00:00   not Graded in every arm: getsentry__sentry-python-7295 #1: three-pilot-c Missing
+2026-11-19T20:07:27+00:00   not Graded in every arm: getsentry__sentry-python-7150 #1: three-pilot-c Missing
+2026-11-19T20:07:27+00:00   not Graded in every arm: getsentry__sentry-python-7422 #1: three-pilot-c Missing
+2026-11-19T20:07:27+00:00   not Graded in every arm: getsentry__sentry-python-7430 #1: three-pilot-c Missing
+2026-11-19T20:07:27+00:00   not Graded in every arm: getsentry__sentry-python-7184 #1: three-pilot-c Missing
+2026-11-19T20:07:27+00:00   Repeat the same command, with every arm, to run these cells again. compare counts the arms only on cells Graded in every arm.
+result: StoppedByBudget
+=== exit 2 2026-11-19T20:07:27Z load 18.32 18.59 14.93
+
+== main-ab-round1.log (stage.sh sentry main ab 1 0.50: exit 2)
+=== start 2026-11-19T20:07:27Z engine cba5436 load 18.32 18.59 14.93 free 103G
+model calls through provider Foundry, with the key of ~/.config/blamingo/foundry.env
+2026-11-19T20:07:28+00:00 base image python:3.14-slim@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f; host programs: docker client 29.9.2, server 29.9.2; git version 2.43.0; uv 0.13.9 (aarch64-unknown-linux-gnu); gh version 2.45.0 (2025-07-18 Ubuntu 2.45.0-1ubuntu0.3); Python 3.12.13
+2026-11-19T20:07:29+00:00 run-set three-a (variant none, shell ContainerShell, test command NotNamed, statement PullRequestWithInterface), three-b (variant sentry-write-tests, shell ContainerShell, test command NotNamed, statement PullRequestWithInterface): 23 tasks x 2 arms x 1 rounds, 0 already Graded, 46 to run; model claude-sonnet-5-5, effort medium, statement PullRequestWithInterface, Claude Code 2.1.326 at ~/.local/share/blamingo/claude/2.1.326/claude (sha256 98d56f6ffe53), auth ApiKey, provider Foundry, remote flags Off, jobs 2, cap $0.5, per attempt $1.0 / 30 turns / 2340s
+2026-11-19T20:07:29+00:00 StoppedByBudget: no new attempts start; 0 running attempts finish
+2026-11-19T20:07:29+00:00 run-set three-a, three-b: StoppedByBudget; 0 attempts finished, 46 not started; measured $0.0000; cap $0.5; Blamingo containers left: 5
+2026-11-19T20:07:29+00:00 cells Graded per arm: three-a 0/23, three-b 0/23; Graded in every arm: 0/23
+2026-11-19T20:07:29+00:00   not Graded in every arm: getsentry__sentry-python-7144 #1: three-a Missing, three-b Missing
+2026-11-19T20:07:29+00:00   Repeat the same command, with every arm, to run these cells again. compare counts the arms only on cells Graded in every arm.
+result: StoppedByBudget
+=== exit 2 2026-11-19T20:07:29Z load 18.32 18.59 14.93
+
+== main-c-round3.log (stage.sh sentry main c 3 0.50: exit 2)
+=== start 2026-11-19T20:07:29Z engine cba5436 load 18.32 18.59 14.93 free 103G
+model calls through provider Foundry, with the key of ~/.config/blamingo/foundry.env
+2026-11-19T20:07:31+00:00 base image python:3.14-slim@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f; host programs: docker client 29.9.2, server 29.9.2; git version 2.43.0; uv 0.13.9 (aarch64-unknown-linux-gnu); gh version 2.45.0 (2025-07-18 Ubuntu 2.45.0-1ubuntu0.3); Python 3.12.13
+2026-11-19T20:07:31+00:00 run-set three-c (variant none, shell ContainerShell, test command NotNamed, statement PullRequestWithInterface): 23 tasks x 1 arms x 3 rounds, 0 already Graded, 69 to run; model claude-opus-5-5, effort medium, statement PullRequestWithInterface, Claude Code 2.1.326 at ~/.local/share/blamingo/claude/2.1.326/claude (sha256 98d56f6ffe53), auth ApiKey, provider Foundry, remote flags Off, jobs 2, cap $0.5, per attempt $1.0 / 30 turns / 2340s
+2026-11-19T20:07:31+00:00 StoppedByBudget: no new attempts start; 0 running attempts finish
+2026-11-19T20:07:31+00:00 run-set three-c: StoppedByBudget; 0 attempts finished, 69 not started; measured $0.0000; cap $0.5; Blamingo containers left: 6
+2026-11-19T20:07:32+00:00 cells Graded per arm: three-c 0/69; Graded in every arm: 0/69
+2026-11-19T20:07:32+00:00   not Graded in every arm: getsentry__sentry-python-7144 #1: three-c Missing
+2026-11-19T20:07:32+00:00   Repeat the same command, with every arm, to run these cells again. compare counts the arms only on cells Graded in every arm.
+result: StoppedByBudget
+=== exit 2 2026-11-19T20:07:32Z load 18.05 18.53 14.94

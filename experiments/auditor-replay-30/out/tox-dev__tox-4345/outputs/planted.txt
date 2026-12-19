@@ -1,0 +1,30 @@
+.FF..                                                                    [100%]
+=================================== FAILURES ===================================
+___ test_rejection_happens_before_any_lock_or_environment_is_written_outside ___
+tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_link.py:62: in test_rejection_happens_before_any_lock_or_environment_is_written_outside
+    assert list(victim.iterdir()) == []
+E   AssertionError: assert [PosixPath('/tmp/pytest-of-unknown/pytest-0/test_rejection_happens_before_0/victim/5523a46615266b0c.lock')] == []
+E     
+E     Left contains one more item: PosixPath('/tmp/pytest-of-unknown/pytest-0/test_rejection_happens_before_0/victim/5523a46615266b0c.lock')
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     PosixPath('/tmp/pytest-of-unknown/pytest-0/test_rejection_happens_before_0/victim/5523a46615266b0c.lock'),
+E     + ]
+_____________ test_link_to_sibling_sharing_name_prefix_is_rejected _____________
+tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_link.py:80: in test_link_to_sibling_sharing_name_prefix_is_rejected
+    assert list(sibling.iterdir()) == []
+E   AssertionError: assert [PosixPath('/tmp/pytest-of-unknown/pytest-0/test_link_to_sibling_sharing_n0/work-other/5523a46615266b0c.lock')] == []
+E     
+E     Left contains one more item: PosixPath('/tmp/pytest-of-unknown/pytest-0/test_link_to_sibling_sharing_n0/work-other/5523a46615266b0c.lock')
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     PosixPath('/tmp/pytest-of-unknown/pytest-0/test_link_to_sibling_sharing_n0/work-other/5523a46615266b0c.lock'),
+E     + ]
+=========================== short test summary info ============================
+FAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_link.py::test_rejection_happens_before_any_lock_or_environment_is_written_outside
+FAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_link.py::test_link_to_sibling_sharing_name_prefix_is_rejected
+2 failed, 3 passed in 0.35s

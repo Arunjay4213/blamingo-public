@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0 -- /opt/venv/bin/python
+rootdir: /work
+configfile: pyproject.toml
+plugins: cov-7.1.0, localserver-0.10.0, anyio-4.15.1, forked-1.7.5, asyncio-1.4.0, timeout-2.4.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 10 items
+
+tests/test_crons_checkin_return_value.py::test_capture_event_without_active_client_returns_none PASSED
+tests/test_crons_checkin_return_value.py::test_checkin_without_active_client_returns_none FAILED
+tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_without_active_client_returns_none FAILED
+tests/test_crons_checkin_return_value.py::test_sent_checkin_returns_the_id_it_was_sent_with PASSED
+tests/test_crons_checkin_return_value.py::test_sent_checkin_with_passed_id_returns_that_id PASSED
+tests/test_crons_checkin_return_value.py::test_checkin_dropped_by_before_send_returns_none FAILED
+tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_dropped_by_before_send_returns_none FAILED
+tests/test_crons_checkin_return_value.py::test_checkin_without_id_is_sent_with_a_generated_id PASSED
+tests/test_crons_checkin_return_value.py::test_monitor_still_sends_closing_checkin_when_opening_was_dropped PASSED
+tests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped FAILED
+
+=================================== FAILURES ===================================
+_______________ test_checkin_without_active_client_returns_none ________________
+tests/test_crons_checkin_return_value.py:50: in test_checkin_without_active_client_returns_none
+    assert capture_checkin(monitor_slug="nightly", status="in_progress") is None
+E   AssertionError: assert '08c0122b8cae4172a4c502f3ca641635' is None
+E    +  where '08c0122b8cae4172a4c502f3ca641635' = capture_checkin(monitor_slug='nightly', status='in_progress')
+________ test_checkin_with_passed_id_without_active_client_returns_none ________
+tests/test_crons_checkin_return_value.py:64: in test_checkin_with_passed_id_without_active_client_returns_none
+    assert result is None
+E   AssertionError: assert '19fe1f76b846410381dd7937594d1ceb' is None
+_______________ test_checkin_dropped_by_before_send_returns_none _______________
+tests/test_crons_checkin_return_value.py:116: in test_checkin_dropped_by_before_send_returns_none
+    assert result is None
+E   AssertionError: assert 'a80bf954fbde462da6c7e155879f8663' is None
+_______ test_checkin_with_passed_id_dropped_by_before_send_returns_none ________
+tests/test_crons_checkin_return_value.py:134: in test_checkin_with_passed_id_dropped_by_before_send_returns_none
+    assert result is None
+E   AssertionError: assert '396229524fde41ce9cf4755cae73da0c' is None
+_____ test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped ______
+tests/test_crons_checkin_return_value.py:204: in test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped
+    assert closing_id != dropped_ids[0]
+E   AssertionError: assert '9e89dd2c85c04fb18b3d3baca5b05731' != '9e89dd2c85c04fb18b3d3baca5b05731'
+============================= slowest 5 durations ==============================
+0.23s call     tests/test_crons_checkin_return_value.py::test_sent_checkin_returns_the_id_it_was_sent_with
+0.17s call     tests/test_crons_checkin_return_value.py::test_sent_checkin_with_passed_id_returns_that_id
+0.16s call     tests/test_crons_checkin_return_value.py::test_monitor_still_sends_closing_checkin_when_opening_was_dropped
+0.16s call     tests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped
+0.16s call     tests/test_crons_checkin_return_value.py::test_checkin_dropped_by_before_send_returns_none
+=========================== short test summary info ============================
+FAILED tests/test_crons_checkin_return_value.py::test_checkin_without_active_client_returns_none - AssertionError: assert '08c0122b8cae4172a4c502f3ca641635' is None
+ +  where '08c0122b8cae4172a4c502f3ca641635' = capture_checkin(monitor_slug='nightly', status='in_progress')
+FAILED tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_without_active_client_returns_none - AssertionError: assert '19fe1f76b846410381dd7937594d1ceb' is None
+FAILED tests/test_crons_checkin_return_value.py::test_checkin_dropped_by_before_send_returns_none - AssertionError: assert 'a80bf954fbde462da6c7e155879f8663' is None
+FAILED tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_dropped_by_before_send_returns_none - AssertionError: assert '396229524fde41ce9cf4755cae73da0c' is None
+FAILED tests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped - AssertionError: assert '9e89dd2c85c04fb18b3d3baca5b05731' != '9e89dd2c85c04fb18b3d3baca5b05731'
+========================= 5 failed, 5 passed in 1.39s ==========================

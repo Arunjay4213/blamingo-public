@@ -1,0 +1,73 @@
+job_id	task	stage	replies	detail	server_seconds	run_seconds	queued_seconds	auditor_seconds	image_seconds	lean_seconds	other_runner_seconds	server_steps
+5	t20261203-1	start	fixture	start ReadyForAnswers	34.0	28.0	4.0	2.0	0	0	14.0	{"Dispatch": 1.0, "WaitForRun": 31.0, "ReadResult": 1.0}
+6	t20261203-1	seal	fixture	seal Sealed	33.0	29.0	5.0	12.0	0	0	8.0	{"Dispatch": 1.0, "WaitForRun": 31.0, "ReadResult": 0.0}
+8	t20261203-1	judge	fixture	judge Failed	45.0	37.0	5.0	13.0	0	0	13.0	{"Dispatch": 2.0, "WaitForRun": 41.0, "ReadResult": 0.0, "PostSealedCheck": 2.0}
+9	t20261203-1	judge	fixture	judge Passed	44.0	37.0	4.0	19.0	0	0	9.0	{"Dispatch": 1.0, "WaitForRun": 42.0, "ReadResult": 0.0, "PostSealedCheck": 1.0}
+10	t20261203-1	judge	fixture	judge Failed	35.0	32.0	5.0	12.0	0	0	9.0	{"Dispatch": 1.0, "WaitForRun": 32.0, "ReadResult": 0.0, "PostSealedCheck": 2.0}
+11	t20261203-1	judge	fixture	judge Failed	45.0	35.0	5.0	13.0	0	0	11.0	{"Dispatch": 2.0, "WaitForRun": 41.0, "ReadResult": 0.0, "PostSealedCheck": 2.0}
+12	t20261203-1	judge	fixture	judge Passed	55.0	43.0	4.0	19.0	0	0	12.0	{"Dispatch": 1.0, "WaitForRun": 52.0, "ReadResult": 0.0, "PostSealedCheck": 2.0}
+16	t20261203-2	start	model	start ReadyForAnswers	74.0	64.0	5.0	35.0	0	0	17.0	{"Dispatch": 1.0, "WaitForRun": 73.0, "ReadResult": 0.0}
+17	t20261203-2	seal	model	seal Sealed	74.0	66.0	5.0	44.0	0	0	11.0	{"Dispatch": 1.0, "WaitForRun": 73.0, "ReadResult": 0.0}
+18	t20261203-2	judge	model	judge Passed	211.0	207.0	5.0	159.0	0	25.0	11.0	{"Dispatch": 2.0, "WaitForRun": 207.0, "ReadResult": 0.0, "PostSealedCheck": 2.0}
+67	t20261207-1	start	fixture	step ReadResult failed	23.0	16.0	4.0	0	0	0	7.0	{"Dispatch": 2.0, "WaitForRun": 21.0, "ReadResult": 0.0}
+72	t20261207-2	start	fixture	start ReadyForAnswers	54.0	46.0	4.0	3.0	12.0	0	19.0	{"Dispatch": 1.0, "WaitForRun": 52.0, "ReadResult": 0.0}
+73	t20261207-2	seal	fixture	seal Sealed	43.0	34.0	6.0	5.0	9.0	0	9.0	{"Dispatch": 1.0, "WaitForRun": 42.0, "ReadResult": 0.0}
+74	t20261207-2	judge	fixture	judge Failed	46.0	34.0	4.0	5.0	9.0	0	11.0	{"Dispatch": 1.0, "WaitForRun": 42.0, "ReadResult": 0.0, "PostSealedCheck": 2.0}
+75	t20261207-2	judge	fixture	judge Passed	56.0	45.0	5.0	10.0	6.0	0	16.0	{"Dispatch": 2.0, "WaitForRun": 52.0, "ReadResult": 0.0, "PostSealedCheck": 2.0}
+76	t20261207-2	judge	fixture	judge Failed	35.0	29.0	3.0	5.0	6.0	0	10.0	{"Dispatch": 1.0, "WaitForRun": 32.0, "ReadResult": 0.0, "PostSealedCheck": 2.0}
+78	t20261207-3	start	fixture	start ReadyForAnswers	33.0	27.0	3.0	3.0	6.0	0	9.0	{"Dispatch": 1.0, "WaitForRun": 32.0, "ReadResult": 0.0}
+79	t20261207-3	seal	fixture	seal Sealed	43.0	35.0	3.0	7.0	10.0	0	9.0	{"Dispatch": 1.0, "WaitForRun": 42.0, "ReadResult": 0.0}
+80	t20261207-3	judge	fixture	judge Failed	45.0	38.0	3.0	6.0	6.0	0	16.0	{"Dispatch": 1.0, "WaitForRun": 42.0, "ReadResult": 1.0, "PostSealedCheck": 1.0}
+81	t20261207-3	judge	fixture	judge Passed	46.0	38.0	4.0	8.0	9.0	0	11.0	{"Dispatch": 1.0, "WaitForRun": 42.0, "ReadResult": 0.0, "PostSealedCheck": 2.0}
+82	t20261207-3	judge	fixture	judge Failed	46.0	35.0	6.0	6.0	6.0	0	11.0	{"Dispatch": 2.0, "WaitForRun": 42.0, "ReadResult": 0.0, "PostSealedCheck": 2.0}
+83	t20261207-3	judge	fixture	judge Failed	46.0	32.0	4.0	3.0	10.0	0	9.0	{"Dispatch": 1.0, "WaitForRun": 42.0, "ReadResult": 0.0, "PostSealedCheck": 2.0}
+84	t20261207-3	judge	fixture	judge Passed	56.0	45.0	5.0	10.0	6.0	0	17.0	{"Dispatch": 2.0, "WaitForRun": 53.0, "ReadResult": 0.0, "PostSealedCheck": 1.0}
+86	t20261207-4	start	model	start ReadyForAnswers	127.0	118.0	6.0	69.0	18.0	0	18.0	{"Dispatch": 2.0, "WaitForRun": 124.0, "ReadResult": 1.0}
+89	t20261207-5	start	fixture	start ReadyForAnswers	44.0	42.0	5.0	3.0	9.0	0	17.0	{"Dispatch": 2.0, "WaitForRun": 42.0, "ReadResult": 0.0}
+90	t20261207-6	start	fixture	start ReadyForAnswers	44.0	38.0	4.0	3.0	10.0	0	14.0	{"Dispatch": 2.0, "WaitForRun": 42.0, "ReadResult": 0.0}
+91	t20261207-6	seal	fixture	seal StepFailed	44.0	31.0	3.0	3.0	10.0	0	10.0	{"Dispatch": 2.0, "WaitForRun": 42.0, "ReadResult": 0.0}
+92	t20261207-7	start	fixture	start ReadyForAnswers	33.0	28.0	3.0	4.0	6.0	0	9.0	{"Dispatch": 1.0, "WaitForRun": 32.0, "ReadResult": 0.0}
+93	t20261207-7	seal	fixture	seal Sealed	54.0	45.0	3.0	8.0	14.0	0	13.0	{"Dispatch": 1.0, "WaitForRun": 52.0, "ReadResult": 0.0}
+96	t20261207-8	start	model	start ReadyForAnswers	117.0	107.0	4.0	69.0	15.0	0	14.0	{"Dispatch": 2.0, "WaitForRun": 115.0, "ReadResult": 0.0}
+97	t20261207-8	seal	model	seal Refused	325.0	317.0	5.0	281.0	6.0	0	18.0	{"Dispatch": 2.0, "WaitForRun": 322.0, "ReadResult": 1.0}
+102	t20261207-9	start	model	start ReadyForAnswers	107.0	101.0	3.0	71.0	9.0	0	12.0	{"Dispatch": 1.0, "WaitForRun": 105.0, "ReadResult": 0.0}
+103	t20261207-9	seal	model	seal Sealed	355.0	348.0	3.0	320.0	9.0	0	11.0	{"Dispatch": 1.0, "WaitForRun": 353.0, "ReadResult": 0.0}
+106	t20261207-9	judge	model	step ReadResult failed	3633.0	3628.0	7.0	3590.0	9.0	0	15.0	{"Dispatch": 2.0, "WaitForRun": 3631.0, "ReadResult": 0.0}
+112	t20261207-9	judge	model	step ReadResult failed	3631.0	3624.0	4.0	3583.0	8.0	0	23.0	{"Dispatch": 3.0, "WaitForRun": 3627.0, "ReadResult": 0.0}
+122	t20261208-1	start	fixture	start ReadyForAnswers	34.0	31.0	3.0	3.0	10.0	0	9.0	{"Dispatch": 2.0, "WaitForRun": 31.0, "ReadResult": 1.0}
+124	t20261208-1	seal	fixture	seal Sealed	44.0	34.0	3.0	7.0	10.0	0	10.0	{"Dispatch": 1.0, "WaitForRun": 42.0, "ReadResult": 0.0}
+125	t20261208-1	judge	fixture	judge Failed	46.0	34.0	3.0	5.0	10.0	0	10.0	{"Dispatch": 1.0, "WaitForRun": 42.0, "ReadResult": 0.0, "PostSealedCheck": 2.0}
+126	t20261208-1	judge	fixture	judge Passed	56.0	44.0	4.0	10.0	6.0	0	16.0	{"Dispatch": 1.0, "WaitForRun": 54.0, "ReadResult": 0.0, "PostSealedCheck": 1.0}
+127	t20261208-1	judge	fixture	judge Failed	35.0	28.0	3.0	7.0	2.0	0	12.0	{"Dispatch": 1.0, "WaitForRun": 32.0, "ReadResult": 0.0, "PostSealedCheck": 1.0}
+128	t20261208-2	start	fixture	start ReadyForAnswers	44.0	39.0	4.0	3.0	12.0	0	13.0	{"Dispatch": 2.0, "WaitForRun": 42.0, "ReadResult": 0.0}
+129	t20261208-2	seal	fixture	seal Sealed	44.0	35.0	3.0	5.0	10.0	0	11.0	{"Dispatch": 1.0, "WaitForRun": 42.0, "ReadResult": 0.0}
+130	t20261208-2	judge	fixture	judge Failed	35.0	31.0	3.0	5.0	11.0	0	8.0	{"Dispatch": 1.0, "WaitForRun": 32.0, "ReadResult": 1.0, "PostSealedCheck": 1.0}
+131	t20261208-2	judge	fixture	judge Passed	46.0	40.0	3.0	9.0	11.0	0	11.0	{"Dispatch": 2.0, "WaitForRun": 42.0, "ReadResult": 1.0, "PostSealedCheck": 1.0}
+132	t20261208-2	judge	fixture	judge Failed	46.0	35.0	4.0	5.0	10.0	0	12.0	{"Dispatch": 1.0, "WaitForRun": 42.0, "ReadResult": 0.0, "PostSealedCheck": 1.0}
+133	t20261208-1	judge	fixture	judge Failed	35.0	31.0	3.0	5.0	10.0	0	9.0	{"Dispatch": 1.0, "WaitForRun": 33.0, "ReadResult": 0.0, "PostSealedCheck": 1.0}
+134	t20261208-1	judge	fixture	judge Passed	46.0	34.0	3.0	11.0	7.0	0	9.0	{"Dispatch": 1.0, "WaitForRun": 44.0, "ReadResult": 0.0, "PostSealedCheck": 1.0}
+
+medians of runs that read a result (state Succeeded), by stage and replies:
+judge fixture n=21 {"server_seconds": 46.0, "run_seconds": 35.0, "queued_seconds": 4.0, "auditor_seconds": 8.0, "image_seconds": 6.0, "lean_seconds": 0, "other_runner_seconds": 11.0, "server_minus_run": 10.0}
+judge model n=1 {"server_seconds": 211.0, "run_seconds": 207.0, "queued_seconds": 5.0, "auditor_seconds": 159.0, "image_seconds": 0, "lean_seconds": 25.0, "other_runner_seconds": 11.0, "server_minus_run": 4.0}
+seal fixture n=7 {"server_seconds": 44.0, "run_seconds": 34.0, "queued_seconds": 3.0, "auditor_seconds": 7.0, "image_seconds": 10.0, "lean_seconds": 0, "other_runner_seconds": 10.0, "server_minus_run": 9.0}
+seal model n=3 {"server_seconds": 325.0, "run_seconds": 317.0, "queued_seconds": 5.0, "auditor_seconds": 281.0, "image_seconds": 6.0, "lean_seconds": 0, "other_runner_seconds": 11.0, "server_minus_run": 8.0}
+start fixture n=8 {"server_seconds": 39.0, "run_seconds": 34.5, "queued_seconds": 4.0, "auditor_seconds": 3.0, "image_seconds": 9.5, "lean_seconds": 0.0, "other_runner_seconds": 13.5, "server_minus_run": 5.5}
+start model n=4 {"server_seconds": 112.0, "run_seconds": 104.0, "queued_seconds": 4.5, "auditor_seconds": 69.0, "image_seconds": 12.0, "lean_seconds": 0.0, "other_runner_seconds": 15.5, "server_minus_run": 9.5}
+
+runner time per task, every vault run (GitHub rounds each job up to the minute):
+t20261203-1 {"runs": 7, "run_seconds": 241.0, "job_minutes_rounded_up": 7}
+t20261203-2 {"runs": 3, "run_seconds": 337.0, "job_minutes_rounded_up": 6}
+t20261207-1 {"runs": 1, "run_seconds": 16.0, "job_minutes_rounded_up": 1}
+t20261207-2 {"runs": 5, "run_seconds": 188.0, "job_minutes_rounded_up": 5}
+t20261207-3 {"runs": 7, "run_seconds": 250.0, "job_minutes_rounded_up": 7}
+t20261207-4 {"runs": 1, "run_seconds": 118.0, "job_minutes_rounded_up": 2}
+t20261207-5 {"runs": 1, "run_seconds": 42.0, "job_minutes_rounded_up": 1}
+t20261207-6 {"runs": 2, "run_seconds": 69.0, "job_minutes_rounded_up": 2}
+t20261207-7 {"runs": 2, "run_seconds": 73.0, "job_minutes_rounded_up": 2}
+t20261207-8 {"runs": 2, "run_seconds": 424.0, "job_minutes_rounded_up": 8}
+t20261207-9 {"runs": 5, "run_seconds": 8616.0, "job_minutes_rounded_up": 146}
+t20261208-1 {"runs": 7, "run_seconds": 236.0, "job_minutes_rounded_up": 7}
+t20261208-2 {"runs": 5, "run_seconds": 180.0, "job_minutes_rounded_up": 5}
+t20261208-3 {"runs": 7, "run_seconds": 256.0, "job_minutes_rounded_up": 7}
+t20261208-4 {"runs": 5, "run_seconds": 168.0, "job_minutes_rounded_up": 5}

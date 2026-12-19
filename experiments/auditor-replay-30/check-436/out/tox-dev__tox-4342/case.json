@@ -1,0 +1,1497 @@
+{
+  "task_id": "tox-dev__tox-4342",
+  "repo": "tox-dev/tox",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [
+      {
+        "path": "src/tox/config/set_env.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/tox/config/loader/toml/_replace.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/tox/config/sets.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/tox/config/loader/ini/__init__.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/tox/tox_env/python/pip/pip_install.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/tox/pytest.py",
+        "reason": "ForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "NotTried",
+        "detail": "No question was asked."
+      },
+      {
+        "step": "RequirementChanges",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "At `7ca0638f`, this test failed with `assert ['a==magic'] == ['a==${DEPLOY_TOKEN}']`; the literal argument is expected.",
+        "kind": "Requirement",
+        "case_named": "ACase",
+        "case": "[env_run_base] package = \"skip\" set_env = { MIRROR = \"{env:DEMO}\" } deps = [\"{env:MIRROR}\"]"
+      }
+    ],
+    "questions": [],
+    "assumptions": [
+      {
+        "topic": "Config-authored ${NAME} in set_env",
+        "choices": [
+          "${NAME} written directly in the tox configuration, whether in a set_env value or in an {env:X:default} fallback, is still expanded by pip from the process environment. Only host-supplied text is protected."
+        ]
+      },
+      {
+        "topic": "Default value in {env:NAME:default}",
+        "choices": [
+          "When the host variable is missing and the authored default is used, the default counts as configuration text, so a `${NAME}` inside it is expanded as before."
+        ]
+      },
+      {
+        "topic": "Host text reaching deps through set_env",
+        "choices": [
+          "The ${NAME} text from a host variable that reaches inline deps through a set_env lookup is passed to pip literally, the same as a direct {env:NAME} entry. In the ticket's example pip receives a==${DEPLOY_TOKEN}."
+        ]
+      },
+      {
+        "topic": "INI configuration",
+        "choices": [
+          "tox.ini deps and constraints that use setenv behave the same as tox.toml. Host ${NAME} text stays literal."
+        ]
+      },
+      {
+        "topic": "Inline constraints",
+        "choices": [
+          "Inline constraints get the same protection, so host ${NAME} text routed through set_env reaches pip unexpanded."
+        ]
+      },
+      {
+        "topic": "Mixed config and host text in one set_env value",
+        "choices": [
+          "Only the host-originated part is protected. A config-authored ${NAME} in the same value is still expanded."
+        ]
+      },
+      {
+        "topic": "Multi-hop chains",
+        "choices": [
+          "Host text stays literal at any depth, for example set_env A refers to set_env B, which refers to a host variable."
+        ]
+      },
+      {
+        "topic": "Option-change validation",
+        "choices": [
+          "Protected host text still goes through the existing check, which errors with 'a requirement substitution cannot change pip options' if the text would add or alter pip options."
+        ]
+      },
+      {
+        "topic": "Other settings",
+        "choices": [
+          "Set_env values exported to the process and commands are unchanged. The fix only affects how deps and constraints arguments are built."
+        ]
+      },
+      {
+        "topic": "Referenced requirement files",
+        "choices": [
+          "The contents of -r and -c files named in deps still have their ${NAME} expanded by pip as before. Protection applies only to the inline argument text."
+        ]
+      },
+      {
+        "topic": "Secret redaction for literal host text",
+        "choices": [
+          "Because the literal `${DEPLOY_TOKEN}` is not expanded, the token value is never recorded or shown, and the output shows the literal text."
+        ]
+      },
+      {
+        "topic": "Tokens inside the host value",
+        "choices": [
+          "A host value that holds its own {env:OTHER} token still expands. Any ${NAME} text coming from either host variable is kept literal."
+        ]
+      },
+      {
+        "topic": "Values loaded from a set_env dotenv file",
+        "choices": [
+          "Values read from a `file|` env file count as configuration text, not host text, so `${NAME}` in them is expanded as before."
+        ]
+      },
+      {
+        "topic": "tox c display",
+        "choices": [
+          "tox c keeps showing the literal ${DEPLOY_TOKEN} text, which now matches what pip receives."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "At `7ca0638f`, this test failed with `assert ['a==magic'] == ['a==${DEPLOY_TOKEN}']`; the literal argument is expected."
+      }
+    ],
+    "requirement_changes": [
+      {
+        "sentence": "At `7ca0638f`, this test failed with `assert ['a==magic'] == ['a==${DEPLOY_TOKEN}']`; the literal argument is expected.",
+        "fate": "Unchanged",
+        "quote": "",
+        "quote_from": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/tox_env/python/pip/test_set_env_host_text_deps.py": "from __future__ import annotations\n\nimport os\nfrom contextlib import contextmanager\nfrom typing import TYPE_CHECKING\n\nif TYPE_CHECKING:\n    from collections.abc import Iterator\n\n    from tox.pytest import ToxProjectCreator\n\n\nSET_ENV_TOML = \"\"\"\n[env_run_base]\npackage = \"skip\"\nset_env = { MIRROR = \"{env:DEMO}\" }\ndeps = [\"{env:MIRROR}\"]\n\"\"\"\n\nDIRECT_TOML = \"\"\"\n[env_run_base]\npackage = \"skip\"\ndeps = [\"{env:DEMO}\"]\n\"\"\"\n\n\n@contextmanager\ndef host_variables(**values: str) -> Iterator[None]:\n    previous = {key: os.environ.get(key) for key in values}\n    os.environ.update(values)\n    try:\n        yield\n    finally:\n        for key, value in previous.items():\n            if value is None:\n                os.environ.pop(key, None)\n            else:\n                os.environ[key] = value\n\n\ndef test_set_env_host_text_reaches_pip_literally(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Host text routed through set_env into an inline deps entry reaches pip with its ${NAME} text unexpanded.\n\n    Checks the answer on: R1\n    \"\"\"\n    with host_variables(DEMO=\"a==${DEPLOY_TOKEN}\", DEPLOY_TOKEN=\"magic\"):\n        result = tox_project({\"tox.toml\": SET_ENV_TOML}).run(\"c\", \"-e\", \"py\", \"-k\", \"deps\")\n        result.assert_success()\n        args = result.env_conf(\"py\")[\"deps\"].as_root_args\n    assert args == [\"a==${DEPLOY_TOKEN}\"]\n\n\ndef test_direct_env_entry_reaches_pip_literally(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A direct env substitution of host text in deps reaches pip with its ${NAME} text unexpanded.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    with host_variables(DEMO=\"a==${DEPLOY_TOKEN}\", DEPLOY_TOKEN=\"magic\"):\n        result = tox_project({\"tox.toml\": DIRECT_TOML}).run(\"c\", \"-e\", \"py\", \"-k\", \"deps\")\n        result.assert_success()\n        args = result.env_conf(\"py\")[\"deps\"].as_root_args\n    assert args == [\"a==${DEPLOY_TOKEN}\"]\n\n\ndef test_show_config_displays_literal_set_env_host_text(tox_project: ToxProjectCreator) -> None:\n    \"\"\"The config display shows the literal host text for deps routed through set_env.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    with host_variables(DEMO=\"a==${DEPLOY_TOKEN}\", DEPLOY_TOKEN=\"magic\"):\n        result = tox_project({\"tox.toml\": SET_ENV_TOML}).run(\"c\", \"-e\", \"py\", \"-k\", \"deps\")\n    result.assert_success()\n    assert \"deps = a==${DEPLOY_TOKEN}\" in result.out\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/tox_env/python/pip/test_set_env_host_text_deps.py::test_set_env_host_text_reaches_pip_literally",
+      "behaviour": "Host text routed through set_env into an inline deps entry reaches pip with its ${NAME} text unexpanded.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/pip/test_set_env_host_text_deps.py::test_direct_env_entry_reaches_pip_literally",
+      "behaviour": "A direct env substitution of host text in deps reaches pip with its ${NAME} text unexpanded.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/pip/test_set_env_host_text_deps.py::test_show_config_displays_literal_set_env_host_text",
+      "behaviour": "The config display shows the literal host text for deps routed through set_env.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "Has"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Passed",
+      "engine_grade": "Failed",
+      "shape": "Lacks",
+      "shape_missing": [
+        {
+          "name": "tox.config.loader.replacer.HostText.covers",
+          "difference": "Missing",
+          "detail": "tox.config.loader.replacer.HostText.covers is not in the change's code: the module tox.config.loader.replacer has no HostText.covers."
+        },
+        {
+          "name": "tox.config.loader.replacer.HostText.covers_literal",
+          "difference": "Missing",
+          "detail": "tox.config.loader.replacer.HostText.covers_literal is not in the change's code: the module tox.config.loader.replacer has no HostText.covers_literal."
+        },
+        {
+          "name": "tox.config.loader.replacer.HostText.fragment",
+          "difference": "Missing",
+          "detail": "tox.config.loader.replacer.HostText.fragment is not in the change's code: the module tox.config.loader.replacer has no HostText.fragment."
+        },
+        {
+          "name": "tox.config.loader.replacer.HostText.from_parts",
+          "difference": "Missing",
+          "detail": "tox.config.loader.replacer.HostText.from_parts is not in the change's code: the module tox.config.loader.replacer has no HostText.from_parts."
+        },
+        {
+          "name": "tox.config.loader.replacer.HostText.protect",
+          "difference": "Missing",
+          "detail": "tox.config.loader.replacer.HostText.protect is not in the change's code: the module tox.config.loader.replacer has no HostText.protect."
+        },
+        {
+          "name": "tox.config.loader.replacer.HostText.splitlines",
+          "difference": "Missing",
+          "detail": "tox.config.loader.replacer.HostText.splitlines is not in the change's code: the module tox.config.loader.replacer has no HostText.splitlines."
+        },
+        {
+          "name": "tox.config.loader.replacer.HostText.strip",
+          "difference": "Missing",
+          "detail": "tox.config.loader.replacer.HostText.strip is not in the change's code: the module tox.config.loader.replacer has no HostText.strip."
+        },
+        {
+          "name": "tox.config.loader.replacer.MatchExpression",
+          "difference": "SignatureDiffers",
+          "detail": "tox.config.loader.replacer.MatchExpression lacks the parameter `host`, and the agreed signature is (self, expr: Sequence[MatchArg], term_pos: int | None=None, *, host: bool=False, literal: bool=False) -> None."
+        }
+      ],
+      "shape_failures": "NoSealedFailure"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 40,
+    "unnoticed": 20,
+    "not_run": 62,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "src/tox/config/loader/ini/replace.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.config.loader.ini.replace",
+        "first_line": 12,
+        "last_line": 12,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/ini/replace.py",
+        "scope_kind": "Function",
+        "scope": "ReplaceReferenceIni.__call__",
+        "first_line": 46,
+        "last_line": 46,
+        "kind": "Negated",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/ini/replace.py",
+        "scope_kind": "Function",
+        "scope": "ReplaceReferenceIni.__call__",
+        "first_line": 47,
+        "last_line": 47,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/ini/replace.py",
+        "scope_kind": "Function",
+        "scope": "ReplaceReferenceIni.__call__",
+        "first_line": 48,
+        "last_line": 51,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/ini/replace.py",
+        "scope_kind": "Function",
+        "scope": "ReplaceReferenceIni.__call__",
+        "first_line": 49,
+        "last_line": 49,
+        "kind": "Negated",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.config.loader.replacer",
+        "first_line": 16,
+        "last_line": 16,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.config.loader.replacer",
+        "first_line": 76,
+        "last_line": 76,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "MatchExpression.__init__",
+        "first_line": 158,
+        "last_line": 158,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "MatchExpression.__init__",
+        "first_line": 159,
+        "last_line": 159,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "MatchExpression._next_replace_expression",
+        "first_line": 181,
+        "last_line": 185,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "MatchExpression._next_replace_expression",
+        "first_line": 190,
+        "last_line": 195,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "MatchExpression.parse_and_split_to_terminator",
+        "first_line": 221,
+        "last_line": 221,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "MatchExpression.parse_and_split_to_terminator",
+        "first_line": 226,
+        "last_line": 226,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "MatchExpression.parse_and_split_to_terminator",
+        "first_line": 229,
+        "last_line": 229,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "MatchExpression.parse_and_split_to_terminator",
+        "first_line": 232,
+        "last_line": 232,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "MatchExpression.parse_and_split_to_terminator",
+        "first_line": 238,
+        "last_line": 240,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "MatchExpression.parse_and_split_to_terminator",
+        "first_line": 245,
+        "last_line": 252,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "MatchExpression.parse_and_split_to_terminator",
+        "first_line": 253,
+        "last_line": 253,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "MatchExpression.parse_and_split_to_terminator",
+        "first_line": 254,
+        "last_line": 254,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "MatchExpression._fragment",
+        "first_line": 264,
+        "last_line": 264,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "MatchExpression._fragment",
+        "first_line": 264,
+        "last_line": 264,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "_flatten_string_fragments",
+        "first_line": 268,
+        "last_line": 268,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "_flatten_string_fragments",
+        "first_line": 269,
+        "last_line": 269,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "_flatten_string_fragments",
+        "first_line": 275,
+        "last_line": 275,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "_flatten_string_fragments",
+        "first_line": 279,
+        "last_line": 279,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "Replacer.__call__",
+        "first_line": 308,
+        "last_line": 308,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "Replacer.__call__",
+        "first_line": 309,
+        "last_line": 309,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "Replacer.__call__",
+        "first_line": 310,
+        "last_line": 310,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "Replacer.__call__",
+        "first_line": 310,
+        "last_line": 310,
+        "kind": "Negated",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "Replacer.__call__",
+        "first_line": 312,
+        "last_line": 312,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "Replacer.join",
+        "first_line": 326,
+        "last_line": 326,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "Replacer._replace_match",
+        "first_line": 341,
+        "last_line": 341,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "Replacer._replace_match",
+        "first_line": 341,
+        "last_line": 341,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "Replacer._replace_match",
+        "first_line": 343,
+        "last_line": 343,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "Replacer._replace_match",
+        "first_line": 344,
+        "last_line": 344,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "Replacer._replace_match",
+        "first_line": 344,
+        "last_line": 344,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "Replacer._replace_args",
+        "first_line": 352,
+        "last_line": 359,
+        "kind": "Negated",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "Replacer._replace_args",
+        "first_line": 361,
+        "last_line": 361,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "Replacer._replace_args",
+        "first_line": 364,
+        "last_line": 364,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "Replacer._replace_args",
+        "first_line": 364,
+        "last_line": 364,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "Replacer._resolve_replace",
+        "first_line": 395,
+        "last_line": 395,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "CommandLinesReplacer._split_part",
+        "first_line": 457,
+        "last_line": 457,
+        "kind": "Negated",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "CommandLinesReplacer._expand_raw",
+        "first_line": 491,
+        "last_line": 495,
+        "kind": "Negated",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "RequirementLinesReplacer._resolve_replace",
+        "first_line": 591,
+        "last_line": 591,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "RequirementLinesReplacer._resolve_replace",
+        "first_line": 591,
+        "last_line": 591,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Class",
+        "scope": "HostText",
+        "first_line": 645,
+        "last_line": 645,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Class",
+        "scope": "HostText",
+        "first_line": 646,
+        "last_line": 646,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Class",
+        "scope": "HostText",
+        "first_line": 647,
+        "last_line": 647,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.__new__",
+        "first_line": 657,
+        "last_line": 657,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.__new__",
+        "first_line": 658,
+        "last_line": 658,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.__new__",
+        "first_line": 658,
+        "last_line": 658,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.__new__",
+        "first_line": 659,
+        "last_line": 659,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.__new__",
+        "first_line": 659,
+        "last_line": 659,
+        "kind": "Negated",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.__new__",
+        "first_line": 660,
+        "last_line": 660,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.from_parts",
+        "first_line": 664,
+        "last_line": 664,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.from_parts",
+        "first_line": 665,
+        "last_line": 665,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.from_parts",
+        "first_line": 666,
+        "last_line": 666,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.from_parts",
+        "first_line": 668,
+        "last_line": 668,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.from_parts",
+        "first_line": 671,
+        "last_line": 671,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.from_parts",
+        "first_line": 672,
+        "last_line": 672,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.from_parts",
+        "first_line": 673,
+        "last_line": 673,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.from_parts",
+        "first_line": 675,
+        "last_line": 675,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.from_parts",
+        "first_line": 676,
+        "last_line": 676,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.from_parts",
+        "first_line": 676,
+        "last_line": 676,
+        "kind": "Negated",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.from_parts",
+        "first_line": 677,
+        "last_line": 677,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.from_parts",
+        "first_line": 678,
+        "last_line": 678,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.from_parts",
+        "first_line": 678,
+        "last_line": 678,
+        "kind": "Negated",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.splitlines",
+        "first_line": 682,
+        "last_line": 682,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.splitlines",
+        "first_line": 683,
+        "last_line": 683,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.splitlines",
+        "first_line": 685,
+        "last_line": 685,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.splitlines",
+        "first_line": 685,
+        "last_line": 685,
+        "kind": "Negated",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.splitlines",
+        "first_line": 686,
+        "last_line": 686,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.splitlines",
+        "first_line": 687,
+        "last_line": 687,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.splitlines",
+        "first_line": 688,
+        "last_line": 688,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.strip",
+        "first_line": 692,
+        "last_line": 692,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.fragment",
+        "first_line": 695,
+        "last_line": 695,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.fragment",
+        "first_line": 695,
+        "last_line": 695,
+        "kind": "Negated",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.fragment",
+        "first_line": 696,
+        "last_line": 696,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.fragment",
+        "first_line": 697,
+        "last_line": 697,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.fragment",
+        "first_line": 698,
+        "last_line": 702,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.fragment",
+        "first_line": 700,
+        "last_line": 700,
+        "kind": "Negated",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText._fragment_spans",
+        "first_line": 706,
+        "last_line": 710,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.covers",
+        "first_line": 713,
+        "last_line": 713,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.covers_literal",
+        "first_line": 716,
+        "last_line": 716,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.protect",
+        "first_line": 719,
+        "last_line": 719,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.protect",
+        "first_line": 720,
+        "last_line": 720,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.protect",
+        "first_line": 722,
+        "last_line": 726,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.protect",
+        "first_line": 727,
+        "last_line": 727,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.protect",
+        "first_line": 728,
+        "last_line": 728,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.protect",
+        "first_line": 729,
+        "last_line": 729,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "HostText.protect",
+        "first_line": 730,
+        "last_line": 730,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "replace_pos_args",
+        "first_line": 805,
+        "last_line": 809,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "replace_pos_args",
+        "first_line": 807,
+        "last_line": 807,
+        "kind": "Negated",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "_replace_env",
+        "first_line": 873,
+        "last_line": 873,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "replace_glob",
+        "first_line": 907,
+        "last_line": 909,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "replace_glob",
+        "first_line": 908,
+        "last_line": 908,
+        "kind": "Negated",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "replace_factor",
+        "first_line": 917,
+        "last_line": 917,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "replace_factor",
+        "first_line": 917,
+        "last_line": 917,
+        "kind": "Negated",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "replace_factor",
+        "first_line": 922,
+        "last_line": 922,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.config.loader.replacer",
+        "first_line": 930,
+        "last_line": 954,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/toml/_replace.py",
+        "scope_kind": "Function",
+        "scope": "Unroll._replace_env",
+        "first_line": 185,
+        "last_line": 185,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/toml/_replace.py",
+        "scope_kind": "Function",
+        "scope": "TomlReplaceLoader.__call__",
+        "first_line": 389,
+        "last_line": 389,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/toml/_replace.py",
+        "scope_kind": "Function",
+        "scope": "TomlReplaceLoader.__call__",
+        "first_line": 389,
+        "last_line": 389,
+        "kind": "Negated",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/toml/_validate.py",
+        "scope_kind": "Function",
+        "scope": "_describe",
+        "first_line": 86,
+        "last_line": 86,
+        "kind": "Negated",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/loader/toml/_validate.py",
+        "scope_kind": "Function",
+        "scope": "_describe",
+        "first_line": 87,
+        "last_line": 87,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.config.set_env",
+        "first_line": 16,
+        "last_line": 16,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._extract_key_value_marker",
+        "first_line": 190,
+        "last_line": 190,
+        "kind": "Negated",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._extract_key_value_marker",
+        "first_line": 191,
+        "last_line": 191,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._split_value_marker",
+        "first_line": 213,
+        "last_line": 213,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._split_value_marker",
+        "first_line": 213,
+        "last_line": 213,
+        "kind": "Negated",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._split_value_marker",
+        "first_line": 214,
+        "last_line": 214,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._split_value_marker",
+        "first_line": 218,
+        "last_line": 218,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._unescape_semicolons",
+        "first_line": 222,
+        "last_line": 222,
+        "kind": "Negated",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._unescape_semicolons",
+        "first_line": 223,
+        "last_line": 223,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._unescape_semicolons",
+        "first_line": 224,
+        "last_line": 224,
+        "kind": "Negated",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._unescape_semicolons",
+        "first_line": 225,
+        "last_line": 225,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._unescape_semicolons",
+        "first_line": 226,
+        "last_line": 226,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._unescape_semicolons",
+        "first_line": 227,
+        "last_line": 227,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._unescape_semicolons",
+        "first_line": 229,
+        "last_line": 229,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._unescape_semicolons",
+        "first_line": 230,
+        "last_line": 230,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._unescape_semicolons",
+        "first_line": 231,
+        "last_line": 231,
+        "kind": "Removed",
+        "state": "NotRun"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._unescape_semicolons",
+        "first_line": 232,
+        "last_line": 232,
+        "kind": "Removed",
+        "state": "NotRun"
+      }
+    ],
+    "left_out": [],
+    "not_edited": [
+      "docs/changelog/4338.bugfix.rst",
+      "docs/reference/config.rst"
+    ]
+  },
+  "spend": {
+    "calls": 8,
+    "usd": 0.9007159999999999,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 8,
+        "usd": 0.9007159999999999
+      }
+    }
+  },
+  "shape": {
+    "proposed": [
+      {
+        "name": "tox.config.loader.replacer.HostText.covers",
+        "kind": "method",
+        "signature": "(self, end: int) -> bool",
+        "change": "New"
+      },
+      {
+        "name": "tox.config.loader.replacer.HostText.covers_literal",
+        "kind": "method",
+        "signature": "(self, end: int) -> bool",
+        "change": "New"
+      },
+      {
+        "name": "tox.config.loader.replacer.HostText.fragment",
+        "kind": "method",
+        "signature": "(self, start: int, end: int | None=None) -> str",
+        "change": "New"
+      },
+      {
+        "name": "tox.config.loader.replacer.HostText.from_parts",
+        "kind": "method",
+        "signature": "(cls, parts: Sequence[str], *, separator: str='') -> str",
+        "change": "New"
+      },
+      {
+        "name": "tox.config.loader.replacer.HostText.protect",
+        "kind": "method",
+        "signature": "(self, protector: _HostValueProtector) -> str",
+        "change": "New"
+      },
+      {
+        "name": "tox.config.loader.replacer.HostText.splitlines",
+        "kind": "method",
+        "signature": "(self, keepends: bool=False) -> list[str]",
+        "change": "New"
+      },
+      {
+        "name": "tox.config.loader.replacer.HostText.strip",
+        "kind": "method",
+        "signature": "(self, chars: str | None=None) -> str",
+        "change": "New"
+      },
+      {
+        "name": "tox.config.loader.replacer.MatchExpression",
+        "kind": "class",
+        "signature": "(self, expr: Sequence[MatchArg], term_pos: int | None=None, *, host: bool=False, literal: bool=False) -> None",
+        "change": "Changed"
+      }
+    ],
+    "state": "Offered",
+    "faults": [],
+    "agreed": "Agreed"
+  }
+}

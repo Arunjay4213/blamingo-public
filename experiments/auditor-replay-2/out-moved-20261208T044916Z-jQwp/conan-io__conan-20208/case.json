@@ -1,0 +1,423 @@
+{
+  "task_id": "conan-io__conan-20208",
+  "repo": "conan-io/conan",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "SealableAfterRewrite",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "NotTried",
+        "detail": "No question was asked."
+      },
+      {
+        "step": "RequirementChanges",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "`conan lock upgrade-config --update-config-requires 'whatever/*' conanfile.py` fails on parsing the conanfile.py",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [],
+    "assumptions": [
+      {
+        "topic": "Default input lockfile location when a path is given",
+        "choices": [
+          "Look for conan.lock in the same folder as the resolved conanconfig.yml (the path's folder), consistent with other lock commands."
+        ]
+      },
+      {
+        "topic": "Default output lockfile location when --lockfile-out is not given",
+        "choices": [
+          "Write conan.lock in the current working directory, as today, matching 'conan lock upgrade'."
+        ]
+      },
+      {
+        "topic": "Malformed conanconfig.yml",
+        "choices": [
+          "Keep the existing 'Error while loading config file <path>: <reason>' message."
+        ]
+      },
+      {
+        "topic": "No conanconfig.yml next to the given path",
+        "choices": [
+          "Fail with a clear error naming the expected path, e.g. \"conanconfig.yml not found at <abs path>\", instead of a YAML or file-read error."
+        ]
+      },
+      {
+        "topic": "Only --tool-requires given, without --requires or a path",
+        "choices": [
+          "Fail with a clear error saying upgrade-config needs a path to a conanconfig.yml or --requires. Do not crash on the missing requires list."
+        ]
+      },
+      {
+        "topic": "Path pointing directly to a .yml/.yaml file",
+        "choices": [
+          "Accept it and use that file as the conanconfig file directly."
+        ]
+      },
+      {
+        "topic": "Path pointing to a conanfile.py or conanfile.txt",
+        "choices": [
+          "Treat the file's folder as the location and read conanconfig.yml from that folder. Do not parse the conanfile itself as YAML."
+        ]
+      },
+      {
+        "topic": "Path pointing to a folder",
+        "choices": [
+          "Keep the current behaviour: read conanconfig.yml inside that folder."
+        ]
+      },
+      {
+        "topic": "Whether a conanfile must exist at the path",
+        "choices": [
+          "Do not require a conanfile.py or conanfile.txt. A folder containing only conanconfig.yml is valid, and no 'Conanfile not found' or 'ambiguous conanfile' error is raised."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "Q1",
+        "basis": "Answered",
+        "text": "`conan lock upgrade-config --update-config-requires 'whatever/*' conanfile.py` fails on parsing the conanfile.py The people of the change settled this otherwise. In their words: \"Changelog: Fix: Make `conan lock upgrade-config`'s `path` argument point to a `conanconfig.yml` file, not a `conanfile.py`.\""
+      }
+    ],
+    "requirement_changes": [
+      {
+        "sentence": "`conan lock upgrade-config --update-config-requires 'whatever/*' conanfile.py` fails on parsing the conanfile.py",
+        "fate": "Changed",
+        "quote": "Changelog: Fix: Make `conan lock upgrade-config`'s `path` argument point to a `conanconfig.yml` file, not a `conanfile.py`.",
+        "quote_from": [
+          "PullRequest"
+        ]
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "RefusedAtTheSeal",
+        "told": "",
+        "faults": [
+          {
+            "kind": "GuardDoesNotPass",
+            "subject": "tests/test_lock_upgrade_config_path.py::test_conanconfig_yml_file_path_next_to_conanfile_py_uses_the_yml",
+            "detail": "Failed"
+          },
+          {
+            "kind": "GuardDoesNotPass",
+            "subject": "tests/test_lock_upgrade_config_path.py::test_conanconfig_yml_file_path_without_recipe_upgrades_config_requires",
+            "detail": "Failed"
+          }
+        ]
+      },
+      {
+        "attempt": "Rewrite",
+        "state": "HeldAtTheSeal",
+        "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- checks_something: GuardDoesNotPass on tests/test_lock_upgrade_config_path.py::test_conanconfig_yml_file_path_next_to_conanfile_py_uses_the_yml: Failed\n- checks_something: GuardDoesNotPass on tests/test_lock_upgrade_config_path.py::test_conanconfig_yml_file_path_without_recipe_upgrades_config_requires: Failed\nThe end of pytest's output for that set on the code as it is today:\n_ _ _ _ _ _ _ _ _ _ _ _ \n\nconanfile = , scope = 'build'\n\n    def deduce_subsystem(conanfile, scope):\n        \"\"\" used by:\n        - EnvVars: to decide if using :  ; as path separator, translate paths to subsystem\n                   and decide to generate a .bat or .sh\n        - Autotools: to define the full abs path to the \"configure\" script\n        - GnuDeps: to map all the paths from dependencies\n        - Aggregation of envfiles: to map each aggregated path to the subsystem\n        - unix_path: util for recipes\n        \"\"\"\n        scope = \"build\" if scope is None else scope  # let's assume build context if scope=None\n        if scope.startswith(\"build\"):\n            the_os = conanfile.settings_build.get_safe(\"os\")\n            if the_os is None:\n>               raise ConanException(\"The 'build' profile must have a 'os' declared\")\nE               conan.errors.ConanException: The 'build' profile must have a 'os' declared\n\nconan/internal/subsystems.py:146: ConanException\n----------------------------- Captured stderr call -----------------------------\n\n======== Exporting recipe to the cache ========\nmyconf/0.1 export\nExporting package recipe: /tmp/pytest-of-unknown/pytest-0/test_folder_path_with_both_rec0/confpkg/conanfile.py\nCopied 1 '.py' file: conanfile.py\nExported to cache folder: /tmp/pytest-of-unknown/pytest-0/test_folder_path_with_both_rec0/home/p/mycon6bdc1aa687dab/e\nExported: myconf/0.1#e74327657c914ead5557c42be92beb58 (2026-12-08 03:57:58 UTC)\n\n======== Input profiles ========\nProfile host:\n[settings]\n\nProfile build:\n[settings]\n\n\n======== Computing dependency graph ========\nGraph root\n    cli\nRequirements\n    myconf/0.1#e74327657c914ead5557c42be92beb58 - Cache\n\n======== Computing necessary packages ========\nmyconf/0.1: Forced build from source\nRequirements\n    myconf/0.1#e74327657c914ead5557c42be92beb58:da39a3ee5e6b4b0d3255bfef95601890afd80709 - Build\n\n======== Installing packages ========\n\n-------- Installing package myconf/0.1 (1 of 1) --------\nmyconf/0.1: Building from source\nmyconf/0.1: Package myconf/0.1:da39a3ee5e6b4b0d3255bfef95601890afd80709\n>>> Source step\nmyconf/0.1: Copying sources to build folder\nmyconf/0.1: Building your package in /tmp/pytest-of-unknown/pytest-0/test_folder_path_with_both_rec0/home/p/b/mycond0077d1d67104/b\n>>> Generate step\nGenerating files for myconf/0.1\nGenerators folder: /tmp/pytest-of-unknown/pytest-0/test_folder_path_with_both_rec0/home/p/b/mycond0077d1d67104/b\n=========================== short test summary info ============================\nFAILED tests/test_lock_upgrade_config_path.py::test_conanconfig_yml_file_path_without_recipe_upgrades_config_requires\nFAILED tests/test_lock_upgrade_config_path.py::test_conanconfig_yml_file_path_next_to_conanfile_py_uses_the_yml\nFAILED tests/test_lock_upgrade_config_path.py::test_folder_path_with_only_conanconfig_yml_upgrades_config_requires\nFAILED tests/test_lock_upgrade_config_path.py::test_folder_path_with_both_recipe_kinds_uses_conanconfig_yml\n4 failed in 1.27s\n\n",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/test_lock_upgrade_config_path.py": "import json\nimport os\n\nfrom conan.api.conan_api import ConanAPI\nfrom conan.cli.cli import Cli\nfrom conan.internal.util.files import chdir, save\n\n\nCONF_RECIPE = '''from conan import ConanFile\n\nclass MyConf(ConanFile):\n    name = \"myconf\"\n    version = \"0.1\"\n    package_type = \"configuration\"\n'''\n\nAPP_RECIPE = '''from conan import ConanFile\n\nclass appRecipe(ConanFile):\n    name = \"app\"\n    version = \"1.0\"\n'''\n\nPROFILE = \"[settings]\\nos=Linux\\narch=x86_64\\n\"\n\nCONANCONFIG = \"packages:\\n  - myconf/0.1\\n\"\n\n\ndef run_conan(home, cwd, *args):\n    with chdir(cwd):\n        api = ConanAPI(cache_folder=home)\n        Cli(api).run(list(args))\n\n\ndef prepare(tmp_path, with_recipe):\n    home = str(tmp_path / \"home\")\n    save(os.path.join(home, \"profiles\", \"default\"), PROFILE)\n    confdir = str(tmp_path / \"confpkg\")\n    save(os.path.join(confdir, \"conanfile.py\"), CONF_RECIPE)\n    run_conan(home, confdir, \"create\", \".\", \"-nr\")\n    project = str(tmp_path / \"project\")\n    save(os.path.join(project, \"conanconfig.yml\"), CONANCONFIG)\n    if with_recipe:\n        save(os.path.join(project, \"conanfile.py\"), APP_RECIPE)\n    run_conan(home, project, \"lock\", \"add\", \"--config-requires=myconf/0.0.1\")\n    return home, project\n\n\ndef upgrade_config(home, project, *path):\n    run_conan(home, project, \"lock\", \"upgrade-config\", \"--update-config-requires=myconf/*\",\n              \"-nr\", \"--lockfile=conan.lock\", *path)\n\n\ndef locked_config_requires(project):\n    with open(os.path.join(project, \"conan.lock\")) as f:\n        return json.load(f).get(\"config_requires\", [])\n\n\ndef test_conanconfig_yml_file_path_next_to_conanfile_py_uses_the_yml(tmp_path):\n    \"\"\"Giving the conanconfig.yml file as path, next to a conanfile.py, locks the config packages it lists.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    home, project = prepare(tmp_path, with_recipe=True)\n    upgrade_config(home, project, \"conanconfig.yml\")\n    reqs = locked_config_requires(project)\n    assert any(r.startswith(\"myconf/0.1#\") for r in reqs)\n    assert not any(r.startswith(\"myconf/0.0.1\") for r in reqs)\n\n\ndef test_conanconfig_yml_file_path_without_recipe_upgrades_config_requires(tmp_path):\n    \"\"\"Giving the conanconfig.yml file as path in a folder with no recipe locks the config packages it lists.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    home, project = prepare(tmp_path, with_recipe=False)\n    upgrade_config(home, project, \"conanconfig.yml\")\n    reqs = locked_config_requires(project)\n    assert any(r.startswith(\"myconf/0.1#\") for r in reqs)\n    assert not any(r.startswith(\"myconf/0.0.1\") for r in reqs)\n\n\ndef test_no_path_with_conanfile_py_present_uses_conanconfig_yml(tmp_path):\n    \"\"\"Without a path, in a folder with a conanfile.py and a conanconfig.yml, the config packages of the yml are locked.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    home, project = prepare(tmp_path, with_recipe=True)\n    upgrade_config(home, project)\n    reqs = locked_config_requires(project)\n    assert any(r.startswith(\"myconf/0.1#\") for r in reqs)\n    assert not any(r.startswith(\"myconf/0.0.1\") for r in reqs)\n\n\ndef test_no_path_without_any_recipe_uses_conanconfig_yml(tmp_path):\n    \"\"\"Without a path, in a folder holding a conanconfig.yml but no conanfile, the config packages of the yml are locked.\n\n    Checks the answer on: Q1\n    \"\"\"\n    home, project = prepare(tmp_path, with_recipe=False)\n    upgrade_config(home, project)\n    reqs = locked_config_requires(project)\n    assert any(r.startswith(\"myconf/0.1#\") for r in reqs)\n    assert not any(r.startswith(\"myconf/0.0.1\") for r in reqs)\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/test_lock_upgrade_config_path.py::test_conanconfig_yml_file_path_next_to_conanfile_py_uses_the_yml",
+      "behaviour": "Giving the conanconfig.yml file as path, next to a conanfile.py, locks the config packages it lists.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "planted": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_lock_upgrade_config_path.py::test_conanconfig_yml_file_path_without_recipe_upgrades_config_requires",
+      "behaviour": "Giving the conanconfig.yml file as path in a folder with no recipe locks the config packages it lists.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "planted": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_lock_upgrade_config_path.py::test_no_path_with_conanfile_py_present_uses_conanconfig_yml",
+      "behaviour": "Without a path, in a folder with a conanfile.py and a conanconfig.yml, the config packages of the yml are locked.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "planted": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_lock_upgrade_config_path.py::test_no_path_without_any_recipe_uses_conanconfig_yml",
+      "behaviour": "Without a path, in a folder holding a conanconfig.yml but no conanfile, the config packages of the yml are locked.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Failed",
+        "attempt-2": "Failed",
+        "planted": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Failed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-2",
+      "verdict": "Failed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "planted",
+      "verdict": "Passed",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 11,
+    "unnoticed": 2,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Module",
+        "scope": "conan.cli.commands.lock",
+        "first_line": 7,
+        "last_line": 8,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 244,
+        "last_line": 246,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 247,
+        "last_line": 247,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 248,
+        "last_line": 249,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 250,
+        "last_line": 251,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 252,
+        "last_line": 252,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 258,
+        "last_line": 258,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 259,
+        "last_line": 260,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 262,
+        "last_line": 262,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 263,
+        "last_line": 265,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 267,
+        "last_line": 267,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 268,
+        "last_line": 268,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 275,
+        "last_line": 275,
+        "kind": "Removed",
+        "state": "Noticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": []
+  },
+  "spend": {
+    "calls": 9,
+    "usd": 1.622484,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 9,
+        "usd": 1.622484
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

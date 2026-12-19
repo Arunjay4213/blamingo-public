@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0 -- /opt/venv/bin/python
+rootdir: /work
+configfile: pyproject.toml
+plugins: forked-1.6.0, cov-7.1.0, localserver-0.10.0, asyncio-1.4.0, anyio-4.14.1, timeout-2.4.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 6 items
+
+tests/test_set_user_none_values.py::test_user_values_that_are_set_still_reach_log_attributes PASSED
+tests/test_set_user_none_values.py::test_none_user_values_are_not_set_on_log_attributes FAILED
+tests/test_set_user_none_values.py::test_none_user_values_dropped_while_others_kept_on_log FAILED
+tests/test_set_user_none_values.py::test_none_user_id_is_not_set_on_log_attributes FAILED
+tests/test_set_user_none_values.py::test_none_user_values_are_not_set_on_metric_attributes FAILED
+tests/test_set_user_none_values.py::test_real_user_values_reach_metric_attributes PASSED
+
+=================================== FAILURES ===================================
+_____________ test_none_user_values_are_not_set_on_log_attributes ______________
+tests/test_set_user_none_values.py:65: in test_none_user_values_are_not_set_on_log_attributes
+    assert "user.email" not in log["attributes"]
+E   AssertionError: assert 'user.email' not in {'user.name': None, 'user.email': None}
+____________ test_none_user_values_dropped_while_others_kept_on_log ____________
+tests/test_set_user_none_values.py:80: in test_none_user_values_dropped_while_others_kept_on_log
+    assert "user.name" not in log["attributes"]
+E   AssertionError: assert 'user.name' not in {'user.id': 'abc', 'user.name': None, 'user.email': None, 'user.ip_address': None}
+________________ test_none_user_id_is_not_set_on_log_attributes ________________
+tests/test_set_user_none_values.py:93: in test_none_user_id_is_not_set_on_log_attributes
+    assert "user.id" not in log["attributes"]
+E   AssertionError: assert 'user.id' not in {'user.id': None, 'user.email': 'jane@example.com'}
+____________ test_none_user_values_are_not_set_on_metric_attributes ____________
+tests/test_set_user_none_values.py:106: in test_none_user_values_are_not_set_on_metric_attributes
+    assert "user.email" not in metric["attributes"]
+E   AssertionError: assert 'user.email' not in {'user.id': 'abc', 'user.name': None, 'user.email': None}
+============================= slowest 5 durations ==============================
+0.27s setup    tests/test_set_user_none_values.py::test_user_values_that_are_set_still_reach_log_attributes
+0.15s setup    tests/test_set_user_none_values.py::test_real_user_values_reach_metric_attributes
+0.15s setup    tests/test_set_user_none_values.py::test_none_user_values_are_not_set_on_log_attributes
+0.15s setup    tests/test_set_user_none_values.py::test_none_user_values_are_not_set_on_metric_attributes
+0.15s setup    tests/test_set_user_none_values.py::test_none_user_id_is_not_set_on_log_attributes
+=========================== short test summary info ============================
+FAILED tests/test_set_user_none_values.py::test_none_user_values_are_not_set_on_log_attributes - AssertionError: assert 'user.email' not in {'user.name': None, 'user.email': None}
+FAILED tests/test_set_user_none_values.py::test_none_user_values_dropped_while_others_kept_on_log - AssertionError: assert 'user.name' not in {'user.id': 'abc', 'user.name': None, 'user.email': None, 'user.ip_address': None}
+FAILED tests/test_set_user_none_values.py::test_none_user_id_is_not_set_on_log_attributes - AssertionError: assert 'user.id' not in {'user.id': None, 'user.email': 'jane@example.com'}
+FAILED tests/test_set_user_none_values.py::test_none_user_values_are_not_set_on_metric_attributes - AssertionError: assert 'user.email' not in {'user.id': 'abc', 'user.name': None, 'user.email': None}
+========================= 4 failed, 2 passed in 1.16s ==========================

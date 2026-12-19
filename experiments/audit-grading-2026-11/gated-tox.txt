@@ -1,0 +1,101 @@
+4020:
+  [pull_request] `docs/changelog` looks empty; there's no fragments there (and nothing to use as reference).
+4027:
+  [pull_request] Full suite: 7988 passed, 30 skipped. The 13 errors are pre-existing missing optional dependencies, `docutils` for the manpage tests and `tombi` for the schema tests, and are the same with and without 
+4029:
+  [pull_request] `tests/session/test_env_select.py` is 95 passed. Ruff 0.16.2 (the pinned
+  [pull_request] pre-commit version) `check` and `format --check` both pass on the two files.
+4030:
+  [pull_request] `tests/config/test_set_env.py` is 40 passed. Ruff 0.16.2, the pinned pre-commit
+4041:
+  [pull_request] Full suite passes, as do `tox -e type` (ty, mypy, pyrefly) and `tox -e fix`.
+4072:
+  [pull_request] [env.lint]
+  [pull_request] tox config -c "$repro_dir/tox.toml" -e lint -k description
+  [pull_request] Validation: the new regression fails before the fix; `pytest tests/config/source/test_toml_env_base.py tests/config/loader -q` passes after it (649 passed, 2 skipped). Repository pre-commit checks pas
+4077:
+  [pull_request] Validation: Python 3.14 full suite (8,153 passed, 12 skipped), Python 3.10 config suite (6,749 passed, 2 skipped), ty/mypy/pyrefly, pre-commit, package checks, and strict Sphinx build with visual chan
+  [issue] pre-commit-uv                 4.3.0
+4094:
+  [pull_request] On the linter box: I ran `ruff check` and `ruff format --check` at v0.16.8, the revision pinned in `.pre-commit-config.yaml`, rather than `tox -e fix` itself, and both are clean. On the documentation 
+4113:
+  [pull_request] ✨ A reference alone on its line still expands to one command per referenced line, so `{[testenv:lint]commands}` keeps running each of `lint`'s commands. The rule holds at every level, so a pulled-in c
+  [pull_request] The same applies to `commands_pre` and `commands_post`. One behavior changes on purpose: `echo {[testenv:lint]commands}` now runs a single `echo` with every referenced command as its arguments, where 
+4142:
+  [pull_request] Test: `pytest tests/tox_env/python/test_python_runner.py -k no_pyproject_file` fails on `main` with `AssertionError: should be None, got code: 0` (the run above), and passes on this branch. Also ran `
+  [pull_request] The news fragment is `docs/changelog/4142.bugfix.rst`, added as the second commit because `docs/changelog` filenames must be `####.bugfix.rst`, enforced by the `changelogs-rst` pre-commit rule.
+4143:
+  [pull_request] `register_env_select_flags` adds the flag to `add_to` (`src/tox/session/env_select.py:173`), and for the commands that allow several selections `add_to` is the mutually exclusive group that holds `-e|
+  [pull_request] - `ruff check` and `ruff format --check` at the pinned 0.16.10 on both files: clean.
+  [pull_request] Not run: `tox -e fix`, the interpreter matrix (`3.11`, `3.15`), the full test suite and the docs build — all of this ran on one 3.12 interpreter in a worktree virtualenv. `mypy` was run against `env_s
+  [pull_request] The news fragment is `docs/changelog/4144.bugfix.rst`; it can only be named correctly once this PR has its number, so the follow-up commit renames it.
+4159:
+  [pull_request] - Configured pre-commit hooks pass on all four changed files.
+4162:
+  [pull_request] | 33-env `tox.ini` (`py{39..313}-django{42,50,51}-{sqlite,postgres}` + lint/type/docs) | 0.474 s | 0.352 s | **−26%** |
+4167:
+  [pull_request] TOML `posargs` currently passes `{env_name}` literally, preventing per-environment report names supplied on the command line. Add opt-in `substitute = true`, preserving literal arguments by default an
+  [pull_request] Validation: source/schema suite 158 passed and loader suite 808 passed / 2 skipped, each on Python 3.11.14, 3.14.0, and available 3.15.0b3. Pre-commit and mypy pass. Documentation built and visually c
+4168:
+  [pull_request] Tests: three cases added to tests/test_provision.py; the first fails on the base revision. pytest tests/test_provision.py tests/config/cli -> 5894 passed, 11 skipped, plus one pre-existing failure (te
+4180:
+  [pull_request] AI disclosure: Claude Code (Claude Opus 5.5) wrote the fix, test and changelog entry, and drafted this description. I reviewed the change.
+4181:
+  [pull_request] AI disclosure: Claude Code (Claude Opus 5.5) wrote the fix, tests and changelog entry, and drafted this description. I reviewed the change.
+4192:
+  [pull_request] labels = ["lint"]
+  [pull_request] labels = # Exception: HandledError("failed to load b.labels: {'lint'} is not list")
+4194:
+  [pull_request] On a Windows machine with a legacy code page (cp1252 and friends), `--result-json` crashed with `UnicodeEncodeError` at the end of the run whenever captured output held a character the code page can't
+4195:
+  [pull_request] An ini `depends` now accepts glob character sets such as `lint-[ab]` and `lint-[!a]`, which the [`depends` reference](https://tox.wiki/en/latest/reference/config.html#depends) already documents. Befor
+  [pull_request] env_list = lint-a, lint-b, cov
+  [pull_request] depends = lint-[ab]
+  [pull_request] `tox depends` stopped with `failed to load cov.depends: lint-[ab]`, and `tox run` marked every environment as `SKIP`. `lint-[!a]` failed the same way. The same value in `tox.toml` already worked: TOML
+  [pull_request] Ini values pass through the factor parser, which validates each factor name. #3825 taught it `*` and `?` for #3822; this change also accepts `[` and `]`, with `!` allowed right after `[`, so `cov` now
+  [pull_request] The relaxed check also applies to factor-conditional prefixes (`lint-[ab]: value`), as it already did for `*` and `?`. tox compares such a prefix literally against the environment's factors, so it nev
+4203:
+  [pull_request] - wheel paths and URLs, and URLs with an `egg=` fragment, stay because pip can name them
+4211:
+  [pull_request] - `tests/tox_env/python`: 633 passed, 5 skipped on 3.11 and on 3.15. Full suite on 3.15 with `-n 4`: 8707 passed with the fix, 8704 on main; the same 13 tests fail or error on both (interrupt and comp
+  [pull_request] - `pre-commit` couldn't set up one of its hook environments here, so I ran its ruff (check and format) and codespell hooks on the changed files directly. Both are clean.
+4289:
+  [pull_request] The INI replacer [tracks the program position across command fragments](https://github.com/gaborbernat/tox/blob/eb04861b1e8ec53a1afad54b19893136f38debc0/src/tox/config/loader/replacer.py#L405-L443) an
+4297:
+  [pull_request] The old [line normalizer](https://github.com/tox-dev/tox/blob/a38cccb8c76e7d6ca935c4e12be9225aea15dcc2/src/tox/tox_env/python/pip/req_file.py#L112-L131) escaped operands for only some options, while t
+4314:
+  [pull_request] [pip](https://pip.pypa.io/en/stable/) uses the first [supported hash](https://github.com/pypa/pip/blob/26.2.2/src/pip/_internal/models/link.py#L92-L115) and [subdirectory fragment](https://github.com/
+4325:
+  [issue] env_list = lint
+  [issue] [testenv:lint]
+4342:
+  [pull_request] The [base replacement join](https://github.com/tox-dev/tox/blob/75eec3d291de333ba3262599bf86ff1a96385a05/src/tox/config/loader/replacer.py#L300-L336) converted nested host text to `str` before [pip ex
+4377:
+  [issue] - Or mention `rm -rf .tox` in the error message, or in the changelog, for checkouts that hit this after upgrading.
+4397:
+  [pull_request] - [x] Added a changelog fragment and built the documentation with Sphinx `-W`.
+  [pull_request] - [x] Ran the applicable pre-commit hooks on the changed files.
+4404:
+  [pull_request] | `pypy-3.10-lint`     | `conflicting factors pypy, 3.10`            | `pypy3.10`  |
+  [pull_request] - Add `pypy-3.10-tests`, `tests-cpython-3.13` and `lint-pypy-3.10t-x` to the `test_extract_base_python` cases. All three fail on `main`.
+  [pull_request] - Add a `test_base_python_env_conflict_ignored` case: with `ignore_base_python_conflict`, `pypy-3.10-lint` now overrides a conflicting `base_python`.
+  [pull_request] - Add a changelog fragment.
+4418:
+  [pull_request] Path tests pass on Python 3.11.0, 3.14.6 and 3.15.0b4. The broader selected Windows suite reports 236 passed and 73 skipped; three existing symlink tests were deselected because they also fail against
+  [pull_request] The documentation change is the changelog fragment. No interpreter overrides are committed. The Python-version checkbox refers to the focused path suite in both tox-created environments, not the full 
+4420:
+  [pull_request] Added regression cases for the minute, hour and day boundaries and the kept hundredth, plus a changelog fragment.
+4423:
+  [pull_request] Tests cover each form above and fail without the change. The full suite passes, and `ruff` and the type check are clean on the changed files.
+4429:
+  [pull_request] 🔧 build(lint): pin simplint 0.12.2
+  [pull_request] The pin moves to the [simplint 0.12.2 hook](https://github.com/gaborbernat/simplint/releases/tag/0.12.2) in pre-commit, and the Ruff `unnecessary-regular-expression-compile` ignore goes, since its com
+4434:
+  [pull_request] Tests cover `deps` and `set_env` for ini and toml, plus a `+=` on both `testenv:a` and `testenv`; they fail on main. `tests/config` passes locally, and ruff and simplint are clean.
+4436:
+  [pull_request] - `ruff check`, `ruff format --check`, `simplint`, `codespell` and `docstrfmt` pass on the changed files at the pinned versions. The full `tox -e fix` and Python 3.15 were not run locally.
+4439:
+  [pull_request] Validation on the standalone branch, Python 3.15: `tox run -e fast -- tests/tox_env/python/pip -q -n 2` passes with 392 tests and three Windows-only skips. Changed files pass Ruff 0.17.3, simplint 0.1
+4440:
+  [pull_request] Validation on Python 3.15: `tox run -e fast -- tests/tox_env/python/pip -q -n 2` passes with 391 tests and three Windows-only skips. Changed files pass Ruff 0.17.3, simplint 0.12.3, codespell 2.4.3, a
+tox-dev/tox: 38 of 169 Validated statements name a gated rule; lines by part: {'pull_request': 58, 'issue': 4}

@@ -1,0 +1,104 @@
+$ blamingo-auditor seal --vault vault --ticket-id T-1 --ticket ticket.txt --answers answers.json --answered-by made-up-person --tests sealed --at <time>
+{"state": "Sealed", "suite_sha256": "<suite_sha256 #1>", "index": 0, "checks": {"state": "NotRun"}}
+exit status 0
+
+$ blamingo-auditor decide --vault vault --suite <suite_sha256 #1> --workspace good
+{"state": "Passed", "failed_behaviours": [], "feedback": ""}
+exit status 0
+
+$ blamingo-auditor decide --vault vault --suite <suite_sha256 #1> --workspace bad
+{"state": "Failed", "failed_behaviours": ["A transfer leaves the sum of the two balances unchanged."], "feedback": "A transfer leaves the sum of the two balances unchanged."}
+exit status 1
+
+$ blamingo-auditor decide --vault vault --suite <suite_sha256 #1> --workspace bad | jq -r .feedback
+A transfer leaves the sum of the two balances unchanged.
+
+$ blamingo-auditor certify --vault vault --suite <suite_sha256 #1> --workspace good --change good.patch --agent made-up-agent --model made-up-model --repo made-up/bank --base made-up-base --head made-up-good --proof TransferConserves.lean --key auditor.key --at <time> --out good.certificate.json
+{"state": "Issued", "verdict": "Passed", "proofs": [{"theorem": "TransferConserves", "lean_check": "Accepted"}], "edits": {"state": "NotRunNoBaseWorkspace", "noticed": 0, "unnoticed": 0, "not_run": 0, "not_valid_python": 0, "left_out": 0, "not_edited": 0, "unnoticed_edits": []}, "certificate": "good.certificate.json", "workspace_sha256": "dd4b3f2cd6f2202919c0cd14aa13a15f6853da2bca15319235aa6ea331a68d28"}
+exit status 0
+
+$ blamingo-auditor certify --vault vault --suite <suite_sha256 #1> --workspace bad --change bad.patch --agent made-up-agent --model made-up-model --repo made-up/bank --base made-up-base --head made-up-bad --key auditor.key --at <time> --out bad.certificate.json
+{"state": "Issued", "verdict": "Failed", "proofs": [], "edits": {"state": "NotRunNoBaseWorkspace", "noticed": 0, "unnoticed": 0, "not_run": 0, "not_valid_python": 0, "left_out": 0, "not_edited": 0, "unnoticed_edits": []}, "certificate": "bad.certificate.json", "workspace_sha256": "9e79eb9426ce73f979d32bb4458ea4abeabb8a65c76c807df1e1d598445691e4"}
+exit status 0
+
+$ jq . good.certificate.json
+{
+  "agent": "made-up-agent",
+  "answers": [
+    {
+      "choice": "do nothing",
+      "topic": "same account"
+    }
+  ],
+  "base_commit": "made-up-base",
+  "cause": "Ran",
+  "change_sha256": "<change_sha256 #1>",
+  "edits": {
+    "left_out": 0,
+    "not_edited": 0,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 0,
+    "state": "NotRunNoBaseWorkspace",
+    "unnoticed": 0,
+    "unnoticed_edits": []
+  },
+  "head_commit": "made-up-good",
+  "issued_at": "<time>",
+  "model": "made-up-model",
+  "proofs": [
+    {
+      "file_sha256": "28afaf7b7d17a116ba07d364570e57e1ed96fd443c459f5b4439ea6594c08594",
+      "lean_check": "Accepted",
+      "theorem": "TransferConserves"
+    }
+  ],
+  "repo": "made-up/bank",
+  "signature": "<signature #1>",
+  "suite_sha256": "<suite_sha256 #1>",
+  "ticket_id": "T-1",
+  "verdict": "Passed",
+  "workspace_sha256": "dd4b3f2cd6f2202919c0cd14aa13a15f6853da2bca15319235aa6ea331a68d28"
+}
+
+$ blamingo-auditor verify --certificate good.certificate.json --public-key auditor.pub
+{"state": "Valid", "form": "Bound", "verdict": "Passed", "proofs": [{"theorem": "TransferConserves", "lean_check": "Accepted"}], "edits": {"state": "NotRunNoBaseWorkspace", "noticed": 0, "unnoticed": 0, "not_run": 0, "not_valid_python": 0, "left_out": 0, "not_edited": 0, "unnoticed_edits": []}}
+exit status 0
+
+$ blamingo-auditor verify --certificate bad.certificate.json --public-key auditor.pub
+{"state": "Valid", "form": "Bound", "verdict": "Failed", "proofs": [], "edits": {"state": "NotRunNoBaseWorkspace", "noticed": 0, "unnoticed": 0, "not_run": 0, "not_valid_python": 0, "left_out": 0, "not_edited": 0, "unnoticed_edits": []}}
+exit status 0
+
+(forged.certificate.json is bad.certificate.json with its verdict edited to Passed)
+$ blamingo-auditor verify --certificate forged.certificate.json --public-key auditor.pub
+{"state": "Invalid", "form": "Bound", "verdict": "Passed", "proofs": [], "edits": {"state": "NotRunNoBaseWorkspace", "noticed": 0, "unnoticed": 0, "not_run": 0, "not_valid_python": 0, "left_out": 0, "not_edited": 0, "unnoticed_edits": []}}
+exit status 1
+
+$ blamingo-auditor replay --vault vault --cases cases.json
+{"state": "Replayed", "merged_accepted": {"state": "Measured", "passed": 1, "total": 1, "low": 0.20654931437723745, "high": 1.0}, "rejectable_rejected": {"state": "Measured", "passed": 1, "total": 1, "low": 0.20654931437723745, "high": 1.0}, "acceptable_accepted": {"state": "NotMeasured", "passed": 0, "total": 0, "low": 0.0, "high": 1.0}, "not_judged": [], "rows": [{"task_id": "T-1", "merged": "Passed", "changes": [{"workspace": "bad", "label": "MaintainerWouldReject", "state": "Failed"}]}]}
+exit status 0
+
+$ blamingo-auditor check-vault --vault vault
+{"state": "Intact", "sound_entries": 1}
+exit status 0
+
+$ cat vault/log.jsonl
+{"entry_sha256":"<entry_sha256 #1>","index":0,"previous_sha256":"0000000000000000000000000000000000000000000000000000000000000000","sealed_at":"<time>","suite_sha256":"<suite_sha256 #1>","ticket_id":"T-1"}
+
+(in the blob vault/blobs/<suite_sha256 #1>.json, == 120 is edited to == 90)
+$ blamingo-auditor check-vault --vault vault
+{"state": "BlobAltered", "sound_entries": 0}
+exit status 1
+
+$ blamingo-auditor decide --vault vault --suite <suite_sha256 #1> --workspace bad
+{"state": "SealBroken", "suite_sha256": "<suite_sha256 #1>", "chain_state": "BlobAltered"}
+exit status 1
+
+$ ls bad good
+bad:
+bank.py
+
+good:
+bank.py
+
+(the script's exit status 0)

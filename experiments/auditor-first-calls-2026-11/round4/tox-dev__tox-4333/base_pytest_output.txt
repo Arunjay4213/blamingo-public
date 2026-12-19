@@ -1,0 +1,26 @@
+.FFF                                                                     [100%]
+=================================== FAILURES ===================================
+_______ test_install_pkg_env_var_relative_path_is_made_absolute_for_run ________
+tests/config/cli/test_install_pkg_env_var_relative_path.py:80: in test_install_pkg_env_var_relative_path_is_made_absolute_for_run
+    assert path.is_absolute()
+E   AssertionError: assert False
+E    +  where False = is_absolute()
+E    +    where is_absolute = PosixPath('../dist/demo-1.0-py3-none-any.whl').is_absolute
+_______________ test_install_pkg_env_var_matches_installpkg_flag _______________
+tests/config/cli/test_install_pkg_env_var_relative_path.py:97: in test_install_pkg_env_var_matches_installpkg_flag
+    assert Path(env_value).is_absolute()
+E   AssertionError: assert False
+E    +  where False = is_absolute()
+E    +    where is_absolute = PosixPath('../dist/demo-1.0-py3-none-any.whl').is_absolute
+E    +      where PosixPath('../dist/demo-1.0-py3-none-any.whl') = Path('../dist/demo-1.0-py3-none-any.whl')
+______ test_install_pkg_env_var_relative_path_is_made_absolute_for_legacy ______
+tests/config/cli/test_install_pkg_env_var_relative_path.py:109: in test_install_pkg_env_var_relative_path_is_made_absolute_for_legacy
+    assert path.is_absolute()
+E   AssertionError: assert False
+E    +  where False = is_absolute()
+E    +    where is_absolute = PosixPath('../dist/demo-1.0-py3-none-any.whl').is_absolute
+=========================== short test summary info ============================
+FAILED tests/config/cli/test_install_pkg_env_var_relative_path.py::test_install_pkg_env_var_relative_path_is_made_absolute_for_run
+FAILED tests/config/cli/test_install_pkg_env_var_relative_path.py::test_install_pkg_env_var_matches_installpkg_flag
+FAILED tests/config/cli/test_install_pkg_env_var_relative_path.py::test_install_pkg_env_var_relative_path_is_made_absolute_for_legacy
+3 failed, 1 passed in 3.20s

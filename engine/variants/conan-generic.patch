@@ -1,0 +1,32 @@
+diff --git a/AGENTS.md b/AGENTS.md
+new file mode 100644
+index 0000000..0e70282
+--- /dev/null
++++ b/AGENTS.md
+@@ -0,0 +1,26 @@
++# Instructions for agents working on Conan
++
++## Overview
++Conan is a decentralized, open-source C and C++ package manager written in Python.
++This repository holds the Conan 2 client in `conan/`, the entry points, server and requirements files in `conans/`, and the test suite in `test/`.
++The main development branch is `develop2`.
++
++## Layout
++- `conan/api/`: the Python API, `ConanAPI` and its sub-APIs in `conan/api/subapi/`.
++- `conan/cli/`: the command line: argument parsing, one module per `conan` command in `commands/`, and formatters and printers.
++- `conan/tools/`: the tools that recipes import, one folder per build system or area (`cmake`, `gnu`, `meson`, `microsoft`, `apple`, `files`, `env`, `scm` and others).
++- `conan/internal/`: internal code: the dependency graph, the cache, the model classes, the REST client, the recipe loader and the default settings.
++- `conan/errors.py`: the exception classes.
++- `conans/`: `conan.py` and `conan_server.py` entry points, the server, and the requirements files.
++- `test/unittests/`, `test/integration/`, `test/functional/` and `test/performance/`: the tests, by kind.
++
++## Coding style
++- Follow PEP 8 and the style of the surrounding code.
++- Do not break documented behavior or existing package recipes: Conan is committed to stability since 1.0.
++- Add tests for your change.
++- Recipe tools live under `conan/tools/<area>/` and are imported from `conan.tools.<area>`.
++
++## Running tests
++- Tests use pytest. Run them with the test command named in the task, passing pytest arguments such as a test file or `path::test_name`.
++- `-s` shows output that pytest otherwise captures.
++- Some tests need external tools such as CMake or Ninja, which `test/conftest.py` and an optional `conftest_user.py` configure.

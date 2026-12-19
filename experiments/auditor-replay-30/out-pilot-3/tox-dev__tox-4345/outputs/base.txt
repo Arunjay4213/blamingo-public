@@ -1,0 +1,22 @@
+.FFFs..                                                                  [100%]
+=================================== FAILURES ===================================
+___ test_symlinked_cache_parent_outside_work_dir_is_rejected_without_writing ___
+tests/tox_env/python/virtual_env/test_bootstrap_cache_parent.py:69: in test_symlinked_cache_parent_outside_work_dir_is_rejected_without_writing
+    with pytest.raises(Fail) as exc_info:
+         ^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Fail
+_______ test_symlink_to_sibling_sharing_work_dir_name_prefix_is_rejected _______
+tests/tox_env/python/virtual_env/test_bootstrap_cache_parent.py:89: in test_symlink_to_sibling_sharing_work_dir_name_prefix_is_rejected
+    with pytest.raises(Fail) as exc_info:
+         ^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Fail
+______ test_symlinked_cache_parent_outside_work_dir_raises_named_message _______
+tests/tox_env/python/virtual_env/test_bootstrap_cache_parent.py:108: in test_symlinked_cache_parent_outside_work_dir_raises_named_message
+    with pytest.raises(Fail) as exc_info:
+         ^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Fail
+=========================== short test summary info ============================
+FAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent.py::test_symlinked_cache_parent_outside_work_dir_is_rejected_without_writing
+FAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent.py::test_symlink_to_sibling_sharing_work_dir_name_prefix_is_rejected
+FAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent.py::test_symlinked_cache_parent_outside_work_dir_raises_named_message
+3 failed, 3 passed, 1 skipped in 0.23s

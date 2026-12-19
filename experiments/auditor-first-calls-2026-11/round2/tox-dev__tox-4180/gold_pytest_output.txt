@@ -1,0 +1,171 @@
+FFFFFF...FF                                                              [100%]
+=================================== FAILURES ===================================
+_____________ test_ticket_example_substitutes_pattern_and_default ______________
+tests/config/loader/test_toml_glob_substitution.py:34: in test_ticket_example_substitutes_pattern_and_default
+    project, cmds = _commands(tox_project, toml, {"sub/x1.txt": ""})
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/config/loader/test_toml_glob_substitution.py:15: in _commands
+    project = tox_project({"tox.toml": toml, **(files or {})})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:422: in _init
+    return ToxProject(files, base, prj_path or tmp_path / "p", capfd, monkeypatch, mocker)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:146: in __init__
+    self._setup_files(self.path, base, files)
+src/tox/pytest.py:165: in _setup_files
+    at_path.write_text(textwrap.dedent(value), encoding="utf-8")
+/usr/local/lib/python3.12/pathlib.py:1047: in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-unknown/pytest-0/test_ticket_example_substitute0/p/sub/x1.txt'
+_________________ test_pattern_with_tox_root_reference_matches _________________
+tests/config/loader/test_toml_glob_substitution.py:56: in test_pattern_with_tox_root_reference_matches
+    project, cmds = _commands(tox_project, toml, {"sub/x1.txt": ""})
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/config/loader/test_toml_glob_substitution.py:15: in _commands
+    project = tox_project({"tox.toml": toml, **(files or {})})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:422: in _init
+    return ToxProject(files, base, prj_path or tmp_path / "p", capfd, monkeypatch, mocker)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:146: in __init__
+    self._setup_files(self.path, base, files)
+src/tox/pytest.py:165: in _setup_files
+    at_path.write_text(textwrap.dedent(value), encoding="utf-8")
+/usr/local/lib/python3.12/pathlib.py:1047: in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-unknown/pytest-0/test_pattern_with_tox_root_ref0/p/sub/x1.txt'
+________________ test_pattern_with_other_key_reference_matches _________________
+tests/config/loader/test_toml_glob_substitution.py:75: in test_pattern_with_other_key_reference_matches
+    project, cmds = _commands(tox_project, toml, {"sub/x1.txt": ""})
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/config/loader/test_toml_glob_substitution.py:15: in _commands
+    project = tox_project({"tox.toml": toml, **(files or {})})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:422: in _init
+    return ToxProject(files, base, prj_path or tmp_path / "p", capfd, monkeypatch, mocker)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:146: in __init__
+    self._setup_files(self.path, base, files)
+src/tox/pytest.py:165: in _setup_files
+    at_path.write_text(textwrap.dedent(value), encoding="utf-8")
+/usr/local/lib/python3.12/pathlib.py:1047: in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-unknown/pytest-0/test_pattern_with_other_key_re0/p/sub/x1.txt'
+______________ test_pattern_given_as_nested_replace_table_matches ______________
+tests/config/loader/test_toml_glob_substitution.py:94: in test_pattern_given_as_nested_replace_table_matches
+    project, cmds = _commands(tox_project, toml, {"sub/x1.txt": ""})
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/config/loader/test_toml_glob_substitution.py:15: in _commands
+    project = tox_project({"tox.toml": toml, **(files or {})})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:422: in _init
+    return ToxProject(files, base, prj_path or tmp_path / "p", capfd, monkeypatch, mocker)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:146: in __init__
+    self._setup_files(self.path, base, files)
+src/tox/pytest.py:165: in _setup_files
+    at_path.write_text(textwrap.dedent(value), encoding="utf-8")
+/usr/local/lib/python3.12/pathlib.py:1047: in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-unknown/pytest-0/test_pattern_given_as_nested_r0/p/sub/x1.txt'
+____________________ test_pattern_string_form_joins_matches ____________________
+tests/config/loader/test_toml_glob_substitution.py:111: in test_pattern_string_form_joins_matches
+    project = tox_project({"tox.toml": toml, "sub/x1.txt": ""})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:422: in _init
+    return ToxProject(files, base, prj_path or tmp_path / "p", capfd, monkeypatch, mocker)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:146: in __init__
+    self._setup_files(self.path, base, files)
+src/tox/pytest.py:165: in _setup_files
+    at_path.write_text(textwrap.dedent(value), encoding="utf-8")
+/usr/local/lib/python3.12/pathlib.py:1047: in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-unknown/pytest-0/test_pattern_string_form_joins0/p/sub/x1.txt'
+_______________________ test_plain_pattern_still_matches _______________________
+tests/config/loader/test_toml_glob_substitution.py:130: in test_plain_pattern_still_matches
+    project, cmds = _commands(tox_project, toml, {"sub/x1.txt": ""})
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/config/loader/test_toml_glob_substitution.py:15: in _commands
+    project = tox_project({"tox.toml": toml, **(files or {})})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:422: in _init
+    return ToxProject(files, base, prj_path or tmp_path / "p", capfd, monkeypatch, mocker)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:146: in __init__
+    self._setup_files(self.path, base, files)
+src/tox/pytest.py:165: in _setup_files
+    at_path.write_text(textwrap.dedent(value), encoding="utf-8")
+/usr/local/lib/python3.12/pathlib.py:1047: in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-unknown/pytest-0/test_plain_pattern_still_match0/p/sub/x1.txt'
+__________________ test_set_env_glob_pattern_sees_sibling_key __________________
+tests/config/loader/test_toml_glob_substitution.py:198: in test_set_env_glob_pattern_sees_sibling_key
+    project = tox_project({"tox.toml": toml, "sub/x1.txt": ""})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:422: in _init
+    return ToxProject(files, base, prj_path or tmp_path / "p", capfd, monkeypatch, mocker)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:146: in __init__
+    self._setup_files(self.path, base, files)
+src/tox/pytest.py:165: in _setup_files
+    at_path.write_text(textwrap.dedent(value), encoding="utf-8")
+/usr/local/lib/python3.12/pathlib.py:1047: in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-unknown/pytest-0/test_set_env_glob_pattern_sees0/p/sub/x1.txt'
+___________________ test_set_env_glob_pattern_with_tox_root ____________________
+tests/config/loader/test_toml_glob_substitution.py:214: in test_set_env_glob_pattern_with_tox_root
+    project = tox_project({"tox.toml": toml, "sub/x1.txt": ""})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:422: in _init
+    return ToxProject(files, base, prj_path or tmp_path / "p", capfd, monkeypatch, mocker)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:146: in __init__
+    self._setup_files(self.path, base, files)
+src/tox/pytest.py:165: in _setup_files
+    at_path.write_text(textwrap.dedent(value), encoding="utf-8")
+/usr/local/lib/python3.12/pathlib.py:1047: in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-unknown/pytest-0/test_set_env_glob_pattern_with0/p/sub/x1.txt'
+=========================== short test summary info ============================
+FAILED tests/config/loader/test_toml_glob_substitution.py::test_ticket_example_substitutes_pattern_and_default
+FAILED tests/config/loader/test_toml_glob_substitution.py::test_pattern_with_tox_root_reference_matches
+FAILED tests/config/loader/test_toml_glob_substitution.py::test_pattern_with_other_key_reference_matches
+FAILED tests/config/loader/test_toml_glob_substitution.py::test_pattern_given_as_nested_replace_table_matches
+FAILED tests/config/loader/test_toml_glob_substitution.py::test_pattern_string_form_joins_matches
+FAILED tests/config/loader/test_toml_glob_substitution.py::test_plain_pattern_still_matches
+FAILED tests/config/loader/test_toml_glob_substitution.py::test_set_env_glob_pattern_sees_sibling_key
+FAILED tests/config/loader/test_toml_glob_substitution.py::test_set_env_glob_pattern_with_tox_root
+8 failed, 3 passed in 0.63s

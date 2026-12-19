@@ -1,0 +1,270 @@
+FFF..FFFFFFFF..FFF                                                       [100%]
+=================================== FAILURES ===================================
+______ test_enabling_the_flag_through_experiments_is_logged_once_at_init _______
+tests/test_data_collection_flag.py:90: in test_enabling_the_flag_through_experiments_is_logged_once_at_init
+    start(debug=True, _experiments={"data_collection": True})
+tests/test_data_collection_flag.py:41: in start
+    sentry_sdk.init(**options)
+sentry_sdk/_init_implementation.py:56: in _init
+    client = sentry_sdk.Client(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:352: in _get_options
+    rv["data_collection"] = _resolve_data_collection(rv)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:239: in _resolve_data_collection
+    raise TypeError(
+E   TypeError: `data_collection` must be a dict, got 'bool'.
+________ test_debug_init_with_flag_on_logs_data_collection_enabled_once ________
+tests/test_data_collection_flag.py:100: in test_debug_init_with_flag_on_logs_data_collection_enabled_once
+    start(debug=True, _experiments={"data_collection": True})
+tests/test_data_collection_flag.py:41: in start
+    sentry_sdk.init(**options)
+sentry_sdk/_init_implementation.py:56: in _init
+    client = sentry_sdk.Client(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:352: in _get_options
+    rv["data_collection"] = _resolve_data_collection(rv)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:239: in _resolve_data_collection
+    raise TypeError(
+E   TypeError: `data_collection` must be a dict, got 'bool'.
+__________ test_debug_init_with_flag_off_does_not_log_data_collection __________
+tests/test_data_collection_flag.py:113: in test_debug_init_with_flag_off_does_not_log_data_collection
+    start(debug=True, _experiments={"data_collection": False})
+tests/test_data_collection_flag.py:41: in start
+    sentry_sdk.init(**options)
+sentry_sdk/_init_implementation.py:56: in _init
+    client = sentry_sdk.Client(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:352: in _get_options
+    rv["data_collection"] = _resolve_data_collection(rv)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:239: in _resolve_data_collection
+    raise TypeError(
+E   TypeError: `data_collection` must be a dict, got 'bool'.
+________________ test_flag_off_keeps_send_default_pii_behaviour ________________
+tests/test_data_collection_flag.py:152: in test_flag_off_keeps_send_default_pii_behaviour
+    events = start(send_default_pii=True, _experiments={"data_collection": False})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_data_collection_flag.py:41: in start
+    sentry_sdk.init(**options)
+sentry_sdk/_init_implementation.py:56: in _init
+    client = sentry_sdk.Client(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:352: in _get_options
+    rv["data_collection"] = _resolve_data_collection(rv)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:239: in _resolve_data_collection
+    raise TypeError(
+E   TypeError: `data_collection` must be a dict, got 'bool'.
+____________ test_flag_on_still_attaches_non_personal_request_data _____________
+tests/test_data_collection_flag.py:169: in test_flag_on_still_attaches_non_personal_request_data
+    events = start(send_default_pii=False, _experiments={"data_collection": True})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_data_collection_flag.py:41: in start
+    sentry_sdk.init(**options)
+sentry_sdk/_init_implementation.py:56: in _init
+    client = sentry_sdk.Client(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:352: in _get_options
+    rv["data_collection"] = _resolve_data_collection(rv)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:239: in _resolve_data_collection
+    raise TypeError(
+E   TypeError: `data_collection` must be a dict, got 'bool'.
+_________________ test_flag_on_alone_does_not_collect_more_pii _________________
+tests/test_data_collection_flag.py:183: in test_flag_on_alone_does_not_collect_more_pii
+    events = start(send_default_pii=False, _experiments={"data_collection": True})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_data_collection_flag.py:41: in start
+    sentry_sdk.init(**options)
+sentry_sdk/_init_implementation.py:56: in _init
+    client = sentry_sdk.Client(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:352: in _get_options
+    rv["data_collection"] = _resolve_data_collection(rv)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:239: in _resolve_data_collection
+    raise TypeError(
+E   TypeError: `data_collection` must be a dict, got 'bool'.
+_____________ test_flag_on_derives_defaults_from_send_default_pii ______________
+tests/test_data_collection_flag.py:195: in test_flag_on_derives_defaults_from_send_default_pii
+    events = start(send_default_pii=True, _experiments={"data_collection": True})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_data_collection_flag.py:41: in start
+    sentry_sdk.init(**options)
+sentry_sdk/_init_implementation.py:56: in _init
+    client = sentry_sdk.Client(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:352: in _get_options
+    rv["data_collection"] = _resolve_data_collection(rv)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:239: in _resolve_data_collection
+    raise TypeError(
+E   TypeError: `data_collection` must be a dict, got 'bool'.
+_____________ test_should_send_default_pii_unchanged_with_flag_on ______________
+tests/test_data_collection_flag.py:207: in test_should_send_default_pii_unchanged_with_flag_on
+    start(send_default_pii=False, _experiments={"data_collection": True})
+tests/test_data_collection_flag.py:41: in start
+    sentry_sdk.init(**options)
+sentry_sdk/_init_implementation.py:56: in _init
+    client = sentry_sdk.Client(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:352: in _get_options
+    rv["data_collection"] = _resolve_data_collection(rv)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:239: in _resolve_data_collection
+    raise TypeError(
+E   TypeError: `data_collection` must be a dict, got 'bool'.
+____________________ test_flag_only_takes_effect_on_reinit _____________________
+tests/test_data_collection_flag.py:226: in test_flag_only_takes_effect_on_reinit
+    start(debug=True, _experiments={"data_collection": True})
+tests/test_data_collection_flag.py:41: in start
+    sentry_sdk.init(**options)
+sentry_sdk/_init_implementation.py:56: in _init
+    client = sentry_sdk.Client(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:352: in _get_options
+    rv["data_collection"] = _resolve_data_collection(rv)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:239: in _resolve_data_collection
+    raise TypeError(
+E   TypeError: `data_collection` must be a dict, got 'bool'.
+----------------------------- Captured stderr call -----------------------------
+ [sentry] DEBUG: Setting up integrations (with default = False)
+ [sentry] DEBUG: Setting SDK name to 'sentry.python'
+ [sentry] DEBUG: [Profiling] Continuous Profiler is already setup
+ [sentry] DEBUG: [Profiling] Setting up continuous profiler in thread mode
+------------------------------ Captured log call -------------------------------
+DEBUG    sentry_sdk.errors:__init__.py:209 Setting up integrations (with default = False)
+DEBUG    sentry_sdk.errors:client.py:696 Setting SDK name to 'sentry.python'
+DEBUG    sentry_sdk.errors:continuous_profiler.py:77 [Profiling] Continuous Profiler is already setup
+DEBUG    sentry_sdk.errors:continuous_profiler.py:112 [Profiling] Setting up continuous profiler in thread mode
+_______________ test_truthy_non_boolean_flag_value_turns_flag_on _______________
+tests/test_data_collection_flag.py:240: in test_truthy_non_boolean_flag_value_turns_flag_on
+    start(debug=True, _experiments={"data_collection": "yes"})
+tests/test_data_collection_flag.py:41: in start
+    sentry_sdk.init(**options)
+sentry_sdk/_init_implementation.py:56: in _init
+    client = sentry_sdk.Client(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:352: in _get_options
+    rv["data_collection"] = _resolve_data_collection(rv)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:239: in _resolve_data_collection
+    raise TypeError(
+E   TypeError: `data_collection` must be a dict, got 'str'.
+_______________ test_falsy_non_boolean_flag_value_keeps_flag_off _______________
+tests/test_data_collection_flag.py:252: in test_falsy_non_boolean_flag_value_keeps_flag_off
+    start(debug=True, _experiments={"data_collection": 0})
+tests/test_data_collection_flag.py:41: in start
+    sentry_sdk.init(**options)
+sentry_sdk/_init_implementation.py:56: in _init
+    client = sentry_sdk.Client(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:352: in _get_options
+    rv["data_collection"] = _resolve_data_collection(rv)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:239: in _resolve_data_collection
+    raise TypeError(
+E   TypeError: `data_collection` must be a dict, got 'int'.
+_______________ test_client_without_dsn_with_flag_on_is_inactive _______________
+tests/test_data_collection_flag.py:287: in test_client_without_dsn_with_flag_on_is_inactive
+    sentry_sdk.init(default_integrations=False, _experiments={"data_collection": True})
+sentry_sdk/_init_implementation.py:56: in _init
+    client = sentry_sdk.Client(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:352: in _get_options
+    rv["data_collection"] = _resolve_data_collection(rv)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:239: in _resolve_data_collection
+    raise TypeError(
+E   TypeError: `data_collection` must be a dict, got 'bool'.
+__________________ test_flag_on_does_not_crash_the_users_app ___________________
+tests/test_data_collection_flag.py:298: in test_flag_on_does_not_crash_the_users_app
+    events = start(send_default_pii=True, _experiments={"data_collection": True})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_data_collection_flag.py:41: in start
+    sentry_sdk.init(**options)
+sentry_sdk/_init_implementation.py:56: in _init
+    client = sentry_sdk.Client(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:352: in _get_options
+    rv["data_collection"] = _resolve_data_collection(rv)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:239: in _resolve_data_collection
+    raise TypeError(
+E   TypeError: `data_collection` must be a dict, got 'bool'.
+___________ test_flag_off_ignores_data_collection_and_keeps_pii_off ____________
+tests/test_data_collection_flag.py:311: in test_flag_off_ignores_data_collection_and_keeps_pii_off
+    events = start(send_default_pii=False, _experiments={"data_collection": False})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_data_collection_flag.py:41: in start
+    sentry_sdk.init(**options)
+sentry_sdk/_init_implementation.py:56: in _init
+    client = sentry_sdk.Client(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:352: in _get_options
+    rv["data_collection"] = _resolve_data_collection(rv)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:239: in _resolve_data_collection
+    raise TypeError(
+E   TypeError: `data_collection` must be a dict, got 'bool'.
+=========================== short test summary info ============================
+FAILED tests/test_data_collection_flag.py::test_enabling_the_flag_through_experiments_is_logged_once_at_init
+FAILED tests/test_data_collection_flag.py::test_debug_init_with_flag_on_logs_data_collection_enabled_once
+FAILED tests/test_data_collection_flag.py::test_debug_init_with_flag_off_does_not_log_data_collection
+FAILED tests/test_data_collection_flag.py::test_flag_off_keeps_send_default_pii_behaviour
+FAILED tests/test_data_collection_flag.py::test_flag_on_still_attaches_non_personal_request_data
+FAILED tests/test_data_collection_flag.py::test_flag_on_alone_does_not_collect_more_pii
+FAILED tests/test_data_collection_flag.py::test_flag_on_derives_defaults_from_send_default_pii
+FAILED tests/test_data_collection_flag.py::test_should_send_default_pii_unchanged_with_flag_on
+FAILED tests/test_data_collection_flag.py::test_flag_only_takes_effect_on_reinit
+FAILED tests/test_data_collection_flag.py::test_truthy_non_boolean_flag_value_turns_flag_on
+FAILED tests/test_data_collection_flag.py::test_falsy_non_boolean_flag_value_keeps_flag_off
+FAILED tests/test_data_collection_flag.py::test_client_without_dsn_with_flag_on_is_inactive
+FAILED tests/test_data_collection_flag.py::test_flag_on_does_not_crash_the_users_app
+FAILED tests/test_data_collection_flag.py::test_flag_off_ignores_data_collection_and_keeps_pii_off
+14 failed, 4 passed in 0.61s

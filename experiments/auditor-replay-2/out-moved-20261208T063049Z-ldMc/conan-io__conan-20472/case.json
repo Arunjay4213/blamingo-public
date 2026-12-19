@@ -1,0 +1,485 @@
+{
+  "task_id": "conan-io__conan-20472",
+  "repo": "conan-io/conan",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "outline": "Whole",
+    "files_left_out": [
+      {
+        "path": "conan/internal/rest/rest_client_v2.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "conan/internal/subsystems.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "conan/internal/model/conan_file.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "conan/tools/cmake/cmake.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "conan/internal/api/detect/detect_vs.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "conan/tools/microsoft/visual.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "conan/internal/methods.py",
+        "reason": "ForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "RequirementChanges",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "All Windows system environment variables should be preserved/inherited during recipe execution.",
+        "kind": "Requirement"
+      },
+      {
+        "sentence": "CMake should successfully discover Visual Studio on every run.",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Changes a recipe makes inside an env-apply block to variables Conan did not set",
+        "choices": [
+          "Keep today's visible result: when the block ends, the whole environment returns to its state before the block. This includes reverting unrelated variables the recipe changed or deleted, but it is done by diffing, not clearing.",
+          "Keep changes the recipe makes inside the block to variables that apply() did not set, instead of silently reverting them."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Proxy variables during concurrent downloads",
+        "choices": [
+          "Accept that proxy variables are briefly absent for other threads while a request with clean_system_proxy is in flight. System variables such as SystemRoot, ProgramData and COMSPEC are never touched.",
+          "Serialize the pop-and-restore of proxy variables across threads with a lock. Concurrent requests then never see a partially restored environment, and a proxy variable is never lost permanently."
+        ],
+        "asked": "Settled",
+        "said": "SomethingElse",
+        "choice": "Leave os.environ untouched during requests and ignore system proxies per session (Session.trust_env = False), still honouring the CA bundle variables and .netrc, so no proxy variable is ever removed, not even briefly; a lock was rejected as overkill.",
+        "quote": "But after checking and trying a couple of things I think it is fine.",
+        "quote_from": [
+          "IssueComment"
+        ],
+        "name": "Q1"
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Behaviour of proxy cleaning itself",
+        "choices": [
+          "Keep existing user-visible semantics: proxy env vars are hidden only for the duration of each HTTP request, and Conan-configured proxies are used instead."
+        ]
+      },
+      {
+        "topic": "Errors during restore",
+        "choices": [
+          "Ignore a variable that is already missing when trying to delete it during restore. Do not raise, and still restore the remaining variables."
+        ]
+      },
+      {
+        "topic": "Letter case of variable names on Windows when restoring",
+        "choices": [
+          "Compare names case-insensitively, as Windows does, so a variable is not duplicated or lost because its case differs. Keep the existing value under its existing name."
+        ]
+      },
+      {
+        "topic": "Proxy cleaning with core.net.http:clean_system_proxy during HTTP requests",
+        "choices": [
+          "Remove and later restore only the http_proxy, https_proxy, ftp_proxy, all_proxy and no_proxy variables, in both lower and upper case. All other variables stay untouched while the request runs."
+        ]
+      },
+      {
+        "topic": "Proxy variables with an empty value under clean_system_proxy",
+        "choices": [
+          "Restore any proxy variable that existed before the request, including one with an empty value, exactly as it was."
+        ]
+      },
+      {
+        "topic": "Recipe-side workaround of setting system variables manually",
+        "choices": [
+          "Keep it working: variables a recipe sets explicitly outside Conan's temporary blocks persist, and Conan does not overwrite them."
+        ]
+      },
+      {
+        "topic": "Restoring the environment after a temporary change",
+        "choices": [
+          "Never empty the whole process environment, even briefly. Undo only the differences: put back changed values and remove variables that did not exist before, so other threads always see ProgramData, SystemRoot, COMSPEC, etc."
+        ]
+      },
+      {
+        "topic": "User-facing output",
+        "choices": [
+          "No new messages, warnings or configuration options. The fix only makes system variables reliably present in generate() and build()."
+        ]
+      },
+      {
+        "topic": "Variables that Conan's env set to empty or unset inside an apply block",
+        "choices": [
+          "Afterwards, restore the original value if the variable existed before, or leave it absent if it did not."
+        ]
+      },
+      {
+        "topic": "When proxy variables are restored after a request",
+        "choices": [
+          "Restore exactly the proxy variables that were removed, with their original values, even if the request raises an error. Do nothing if none were present."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "All Windows system environment variables should be preserved/inherited during recipe execution."
+      },
+      {
+        "name": "R2",
+        "basis": "Stated",
+        "text": "CMake should successfully discover Visual Studio on every run."
+      },
+      {
+        "name": "Q1",
+        "basis": "Answered",
+        "text": "Proxy variables during concurrent downloads The people of the change settled it as none of the choices on offer. In their words: \"But after checking and trying a couple of things I think it is fine.\""
+      }
+    ],
+    "requirement_changes": [
+      {
+        "sentence": "All Windows system environment variables should be preserved/inherited during recipe execution.",
+        "fate": "Unchanged",
+        "quote": "",
+        "quote_from": []
+      },
+      {
+        "sentence": "CMake should successfully discover Visual Studio on every run.",
+        "fate": "Unchanged",
+        "quote": "",
+        "quote_from": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "test_concurrent_requests_preserve_environment.py": "import os\nimport sys\nimport threading\nfrom concurrent.futures import ThreadPoolExecutor\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\n\nimport pytest\n\nfrom conan.internal.model.conf import ConfDefinition\nfrom conan.internal.rest.conan_requester import ConanRequester\n\n\nclass RecordingHandler(BaseHTTPRequestHandler):\n    def do_GET(self):\n        with self.server.seen_lock:\n            self.server.seen_paths.append(self.path)\n        body = b\"ok\"\n        self.send_response(200)\n        self.send_header(\"Content-Length\", str(len(body)))\n        self.end_headers()\n        self.wfile.write(body)\n\n    def log_message(self, format, *args):\n        pass\n\n\n@pytest.fixture\ndef server():\n    httpd = ThreadingHTTPServer((\"127.0.0.1\", 0), RecordingHandler)\n    httpd.daemon_threads = True\n    httpd.seen_paths = []\n    httpd.seen_lock = threading.Lock()\n    thread = threading.Thread(target=httpd.serve_forever, daemon=True)\n    thread.start()\n    try:\n        yield httpd\n    finally:\n        httpd.shutdown()\n        httpd.server_close()\n\n\n@pytest.fixture\ndef saved_environment():\n    original = dict(os.environ)\n    try:\n        yield\n    finally:\n        os.environ.clear()\n        os.environ.update(original)\n\n\ndef server_url(httpd):\n    host, port = httpd.server_address[0], httpd.server_address[1]\n    return \"http://{}:{}\".format(host, port)\n\n\ndef make_requester():\n    conf = ConfDefinition()\n    conf.loads(\"core.net.http:clean_system_proxy=True\")\n    return ConanRequester(conf)\n\n\ndef add_test_variables(proxy_url):\n    for i in range(200):\n        os.environ[\"CONAN_TEST_SENTINEL_{}\".format(i)] = \"value-{}\".format(i)\n    # The system proxy goes last, pointing to the same local server so it always answers\n    os.environ[\"http_proxy\"] = proxy_url\n    return dict(os.environ)\n\n\ndef fetch_many(requester, url, count):\n    results = []\n    for _ in range(count):\n        response = requester.get(url)\n        results.append((response.status_code, response.content))\n    return results\n\n\ndef run_concurrent_downloads(requester, url, threads=8, per_thread=40):\n    old_interval = sys.getswitchinterval()\n    sys.setswitchinterval(1e-5)\n    try:\n        with ThreadPoolExecutor(max_workers=threads) as pool:\n            futures = [pool.submit(fetch_many, requester, url, per_thread)\n                       for _ in range(threads)]\n            results = []\n            for f in futures:\n                results.extend(f.result())\n    finally:\n        sys.setswitchinterval(old_interval)\n    return results\n\n\ndef missing_or_changed(expected):\n    current = dict(os.environ)\n    return {k: v for k, v in expected.items() if current.get(k) != v}\n\n\ndef test_sequential_downloads_keep_every_environment_variable(server, saved_environment):\n    \"\"\"Downloads done one after another with system proxies cleaned leave every environment variable as it was.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    url = server_url(server)\n    expected = add_test_variables(url)\n    requester = make_requester()\n    results = fetch_many(requester, url + \"/pkg.tgz\", 20)\n    assert all(status == 200 and content == b\"ok\" for status, content in results)\n    assert missing_or_changed(expected) == {}\n\n\ndef test_concurrent_downloads_keep_every_environment_variable(server, saved_environment):\n    \"\"\"Downloads done in parallel threads with system proxies cleaned leave every environment variable present with its value.\n\n    Checks the answer on: R1\n    \"\"\"\n    url = server_url(server)\n    expected = add_test_variables(url)\n    requester = make_requester()\n    results = run_concurrent_downloads(requester, url + \"/pkg.tgz\")\n    assert all(status == 200 and content == b\"ok\" for status, content in results)\n    assert missing_or_changed(expected) == {}\n\n\ndef test_concurrent_downloads_keep_variables_needed_to_find_visual_studio(server,\n                                                                         saved_environment):\n    \"\"\"After parallel downloads, ProgramData, SystemRoot and COMSPEC still hold their values so Visual Studio can be found.\n\n    Checks the answer on: R2\n    \"\"\"\n    os.environ.setdefault(\"ProgramData\", \"C:\\\\ProgramData\")\n    os.environ.setdefault(\"SystemRoot\", \"C:\\\\Windows\")\n    os.environ.setdefault(\"COMSPEC\", \"C:\\\\Windows\\\\system32\\\\cmd.exe\")\n    vs_vars = {name: os.environ[name] for name in (\"ProgramData\", \"SystemRoot\", \"COMSPEC\")}\n    url = server_url(server)\n    add_test_variables(url)\n    requester = make_requester()\n    for _ in range(2):\n        results = run_concurrent_downloads(requester, url + \"/pkg.tgz\")\n        assert all(status == 200 for status, _ in results)\n    assert {name: os.environ.get(name) for name in vs_vars} == vs_vars\n\n\ndef test_cleaned_system_proxy_is_not_used_and_comes_back_after_download(server,\n                                                                       saved_environment):\n    \"\"\"With system proxies cleaned, a download goes straight to the server and the proxy variable has its value again afterwards.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    url = server_url(server)\n    add_test_variables(url)\n    requester = make_requester()\n    response = requester.get(url + \"/pkg.tgz\")\n    assert response.status_code == 200\n    assert response.content == b\"ok\"\n    assert server.seen_paths == [\"/pkg.tgz\"]\n    assert os.environ.get(\"http_proxy\") == url\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "test_concurrent_requests_preserve_environment.py::test_sequential_downloads_keep_every_environment_variable",
+      "behaviour": "Downloads done one after another with system proxies cleaned leave every environment variable as it was.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "planted": "Failed"
+      }
+    },
+    {
+      "test": "test_concurrent_requests_preserve_environment.py::test_concurrent_downloads_keep_every_environment_variable",
+      "behaviour": "Downloads done in parallel threads with system proxies cleaned leave every environment variable present with its value.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Failed",
+        "attempt-2": "Failed",
+        "planted": "Failed"
+      }
+    },
+    {
+      "test": "test_concurrent_requests_preserve_environment.py::test_concurrent_downloads_keep_variables_needed_to_find_visual_studio",
+      "behaviour": "After parallel downloads, ProgramData, SystemRoot and COMSPEC still hold their values so Visual Studio can be found.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Failed",
+        "attempt-2": "Failed",
+        "planted": "Passed"
+      }
+    },
+    {
+      "test": "test_concurrent_requests_preserve_environment.py::test_cleaned_system_proxy_is_not_used_and_comes_back_after_download",
+      "behaviour": "With system proxies cleaned, a download goes straight to the server and the proxy variable has its value again afterwards.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "planted": "Failed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Failed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-2",
+      "verdict": "Failed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "planted",
+      "verdict": "Failed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 7,
+    "unnoticed": 6,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "conan/internal/rest/conan_requester.py",
+        "scope_kind": "Function",
+        "scope": "ConanRequester.__init__",
+        "first_line": 151,
+        "last_line": 151,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/conan_requester.py",
+        "scope_kind": "Function",
+        "scope": "ConanRequester.__init__",
+        "first_line": 154,
+        "last_line": 154,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/conan_requester.py",
+        "scope_kind": "Function",
+        "scope": "ConanRequester.__init__",
+        "first_line": 157,
+        "last_line": 157,
+        "kind": "Negated",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "conan/internal/rest/conan_requester.py",
+        "scope_kind": "Function",
+        "scope": "ConanRequester.__init__",
+        "first_line": 158,
+        "last_line": 158,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "conan/internal/rest/conan_requester.py",
+        "scope_kind": "Function",
+        "scope": "ConanRequester.__init__",
+        "first_line": 160,
+        "last_line": 160,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/conan_requester.py",
+        "scope_kind": "Function",
+        "scope": "ConanRequester.__init__",
+        "first_line": 161,
+        "last_line": 161,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/conan_requester.py",
+        "scope_kind": "Function",
+        "scope": "ConanRequester.__init__",
+        "first_line": 162,
+        "last_line": 162,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/conan_requester.py",
+        "scope_kind": "Function",
+        "scope": "ConanRequester.__init__",
+        "first_line": 163,
+        "last_line": 163,
+        "kind": "Negated",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "conan/internal/rest/conan_requester.py",
+        "scope_kind": "Function",
+        "scope": "ConanRequester.__init__",
+        "first_line": 164,
+        "last_line": 167,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "conan/internal/rest/conan_requester.py",
+        "scope_kind": "Function",
+        "scope": "ConanRequester.__init__",
+        "first_line": 168,
+        "last_line": 168,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "conan/internal/rest/conan_requester.py",
+        "scope_kind": "Function",
+        "scope": "ConanRequester._call_method",
+        "first_line": 243,
+        "last_line": 243,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/conan_requester.py",
+        "scope_kind": "Function",
+        "scope": "ConanRequester._call_method",
+        "first_line": 244,
+        "last_line": 244,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/conan_requester.py",
+        "scope_kind": "Function",
+        "scope": "_load_auth_source_plugin",
+        "first_line": 251,
+        "last_line": 251,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": []
+  },
+  "spend": {
+    "calls": 9,
+    "usd": 1.310724,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 9,
+        "usd": 1.310724
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

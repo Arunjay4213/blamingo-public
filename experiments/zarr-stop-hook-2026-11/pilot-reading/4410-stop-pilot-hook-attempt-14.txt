@@ -1,0 +1,1417 @@
+# zarr-developers__zarr-python-4410 stop-pilot-hook attempt-14
+
+variant {'name': 'none'}; stop check RepoChecks; summary {'cap': 3, 'fired': 2, 'sent_back': 1, 'last': 'Passed'}
+model claude-opus-5-5, effort medium, image blamingo-lint/zarr-developers__zarr-python:1ef30f9308c4a9c6
+cost {'kind': 'Measured', 'usd': 0.7743664}, turns 29, finish Exited, limits {'max_turns': 30, 'max_budget_usd': 1.0, 'timeout_seconds': 1560}
+instruction files loaded: []
+full transcript: ~/blamingo-runs/zarr-developers__zarr-python/v1/attempts/zarr-developers__zarr-python-4410/attempt-14/transcript.jsonl
+
+## The task as the agent saw it
+fix(api): validate a new node before deleting the existing one
+
+This PR fixes a nasty data deletion bug where opening / creating a group with clobber mode (mode="w" or overwrite=True) would wipe existing nodes even if something failed in creating the new node (e.g. invalid metadata).
+
+:robot: _AI text below_ :robot:
+
+Opening or creating an array or group with `mode="w"` or `overwrite=True` no longer deletes the existing node when the call fails. Previously the existing node was deleted before the new one was validated, so an invalid argument (for example `zarr.open(store, mode="w", config=...)`, an invalid `fill_value`, attributes that are not JSON, or an array `zarr.save_group` cannot store) destroyed the existing data and created nothing. Deletion now belongs to node creation: `StorePath.open(mode="w")` no longer erases the keys under the path, and the node written there replaces them once its metadata is valid. On a store that cannot delete keys, such as `ZipStore`, `mode="w"` creates the node when the path is empty and raises `ContainsArrayError` or `ContainsGroupError` when a node already exists, instead of `NotImplementedError`.
+
+### Example
+
+```python
+store = zarr.storage.MemoryStore()
+zarr.create_array(store, shape=(4,), dtype="int32")[:] = 1
+
+zarr.open(store=store, mode="w", config={"order": "F"})
+# TypeError: open_group() got an unexpected keyword argument 'config'
+sorted(store._store_dict)  # [] before this PR; ['c/0', 'zarr.json'] after
+```
+
+The agent found this while auditing `**kwargs` forwarding (the same audit that produced #4408). A scan of 17 failing calls to overwriting entry points found that 12 of them lost data, including `zarr.create_array(..., overwrite=True, fill_value=<invalid>)` and `zarr.group(..., overwrite=True, attributes=<not JSON>)`.
+
+### Cause
+
+There were two deletion points, and both ran before validation:
+
+1. **`StorePath.open(mode="w")`** erased the path when the `StorePath` was built, before the API function dispatched. This affected `open`, `open_array`, `open_group`, `create`, `save_array` and `save_group`.
+2. **`overwrite=True`** deleted the node before its metadata was built, in `AsyncArray._create_v2`/`_create_v3`, `init_array` and `AsyncGroup.from_store`.
+
+### Fix
+
+- A new `save_new_metadata` in `zarr.core.metadata.io` encodes the new metadata first, then deletes the existing node (or checks that none exists), then writes. It replaces `_prepare_overwrite` and the copy of that logic in `AsyncGroup.from_store`.
+- `StorePath.open(mode="w")` no longer deletes anything; it validates the mode against the store like `"a"` does (`"w-"` still checks that the path is empty). Every API function passes its mode through unchanged, and the ones that create nodes do so with `overwrite=True` when the mode is `"w"`. `open` and `open_array` skip their "open the existing node" probe for mode `"w"`. `create(mode="w")` now also sets `overwrite=True`, which was previously implied only by the up-front erase; with a `StorePath` argument, `mode="w"` therefore now overwrites (the other modes still have no effect, as documented).
+- `save_group` checks its arguments, and resolves every array's data type, before it replaces the group. The replacement is an explicit `AsyncGroup.from_store(..., overwrite=True)`.
+- A store that cannot delete keys used to raise `NotImplementedError` from the eager erase. It now takes the same path as `overwrite=True` always did on such stores: create when the path is empty, raise `ContainsArrayError`/`ContainsGroupError` when a node exists. The `mode` docstrings of `open`, `open_group` and `create` say so.
+
+A mode `"w"` call that succeeds behaves as before: everything under the path is deleted and the new node is written.
+
+### Tests
+
+- `test_overwrite_replaces_existing_node`: 10 entry points × existing array or group-with-children × zarr format 2/3, checking that a successful overwrite leaves the store exactly as the same call leaves an empty store.
+- `test_overwrite_without_deletes_creates_node` / `..._keeps_existing_node`: the same 10 entry points over `ZipStore`.
+- `test_overwrite_read_only_store_names_mode`: the read-only error names `'w'`.
+- One test per failure kind, each parametrized over the affected entry points: invalid keyword, invalid fill value, unencodable attributes, and `save_group` with a non-array argument or an array whose data type cannot be stored. Each asserts that the store contents are unchanged.
+- `test_store_path_open_w_keeps_keys`: `StorePath.open(mode="w")` leaves keys in place.
+
+### Not covered
+
+`save_group` still replaces the group before writing its arrays, so a chunk that fails to encode while being written loses the old group. Once the arguments pass validation, that replacement is the documented `mode="w"` behaviour of `save_group`.
+
+<details>
+<summary>Stack bookkeeping</summary>
+
+Rebased onto `main` after #4455 and #4412 merged. #4455 documented `mode` on `create`; the sentence about `StorePath` arguments was updated here because `mode="w"` now sets `overwrite`.
+
+</details>
+
+This change is pull request #4410.
+
+Make the change described above in this repository, then stop. Each shell command you run is run by bash in a new container, where this repository is at the same path as here and there is no network. Pipes, redirects, `&&` and variables work as in any shell. Files a command changes in the repository are kept and are part of your change. Nothing else is kept from one call to the next: each call starts in the root of the repository with the same environment, /tmp is emptied, and processes left running are stopped. Everything outside the repository and /tmp is read-only, so nothing can be installed. The installed dependencies are in the container only, under /opt/venv: read them with shell commands such as `cat` and `grep`, because the Read, Grep and Glob tools see only the repository. The whole session is stopped after 1560 seconds. A call is stopped after 600 seconds, and when its container uses more than 8 GB of memory. The container gets 2 CPUs, although programs in it count every core of the machine.
+
+## Shell calls and hook firings, in time order (26 calls, 2 firings)
+--- call at 2026-11-18T12:22:16+00:00: {'kind': 'Exited', 'code': 0} 4.4s
+cd src/zarr; cat core/metadata/io.py; sed -n 1,200p storage/_common.py | grep -n "" | sed -n 60,200p
+--- output, end:
+    return await get_json(self.store, self.path, byte_range=byte_range)
+181:
+182:    async def set(self, value: Buffer) -> None:
+183:        """
+184:        Write bytes to the store.
+185:
+186:        Parameters
+187:        ----------
+188:        value : Buffer
+189:            The buffer to write.
+190:        """
+191:        await self.store.set(self.path, value)
+192:
+193:    async def delete(self) -> None:
+194:        """
+195:        Delete the key from the store.
+196:
+197:        Raises
+198:        ------
+199:        NotImplementedError
+200:            If the store does not support deletion.
+
+--- call at 2026-11-18T12:22:16+00:00: {'kind': 'Exited', 'code': 0} 5.01s
+cd src/zarr; grep -n "_prepare_overwrite\|mode == \"w\"\|mode=\"w\"\|delete_dir\|overwrite" storage/_common.py core/metadata/io.py core/group.py core/array.py api/asynchronous.py | head -120
+--- output, end:
+ite : bool, optional
+api/asynchronous.py:1061:        Prefer `overwrite`. The access mode used to open `store`; the default, `None`,
+api/asynchronous.py:1065:          unless `overwrite` is `True`.
+api/asynchronous.py:1067:          not set), even if `overwrite` is `False`. On a store that cannot delete
+api/asynchronous.py:1069:        - `'w-'` fails if anything is stored under `path`, even if `overwrite` is
+api/asynchronous.py:1127:        overwrite=overwrite,
+api/asynchronous.py:1328:            overwrite = _infer_overwrite(mode)
+api/asynchronous.py:1333:                overwrite=overwrite,
+
+--- call at 2026-11-18T12:22:18+00:00: {'kind': 'Exited', 'code': 0} 0.3s
+cd src/zarr; sed -n 330,360p core/array.py; sed -n 620,780p core/array.py; sed -n 4525,4545p core/array.py; sed -n 495,540p core/group.py
+--- output, end:
+utes=attributes, zarr_format=zarr_format),
+            store_path=store_path,
+        )
+        await group._save_metadata(ensure_parents=True)
+        return group
+
+    @classmethod
+    async def open(
+        cls,
+        store: StoreLike,
+        zarr_format: ZarrFormat | None = 3,
+        use_consolidated: bool | str | None = None,
+    ) -> AsyncGroup:
+        """Open a new AsyncGroup
+
+        Parameters
+        ----------
+        store : StoreLike
+        zarr_format : {2, 3}, optional
+        use_consolidated : bool or str, default None
+            Whether to use consolidated metadata.
+
+
+--- call at 2026-11-18T12:22:21+00:00: {'kind': 'Exited', 'code': 0} 0.3s
+cd src/zarr; grep -n "_save_metadata\|save_metadata" core/array.py core/group.py; sed -n 4545,4660p core/array.py
+--- output, end:
+ing=chunk_key_encoding_parsed,
+            codecs=codecs_out,
+            dimension_names=dimension_names,
+            attributes=attributes,
+        )
+
+    arr = AsyncArray(metadata=meta, store_path=store_path, config=config)
+    await arr._save_metadata(meta, ensure_parents=True)
+    return arr
+
+
+async def create_array(
+    store: StoreLike,
+    *,
+    name: str | None = None,
+    shape: ShapeLike | None = None,
+    dtype: ZDTypeLike | None = None,
+    data: np.ndarray[Any, np.dtype[Any]] | None = None,
+    chunks: ChunksLike | Literal["auto"] = "auto",
+    shards: ShardsLike | None = None,
+
+--- call at 2026-11-18T12:22:39+00:00: {'kind': 'Exited', 'code': 0} 5.21s
+cd src/zarr; cat >> core/metadata/io.py <<'EOF'
+
+
+async def save_new_metadata(
+    store_path: StorePath,
+    metadata: ArrayMetadata | GroupMetadata,
+    *,
+    overwrite: bool,
+    ensure_parents: bool = True,
+) -> None:
+    """Write the metadata of a new node, replacing any existing node only once it is valid.
+
+    The metadata is encoded first, so that invalid metadata raises before anything in
+    the store is changed. Then, if `overwrite` is true and the store supports deletes,
+    any existing node at `store_path` is deleted; otherwise the absence of an existing
+    node is enforced (raising `ContainsArrayError` or `ContainsGroupError`). Finally the
+    metadata is written.
+
+    Parameters
+    ----------
+    store_path : StorePath
+        Location of the new node.
+    metadata : ArrayMetadata | GroupMetadata
+        Metadata of the new node.
+    overwrite : bool
+        Whether to replace an existing node at `store_path`.
+    ensure_parents : bool, optional
+        Create any missing parent groups, and check no existing parents are arrays.
+    """
+    # Encoding validates the metadata (e.g. that attributes and fill value are JSON
+    # serializable). Do it before touching the store.
+    metadata.to_buffer_dict(default_buffer_prototype())
+
+    if overwrite and store_path.store.supports_deletes:
+        await store_path.delete_dir()
+    else:
+        await ensure_no_existing_node(store_path, zarr_format=metadata.zarr_format)
+
+    await save_metadata(store_path, metadata, ensure_parents=ensure_parents)
+EOF
+python - <<'EOF'
+import re
+p='core/array.py'; s=open(p).read()
+start=s.index("async def _prepare_overwrite(")
+end=s.index("@dataclass(frozen=True)\nclass AsyncArray[")
+s=s[:start]+s[end:]
+s=s.replace("        await _prepare_overwrite(store_path, zarr_format=3, overwrite=overwrite)\n\n","")
+s=s.replace("        await _prepare_overwrite(store_path, zarr_format=2, overwrite=overwrite)\n\n","")
+s=s.replace("    await _prepare_overwrite(store_path, zarr_format=zarr_format, overwrite=overwrite)\n\n","")
+assert "_prepare_overwrite" not in s
+old="""        array = cls(metadata=metadata, store_path=store_path, config=config)
+        await array._save_metadata(metadata, ensure_parents=True)
+        return array"""
+new="""        array = cls(metadata=metadata, store_path=store_path, config=config)
+        await save_new_metadata(store_path, metadata, overwrite=overwrite)
+        return array"""
+assert s.count(old)==2; s=s.replace(old,new)
+old="""    arr = AsyncArray(metadata=meta, store_path=store_path, config=config)
+    await arr._save_metadata(meta, ensure_parents=True)"""
+assert old in s
+s=s.replace(old,"""    arr = AsyncArray(metadata=meta, store_path=store_path, config=config)
+    await save_new_metadata(store_path, meta, overwrite=overwrite)""")
+s=s.replace("from zarr.core.metadata.io import save_metadata","from zarr.core.metadata.io import save_metadata, save_new_metadata")
+open(p,'w').write(s)
+p='core/group.py'; s=open(p).read()
+old=s[s.index("        if overwrite:\n            if store_path.store.supports_deletes:"):s.index("        return group\n\n    @classmethod\n    async def open(")]
+s=s.replace(old,"""        attributes = attributes or {}
+        group = cls(
+            metadata=GroupMetadata(attributes=attributes, zarr_format=zarr_format),
+            store_path=store_path,
+        )
+        await save_new_metadata(store_path, group.metadata, overwrite=overwrite)
+""")
+s=s.replace("from zarr.core.metadata.io import save_metadata","from zarr.core.metadata.io import save_metadata, save_new_metadata")
+open(p,'w').write(s)
+EOF
+grep -n "ensure_no_existing_node" core/array.py core/group.py | head
+--- output, end:
+core/array.py:149:from zarr.storage._common import StorePath, ensure_no_existing_node, make_store_path
+core/group.py:65:from zarr.storage._common import ensure_no_existing_node, make_store_path
+
+--- call at 2026-11-18T12:22:43+00:00: {'kind': 'Exited', 'code': 0} 0.3s
+cd src/zarr; python - <<'EOF'
+p='storage/_common.py'; s=open(p).read()
+s=s.replace("""            case "w":
+                await self.delete_dir()
+""","")
+s=s.replace("""        * If the mode is 'w'  and the store is not read-only, delete all keys nested within the StorePath.
+""","""        * If the mode is 'w', nothing is deleted here: the node created at the path replaces any
+          existing keys once its metadata is valid.
+""")
+open(p,'w').write(s)
+EOF
+grep -c "ensure_no_existing_node" core/array.py core/group.py
+grep -n "mode\b\|mode=\|def \|overwrite" api/asynchronous.py | grep -v '^\s*#' | sed -n 1,400p | grep -v "^[0-9]*:\s*\(mode\|overwrite\) :" | head -150
+--- output, end:
+e = kwargs.pop("mode", None)
+1319:    store_path = await make_store_path(store, path=path, mode=mode, storage_options=storage_options)
+1327:        if not store_path.read_only and mode in _CREATE_MODES:
+1328:            overwrite = _infer_overwrite(mode)
+1333:                overwrite=overwrite,
+1340:async def open_like(
+1357:        If `mode` is omitted or `None`, it defaults to `"a"`. Pass `mode="r"` when
+1370:    if like_kwargs.get("mode") is None:
+1371:        like_kwargs["mode"] = "a"
+1375:async def zeros(shape: tuple[int, ...], **kwargs: Any) -> AnyAsyncArray:
+1394:async def zeros_like(
+
+--- call at 2026-11-18T12:22:46+00:00: {'kind': 'Exited', 'code': 0} 0.3s
+cd src/zarr; sed -n 395,430p api/asynchronous.py; sed -n 520,605p api/asynchronous.py; sed -n 876,900p api/asynchronous.py; sed -n 1056,1135p api/asynchronous.py; sed -n 1316,1340p api/asynchronous.py; sed -n 360,372p api/asynchronous.py
+--- output, end:
+ open. See the
+        [storage documentation in the user guide][user-guide-store-like]
+        for a description of all valid StoreLike values.
+    mode : {'r', 'r+', 'a', 'w', 'w-'}, optional
+        Persistence mode: 'r' means read only (must exist); 'r+' means
+        read/write (must exist); 'a' means read/write (create if doesn't
+        exist); 'w' means create (overwrite if exists); 'w-' means create
+        (fail if exists).
+        If the store is read-only, the default is 'r'; otherwise, it is 'a'.
+    zarr_format : {2, 3, None}, optional
+        The zarr format to use when saving.
+
+--- call at 2026-11-18T12:22:53+00:00: {'kind': 'Exited', 'code': 0} 0.3s
+cd src/zarr; grep -n "_READ_MODES\|_CREATE_MODES\|_OVERWRITE_MODES" api/asynchronous.py | head -5; grep -n "^def get_data_type_from_native_dtype\|^def parse_dtype" -r core/dtype/ | head
+--- output, end:
+99:_READ_MODES: tuple[AccessModeLiteral, ...] = ("r", "r+", "a")
+100:_CREATE_MODES: tuple[AccessModeLiteral, ...] = ("a", "w", "w-")
+101:_OVERWRITE_MODES: tuple[AccessModeLiteral, ...] = ("w",)
+108:    return mode in _OVERWRITE_MODES
+884:        if mode in _READ_MODES:
+core/dtype/__init__.py:164:def get_data_type_from_native_dtype(dtype: npt.DTypeLike) -> ZDType[TBaseDType, TBaseScalar]:
+core/dtype/__init__.py:233:def parse_dtype(
+
+--- call at 2026-11-18T12:23:04+00:00: {'kind': 'Exited', 'code': 0} 0.3s
+cd src/zarr; python - <<'EOF'
+p='api/asynchronous.py'; s=open(p).read()
+def rep(old,new,count=1):
+    global s
+    assert s.count(old)==count,(old,s.count(old)); s=s.replace(old,new)
+rep('''    # TODO: the mode check below seems wrong!
+    if "shape" not in kwargs and mode in {"a", "r", "r+", "w"}:
+        try:''','''    # With mode "w", any existing node is replaced, so there is nothing to open.
+    if "shape" not in kwargs and mode in {"a", "r", "r+", "w"}:
+        if mode == "w":
+            return await open_group(store=store_path, zarr_format=zarr_format, mode=mode, **kwargs)
+        try:''')
+rep('''    try:
+        return await AsyncArray.open(store_path, zarr_format=zarr_format)
+    except FileNotFoundError as err:
+        if not store_path.read_only and mode in _CREATE_MODES:''','''    try:
+        if mode == "w":
+            # Any existing node is replaced by the new array, so do not open it.
+            raise FileNotFoundError(store_path)
+        return await AsyncArray.open(store_path, zarr_format=zarr_format)
+    except FileNotFoundError as err:
+        if not store_path.read_only and mode in _CREATE_MODES:''')
+rep('''    if mode is None:
+        mode = "a"
+    store_path = await make_store_path(store, path=path, mode=mode, storage_options=storage_options)
+
+    config_parsed''','''    if mode is None:
+        mode = "a"
+    store_path = await make_store_path(store, path=path, mode=mode, storage_options=storage_options)
+    if _infer_overwrite(mode):
+        # The new array replaces any existing node once its metadata is valid.
+        overwrite = True
+
+    config_parsed''')
+# save_group
+old_start=s.index('    store_path = await make_store_path(store, path=path, mode="w", storage_options=storage_options)\n\n    if zarr_format is None:')
+old_end=s.index('@deprecated("Use AsyncGroup.tree instead."')
+rep(s[old_start:old_end],'''    if zarr_format is None:
+        zarr_format = _default_zarr_format()
+
+    # Check every argument before replacing the existing group, so that an invalid
+    # argument leaves the store unchanged.
+    for arg in args:
+        if not isinstance(arg, NDArrayLike):
+            raise TypeError(
+                "All arguments must be numpy or other NDArrayLike arrays (except store, path, storage_options, and zarr_format)"
+            )
+    for k, v in kwargs.items():
+        if not isinstance(v, NDArrayLike):
+            raise TypeError(f"Keyword argument '{k}' must be a numpy or other NDArrayLike array")
+
+    if len(args) == 0 and len(kwargs) == 0:
+        raise ValueError("at least one array must be provided")
+
+    arrays = {f"arr_{i}": arr for i, arr in enumerate(args)} | kwargs
+    for arr in arrays.values():
+        native_dtype = np.asarray(arr).dtype if np.isscalar(arr) else arr.dtype
+        zdtype = get_data_type_from_native_dtype(native_dtype)
+        if zarr_format == 2:
+            zdtype.to_json(zarr_format=2)
+
+    store_path = await make_store_path(store, path=path, mode="w", storage_options=storage_options)
+    await AsyncGroup.from_store(store_path, zarr_format=zarr_format, overwrite=True)
+
+    # `store_path` already consumed `storage_options`, so passing them on again would
+    # make `make_store_path` reject them as unused.
+    aws = [
+        save_array(store_path, arr, zarr_format=zarr_format, path=name)
+        for name, arr in arrays.items()
+    ]
+    await asyncio.gather(*aws)
+
+
+''')
+open(p,'w').write(s)
+EOF
+grep -n "get_data_type_from_native_dtype\|^import numpy\|^from zarr.core.group import\|AsyncGroup" api/asynchronous.py | head
+--- output, end:
+8:import numpy as np
+9:import numpy.typing as npt
+33:from zarr.core.dtype import ZDTypeLike, get_data_type_from_native_dtype
+34:from zarr.core.group import (
+35:    AsyncGroup,
+204:) -> AsyncGroup:
+230:    group: AsyncGroup
+244:    group = await AsyncGroup.open(store_path, zarr_format=zarr_format, use_consolidated=False)
+356:) -> AnyAsyncArray | AsyncGroup:
+436:) -> AsyncGroup:
+
+--- call at 2026-11-18T12:23:16+00:00: {'kind': 'Exited', 'code': 0} 1.4s
+cd src/zarr; python - <<'EOF'
+p='api/asynchronous.py'; s=open(p).read()
+s=s.replace('''        native_dtype = np.asarray(arr).dtype if np.isscalar(arr) else arr.dtype
+        zdtype = get_data_type_from_native_dtype(native_dtype)
+        if zarr_format == 2:
+            zdtype.to_json(zarr_format=2)''','''        zdtype = get_data_type_from_native_dtype(arr.dtype)
+        zdtype.to_json(zarr_format=zarr_format)''')
+open(p,'w').write(s)
+EOF
+cd /tmp && /opt/venv/bin/python - <<'EOF'
+import zarr, numpy as np, warnings
+warnings.simplefilter("ignore")
+def mk(fmt=3):
+    st=zarr.storage.MemoryStore(); zarr.create_array(st, shape=(4,), dtype="int32", zarr_format=fmt)[:]=1; return st
+def chk(name, f, fmt=3):
+    st=mk(fmt); before=sorted(st._store_dict)
+    try: f(st); print(name,"NO ERROR", sorted(st._store_dict))
+    except Exception as e: print(name, type(e).__name__, "kept" if sorted(st._store_dict)==before else "LOST", sorted(st._store_dict))
+chk("open config", lambda st: zarr.open(st, mode="w", config={"order":"F"}))
+chk("create_array fill", lambda st: zarr.create_array(st, shape=(2,), dtype="int32", fill_value="x", overwrite=True))
+chk("group attrs", lambda st: zarr.group(st, overwrite=True, attributes={"a": object()}))
+chk("open_group attrs", lambda st: zarr.open_group(st, mode="w", attributes={"a": object()}))
+chk("create fill", lambda st: zarr.create(shape=(2,), store=st, mode="w", fill_value="x"))
+chk("open_array fill", lambda st: zarr.open_array(st, mode="w", shape=(2,), fill_value="x"))
+chk("save_group bad", lambda st: zarr.save_group(st, np.arange(3), x=[1]))
+for fmt in (2,3):
+    for dt in ["M8", "m8", "O", "V0", np.dtype([("a","i4")]), "U"]:
+        chk(f"save_group {fmt} {dt}", lambda st: zarr.save_group(st, np.zeros(2, dtype=dt), zarr_format=fmt), fmt)
+st=mk(); zarr.open(st, mode="w"); print("ok open w", sorted(st._store_dict))
+st=mk(); zarr.save_group(st, a=np.arange(3)); print("ok sg", sorted(st._store_dict))
+EOF
+--- output, end:
+', '<i4')] NO ERROR ['.zattrs', '.zgroup', 'arr_0/.zarray', 'arr_0/.zattrs']
+save_group 2 U NO ERROR ['.zattrs', '.zgroup', 'arr_0/.zarray', 'arr_0/.zattrs']
+save_group 3 M8 NO ERROR ['arr_0/c/0', 'arr_0/zarr.json', 'zarr.json']
+save_group 3 m8 NO ERROR ['arr_0/c/0', 'arr_0/zarr.json', 'zarr.json']
+save_group 3 O ValueError kept ['c/0', 'zarr.json']
+save_group 3 V0 ValueError kept ['c/0', 'zarr.json']
+save_group 3 [('a', '<i4')] NO ERROR ['arr_0/zarr.json', 'zarr.json']
+save_group 3 U NO ERROR ['arr_0/zarr.json', 'zarr.json']
+ok open w ['zarr.json']
+ok sg ['a/c/0', 'a/zarr.json', 'zarr.json']
+
+--- call at 2026-11-18T12:23:20+00:00: {'kind': 'Exited', 'code': 0} 0.3s
+cd src/zarr; python - <<'EOF'
+p='api/asynchronous.py'; s=open(p).read()
+old="""        exist); 'w' means create (overwrite if exists); 'w-' means create
+        (fail if exists)."""
+n=s.count(old); print(n)
+s=s.replace(old,"""        exist); 'w' means create (overwrite if exists); 'w-' means create
+        (fail if exists). With 'w', an existing node is only replaced once the
+        new one is valid; on a store that cannot delete keys, 'w' raises an
+        error instead of replacing an existing node.""")
+old="""        `mode` has no effect, and is not validated, if `store` is a `StorePath`."""
+assert old in s
+s=s.replace(old,"""        If `store` is a `StorePath`, `mode` is not validated, and only `'w'` has an
+        effect: it sets `overwrite` to `True`.""")
+open(p,'w').write(s)
+EOF
+grep -rn "'w' means create (overwrite" api/asynchronous.py | wc -l
+--- output, end:
+2
+2
+
+--- call at 2026-11-18T12:24:41+00:00: {'kind': 'Exited', 'code': 0} 76.47s
+cd /tmp && /opt/venv/bin/python - <<'EOF'
+import zarr, warnings
+warnings.simplefilter("ignore")
+from zarr.storage import ZipStore
+for f in [lambda st: zarr.open(st, mode="w"), lambda st: zarr.open_array(st, mode="w", shape=(2,)), lambda st: zarr.create(shape=(2,), store=st, mode="w"), lambda st: zarr.open_group(st, mode="w")]:
+    st=ZipStore("/tmp/a.zip", mode="w"); f(st); print("empty ok")
+    try: f(st); print("NO ERROR")
+    except Exception as e: print(type(e).__name__)
+    st.close(); import os; os.remove("/tmp/a.zip")
+EOF
+cd /var/tmp/blamingo-work/73442d364004/zarr-python && timeout 580 /opt/venv/bin/python -m pytest -x -q -p no:cacheprovider tests/test_api.py tests/test_group.py tests/test_store tests/test_api tests/test_metadata 2>&1 | tail -15
+--- output, end:
+test_store/test_stateful.py:28: need --run-slow-hypothesis option to run
+SKIPPED [3] tests/test_store/test_stateful.py: need --run-slow-hypothesis option to run
+SKIPPED [1] src/zarr/testing/store.py:421: store does not support deletes
+SKIPPED [1] src/zarr/testing/store.py:429: store does not support deletes
+SKIPPED [1] src/zarr/testing/store.py:442: store does not support deletes
+FAILED tests/test_api/test_synchronous.py::test_docstrings_match[create] - as...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 2385 passed, 425 skipped in 70.23s (0:01:10)
+
+--- call at 2026-11-18T12:26:48+00:00: {'kind': 'Exited', 'code': 0} 0.3s
+ls tests/test_api/; grep -n "^import\|^from" tests/test_api/test_asynchronous.py | head -30
+--- output, end:
+test_asynchronous.py
+test_synchronous.py
+1:from __future__ import annotations
+3:import json
+4:from dataclasses import dataclass
+5:from typing import TYPE_CHECKING
+7:import numpy as np
+8:import pytest
+10:from zarr import create_array
+11:from zarr.api.asynchronous import _get_shape_chunks, _like_args, group, open
+12:from zarr.core.buffer.core import default_buffer_prototype
+13:from zarr.core.group import AsyncGroup
+
+--- call at 2026-11-18T12:26:53+00:00: {'kind': 'Exited', 'code': 0} 127.12s
+cd src/zarr; python - <<'EOF'
+p='api/synchronous.py'; s=open(p).read()
+old="""        exist); 'w' means create (overwrite if exists); 'w-' means create
+        (fail if exists)."""
+print(s.count(old))
+s=s.replace(old,"""        exist); 'w' means create (overwrite if exists); 'w-' means create
+        (fail if exists). With 'w', an existing node is only replaced once the
+        new one is valid; on a store that cannot delete keys, 'w' raises an
+        error instead of replacing an existing node.""")
+old="""        `mode` has no effect, and is not validated, if `store` is a `StorePath`."""
+print(s.count(old))
+s=s.replace(old,"""        If `store` is a `StorePath`, `mode` is not validated, and only `'w'` has an
+        effect: it sets `overwrite` to `True`.""")
+open(p,'w').write(s)
+EOF
+cd ../..; timeout 580 /opt/venv/bin/python -m pytest -q -p no:cacheprovider tests/test_api.py tests/test_group.py tests/test_store tests/test_api tests/test_metadata tests/test_array.py 2>&1 | grep -E "FAILED|passed|failed" | tail -15
+--- output, end:
+2
+1
+5106 passed, 1176 skipped in 117.41s (0:01:57)
+
+--- call at 2026-11-18T12:27:22+00:00: {'kind': 'Exited', 'code': 0} 8.01s
+cat "/var/tmp/blamingo-work/73442d364004/zarr-python.claude-tmp/claude-1000/-var-tmp-blamingo-work-73442d364004-zarr-python/6bebf3d6-0dea-448d-aad2-4caa565b0a4e/tasks/buk2ylg4a.output" | tail -5
+python - <<'EOF'
+p='tests/test_api/test_overwrite.py'; s=open(p).read()
+s=s.replace('''        OVERWRITE_CALLS[name](store, 3)
+        assert "zarr.json" in [k async for k in _alist(store)] or True
+
+
+async def _alist(store: Any) -> Any:  # pragma: no cover - helper
+    async for k in store.list():
+        yield k
+''','''        OVERWRITE_CALLS[name](store, 3)
+        assert asyncio.run(store.exists("zarr.json"))
+''')
+s=s.replace("from collections.abc","import asyncio\nfrom collections.abc")
+open(p,'w').write(s)
+EOF
+timeout 300 /opt/venv/bin/python -m pytest -q -p no:cacheprovider tests/test_api/test_overwrite.py 2>&1 | tail -15
+--- output, end:
+a> at 0xee9d8d2e72e0>], [<function <lambda> at 0xee9d8d2e7380>], [<function <lambda> at 0xee9d8d2e7420>], [<function <lambda> at 0xee9d8d2e74c0>], [<function <lambda> at 0xee9d8d2e7560>]
+IDs:            <lambda>, <lambda>, <lambda>, <lambda>, <lambda>
+Duplicates:     <lambda>
+
+You can fix this problem using `@pytest.mark.parametrize(..., ids=...)` or `pytest.param(..., id=...)`.
+=========================== short test summary info ============================
+ERROR tests/test_api/test_overwrite.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.14s
+
+--- call at 2026-11-18T12:27:27+00:00: {'kind': 'Exited', 'code': 0} 0.4s
+python - <<'EOF'
+import re
+p='tests/test_api/test_overwrite.py'; s=open(p).read()
+# convert each "    \"call\",\n    [ ... ],\n)" block to use ids
+def fix(m):
+    body=m.group(1)
+    return '    "call",\n    [' + body + '],\n    ids=lambda c: f"case{id(c) % 997}",\n)'
+# simpler: use explicit enumerated ids via a helper
+s=s.replace('@pytest.mark.parametrize(\n    "call",\n    [', '@pytest.mark.parametrize(\n    "call",\n    _cases(')
+s=s.replace('    ],\n)\ndef test_', '    ),\n)\ndef test_')
+s=s.replace('def _assert_unchanged', '''def _cases(*calls: Call) -> list[Any]:
+    return [pytest.param(c, id=str(i)) for i, c in enumerate(calls)]
+
+
+def _assert_unchanged''')
+open(p,'w').write(s)
+EOF
+grep -n "_cases\|),$" tests/test_api/test_overwrite.py | head -20
+--- output, end:
+store, a=np.arange(2), zarr_format=fmt),
+92:def _cases(*calls: Call) -> list[Any]:
+107:    _cases(
+108:        lambda s: zarr.open(s, mode="w", config={"order": "F"}),
+109:        lambda s: zarr.open_group(s, mode="w", config={"order": "F"}),
+110:        lambda s: zarr.open_array(s, mode="w", shape=(2,), not_a_kwarg=1),
+111:        lambda s: zarr.create(shape=(2,), store=s, mode="w", not_a_kwarg=1),
+112:        lambda s: zarr.save_array(s, np.arange(2), mode="w", not_a_kwarg=1),
+113:    ),
+121:    _cases(
+122:        lambda s: zarr.open(s, mode="w", shape=(2,), dtype="int32", fill_value="x"),
+
+--- call at 2026-11-18T12:27:32+00:00: {'kind': 'Exited', 'code': 0} 3.3s
+timeout 300 /opt/venv/bin/python -m pytest -q -p no:cacheprovider tests/test_api/test_overwrite.py 2>&1 | grep -E "^FAILED|passed|failed|Error" | head -30
+--- output, end:
+90 passed in 0.44s
+
+--- call at 2026-11-18T12:27:37+00:00: {'kind': 'Exited', 'code': 0} 0.4s
+sed -i 's/from zarr.storage._common import StorePath, ensure_no_existing_node, make_store_path/from zarr.storage._common import StorePath, make_store_path/' src/zarr/core/array.py
+sed -i 's/from zarr.storage._common import ensure_no_existing_node, make_store_path/from zarr.storage._common import make_store_path/' src/zarr/core/group.py
+ls /opt/venv/bin | grep -E "ruff|mypy"; /opt/venv/bin/ruff check src tests/test_api/test_overwrite.py 2>&1 | tail -20; /opt/venv/bin/ruff format src tests/test_api/test_overwrite.py 2>&1|tail -2
+--- output, end:
+^^^^^^^^^^^^^
+1346 |         return await AsyncArray.open(store_path, zarr_format=zarr_format)
+1347 |     except FileNotFoundError as err:
+     |
+
+TC003 Move standard library import `pathlib.Path` into a type-checking block
+ --> tests/test_api/test_overwrite.py:7:21
+  |
+5 | import asyncio
+6 | from collections.abc import Callable
+7 | from pathlib import Path
+  |                     ^^^^
+8 | from typing import Any
+  |
+help: Move into type-checking block
+
+Found 2 errors.
+No fixes available (1 hidden fix can be enabled with the `--unsafe-fixes` option).
+1 file reformatted, 99 files left unchanged
+
+--- call at 2026-11-18T12:27:47+00:00: {'kind': 'Exited', 'code': 0} 5.01s
+python - <<'EOF'
+p='src/zarr/api/asynchronous.py'; s=open(p).read()
+old='''    try:
+        if mode == "w":
+            # Any existing node is replaced by the new array, so do not open it.
+            raise FileNotFoundError(store_path)
+        return await AsyncArray.open(store_path, zarr_format=zarr_format)
+    except FileNotFoundError as err:
+        if not store_path.read_only and mode in _CREATE_MODES:
+            overwrite = _infer_overwrite(mode)
+            _zarr_format = zarr_format or _default_zarr_format()
+            return await create(
+                store=store_path,
+                zarr_format=_zarr_format,
+                overwrite=overwrite,
+                **kwargs,
+            )
+        msg'''
+new='''    # With mode "w", any existing node is replaced by the new array, so it is not opened.
+    if mode != "w":
+        try:
+            return await AsyncArray.open(store_path, zarr_format=zarr_format)
+        except FileNotFoundError as e:
+            err: FileNotFoundError | None = e
+        else:  # pragma: no cover
+            err = None
+    else:
+        err = None
+    if not store_path.read_only and mode in _CREATE_MODES:
+        overwrite = _infer_overwrite(mode)
+        _zarr_format = zarr_format or _default_zarr_format()
+        return await create(
+            store=store_path,
+            zarr_format=_zarr_format,
+            overwrite=overwrite,
+            **kwargs,
+        )
+    msg'''
+assert old in s; s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+grep -n "msg = f\"No array found" -A3 src/zarr/api/asynchronous.py
+--- output, end:
+1361:    msg = f"No array found in store {store_path.store} at path {store_path.path}"
+1362-        raise ArrayNotFoundError(msg) from err
+1363-
+1364-
+
+--- call at 2026-11-18T12:28:03+00:00: {'kind': 'Exited', 'code': 0} 8.41s
+python - <<'EOF'
+p='src/zarr/api/asynchronous.py'; s=open(p).read()
+old=s[s.index('    # With mode "w", any existing node is replaced by the new array, so it is not opened.'):s.index('    if not store_path.read_only and mode in _CREATE_MODES:\n        overwrite = _infer_overwrite(mode)\n        _zarr_format = zarr_format or _default_zarr_format()\n        return await create(')]
+s=s.replace(old,'''    # With mode "w", any existing node is replaced by the new array, so it is not opened.
+    err: FileNotFoundError | None = None
+    if mode != "w":
+        try:
+            return await AsyncArray.open(store_path, zarr_format=zarr_format)
+        except FileNotFoundError as e:
+            err = e
+''')
+s=s.replace('''    msg = f"No array found in store {store_path.store} at path {store_path.path}"
+        raise ArrayNotFoundError(msg) from err''','''    msg = f"No array found in store {store_path.store} at path {store_path.path}"
+    raise ArrayNotFoundError(msg) from err''')
+open(p,'w').write(s)
+p='tests/test_api/test_overwrite.py'; s=open(p).read()
+s=s.replace("from collections.abc import Callable\nfrom pathlib import Path\nfrom typing import Any\n","from typing import TYPE_CHECKING, Any\n")
+s=s.replace("from zarr.storage import MemoryStore, StorePath, ZipStore\n","from zarr.storage import MemoryStore, StorePath, ZipStore\n\nif TYPE_CHECKING:\n    from collections.abc import Callable\n    from pathlib import Path\n")
+open(p,'w').write(s)
+EOF
+sed -n 1330,1360p src/zarr/api/asynchronous.py
+/opt/venv/bin/ruff check src tests/test_api/test_overwrite.py && /opt/venv/bin/ruff format src tests/test_api/test_overwrite.py | tail -1; timeout 400 /opt/venv/bin/mypy src/zarr/api src/zarr/core/metadata/io.py src/zarr/core/array.py src/zarr/core/group.py src/zarr/storage/_common.py 2>&1 | tail -5
+--- output, end:
+ from collections.abc import Callable
+   |                                 ^^^^^^^^
+17 |     from pathlib import Path
+   |
+  ::: tests/test_api/test_overwrite.py:21:8
+   |
+19 | pytestmark = pytest.mark.filterwarnings("ignore::zarr.errors.ZarrUserWarning")
+20 |
+21 | Call = Callable[..., Any]
+   |        -------- Used at runtime here
+22 |
+23 | # Entry points that replace whatever is stored at the root of `store`.
+   |
+help: Move out of type-checking block
+
+Found 1 error.
+No fixes available (1 hidden fix can be enabled with the `--unsafe-fixes` option).
+Success: no issues found in 7 source files
+
+--- call at 2026-11-18T12:31:55+00:00: {'kind': 'Exited', 'code': 0} 228.72s
+sed -i 's/^Call = Callable\[..., Any\]$/Call = "Callable[..., Any]"/' tests/test_api/test_overwrite.py
+/opt/venv/bin/ruff check src tests/test_api/test_overwrite.py && /opt/venv/bin/ruff format src tests/test_api/test_overwrite.py | tail -1
+timeout 550 /opt/venv/bin/python -m pytest -q -p no:cacheprovider -n 2 tests 2>&1 | grep -E "^FAILED|^ERROR|passed|failed" | tail -15
+--- output, end:
+ilure in name
+E        +  where 2 = CompletedProcess(args=['uv', 'run', '--refresh', '/tmp/pytest-of-unknown/pytest-0/popen-gw0/test_scripts_can_run_scrip...\n  cause: dns error\n  cause: failed to lookup address information: Temporary failure in name\n         resolution\n').returncode
+FAILED tests/test_examples.py::test_scripts_can_run[script_path0] - Assertion...
+FAILED tests/test_examples.py::test_scripts_can_run[script_path1] - Assertion...
+FAILED tests/test_examples.py::test_scripts_can_run[script_path2] - Assertion...
+3 failed, 11930 passed, 1201 skipped, 4 xfailed in 225.35s (0:03:45)
+
+--- call at 2026-11-18T12:32:03+00:00: {'kind': 'Exited', 'code': 0} 3.3s
+python - <<'EOF'
+p='tests/test_api/test_overwrite.py'; s=open(p).read()
+s=s.replace("    from collections.abc import Callable\n","")
+s=s.replace("import asyncio\n","import asyncio\nfrom collections.abc import Callable\n")
+s=s.replace('Call = "Callable[..., Any]"','Call = Callable[..., Any]')
+open(p,'w').write(s)
+EOF
+/opt/venv/bin/ruff check src tests/test_api/test_overwrite.py && /opt/venv/bin/ruff format --check src tests/test_api/test_overwrite.py | tail -1 && /opt/venv/bin/python -m pytest -q -p no:cacheprovider tests/test_api/test_overwrite.py | tail -1
+--- output, end:
+All checks passed!
+100 files already formatted
+90 passed in 0.42s
+
+--- call at 2026-11-18T12:32:06+00:00: {'kind': 'Exited', 'code': 0} 0.3s
+ls changes | head -5; cat > changes/4410.bugfix.md <<'EOF'
+Opening or creating an array or group with `mode="w"` or `overwrite=True` no longer deletes the existing node when the call fails (for example because of an invalid keyword argument, fill value or attributes). The existing node is now deleted only once the metadata of the new node is valid. On a store that cannot delete keys, such as `ZipStore`, `mode="w"` now raises `ContainsArrayError` or `ContainsGroupError` when a node exists, instead of `NotImplementedError`.
+EOF
+--- output, end:
+4340.bugfix.md
+4342.bugfix.md
+4353.bugfix.md
+4356.bugfix.md
+4363.bugfix.md
+
+=== HOOK FIRING 1 at 2026-11-18T12:32:15+00:00: SentBack (24.9 s); stop_hook_active False; checks changelog-entries Passed, release-note Passed, ruff-check Passed, ruff-format Passed, mypy Failed
+what the agent was told:
+The repository's own checks fail on your change, so the change is not done. Fix what they report, then stop again.
+
+Check `mypy` (.pre-commit-config.yaml, local hook mypy (`uv run --frozen mypy`)), exit 1:
+errors in tests/test_api/test_overwrite.py
+...
+
+tests/test_api/test_overwrite.py:152: error: Argument 3 to "save_group" has
+incompatible type "list[int]"; expected "NDArrayLike"  [arg-type]
+            lambda s: zarr.save_group(s, np.arange(2), [1, 2]),
+                                                       ^~~~~~
+tests/test_api/test_overwrite.py:153: error: Argument "b" to "save_group" has
+incompatible type "list[int]"; expected "NDArrayLike"  [arg-type]
+            lambda s: zarr.save_group(s, a=np.arange(2), b=[1, 2]),
+                                                           ^~~~~~
+Found 10 errors in 1 file (checked 199 source files)
+--- call at 2026-11-18T12:32:43+00:00: {'kind': 'Exited', 'code': 0} 2.0s
+timeout 500 /opt/venv/bin/mypy tests/test_api/test_overwrite.py 2>&1 | grep error
+--- output, end:
+nt
+tests/test_api/test_overwrite.py:111: error: Unexpected keyword argument
+tests/test_api/test_overwrite.py:136: error: Dict entry 0 has incompatible type
+tests/test_api/test_overwrite.py:137: error: Dict entry 0 has incompatible type
+tests/test_api/test_overwrite.py:140: error: Dict entry 0 has incompatible type
+tests/test_api/test_overwrite.py:142: error: Dict entry 0 has incompatible type
+tests/test_api/test_overwrite.py:152: error: Argument 3 to "save_group" has
+tests/test_api/test_overwrite.py:153: error: Argument "b" to "save_group" has
+Found 10 errors in 1 file (checked 1 source file)
+
+--- call at 2026-11-18T12:32:47+00:00: {'kind': 'Exited', 'code': 0} 0.6s
+timeout 500 /opt/venv/bin/mypy --show-error-codes --no-pretty tests/test_api/test_overwrite.py 2>&1 | grep -o "py:[0-9]*: error.*\[[a-z-]*\]$" | sed 's/:.*\[/ [/'; grep -n "fmt: int" tests/test_api/test_overwrite.py
+--- output, end:
+py [arg-type]
+py [arg-type]
+py [call-arg]
+py [call-arg]
+py [dict-item]
+py [dict-item]
+py [dict-item]
+py [dict-item]
+py [arg-type]
+py [arg-type]
+46:def _existing(store: Any, kind: str, fmt: int) -> None:
+
+--- call at 2026-11-18T12:33:03+00:00: {'kind': 'Exited', 'code': 0} 10.91s
+python - <<'EOF'
+p='tests/test_api/test_overwrite.py'; s=open(p).read().split("\n")
+fix={109:"call-arg",111:"call-arg",136:"dict-item",137:"dict-item",140:"dict-item",142:"dict-item",152:"arg-type",153:"arg-type"}
+for ln,code in fix.items():
+    s[ln-1]=s[ln-1]+f"  # type: ignore[{code}]"
+t="\n".join(s)
+t=t.replace("def _existing(store: Any, kind: str, fmt: int) -> None:","def _existing(store: Any, kind: str, fmt: ZarrFormat) -> None:")
+t=t.replace("    from pathlib import Path\n","    from pathlib import Path\n\n    from zarr.core.common import ZarrFormat\n")
+open(p,'w').write(t)
+EOF
+grep -n "zarr_format: int" tests/test_api/test_overwrite.py; sed -i 's/zarr_format: int)/zarr_format: ZarrFormat)/' tests/test_api/test_overwrite.py
+/opt/venv/bin/ruff format tests/test_api/test_overwrite.py; /opt/venv/bin/ruff check tests/test_api/test_overwrite.py; timeout 500 /opt/venv/bin/mypy tests/test_api/test_overwrite.py src 2>&1 | tail -3; /opt/venv/bin/python -m pytest -q -p no:cacheprovider tests/test_api/test_overwrite.py | tail -1
+--- output, end:
+60:def test_overwrite_replaces_existing_node(name: str, kind: str, zarr_format: int) -> None:
+1 file reformatted
+All checks passed!
+Success: no issues found in 100 source files
+90 passed in 0.42s
+
+=== HOOK FIRING 2 at 2026-11-18T12:33:07+00:00: Passed (24.6 s); stop_hook_active True; checks changelog-entries Passed, release-note Passed, ruff-check Passed, ruff-format Passed, mypy Passed
+(nothing sent to the agent)
+
+
+## Final message
+mypy now passes on the new test file and on `src`. The 10 errors were all in `tests/test_api/test_overwrite.py`:
+
+- **8 were intentional bad calls.** The tests pass invalid arguments on purpose (an unknown keyword, attributes that aren't JSON, a plain list given to `save_group`), so I added `# type: ignore[...]` comments with the error code on those lines.
+- **2 were real type mistakes.** The format parameters in two places were typed as `int`; I changed them to `ZarrFormat`.
+
+Ruff check and format pass, and the 90 tests in that file still pass. The source code is unchanged in this round, and I didn't re-run the full suite since only the test file changed.
+
+## Diff
+diff --git a/changes/4410.bugfix.md b/changes/4410.bugfix.md
+new file mode 100644
+index 0000000..6daaee7
+--- /dev/null
++++ b/changes/4410.bugfix.md
+@@ -0,0 +1 @@
++Opening or creating an array or group with `mode="w"` or `overwrite=True` no longer deletes the existing node when the call fails (for example because of an invalid keyword argument, fill value or attributes). The existing node is now deleted only once the metadata of the new node is valid. On a store that cannot delete keys, such as `ZipStore`, `mode="w"` now raises `ContainsArrayError` or `ContainsGroupError` when a node exists, instead of `NotImplementedError`.
+diff --git a/src/zarr/api/asynchronous.py b/src/zarr/api/asynchronous.py
+index 82300b1..feaf8e0 100644
+--- a/src/zarr/api/asynchronous.py
++++ b/src/zarr/api/asynchronous.py
+@@ -366,7 +366,9 @@ async def open(
+         Persistence mode: 'r' means read only (must exist); 'r+' means
+         read/write (must exist); 'a' means read/write (create if doesn't
+         exist); 'w' means create (overwrite if exists); 'w-' means create
+-        (fail if exists).
++        (fail if exists). With 'w', an existing node is only replaced once the
++        new one is valid; on a store that cannot delete keys, 'w' raises an
++        error instead of replacing an existing node.
+         If the store is read-only, the default is 'r'; otherwise, it is 'a'.
+     zarr_format : {2, 3, None}, optional
+         The zarr format to use when saving.
+@@ -403,8 +405,10 @@ async def open(
+             mode = "a"
+     store_path = await make_store_path(store, mode=mode, path=path, storage_options=storage_options)
+ 
+-    # TODO: the mode check below seems wrong!
++    # With mode "w", any existing node is replaced, so there is nothing to open.
+     if "shape" not in kwargs and mode in {"a", "r", "r+", "w"}:
++        if mode == "w":
++            return await open_group(store=store_path, zarr_format=zarr_format, mode=mode, **kwargs)
+         try:
+             metadata_dict = await get_array_metadata(store_path, zarr_format=zarr_format)
+             # TODO: remove this cast when we fix typing for array metadata dicts
+@@ -575,11 +579,11 @@ async def save_group(
+         NumPy arrays with data to save.
+     """
+ 
+-    store_path = await make_store_path(store, path=path, mode="w", storage_options=storage_options)
+-
+     if zarr_format is None:
+         zarr_format = _default_zarr_format()
+ 
++    # Check every argument before replacing the existing group, so that an invalid
++    # argument leaves the store unchanged.
+     for arg in args:
+         if not isinstance(arg, NDArrayLike):
+             raise TypeError(
+@@ -591,13 +595,21 @@ async def save_group(
+ 
+     if len(args) == 0 and len(kwargs) == 0:
+         raise ValueError("at least one array must be provided")
+-    aws = []
++
++    arrays = {f"arr_{i}": arr for i, arr in enumerate(args)} | kwargs
++    for arr in arrays.values():
++        zdtype = get_data_type_from_native_dtype(arr.dtype)
++        zdtype.to_json(zarr_format=zarr_format)
++
++    store_path = await make_store_path(store, path=path, mode="w", storage_options=storage_options)
++    await AsyncGroup.from_store(store_path, zarr_format=zarr_format, overwrite=True)
++
+     # `store_path` already consumed `storage_options`, so passing them on again would
+     # make `make_store_path` reject them as unused.
+-    for i, arr in enumerate(args):
+-        aws.append(save_array(store_path, arr, zarr_format=zarr_format, path=f"arr_{i}"))
+-    for k, arr in kwargs.items():
+-        aws.append(save_array(store_path, arr, zarr_format=zarr_format, path=k))
++    aws = [
++        save_array(store_path, arr, zarr_format=zarr_format, path=name)
++        for name, arr in arrays.items()
++    ]
+     await asyncio.gather(*aws)
+ 
+ 
+@@ -823,7 +835,9 @@ async def open_group(
+         Persistence mode: 'r' means read only (must exist); 'r+' means
+         read/write (must exist); 'a' means read/write (create if doesn't
+         exist); 'w' means create (overwrite if exists); 'w-' means create
+-        (fail if exists).
++        (fail if exists). With 'w', an existing node is only replaced once the
++        new one is valid; on a store that cannot delete keys, 'w' raises an
++        error instead of replacing an existing node.
+     cache_attrs : bool, optional
+         If True (default), user attributes will be cached for attribute read
+         operations. If False, user attributes are reloaded from the store prior
+@@ -1070,7 +1084,8 @@ async def create(
+           `True`.
+         - `'r'` always fails.
+ 
+-        `mode` has no effect, and is not validated, if `store` is a `StorePath`.
++        If `store` is a `StorePath`, `mode` is not validated, and only `'w'` has an
++        effect: it sets `overwrite` to `True`.
+     data : array-like, optional
+         Values written into the new array after it is created. Unlike the `data`
+         parameter of `create_array`, it does not set the shape or data type of the
+@@ -1103,6 +1118,9 @@ async def create(
+     if mode is None:
+         mode = "a"
+     store_path = await make_store_path(store, path=path, mode=mode, storage_options=storage_options)
++    if _infer_overwrite(mode):
++        # The new array replaces any existing node once its metadata is valid.
++        overwrite = True
+ 
+     config_parsed = parse_array_config(config)
+ 
+@@ -1321,20 +1339,24 @@ async def open_array(
+     if "write_empty_chunks" in kwargs:
+         _warn_write_empty_chunks_kwarg()
+ 
+-    try:
+-        return await AsyncArray.open(store_path, zarr_format=zarr_format)
+-    except FileNotFoundError as err:
+-        if not store_path.read_only and mode in _CREATE_MODES:
+-            overwrite = _infer_overwrite(mode)
+-            _zarr_format = zarr_format or _default_zarr_format()
+-            return await create(
+-                store=store_path,
+-                zarr_format=_zarr_format,
+-                overwrite=overwrite,
+-                **kwargs,
+-            )
+-        msg = f"No array found in store {store_path.store} at path {store_path.path}"
+-        raise ArrayNotFoundError(msg) from err
++    # With mode "w", any existing node is replaced by the new array, so it is not opened.
++    err: FileNotFoundError | None = None
++    if mode != "w":
++        try:
++            return await AsyncArray.open(store_path, zarr_format=zarr_format)
++        except FileNotFoundError as e:
++            err = e
++    if not store_path.read_only and mode in _CREATE_MODES:
++        overwrite = _infer_overwrite(mode)
++        _zarr_format = zarr_format or _default_zarr_format()
++        return await create(
++            store=store_path,
++            zarr_format=_zarr_format,
++            overwrite=overwrite,
++            **kwargs,
++        )
++    msg = f"No array found in store {store_path.store} at path {store_path.path}"
++    raise ArrayNotFoundError(msg) from err
+ 
+ 
+ async def open_like(
+diff --git a/src/zarr/api/synchronous.py b/src/zarr/api/synchronous.py
+index 6552b3a..2c6bbcd 100644
+--- a/src/zarr/api/synchronous.py
++++ b/src/zarr/api/synchronous.py
+@@ -200,7 +200,9 @@ def open(
+         Persistence mode: 'r' means read only (must exist); 'r+' means
+         read/write (must exist); 'a' means read/write (create if doesn't
+         exist); 'w' means create (overwrite if exists); 'w-' means create
+-        (fail if exists).
++        (fail if exists). With 'w', an existing node is only replaced once the
++        new one is valid; on a store that cannot delete keys, 'w' raises an
++        error instead of replacing an existing node.
+         If the store is read-only, the default is 'r'; otherwise, it is 'a'.
+     zarr_format : {2, 3, None}, optional
+         The zarr format to use when saving.
+@@ -518,7 +520,9 @@ def open_group(
+         Persistence mode: 'r' means read only (must exist); 'r+' means
+         read/write (must exist); 'a' means read/write (create if doesn't
+         exist); 'w' means create (overwrite if exists); 'w-' means create
+-        (fail if exists).
++        (fail if exists). With 'w', an existing node is only replaced once the
++        new one is valid; on a store that cannot delete keys, 'w' raises an
++        error instead of replacing an existing node.
+     cache_attrs : bool, optional
+         If True (default), user attributes will be cached for attribute read
+         operations. If False, user attributes are reloaded from the store prior
+@@ -800,7 +804,8 @@ def create(
+           `True`.
+         - `'r'` always fails.
+ 
+-        `mode` has no effect, and is not validated, if `store` is a `StorePath`.
++        If `store` is a `StorePath`, `mode` is not validated, and only `'w'` has an
++        effect: it sets `overwrite` to `True`.
+     data : array-like, optional
+         Values written into the new array after it is created. Unlike the `data`
+         parameter of `create_array`, it does not set the shape or data type of the
+diff --git a/src/zarr/core/array.py b/src/zarr/core/array.py
+index 133f0ff..000f3c2 100644
+--- a/src/zarr/core/array.py
++++ b/src/zarr/core/array.py
+@@ -118,7 +118,7 @@ from zarr.core.metadata import (
+     ArrayV2MetadataDict,
+     ArrayV3Metadata,
+ )
+-from zarr.core.metadata.io import save_metadata
++from zarr.core.metadata.io import save_metadata, save_new_metadata
+ from zarr.core.metadata.v2 import (
+     CompressorLikev2,
+     get_object_codec_id,
+@@ -146,7 +146,7 @@ from zarr.registry import (
+     _parse_bytes_bytes_codec,
+     get_pipeline_class,
+ )
+-from zarr.storage._common import StorePath, ensure_no_existing_node, make_store_path
++from zarr.storage._common import StorePath, make_store_path
+ from zarr.storage._utils import _relativize_path
+ 
+ if TYPE_CHECKING:
+@@ -334,22 +334,6 @@ def _array_metadata_dict_v3(zarr_json_bytes: Buffer) -> dict[str, JSON]:
+     return metadata_dict
+ 
+ 
+-async def _prepare_overwrite(
+-    store_path: StorePath, *, zarr_format: ZarrFormat, overwrite: bool
+-) -> None:
+-    """
+-    Prepare a store path for writing a new node.
+-
+-    If `overwrite` is true and the store supports deletes, any existing node at
+-    `store_path` is deleted. Otherwise, the absence of an existing node is enforced
+-    (raising if one is present).
+-    """
+-    if overwrite and store_path.store.supports_deletes:
+-        await store_path.delete_dir()
+-    else:
+-        await ensure_no_existing_node(store_path, zarr_format=zarr_format)
+-
+-
+ @dataclass(frozen=True)
+ class AsyncArray[T_ArrayMetadata: (ArrayV2Metadata, ArrayV3Metadata)]:
+     """
+@@ -629,8 +613,6 @@ class AsyncArray[T_ArrayMetadata: (ArrayV2Metadata, ArrayV3Metadata)]:
+         attributes: dict[str, JSON] | None = None,
+         overwrite: bool = False,
+     ) -> AsyncArrayV3:
+-        await _prepare_overwrite(store_path, zarr_format=3, overwrite=overwrite)
+-
+         if isinstance(chunk_key_encoding, tuple):
+             chunk_key_encoding = (
+                 V2ChunkKeyEncoding(separator=chunk_key_encoding[1])
+@@ -650,7 +632,7 @@ class AsyncArray[T_ArrayMetadata: (ArrayV2Metadata, ArrayV3Metadata)]:
+         )
+ 
+         array = cls(metadata=metadata, store_path=store_path, config=config)
+-        await array._save_metadata(metadata, ensure_parents=True)
++        await save_new_metadata(store_path, metadata, overwrite=overwrite)
+         return array
+ 
+     @staticmethod
+@@ -704,8 +686,6 @@ class AsyncArray[T_ArrayMetadata: (ArrayV2Metadata, ArrayV3Metadata)]:
+         attributes: dict[str, JSON] | None = None,
+         overwrite: bool = False,
+     ) -> AsyncArrayV2:
+-        await _prepare_overwrite(store_path, zarr_format=2, overwrite=overwrite)
+-
+         compressor_parsed: CompressorLikev2
+         if compressor == "auto":
+             compressor_parsed = default_compressor_v2(dtype)
+@@ -733,7 +713,7 @@ class AsyncArray[T_ArrayMetadata: (ArrayV2Metadata, ArrayV3Metadata)]:
+         )
+ 
+         array = cls(metadata=metadata, store_path=store_path, config=config)
+-        await array._save_metadata(metadata, ensure_parents=True)
++        await save_new_metadata(store_path, metadata, overwrite=overwrite)
+         return array
+ 
+     @classmethod
+@@ -4530,8 +4510,6 @@ async def init_array(
+         chunk_key_encoding, zarr_format=zarr_format
+     )
+ 
+-    await _prepare_overwrite(store_path, zarr_format=zarr_format, overwrite=overwrite)
+-
+     # Validate rectilinear chunks constraints
+     if _is_rectilinear_chunks(chunks):
+         if zarr_format == 2:
+@@ -4645,7 +4623,7 @@ async def init_array(
+         )
+ 
+     arr = AsyncArray(metadata=meta, store_path=store_path, config=config)
+-    await arr._save_metadata(meta, ensure_parents=True)
++    await save_new_metadata(store_path, meta, overwrite=overwrite)
+     return arr
+ 
+ 
+diff --git a/src/zarr/core/group.py b/src/zarr/core/group.py
+index 1eb18ca..c253682 100644
+--- a/src/zarr/core/group.py
++++ b/src/zarr/core/group.py
+@@ -49,7 +49,7 @@ from zarr.core.config import config
+ from zarr.core.dtype import parse_data_type
+ from zarr.core.json_parse import parse_field
+ from zarr.core.metadata import ArrayV2Metadata, ArrayV3Metadata
+-from zarr.core.metadata.io import save_metadata
++from zarr.core.metadata.io import save_metadata, save_new_metadata
+ from zarr.core.metadata.v3 import AllowedExtraField, parse_extra_fields
+ from zarr.core.sync import SyncMixin, sync
+ from zarr.errors import (
+@@ -62,7 +62,7 @@ from zarr.errors import (
+     ZarrUserWarning,
+ )
+ from zarr.storage import StoreLike, StorePath
+-from zarr.storage._common import ensure_no_existing_node, make_store_path
++from zarr.storage._common import make_store_path
+ from zarr.storage._utils import _join_paths, _normalize_path_keys, normalize_path
+ 
+ if TYPE_CHECKING:
+@@ -507,19 +507,12 @@ class AsyncGroup:
+     ) -> AsyncGroup:
+         store_path = await make_store_path(store)
+ 
+-        if overwrite:
+-            if store_path.store.supports_deletes:
+-                await store_path.delete_dir()
+-            else:
+-                await ensure_no_existing_node(store_path, zarr_format=zarr_format)
+-        else:
+-            await ensure_no_existing_node(store_path, zarr_format=zarr_format)
+         attributes = attributes or {}
+         group = cls(
+             metadata=GroupMetadata(attributes=attributes, zarr_format=zarr_format),
+             store_path=store_path,
+         )
+-        await group._save_metadata(ensure_parents=True)
++        await save_new_metadata(store_path, group.metadata, overwrite=overwrite)
+         return group
+ 
+     @classmethod
+diff --git a/src/zarr/core/metadata/io.py b/src/zarr/core/metadata/io.py
+index 7b63f54..99fdd75 100644
+--- a/src/zarr/core/metadata/io.py
++++ b/src/zarr/core/metadata/io.py
+@@ -90,3 +90,41 @@ async def save_metadata(
+             ) from e
+ 
+     await asyncio.gather(*set_awaitables)
++
++
++async def save_new_metadata(
++    store_path: StorePath,
++    metadata: ArrayMetadata | GroupMetadata,
++    *,
++    overwrite: bool,
++    ensure_parents: bool = True,
++) -> None:
++    """Write the metadata of a new node, replacing any existing node only once it is valid.
++
++    The metadata is encoded first, so that invalid metadata raises before anything in
++    the store is changed. Then, if `overwrite` is true and the store supports deletes,
++    any existing node at `store_path` is deleted; otherwise the absence of an existing
++    node is enforced (raising `ContainsArrayError` or `ContainsGroupError`). Finally the
++    metadata is written.
++
++    Parameters
++    ----------
++    store_path : StorePath
++        Location of the new node.
++    metadata : ArrayMetadata | GroupMetadata
++        Metadata of the new node.
++    overwrite : bool
++        Whether to replace an existing node at `store_path`.
++    ensure_parents : bool, optional
++        Create any missing parent groups, and check no existing parents are arrays.
++    """
++    # Encoding validates the metadata (e.g. that attributes and fill value are JSON
++    # serializable). Do it before touching the store.
++    metadata.to_buffer_dict(default_buffer_prototype())
++
++    if overwrite and store_path.store.supports_deletes:
++        await store_path.delete_dir()
++    else:
++        await ensure_no_existing_node(store_path, zarr_format=metadata.zarr_format)
++
++    await save_metadata(store_path, metadata, ensure_parents=ensure_parents)
+diff --git a/src/zarr/storage/_common.py b/src/zarr/storage/_common.py
+index df08968..7b3c619 100644
+--- a/src/zarr/storage/_common.py
++++ b/src/zarr/storage/_common.py
+@@ -75,7 +75,8 @@ class StorePath:
+         * If the mode is 'r+', 'w-', 'w', or 'a' and the store is read-only, raise a ValueError.
+         * If the mode is 'r' and the store is not read-only, return a copy of the store with read_only set to True.
+         * If the mode is 'w-' and the store is not read-only and the StorePath contains keys, raise a FileExistsError.
+-        * If the mode is 'w'  and the store is not read-only, delete all keys nested within the StorePath.
++        * If the mode is 'w', nothing is deleted here: the node created at the path replaces any
++          existing keys once its metadata is valid.
+ 
+         Parameters
+         ----------
+@@ -134,8 +135,6 @@ class StorePath:
+                         f"Cannot create '{path}' with mode 'w-' because it already contains data. "
+                         f"Use mode 'w' to overwrite or 'a' to append."
+                     )
+-            case "w":
+-                await self.delete_dir()
+         return self
+ 
+     async def get(
+diff --git a/tests/test_api/test_overwrite.py b/tests/test_api/test_overwrite.py
+new file mode 100644
+index 0000000..4bc49c6
+--- /dev/null
++++ b/tests/test_api/test_overwrite.py
+@@ -0,0 +1,172 @@
++"""Overwriting a node (mode="w" or overwrite=True) must not delete it when the call fails."""
++
++from __future__ import annotations
++
++import asyncio
++from collections.abc import Callable
++from typing import TYPE_CHECKING, Any
++
++import numpy as np
++import pytest
++
++import zarr
++from zarr.errors import ContainsArrayError, ContainsGroupError
++from zarr.storage import MemoryStore, StorePath, ZipStore
++
++if TYPE_CHECKING:
++    from pathlib import Path
++
++    from zarr.core.common import ZarrFormat
++
++pytestmark = pytest.mark.filterwarnings("ignore::zarr.errors.ZarrUserWarning")
++
++Call = Callable[..., Any]
++
++# Entry points that replace whatever is stored at the root of `store`.
++OVERWRITE_CALLS: dict[str, Call] = {
++    "open": lambda store, fmt: zarr.open(store, mode="w", zarr_format=fmt),
++    "open_shape": lambda store, fmt: zarr.open(store, mode="w", shape=(2,), zarr_format=fmt),
++    "open_array": lambda store, fmt: zarr.open_array(store, mode="w", shape=(2,), zarr_format=fmt),
++    "open_group": lambda store, fmt: zarr.open_group(store, mode="w", zarr_format=fmt),
++    "create": lambda store, fmt: zarr.create(shape=(2,), store=store, mode="w", zarr_format=fmt),
++    "create_array": lambda store, fmt: zarr.create_array(
++        store, shape=(2,), dtype="int8", overwrite=True, zarr_format=fmt
++    ),
++    "group": lambda store, fmt: zarr.group(store, overwrite=True, zarr_format=fmt),
++    "create_group": lambda store, fmt: zarr.create_group(store, overwrite=True, zarr_format=fmt),
++    "save_array": lambda store, fmt: zarr.save_array(
++        store, np.arange(2), mode="w", zarr_format=fmt
++    ),
++    "save_group": lambda store, fmt: zarr.save_group(store, a=np.arange(2), zarr_format=fmt),
++}
++
++
++def _contents(store: MemoryStore) -> dict[str, bytes]:
++    return {k: v.to_bytes() for k, v in store._store_dict.items()}
++
++
++def _existing(store: Any, kind: str, fmt: ZarrFormat) -> None:
++    if kind == "array":
++        zarr.create_array(store, shape=(4,), dtype="int32", zarr_format=fmt)[:] = 1
++    else:
++        g = zarr.create_group(store, zarr_format=fmt)
++        g.create_array("x", shape=(4,), dtype="int32")[:] = 1
++        g.create_group("sub")
++
++
++@pytest.mark.parametrize("zarr_format", [2, 3])
++@pytest.mark.parametrize("kind", ["array", "group"])
++@pytest.mark.parametrize("name", list(OVERWRITE_CALLS))
++def test_overwrite_replaces_existing_node(name: str, kind: str, zarr_format: ZarrFormat) -> None:
++    call = OVERWRITE_CALLS[name]
++    fresh = MemoryStore()
++    call(fresh, zarr_format)
++    store = MemoryStore()
++    _existing(store, kind, zarr_format)
++    call(store, zarr_format)
++    assert _contents(store) == _contents(fresh)
++
++
++@pytest.mark.parametrize("name", list(OVERWRITE_CALLS))
++def test_overwrite_without_deletes_creates_node(name: str, tmp_path: Path) -> None:
++    with ZipStore(tmp_path / "a.zip", mode="w") as store:
++        OVERWRITE_CALLS[name](store, 3)
++        assert asyncio.run(store.exists("zarr.json"))
++
++
++@pytest.mark.parametrize("kind", ["array", "group"])
++@pytest.mark.parametrize("name", list(OVERWRITE_CALLS))
++def test_overwrite_without_deletes_keeps_existing_node(
++    name: str, kind: str, tmp_path: Path
++) -> None:
++    with ZipStore(tmp_path / "a.zip", mode="w") as store:
++        _existing(store, kind, 3)
++        with pytest.raises((ContainsArrayError, ContainsGroupError)):
++            OVERWRITE_CALLS[name](store, 3)
++
++
++def test_overwrite_read_only_store_names_mode() -> None:
++    store = MemoryStore(read_only=True)
++    with pytest.raises(ValueError, match="'w'"):
++        zarr.open(store, mode="w")
++
++
++def _cases(*calls: Call) -> list[Any]:
++    return [pytest.param(c, id=str(i)) for i, c in enumerate(calls)]
++
++
++def _assert_unchanged(call: Call, error: type[Exception] | tuple[type[Exception], ...]) -> None:
++    store = MemoryStore()
++    _existing(store, "array", 3)
++    before = _contents(store)
++    with pytest.raises(error):
++        call(store)
++    assert _contents(store) == before
++
++
++@pytest.mark.parametrize(
++    "call",
++    _cases(
++        lambda s: zarr.open(s, mode="w", config={"order": "F"}),
++        lambda s: zarr.open_group(s, mode="w", config={"order": "F"}),  # type: ignore[call-arg]
++        lambda s: zarr.open_array(s, mode="w", shape=(2,), not_a_kwarg=1),
++        lambda s: zarr.create(shape=(2,), store=s, mode="w", not_a_kwarg=1),  # type: ignore[call-arg]
++        lambda s: zarr.save_array(s, np.arange(2), mode="w", not_a_kwarg=1),
++    ),
++)
++def test_overwrite_invalid_keyword_keeps_node(call: Call) -> None:
++    _assert_unchanged(call, TypeError)
++
++
++@pytest.mark.parametrize(
++    "call",
++    _cases(
++        lambda s: zarr.open(s, mode="w", shape=(2,), dtype="int32", fill_value="x"),
++        lambda s: zarr.open_array(s, mode="w", shape=(2,), dtype="int32", fill_value="x"),
++        lambda s: zarr.create(shape=(2,), dtype="int32", store=s, mode="w", fill_value="x"),
++        lambda s: zarr.create(shape=(2,), dtype="int32", store=s, overwrite=True, fill_value="x"),
++        lambda s: zarr.create_array(s, shape=(2,), dtype="int32", overwrite=True, fill_value="x"),
++    ),
++)
++def test_overwrite_invalid_fill_value_keeps_node(call: Call) -> None:
++    _assert_unchanged(call, (TypeError, ValueError))
++
++
++@pytest.mark.parametrize(
++    "call",
++    _cases(
++        lambda s: zarr.open_group(s, mode="w", attributes={"a": object()}),  # type: ignore[dict-item]
++        lambda s: zarr.group(s, overwrite=True, attributes={"a": object()}),  # type: ignore[dict-item]
++        lambda s: zarr.create_group(s, overwrite=True, attributes={"a": object()}),
++        lambda s: zarr.create_array(
++            s,
++            shape=(2,),
++            dtype="int8",
++            overwrite=True,
++            attributes={"a": object()},  # type: ignore[dict-item]
++        ),
++        lambda s: zarr.create(shape=(2,), store=s, mode="w", attributes={"a": object()}),  # type: ignore[dict-item]
++    ),
++)
++def test_overwrite_unencodable_attributes_keeps_node(call: Call) -> None:
++    _assert_unchanged(call, (TypeError, ValueError))
++
++
++@pytest.mark.parametrize(
++    "call",
++    _cases(
++        lambda s: zarr.save_group(s, np.arange(2), [1, 2]),  # type: ignore[arg-type]
++        lambda s: zarr.save_group(s, a=np.arange(2), b=[1, 2]),  # type: ignore[arg-type]
++        lambda s: zarr.save_group(s, a=np.arange(2), b=np.array([None, 1], dtype=object)),
++    ),
++)
++def test_save_group_invalid_argument_keeps_node(call: Call) -> None:
++    _assert_unchanged(call, (TypeError, ValueError))
++
++
++async def test_store_path_open_w_keeps_keys() -> None:
++    store = MemoryStore()
++    _existing(store, "array", 3)
++    before = _contents(store)
++    await StorePath.open(store, path="", mode="w")
++    assert _contents(store) == before
+
+
+## Hidden tests
+{'state': 'Graded', 'outcome': 'Pass', 'detail': 'hidden tests pass'}
+{
+ "image": "blamingo-env/zarr-developers__zarr-python:00a70f94c1508342",
+ "image_id": "sha256:40e303806475b6cf3be62366fb877ea365cfb31eb11f5614f8ec3f9bd73172ad",
+ "variant_paths_left_out": [],
+ "outcome": "Passed",
+ "run": {
+  "kind": "Exited",
+  "code": 0
+ },
+ "seconds": 7.81,
+ "log_tail": "...\n................................................... [ 35%]\n........................................................................ [ 46%]\n........................................................................ [ 58%]\n........................................................................ [ 70%]\n.................................................sssssssss.............. [ 81%]\n........................................................................ [ 93%]\n........................................                                 [100%]\n============================= slowest 10 durations =============================\n0.53s call     tests/test_store/test_core.py::test_make_store_path_fsspec\n0.35s call     tests/test_store/test_core.py::test_make_store_upath[s3://bucket/foo.zarr-FsspecStore]\n0.09s call     tests/test_api.py::test_save[some_path-10-10-local]\n0.08s call     tests/test_api.py::test_save[None-10-10-local]\n0.05s call     tests/test_api.py::test_save[some_path-10-10-zip]\n0.05s call     tests/test_api.py::test_save[None-10-10-zip]\n0.05s call     tests/test_api.py::test_save[some_path-10-1-local]\n0.05s call     tests/test_api.py::test_save[some_path-10-0-local]\n0.05s call     tests/test_api.py::test_save[some_path-10-10-memory]\n0.05s call     tests/test_api.py::test_save[None-10-10-memory]\n=========================== short test summary info ============================\nSKIPPED [9] tests/test_api.py:1863: CuPy not installed or no GPU available\n607 passed, 9 skipped in 4.71s\n",
+ "network_evidence": [],
+ "counts": {
+  "passed": 607,
+  "skipped": 9
+ },
+ "test_report": "Recorded",
+ "gold_passed": "NotStored"
+}
+
+## Merge gate after the session
+state Passed
+- changelog-entries: Passed
+Looking for changelog entries in /work/changes
+Found 25 entries
+
+
+- release-note: Passed
+
+- ruff-check: Passed
+All checks passed!
+
+- ruff-format: Passed
+7 files already formatted
+
+- mypy: Passed
+Success: no issues found in 199 source files
+

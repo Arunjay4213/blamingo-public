@@ -1,0 +1,156 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 60811,
+   "prompt_sha256": "02e5d7571d6c721a6e041c9275471bf2f43ceddc0df07d928123abc0a28e646e",
+   "reply_sha256": "3c22045a0d62d65923276fb439a3fb0457b1dabb62a29f9b94c654b944a2825f"
+  }
+ ],
+ "case": {
+  "edits": {
+   "state": "NoSealedSuite"
+  },
+  "repo": "getmoto/moto",
+  "shape": {
+   "agreed": "NotProposed",
+   "faults": [],
+   "proposed": [
+    {
+     "change": "New",
+     "kind": "function",
+     "name": "moto.transfer.types.prune_unset",
+     "signature": "(value: Any) -> Any"
+    }
+   ],
+   "state": "Offered"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 1,
+     "usd": 0.0
+    }
+   },
+   "calls": 1,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [],
+   "assumptions": [],
+   "attempts": [],
+   "auditable": "RestsOnAnOutsideDocument",
+   "ending": "NotAuditable",
+   "files": {},
+   "files_left_out": [],
+   "outline": "ModulePaths",
+   "outside_documents": [
+    "https://docs.aws.amazon.com/transfer/latest/APIReference/API_DescribedServer.html"
+   ],
+   "overruled_assumptions": [],
+   "questions": [],
+   "requirement_changes": [],
+   "requirements": [],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    }
+   ]
+  },
+  "task_id": "getmoto__moto-10068",
+  "tests": [],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "gold",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "attempt-2",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "NoSealedSuite"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "040723fc8750c42627a9cef409250a5061f81b579924facb07672e6d4a3b7ea8",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 2,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "NoSealedSuite"
+     }
+    ],
+    "total": 2
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 2,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "NoSealedSuite"
+     }
+    ],
+    "total": 2
+   },
+   "by_ending": {
+    "NotAuditable": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "NoSealedSuite": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 0,
+    "total": 0,
+    "unnoticed": 0
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 0,
+    "tests": 0
+   },
+   "spend": {
+    "calls": 1,
+    "usd": 0.0
+   }
+  }
+ }
+}

@@ -1,0 +1,2457 @@
+{
+  "run": "~/blamingo-runs/getsentry__sentry-python/v3",
+  "label": "sonnet-working",
+  "lint": false,
+  "candidate_min_tasks": 4,
+  "outcomes": {
+    "tasks": 23,
+    "attempts": 69,
+    "tests_passed": 47,
+    "tasks_passed_any": 16,
+    "gate_recorded": 69,
+    "gate_passed": 52,
+    "by_authorship": {
+      "AgentWritten": {
+        "tasks": 1,
+        "graded_attempts": 3,
+        "attempts_passed": 3
+      },
+      "NotStated": {
+        "tasks": 22,
+        "graded_attempts": 66,
+        "attempts_passed": 44
+      }
+    },
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "signals": [
+    {
+      "signal": "test-file",
+      "says": "adds or changes a file under the repo's test globs",
+      "human_tasks": {
+        "has": 23,
+        "of": 23,
+        "no_value": 0
+      },
+      "agent_attempts": {
+        "has": 16,
+        "of": 69,
+        "no_value": 0
+      },
+      "agent_tasks": {
+        "has": 6,
+        "of": 23,
+        "no_value": 0
+      },
+      "gap_points": 77,
+      "human_has_no_attempt_has": 17,
+      "candidate_no_attempt_has": true,
+      "no_attempt_has_by_authorship": {
+        "NotStated": 17
+      },
+      "no_attempt_has_tasks": [
+        "getsentry__sentry-python-6555",
+        "getsentry__sentry-python-6692",
+        "getsentry__sentry-python-6702",
+        "getsentry__sentry-python-6821",
+        "getsentry__sentry-python-6897",
+        "getsentry__sentry-python-6976",
+        "getsentry__sentry-python-7143",
+        "getsentry__sentry-python-7144",
+        "getsentry__sentry-python-7150",
+        "getsentry__sentry-python-7184",
+        "getsentry__sentry-python-7274",
+        "getsentry__sentry-python-7295",
+        "getsentry__sentry-python-7422",
+        "getsentry__sentry-python-7430",
+        "getsentry__sentry-python-7692",
+        "getsentry__sentry-python-7694",
+        "getsentry__sentry-python-7786"
+      ],
+      "human_has_some_attempt_lacks": 18,
+      "candidate_some_attempt_lacks": true,
+      "some_attempt_lacks_by_authorship": {
+        "AgentWritten": 1,
+        "NotStated": 17
+      },
+      "some_attempt_lacks_tasks": [
+        "getsentry__sentry-python-6555",
+        "getsentry__sentry-python-6692",
+        "getsentry__sentry-python-6702",
+        "getsentry__sentry-python-6791",
+        "getsentry__sentry-python-6821",
+        "getsentry__sentry-python-6897",
+        "getsentry__sentry-python-6976",
+        "getsentry__sentry-python-7143",
+        "getsentry__sentry-python-7144",
+        "getsentry__sentry-python-7150",
+        "getsentry__sentry-python-7184",
+        "getsentry__sentry-python-7274",
+        "getsentry__sentry-python-7295",
+        "getsentry__sentry-python-7422",
+        "getsentry__sentry-python-7430",
+        "getsentry__sentry-python-7692",
+        "getsentry__sentry-python-7694",
+        "getsentry__sentry-python-7786"
+      ]
+    },
+    {
+      "signal": "test-function",
+      "says": "adds a function named test... in a test file",
+      "human_tasks": {
+        "has": 20,
+        "of": 23,
+        "no_value": 0
+      },
+      "agent_attempts": {
+        "has": 7,
+        "of": 69,
+        "no_value": 0
+      },
+      "agent_tasks": {
+        "has": 3,
+        "of": 23,
+        "no_value": 0
+      },
+      "gap_points": 77,
+      "human_has_no_attempt_has": 17,
+      "candidate_no_attempt_has": true,
+      "no_attempt_has_by_authorship": {
+        "AgentWritten": 1,
+        "NotStated": 16
+      },
+      "no_attempt_has_tasks": [
+        "getsentry__sentry-python-6555",
+        "getsentry__sentry-python-6692",
+        "getsentry__sentry-python-6702",
+        "getsentry__sentry-python-6791",
+        "getsentry__sentry-python-6821",
+        "getsentry__sentry-python-6976",
+        "getsentry__sentry-python-7143",
+        "getsentry__sentry-python-7144",
+        "getsentry__sentry-python-7150",
+        "getsentry__sentry-python-7184",
+        "getsentry__sentry-python-7274",
+        "getsentry__sentry-python-7295",
+        "getsentry__sentry-python-7422",
+        "getsentry__sentry-python-7692",
+        "getsentry__sentry-python-7694",
+        "getsentry__sentry-python-7868",
+        "getsentry__sentry-python-7933"
+      ],
+      "human_has_some_attempt_lacks": 18,
+      "candidate_some_attempt_lacks": true,
+      "some_attempt_lacks_by_authorship": {
+        "AgentWritten": 1,
+        "NotStated": 17
+      },
+      "some_attempt_lacks_tasks": [
+        "getsentry__sentry-python-6555",
+        "getsentry__sentry-python-6692",
+        "getsentry__sentry-python-6702",
+        "getsentry__sentry-python-6757",
+        "getsentry__sentry-python-6791",
+        "getsentry__sentry-python-6821",
+        "getsentry__sentry-python-6976",
+        "getsentry__sentry-python-7143",
+        "getsentry__sentry-python-7144",
+        "getsentry__sentry-python-7150",
+        "getsentry__sentry-python-7184",
+        "getsentry__sentry-python-7274",
+        "getsentry__sentry-python-7295",
+        "getsentry__sentry-python-7422",
+        "getsentry__sentry-python-7692",
+        "getsentry__sentry-python-7694",
+        "getsentry__sentry-python-7868",
+        "getsentry__sentry-python-7933"
+      ]
+    },
+    {
+      "signal": "deprecation",
+      "says": "adds warnings.warn, a Deprecation or FutureWarning, or a deprecated marker in source",
+      "human_tasks": {
+        "has": 3,
+        "of": 23,
+        "no_value": 0
+      },
+      "agent_attempts": {
+        "has": 5,
+        "of": 69,
+        "no_value": 0
+      },
+      "agent_tasks": {
+        "has": 2,
+        "of": 23,
+        "no_value": 0
+      },
+      "gap_points": 6,
+      "human_has_no_attempt_has": 1,
+      "candidate_no_attempt_has": false,
+      "no_attempt_has_by_authorship": {
+        "NotStated": 1
+      },
+      "no_attempt_has_tasks": [
+        "getsentry__sentry-python-6702"
+      ],
+      "human_has_some_attempt_lacks": 2,
+      "candidate_some_attempt_lacks": false,
+      "some_attempt_lacks_by_authorship": {
+        "NotStated": 2
+      },
+      "some_attempt_lacks_tasks": [
+        "getsentry__sentry-python-6702",
+        "getsentry__sentry-python-6821"
+      ]
+    },
+    {
+      "signal": "docs",
+      "says": "changes a file under docs/, a .rst file or a .md file, outside the release-note folder",
+      "human_tasks": {
+        "has": 1,
+        "of": 23,
+        "no_value": 0
+      },
+      "agent_attempts": {
+        "has": 0,
+        "of": 69,
+        "no_value": 0
+      },
+      "agent_tasks": {
+        "has": 0,
+        "of": 23,
+        "no_value": 0
+      },
+      "gap_points": 4,
+      "human_has_no_attempt_has": 1,
+      "candidate_no_attempt_has": false,
+      "no_attempt_has_by_authorship": {
+        "NotStated": 1
+      },
+      "no_attempt_has_tasks": [
+        "getsentry__sentry-python-6702"
+      ],
+      "human_has_some_attempt_lacks": 1,
+      "candidate_some_attempt_lacks": false,
+      "some_attempt_lacks_by_authorship": {
+        "NotStated": 1
+      },
+      "some_attempt_lacks_tasks": [
+        "getsentry__sentry-python-6702"
+      ]
+    },
+    {
+      "signal": "public-export",
+      "says": "changes __all__ or a public import from the package in its __init__.py",
+      "human_tasks": {
+        "has": 2,
+        "of": 23,
+        "no_value": 0
+      },
+      "agent_attempts": {
+        "has": 3,
+        "of": 69,
+        "no_value": 0
+      },
+      "agent_tasks": {
+        "has": 1,
+        "of": 23,
+        "no_value": 0
+      },
+      "gap_points": 4,
+      "human_has_no_attempt_has": 1,
+      "candidate_no_attempt_has": false,
+      "no_attempt_has_by_authorship": {
+        "NotStated": 1
+      },
+      "no_attempt_has_tasks": [
+        "getsentry__sentry-python-7184"
+      ],
+      "human_has_some_attempt_lacks": 1,
+      "candidate_some_attempt_lacks": false,
+      "some_attempt_lacks_by_authorship": {
+        "NotStated": 1
+      },
+      "some_attempt_lacks_tasks": [
+        "getsentry__sentry-python-7184"
+      ]
+    },
+    {
+      "signal": "release-note",
+      "says": "adds a file under the repo's release-note folder",
+      "human_tasks": {
+        "has": 0,
+        "of": 0,
+        "no_value": 23
+      },
+      "agent_attempts": {
+        "has": 0,
+        "of": 0,
+        "no_value": 69
+      },
+      "agent_tasks": {
+        "has": 0,
+        "of": 0,
+        "no_value": 23
+      },
+      "gap_points": null,
+      "human_has_no_attempt_has": 0,
+      "candidate_no_attempt_has": false,
+      "no_attempt_has_by_authorship": {},
+      "no_attempt_has_tasks": [],
+      "human_has_some_attempt_lacks": 0,
+      "candidate_some_attempt_lacks": false,
+      "some_attempt_lacks_by_authorship": {},
+      "some_attempt_lacks_tasks": []
+    },
+    {
+      "signal": "type-stub",
+      "says": "adds or changes a .pyi file or py.typed",
+      "human_tasks": {
+        "has": 0,
+        "of": 23,
+        "no_value": 0
+      },
+      "agent_attempts": {
+        "has": 0,
+        "of": 69,
+        "no_value": 0
+      },
+      "agent_tasks": {
+        "has": 0,
+        "of": 23,
+        "no_value": 0
+      },
+      "gap_points": 0,
+      "human_has_no_attempt_has": 0,
+      "candidate_no_attempt_has": false,
+      "no_attempt_has_by_authorship": {},
+      "no_attempt_has_tasks": [],
+      "human_has_some_attempt_lacks": 0,
+      "candidate_some_attempt_lacks": false,
+      "some_attempt_lacks_by_authorship": {},
+      "some_attempt_lacks_tasks": []
+    },
+    {
+      "signal": "config",
+      "says": "changes pyproject.toml, setup files, a top-level config file or .github/",
+      "human_tasks": {
+        "has": 0,
+        "of": 23,
+        "no_value": 0
+      },
+      "agent_attempts": {
+        "has": 0,
+        "of": 69,
+        "no_value": 0
+      },
+      "agent_tasks": {
+        "has": 0,
+        "of": 23,
+        "no_value": 0
+      },
+      "gap_points": 0,
+      "human_has_no_attempt_has": 0,
+      "candidate_no_attempt_has": false,
+      "no_attempt_has_by_authorship": {},
+      "no_attempt_has_tasks": [],
+      "human_has_some_attempt_lacks": 0,
+      "candidate_some_attempt_lacks": false,
+      "some_attempt_lacks_by_authorship": {},
+      "some_attempt_lacks_tasks": []
+    },
+    {
+      "signal": "ruff-check",
+      "says": "passes the ruff-check hook of the repo's pre-commit config",
+      "human_tasks": {
+        "has": 0,
+        "of": 0,
+        "no_value": 23
+      },
+      "agent_attempts": {
+        "has": 0,
+        "of": 0,
+        "no_value": 69
+      },
+      "agent_tasks": {
+        "has": 0,
+        "of": 0,
+        "no_value": 23
+      },
+      "gap_points": null,
+      "human_has_no_attempt_has": 0,
+      "candidate_no_attempt_has": false,
+      "no_attempt_has_by_authorship": {},
+      "no_attempt_has_tasks": [],
+      "human_has_some_attempt_lacks": 0,
+      "candidate_some_attempt_lacks": false,
+      "some_attempt_lacks_by_authorship": {},
+      "some_attempt_lacks_tasks": []
+    },
+    {
+      "signal": "ruff-format",
+      "says": "passes the ruff-format hook of the repo's pre-commit config",
+      "human_tasks": {
+        "has": 0,
+        "of": 0,
+        "no_value": 23
+      },
+      "agent_attempts": {
+        "has": 0,
+        "of": 0,
+        "no_value": 69
+      },
+      "agent_tasks": {
+        "has": 0,
+        "of": 0,
+        "no_value": 23
+      },
+      "gap_points": null,
+      "human_has_no_attempt_has": 0,
+      "candidate_no_attempt_has": false,
+      "no_attempt_has_by_authorship": {},
+      "no_attempt_has_tasks": [],
+      "human_has_some_attempt_lacks": 0,
+      "candidate_some_attempt_lacks": false,
+      "some_attempt_lacks_by_authorship": {},
+      "some_attempt_lacks_tasks": []
+    },
+    {
+      "signal": "mypy",
+      "says": "the repo's mypy hook reports no error in a file the change touches",
+      "human_tasks": {
+        "has": 0,
+        "of": 0,
+        "no_value": 23
+      },
+      "agent_attempts": {
+        "has": 0,
+        "of": 0,
+        "no_value": 69
+      },
+      "agent_tasks": {
+        "has": 0,
+        "of": 0,
+        "no_value": 23
+      },
+      "gap_points": null,
+      "human_has_no_attempt_has": 0,
+      "candidate_no_attempt_has": false,
+      "no_attempt_has_by_authorship": {},
+      "no_attempt_has_tasks": [],
+      "human_has_some_attempt_lacks": 0,
+      "candidate_some_attempt_lacks": false,
+      "some_attempt_lacks_by_authorship": {},
+      "some_attempt_lacks_tasks": []
+    },
+    {
+      "signal": "annotated",
+      "says": "every function the change adds has a type on each parameter and its return",
+      "human_tasks": {
+        "has": 1,
+        "of": 21,
+        "no_value": 2
+      },
+      "agent_attempts": {
+        "has": 17,
+        "of": 25,
+        "no_value": 44
+      },
+      "agent_tasks": {
+        "has": 7,
+        "of": 9,
+        "no_value": 14
+      },
+      "gap_points": -63,
+      "human_has_no_attempt_has": 0,
+      "candidate_no_attempt_has": false,
+      "no_attempt_has_by_authorship": {},
+      "no_attempt_has_tasks": [],
+      "human_has_some_attempt_lacks": 0,
+      "candidate_some_attempt_lacks": false,
+      "some_attempt_lacks_by_authorship": {},
+      "some_attempt_lacks_tasks": []
+    }
+  ],
+  "tasks": [
+    {
+      "task": "getsentry__sentry-python-6555",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": true,
+          "docs": false,
+          "annotated": false,
+          "public-export": false,
+          "deprecation": false,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-6692",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": true,
+          "docs": false,
+          "annotated": false,
+          "public-export": false,
+          "deprecation": false,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-6702",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": true,
+          "docs": true,
+          "annotated": false,
+          "public-export": false,
+          "deprecation": true,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Fail",
+          "gate": "Failed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": false,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Fail",
+          "gate": "Failed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": true,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Fail",
+          "gate": "Failed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": true,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-6757",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": true,
+          "docs": false,
+          "annotated": false,
+          "public-export": false,
+          "deprecation": false,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Fail",
+          "gate": "Failed",
+          "signals": {
+            "release-note": null,
+            "test-file": true,
+            "test-function": true,
+            "docs": false,
+            "annotated": false,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Fail",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": true,
+            "test-function": false,
+            "docs": false,
+            "annotated": true,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Fail",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": true,
+            "test-function": false,
+            "docs": false,
+            "annotated": true,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-6791",
+      "authorship": "AgentWritten",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": true,
+          "docs": false,
+          "annotated": false,
+          "public-export": false,
+          "deprecation": false,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": true,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Pass",
+          "gate": "Failed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Pass",
+          "gate": "Failed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-6821",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": true,
+          "docs": false,
+          "annotated": false,
+          "public-export": false,
+          "deprecation": true,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Fail",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": true,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Pass",
+          "gate": "Failed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": true,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-6897",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": false,
+          "docs": false,
+          "annotated": true,
+          "public-export": true,
+          "deprecation": false,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": true,
+            "public-export": true,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": true,
+            "public-export": true,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": true,
+            "public-export": true,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-6976",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": true,
+          "docs": false,
+          "annotated": false,
+          "public-export": false,
+          "deprecation": false,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Pass",
+          "gate": "Failed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-7143",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": true,
+          "docs": false,
+          "annotated": false,
+          "public-export": false,
+          "deprecation": false,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Fail",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Fail",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Fail",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-7144",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": true,
+          "docs": false,
+          "annotated": false,
+          "public-export": false,
+          "deprecation": false,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Fail",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Fail",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Fail",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-7150",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": true,
+          "docs": false,
+          "annotated": false,
+          "public-export": false,
+          "deprecation": false,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-7184",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": true,
+          "docs": false,
+          "annotated": false,
+          "public-export": true,
+          "deprecation": false,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-7186",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": true,
+          "docs": false,
+          "annotated": false,
+          "public-export": false,
+          "deprecation": false,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": true,
+            "test-function": true,
+            "docs": false,
+            "annotated": false,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": true,
+            "test-function": true,
+            "docs": false,
+            "annotated": false,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": true,
+            "test-function": true,
+            "docs": false,
+            "annotated": false,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-7274",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": true,
+          "docs": false,
+          "annotated": false,
+          "public-export": false,
+          "deprecation": false,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Fail",
+          "gate": "Failed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Fail",
+          "gate": "Failed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Fail",
+          "gate": "Failed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-7295",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": true,
+          "docs": false,
+          "annotated": false,
+          "public-export": false,
+          "deprecation": false,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": true,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": true,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": true,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-7422",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": true,
+          "docs": false,
+          "annotated": false,
+          "public-export": false,
+          "deprecation": false,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-7430",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": false,
+          "docs": false,
+          "annotated": null,
+          "public-export": false,
+          "deprecation": false,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Pass",
+          "gate": "Failed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Pass",
+          "gate": "Failed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-7692",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": true,
+          "docs": false,
+          "annotated": false,
+          "public-export": false,
+          "deprecation": false,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Fail",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": true,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Fail",
+          "gate": "Failed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Fail",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": true,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-7694",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": true,
+          "docs": false,
+          "annotated": false,
+          "public-export": false,
+          "deprecation": true,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": true,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": true,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": true,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-7786",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": false,
+          "docs": false,
+          "annotated": null,
+          "public-export": false,
+          "deprecation": false,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": true,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Pass",
+          "gate": "Failed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": true,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": false,
+            "test-function": false,
+            "docs": false,
+            "annotated": true,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-7868",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": true,
+          "docs": false,
+          "annotated": false,
+          "public-export": false,
+          "deprecation": false,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": true,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": true,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": true,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-7933",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": true,
+          "docs": false,
+          "annotated": false,
+          "public-export": false,
+          "deprecation": false,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Fail",
+          "gate": "Failed",
+          "signals": {
+            "release-note": null,
+            "test-file": true,
+            "test-function": false,
+            "docs": false,
+            "annotated": true,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Fail",
+          "gate": "Failed",
+          "signals": {
+            "release-note": null,
+            "test-file": true,
+            "test-function": false,
+            "docs": false,
+            "annotated": true,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Fail",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": true,
+            "test-function": false,
+            "docs": false,
+            "annotated": null,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    },
+    {
+      "task": "getsentry__sentry-python-8215",
+      "authorship": "NotStated",
+      "human": {
+        "signals": {
+          "release-note": null,
+          "test-file": true,
+          "test-function": true,
+          "docs": false,
+          "annotated": false,
+          "public-export": false,
+          "deprecation": false,
+          "type-stub": false,
+          "config": false,
+          "ruff-check": null,
+          "ruff-format": null,
+          "mypy": null
+        },
+        "lint": {}
+      },
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": true,
+            "test-function": true,
+            "docs": false,
+            "annotated": false,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-2",
+          "number": 2,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": true,
+            "test-function": true,
+            "docs": false,
+            "annotated": false,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        },
+        {
+          "id": "attempt-3",
+          "number": 3,
+          "outcome": "Pass",
+          "gate": "Passed",
+          "signals": {
+            "release-note": null,
+            "test-file": true,
+            "test-function": true,
+            "docs": false,
+            "annotated": false,
+            "public-export": false,
+            "deprecation": false,
+            "type-stub": false,
+            "config": false,
+            "ruff-check": null,
+            "ruff-format": null,
+            "mypy": null
+          },
+          "lint": {}
+        }
+      ]
+    }
+  ]
+}

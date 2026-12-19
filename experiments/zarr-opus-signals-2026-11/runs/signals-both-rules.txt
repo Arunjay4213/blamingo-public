@@ -1,0 +1,38 @@
+signals of label opus-working on the working set of ~/blamingo-runs/scratch160/signals/zarr-developers__zarr-python/v1
+  35 Validated tasks with a Graded attempt, 70 Graded attempts; model claude-opus-5-5
+  hidden tests: 48/70 (69%) attempts passed; 25/35 (71%) tasks passed at least once
+  merge gate: 65/70 (93%) attempts passed, of those with a gate result
+  hidden tests by authorship of the task: AgentWritten 31/46 attempts passed on 23 tasks; NotStated 17/24 attempts passed on 12 tasks
+signal         human (tasks)        agent (attempts)     agent (tasks, any attempt)  gap  no attempt has it                an attempt lacks it
+test-function  33/35 (94%)          60/70 (86%)          31/35 (89%)                 +9   3 (AgentWritten 1, NotStated 2)  5 candidate (AgentWritten 2, NotStated 3)
+docs           3/35 (9%)            0/70 (0%)            0/35 (0%)                   +9   3 (AgentWritten 2, NotStated 1)  3 (AgentWritten 2, NotStated 1)
+test-file      35/35 (100%)         66/70 (94%)          33/35 (94%)                 +6   2 (AgentWritten 1, NotStated 1)  2 (AgentWritten 1, NotStated 1)
+mypy           35/35 (100%)         61/70 (87%)          34/35 (97%)                 +13  1 (AgentWritten 1)               8 candidate (AgentWritten 5, NotStated 3)
+ruff-format    35/35 (100%)         64/70 (91%)          35/35 (100%)                +9   0                                6 candidate (AgentWritten 2, NotStated 4)
+release-note   33/35 (94%)          63/70 (90%)          34/35 (97%)                 +4   0                                5 candidate (AgentWritten 3, NotStated 2)
+ruff-check     35/35 (100%)         68/70 (97%)          35/35 (100%)                +3   0                                2 (AgentWritten 1, NotStated 1)
+annotated      34/34 (100%), 1 n/a  61/61 (100%), 9 n/a  31/31 (100%), 4 n/a         +0   0                                0
+deprecation    0/35 (0%)            0/70 (0%)            0/35 (0%)                   +0   0                                0
+type-stub      0/35 (0%)            0/70 (0%)            0/35 (0%)                   +0   0                                0
+config         0/35 (0%)            0/70 (0%)            0/35 (0%)                   +0   0                                0
+public-export  0/35 (0%)            1/70 (1%)            1/35 (3%)                   -1   0                                0
+
+gap: human share minus agent share of attempts, in points.
+no attempt has it: tasks where the human change has the signal and no attempt does. an attempt lacks it: tasks where the human change has it and at least one attempt does not, which also counts an agent that does it only sometimes. In brackets: those tasks by the authorship of their pull request.
+A signal is a cause candidate by a rule when that rule counts at least 4 tasks; both rules are shown and neither is chosen.
+n/a: changes with no value, left out of the share: no new function (annotated), no release-note folder in the repo config, or a lint check that did not run.
+
+  release-note: adds a file under the repo's release-note folder
+  test-file: adds or changes a file under the repo's test globs
+  test-function: adds a function named test... in a test file
+  docs: changes a file under docs/, a .rst file, or a .md file outside the release-note folder
+  annotated: every function the change adds has a type on each parameter and its return
+  public-export: changes __all__ or a public import from the package in its __init__.py
+  deprecation: adds warnings.warn, a Deprecation or FutureWarning, or a deprecated marker in source
+  type-stub: adds or changes a .pyi file or py.typed
+  config: changes pyproject.toml, setup files, a top-level config file or .github/
+  ruff-check: passes the ruff-check hook of the repo's pre-commit config
+  ruff-format: passes the ruff-format hook of the repo's pre-commit config
+  mypy: the repo's mypy hook reports no error in a file the change touches
+wrote ~/blamingo-runs/scratch160/signals/zarr-opus-working-signals.json
+exit 0

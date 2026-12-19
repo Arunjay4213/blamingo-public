@@ -1,0 +1,292 @@
+{
+  "task_id": "zarr-developers__zarr-python-4466",
+  "repo": "zarr-developers/zarr-python",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "NothingToTest",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "outline": "Whole",
+    "files_left_out": [
+      {
+        "path": "src/zarr/core/array.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/zarr/core/buffer/core.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/zarr/core/indexing.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/zarr/abc/codec.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/zarr/codecs/bytes.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/zarr/core/buffer/gpu.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/zarr/core/dtype/npy/bytes.py",
+        "reason": "ForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "RequirementChanges",
+        "reader": "",
+        "state": "NotTried",
+        "detail": "No requirement was listed."
+      }
+    ],
+    "requirements": [],
+    "questions": [
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Non-default buffer prototype",
+        "choices": [
+          "If the caller asks for a buffer prototype (e.g. GPU) whose ndarray type differs from the decoded chunk's, fall back so the result type matches the requested prototype.",
+          "The fast path also works with GPU and other NDBuffer prototypes. The result is returned in the requested prototype's buffer type, as before."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Aliasing of store data",
+        "choices": [
+          "The returned value must never share memory with bytes held by the store (e.g. a MemoryStore buffer read without compression). Make at most one copy in that case, so that changing the result cannot alter stored data."
+        ]
+      },
+      {
+        "topic": "Buffer indexing with () on 0-d data",
+        "choices": [
+          "Indexing an NDBuffer with () or ... on 0-d data returns a view, not a copy of the full item. Values stay identical."
+        ]
+      },
+      {
+        "topic": "Decoded dtype differs from the requested dtype",
+        "choices": [
+          "Use the fast path only when the decoded chunk's dtype matches the output dtype exactly, including byte order. Otherwise fall back to the existing copy and convert path."
+        ]
+      },
+      {
+        "topic": "Dtypes covered",
+        "choices": [
+          "Apply it to every dtype of a 0-d array, not just fixed-length bytes (|S<n>), as long as the decoded chunk's dtype matches the array's dtype exactly. If they differ (e.g. a different byte order or an object-to-string conversion), fall back to the copying path."
+        ]
+      },
+      {
+        "topic": "Field selection on structured 0-d arrays",
+        "choices": [
+          "Do not use the fast path when fields are selected. Fall back to the existing behaviour."
+        ]
+      },
+      {
+        "topic": "Missing chunk",
+        "choices": [
+          "Return the fill value (or the dtype default when a v2 fill_value is null) and report it as missing exactly as before. The read_missing_chunks=False error behaviour is unchanged."
+        ]
+      },
+      {
+        "topic": "Performance target",
+        "choices": [
+          "A 0-d |S1000000 read should cost about the same as, or less than, reading an equally sized 1-d uint8 array."
+        ]
+      },
+      {
+        "topic": "Pipelines and stores covered",
+        "choices": [
+          "Give the same results through both BatchedCodecPipeline and FusedCodecPipeline, and with both sync-capable and async-only stores."
+        ]
+      },
+      {
+        "topic": "Sharded or partial-decode codecs",
+        "choices": [
+          "Do not use the fast path when the array-to-bytes codec handles partial decoding itself (e.g. sharding); keep the current behaviour there."
+        ]
+      },
+      {
+        "topic": "Trailing null bytes in |S values",
+        "choices": [
+          "Keep numpy's existing behaviour: trailing NULs are stripped in the scalar result and preserved in the 0-d array."
+        ]
+      },
+      {
+        "topic": "Type of the returned value",
+        "choices": [
+          "Keep results identical to today: arr[()] still returns a NumPy scalar (np.bytes_ for |S<n>) and arr[...] still returns a 0-d ndarray with the same dtype."
+        ]
+      },
+      {
+        "topic": "User-supplied out= buffer",
+        "choices": [
+          "When the caller passes their own out buffer, do not use the fast path. The data is written into the caller's buffer as before."
+        ]
+      },
+      {
+        "topic": "When the fast path applies",
+        "choices": [
+          "Use it only when a 0-d array is read in full (e.g. arr[()] or arr[...]) from one stored chunk, with no fields selection and no caller-supplied out buffer. Every other read takes the existing path unchanged."
+        ]
+      },
+      {
+        "topic": "Writability of a returned 0-d array",
+        "choices": [
+          "A 0-d ndarray returned by arr[...] stays writable, as it is today."
+        ]
+      },
+      {
+        "topic": "Write behaviour",
+        "choices": [
+          "Writes to 0-d arrays are unchanged; only reads are optimised."
+        ]
+      }
+    ],
+    "answers": [],
+    "requirement_changes": [],
+    "attempts": [],
+    "files": {}
+  },
+  "tests": [],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "NoSealedSuite",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "NoSealedSuite",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-2",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-5",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-6",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-7",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-8",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-11",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "NoSealedSuite"
+  },
+  "spend": {
+    "calls": 7,
+    "usd": 0.8475280000000001,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 7,
+        "usd": 0.8475280000000001
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

@@ -1,0 +1,8 @@
+PennyLaneAI__pennylane-9457:
+  [pylint] 178         return (d.op_type.__name__, d._hashable_params)  # pylint: disable=protected-access
+  [pylint] 178         return (d.op_type.__name__, d._hashable_params)  # pylint: disable=protected-access
+  [pylint] 178         return (d.op_type.__name__, d._hashable_params)  # pylint: disable=protected-access
+PennyLaneAI__pennylane-9556:
+  [black] * Using jax black magic implemented by @dime10, if an operator is used as data, the equation for its primitive is removed from the tracing context.
+
+2 of 18 Validated statements name a gated rule; per rule (tasks): changelog 0, black 1, isort 0, pylint 1, tach 0, lint or format run 0

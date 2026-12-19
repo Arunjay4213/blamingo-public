@@ -1,0 +1,104 @@
+{
+  "areas": {
+    "cloud-custodian/cloud-custodian:c7n": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 3,
+      "tasks": 4
+    },
+    "cloud-custodian/cloud-custodian:c7n/filters": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 3,
+      "tasks": 4
+    },
+    "cloud-custodian/cloud-custodian:c7n/resources": {
+      "label_on_all": "A human approves each change",
+      "passed": 15,
+      "tasks": 19
+    },
+    "cloud-custodian/cloud-custodian:tools/c7n_azure": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 0,
+      "tasks": 4
+    },
+    "cloud-custodian/cloud-custodian:tools/c7n_gcp": {
+      "label_on_all": "Not ready for agents yet",
+      "passed": 2,
+      "tasks": 5
+    },
+    "zarr-developers/zarr-python:zarr": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 0,
+      "tasks": 1
+    },
+    "zarr-developers/zarr-python:zarr/api": {
+      "label_on_all": "A human approves each change",
+      "passed": 4,
+      "tasks": 5
+    },
+    "zarr-developers/zarr-python:zarr/codecs": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 3,
+      "tasks": 4
+    },
+    "zarr-developers/zarr-python:zarr/core": {
+      "label_on_all": "Not ready for agents yet",
+      "passed": 10,
+      "tasks": 16
+    },
+    "zarr-developers/zarr-python:zarr/storage": {
+      "label_on_all": "Not ready for agents yet",
+      "passed": 6,
+      "tasks": 9
+    }
+  },
+  "label": "opus-working",
+  "label_agreement_exact": {
+    "cloud-custodian/cloud-custodian:c7n/resources": 0.6965944272445821,
+    "zarr-developers/zarr-python:zarr/core": 0.3916083916083916
+  },
+  "left_out_no_pass_or_fail": 2,
+  "runs": [
+    "~/blamingo-runs/cloud-custodian__cloud-custodian/v1",
+    "~/blamingo-runs/zarr-developers__zarr-python/v1"
+  ],
+  "split_half": {
+    "areas": [
+      "cloud-custodian/cloud-custodian:c7n/resources",
+      "zarr-developers/zarr-python:zarr/core"
+    ],
+    "label_agreement_by_area": {
+      "cloud-custodian/cloud-custodian:c7n/resources": 0.6945,
+      "zarr-developers/zarr-python:zarr/core": 0.3805
+    },
+    "label_agreement_pooled": 0.5375,
+    "rho_mean": 0.495,
+    "rho_median": 1.0,
+    "rho_share_at_least_pass": 0.7475,
+    "rho_undefined_splits": 0,
+    "splits": 2000
+  },
+  "tasks_with_attempts": 73,
+  "time_split": {
+    "areas": {
+      "cloud-custodian/cloud-custodian:c7n/resources": {
+        "earlier": "7/9",
+        "earlier_label": "A human approves each change",
+        "later": "8/10",
+        "later_label": "A human approves each change"
+      },
+      "zarr-developers/zarr-python:zarr/core": {
+        "earlier": "6/8",
+        "earlier_label": "A human approves each change",
+        "later": "4/8",
+        "later_label": "Not ready for agents yet"
+      }
+    },
+    "labels_same": 1,
+    "spearman": 1.0
+  },
+  "verdict": {
+    "correlation_part": "cannot tell",
+    "label_part": "fail",
+    "verdict": "does not work"
+  }
+}

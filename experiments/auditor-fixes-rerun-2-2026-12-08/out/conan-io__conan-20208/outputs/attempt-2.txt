@@ -1,0 +1,288 @@
+FF..FF                                                                   [100%]
+=================================== FAILURES ===================================
+_________________ test_help_describes_path_as_conanconfig_yml __________________
+tests/test_lock_upgrade_config_path.py:87: in test_help_describes_path_as_conanconfig_yml
+    assert "conanconfig.yml" in out
+E   AssertionError: assert 'conanconfig.yml' in 'usage: conan lock upgrade-config [-h] [--out-file OUT_FILE]\n                                 [-v [{quiet,error,warni...s from the lockfile\n  --lockfile-overrides LOCKFILE_OVERRIDES\n                        Overwrite lockfile overrides\n'
+---------------------------- Captured stderr setup -----------------------------
+
+======== Exporting recipe to the cache ========
+whatever/1.2.3 export
+Exporting package recipe: /tmp/pytest-of-unknown/pytest-0/test_help_describes_path_as_co0/whatever/conanfile.py
+Copied 1 '.py' file: conanfile.py
+Exported to cache folder: /tmp/pytest-of-unknown/pytest-0/test_help_describes_path_as_co0/home/p/whate69fcce57aa05d/e
+Exported: whatever/1.2.3#de81966a72a0ebbf6d3fa0e508c131fc (2026-12-08 13:56:43 UTC)
+
+======== Input profiles ========
+Profile host:
+[settings]
+arch=x86_64
+build_type=Release
+os=Linux
+
+Profile build:
+[settings]
+arch=x86_64
+build_type=Release
+os=Linux
+
+
+======== Computing dependency graph ========
+Graph root
+    cli
+Requirements
+    whatever/1.2.3#de81966a72a0ebbf6d3fa0e508c131fc - Cache
+
+======== Computing necessary packages ========
+whatever/1.2.3: Forced build from source
+Requirements
+    whatever/1.2.3#de81966a72a0ebbf6d3fa0e508c131fc:da39a3ee5e6b4b0d3255bfef95601890afd80709 - Build
+
+======== Installing packages ========
+
+-------- Installing package whatever/1.2.3 (1 of 1) --------
+whatever/1.2.3: Building from source
+whatever/1.2.3: Package whatever/1.2.3:da39a3ee5e6b4b0d3255bfef95601890afd80709
+>>> Source step
+whatever/1.2.3: Copying sources to build folder
+whatever/1.2.3: Building your package in /tmp/pytest-of-unknown/pytest-0/test_help_describes_path_as_co0/home/p/b/whated348071bad03d/b
+>>> Generate step
+Generating files for whatever/1.2.3
+Generators folder: /tmp/pytest-of-unknown/pytest-0/test_help_describes_path_as_co0/home/p/b/whated348071bad03d/b
+Generating aggregated env files
+Generated aggregated env files: ['conanbuild.sh', 'conanrun.sh']
+>>> Build step
+Building whatever/1.2.3
+whatever/1.2.3: Package 'da39a3ee5e6b4b0d3255bfef95601890afd80709' built
+whatever/1.2.3: Build folder /tmp/pytest-of-unknown/pytest-0/test_help_describes_path_as_co0/home/p/b/whated348071bad03d/b
+>>> Package step
+Generating the package whatever/1.2.3:da39a3ee5e6b4b0d3255bfef95601890afd80709
+Packaging in folder /tmp/pytest-of-unknown/pytest-0/test_help_describes_path_as_co0/home/p/b/whated348071bad03d/p
+package(): WARN: No files in this package!
+Created package revision 0ba8627bd47edc3a501e8f0eb9a79e5e
+Package 'da39a3ee5e6b4b0d3255bfef95601890afd80709' created
+Full package reference: whatever/1.2.3#de81966a72a0ebbf6d3fa0e508c131fc:da39a3ee5e6b4b0d3255bfef95601890afd80709#0ba8627bd47edc3a501e8f0eb9a79e5e
+Package folder /tmp/pytest-of-unknown/pytest-0/test_help_describes_path_as_co0/home/p/b/whated348071bad03d/p
+_______________ test_long_help_describes_path_as_conanconfig_yml _______________
+tests/test_lock_upgrade_config_path.py:98: in test_long_help_describes_path_as_conanconfig_yml
+    assert "conanconfig.yml" in out
+E   AssertionError: assert 'conanconfig.yml' in 'usage: conan lock upgrade-config [-h] [--out-file OUT_FILE]\n                                 [-v [{quiet,error,warni...s from the lockfile\n  --lockfile-overrides LOCKFILE_OVERRIDES\n                        Overwrite lockfile overrides\n'
+---------------------------- Captured stderr setup -----------------------------
+
+======== Exporting recipe to the cache ========
+whatever/1.2.3 export
+Exporting package recipe: /tmp/pytest-of-unknown/pytest-0/test_long_help_describes_path_0/whatever/conanfile.py
+Copied 1 '.py' file: conanfile.py
+Exported to cache folder: /tmp/pytest-of-unknown/pytest-0/test_long_help_describes_path_0/home/p/whate69fcce57aa05d/e
+Exported: whatever/1.2.3#de81966a72a0ebbf6d3fa0e508c131fc (2026-12-08 13:56:43 UTC)
+
+======== Input profiles ========
+Profile host:
+[settings]
+arch=x86_64
+build_type=Release
+os=Linux
+
+Profile build:
+[settings]
+arch=x86_64
+build_type=Release
+os=Linux
+
+
+======== Computing dependency graph ========
+Graph root
+    cli
+Requirements
+    whatever/1.2.3#de81966a72a0ebbf6d3fa0e508c131fc - Cache
+
+======== Computing necessary packages ========
+whatever/1.2.3: Forced build from source
+Requirements
+    whatever/1.2.3#de81966a72a0ebbf6d3fa0e508c131fc:da39a3ee5e6b4b0d3255bfef95601890afd80709 - Build
+
+======== Installing packages ========
+
+-------- Installing package whatever/1.2.3 (1 of 1) --------
+whatever/1.2.3: Building from source
+whatever/1.2.3: Package whatever/1.2.3:da39a3ee5e6b4b0d3255bfef95601890afd80709
+>>> Source step
+whatever/1.2.3: Copying sources to build folder
+whatever/1.2.3: Building your package in /tmp/pytest-of-unknown/pytest-0/test_long_help_describes_path_0/home/p/b/whatec7222579c1e5c/b
+>>> Generate step
+Generating files for whatever/1.2.3
+Generators folder: /tmp/pytest-of-unknown/pytest-0/test_long_help_describes_path_0/home/p/b/whatec7222579c1e5c/b
+Generating aggregated env files
+Generated aggregated env files: ['conanbuild.sh', 'conanrun.sh']
+>>> Build step
+Building whatever/1.2.3
+whatever/1.2.3: Package 'da39a3ee5e6b4b0d3255bfef95601890afd80709' built
+whatever/1.2.3: Build folder /tmp/pytest-of-unknown/pytest-0/test_long_help_describes_path_0/home/p/b/whatec7222579c1e5c/b
+>>> Package step
+Generating the package whatever/1.2.3:da39a3ee5e6b4b0d3255bfef95601890afd80709
+Packaging in folder /tmp/pytest-of-unknown/pytest-0/test_long_help_describes_path_0/home/p/b/whatec7222579c1e5c/p
+package(): WARN: No files in this package!
+Created package revision 0ba8627bd47edc3a501e8f0eb9a79e5e
+Package 'da39a3ee5e6b4b0d3255bfef95601890afd80709' created
+Full package reference: whatever/1.2.3#de81966a72a0ebbf6d3fa0e508c131fc:da39a3ee5e6b4b0d3255bfef95601890afd80709#0ba8627bd47edc3a501e8f0eb9a79e5e
+Package folder /tmp/pytest-of-unknown/pytest-0/test_long_help_describes_path_0/home/p/b/whatec7222579c1e5c/p
+______ test_path_with_folders_to_conanfile_py_is_not_a_config_definition _______
+tests/test_lock_upgrade_config_path.py:146: in test_path_with_folders_to_conanfile_py_is_not_a_config_definition
+    _run(api, "lock", "upgrade-config", "--update-config-requires", "whatever/*",
+tests/test_lock_upgrade_config_path.py:52: in _run
+    Cli(api).run(list(args))
+conan/cli/cli.py:194: in run
+    command.run(self._conan_api, args[0][1:])
+conan/cli/command.py:213: in run
+    sub.run(conan_api, parser, *args)
+conan/cli/command.py:231: in run
+    info = self._method(conan_api, parent_parser, self._parser, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+conan/cli/commands/lock.py:271: in lock_upgrade_config
+    reqs = [RecipeReference.loads(r) for r in args.requires]
+                                              ^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not iterable
+---------------------------- Captured stderr setup -----------------------------
+
+======== Exporting recipe to the cache ========
+whatever/1.2.3 export
+Exporting package recipe: /tmp/pytest-of-unknown/pytest-0/test_path_with_folders_to_cona1/whatever/conanfile.py
+Copied 1 '.py' file: conanfile.py
+Exported to cache folder: /tmp/pytest-of-unknown/pytest-0/test_path_with_folders_to_cona1/home/p/whate69fcce57aa05d/e
+Exported: whatever/1.2.3#de81966a72a0ebbf6d3fa0e508c131fc (2026-12-08 13:56:43 UTC)
+
+======== Input profiles ========
+Profile host:
+[settings]
+arch=x86_64
+build_type=Release
+os=Linux
+
+Profile build:
+[settings]
+arch=x86_64
+build_type=Release
+os=Linux
+
+
+======== Computing dependency graph ========
+Graph root
+    cli
+Requirements
+    whatever/1.2.3#de81966a72a0ebbf6d3fa0e508c131fc - Cache
+
+======== Computing necessary packages ========
+whatever/1.2.3: Forced build from source
+Requirements
+    whatever/1.2.3#de81966a72a0ebbf6d3fa0e508c131fc:da39a3ee5e6b4b0d3255bfef95601890afd80709 - Build
+
+======== Installing packages ========
+
+-------- Installing package whatever/1.2.3 (1 of 1) --------
+whatever/1.2.3: Building from source
+whatever/1.2.3: Package whatever/1.2.3:da39a3ee5e6b4b0d3255bfef95601890afd80709
+>>> Source step
+whatever/1.2.3: Copying sources to build folder
+whatever/1.2.3: Building your package in /tmp/pytest-of-unknown/pytest-0/test_path_with_folders_to_cona1/home/p/b/whate6a3195d98fcc3/b
+>>> Generate step
+Generating files for whatever/1.2.3
+Generators folder: /tmp/pytest-of-unknown/pytest-0/test_path_with_folders_to_cona1/home/p/b/whate6a3195d98fcc3/b
+Generating aggregated env files
+Generated aggregated env files: ['conanbuild.sh', 'conanrun.sh']
+>>> Build step
+Building whatever/1.2.3
+whatever/1.2.3: Package 'da39a3ee5e6b4b0d3255bfef95601890afd80709' built
+whatever/1.2.3: Build folder /tmp/pytest-of-unknown/pytest-0/test_path_with_folders_to_cona1/home/p/b/whate6a3195d98fcc3/b
+>>> Package step
+Generating the package whatever/1.2.3:da39a3ee5e6b4b0d3255bfef95601890afd80709
+Packaging in folder /tmp/pytest-of-unknown/pytest-0/test_path_with_folders_to_cona1/home/p/b/whate6a3195d98fcc3/p
+package(): WARN: No files in this package!
+Created package revision 0ba8627bd47edc3a501e8f0eb9a79e5e
+Package 'da39a3ee5e6b4b0d3255bfef95601890afd80709' created
+Full package reference: whatever/1.2.3#de81966a72a0ebbf6d3fa0e508c131fc:da39a3ee5e6b4b0d3255bfef95601890afd80709#0ba8627bd47edc3a501e8f0eb9a79e5e
+Package folder /tmp/pytest-of-unknown/pytest-0/test_path_with_folders_to_cona1/home/p/b/whate6a3195d98fcc3/p
+----------------------------- Captured stderr call -----------------------------
+Using lockfile: '/tmp/pytest-of-unknown/pytest-0/test_path_with_folders_to_cona1/app/conan.lock'
+___________ test_conanfile_py_name_alone_is_not_a_config_definition ____________
+tests/test_lock_upgrade_config_path.py:161: in test_conanfile_py_name_alone_is_not_a_config_definition
+    _run(api, "lock", "upgrade-config", "--update-config-requires", "whatever/*",
+tests/test_lock_upgrade_config_path.py:52: in _run
+    Cli(api).run(list(args))
+conan/cli/cli.py:194: in run
+    command.run(self._conan_api, args[0][1:])
+conan/cli/command.py:213: in run
+    sub.run(conan_api, parser, *args)
+conan/cli/command.py:231: in run
+    info = self._method(conan_api, parent_parser, self._parser, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+conan/cli/commands/lock.py:271: in lock_upgrade_config
+    reqs = [RecipeReference.loads(r) for r in args.requires]
+                                              ^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not iterable
+---------------------------- Captured stderr setup -----------------------------
+
+======== Exporting recipe to the cache ========
+whatever/1.2.3 export
+Exporting package recipe: /tmp/pytest-of-unknown/pytest-0/test_conanfile_py_name_alone_i0/whatever/conanfile.py
+Copied 1 '.py' file: conanfile.py
+Exported to cache folder: /tmp/pytest-of-unknown/pytest-0/test_conanfile_py_name_alone_i0/home/p/whate69fcce57aa05d/e
+Exported: whatever/1.2.3#de81966a72a0ebbf6d3fa0e508c131fc (2026-12-08 13:56:43 UTC)
+
+======== Input profiles ========
+Profile host:
+[settings]
+arch=x86_64
+build_type=Release
+os=Linux
+
+Profile build:
+[settings]
+arch=x86_64
+build_type=Release
+os=Linux
+
+
+======== Computing dependency graph ========
+Graph root
+    cli
+Requirements
+    whatever/1.2.3#de81966a72a0ebbf6d3fa0e508c131fc - Cache
+
+======== Computing necessary packages ========
+whatever/1.2.3: Forced build from source
+Requirements
+    whatever/1.2.3#de81966a72a0ebbf6d3fa0e508c131fc:da39a3ee5e6b4b0d3255bfef95601890afd80709 - Build
+
+======== Installing packages ========
+
+-------- Installing package whatever/1.2.3 (1 of 1) --------
+whatever/1.2.3: Building from source
+whatever/1.2.3: Package whatever/1.2.3:da39a3ee5e6b4b0d3255bfef95601890afd80709
+>>> Source step
+whatever/1.2.3: Copying sources to build folder
+whatever/1.2.3: Building your package in /tmp/pytest-of-unknown/pytest-0/test_conanfile_py_name_alone_i0/home/p/b/whate525dcbd396c11/b
+>>> Generate step
+Generating files for whatever/1.2.3
+Generators folder: /tmp/pytest-of-unknown/pytest-0/test_conanfile_py_name_alone_i0/home/p/b/whate525dcbd396c11/b
+Generating aggregated env files
+Generated aggregated env files: ['conanbuild.sh', 'conanrun.sh']
+>>> Build step
+Building whatever/1.2.3
+whatever/1.2.3: Package 'da39a3ee5e6b4b0d3255bfef95601890afd80709' built
+whatever/1.2.3: Build folder /tmp/pytest-of-unknown/pytest-0/test_conanfile_py_name_alone_i0/home/p/b/whate525dcbd396c11/b
+>>> Package step
+Generating the package whatever/1.2.3:da39a3ee5e6b4b0d3255bfef95601890afd80709
+Packaging in folder /tmp/pytest-of-unknown/pytest-0/test_conanfile_py_name_alone_i0/home/p/b/whate525dcbd396c11/p
+package(): WARN: No files in this package!
+Created package revision 0ba8627bd47edc3a501e8f0eb9a79e5e
+Package 'da39a3ee5e6b4b0d3255bfef95601890afd80709' created
+Full package reference: whatever/1.2.3#de81966a72a0ebbf6d3fa0e508c131fc:da39a3ee5e6b4b0d3255bfef95601890afd80709#0ba8627bd47edc3a501e8f0eb9a79e5e
+Package folder /tmp/pytest-of-unknown/pytest-0/test_conanfile_py_name_alone_i0/home/p/b/whate525dcbd396c11/p
+----------------------------- Captured stderr call -----------------------------
+Using lockfile: '/tmp/pytest-of-unknown/pytest-0/test_conanfile_py_name_alone_i0/app/conan.lock'
+=========================== short test summary info ============================
+FAILED tests/test_lock_upgrade_config_path.py::test_help_describes_path_as_conanconfig_yml
+FAILED tests/test_lock_upgrade_config_path.py::test_long_help_describes_path_as_conanconfig_yml
+FAILED tests/test_lock_upgrade_config_path.py::test_path_with_folders_to_conanfile_py_is_not_a_config_definition
+FAILED tests/test_lock_upgrade_config_path.py::test_conanfile_py_name_alone_is_not_a_config_definition
+4 failed, 2 passed in 1.11s

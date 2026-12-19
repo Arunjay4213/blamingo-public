@@ -1,0 +1,12 @@
+diff -ruN a/conan/cli/commands/lock.py b/conan/cli/commands/lock.py
+--- a/conan/cli/commands/lock.py	2026-12-07 23:51:28.260826347 +0000
++++ b/conan/cli/commands/lock.py	2026-12-07 23:51:34.836835339 +0000
+@@ -259,7 +259,7 @@
+         raise ConanException("--requires and --tool-requires arguments are incompatible with "
+                              f"[path] '{args.path}' argument")
+ 
+-    if args.path and args.path.endswith(".py"):
++    if args.path and args.path.endswith(".py") and not os.path.dirname(args.path):
+         raise ConanException(f"'{args.path}' looks like a conanfile, but 'conan lock "
+                              "upgrade-config' expects a conanconfig.yml file. Use --requires "
+                              "to specify recipe references instead.")

@@ -1,0 +1,38 @@
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4172/base/docs/changelog/4169.bugfix.rst /var/tmp/auditor-replay-30/tox-dev__tox-4172/gold/docs/changelog/4169.bugfix.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4172/base/docs/changelog/4169.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4172/gold/docs/changelog/4169.bugfix.rst	2026-11-24 19:16:39.934301522 +0000
+@@ -0,0 +1,2 @@
++Preserve ignore (``-``) and invert (``!``) exit code prefixes on commands when referenced via TOML ``{ replace = "ref",
++... }``.
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4172/base/src/tox/config/loader/toml/_replace.py /var/tmp/auditor-replay-30/tox-dev__tox-4172/gold/src/tox/config/loader/toml/_replace.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4172/base/src/tox/config/loader/toml/_replace.py	2026-11-24 19:16:39.540483453 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4172/gold/src/tox/config/loader/toml/_replace.py	2026-11-24 19:16:39.935563519 +0000
+@@ -143,9 +143,9 @@
+             if isinstance(result, (PythonDeps, PythonConstraints)):
+                 return cast("TomlTypes", result.lines())
+             if isinstance(result, Command):
+-                return cast("TomlTypes", result.args)
++                return cast("TomlTypes", result.raw_args)
+             if isinstance(result, list) and all(isinstance(entry, Command) for entry in result):
+-                return cast("TomlTypes", [entry.args for entry in result])
++                return cast("TomlTypes", [entry.raw_args for entry in result])
+             return cast("TomlTypes", result)
+         if of := value.get("of"):
+             validated_of = validate(of, list[str])
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4172/base/src/tox/config/types.py /var/tmp/auditor-replay-30/tox-dev__tox-4172/gold/src/tox/config/types.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4172/base/src/tox/config/types.py	2026-11-24 19:16:39.541086670 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4172/gold/src/tox/config/types.py	2026-11-24 19:16:39.935563519 +0000
+@@ -39,8 +39,11 @@
+ 
+     @override
+     def __repr__(self) -> str:
+-        args = (["-"] if self.ignore_exit_code else ["!"] if self.invert_exit_code else []) + self.args
+-        return f"{type(self).__name__}(args={args!r})"
++        return f"{type(self).__name__}(args={self.raw_args!r})"
++
++    @property
++    def raw_args(self) -> list[str]:
++        return (["-"] if self.ignore_exit_code else ["!"] if self.invert_exit_code else []) + self.args
+ 
+     @override
+     def __eq__(self, other: object) -> bool:

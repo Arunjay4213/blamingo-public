@@ -1,0 +1,31 @@
+load at suite start: 10.93 8.61 9.22 at 06:54:10
+tox-dev__tox-4319 e51036dd9a: {'failed': 4, 'passed': 9633, 'skipped': 37} in 118 s; 4 did not pass
+tox-dev__tox-4328 e51036dd9a: {'failed': 4, 'passed': 9633, 'skipped': 37} in 112 s; 4 did not pass
+tox-dev__tox-4185 60bfe7b320: {'passed': 8667, 'skipped': 31} in 83 s; 0 did not pass
+tox-dev__tox-4303 c0dff2838a: {'failed': 4, 'passed': 9073, 'skipped': 36} in 107 s; 4 did not pass
+tox-dev__tox-4276 d1963d076c: {'passed': 8712, 'skipped': 31} in 95 s; 0 did not pass
+tox-dev__tox-4402 e1f41591f4: {'passed': 4175, 'skipped': 81} in 111 s; 0 did not pass
+tox-dev__tox-4161 682bfa330f: {'passed': 8598, 'skipped': 31} in 85 s; 0 did not pass
+tox-dev__tox-3992 122bdb60a3: {'failed': 3, 'passed': 7942, 'skipped': 27} in 101 s; 3 did not pass
+tox-dev__tox-4366 07746dd85f: {'passed': 9861, 'skipped': 59} in 125 s; 0 did not pass
+tox-dev__tox-4020 463619341b: {'failed': 3, 'passed': 7982, 'skipped': 29} in 98 s; 3 did not pass
+whole suite (tests) at 10 bases of 169 Validated tasks, seed 20261119: 5 clean
+  tox-dev__tox-4319: {'failed': 4, 'passed': 9633, 'skipped': 37}, 4 did not pass
+  tox-dev__tox-4328: {'failed': 4, 'passed': 9633, 'skipped': 37}, 4 did not pass
+  tox-dev__tox-4185: {'passed': 8667, 'skipped': 31}, 0 did not pass
+  tox-dev__tox-4303: {'failed': 4, 'passed': 9073, 'skipped': 36}, 4 did not pass
+  tox-dev__tox-4276: {'passed': 8712, 'skipped': 31}, 0 did not pass
+  tox-dev__tox-4402: {'passed': 4175, 'skipped': 81}, 0 did not pass
+  tox-dev__tox-4161: {'passed': 8598, 'skipped': 31}, 0 did not pass
+  tox-dev__tox-3992: {'failed': 3, 'passed': 7942, 'skipped': 27}, 3 did not pass
+  tox-dev__tox-4366: {'passed': 9861, 'skipped': 59}, 0 did not pass
+  tox-dev__tox-4020: {'failed': 3, 'passed': 7982, 'skipped': 29}, 3 did not pass
+tests that did not pass, with the number of bases:
+    3  tests.session.cmd.test_show_config::test_show_config_exception
+    3  tests.tox_env.python.virtual_env.test_virtualenv_api::test_virtualenv_base_python_entries_whole_and_in_order
+    3  tests.tox_env.python.virtual_env.test_virtualenv_api::test_virtualenv_default_settings
+    3  tests.tox_env.python.virtual_env.test_virtualenv_api::test_virtualenv_flipped_settings
+    2  tests.tox_env.python.virtual_env.package.test_package_cmd_builder::test_build_wheel_external
+    2  tests.tox_env.python.virtual_env.package.test_package_cmd_builder::test_build_wheel_external_runs_once
+    2  tests.tox_env.python.virtual_env.package.test_package_cmd_builder::test_run_installpkg_targz
+load after suite: 6.95 9.35 9.68 at 07:13:29

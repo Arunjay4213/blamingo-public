@@ -1,0 +1,8 @@
+matched cells 24 on 24 tasks
+  as-is-2: cost mean $0.2982 (sum $7.1560, 0 not measured); turns mean 13.79; README.md touched 23/24; killed at the time limit 0
+  without-board: cost mean $0.3076 (sum $7.3813, 0 not measured); turns mean 13.79; README.md touched 5/24; killed at the time limit 0
+  cost: without-board higher on 11 tasks, lower on 13; sign test p = 0.8388
+  turns: without-board higher on 6 tasks, lower on 13; sign test p = 0.1671
+  README.md touched: without-board minus as-is-2 -18 attempts, stratified permutation test p = 7.62939e-06
+  authorship AgentWritten: 23 matched cells; cost mean as-is-2 $0.2916, without-board $0.2943
+  authorship NotStated: 1 matched cells; cost mean as-is-2 $0.4495, without-board $0.6131

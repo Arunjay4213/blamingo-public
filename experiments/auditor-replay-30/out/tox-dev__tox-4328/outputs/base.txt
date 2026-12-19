@@ -1,0 +1,22 @@
+.FF.F.                                                                   [100%]
+=================================== FAILURES ===================================
+_______ test_oversized_metadata_fails_with_error_naming_entry_and_limit ________
+tests/tox_env/python/virtual_env/package/test_wheel_metadata_size_limit.py:57: in test_oversized_metadata_fails_with_error_naming_entry_and_limit
+    with pytest.raises(Fail) as exc_info:
+         ^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Fail
+________________ test_metadata_one_byte_over_limit_is_rejected _________________
+tests/tox_env/python/virtual_env/package/test_wheel_metadata_size_limit.py:70: in test_metadata_one_byte_over_limit_is_rejected
+    with pytest.raises(Fail) as exc_info:
+         ^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Fail
+_______________ test_other_oversized_dist_info_entry_is_rejected _______________
+tests/tox_env/python/virtual_env/package/test_wheel_metadata_size_limit.py:96: in test_other_oversized_dist_info_entry_is_rejected
+    with pytest.raises(Fail) as exc_info:
+         ^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Fail
+=========================== short test summary info ============================
+FAILED tests/tox_env/python/virtual_env/package/test_wheel_metadata_size_limit.py::test_oversized_metadata_fails_with_error_naming_entry_and_limit
+FAILED tests/tox_env/python/virtual_env/package/test_wheel_metadata_size_limit.py::test_metadata_one_byte_over_limit_is_rejected
+FAILED tests/tox_env/python/virtual_env/package/test_wheel_metadata_size_limit.py::test_other_oversized_dist_info_entry_is_rejected
+3 failed, 3 passed in 0.63s

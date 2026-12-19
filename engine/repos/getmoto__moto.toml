@@ -1,0 +1,72 @@
+# Third target. Every key is required; see engine/README.md, section Contracts.
+# Measured on a Linux VM on 2026-11-16. Mine window: 2026-06-01 to 2026-11-16.
+base_image = "python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"
+system_packages = []
+# setup.cfg holds the runtime requirements and the extras; its version line changes at every release, so each
+# release gets its own image.
+# requirements-dev.txt is what `make init`, the documented developer setup, installs: `ruff` and `mypy` with its type
+# stubs, which `make lint` and `make format` run, and the tools of the scripts. None of the 274 mined pull requests
+# changes it, so it costs no task as a dependency file.
+dependency_files = ["setup.cfg", "requirements-tests.txt", "requirements-dev.txt"]
+# CI runs `pip install -e .[all,server]`, which needs the source, and the image never holds it. So the same
+# requirement lists are read out of setup.cfg. The `-e` and `-r` lines of requirements-dev.txt name the project and
+# requirements-tests.txt, and are left out for the same reason. No lock file, only ranges, so the resolution is as of
+# the base commit's own date: every image gets the newest versions released before that base was committed.
+# pyotp<2.11: pyotp 2.11 (2026-11-14) refuses TOTP secrets under 80 bits, and moto's was 60 bits until #10561, so
+# with it 20 tests in tests/test_cognitoidp/test_cognitoidp.py fail at every older base commit. Newer moto runs on both.
+install_command = [
+    "sh", "-c",
+    "{python} -c \"import configparser; c = configparser.RawConfigParser(); c.read('setup.cfg'); e = c['options.extras_require']; print(c['options']['install_requires'], e['all'], e['server'])\" > /tmp/requirements.txt && grep -Ev '^-[er] ' requirements-dev.txt > /tmp/dev.txt && uv pip install --quiet --python {python} --exclude-newer {base_date} -r /tmp/requirements.txt -r requirements-tests.txt -r /tmp/dev.txt 'pyotp<2.11'",
+]
+# No installer setting: every package comes from PyPI, or from the address its lock file names.
+install_env = {}
+test_command = ["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "--color=no", "{test_files}"]
+# `pytest -n auto tests`, with what PYTEST_ADDOPTS leaves out, takes 514 s at 2 CPUs (2026-11-17, task 10200), so a
+# call has 1.5 times that, and the attempt 900 s plus three such runs.
+test_timeout_seconds = 780
+attempt_timeout_seconds = 2460
+validate_timeout_seconds = 300
+# moto is imported from the checkout. TEST_SERVER_MODE is left unset, so tests run against the in-process mock.
+# PYTEST_ADDOPTS leaves out what needs Docker or the network (2026-11-17, task 10200: 45 of the 57 failures of
+# `pytest -n auto tests`): the repo's own markers `requires_docker` and `network`, and seven tests that reach the
+# network with no marker, three passthrough calls to AWS, two Firehose posts to an HTTP endpoint, and two server tests
+# that resolve `<name>.localhost`, which needs a resolver. A marker filter also applies to a test file named on the
+# command line; no hidden test file of a Validated task holds either marker or one of the seven. `--dist loadscope`
+# is how the repo's `make test` runs its parallel tests: a test class stays on one worker. It acts only with `-n`.
+env = { PYTHONPATH = "{checkout}", PYTEST_ADDOPTS = "-m 'not network and not requires_docker' --dist loadscope --deselect tests/test_core/test_request_passthrough.py::test_passthrough_calls_for_entire_service --deselect tests/test_core/test_request_passthrough.py::test_passthrough_calls_for_specific_url --deselect tests/test_core/test_request_passthrough.py::test_passthrough_calls_for_wildcard_urls --deselect tests/test_firehose/test_firehose_put.py::test_put_record_http_destination --deselect tests/test_firehose/test_firehose_put.py::test_put_record_batch_http_destination --deselect tests/test_s3/test_server.py::test_s3_server_post_cors_multiple_origins --deselect tests/test_s3/test_multiple_accounts_server.py::TestAccountIdResolution::test_with_custom_request_header" }
+# The Makefile runs the suite serially and its parallel part with `-n 4`. Measured on a Linux VM on 2026-11-17 for
+# `pytest -n auto tests`, which starts 8 workers because a container shows the machine's 8 cores, with 2 CPUs: a peak
+# of 5.1 GiB when the call's 600 s were over, with the suite at 99%. 2 GB would stop that call for memory. 8 GB is
+# also the most that three attempts at once can each use on a 32 GB machine.
+container_memory = "8g"
+container_tmp = "512m"
+container_cpus = 2
+container_pids = 256
+test_globs = ["tests/*"]
+runnable_test_globs = ["tests/test_*.py", "tests/*/test_*.py"]
+source_globs = ["moto/*"]
+test_support_globs = []
+testing_folders = []
+prompt_source = "pr_and_issue"
+# Hidden moto tests call boto3, so an operation, a response field or an error code in a test is fixed by the
+# botocore service models. A name or a text that is a whole JSON string there is public, not hidden by the fix.
+# The ref is the botocore version the install above resolves to at its date.
+public_json_sources = [{ repo = "boto/botocore", ref = "1.44.3", paths = ["botocore/data"] }]
+unsupported_globs = []
+# Images are built from the base commit's requirement lists.
+reject_dependency_changes = true
+checkout_files = {}
+exclude = []
+base_branches = ["master"]
+skipped_tests_allowed = true
+release_note_folder = ""
+lint_install_command = []
+# Bare environment. `make init` is the documented setup: `pip install -e .` and `pip install -r requirements-dev.txt`.
+bare_system_packages = ["make"]
+offline_files = ["requirements-dev.txt"]
+# The lint and typing tools of requirements-dev.txt, at versions that fit the prepared environment, and the build
+# backend. The `-e` and `-r` lines name the project and requirements-tests.txt, which the prepared environment has.
+offline_source_command = [
+    "sh", "-c",
+    "grep -Ev '^-[er] ' requirements-dev.txt > /tmp/dev.txt && /usr/local/bin/python3 -m pip wheel --quiet --disable-pip-version-check --no-cache-dir --wheel-dir {wheelhouse} -c {frozen} -r /tmp/dev.txt setuptools wheel",
+]

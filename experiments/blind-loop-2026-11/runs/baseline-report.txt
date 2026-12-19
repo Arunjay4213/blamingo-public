@@ -1,0 +1,112 @@
+tox-dev/tox run v1
+candidates: {'Rejected(DescriptionLeaksFix)': 14, 'Rejected(EnvFailed)': 26, 'Rejected(MessageCannotBeStated)': 1, 'Rejected(NoSourceChange)': 18, 'Rejected(NoTestChange)': 127, 'Rejected(NotGold)': 1, 'Rejected(NotRed)': 17, 'Rejected(OtherBaseBranch)': 8, 'Validated': 169}
+attempts: {'Graded(Fail)': 29, 'Graded(Pass)': 65}
+
+label opus-working (agent claude-code, model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, provider Foundry, remote flags Off, shell ContainerShell, statement PullRequestWithInterface): 94 attempts, states {'Graded(Fail)': 29, 'Graded(Pass)': 65}
+  tasks passed in any attempt: 65/94 (69%)
+  attempts passed:             65/94 (69%)   (graded attempts per task: [1])
+  passed per round:            65/94
+  by authorship of the task:   AgentWritten 2/2 attempts passed on 2 tasks; NotStated 63/92 attempts passed on 92 tasks
+  mean per attempt, every attempt (94): cost $0.2577, turns 13.9, test calls -, test seconds -, ended at the turn limit 3, killed at the time limit and graded 0, test calls killed at the time limit 0, tool calls denied, refused or restricted 0.000 per attempt (0 attempts with one), shell calls 11.27 (of them not exit 0: 0.48), shell seconds 94.6, shell calls killed at the time limit 0
+  Errored, every attempt:      none
+  cost: $24.2221 total, $0.2577 per attempt with a measured cost
+  per area (folder of the files the human fix changed; a task in two areas counts in both):
+    tox                          tasks 2/8 (25%)      attempts 2/8 (25%)
+    tox/config                   tasks 31/46 (67%)    attempts 31/46 (67%)
+    tox/execute                  tasks 0/2 (0%)       attempts 0/2 (0%)
+    tox/journal                  tasks 0/1 (0%)       attempts 0/1 (0%)
+    tox/plugin                   tasks 1/2 (50%)      attempts 1/2 (50%)
+    tox/session                  tasks 8/12 (67%)     attempts 8/12 (67%)
+    tox/tox_env                  tasks 26/47 (55%)    attempts 26/47 (55%)
+    tox/util                     tasks 7/14 (50%)     attempts 7/14 (50%)
+  failed: tox-dev__tox-3994 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-3994/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-3994/attempt-1/diff.patch
+  failed: tox-dev__tox-3995 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-3995/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-3995/attempt-1/diff.patch
+  failed: tox-dev__tox-4013 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4013/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4013/attempt-1/diff.patch
+  failed: tox-dev__tox-4014 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4014/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4014/attempt-1/diff.patch
+  failed: tox-dev__tox-4091 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4091/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4091/attempt-1/diff.patch
+  failed: tox-dev__tox-4111 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4111/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4111/attempt-1/diff.patch
+  failed: tox-dev__tox-4120 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4120/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4120/attempt-1/diff.patch
+  failed: tox-dev__tox-4172 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4172/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4172/attempt-1/diff.patch
+  failed: tox-dev__tox-4174 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4174/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4174/attempt-1/diff.patch
+  failed: tox-dev__tox-4185 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4185/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4185/attempt-1/diff.patch
+  failed: tox-dev__tox-4211 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4211/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4211/attempt-1/diff.patch
+  failed: tox-dev__tox-4216 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4216/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4216/attempt-1/diff.patch
+  failed: tox-dev__tox-4276 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4276/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4276/attempt-1/diff.patch
+  failed: tox-dev__tox-4289 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4289/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4289/attempt-1/diff.patch
+  failed: tox-dev__tox-4291 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4291/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4291/attempt-1/diff.patch
+  failed: tox-dev__tox-4295 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4295/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4295/attempt-1/diff.patch
+  failed: tox-dev__tox-4296 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4296/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4296/attempt-1/diff.patch
+  failed: tox-dev__tox-4298 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4298/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4298/attempt-1/diff.patch
+  failed: tox-dev__tox-4313 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4313/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4313/attempt-1/diff.patch
+  failed: tox-dev__tox-4316 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4316/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4316/attempt-1/diff.patch
+  failed: tox-dev__tox-4319 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4319/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4319/attempt-1/diff.patch
+  failed: tox-dev__tox-4322 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4322/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4322/attempt-1/diff.patch
+  failed: tox-dev__tox-4328 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4328/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4328/attempt-1/diff.patch
+  failed: tox-dev__tox-4329 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4329/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4329/attempt-1/diff.patch
+  failed: tox-dev__tox-4332 attempt-1 (#1): hidden tests Failed (exit 4)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4332/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4332/attempt-1/diff.patch
+  failed: tox-dev__tox-4334 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4334/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4334/attempt-1/diff.patch
+  failed: tox-dev__tox-4342 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4342/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4342/attempt-1/diff.patch
+  failed: tox-dev__tox-4377 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4377/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4377/attempt-1/diff.patch
+  failed: tox-dev__tox-4386 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4386/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/tox-dev__tox/v1/attempts/tox-dev__tox-4386/attempt-1/diff.patch
+  Caution: 94 tasks, 1 graded attempt(s) for the task with fewest. With fewer than 20 tasks or fewer than 3 attempts per task, a difference of a few tasks can be noise. Read the raw counts, not the percentages.
+
+run-set commands:
+  2026-11-18T23:18:54+00:00 opus-working claude-opus-5-5: Completed, measured $24.2221

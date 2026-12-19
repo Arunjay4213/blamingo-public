@@ -1,0 +1,11 @@
+# The shape and what the check does with it: server/README.md, section "The check run".
+run = "Arunjay4213__MadHacks/v1"
+source = "experiments/madhacks-agents-md-2026-11/README.md"
+
+[[setup]]
+label = "no-agent-files"
+name = "Without the repo's AGENTS.md and CLAUDE.md"
+
+[[setup]]
+label = "as-is"
+name = "With the repo's AGENTS.md and CLAUDE.md"

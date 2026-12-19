@@ -1,0 +1,430 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 43201,
+   "prompt_sha256": "f82b02158760ba2d41087bce03e7f26b655544bacc100e0349361efb2cd0fa28",
+   "reply_sha256": "c37b439820818054f114a42232872b86902339a8036c3cce2428243bc133c1b3"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 6195,
+   "prompt_sha256": "377a31197fd4f3d494430703b482c7ff232fa0e58464504ff88d1ca56142f225",
+   "reply_sha256": "cf3e88591fcaa650610ca55d9782987caec49c7803c33d5654a9e27aaab05394"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 42863,
+   "prompt_sha256": "a516baece0ef73d1929195c3deb16c4cc22a92b024ddae1d2abcf309cc3faa24",
+   "reply_sha256": "33ff7846506444f4c042da6e7d2b1f4b9ae549f7455079b6cf7cd1cc8ef68915"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 42863,
+   "prompt_sha256": "a516baece0ef73d1929195c3deb16c4cc22a92b024ddae1d2abcf309cc3faa24",
+   "reply_sha256": "d313a4bc140c5241e526d84cb85f3524a1dd0dfc1e3c10b5333d470e05eb0e4c"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 42863,
+   "prompt_sha256": "a516baece0ef73d1929195c3deb16c4cc22a92b024ddae1d2abcf309cc3faa24",
+   "reply_sha256": "4b2fef51ceed91ff3f10f55159e85f9704368d869e0baa252f6f6b52b4219258"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 6936,
+   "prompt_sha256": "c0b86448dc52fec33f0e93ecaa0950196e04943e934d61ffb9980d106a0e8ab6",
+   "reply_sha256": "95daff0236e96f36f9b42b672c55f72a09d2b9a37ca8337b7b4e75c4e99ae068"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 87188,
+   "prompt_sha256": "f9a7eea284ef8e0e0c6181db57617915230516fb1350538acc1406f86501d162",
+   "reply_sha256": "444c265b6ae7827487e5d78f9ef4b4c8f9b983dea71c1d99edbb42a17eadef4b"
+  }
+ ],
+ "case": {
+  "edits": {
+   "edits": [
+    {
+     "first_line": 28,
+     "kind": "Removed",
+     "last_line": 35,
+     "path": "src/tox/util/redact.py",
+     "scope": "src.tox.util.redact",
+     "scope_kind": "Module",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 37,
+     "kind": "Removed",
+     "last_line": 37,
+     "path": "src/tox/util/redact.py",
+     "scope": "src.tox.util.redact",
+     "scope_kind": "Module",
+     "state": "Noticed"
+    }
+   ],
+   "left_out": [],
+   "not_edited": [
+    "docs/changelog/4237.bugfix.rst"
+   ],
+   "not_run": 0,
+   "not_valid_python": 0,
+   "noticed": 2,
+   "state": "Ran",
+   "unnoticed": 0
+  },
+  "repo": "tox-dev/tox",
+  "shape": {
+   "agreed": "NotProposed",
+   "faults": [],
+   "proposed": [],
+   "state": "NothingProposed"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 7,
+     "usd": 0.0
+    }
+   },
+   "calls": 7,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Stated",
+     "name": "R1",
+     "text": "Expected: A secret flag must stay masked when preceded by a newline in another argument."
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "Keyword matching stays case-insensitive whether or not line breaks are present."
+     ],
+     "topic": "Case sensitivity"
+    },
+    {
+     "choices": [
+      "Masking only affects what tox displays and logs. The spawned process still receives the original, unmasked arguments."
+     ],
+     "topic": "Command actually executed"
+    },
+    {
+     "choices": [
+      "Use the same newline-tolerant matching for name-based value masking (e.g. names like 'FOO\\nTOKEN'), so such values are also shown as asterisks."
+     ],
+     "topic": "Environment-variable / option name masking"
+    },
+    {
+     "choices": [
+      "Masking starts at the first secret-looking flag's '=' and runs to the end of the argument, even if later flags or newlines follow."
+     ],
+     "topic": "Fused arguments with several flags"
+    },
+    {
+     "choices": [
+      "A secret keyword anywhere in a flag name counts, even after a newline. Every line-break character (\\n, \\r, \\r\\n, other Unicode line separators) is treated like any other character, so the flag is masked."
+     ],
+     "topic": "Keyword after a line break in a flag name"
+    },
+    {
+     "choices": [
+      "A name like '--token\\n=x' is still masked; a line break after the keyword does not stop the match."
+     ],
+     "topic": "Keyword followed by a line break before '='"
+    },
+    {
+     "choices": [
+      "Not recognised as a secret keyword. The value stays visible, same as today."
+     ],
+     "topic": "Keyword itself split by a newline (e.g. 'to\\nken')"
+    },
+    {
+     "choices": [
+      "A keyword that appears only after the '=' (e.g. '--stage=prod\\ntoken') does not trigger masking. Only flag names are tested, as before."
+     ],
+     "topic": "Keyword only in the value part"
+    },
+    {
+     "choices": [
+      "Line breaks in the masked part become '*' like any other character, so no line structure from the secret is shown."
+     ],
+     "topic": "Line breaks inside the masked part"
+    },
+    {
+     "choices": [
+      "Unchanged from today: the argument is shown verbatim up to and including the '=', and every remaining character becomes '*', keeping the original length."
+     ],
+     "topic": "Masked output shape"
+    },
+    {
+     "choices": [
+      "Arguments whose flag names contain no secret keyword stay unmasked and are shown as-is, newline included."
+     ],
+     "topic": "Non-secret flags containing newlines"
+    },
+    {
+     "choices": [
+      "Treat carriage return, vertical tab, form feed, \\x85, \\u2028 and \\u2029 the same as a newline; none of them may hide a keyword."
+     ],
+     "topic": "Other line-break characters"
+    },
+    {
+     "choices": [
+      "The fix shows the same masked result everywhere tox displays a command: terminal echo, the per-command log 'cmd:' line, the result journal, the request repr, and subprocess start-failure error messages."
+     ],
+     "topic": "Surfaces that show masked commands"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [],
+     "state": "HeldAtTheSeal",
+     "told": ""
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "Sealable",
+   "files": {
+    "tests/util/test_redact_newline_before_secret.py": "from __future__ import annotations\n\nfrom pathlib import Path\n\nfrom tox.execute.request import ExecuteRequest, StdinSource\nfrom tox.util.redact import redact_argv, redact_value\n\nSECRET = \"<hex32>\"\n\n\ndef test_secret_flag_without_newline_is_masked_in_argv():\n    \"\"\"A secret-looking inline flag value is replaced by asterisks when no newline is involved.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    result = redact_argv([\"python\", \"deploy.py\", f\"--prod-token={SECRET}\"])\n    assert result == [\"python\", \"deploy.py\", \"--prod-token=\" + \"*\" * len(SECRET)]\n\n\ndef test_secret_flag_after_newline_in_same_argument_is_masked_in_argv():\n    \"\"\"A secret flag that follows a newline inside the same argument keeps its value masked.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    result = redact_argv([\"python\", \"deploy.py\", f\"--prod\\n-token={SECRET}\"])\n    assert result[:2] == [\"python\", \"deploy.py\"]\n    assert SECRET not in result[2]\n    assert result[2].endswith(\"*\" * len(SECRET))\n\n\ndef test_secret_flag_after_newline_is_masked_in_redacted_shell_command():\n    \"\"\"The redacted shell command does not show the value of a secret flag that follows a newline.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    request = ExecuteRequest(\n        cmd=[\"python\", \"deploy.py\", f\"--prod\\n-token={SECRET}\"],\n        cwd=Path.cwd(),\n        env={},\n        stdin=StdinSource.OFF,\n        run_id=\"commands[0]\",\n    )\n    assert SECRET not in request.shell_cmd_redacted\n\n\ndef test_secret_name_without_newline_is_masked_by_redact_value():\n    \"\"\"A value whose name holds a secret keyword is replaced by asterisks of the same length.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    assert redact_value(\"--prod-token\", SECRET) == \"*\" * len(SECRET)\n    assert redact_value(\"STAGE\", \"prod\") == \"prod\"\n\n\ndef test_secret_flag_name_with_newline_before_keyword_is_masked_by_redact_value():\n    \"\"\"A value is masked when a newline comes before the secret keyword in its flag name.\n\n    Checks the answer on: R1\n    \"\"\"\n    assert redact_value(\"--prod\\n-token\", SECRET) == \"*\" * len(SECRET)\n\n\ndef test_secret_name_with_several_newlines_before_keyword_is_masked_by_redact_value():\n    \"\"\"A value is masked when several lines come before the secret keyword in its name, in any case.\n\n    Checks the answer on: R1\n    \"\"\"\n    assert redact_value(\"stage\\nprod\\nDEPLOY_API_KEY\", SECRET) == \"*\" * len(SECRET)\n\n\ndef test_name_with_newline_but_no_keyword_is_not_masked_by_redact_value():\n    \"\"\"A value whose multi-line name holds no secret keyword stays as it is.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    assert redact_value(\"stage\\nprod\", \"visible\") == \"visible\"\n"
+   },
+   "files_left_out": [],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [],
+   "requirement_changes": [],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "Expected: A secret flag must stay masked when preceded by a newline in another argument."
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "No question was asked.",
+     "reader": "",
+     "state": "NotTried",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "tox-dev__tox-4259",
+  "tests": [
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "A secret-looking inline flag value is replaced by asterisks when no newline is involved.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/util/test_redact_newline_before_secret.py::test_secret_flag_without_newline_is_masked_in_argv"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "A secret flag that follows a newline inside the same argument keeps its value masked.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/util/test_redact_newline_before_secret.py::test_secret_flag_after_newline_in_same_argument_is_masked_in_argv"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "The redacted shell command does not show the value of a secret flag that follows a newline.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/util/test_redact_newline_before_secret.py::test_secret_flag_after_newline_is_masked_in_redacted_shell_command"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "A value whose name holds a secret keyword is replaced by asterisks of the same length.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/util/test_redact_newline_before_secret.py::test_secret_name_without_newline_is_masked_by_redact_value"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "A value is masked when a newline comes before the secret keyword in its flag name.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/util/test_redact_newline_before_secret.py::test_secret_flag_name_with_newline_before_keyword_is_masked_by_redact_value"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "A value is masked when several lines come before the secret keyword in its name, in any case.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/util/test_redact_newline_before_secret.py::test_secret_name_with_several_newlines_before_keyword_is_masked_by_redact_value"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "A value whose multi-line name holds no secret keyword stays as it is.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/util/test_redact_newline_before_secret.py::test_name_with_newline_but_no_keyword_is_not_masked_by_redact_value"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "gold",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "73e01acacb3aa514b28400951565aa86ad48dadcc6df5a65d1ac0e4bf7978e84",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 1,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 1
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 1,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 1
+   },
+   "by_ending": {
+    "Sealable": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "Ran": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 2,
+    "total": 2,
+    "unnoticed": 0
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 7,
+    "tests": 7
+   },
+   "spend": {
+    "calls": 7,
+    "usd": 0.0
+   }
+  }
+ }
+}

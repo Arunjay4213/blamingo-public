@@ -1,0 +1,186 @@
+[
+ {
+  "init": {
+   "type": "system",
+   "subtype": "init",
+   "model": "claude-opus-5-5",
+   "claude_code_version": "2.1.326",
+   "apiKeySource": "none",
+   "fast_mode_disabled_reason": "not_first_party"
+  },
+  "auth_not_api_key": null,
+  "case": "azure-429",
+  "status_sent": 429,
+  "seconds": 179.36,
+  "finish": "Exited",
+  "exit": 1,
+  "requests": 11,
+  "paths": [
+   "POST /v1/messages?beta=true"
+  ],
+  "api_retry_lines": 10,
+  "api_retry_statuses": [
+   429
+  ],
+  "api_retry_errors": [
+   "rate_limit"
+  ],
+  "last_assistant": {
+   "type": "assistant",
+   "api_error_status": 429,
+   "error": "rate_limit",
+   "is_api_error_message": true
+  },
+  "result": {
+   "total_cost_usd": 0,
+   "is_error": true,
+   "num_turns": 1,
+   "subtype": "success",
+   "api_error_status": 429,
+   "result": "API Error: Request rejected (429) \u00b7 Your requests to claude-opus-5-5 for claude-opus-5-5 in GlobalStandard have exceeded the token rate limit for your current AIServices S0 pricing tier. Please retry after 1 second.",
+   "type": "result"
+  },
+  "engine_is_error": true,
+  "engine_subtype": "success",
+  "limit_end": "RateLimited",
+  "made_up_key_in_output": false
+ },
+ {
+  "init": {
+   "type": "system",
+   "subtype": "init",
+   "model": "claude-opus-5-5",
+   "claude_code_version": "2.1.326",
+   "apiKeySource": "none",
+   "fast_mode_disabled_reason": "not_first_party"
+  },
+  "auth_not_api_key": null,
+  "case": "anthropic-429",
+  "status_sent": 429,
+  "seconds": 180.36,
+  "finish": "Exited",
+  "exit": 1,
+  "requests": 11,
+  "paths": [
+   "POST /v1/messages?beta=true"
+  ],
+  "api_retry_lines": 10,
+  "api_retry_statuses": [
+   429
+  ],
+  "api_retry_errors": [
+   "rate_limit"
+  ],
+  "last_assistant": {
+   "type": "assistant",
+   "api_error_status": 429,
+   "error": "rate_limit",
+   "is_api_error_message": true
+  },
+  "result": {
+   "total_cost_usd": 0,
+   "is_error": true,
+   "num_turns": 1,
+   "subtype": "success",
+   "api_error_status": 429,
+   "result": "API Error: Request rejected (429) \u00b7 stand-in: rate limited",
+   "type": "result"
+  },
+  "engine_is_error": true,
+  "engine_subtype": "success",
+  "limit_end": "RateLimited",
+  "made_up_key_in_output": false
+ },
+ {
+  "init": {
+   "type": "system",
+   "subtype": "init",
+   "model": "claude-opus-5-5",
+   "claude_code_version": "2.1.326",
+   "apiKeySource": "none",
+   "fast_mode_disabled_reason": "not_first_party"
+  },
+  "auth_not_api_key": null,
+  "case": "anthropic-529",
+  "status_sent": 529,
+  "seconds": 2.71,
+  "finish": "Exited",
+  "exit": 1,
+  "requests": 3,
+  "paths": [
+   "POST /v1/messages?beta=true"
+  ],
+  "api_retry_lines": 2,
+  "api_retry_statuses": [
+   529
+  ],
+  "api_retry_errors": [
+   "overloaded"
+  ],
+  "last_assistant": {
+   "type": "assistant",
+   "api_error_status": 529,
+   "error": "server_error",
+   "is_api_error_message": true
+  },
+  "result": {
+   "total_cost_usd": 0,
+   "is_error": true,
+   "num_turns": 1,
+   "subtype": "success",
+   "api_error_status": 529,
+   "result": "API Error: Repeated 529 Overloaded errors. The API is at capacity \u2014 this is usually temporary. Try again in a moment. If it persists, check your Microsoft Foundry service status.",
+   "type": "result"
+  },
+  "engine_is_error": true,
+  "engine_subtype": "success",
+  "limit_end": "Overloaded",
+  "made_up_key_in_output": false
+ },
+ {
+  "init": {
+   "type": "system",
+   "subtype": "init",
+   "model": "claude-opus-5-5",
+   "claude_code_version": "2.1.326",
+   "apiKeySource": "none",
+   "fast_mode_disabled_reason": "not_first_party"
+  },
+  "auth_not_api_key": null,
+  "case": "azure-503",
+  "status_sent": 503,
+  "seconds": 178.76,
+  "finish": "Exited",
+  "exit": 1,
+  "requests": 11,
+  "paths": [
+   "POST /v1/messages?beta=true"
+  ],
+  "api_retry_lines": 10,
+  "api_retry_statuses": [
+   503
+  ],
+  "api_retry_errors": [
+   "server_error"
+  ],
+  "last_assistant": {
+   "type": "assistant",
+   "api_error_status": 503,
+   "error": "server_error",
+   "is_api_error_message": true
+  },
+  "result": {
+   "total_cost_usd": 0,
+   "is_error": true,
+   "num_turns": 1,
+   "subtype": "success",
+   "api_error_status": 503,
+   "result": "API Error: 503 stand-in: the service is busy. This is a server-side issue, usually temporary \u2014 try again in a moment. If it persists, check your Microsoft Foundry service status.",
+   "type": "result"
+  },
+  "engine_is_error": true,
+  "engine_subtype": "success",
+  "limit_end": null,
+  "made_up_key_in_output": false
+ }
+]

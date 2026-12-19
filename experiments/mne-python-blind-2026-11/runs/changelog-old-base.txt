@@ -1,0 +1,4 @@
+bugfix.rst: exit 0, expected 0 | Changelog file correctly added for pull request 12345: doc/changes/dev/12345.bugfix.rst
+bugfix.2.rst: exit 1, expected non-zero | No changelog file was added in doc/changes/dev/ for pull request 12345
+12345.bugfix.rst: exit 0, expected 0 | Changelog file correctly added for pull request 12345: doc/changes/dev/12345.bugfix.rst
+KNOWN ANSWER HOLDS

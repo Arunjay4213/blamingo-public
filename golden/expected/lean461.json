@@ -1,0 +1,381 @@
+{
+ "no proof found in 3 attempts": {
+  "attempt": {
+   "comparison": {
+    "detail": "",
+    "differences": [],
+    "inputs_compared": 1000,
+    "state": "Same"
+   },
+   "function": {
+    "import_roots": [
+     ".",
+     "src",
+     "server/src"
+    ],
+    "module": "blamingo_server.github",
+    "name": "_retry_after_seconds",
+    "workspace": "."
+   },
+   "kind": "Exact",
+   "lean_file": "import Lean.Data.Json\nimport Lean.CoreM\nimport Lean.Util.CollectAxioms\n\nnamespace BlamingoTranslation\n\ndef _retry_after_seconds (value : Option String) : Option Int :=\n  match value with\n  | none => none\n  | some text =>\n    let stripped := text.trimAscii.toString\n    if stripped.isEmpty || !(stripped.all Char.isDigit) then none else some (Int.ofNat stripped.toNat!)\n\nend BlamingoTranslation\n\nset_option autoImplicit false in\nopen BlamingoTranslation in\ntheorem blamingo_rule (text : String)\n    (h : (text.trimAscii.toString.isEmpty || !(text.trimAscii.toString.all Char.isDigit)) = true) :\n    _retry_after_seconds (some text) = none :=\nby\n  rfl\n\n#eval show Lean.CoreM Unit from do\n  let info ← Lean.getConstInfo `blamingo_rule\n  unless info matches .thmInfo _ do\n    throwError \"blamingo: blamingo_rule is not a theorem\"\n  unless info.type.getUsedConstants.contains `BlamingoTranslation.«_retry_after_seconds» do\n    throwError \"blamingo: the type of blamingo_rule does not name BlamingoTranslation.«_retry_after_seconds»\"\n  for used in (← Lean.collectAxioms `blamingo_rule) do\n    unless [`Classical.choice, `Quot.sound, `propext, `sorryAx].contains used do\n      throwError m!\"blamingo: blamingo_rule rests on the axiom {used}\"\n",
+   "level": "PropertyTested",
+   "property_check": {
+    "broken": [],
+    "detail": "",
+    "inputs_checked": 1000,
+    "predicate": "import re\n\n\ndef holds(arguments, answer):\n    value = arguments[0]\n    if value is None or re.fullmatch(r'[0-9]+', value.strip()):\n        return True\n    return answer == {'returned': None}",
+    "state": "Held"
+   },
+   "rule": "A Retry-After that is not a whole number of seconds (an HTTP date, an empty value, a negative number) counts as absent.",
+   "search": {
+    "attempts_made": 3,
+    "lean_file": "import Lean.Data.Json\nimport Lean.CoreM\nimport Lean.Util.CollectAxioms\n\nnamespace BlamingoTranslation\n\ndef _retry_after_seconds (value : Option String) : Option Int :=\n  match value with\n  | none => none\n  | some text =>\n    let stripped := text.trimAscii.toString\n    if stripped.isEmpty || !(stripped.all Char.isDigit) then none else some (Int.ofNat stripped.toNat!)\n\nend BlamingoTranslation\n\nset_option autoImplicit false in\nopen BlamingoTranslation in\ntheorem blamingo_rule (text : String)\n    (h : (text.trimAscii.toString.isEmpty || !(text.trimAscii.toString.all Char.isDigit)) = true) :\n    _retry_after_seconds (some text) = none :=\nby\n  rfl\n\n#eval show Lean.CoreM Unit from do\n  let info ← Lean.getConstInfo `blamingo_rule\n  unless info matches .thmInfo _ do\n    throwError \"blamingo: blamingo_rule is not a theorem\"\n  unless info.type.getUsedConstants.contains `BlamingoTranslation.«_retry_after_seconds» do\n    throwError \"blamingo: the type of blamingo_rule does not name BlamingoTranslation.«_retry_after_seconds»\"\n  for used in (← Lean.collectAxioms `blamingo_rule) do\n    unless [`Classical.choice, `Quot.sound, `propext, `sorryAx].contains used do\n      throwError m!\"blamingo: blamingo_rule rests on the axiom {used}\"\n",
+    "lean_outputs": [
+     "/tmp/blamingo-lean-<tmp>/Blamingo.lean:22:2: error: Tactic `rfl` failed: The left-hand side\n  _retry_after_seconds (some text)\nis not definitionally equal to the right-hand side\n  none\n\ntext : String\nh : (text.trimAscii.toString.isEmpty || !text.trimAscii.toString.all Char.isDigit) = true\n⊢ _retry_after_seconds (some text) = none\nblamingo-axioms-<nonce>\n'blamingo_rule' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+     "/tmp/blamingo-lean-<tmp>/Blamingo.lean:22:2: error: Tactic `rfl` failed: The left-hand side\n  _retry_after_seconds (some text)\nis not definitionally equal to the right-hand side\n  none\n\ntext : String\nh : (text.trimAscii.toString.isEmpty || !text.trimAscii.toString.all Char.isDigit) = true\n⊢ _retry_after_seconds (some text) = none\nblamingo-axioms-<nonce>\n'blamingo_rule' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+     "/tmp/blamingo-lean-<tmp>/Blamingo.lean:22:2: error: Tactic `rfl` failed: The left-hand side\n  _retry_after_seconds (some text)\nis not definitionally equal to the right-hand side\n  none\n\ntext : String\nh : (text.trimAscii.toString.isEmpty || !text.trimAscii.toString.all Char.isDigit) = true\n⊢ _retry_after_seconds (some text) = none\nblamingo-axioms-<nonce>\n'blamingo_rule' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+    ],
+    "proofs": [
+     "by\n  rfl",
+     "by\n  rfl",
+     "by\n  rfl"
+    ],
+    "state": "NoneFound"
+   },
+   "statement": {
+    "detail": "/tmp/blamingo-lean-<tmp>/Blamingo.lean:18:8: warning: declaration uses `sorry`\nblamingo-axioms-<nonce>\n'blamingo_rule' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+    "state": "Accepted",
+    "text": "theorem blamingo_rule (text : String)\n    (h : (text.trimAscii.toString.isEmpty || !(text.trimAscii.toString.all Char.isDigit)) = true) :\n    _retry_after_seconds (some text) = none",
+    "tries": [
+     {
+      "detail": "/tmp/blamingo-lean-<tmp>/Blamingo.lean:18:8: warning: declaration uses `sorry`\nblamingo-axioms-<nonce>\n'blamingo_rule' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "text": "theorem blamingo_rule (text : String)\n    (h : (text.trimAscii.toString.isEmpty || !(text.trimAscii.toString.all Char.isDigit)) = true) :\n    _retry_after_seconds (some text) = none"
+     }
+    ]
+   },
+   "strength": {
+    "counted": 0,
+    "dropped": 0,
+    "not_tried": 0,
+    "origin": "Measured",
+    "refused": 0,
+    "state": "NotReached"
+   },
+   "translation": {
+    "detail": "",
+    "function_name": "_retry_after_seconds",
+    "lean_source": "def _retry_after_seconds (value : Option String) : Option Int :=\n  match value with\n  | none => none\n  | some text =>\n    let stripped := text.trimAscii.toString\n    if stripped.isEmpty || !(stripped.all Char.isDigit) then none else some (Int.ofNat stripped.toNat!)",
+    "state": "Translated",
+    "tries": [
+     {
+      "detail": "",
+      "text": "def _retry_after_seconds (value : Option String) : Option Int :=\n  match value with\n  | none => none\n  | some text =>\n    let stripped := text.trimAscii.toString\n    if stripped.isEmpty || !(stripped.all Char.isDigit) then none else some (Int.ofNat stripped.toNat!)"
+     }
+    ]
+   }
+  },
+  "prompts": [
+   {
+    "prompt_chars": 1339,
+    "prompt_sha256": "b1e328e4575901ef26c74da0a0bb14403cddfc3c1ae74660c729965774cdc945"
+   },
+   {
+    "prompt_chars": 781,
+    "prompt_sha256": "680e9f9e6b08c171626280bd35f34870646e3dd9e82652f06f22d097e3670b3a"
+   },
+   {
+    "prompt_chars": 904,
+    "prompt_sha256": "ac1e0413ce470c175e8052a6377c144f6ee81a8f3db031278e51059a730f87c2"
+   },
+   {
+    "prompt_chars": 2599,
+    "prompt_sha256": "e6e81a36b6d1aff3d5e5af0e3398cd253253edfeaa82f7d67f1de2c599ca174a"
+   },
+   {
+    "prompt_chars": 2599,
+    "prompt_sha256": "e6e81a36b6d1aff3d5e5af0e3398cd253253edfeaa82f7d67f1de2c599ca174a"
+   },
+   {
+    "prompt_chars": 723,
+    "prompt_sha256": "3d2cf3e940bb2bd87c6774a1de3aa1799e90d69aa8dd6d80f2eb9e6123e0e0c6"
+   }
+  ]
+ },
+ "proved": {
+  "attempt": {
+   "comparison": {
+    "detail": "",
+    "differences": [],
+    "inputs_compared": 1000,
+    "state": "Same"
+   },
+   "function": {
+    "import_roots": [
+     ".",
+     "src",
+     "server/src"
+    ],
+    "module": "blamingo_server.github",
+    "name": "_retry_after_seconds",
+    "workspace": "."
+   },
+   "kind": "Exact",
+   "lean_file": "import Lean.Data.Json\nimport Lean.CoreM\nimport Lean.Util.CollectAxioms\n\nnamespace BlamingoTranslation\n\ndef _retry_after_seconds (value : Option String) : Option Int :=\n  match value with\n  | none => none\n  | some text =>\n    let stripped := text.trimAscii.toString\n    if stripped.isEmpty || !(stripped.all Char.isDigit) then none else some (Int.ofNat stripped.toNat!)\n\nend BlamingoTranslation\n\nset_option autoImplicit false in\nopen BlamingoTranslation in\ntheorem blamingo_rule (text : String)\n    (h : (text.trimAscii.toString.isEmpty || !(text.trimAscii.toString.all Char.isDigit)) = true) :\n    _retry_after_seconds (some text) = none :=\nby\n  unfold _retry_after_seconds\n  simp only [h, ite_true]\n\n#eval show Lean.CoreM Unit from do\n  let info ← Lean.getConstInfo `blamingo_rule\n  unless info matches .thmInfo _ do\n    throwError \"blamingo: blamingo_rule is not a theorem\"\n  unless info.type.getUsedConstants.contains `BlamingoTranslation.«_retry_after_seconds» do\n    throwError \"blamingo: the type of blamingo_rule does not name BlamingoTranslation.«_retry_after_seconds»\"\n  for used in (← Lean.collectAxioms `blamingo_rule) do\n    unless [`Classical.choice, `Quot.sound, `propext, `sorryAx].contains used do\n      throwError m!\"blamingo: blamingo_rule rests on the axiom {used}\"\n",
+   "level": "Proved",
+   "property_check": {
+    "broken": [],
+    "detail": "",
+    "inputs_checked": 0,
+    "predicate": "",
+    "state": "NotReached"
+   },
+   "rule": "A Retry-After that is not a whole number of seconds (an HTTP date, an empty value, a negative number) counts as absent.",
+   "search": {
+    "attempts_made": 1,
+    "lean_file": "import Lean.Data.Json\nimport Lean.CoreM\nimport Lean.Util.CollectAxioms\n\nnamespace BlamingoTranslation\n\ndef _retry_after_seconds (value : Option String) : Option Int :=\n  match value with\n  | none => none\n  | some text =>\n    let stripped := text.trimAscii.toString\n    if stripped.isEmpty || !(stripped.all Char.isDigit) then none else some (Int.ofNat stripped.toNat!)\n\nend BlamingoTranslation\n\nset_option autoImplicit false in\nopen BlamingoTranslation in\ntheorem blamingo_rule (text : String)\n    (h : (text.trimAscii.toString.isEmpty || !(text.trimAscii.toString.all Char.isDigit)) = true) :\n    _retry_after_seconds (some text) = none :=\nby\n  unfold _retry_after_seconds\n  simp only [h, ite_true]\n\n#eval show Lean.CoreM Unit from do\n  let info ← Lean.getConstInfo `blamingo_rule\n  unless info matches .thmInfo _ do\n    throwError \"blamingo: blamingo_rule is not a theorem\"\n  unless info.type.getUsedConstants.contains `BlamingoTranslation.«_retry_after_seconds» do\n    throwError \"blamingo: the type of blamingo_rule does not name BlamingoTranslation.«_retry_after_seconds»\"\n  for used in (← Lean.collectAxioms `blamingo_rule) do\n    unless [`Classical.choice, `Quot.sound, `propext, `sorryAx].contains used do\n      throwError m!\"blamingo: blamingo_rule rests on the axiom {used}\"\n",
+    "lean_outputs": [
+     "blamingo-axioms-<nonce>\n'blamingo_rule' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    ],
+    "proofs": [
+     "by\n  unfold _retry_after_seconds\n  simp only [h, ite_true]"
+    ],
+    "state": "Found"
+   },
+   "statement": {
+    "detail": "/tmp/blamingo-lean-<tmp>/Blamingo.lean:18:8: warning: declaration uses `sorry`\nblamingo-axioms-<nonce>\n'blamingo_rule' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+    "state": "Accepted",
+    "text": "theorem blamingo_rule (text : String)\n    (h : (text.trimAscii.toString.isEmpty || !(text.trimAscii.toString.all Char.isDigit)) = true) :\n    _retry_after_seconds (some text) = none",
+    "tries": [
+     {
+      "detail": "/tmp/blamingo-lean-<tmp>/Blamingo.lean:18:8: warning: declaration uses `sorry`\nblamingo-axioms-<nonce>\n'blamingo_rule' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "text": "theorem blamingo_rule (text : String)\n    (h : (text.trimAscii.toString.isEmpty || !(text.trimAscii.toString.all Char.isDigit)) = true) :\n    _retry_after_seconds (some text) = none"
+     }
+    ]
+   },
+   "strength": {
+    "counted": 2,
+    "dropped": 0,
+    "not_tried": 0,
+    "origin": "Measured",
+    "refused": 2,
+    "state": "SaysSomething"
+   },
+   "translation": {
+    "detail": "",
+    "function_name": "_retry_after_seconds",
+    "lean_source": "def _retry_after_seconds (value : Option String) : Option Int :=\n  match value with\n  | none => none\n  | some text =>\n    let stripped := text.trimAscii.toString\n    if stripped.isEmpty || !(stripped.all Char.isDigit) then none else some (Int.ofNat stripped.toNat!)",
+    "state": "Translated",
+    "tries": [
+     {
+      "detail": "",
+      "text": "def _retry_after_seconds (value : Option String) : Option Int :=\n  match value with\n  | none => none\n  | some text =>\n    let stripped := text.trimAscii.toString\n    if stripped.isEmpty || !(stripped.all Char.isDigit) then none else some (Int.ofNat stripped.toNat!)"
+     }
+    ]
+   }
+  },
+  "prompts": [
+   {
+    "prompt_chars": 1339,
+    "prompt_sha256": "b1e328e4575901ef26c74da0a0bb14403cddfc3c1ae74660c729965774cdc945"
+   },
+   {
+    "prompt_chars": 781,
+    "prompt_sha256": "680e9f9e6b08c171626280bd35f34870646e3dd9e82652f06f22d097e3670b3a"
+   },
+   {
+    "prompt_chars": 904,
+    "prompt_sha256": "ac1e0413ce470c175e8052a6377c144f6ee81a8f3db031278e51059a730f87c2"
+   }
+  ]
+ },
+ "statement refused": {
+  "attempt": {
+   "comparison": {
+    "detail": "",
+    "differences": [],
+    "inputs_compared": 1000,
+    "state": "Same"
+   },
+   "function": {
+    "import_roots": [
+     ".",
+     "src",
+     "server/src"
+    ],
+    "module": "blamingo_server.github",
+    "name": "_retry_after_seconds",
+    "workspace": "."
+   },
+   "kind": "Behaviour",
+   "lean_file": "import Lean.Data.Json\nimport Lean.CoreM\nimport Lean.Util.CollectAxioms\n\nnamespace BlamingoTranslation\n\ndef _retry_after_seconds (value : Option String) : Option Int :=\n  match value with\n  | none => none\n  | some text =>\n    let stripped := text.trimAscii.toString\n    if stripped.isEmpty || !(stripped.all Char.isDigit) then none else some (Int.ofNat stripped.toNat!)\n\nend BlamingoTranslation\n\nset_option autoImplicit false in\nopen BlamingoTranslation in\ntheorem blamingo_rule : True :=\nby sorry\n\n#eval show Lean.CoreM Unit from do\n  let info ← Lean.getConstInfo `blamingo_rule\n  unless info matches .thmInfo _ do\n    throwError \"blamingo: blamingo_rule is not a theorem\"\n  unless info.type.getUsedConstants.contains `BlamingoTranslation.«_retry_after_seconds» do\n    throwError \"blamingo: the type of blamingo_rule does not name BlamingoTranslation.«_retry_after_seconds»\"\n  for used in (← Lean.collectAxioms `blamingo_rule) do\n    unless [`Classical.choice, `Quot.sound, `propext, `sorryAx].contains used do\n      throwError m!\"blamingo: blamingo_rule rests on the axiom {used}\"\n",
+   "level": "PropertyTested",
+   "property_check": {
+    "broken": [],
+    "detail": "",
+    "inputs_checked": 1000,
+    "predicate": "import re\n\n\ndef holds(arguments, answer):\n    value = arguments[0]\n    if value is None or re.fullmatch(r'[0-9]+', value.strip()):\n        return True\n    return answer == {'returned': None}",
+    "state": "Held"
+   },
+   "rule": "A Retry-After that is not a whole number of seconds (an HTTP date, an empty value, a negative number) counts as absent.",
+   "search": {
+    "attempts_made": 0,
+    "lean_file": "import Lean.Data.Json\nimport Lean.CoreM\nimport Lean.Util.CollectAxioms\n\nnamespace BlamingoTranslation\n\ndef _retry_after_seconds (value : Option String) : Option Int :=\n  match value with\n  | none => none\n  | some text =>\n    let stripped := text.trimAscii.toString\n    if stripped.isEmpty || !(stripped.all Char.isDigit) then none else some (Int.ofNat stripped.toNat!)\n\nend BlamingoTranslation\n\nset_option autoImplicit false in\nopen BlamingoTranslation in\ntheorem blamingo_rule : True :=\nby sorry\n\n#eval show Lean.CoreM Unit from do\n  let info ← Lean.getConstInfo `blamingo_rule\n  unless info matches .thmInfo _ do\n    throwError \"blamingo: blamingo_rule is not a theorem\"\n  unless info.type.getUsedConstants.contains `BlamingoTranslation.«_retry_after_seconds» do\n    throwError \"blamingo: the type of blamingo_rule does not name BlamingoTranslation.«_retry_after_seconds»\"\n  for used in (← Lean.collectAxioms `blamingo_rule) do\n    unless [`Classical.choice, `Quot.sound, `propext, `sorryAx].contains used do\n      throwError m!\"blamingo: blamingo_rule rests on the axiom {used}\"\n",
+    "lean_outputs": [],
+    "proofs": [],
+    "state": "NotReached"
+   },
+   "statement": {
+    "detail": "/tmp/blamingo-lean-<tmp>/Blamingo.lean:18:8: warning: declaration uses `sorry`\n/tmp/blamingo-lean-<tmp>/Blamingo.lean:21:0: error: blamingo: the type of blamingo_rule does not name BlamingoTranslation.«_retry_after_seconds»\nblamingo-axioms-<nonce>\n'blamingo_rule' depends on axioms: [sorryAx]\n",
+    "state": "Refused",
+    "text": "theorem blamingo_rule : True",
+    "tries": [
+     {
+      "detail": "/tmp/blamingo-lean-<tmp>/Blamingo.lean:18:8: warning: declaration uses `sorry`\n/tmp/blamingo-lean-<tmp>/Blamingo.lean:21:0: error: blamingo: the type of blamingo_rule does not name BlamingoTranslation.«_retry_after_seconds»\nblamingo-axioms-<nonce>\n'blamingo_rule' depends on axioms: [sorryAx]\n",
+      "text": "theorem blamingo_rule : True"
+     }
+    ]
+   },
+   "strength": {
+    "counted": 0,
+    "dropped": 0,
+    "not_tried": 0,
+    "origin": "Measured",
+    "refused": 0,
+    "state": "NotReached"
+   },
+   "translation": {
+    "detail": "",
+    "function_name": "_retry_after_seconds",
+    "lean_source": "def _retry_after_seconds (value : Option String) : Option Int :=\n  match value with\n  | none => none\n  | some text =>\n    let stripped := text.trimAscii.toString\n    if stripped.isEmpty || !(stripped.all Char.isDigit) then none else some (Int.ofNat stripped.toNat!)",
+    "state": "Translated",
+    "tries": [
+     {
+      "detail": "",
+      "text": "def _retry_after_seconds (value : Option String) : Option Int :=\n  match value with\n  | none => none\n  | some text =>\n    let stripped := text.trimAscii.toString\n    if stripped.isEmpty || !(stripped.all Char.isDigit) then none else some (Int.ofNat stripped.toNat!)"
+     }
+    ]
+   }
+  },
+  "prompts": [
+   {
+    "prompt_chars": 1339,
+    "prompt_sha256": "b1e328e4575901ef26c74da0a0bb14403cddfc3c1ae74660c729965774cdc945"
+   },
+   {
+    "prompt_chars": 781,
+    "prompt_sha256": "680e9f9e6b08c171626280bd35f34870646e3dd9e82652f06f22d097e3670b3a"
+   },
+   {
+    "prompt_chars": 723,
+    "prompt_sha256": "3d2cf3e940bb2bd87c6774a1de3aa1799e90d69aa8dd6d80f2eb9e6123e0e0c6"
+   }
+  ]
+ },
+ "translation refused": {
+  "attempt": {
+   "detail": "the stand-in has no reply left for the step translate",
+   "raised": "ModelUnreachable"
+  },
+  "prompts": [
+   {
+    "prompt_chars": 1339,
+    "prompt_sha256": "b1e328e4575901ef26c74da0a0bb14403cddfc3c1ae74660c729965774cdc945"
+   },
+   {
+    "prompt_chars": 4932,
+    "prompt_sha256": "26766a3d91b8ef2a7d00504bcdfc122729946a461dcc217b419ba289ff4576db"
+   }
+  ]
+ },
+ "translation refused 3 times": {
+  "attempt": {
+   "comparison": {
+    "detail": "The translation is Refused.",
+    "differences": [],
+    "inputs_compared": 0,
+    "state": "NotReached"
+   },
+   "function": {
+    "import_roots": [
+     ".",
+     "src",
+     "server/src"
+    ],
+    "module": "blamingo_server.github",
+    "name": "_retry_after_seconds",
+    "workspace": "."
+   },
+   "kind": "Behaviour",
+   "lean_file": "def _retry_after_seconds (value : Option String) : Option Int :=\n  match value with\n  | none => none\n  | some text =>\n    let stripped := text.trim\n    if stripped.isEmpty || !(stripped.all Char.isDigit) then none else some (Int.ofNat stripped.toNat!)",
+   "level": "PropertyTested",
+   "property_check": {
+    "broken": [],
+    "detail": "",
+    "inputs_checked": 1000,
+    "predicate": "import re\n\n\ndef holds(arguments, answer):\n    value = arguments[0]\n    if value is None or re.fullmatch(r'[0-9]+', value.strip()):\n        return True\n    return answer == {'returned': None}",
+    "state": "Held"
+   },
+   "rule": "A Retry-After that is not a whole number of seconds (an HTTP date, an empty value, a negative number) counts as absent.",
+   "search": {
+    "attempts_made": 0,
+    "lean_file": "def _retry_after_seconds (value : Option String) : Option Int :=\n  match value with\n  | none => none\n  | some text =>\n    let stripped := text.trim\n    if stripped.isEmpty || !(stripped.all Char.isDigit) then none else some (Int.ofNat stripped.toNat!)",
+    "lean_outputs": [],
+    "proofs": [],
+    "state": "NotReached"
+   },
+   "statement": {
+    "detail": "The translation is Refused.",
+    "state": "NotReached",
+    "text": "",
+    "tries": []
+   },
+   "strength": {
+    "counted": 0,
+    "dropped": 0,
+    "not_tried": 0,
+    "origin": "Measured",
+    "refused": 0,
+    "state": "NotReached"
+   },
+   "translation": {
+    "detail": "/tmp/blamingo-lean-<tmp>/Blamingo.lean:11:25: error(lean.invalidField): Invalid field `trim`: The environment does not contain `String.trim`, so it is not possible to project the field `trim` from an expression\n  text\nof type `String`\n/tmp/blamingo-lean-<tmp>/Blamingo.lean:12:7: error(lean.invalidField): Invalid field notation: Type of\n  stripped\nis not known; cannot resolve field `isEmpty`\n\nHint: Consider replacing the field projection with a call to one of the following:\n  • `Array.isEmpty`\n  • `ByteArray.isEmpty`\n  • `FloatArray.isEmpty`\n  • `List.isEmpty`\n  • `String.isEmpty`\n  • `Substring.isEmpty`\n  • `Lean.KVMap.isEmpty`\n  • `Lean.LocalContext.isEmpty`\n  • `Lean.PersistentArray.isEmpty`\n  • `Lean.PersistentHashMap.isEmpty`\n  • `Lean.PersistentHashSet.isEmpty`\n  • `Lean.VersoModuleDocs.isEmpty`\n  • `Std.DHashMap.isEmpty`\n  • `Std.DTreeMap.isEmpty`\n  • `Std.Format.isEmpty`\n  • `Std.HashMap.isEmpty`\n  • `Std.HashSet.isEmpty`\n  • `Std.Iter.isEmpty`\n  • `Std.IterM.isEmpty`\n  • `Std.Queue.isEmpty`\n  • `Std.Rcc.isEmpty`\n  • `Std.Rci.isEmpty`\n  • `Std.Rco.isEmpty`\n  • `Std.Ric.isEmpty`\n  • `Std.Rii.isEmpty`\n  • `Std.Rio.isEmpty`\n  • `Std.Roc.isEmpty`\n  • `Std.Roi.isEmpty`\n  • `Std.Roo.isEmpty`\n  • `Std.TreeMap.isEmpty`\n  • `Std.TreeSet.isEmpty`\n  • `String.Internal.isEmpty`\n  • `String.Slice.isEmpty`\n  • `Substring.Raw.isEmpty`\n  • `Lean.Parser.SyntaxStack.isEmpty`\n  • `Lean.PersistentHashMap.Node.isEmpty`\n  • `Std.DHashMap.Raw.isEmpty`\n  • `Std.DTreeMap.Raw.isEmpty`\n  • `Std.HashMap.Raw.isEmpty`\n  • `Std.Iter.Total.isEmpty`\n  • `Std.IterM.Total.isEmpty`\n  • `Std.TreeMap.Raw.isEmpty`\n  • `Substring.Raw.Internal.isEmpty`\n  • `Std.DTreeMap.Internal.Impl.isEmpty`\n/tmp/blamingo-lean-<tmp>/Blamingo.lean:12:29: error(lean.invalidField): Invalid field notation: Type of\n  stripped\nis not known; cannot resolve field `all`\n\nHint: Consider replacing the field projection with a call to one of the following:\n  • `Array.all`\n  • `List.all`\n  • `Nat.all`\n  • `Option.all`\n  • `String.all`\n  • `Subarray.all`\n  • `Vector.all`\n  • `Lean.ConstantInfo.all`\n  • `Lean.DefinitionVal.all`\n  • `Lean.IRPhases.all`\n  • `Lean.InductiveVal.all`\n  • `Lean.LocalContext.all`\n  • `Lean.OpaqueVal.all`\n  • `Lean.PersistentArray.all`\n  • `Lean.RecursorVal.all`\n  • `Lean.TheoremVal.all`\n  • `Std.DHashMap.all`\n  • `Std.DTreeMap.all`\n  • `Std.HashMap.all`\n  • `Std.HashSet.all`\n  • `Std.Iter.all`\n  • `Std.IterM.all`\n  • `Std.TreeMap.all`\n  • `Std.TreeSet.all`\n  • `String.Slice.all`\n  • `Substring.Raw.all`\n  • `Lean.Meta.ApplyNewGoals.all`\n  • `Lean.Meta.EtaStructMode.all`\n  • `Lean.Meta.Occurrences.all`\n  • `Lean.Meta.TransparencyMode.all`\n  • `Std.DHashMap.Raw.all`\n  • `Std.DTreeMap.Raw.all`\n  • `Std.HashMap.Raw.all`\n  • `Std.Iter.Total.all`\n  • `Std.IterM.Partial.all`\n  • `Std.IterM.Total.all`\n  • `Std.TreeMap.Raw.all`\n  • `Substring.Raw.Internal.all`\n  • `Lean.Parser.Tactic.LibrarySearchConfig.all`\n  • `Std.DTreeMap.Internal.Impl.all`\n/tmp/blamingo-lean-<tmp>/Blamingo.lean:12:87: error(lean.invalidField): Invalid field notation: Type of\n  stripped\nis not known; cannot resolve field `toNat!`\n\nHint: Consider replacing the field projection with a call to one of the following:\n  • `String.toNat!`\n  • `String.Slice.toNat!`\n",
+    "function_name": "_retry_after_seconds",
+    "lean_source": "def _retry_after_seconds (value : Option String) : Option Int :=\n  match value with\n  | none => none\n  | some text =>\n    let stripped := text.trim\n    if stripped.isEmpty || !(stripped.all Char.isDigit) then none else some (Int.ofNat stripped.toNat!)",
+    "state": "Refused",
+    "tries": [
+     {
+      "detail": "/tmp/blamingo-lean-<tmp>/Blamingo.lean:11:25: error(lean.invalidField): Invalid field `trim`: The environment does not contain `String.trim`, so it is not possible to project the field `trim` from an expression\n  text\nof type `String`\n/tmp/blamingo-lean-<tmp>/Blamingo.lean:12:7: error(lean.invalidField): Invalid field notation: Type of\n  stripped\nis not known; cannot resolve field `isEmpty`\n\nHint: Consider replacing the field projection with a call to one of the following:\n  • `Array.isEmpty`\n  • `ByteArray.isEmpty`\n  • `FloatArray.isEmpty`\n  • `List.isEmpty`\n  • `String.isEmpty`\n  • `Substring.isEmpty`\n  • `Lean.KVMap.isEmpty`\n  • `Lean.LocalContext.isEmpty`\n  • `Lean.PersistentArray.isEmpty`\n  • `Lean.PersistentHashMap.isEmpty`\n  • `Lean.PersistentHashSet.isEmpty`\n  • `Lean.VersoModuleDocs.isEmpty`\n  • `Std.DHashMap.isEmpty`\n  • `Std.DTreeMap.isEmpty`\n  • `Std.Format.isEmpty`\n  • `Std.HashMap.isEmpty`\n  • `Std.HashSet.isEmpty`\n  • `Std.Iter.isEmpty`\n  • `Std.IterM.isEmpty`\n  • `Std.Queue.isEmpty`\n  • `Std.Rcc.isEmpty`\n  • `Std.Rci.isEmpty`\n  • `Std.Rco.isEmpty`\n  • `Std.Ric.isEmpty`\n  • `Std.Rii.isEmpty`\n  • `Std.Rio.isEmpty`\n  • `Std.Roc.isEmpty`\n  • `Std.Roi.isEmpty`\n  • `Std.Roo.isEmpty`\n  • `Std.TreeMap.isEmpty`\n  • `Std.TreeSet.isEmpty`\n  • `String.Internal.isEmpty`\n  • `String.Slice.isEmpty`\n  • `Substring.Raw.isEmpty`\n  • `Lean.Parser.SyntaxStack.isEmpty`\n  • `Lean.PersistentHashMap.Node.isEmpty`\n  • `Std.DHashMap.Raw.isEmpty`\n  • `Std.DTreeMap.Raw.isEmpty`\n  • `Std.HashMap.Raw.isEmpty`\n  • `Std.Iter.Total.isEmpty`\n  • `Std.IterM.Total.isEmpty`\n  • `Std.TreeMap.Raw.isEmpty`\n  • `Substring.Raw.Internal.isEmpty`\n  • `Std.DTreeMap.Internal.Impl.isEmpty`\n/tmp/blamingo-lean-<tmp>/Blamingo.lean:12:29: error(lean.invalidField): Invalid field notation: Type of\n  stripped\nis not known; cannot resolve field `all`\n\nHint: Consider replacing the field projection with a call to one of the following:\n  • `Array.all`\n  • `List.all`\n  • `Nat.all`\n  • `Option.all`\n  • `String.all`\n  • `Subarray.all`\n  • `Vector.all`\n  • `Lean.ConstantInfo.all`\n  • `Lean.DefinitionVal.all`\n  • `Lean.IRPhases.all`\n  • `Lean.InductiveVal.all`\n  • `Lean.LocalContext.all`\n  • `Lean.OpaqueVal.all`\n  • `Lean.PersistentArray.all`\n  • `Lean.RecursorVal.all`\n  • `Lean.TheoremVal.all`\n  • `Std.DHashMap.all`\n  • `Std.DTreeMap.all`\n  • `Std.HashMap.all`\n  • `Std.HashSet.all`\n  • `Std.Iter.all`\n  • `Std.IterM.all`\n  • `Std.TreeMap.all`\n  • `Std.TreeSet.all`\n  • `String.Slice.all`\n  • `Substring.Raw.all`\n  • `Lean.Meta.ApplyNewGoals.all`\n  • `Lean.Meta.EtaStructMode.all`\n  • `Lean.Meta.Occurrences.all`\n  • `Lean.Meta.TransparencyMode.all`\n  • `Std.DHashMap.Raw.all`\n  • `Std.DTreeMap.Raw.all`\n  • `Std.HashMap.Raw.all`\n  • `Std.Iter.Total.all`\n  • `Std.IterM.Partial.all`\n  • `Std.IterM.Total.all`\n  • `Std.TreeMap.Raw.all`\n  • `Substring.Raw.Internal.all`\n  • `Lean.Parser.Tactic.LibrarySearchConfig.all`\n  • `Std.DTreeMap.Internal.Impl.all`\n/tmp/blamingo-lean-<tmp>/Blamingo.lean:12:87: error(lean.invalidField): Invalid field notation: Type of\n  stripped\nis not known; cannot resolve field `toNat!`\n\nHint: Consider replacing the field projection with a call to one of the following:\n  • `String.toNat!`\n  • `String.Slice.toNat!`\n",
+      "text": "def _retry_after_seconds (value : Option String) : Option Int :=\n  match value with\n  | none => none\n  | some text =>\n    let stripped := text.trim\n    if stripped.isEmpty || !(stripped.all Char.isDigit) then none else some (Int.ofNat stripped.toNat!)"
+     },
+     {
+      "detail": "/tmp/blamingo-lean-<tmp>/Blamingo.lean:11:25: error(lean.invalidField): Invalid field `trim`: The environment does not contain `String.trim`, so it is not possible to project the field `trim` from an expression\n  text\nof type `String`\n/tmp/blamingo-lean-<tmp>/Blamingo.lean:12:7: error(lean.invalidField): Invalid field notation: Type of\n  stripped\nis not known; cannot resolve field `isEmpty`\n\nHint: Consider replacing the field projection with a call to one of the following:\n  • `Array.isEmpty`\n  • `ByteArray.isEmpty`\n  • `FloatArray.isEmpty`\n  • `List.isEmpty`\n  • `String.isEmpty`\n  • `Substring.isEmpty`\n  • `Lean.KVMap.isEmpty`\n  • `Lean.LocalContext.isEmpty`\n  • `Lean.PersistentArray.isEmpty`\n  • `Lean.PersistentHashMap.isEmpty`\n  • `Lean.PersistentHashSet.isEmpty`\n  • `Lean.VersoModuleDocs.isEmpty`\n  • `Std.DHashMap.isEmpty`\n  • `Std.DTreeMap.isEmpty`\n  • `Std.Format.isEmpty`\n  • `Std.HashMap.isEmpty`\n  • `Std.HashSet.isEmpty`\n  • `Std.Iter.isEmpty`\n  • `Std.IterM.isEmpty`\n  • `Std.Queue.isEmpty`\n  • `Std.Rcc.isEmpty`\n  • `Std.Rci.isEmpty`\n  • `Std.Rco.isEmpty`\n  • `Std.Ric.isEmpty`\n  • `Std.Rii.isEmpty`\n  • `Std.Rio.isEmpty`\n  • `Std.Roc.isEmpty`\n  • `Std.Roi.isEmpty`\n  • `Std.Roo.isEmpty`\n  • `Std.TreeMap.isEmpty`\n  • `Std.TreeSet.isEmpty`\n  • `String.Internal.isEmpty`\n  • `String.Slice.isEmpty`\n  • `Substring.Raw.isEmpty`\n  • `Lean.Parser.SyntaxStack.isEmpty`\n  • `Lean.PersistentHashMap.Node.isEmpty`\n  • `Std.DHashMap.Raw.isEmpty`\n  • `Std.DTreeMap.Raw.isEmpty`\n  • `Std.HashMap.Raw.isEmpty`\n  • `Std.Iter.Total.isEmpty`\n  • `Std.IterM.Total.isEmpty`\n  • `Std.TreeMap.Raw.isEmpty`\n  • `Substring.Raw.Internal.isEmpty`\n  • `Std.DTreeMap.Internal.Impl.isEmpty`\n/tmp/blamingo-lean-<tmp>/Blamingo.lean:12:29: error(lean.invalidField): Invalid field notation: Type of\n  stripped\nis not known; cannot resolve field `all`\n\nHint: Consider replacing the field projection with a call to one of the following:\n  • `Array.all`\n  • `List.all`\n  • `Nat.all`\n  • `Option.all`\n  • `String.all`\n  • `Subarray.all`\n  • `Vector.all`\n  • `Lean.ConstantInfo.all`\n  • `Lean.DefinitionVal.all`\n  • `Lean.IRPhases.all`\n  • `Lean.InductiveVal.all`\n  • `Lean.LocalContext.all`\n  • `Lean.OpaqueVal.all`\n  • `Lean.PersistentArray.all`\n  • `Lean.RecursorVal.all`\n  • `Lean.TheoremVal.all`\n  • `Std.DHashMap.all`\n  • `Std.DTreeMap.all`\n  • `Std.HashMap.all`\n  • `Std.HashSet.all`\n  • `Std.Iter.all`\n  • `Std.IterM.all`\n  • `Std.TreeMap.all`\n  • `Std.TreeSet.all`\n  • `String.Slice.all`\n  • `Substring.Raw.all`\n  • `Lean.Meta.ApplyNewGoals.all`\n  • `Lean.Meta.EtaStructMode.all`\n  • `Lean.Meta.Occurrences.all`\n  • `Lean.Meta.TransparencyMode.all`\n  • `Std.DHashMap.Raw.all`\n  • `Std.DTreeMap.Raw.all`\n  • `Std.HashMap.Raw.all`\n  • `Std.Iter.Total.all`\n  • `Std.IterM.Partial.all`\n  • `Std.IterM.Total.all`\n  • `Std.TreeMap.Raw.all`\n  • `Substring.Raw.Internal.all`\n  • `Lean.Parser.Tactic.LibrarySearchConfig.all`\n  • `Std.DTreeMap.Internal.Impl.all`\n/tmp/blamingo-lean-<tmp>/Blamingo.lean:12:87: error(lean.invalidField): Invalid field notation: Type of\n  stripped\nis not known; cannot resolve field `toNat!`\n\nHint: Consider replacing the field projection with a call to one of the following:\n  • `String.toNat!`\n  • `String.Slice.toNat!`\n",
+      "text": "def _retry_after_seconds (value : Option String) : Option Int :=\n  match value with\n  | none => none\n  | some text =>\n    let stripped := text.trim\n    if stripped.isEmpty || !(stripped.all Char.isDigit) then none else some (Int.ofNat stripped.toNat!)"
+     },
+     {
+      "detail": "/tmp/blamingo-lean-<tmp>/Blamingo.lean:11:25: error(lean.invalidField): Invalid field `trim`: The environment does not contain `String.trim`, so it is not possible to project the field `trim` from an expression\n  text\nof type `String`\n/tmp/blamingo-lean-<tmp>/Blamingo.lean:12:7: error(lean.invalidField): Invalid field notation: Type of\n  stripped\nis not known; cannot resolve field `isEmpty`\n\nHint: Consider replacing the field projection with a call to one of the following:\n  • `Array.isEmpty`\n  • `ByteArray.isEmpty`\n  • `FloatArray.isEmpty`\n  • `List.isEmpty`\n  • `String.isEmpty`\n  • `Substring.isEmpty`\n  • `Lean.KVMap.isEmpty`\n  • `Lean.LocalContext.isEmpty`\n  • `Lean.PersistentArray.isEmpty`\n  • `Lean.PersistentHashMap.isEmpty`\n  • `Lean.PersistentHashSet.isEmpty`\n  • `Lean.VersoModuleDocs.isEmpty`\n  • `Std.DHashMap.isEmpty`\n  • `Std.DTreeMap.isEmpty`\n  • `Std.Format.isEmpty`\n  • `Std.HashMap.isEmpty`\n  • `Std.HashSet.isEmpty`\n  • `Std.Iter.isEmpty`\n  • `Std.IterM.isEmpty`\n  • `Std.Queue.isEmpty`\n  • `Std.Rcc.isEmpty`\n  • `Std.Rci.isEmpty`\n  • `Std.Rco.isEmpty`\n  • `Std.Ric.isEmpty`\n  • `Std.Rii.isEmpty`\n  • `Std.Rio.isEmpty`\n  • `Std.Roc.isEmpty`\n  • `Std.Roi.isEmpty`\n  • `Std.Roo.isEmpty`\n  • `Std.TreeMap.isEmpty`\n  • `Std.TreeSet.isEmpty`\n  • `String.Internal.isEmpty`\n  • `String.Slice.isEmpty`\n  • `Substring.Raw.isEmpty`\n  • `Lean.Parser.SyntaxStack.isEmpty`\n  • `Lean.PersistentHashMap.Node.isEmpty`\n  • `Std.DHashMap.Raw.isEmpty`\n  • `Std.DTreeMap.Raw.isEmpty`\n  • `Std.HashMap.Raw.isEmpty`\n  • `Std.Iter.Total.isEmpty`\n  • `Std.IterM.Total.isEmpty`\n  • `Std.TreeMap.Raw.isEmpty`\n  • `Substring.Raw.Internal.isEmpty`\n  • `Std.DTreeMap.Internal.Impl.isEmpty`\n/tmp/blamingo-lean-<tmp>/Blamingo.lean:12:29: error(lean.invalidField): Invalid field notation: Type of\n  stripped\nis not known; cannot resolve field `all`\n\nHint: Consider replacing the field projection with a call to one of the following:\n  • `Array.all`\n  • `List.all`\n  • `Nat.all`\n  • `Option.all`\n  • `String.all`\n  • `Subarray.all`\n  • `Vector.all`\n  • `Lean.ConstantInfo.all`\n  • `Lean.DefinitionVal.all`\n  • `Lean.IRPhases.all`\n  • `Lean.InductiveVal.all`\n  • `Lean.LocalContext.all`\n  • `Lean.OpaqueVal.all`\n  • `Lean.PersistentArray.all`\n  • `Lean.RecursorVal.all`\n  • `Lean.TheoremVal.all`\n  • `Std.DHashMap.all`\n  • `Std.DTreeMap.all`\n  • `Std.HashMap.all`\n  • `Std.HashSet.all`\n  • `Std.Iter.all`\n  • `Std.IterM.all`\n  • `Std.TreeMap.all`\n  • `Std.TreeSet.all`\n  • `String.Slice.all`\n  • `Substring.Raw.all`\n  • `Lean.Meta.ApplyNewGoals.all`\n  • `Lean.Meta.EtaStructMode.all`\n  • `Lean.Meta.Occurrences.all`\n  • `Lean.Meta.TransparencyMode.all`\n  • `Std.DHashMap.Raw.all`\n  • `Std.DTreeMap.Raw.all`\n  • `Std.HashMap.Raw.all`\n  • `Std.Iter.Total.all`\n  • `Std.IterM.Partial.all`\n  • `Std.IterM.Total.all`\n  • `Std.TreeMap.Raw.all`\n  • `Substring.Raw.Internal.all`\n  • `Lean.Parser.Tactic.LibrarySearchConfig.all`\n  • `Std.DTreeMap.Internal.Impl.all`\n/tmp/blamingo-lean-<tmp>/Blamingo.lean:12:87: error(lean.invalidField): Invalid field notation: Type of\n  stripped\nis not known; cannot resolve field `toNat!`\n\nHint: Consider replacing the field projection with a call to one of the following:\n  • `String.toNat!`\n  • `String.Slice.toNat!`\n",
+      "text": "def _retry_after_seconds (value : Option String) : Option Int :=\n  match value with\n  | none => none\n  | some text =>\n    let stripped := text.trim\n    if stripped.isEmpty || !(stripped.all Char.isDigit) then none else some (Int.ofNat stripped.toNat!)"
+     }
+    ]
+   }
+  },
+  "prompts": [
+   {
+    "prompt_chars": 1339,
+    "prompt_sha256": "b1e328e4575901ef26c74da0a0bb14403cddfc3c1ae74660c729965774cdc945"
+   },
+   {
+    "prompt_chars": 4932,
+    "prompt_sha256": "26766a3d91b8ef2a7d00504bcdfc122729946a461dcc217b419ba289ff4576db"
+   },
+   {
+    "prompt_chars": 4932,
+    "prompt_sha256": "26766a3d91b8ef2a7d00504bcdfc122729946a461dcc217b419ba289ff4576db"
+   },
+   {
+    "prompt_chars": 723,
+    "prompt_sha256": "3d2cf3e940bb2bd87c6774a1de3aa1799e90d69aa8dd6d80f2eb9e6123e0e0c6"
+   }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "prepare": [
+  "{\"outside_documents\": [], \"alternatives\": [], \"files\": [\"src/zarr/codecs/sharding.py\", \"src/zarr/core/metadata/v3.py\", \"src/zarr/abc/codec.py\", \"src/zarr/core/codec_pipeline.py\", \"src/zarr/codecs/transpose.py\", \"src/zarr/core/chunk_grids.py\", \"src/zarr/core/array_spec.py\", \"src/zarr/codecs/cast_value.py\", \"src/zarr/codecs/scale_offset.py\", \"src/zarr/codecs/numcodecs/_codecs.py\"]}"
+ ],
+ "requirements": [
+  "{\"requirements\":[{\"sentence\":\"Each codec is validated against the shape and data type it is handed.\",\"kind\":\"Requirement\"},{\"sentence\":\"For a sharding codec, that means recursing into its inner codecs with its inner chunk shape.\",\"kind\":\"Requirement\"},{\"sentence\":\"The inner chunk shape \\\"must evenly divide the size of the shard shape\\\" of the shard \\\"to which this sharding codec is applied\\\"\",\"kind\":\"Requirement\"}]}"
+ ]
+}

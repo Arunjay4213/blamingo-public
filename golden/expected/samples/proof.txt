@@ -1,0 +1,150 @@
+== 1. A rule is proved about a function, and the proof holds for the code as it is ==
+
+$ cat repo/pricing.py
+def shipping(total: int) -> int:
+    """Shipping costs 5, and is free from a total of 100."""
+    if total >= 100:
+        return 0
+    return 5
+
+$ cat translation.lean
+def shipping (total : Int) : Int := if total ≥ 100 then 0 else 5
+
+$ cat statement.lean
+theorem blamingo_rule (total : Int) : shipping total ≤ 5
+
+$ cat proof.lean
+by
+  unfold shipping
+  split <;> omega
+
+$ blamingo-auditor prove --vault vault --workspace repo --module pricing --function shipping --rule "Shipping never costs more than 5." --replies replies.json
+{"state": "Stored", "level": "Proved", "kind": "Exact", "steps": {"translation": "Translated", "statement": "Accepted", "search": "Found", "comparison": "Same", "property_check": "NotReached"}, "strength": {"state": "SaysSomething", "origin": "Measured", "refused": 1, "counted": 10, "dropped": 0, "not_tried": 0}, "inputs_compared": 1000, "differences": []}
+exit status 0
+
+$ blamingo-auditor proof-status --vault vault --workspace repo
+{"state": "Listed", "entries": [{"module": "pricing", "function": "shipping", "rule": "Shipping never costs more than 5.", "level": "Proved", "status": "Proved", "strength": {"state": "SaysSomething", "origin": "Measured", "refused": 1, "counted": 10, "dropped": 0, "not_tried": 0}}]}
+exit status 0
+
+== 2. A translation that differs from the function at one input never reaches Proved ==
+
+$ cat off_by_one.lean
+def shipping (total : Int) : Int := if total > 100 then 0 else 5
+
+$ cat predicate.py
+def holds(arguments, answer):
+    return "returned" in answer and answer["returned"] <= 5
+
+$ blamingo-auditor prove --vault vault.off_by_one --workspace repo --module pricing --function shipping --rule "Shipping never costs more than 5." --replies replies.off_by_one.json
+{"state": "Stored", "level": "PropertyTested", "kind": "Exact", "steps": {"translation": "Translated", "statement": "Accepted", "search": "Found", "comparison": "Differs", "property_check": "Held"}, "strength": {"state": "NotReached", "origin": "Measured", "refused": 0, "counted": 0, "dropped": 0, "not_tried": 0}, "inputs_compared": 1000, "differences": [{"arguments": [100], "real": {"returned": 0}, "translation": {"returned": 5}}]}
+exit status 0
+
+$ blamingo-auditor proof-status --vault vault.off_by_one --workspace repo
+{"state": "Listed", "entries": [{"module": "pricing", "function": "shipping", "rule": "Shipping never costs more than 5.", "level": "PropertyTested", "status": "TranslationDiffers", "strength": {"state": "NotReached", "origin": "Measured", "refused": 0, "counted": 0, "dropped": 0, "not_tried": 0}}]}
+exit status 0
+
+== 3. The certificate names the code and records the level the rule reached ==
+
+$ blamingo-auditor seal --vault vault --ticket-id T-1 --ticket ticket.txt --answers answers.json --answered-by made-up-person --tests sealed --at <time>
+{"state": "Sealed", "suite_sha256": "<suite_sha256 #1>", "index": 0, "checks": {"state": "NotRun"}}
+exit status 0
+
+$ blamingo-auditor certify --vault vault --suite <suite_sha256 #1> --workspace repo --change change.patch --agent made-up-agent --model made-up-model --repo made-up/shop --base e505b8c1ed4883062711658a1ce1f416495d0a6b --head b38a111404739d8d2beeea88711bec666aa9571d --key auditor.key --at <time> --out certificate.json
+{"state": "Issued", "verdict": "Passed", "proofs": [{"theorem": "blamingo_rule", "lean_check": "Accepted", "rule": "Shipping never costs more than 5.", "level": "Proved", "strength": {"state": "SaysSomething", "origin": "Measured", "refused": 1, "counted": 10, "dropped": 0, "not_tried": 0}}], "edits": {"state": "NotRunNoBaseWorkspace", "noticed": 0, "unnoticed": 0, "not_run": 0, "not_valid_python": 0, "left_out": 0, "not_edited": 0, "unnoticed_edits": []}, "certificate": "certificate.json", "workspace_sha256": "74a433ed9a1c2948b5628e6bc4a6cd8eb7e573453039cf5d611c692b486cafce"}
+exit status 0
+
+$ jq 'del(.signature)' certificate.json
+{
+  "agent": "made-up-agent",
+  "answers": [
+    {
+      "choice": "a total of 100 or more",
+      "topic": "large order"
+    }
+  ],
+  "base_commit": "e505b8c1ed4883062711658a1ce1f416495d0a6b",
+  "cause": "Ran",
+  "change_sha256": "<change_sha256 #1>",
+  "edits": {
+    "left_out": 0,
+    "not_edited": 0,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 0,
+    "state": "NotRunNoBaseWorkspace",
+    "unnoticed": 0,
+    "unnoticed_edits": []
+  },
+  "head_commit": "b38a111404739d8d2beeea88711bec666aa9571d",
+  "issued_at": "<time>",
+  "model": "made-up-model",
+  "proofs": [
+    {
+      "file_sha256": "6c3341132421f670732f4d1672bdbf9a199dc850a1125191fb0df5c967481ad8",
+      "lean_check": "Accepted",
+      "level": "Proved",
+      "rule": "Shipping never costs more than 5.",
+      "strength": {
+        "counted": 10,
+        "dropped": 0,
+        "not_tried": 0,
+        "refused": 1,
+        "state": "SaysSomething"
+      },
+      "theorem": "blamingo_rule"
+    }
+  ],
+  "repo": "made-up/shop",
+  "suite_sha256": "<suite_sha256 #1>",
+  "ticket_id": "T-1",
+  "verdict": "Passed",
+  "workspace_sha256": "74a433ed9a1c2948b5628e6bc4a6cd8eb7e573453039cf5d611c692b486cafce"
+}
+
+== 4. The function changes after its proof, and the proof needs updating ==
+
+$ cat later.patch
+diff --git a/pricing.py b/pricing.py
+index 5f05bb8..488c4b1 100644
+--- a/pricing.py
++++ b/pricing.py
+@@ -1,5 +1,5 @@
+ def shipping(total: int) -> int:
+     """Shipping costs 5, and is free from a total of 100."""
+-    if total >= 100:
++    if total >= 150:
+         return 0
+     return 5
+
+$ blamingo-auditor proof-status --vault vault --workspace repo
+{"state": "Listed", "entries": [{"module": "pricing", "function": "shipping", "rule": "Shipping never costs more than 5.", "level": "Proved", "status": "NeedsUpdating", "strength": {"state": "SaysSomething", "origin": "Measured", "refused": 1, "counted": 10, "dropped": 0, "not_tried": 0}}]}
+exit status 0
+
+$ blamingo-auditor certify --vault vault --suite <suite_sha256 #1> --workspace repo --change later.patch --agent made-up-agent --model made-up-model --repo made-up/shop --base b38a111404739d8d2beeea88711bec666aa9571d --head e6e26dbef1a125e83205aee4cd0299d3b69cc946 --key auditor.key --at <time> --out later.certificate.json
+{"state": "Issued", "verdict": "Failed", "proofs": [{"theorem": "blamingo_rule", "lean_check": "Accepted", "rule": "Shipping never costs more than 5.", "level": "BehaviourTested", "strength": {"state": "SaysSomething", "origin": "Measured", "refused": 1, "counted": 10, "dropped": 0, "not_tried": 0}}], "edits": {"state": "NotRunNoBaseWorkspace", "noticed": 0, "unnoticed": 0, "not_run": 0, "not_valid_python": 0, "left_out": 0, "not_edited": 0, "unnoticed_edits": []}, "certificate": "later.certificate.json", "workspace_sha256": "270a50c071b5cca254ec27166da50f3348d6c80843e113006e76703fba67df5a"}
+exit status 0
+
+$ jq '{verdict, proofs, head_commit, workspace_sha256}' later.certificate.json
+{
+  "verdict": "Failed",
+  "proofs": [
+    {
+      "file_sha256": "6c3341132421f670732f4d1672bdbf9a199dc850a1125191fb0df5c967481ad8",
+      "lean_check": "Accepted",
+      "level": "BehaviourTested",
+      "rule": "Shipping never costs more than 5.",
+      "strength": {
+        "counted": 10,
+        "dropped": 0,
+        "not_tried": 0,
+        "refused": 1,
+        "state": "SaysSomething"
+      },
+      "theorem": "blamingo_rule"
+    }
+  ],
+  "head_commit": "e6e26dbef1a125e83205aee4cd0299d3b69cc946",
+  "workspace_sha256": "270a50c071b5cca254ec27166da50f3348d6c80843e113006e76703fba67df5a"
+}
+
+(the script's exit status 0)

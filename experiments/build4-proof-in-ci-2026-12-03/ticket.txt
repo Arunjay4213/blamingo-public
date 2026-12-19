@@ -1,0 +1,5 @@
+Shipping fees are not written yet.
+fee(total) in shipping.py returns 5 for a total below 100.
+From a total of 100, fee(total) returns 0.
+A negative total is refused with ValueError.
+Fees stay in euros.

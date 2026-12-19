@@ -1,0 +1,477 @@
+{
+  "task_id": "zarr-developers__zarr-python-4288",
+  "repo": "zarr-developers/zarr-python",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "outline": "Whole",
+    "files_left_out": [
+      {
+        "path": "src/zarr/core/array.py",
+        "reason": "InPartForSize"
+      },
+      {
+        "path": "src/zarr/core/metadata/v3.py",
+        "reason": "InPartForSize"
+      },
+      {
+        "path": "src/zarr/api/asynchronous.py",
+        "reason": "InPartForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "RequirementChanges",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "| `fill_value` | `42` | `0` | `42` |",
+        "kind": "Requirement"
+      },
+      {
+        "sentence": "| `attributes` | `{\"units\": \"K\"}` | `{}` | `{\"units\": \"K\"}` |",
+        "kind": "Requirement"
+      },
+      {
+        "sentence": "write_data=False reads: [0 0 0 0] expected [42 42 42 42]",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Explicit fill_value=None",
+        "choices": [
+          "Treat an explicit None the same way create_array does (Zarr v2: no fill value; Zarr v3: the dtype default) instead of copying the source's value, which removes the inversion.",
+          "Keep the current behaviour: an explicit None also takes the source array's fill value. Omitting fill_value and passing None then behave the same."
+        ],
+        "asked": "Settled",
+        "said": "AChoice",
+        "choice": "Treat an explicit None the same way create_array does (Zarr v2: no fill value; Zarr v3: the dtype default) instead of copying the source's value, which removes the inversion.",
+        "quote": "An explicit `fill_value=None` now means the dtype's default scalar (v3) or a null fill value (v2), consistent with `create_array`, and an empty `attributes` dict opts out of copying the source's attributes.",
+        "quote_from": [
+          "PullRequest"
+        ],
+        "name": "Q1"
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Cross-format copy of fill_value",
+        "choices": [
+          "Carry the source's fill value over, cast to the target format's representation for the same dtype, including NaN and inf."
+        ]
+      },
+      {
+        "topic": "Default attributes when data is a zarr Array",
+        "choices": [
+          "When attributes is not passed, the copy gets the source array's user attributes."
+        ]
+      },
+      {
+        "topic": "Default fill_value when data is a zarr Array",
+        "choices": [
+          "When fill_value is not passed, the copy uses the source array's fill_value, so unwritten regions (including with write_data=False) read as the source's fill value."
+        ]
+      },
+      {
+        "topic": "Default fill_value when data is not a zarr Array",
+        "choices": [
+          "For numpy arrays and other array-likes, keep today's behaviour: use the dtype's default scalar."
+        ]
+      },
+      {
+        "topic": "Entry points covered",
+        "choices": [
+          "The same defaults apply to zarr.from_array, the async from_array, and zarr.array(data=<zarr Array>), which delegates to from_array."
+        ]
+      },
+      {
+        "topic": "Explicit attributes argument",
+        "choices": [
+          "Explicit attributes replace the source's attributes entirely, with no merging. An explicit {} produces an empty attribute set."
+        ]
+      },
+      {
+        "topic": "Explicit non-None fill_value",
+        "choices": [
+          "An explicitly passed value always overrides the source's fill value."
+        ]
+      },
+      {
+        "topic": "Independence of copied attributes",
+        "choices": [
+          "Copied attributes are an independent deep copy: changing the copy's attrs does not affect the source, and the reverse is also true."
+        ]
+      },
+      {
+        "topic": "NaN or inf fill values",
+        "choices": [
+          "Preserve them exactly in the copy."
+        ]
+      },
+      {
+        "topic": "Notice of the behaviour change",
+        "choices": [
+          "Do not emit a warning. The copy simply now matches the documented defaults."
+        ]
+      },
+      {
+        "topic": "Source fill_value is None (v2) and target is Zarr v3",
+        "choices": [
+          "Fall back to the dtype's default scalar, because v3 cannot store a null fill value. Do not raise an error."
+        ]
+      },
+      {
+        "topic": "Zarr v2 source with null fill_value copied to Zarr v2",
+        "choices": [
+          "Keep the null fill value."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "| `fill_value` | `42` | `0` | `42` |"
+      },
+      {
+        "name": "R2",
+        "basis": "Stated",
+        "text": "| `attributes` | `{\"units\": \"K\"}` | `{}` | `{\"units\": \"K\"}` |"
+      },
+      {
+        "name": "R3",
+        "basis": "Stated",
+        "text": "write_data=False reads: [0 0 0 0] expected [42 42 42 42]"
+      },
+      {
+        "name": "Q1",
+        "basis": "Answered",
+        "text": "Explicit fill_value=None The people of the change settled it. In their words: \"An explicit `fill_value=None` now means the dtype's default scalar (v3) or a null fill value (v2), consistent with `create_array`, and an empty `attributes` dict opts out of copying the source's attributes.\""
+      }
+    ],
+    "requirement_changes": [
+      {
+        "sentence": "| `fill_value` | `42` | `0` | `42` |",
+        "fate": "Unchanged",
+        "quote": "",
+        "quote_from": []
+      },
+      {
+        "sentence": "| `attributes` | `{\"units\": \"K\"}` | `{}` | `{\"units\": \"K\"}` |",
+        "fate": "Unchanged",
+        "quote": "",
+        "quote_from": []
+      },
+      {
+        "sentence": "write_data=False reads: [0 0 0 0] expected [42 42 42 42]",
+        "fate": "Unchanged",
+        "quote": "",
+        "quote_from": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/test_from_array_keeps_fill_value_and_attributes.py": "import numpy as np\n\nimport zarr\n\n\ndef make_source():\n    return zarr.create_array(\n        {}, shape=(4,), dtype=\"int32\", fill_value=42, attributes={\"units\": \"K\"}\n    )\n\n\ndef make_v2_source():\n    return zarr.create_array(\n        {},\n        shape=(4,),\n        dtype=\"int32\",\n        fill_value=42,\n        attributes={\"units\": \"K\"},\n        zarr_format=2,\n    )\n\n\ndef test_source_array_has_the_fill_value_and_attributes_it_was_created_with():\n    \"\"\"The source array reports fill value 42 and attributes units K.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    src = make_source()\n    assert src.fill_value == 42\n    assert dict(src.attrs) == {\"units\": \"K\"}\n\n\ndef test_from_array_copy_keeps_the_source_fill_value():\n    \"\"\"A copy made with from_array without a fill_value has the source's fill value 42.\n\n    Checks the answer on: R1\n    \"\"\"\n    src = make_source()\n    copy = zarr.from_array({}, data=src)\n    assert copy.fill_value == 42\n\n\ndef test_from_array_copy_keeps_the_source_attributes():\n    \"\"\"A copy made with from_array without attributes has the source's attributes.\n\n    Checks the answer on: R2\n    \"\"\"\n    src = make_source()\n    copy = zarr.from_array({}, data=src)\n    assert dict(copy.attrs) == {\"units\": \"K\"}\n\n\ndef test_from_array_without_writing_data_reads_the_source_fill_value():\n    \"\"\"A copy made with write_data=False reads back as the source's fill value everywhere.\n\n    Checks the answer on: R3\n    \"\"\"\n    src = make_source()\n    meta_only = zarr.from_array({}, data=src, write_data=False)\n    np.testing.assert_array_equal(\n        np.asarray(meta_only[:]), np.array([42, 42, 42, 42], dtype=\"int32\")\n    )\n\n\ndef test_explicit_none_fill_value_gives_the_dtype_default_for_v3():\n    \"\"\"An explicit fill_value=None on a v3 copy gives the dtype's default scalar, not the source's.\n\n    Checks the answer on: Q1\n    \"\"\"\n    src = make_source()\n    explicit_none = zarr.from_array({}, data=src, fill_value=None)\n    assert explicit_none.fill_value == 0\n    assert explicit_none.fill_value != 42\n\n\ndef test_explicit_none_fill_value_gives_a_null_fill_value_for_v2():\n    \"\"\"An explicit fill_value=None on a v2 copy gives a null fill value.\n\n    Checks the answer on: Q1\n    \"\"\"\n    src = make_v2_source()\n    explicit_none = zarr.from_array({}, data=src, fill_value=None)\n    assert explicit_none.metadata.zarr_format == 2\n    assert explicit_none.fill_value is None\n\n\ndef test_empty_attributes_dict_opts_out_of_copying_source_attributes():\n    \"\"\"Passing an empty attributes dict gives a copy with no attributes.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    src = make_source()\n    copy = zarr.from_array({}, data=src, attributes={})\n    assert dict(copy.attrs) == {}\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/test_from_array_keeps_fill_value_and_attributes.py::test_source_array_has_the_fill_value_and_attributes_it_was_created_with",
+      "behaviour": "The source array reports fill value 42 and attributes units K.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-5": "Passed",
+        "attempt-6": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_from_array_keeps_fill_value_and_attributes.py::test_from_array_copy_keeps_the_source_fill_value",
+      "behaviour": "A copy made with from_array without a fill_value has the source's fill value 42.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-5": "Passed",
+        "attempt-6": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_from_array_keeps_fill_value_and_attributes.py::test_from_array_copy_keeps_the_source_attributes",
+      "behaviour": "A copy made with from_array without attributes has the source's attributes.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-5": "Passed",
+        "attempt-6": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_from_array_keeps_fill_value_and_attributes.py::test_from_array_without_writing_data_reads_the_source_fill_value",
+      "behaviour": "A copy made with write_data=False reads back as the source's fill value everywhere.",
+      "answer": "R3",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-5": "Passed",
+        "attempt-6": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_from_array_keeps_fill_value_and_attributes.py::test_explicit_none_fill_value_gives_the_dtype_default_for_v3",
+      "behaviour": "An explicit fill_value=None on a v3 copy gives the dtype's default scalar, not the source's.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Failed",
+        "attempt-2": "Failed",
+        "attempt-5": "Passed",
+        "attempt-6": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_from_array_keeps_fill_value_and_attributes.py::test_explicit_none_fill_value_gives_a_null_fill_value_for_v2",
+      "behaviour": "An explicit fill_value=None on a v2 copy gives a null fill value.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Failed",
+        "attempt-2": "Failed",
+        "attempt-5": "Passed",
+        "attempt-6": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_from_array_keeps_fill_value_and_attributes.py::test_empty_attributes_dict_opts_out_of_copying_source_attributes",
+      "behaviour": "Passing an empty attributes dict gives a copy with no attributes.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-5": "Passed",
+        "attempt-6": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Failed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-2",
+      "verdict": "Failed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-5",
+      "verdict": "Passed",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-6",
+      "verdict": "Passed",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 5,
+    "unnoticed": 1,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "src/zarr/core/array.py",
+        "scope_kind": "Function",
+        "scope": "from_array",
+        "first_line": 4271,
+        "last_line": 4296,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/zarr/core/array.py",
+        "scope_kind": "Function",
+        "scope": "_parse_keep_array_attr",
+        "first_line": 4819,
+        "last_line": 4819,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/zarr/core/array.py",
+        "scope_kind": "Function",
+        "scope": "_parse_keep_array_attr",
+        "first_line": 4840,
+        "last_line": 4840,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/zarr/core/array.py",
+        "scope_kind": "Function",
+        "scope": "_parse_keep_array_attr",
+        "first_line": 4841,
+        "last_line": 4841,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/zarr/core/array.py",
+        "scope_kind": "Function",
+        "scope": "_parse_keep_array_attr",
+        "first_line": 4857,
+        "last_line": 4869,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/zarr/testing/stateful.py",
+        "scope_kind": "Function",
+        "scope": "ZarrHierarchyStateMachine.add_array",
+        "first_line": 158,
+        "last_line": 163,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": [
+      "changes/4288.bugfix.md"
+    ]
+  },
+  "spend": {
+    "calls": 9,
+    "usd": 1.18478,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 9,
+        "usd": 1.18478
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

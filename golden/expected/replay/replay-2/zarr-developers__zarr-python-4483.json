@@ -1,0 +1,495 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 130277,
+   "prompt_sha256": "d14d91110f0acc78dc4e0efecdaa381ea2898bb761a2f33f4e231d63ff3f826b",
+   "reply_sha256": "56d437b17c359ac16ee02655404f34cf8b45c6f3063284cb52fe70af8019c17a"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 4394,
+   "prompt_sha256": "9bd92d79975a06041724b5e79b1ca534f8c73a91236608545d9b07f2b9c6b6ce",
+   "reply_sha256": "c8e8d0a6d6ec36bee3942091046d81d86e3b83b143b37a7cc714e2d022bf4f85"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 74967,
+   "prompt_sha256": "1e69a2c3175b8ea85b7a757208b93f270f7167bffb0c7982d6b434834806d917",
+   "reply_sha256": "9736384b900d681c1952fd8ebcf688043846c25b0ed4296e9a77abdf37b035cc"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 74967,
+   "prompt_sha256": "1e69a2c3175b8ea85b7a757208b93f270f7167bffb0c7982d6b434834806d917",
+   "reply_sha256": "01f2bdd38b21d6a4541d10a777328bcbf85850ee9b88713d56831d6d1e046904"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 74967,
+   "prompt_sha256": "1e69a2c3175b8ea85b7a757208b93f270f7167bffb0c7982d6b434834806d917",
+   "reply_sha256": "3c08c106d15f013ffa8fd1e3a1a171eb201e1d7eba258adf06d088c18d284c5d"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 7138,
+   "prompt_sha256": "215670392040ced894e3e08b5b4beaea39d05dcbe4a03b94b9cd98cdf956426f",
+   "reply_sha256": "010c74af6677cda50ffcc704af0e68c7f150cc1983cd1ee31a70b2444f6d1806"
+  },
+  {
+   "call": "stand_in",
+   "prompt_chars": 3748,
+   "prompt_sha256": "21552b264043071c1eeb86b50802b06f2004b460d7a2444803d596efa10104dc",
+   "reply_sha256": "a638073ebd1aab24e8490c5581507e83df4f3e83822283727fafccee3834397e"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 208644,
+   "prompt_sha256": "99e56370e08a4546bfc634c2bea1601f0ab8aa2663218b78edc478cfa595db4a",
+   "reply_sha256": "4284617169a7224d1e73d415943bf83b23df79845b435a3c45df98f0f61ffe6f"
+  }
+ ],
+ "case": {
+  "edits": {
+   "edits": [
+    {
+     "first_line": 4,
+     "kind": "Removed",
+     "last_line": 4,
+     "path": "src/zarr/core/codec_pipeline.py",
+     "scope": "src.zarr.core.codec_pipeline",
+     "scope_kind": "Module",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 111,
+     "kind": "Removed",
+     "last_line": 111,
+     "path": "src/zarr/core/codec_pipeline.py",
+     "scope": "_reset_pool_after_fork",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 112,
+     "kind": "Removed",
+     "last_line": 112,
+     "path": "src/zarr/core/codec_pipeline.py",
+     "scope": "_reset_pool_after_fork",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 113,
+     "kind": "Removed",
+     "last_line": 113,
+     "path": "src/zarr/core/codec_pipeline.py",
+     "scope": "_reset_pool_after_fork",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 114,
+     "kind": "Removed",
+     "last_line": 114,
+     "path": "src/zarr/core/codec_pipeline.py",
+     "scope": "_reset_pool_after_fork",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 118,
+     "kind": "Negated",
+     "last_line": 118,
+     "path": "src/zarr/core/codec_pipeline.py",
+     "scope": "src.zarr.core.codec_pipeline",
+     "scope_kind": "Module",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 119,
+     "kind": "Removed",
+     "last_line": 119,
+     "path": "src/zarr/core/codec_pipeline.py",
+     "scope": "src.zarr.core.codec_pipeline",
+     "scope_kind": "Module",
+     "state": "Noticed"
+    }
+   ],
+   "left_out": [],
+   "not_edited": [
+    "changes/4483.bugfix.md"
+   ],
+   "not_run": 0,
+   "not_valid_python": 0,
+   "noticed": 4,
+   "state": "Ran",
+   "unnoticed": 3
+  },
+  "repo": "zarr-developers/zarr-python",
+  "shape": {
+   "agreed": "NotProposed",
+   "faults": [],
+   "proposed": [],
+   "state": "NothingProposed"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 8,
+     "usd": 0.0
+    }
+   },
+   "calls": 8,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Answered",
+     "name": "Q1",
+     "text": "The ticket offers a choice: **Suggested fix:** reset `_pool = None` and `_pool_size = 0` in the child (in `reset_resources_after_fork`, or an `os.register_at_fork` in `codec_pipeline.py`). The people of the change settled it: os.register_at_fork hook in codec_pipeline.py. In their words: \"This adds one that drops the inherited `_pool` and `_pool_size` and recreates `_pool_lock`, since the parent may have held it at fork time, which would leave the child's copy permanently locked.\""
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "Make the public `reset_resources_after_fork` also reset the codec pipeline pool, so a manual call gives the same result as the automatic fork hook."
+     ],
+     "topic": "Calling `reset_resources_after_fork` directly"
+    },
+    {
+     "choices": [
+      "The fork handler must not import or initialise codec_pipeline state unnecessarily. If the module is not loaded in the child, nothing happens and the child sees no change in behaviour."
+     ],
+     "topic": "Children that never use FusedCodecPipeline"
+    },
+    {
+     "choices": [
+      "Leave the parent's pool untouched; it keeps reusing it after forking children."
+     ],
+     "topic": "Effect on the parent process"
+    },
+    {
+     "choices": [
+      "Cover every use of the shared pool in the child: sync reads, sync writes, and the async-fallback decode/encode paths, not only the multi-chunk read in the report."
+     ],
+     "topic": "Operations covered by the fix"
+    },
+    {
+     "choices": [
+      "No change in behaviour: the reset only runs in forked children where `os.register_at_fork` exists; spawned processes already start with no pool."
+     ],
+     "topic": "Platforms without fork hooks and spawn/forkserver start methods"
+    },
+    {
+     "choices": [
+      "Also replace `_pool_lock` with a fresh lock in the child, so a lock held by a parent thread at fork time cannot deadlock the child's first pool creation."
+     ],
+     "topic": "Pool lock in the child"
+    },
+    {
+     "choices": [
+      "Create it lazily on first use, sized by the child's own resolved `codec_pipeline.max_workers` rather than the size the parent had grown to."
+     ],
+     "topic": "Size of the child's new pool"
+    },
+    {
+     "choices": [
+      "Drop the reference without calling `shutdown` on it, because its threads do not exist in the child and joining them could block."
+     ],
+     "topic": "What happens to the inherited parent pool object in the child"
+    },
+    {
+     "choices": [
+      "Set both `_pool = None` and `_pool_size = 0` in the child, so the first multi-chunk read or write there creates a fresh pool."
+     ],
+     "topic": "Which codec-pipeline globals are reset in a forked child"
+    },
+    {
+     "choices": [
+      "Keep it valid and unchanged: with one worker no pool is created, in the parent or the child."
+     ],
+     "topic": "`max_workers = 1` workaround"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [],
+     "state": "HeldAtTheSeal",
+     "told": ""
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "Sealable",
+   "files": {
+    "tests/test_fused_pipeline_fork.py": "import multiprocessing\nimport warnings\n\nimport numpy as np\nimport pytest\n\nimport zarr\n\npytestmark = pytest.mark.skipif(\n    \"fork\" not in multiprocessing.get_all_start_methods(),\n    reason=\"the fork start method is not available on this platform\",\n)\n\nFUSED = \"zarr.core.codec_pipeline.FusedCodecPipeline\"\nCHILD_TIMEOUT = 30.0\n\n\ndef fused_config(max_workers):\n    return {\n        \"codec_pipeline.path\": FUSED,\n        \"codec_pipeline.max_workers\": max_workers,\n    }\n\n\ndef make_array_and_use_it(path):\n    \"\"\"Create a 16-chunk array and do multi-chunk IO on it in this (parent) process.\"\"\"\n    arr = zarr.create_array(str(path), shape=(40, 40), chunks=(10, 10), dtype=\"i2\")\n    data = np.arange(1600, dtype=\"i2\").reshape(40, 40)\n    arr[:] = data\n    np.testing.assert_array_equal(arr[:], data)\n    np.testing.assert_array_equal(arr[:], data)\n    return data\n\n\ndef run_in_fork(target):\n    \"\"\"Run ``target`` in a forked child and return (status, value) or ('timeout', None).\"\"\"\n    ctx = multiprocessing.get_context(\"fork\")\n    recv_end, send_end = ctx.Pipe(duplex=False)\n\n    def child():\n        try:\n            send_end.send((\"ok\", target()))\n        except BaseException as exc:\n            send_end.send((\"error\", repr(exc)))\n\n    proc = ctx.Process(target=child, daemon=True)\n    with warnings.catch_warnings():\n        warnings.simplefilter(\"ignore\")\n        proc.start()\n    try:\n        if recv_end.poll(CHILD_TIMEOUT):\n            return recv_end.recv()\n        return (\"timeout\", None)\n    finally:\n        if proc.is_alive():\n            proc.kill()\n        proc.join(5)\n\n\ndef test_forked_child_reads_two_chunks_after_parent_used_the_pool(tmp_path):\n    \"\"\"A forked child reading a two-chunk region returns the right sum after the parent used the thread pool.\n\n    Checks the answer on: Q1\n    \"\"\"\n    path = str(tmp_path / \"a.zarr\")\n    with zarr.config.set(fused_config(4)):\n        data = make_array_and_use_it(path)\n        expected = int(data[:10, :20].sum())\n\n        def read_two_chunks():\n            return int(zarr.open_array(path, mode=\"r\")[:10, :20].sum())\n\n        result = run_in_fork(read_two_chunks)\n    assert result == (\"ok\", expected)\n\n\ndef test_forked_child_writes_two_chunks_after_parent_used_the_pool(tmp_path):\n    \"\"\"A forked child writing a two-chunk region completes and its data is stored after the parent used the thread pool.\n\n    Checks the answer on: Q1\n    \"\"\"\n    path = str(tmp_path / \"a.zarr\")\n    with zarr.config.set(fused_config(4)):\n        data = make_array_and_use_it(path)\n\n        def write_two_chunks():\n            arr = zarr.open_array(path, mode=\"r+\")\n            arr[:10, :20] = np.full((10, 20), -1, dtype=\"i2\")\n            return \"written\"\n\n        result = run_in_fork(write_two_chunks)\n        assert result == (\"ok\", \"written\")\n        stored = zarr.open_array(path, mode=\"r\")[:]\n    expected = data.copy()\n    expected[:10, :20] = -1\n    np.testing.assert_array_equal(stored, expected)\n\n\ndef test_forked_child_reads_two_chunks_with_one_worker(tmp_path):\n    \"\"\"With one codec pipeline worker a forked child reading a two-chunk region returns the right sum.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    path = str(tmp_path / \"a.zarr\")\n    with zarr.config.set(fused_config(1)):\n        data = make_array_and_use_it(path)\n        expected = int(data[:10, :20].sum())\n\n        def read_two_chunks():\n            return int(zarr.open_array(path, mode=\"r\")[:10, :20].sum())\n\n        result = run_in_fork(read_two_chunks)\n    assert result == (\"ok\", expected)\n"
+   },
+   "files_left_out": [],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [
+    {
+     "asked": "Settled",
+     "choice": "os.register_at_fork hook in codec_pipeline.py",
+     "choices": [
+      "reset in reset_resources_after_fork in sync.py",
+      "os.register_at_fork hook in codec_pipeline.py"
+     ],
+     "kind": "TicketOffersAChoice",
+     "name": "Q1",
+     "quote": "This adds one that drops the inherited `_pool` and `_pool_size` and recreates `_pool_lock`, since the parent may have held it at fork time, which would leave the child's copy permanently locked.",
+     "quote_from": [
+      "PullRequest"
+     ],
+     "said": "AChoice",
+     "topic": "The ticket offers a choice: **Suggested fix:** reset `_pool = None` and `_pool_size = 0` in the child (in `reset_resources_after_fork`, or an `os.register_at_fork` in `codec_pipeline.py`)."
+    },
+    {
+     "asked": "NobodySettledIt",
+     "choice": "",
+     "choices": [
+      "Leave `_lock` as is and keep the change limited to the codec pipeline pool resources named in the ticket.",
+      "Also reset it to None in the child so it is lazily reallocated. This avoids a similar deadlock if the lock was held during fork."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "Event-loop lock `_lock` in sync.py"
+    },
+    {
+     "asked": "NobodySettledIt",
+     "choice": "",
+     "choices": [
+      "Reset silently, with no warning or log message emitted in the child.",
+      "Emit no warning; at most a debug-level log line, matching how the existing loop and executor reset is silent."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "User-visible messages on reset"
+    }
+   ],
+   "requirement_changes": [],
+   "requirements": [],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "zarr-developers__zarr-python-4483",
+  "tests": [
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "A forked child reading a two-chunk region returns the right sum after the parent used the thread pool.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-10": "Passed",
+     "attempt-13": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/test_fused_pipeline_fork.py::test_forked_child_reads_two_chunks_after_parent_used_the_pool"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "A forked child writing a two-chunk region completes and its data is stored after the parent used the thread pool.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-10": "Passed",
+     "attempt-13": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/test_fused_pipeline_fork.py::test_forked_child_writes_two_chunks_after_parent_used_the_pool"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "With one codec pipeline worker a forked child reading a two-chunk region returns the right sum.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-10": "Passed",
+     "attempt-13": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/test_fused_pipeline_fork.py::test_forked_child_reads_two_chunks_with_one_worker"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "gold",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-2",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-3",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-10",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-13",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "222a9c2d192fedbbe656b498fe8413214c47dda8d475c5c83e6adf8a5b2b7391",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 5,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 5
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 5,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "NoStatedTest"
+     }
+    ],
+    "total": 5
+   },
+   "by_ending": {
+    "Sealable": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "Ran": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 4,
+    "total": 7,
+    "unnoticed": 3
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 3,
+    "tests": 3
+   },
+   "spend": {
+    "calls": 8,
+    "usd": 0.0
+   }
+  }
+ }
+}

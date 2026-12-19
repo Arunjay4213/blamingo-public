@@ -1,0 +1,46 @@
+# Candidate of issue #216 (a blind run of the whole loop), mined only: 34 Candidates of 105 merged pull requests in the
+# window 2026-05-18 to 2026-11-18. Never validated: the image, the limits and the test command are not checked, and the
+# config has no gate. Every key is required; see engine/README.md, section Contracts.
+base_image = "python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"
+system_packages = []
+# --frozen installs uv.lock exactly as committed, so an old base commit gets the versions it was tested with.
+dependency_files = ["pyproject.toml", "uv.lock"]
+# What noxfile.py's test session installs: the `dev` group and the extras socks, brotli, zstd and h2.
+# --no-install-project, because the source is not in the image.
+install_command = [
+    "uv", "sync", "--active", "--frozen", "--no-install-project", "--no-default-groups",
+    "--group", "dev", "--extra", "socks", "--extra", "brotli", "--extra", "zstd", "--extra", "h2",
+]
+install_env = {}
+test_command = ["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "{test_files}"]
+# Not measured.
+test_timeout_seconds = 600
+attempt_timeout_seconds = 1500
+validate_timeout_seconds = 300
+# src/ is the package; the repo root holds dummyserver/, the test servers the tests import.
+env = { PYTHONPATH = "{checkout}/src:{checkout}" }
+container_memory = "4g"
+container_tmp = "512m"
+container_cpus = 2
+container_pids = 512
+# dummyserver/ is test code only: the local servers and certificates the tests start.
+test_globs = ["test/*", "dummyserver/*"]
+runnable_test_globs = ["test/test_*.py", "test/*/test_*.py"]
+source_globs = ["src/*"]
+test_support_globs = []
+testing_folders = []
+prompt_source = "pr_and_issue"
+public_json_sources = []
+unsupported_globs = []
+reject_dependency_changes = true
+# src/urllib3/__init__.py imports src/urllib3/_version.py, which hatch-vcs writes at build time and git ignores.
+checkout_files = { "src/urllib3/_version.py" = "__version__ = version = \"2.99.0\"\n__version_tuple__ = version_tuple = (2, 99, 0)\n" }
+exclude = []
+base_branches = ["main"]
+skipped_tests_allowed = true
+# towncrier fragments, one per pull request (towncrier.toml: directory = "changelog").
+release_note_folder = "changelog/"
+lint_install_command = []
+bare_system_packages = []
+offline_files = []
+offline_source_command = []

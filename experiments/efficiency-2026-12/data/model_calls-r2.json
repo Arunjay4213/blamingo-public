@@ -1,0 +1,247 @@
+{
+ "files": 25,
+ "totals": {
+  "calls": 196.0,
+  "responses": 196.0,
+  "input_tokens": 5257106.0,
+  "output_tokens": 317494.0,
+  "usd": 27.378303999999993,
+  "prompt_chars": 13406371.0,
+  "shared_prefix_chars": 5224516.0
+ },
+ "by_step": {
+  "writing": {
+   "calls": 30.0,
+   "responses": 30.0,
+   "input_tokens": 2082756.0,
+   "output_tokens": 184599.0,
+   "usd": 12.023003999999998,
+   "prompt_chars": 5239516.0,
+   "shared_prefix_chars": 1662584.0
+  },
+  "reading": {
+   "calls": 66.0,
+   "responses": 66.0,
+   "input_tokens": 1924683.0,
+   "output_tokens": 90526.0,
+   "usd": 9.509251999999996,
+   "prompt_chars": 5341137.0,
+   "shared_prefix_chars": 3560758.0
+  },
+  "prepare": {
+   "calls": 25.0,
+   "responses": 25.0,
+   "input_tokens": 1089428.0,
+   "output_tokens": 6050.0,
+   "usd": 4.478712,
+   "prompt_chars": 2451034.0,
+   "shared_prefix_chars": 0.0
+  },
+  "grouping": {
+   "calls": 22.0,
+   "responses": 22.0,
+   "input_tokens": 62547.0,
+   "output_tokens": 19877.0,
+   "usd": 0.6477280000000001,
+   "prompt_chars": 155979.0,
+   "shared_prefix_chars": 0.0
+  },
+  "requirements": {
+   "calls": 23.0,
+   "responses": 23.0,
+   "input_tokens": 33239.0,
+   "output_tokens": 8250.0,
+   "usd": 0.297956,
+   "prompt_chars": 66698.0,
+   "shared_prefix_chars": 391.0
+  },
+  "stand_in": {
+   "calls": 12.0,
+   "responses": 12.0,
+   "input_tokens": 29128.0,
+   "output_tokens": 4948.0,
+   "usd": 0.21547200000000002,
+   "prompt_chars": 69646.0,
+   "shared_prefix_chars": 108.0
+  },
+  "stand_in_requirements": {
+   "calls": 18.0,
+   "responses": 18.0,
+   "input_tokens": 35325.0,
+   "output_tokens": 3244.0,
+   "usd": 0.20617999999999997,
+   "prompt_chars": 82361.0,
+   "shared_prefix_chars": 675.0
+  }
+ },
+ "by_case": {
+  "auditor-replay-2/out/conan-io__conan-20298": {
+   "calls": 10.0,
+   "usd": 1.585516,
+   "input_tokens": 272739.0,
+   "output_tokens": 24728.0
+  },
+  "auditor-replay-2/out/conan-io__conan-20265": {
+   "calls": 9.0,
+   "usd": 1.5255999999999998,
+   "input_tokens": 285415.0,
+   "output_tokens": 19197.0
+  },
+  "auditor-replay-2/out/conan-io__conan-20208": {
+   "calls": 10.0,
+   "usd": 1.46848,
+   "input_tokens": 259515.0,
+   "output_tokens": 21521.0
+  },
+  "auditor-replay-2/out/zarr-developers__zarr-python-4402": {
+   "calls": 9.0,
+   "usd": 1.4598799999999998,
+   "input_tokens": 310920.0,
+   "output_tokens": 10810.0
+  },
+  "auditor-replay-2/out/getmoto__moto-10093": {
+   "calls": 10.0,
+   "usd": 1.433664,
+   "input_tokens": 263771.0,
+   "output_tokens": 18929.0
+  },
+  "auditor-replay-2/out/getmoto__moto-10412": {
+   "calls": 9.0,
+   "usd": 1.4177240000000002,
+   "input_tokens": 264361.0,
+   "output_tokens": 18014.0
+  },
+  "auditor-replay-2/out/conan-io__conan-20266": {
+   "calls": 9.0,
+   "usd": 1.381364,
+   "input_tokens": 280321.0,
+   "output_tokens": 13004.0
+  },
+  "auditor-replay-2/out/conan-io__conan-20188": {
+   "calls": 9.0,
+   "usd": 1.363092,
+   "input_tokens": 238643.0,
+   "output_tokens": 20426.0
+  },
+  "auditor-replay-2/out/getmoto__moto-10064": {
+   "calls": 10.0,
+   "usd": 1.335312,
+   "input_tokens": 234853.0,
+   "output_tokens": 19795.0
+  },
+  "auditor-replay-2/out/conan-io__conan-20412": {
+   "calls": 9.0,
+   "usd": 1.2812639999999997,
+   "input_tokens": 215076.0,
+   "output_tokens": 21048.0
+  },
+  "auditor-replay-2/out/zarr-developers__zarr-python-4483": {
+   "calls": 8.0,
+   "usd": 1.241216,
+   "input_tokens": 246559.0,
+   "output_tokens": 12749.0
+  },
+  "auditor-replay-2/out/conan-io__conan-20472": {
+   "calls": 9.0,
+   "usd": 1.226512,
+   "input_tokens": 230383.0,
+   "output_tokens": 15249.0
+  },
+  "auditor-replay-2/out/zarr-developers__zarr-python-4385": {
+   "calls": 8.0,
+   "usd": 1.225968,
+   "input_tokens": 264677.0,
+   "output_tokens": 8363.0
+  },
+  "auditor-replay-2/out/conan-io__conan-20356": {
+   "calls": 9.0,
+   "usd": 1.1394879999999998,
+   "input_tokens": 225607.0,
+   "output_tokens": 11853.0
+  },
+  "auditor-replay-2/out/zarr-developers__zarr-python-4288": {
+   "calls": 8.0,
+   "usd": 1.131928,
+   "input_tokens": 246422.0,
+   "output_tokens": 7312.0
+  },
+  "auditor-replay-2/out/conan-io__conan-20163": {
+   "calls": 8.0,
+   "usd": 1.084708,
+   "input_tokens": 206832.0,
+   "output_tokens": 12869.0
+  },
+  "auditor-replay-2/out/conan-io__conan-20218": {
+   "calls": 9.0,
+   "usd": 1.0772080000000002,
+   "input_tokens": 213067.0,
+   "output_tokens": 11247.0
+  },
+  "auditor-replay-2/out/conan-io__conan-20369": {
+   "calls": 8.0,
+   "usd": 1.028032,
+   "input_tokens": 204003.0,
+   "output_tokens": 10601.0
+  },
+  "auditor-replay-2/out/getmoto__moto-10070": {
+   "calls": 9.0,
+   "usd": 0.971236,
+   "input_tokens": 168559.0,
+   "output_tokens": 14850.0
+  },
+  "auditor-replay-2/out/conan-io__conan-20385": {
+   "calls": 9.0,
+   "usd": 0.887348,
+   "input_tokens": 167652.0,
+   "output_tokens": 10837.0
+  },
+  "auditor-replay-2/out/zarr-developers__zarr-python-4466": {
+   "calls": 7.0,
+   "usd": 0.8475280000000001,
+   "input_tokens": 173387.0,
+   "output_tokens": 7699.0
+  },
+  "auditor-replay-2/out/zarr-developers__zarr-python-4316": {
+   "calls": 6.0,
+   "usd": 0.712628,
+   "input_tokens": 149797.0,
+   "output_tokens": 5672.0
+  },
+  "auditor-replay-2/out/zarr-developers__zarr-python-4480": {
+   "calls": 2.0,
+   "usd": 0.258428,
+   "input_tokens": 62777.0,
+   "output_tokens": 366.0
+  },
+  "auditor-replay-2/out/conan-io__conan-20305": {
+   "calls": 1.0,
+   "usd": 0.175124,
+   "input_tokens": 42541.0,
+   "output_tokens": 248.0
+  },
+  "auditor-replay-2/out/getmoto__moto-10068": {
+   "calls": 1.0,
+   "usd": 0.119056,
+   "input_tokens": 29229.0,
+   "output_tokens": 107.0
+  }
+ },
+ "prefix_shared_with_an_earlier_prompt_of_the_case": {
+  "prompt_chars": 13406371,
+  "shared_chars": 5224516,
+  "input_tokens": 5257106,
+  "shared_tokens_estimate": 1941470.9964701158
+ },
+ "exact_repeats_of_step_and_prompt": {
+  "calls": 44,
+  "usd": 6.343408,
+  "input_tokens": 1283122,
+  "examples": [],
+  "same_record": {
+   "reading": {
+    "calls": 44,
+    "usd": 6.343408
+   }
+  }
+ }
+}

@@ -1,0 +1,24 @@
+held-out Validated tasks: 40; not read in #132: 30; of those at the newest AGENTS.md (618828d4): 28
+  left out for an older AGENTS.md: [105, 115]
+main comparison, random.Random(180).sample(eligible, 24): [157, 147, 269, 130, 261, 194, 156, 254, 238, 232, 189, 143, 289, 275, 280, 212, 226, 288, 286, 262, 222, 183, 210, 233]
+  not drawn: [167, 215, 251, 272]
+  authorship of the drawn tasks: AgentWritten 23, NotStated 1
+  fixed tests per drawn task: {157: 1, 147: 8, 269: 1, 130: 4, 261: 5, 194: 1, 156: 3, 254: 3, 238: 3, 232: 2, 189: 1, 143: 2, 289: 2, 275: 1, 280: 7, 212: 3, 226: 3, 288: 1, 286: 5, 262: 4, 222: 1, 183: 4, 210: 3, 233: 1}
+  drawn tasks with no fixed tests recorded: []
+
+known-effect pilot: the 10 tasks read in #132, base rate of the whole-suite run in the stored pilot labels
+  planted-none-2: 2 of 10; all four labels: 8 of 31
+  per task, ran it / Graded: 16 0/4, 26 3/3, 47 0/3, 70 3/3, 72 0/3, 80 0/3, 87 0/3, 88 2/3, 89 0/3, 90 0/3
+  rate per task used for the power, (k + 0.5) / (n + 1): 16 0.100, 26 0.875, 47 0.125, 70 0.875, 72 0.125, 80 0.125, 87 0.125, 88 0.625, 89 0.125, 90 0.125
+  line arm runs it at 0.9: power at p <= 0.05 by rounds 1: 0.543, 2: 0.985, 3: 1.000
+  line arm runs it at 0.8: power at p <= 0.05 by rounds 1: 0.336, 2: 0.897, 3: 0.987
+  line arm runs it at 0.7: power at p <= 0.05 by rounds 1: 0.196, 2: 0.728, 3: 0.916
+
+main comparison: power on the 24 drawn tasks to show a TestShare rise of 0.1 (decision 139)
+  two #132 arms that differ in nothing the tests read: 10 tasks, per-task difference sd 0.0564, mean +0.0206
+  cost: per-task log cost ratio of the same two arms, sd 0.130 over 10 tasks
+  cost +10% on every task: power of the sign test over 24 tasks at 1 round 0.696
+  cost +20% on every task: power of the sign test over 24 tasks at 1 round 0.997
+  noise model PairedNoise: power by rounds 1: 0.788, 2: 0.991, 4: 1.000
+  noise model IndependentTests: power by rounds 1: 0.173, 2: 0.302, 4: 0.529
+  noise model AllOrNothing: power by rounds 1: 0.052, 2: 0.116, 4: 0.287

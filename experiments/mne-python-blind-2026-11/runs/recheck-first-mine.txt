@@ -1,0 +1,16 @@
+Thu Nov 19 03:06:06 UTC 2026
+mne-tools__mne-python-14455: Rejected Candidate -> Rejected(MessageCannotBeStated) | the test line `assert repr(interp["eeg"]) == "<InterpolationData | 15 EEG channels>"` at mne/channels/tests/test_interpolation.py:182 checks a message the fix formats, after `<InterpolationData |`, and these parts of it have no words: `self['kind'].upper()`
+
+recheck: Completed; 262 tasks checked; the prompt changed for 0
+text of a tool, an attribution line or the repo's pull request template was cut out of 14 prompts (CoAuthoredBy 1, PullRequestTemplate 13); median share of the body removed: 66.7%
+statement kind PullRequestWithInterface; the statement changed for 97
+of the 252 tasks not rejected after, 97 statements hold requirement lines: median 2, largest 37
+authorship of the 0 tasks Validated after: 
+of the 0 tasks Validated after, the prompt of 0 names a changed source file or a function the fix is in, and of 0 a hidden test file
+
+| Set | Validated before | Rejected now | Restored | Validated after | Reopened as Candidate | To validate again |
+|---|---|---|---|---|---|---|
+| not split | 0 | 0 | 0 | 0 | 0 | 0 |
+
+   1  Candidate -> Rejected(MessageCannotBeStated)
+Thu Nov 19 03:21:08 UTC 2026

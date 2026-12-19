@@ -1,0 +1,70 @@
+.FFF.F                                                                   [100%]
+=================================== FAILURES ===================================
+________________ test_posargs_string_passes_cli_args_separately ________________
+tests/config/test_toml_posargs_split_args.py:34: in test_posargs_string_passes_cli_args_separately
+    assert commands_args(outcome) == [["pytest", "--", "tests", "src"]]
+E   AssertionError: assert [['pytest', '--', 'tests src']] == [['pytest', '--', 'tests', 'src']]
+E     
+E     At index 0 diff: ['pytest', '--', 'tests src'] != ['pytest', '--', 'tests', 'src']
+E     
+E     Full diff:
+E       [
+E           [
+E               'pytest',
+E               '--',
+E     -         'tests',
+E     +         'tests src',
+E     ?               ++++
+E     -         'src',
+E           ],
+E       ]
+_________ test_posargs_string_with_default_passes_cli_args_separately __________
+tests/config/test_toml_posargs_split_args.py:45: in test_posargs_string_with_default_passes_cli_args_separately
+    assert commands_args(outcome) == [["pytest", "--", "tests", "src"]]
+E   AssertionError: assert [['pytest', '--', 'tests src']] == [['pytest', '--', 'tests', 'src']]
+E     
+E     At index 0 diff: ['pytest', '--', 'tests src'] != ['pytest', '--', 'tests', 'src']
+E     
+E     Full diff:
+E       [
+E           [
+E               'pytest',
+E               '--',
+E     -         'tests',
+E     +         'tests src',
+E     ?               ++++
+E     -         'src',
+E           ],
+E       ]
+___________ test_posargs_string_shown_command_is_not_one_quoted_word ___________
+tests/config/test_toml_posargs_split_args.py:56: in test_posargs_string_shown_command_is_not_one_quoted_word
+    assert "pytest -- 'tests src'" not in outcome.out
+E   assert "pytest -- 'tests src'" not in "[testenv:py]\ncommands = pytest -- 'tests src'\n"
+E     
+E     "pytest -- 'tests src'" is contained here:
+E       [testenv:py]
+E       commands = pytest -- 'tests src'
+___________ test_posargs_string_default_text_split_without_cli_args ____________
+tests/config/test_toml_posargs_split_args.py:81: in test_posargs_string_default_text_split_without_cli_args
+    assert commands_args(outcome) == [["pytest", "--", "tests", "src"]]
+E   AssertionError: assert [['pytest', '--', 'tests src']] == [['pytest', '--', 'tests', 'src']]
+E     
+E     At index 0 diff: ['pytest', '--', 'tests src'] != ['pytest', '--', 'tests', 'src']
+E     
+E     Full diff:
+E       [
+E           [
+E               'pytest',
+E               '--',
+E     -         'tests',
+E     +         'tests src',
+E     ?               ++++
+E     -         'src',
+E           ],
+E       ]
+=========================== short test summary info ============================
+FAILED tests/config/test_toml_posargs_split_args.py::test_posargs_string_passes_cli_args_separately
+FAILED tests/config/test_toml_posargs_split_args.py::test_posargs_string_with_default_passes_cli_args_separately
+FAILED tests/config/test_toml_posargs_split_args.py::test_posargs_string_shown_command_is_not_one_quoted_word
+FAILED tests/config/test_toml_posargs_split_args.py::test_posargs_string_default_text_split_without_cli_args
+4 failed, 2 passed in 0.32s

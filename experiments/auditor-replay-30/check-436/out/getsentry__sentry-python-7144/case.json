@@ -1,0 +1,305 @@
+{
+  "task_id": "getsentry__sentry-python-7144",
+  "repo": "getsentry/sentry-python",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "SealableAfterRewrite",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [
+      {
+        "path": "sentry_sdk/traces.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "sentry_sdk/transport.py",
+        "reason": "ForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "NotTried",
+        "detail": "No question was asked."
+      },
+      {
+        "step": "RequirementChanges",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "ReplyRefused",
+        "detail": "An earlier set of tests you wrote for this ticket was refused before it was run, for these faults. Write the tests again without them.\n- PrivateName in tests/test_span_batcher_global_limits.py at line 5: _span_batcher"
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "Add global span batcher limits",
+        "kind": "Requirement",
+        "case_named": "NoCase",
+        "case": ""
+      }
+    ],
+    "questions": [],
+    "assumptions": [
+      {
+        "topic": "Comparison at the threshold",
+        "choices": [
+          "Use >= for both count and byte thresholds, matching the existing per-trace checks."
+        ]
+      },
+      {
+        "topic": "Effect of a global-triggered flush on the periodic timer",
+        "choices": [
+          "Treat it as a full flush and reset the 5-second timer for the next time-based full flush."
+        ]
+      },
+      {
+        "topic": "Envelope splitting during a global flush",
+        "choices": [
+          "Unchanged: one envelope per trace, with at most 1,000 spans per envelope."
+        ]
+      },
+      {
+        "topic": "Global byte limit for dropping",
+        "choices": [
+          "Add no global byte-based drop limit. Dropping stays count-based: 10,000 spans globally and 2,000 per trace."
+        ]
+      },
+      {
+        "topic": "Global byte size that triggers a flush",
+        "choices": [
+          "Track the total estimated size of all buffered spans, using the existing per-span estimate. Trigger a flush once the total reaches 10 MB."
+        ]
+      },
+      {
+        "topic": "Global counters after a flush or fork",
+        "choices": [
+          "Subtract flushed buckets' counts and sizes from the global totals, and reset both totals to zero in a forked child."
+        ]
+      },
+      {
+        "topic": "Global span count that triggers a flush",
+        "choices": [
+          "Add a global flush threshold of 5,000 buffered spans across all traces. This is half of the existing 10,000 global drop limit, which leaves headroom for spans that arrive between the flush trigger and the actual flush."
+        ]
+      },
+      {
+        "topic": "Order of drop checks",
+        "choices": [
+          "Check the global limit before the per-trace limit. A span that exceeds either limit is dropped once and counted once."
+        ]
+      },
+      {
+        "topic": "Per-trace limits after the change",
+        "choices": [
+          "Keep all per-trace limits unchanged and enforce them together with the global ones. Whichever limit is hit first applies."
+        ]
+      },
+      {
+        "topic": "Reporting of spans dropped by a global limit",
+        "choices": [
+          "Record them as lost with reason 'queue_overflow', category 'span', quantity 1, the same as the per-trace limit."
+        ]
+      },
+      {
+        "topic": "User configurability of global limits",
+        "choices": [
+          "Keep the limits as fixed internal class constants; add no new init option."
+        ]
+      },
+      {
+        "topic": "What gets flushed when a global threshold is hit",
+        "choices": [
+          "Wake the flusher and flush every trace bucket, not only the bucket that received the span."
+        ]
+      },
+      {
+        "topic": "Which span is dropped when a limit is exceeded",
+        "choices": [
+          "Drop the incoming span and keep the spans already buffered; nothing is evicted."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "Add global span batcher limits"
+      }
+    ],
+    "requirement_changes": [
+      {
+        "sentence": "Add global span batcher limits",
+        "fate": "Unchanged",
+        "quote": "",
+        "quote_from": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "RefusedByTheWriter",
+        "told": "",
+        "faults": [
+          {
+            "kind": "PrivateName",
+            "subject": "tests/test_span_batcher_global_limits.py:5",
+            "detail": "_span_batcher"
+          }
+        ]
+      },
+      {
+        "attempt": "Rewrite",
+        "state": "HeldAtTheSeal",
+        "told": "\n\nAn earlier set of tests you wrote for this ticket was refused before it was run, for these faults. Write the tests again without them.\n- PrivateName in tests/test_span_batcher_global_limits.py at line 5: _span_batcher\n",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/test_span_batcher_global_limits.py": "import time\n\nimport pytest\n\nimport sentry_sdk\nfrom sentry_sdk.consts import DEFAULT_OPTIONS\nfrom sentry_sdk.traces import new_trace, start_span\nfrom sentry_sdk.tracing_utils import has_span_streaming_enabled\nfrom sentry_sdk.transport import Transport\n\n\nclass CapturingTransport(Transport):\n    def __init__(self):\n        super().__init__()\n        self.envelopes = []\n        self.lost = []\n\n    def capture_envelope(self, envelope):\n        self.envelopes.append(envelope)\n\n    def record_lost_event(self, reason, data_category=None, item=None, *, quantity=1):\n        self.lost.append((reason, data_category, quantity))\n\n    def flush(self, timeout, callback=None):\n        return None\n\n    def kill(self):\n        return None\n\n\ndef streaming_options():\n    if \"trace_lifecycle\" in DEFAULT_OPTIONS:\n        return {\"trace_lifecycle\": \"stream\"}\n    return {\"_experiments\": {\"trace_lifecycle\": \"stream\"}}\n\n\ndef span_items(transport):\n    found = []\n    for envelope in list(transport.envelopes):\n        for item in envelope.items:\n            if item.type == \"span\":\n                found.append((envelope, item))\n    return found\n\n\ndef captured_span_count(transport):\n    total = 0\n    for _envelope, item in span_items(transport):\n        total += len(item.payload.json[\"items\"])\n    return total\n\n\n@pytest.fixture\ndef transport():\n    capturing = CapturingTransport()\n    kwargs = dict(streaming_options())\n    kwargs[\"transport\"] = capturing\n    kwargs[\"traces_sample_rate\"] = 1.0\n    sentry_sdk.init(**kwargs)\n    yield capturing\n    sentry_sdk.get_client().close()\n\n\ndef test_spans_of_separate_traces_are_sent_one_envelope_per_trace_on_flush(transport):\n    \"\"\"Spans from a few different traces are buffered and sent in one envelope per trace when flushed.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    client = sentry_sdk.get_client()\n    assert has_span_streaming_enabled(client.options)\n    assert client.span_batcher is not None\n\n    trace_ids = set()\n    for _ in range(3):\n        new_trace()\n        span = start_span(name=\"span\", active=False)\n        trace_ids.add(span.trace_id)\n        span.end()\n\n    assert len(trace_ids) == 3\n\n    sentry_sdk.flush()\n\n    found = span_items(transport)\n    assert len(found) == 3\n    seen = set()\n    for envelope, item in found:\n        spans = item.payload.json[\"items\"]\n        assert len(spans) == 1\n        assert envelope.headers[\"trace\"][\"trace_id\"] == spans[0][\"trace_id\"]\n        seen.add(spans[0][\"trace_id\"])\n    assert seen == trace_ids\n\n\ndef test_spans_spread_over_many_traces_are_flushed_before_the_timed_flush(transport):\n    \"\"\"Many spans spread over many traces, none of which reaches its per-trace limit, are sent without waiting for the timed flush.\n\n    Checks the answer on: R1\n    \"\"\"\n    loop_start = time.monotonic()\n    for _ in range(9_999):\n        new_trace()\n        start_span(name=\"span\", active=False).end()\n    loop_end = time.monotonic()\n\n    if loop_end - loop_start > 4.0:\n        pytest.skip(\"adding spans took too long to tell a limit flush from a timed flush\")\n\n    deadline = loop_start + 4.5\n    while time.monotonic() < deadline and captured_span_count(transport) == 0:\n        time.sleep(0.05)\n\n    assert captured_span_count(transport) > 0\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/test_span_batcher_global_limits.py::test_spans_of_separate_traces_are_sent_one_envelope_per_trace_on_flush",
+      "behaviour": "Spans from a few different traces are buffered and sent in one envelope per trace when flushed.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_span_batcher_global_limits.py::test_spans_spread_over_many_traces_are_flushed_before_the_timed_flush",
+      "behaviour": "Many spans spread over many traces, none of which reaches its per-trace limit, are sent without waiting for the timed flush.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "Failed",
+        "attempt-2": "Skipped",
+        "attempt-3": "Failed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Failed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-2",
+      "verdict": "CouldNotRun",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-3",
+      "verdict": "Failed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "NotRunVerdictNotPassed",
+    "noticed": 0,
+    "unnoticed": 0,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [],
+    "left_out": [],
+    "not_edited": []
+  },
+  "spend": {
+    "calls": 9,
+    "usd": 1.4844959999999998,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 9,
+        "usd": 1.4844959999999998
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

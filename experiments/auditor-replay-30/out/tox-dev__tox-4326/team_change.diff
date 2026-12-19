@@ -1,0 +1,36 @@
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4326/base/docs/changelog/4226.bugfix.rst /var/tmp/auditor-replay-30/tox-dev__tox-4326/gold/docs/changelog/4226.bugfix.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4326/base/docs/changelog/4226.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4326/gold/docs/changelog/4226.bugfix.rst	2026-11-24 19:16:50.662562079 +0000
+@@ -0,0 +1,2 @@
++An explicitly empty ``base_python`` (for example ``{env:TOXPYTHON:python3.11}`` with ``TOXPYTHON`` empty) now fails
++during configuration with ``base_python for env <name> is empty``. Blank entries in a ``base_python`` list are ignored.
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4326/base/docs/reference/config.rst /var/tmp/auditor-replay-30/tox-dev__tox-4326/gold/docs/reference/config.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4326/base/docs/reference/config.rst	2026-11-24 19:16:50.214966045 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4326/gold/docs/reference/config.rst	2026-11-24 19:16:50.663768502 +0000
+@@ -1743,6 +1743,8 @@
+     used to automatically set one. For example, ``py310`` means ``python3.10``, ``py3`` means ``python3`` and ``py``
+     means ``python``. If the name does not match this pattern, :ref:`default_base_python` is consulted, and if that is
+     also not set, the same Python version tox is installed into will be used.
++    An explicitly configured empty value fails during configuration. Empty entries in a list are ignored when another
++    interpreter remains.
+     A base interpreter ending with ``t`` means that only free threaded Python implementations are accepted.
+ 
+     The preferred naming convention is ``N.M`` (e.g. ``3.14``, ``3.13``) rather than ``pyNMM`` (e.g. ``py314``,
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4326/base/src/tox/tox_env/python/api.py /var/tmp/auditor-replay-30/tox-dev__tox-4326/gold/src/tox/tox_env/python/api.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4326/base/src/tox/tox_env/python/api.py	2026-11-24 19:16:50.222078325 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4326/gold/src/tox/tox_env/python/api.py	2026-11-24 19:16:50.663768502 +0000
+@@ -117,10 +117,13 @@
+         self._base_python_explicitly_set = True  # track whether base_python was explicitly configured
+ 
+         def validate_base_python(value: list[str] | str) -> list[str]:
+-            result = _ensure_list(value)
++            result: Final[list[str]] = [entry for entry in _ensure_list(value) if entry.strip()]
+             if self._base_python_explicitly_set and self.conf["base_python_file"]:
+                 msg = "cannot set both base_python and base_python_file"
+                 raise Fail(msg)
++            if self._base_python_explicitly_set and not result:
++                empty_spec_message: Final[str] = f"base_python for env {self.name} is empty"
++                raise Fail(empty_spec_message)
+             return self._validate_base_python(self.name, result, self.core["ignore_base_python_conflict"])
+ 
+         self.conf.add_config(

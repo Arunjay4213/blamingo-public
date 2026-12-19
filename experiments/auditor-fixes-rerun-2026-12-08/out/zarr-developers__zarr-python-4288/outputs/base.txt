@@ -1,0 +1,52 @@
+.FFFFF.                                                                  [100%]
+=================================== FAILURES ===================================
+_______________ test_from_array_copy_keeps_the_source_fill_value _______________
+tests/test_from_array_keeps_fill_value_and_attributes.py:41: in test_from_array_copy_keeps_the_source_fill_value
+    assert copy.fill_value == 42
+E   assert np.int32(0) == 42
+E    +  where np.int32(0) = <Array memory://264164538589120 shape=(4,) dtype=int32>.fill_value
+_______________ test_from_array_copy_keeps_the_source_attributes _______________
+tests/test_from_array_keeps_fill_value_and_attributes.py:51: in test_from_array_copy_keeps_the_source_attributes
+    assert dict(copy.attrs) == {"units": "K"}
+E   AssertionError: assert {} == {'units': 'K'}
+E     
+E     Right contains 1 more item:
+E     {'units': 'K'}
+E     Use -v to get more diff
+_______ test_from_array_without_writing_data_reads_the_source_fill_value _______
+tests/test_from_array_keeps_fill_value_and_attributes.py:61: in test_from_array_without_writing_data_reads_the_source_fill_value
+    np.testing.assert_array_equal(
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   Mismatched elements: 4 / 4 (100%)
+E   Mismatch at indices:
+E    [0]: 0 (ACTUAL), 42 (DESIRED)
+E    [1]: 0 (ACTUAL), 42 (DESIRED)
+E    [2]: 0 (ACTUAL), 42 (DESIRED)
+E    [3]: 0 (ACTUAL), 42 (DESIRED)
+E   Max absolute difference among violations: 42
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([0, 0, 0, 0], dtype=int32)
+E    DESIRED: array([42, 42, 42, 42], dtype=int32)
+_________ test_explicit_none_fill_value_gives_the_dtype_default_for_v3 _________
+tests/test_from_array_keeps_fill_value_and_attributes.py:73: in test_explicit_none_fill_value_gives_the_dtype_default_for_v3
+    assert explicit_none.fill_value == 0
+E   assert np.int32(42) == 0
+E    +  where np.int32(42) = <Array memory://264164538699136 shape=(4,) dtype=int32>.fill_value
+_________ test_explicit_none_fill_value_gives_a_null_fill_value_for_v2 _________
+tests/test_from_array_keeps_fill_value_and_attributes.py:85: in test_explicit_none_fill_value_gives_a_null_fill_value_for_v2
+    assert explicit_none.fill_value is None
+E   assert np.int32(42) is None
+E    +  where np.int32(42) = <Array memory://264164519496512 shape=(4,) dtype=int32>.fill_value
+============================= slowest 10 durations =============================
+0.02s call     tests/test_from_array_keeps_fill_value_and_attributes.py::test_from_array_without_writing_data_reads_the_source_fill_value
+
+(9 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED tests/test_from_array_keeps_fill_value_and_attributes.py::test_from_array_copy_keeps_the_source_fill_value
+FAILED tests/test_from_array_keeps_fill_value_and_attributes.py::test_from_array_copy_keeps_the_source_attributes
+FAILED tests/test_from_array_keeps_fill_value_and_attributes.py::test_from_array_without_writing_data_reads_the_source_fill_value
+FAILED tests/test_from_array_keeps_fill_value_and_attributes.py::test_explicit_none_fill_value_gives_the_dtype_default_for_v3
+FAILED tests/test_from_array_keeps_fill_value_and_attributes.py::test_explicit_none_fill_value_gives_a_null_fill_value_for_v2
+5 failed, 2 passed in 0.11s

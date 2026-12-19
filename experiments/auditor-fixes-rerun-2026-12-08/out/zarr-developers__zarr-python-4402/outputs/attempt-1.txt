@@ -1,0 +1,13 @@
+....                                                                     [100%]
+============================= slowest 10 durations =============================
+0.50s teardown tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[3]
+0.50s teardown tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_include_every_member[3]
+0.50s teardown tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_include_every_member[2]
+0.49s teardown tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[2]
+0.36s call     tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[2]
+0.02s setup    tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[2]
+0.02s call     tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_include_every_member[2]
+0.01s call     tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_include_every_member[3]
+0.01s call     tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[3]
+0.01s setup    tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_include_every_member[2]
+4 passed in 2.49s

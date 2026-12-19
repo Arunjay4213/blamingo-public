@@ -1,0 +1,679 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 118479,
+   "prompt_sha256": "d26ccafa4a7e17d048a265dfbadbad4ec029d648170a36670bdaa8e40f90aa27",
+   "reply_sha256": "52dff92b361e6d55158c38afec573f7ffe150941b56add9afdfc08a66e2032bc"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 2529,
+   "prompt_sha256": "e724246e90109844625478898b4b85667e2cc8dbe270d1c0b79ed2dcc8a14e5e",
+   "reply_sha256": "d9207f370cca8932db5f65027d7e703869ee581e205f8ba128993669dd6a6a27"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 92046,
+   "prompt_sha256": "57f5f8c6a1f8246d0a3a51229ca225c10c846da45830874418572af431fc93a1",
+   "reply_sha256": "34199aea2c6f6c104601e9cd2249d5678d12717524b7c7afe347aca6711e7d92"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 92046,
+   "prompt_sha256": "57f5f8c6a1f8246d0a3a51229ca225c10c846da45830874418572af431fc93a1",
+   "reply_sha256": "4557ac28011cb5bbcb1c494e2ea4cbd93e0339985ceed54206b601903018ad13"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 92046,
+   "prompt_sha256": "57f5f8c6a1f8246d0a3a51229ca225c10c846da45830874418572af431fc93a1",
+   "reply_sha256": "7cfe5078eb3b898d8217f3242cff0ddd6052aec703118a3726efcc2ad28e58bb"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 7735,
+   "prompt_sha256": "8bdf71a723b66606f9053121b12fa5c11d877dd49731cf65571db6b0d2cf9b0c",
+   "reply_sha256": "ef961de0b588e4d4d957196e4c94d8e7372828282dd66b4aa24ef6f1588cc221"
+  },
+  {
+   "call": "stand_in",
+   "prompt_chars": 5033,
+   "prompt_sha256": "eb1f350c830b663aa6a3fe75738d07808f4bf60332961227fdc723d2fc534019",
+   "reply_sha256": "dd7b46308ccc55724858e53f42df45cf7eeb966ef6e13a616508b5fcc3c9166f"
+  },
+  {
+   "call": "stand_in_requirements",
+   "prompt_chars": 4760,
+   "prompt_sha256": "f8fbfba2750a3024d1b141943c4cdd9d9594cc591539b863053af279649e4444",
+   "reply_sha256": "5b507d62d81944e496f3cfbecf577967ab71c6afc0a1848373fa139f0de6174e"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 216825,
+   "prompt_sha256": "ee126d95c28e66f9eebd42bb91d6397050b9e1ad5b16bfc0331644753367becd",
+   "reply_sha256": "8b7af004c894457725dfff3caf7d66fb706b83eea59dc3787869cff24aad06d3"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 217841,
+   "prompt_sha256": "9a6f4596c4cd620dccca60595a6484f0454692b225ff9be282b74caf70266e55",
+   "reply_sha256": "b3e4df2382483c71f74e74d10060eac26f45d55919e929ad40b77fb451afffba"
+  }
+ ],
+ "case": {
+  "edits": {
+   "edits": [
+    {
+     "first_line": 57,
+     "kind": "Removed",
+     "last_line": 68,
+     "path": "src/zarr/codecs/sharding.py",
+     "scope": "src.zarr.codecs.sharding",
+     "scope_kind": "Module",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 410,
+     "kind": "Removed",
+     "last_line": 410,
+     "path": "src/zarr/codecs/sharding.py",
+     "scope": "_drops_only_unit_axes",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 413,
+     "kind": "Negated",
+     "last_line": 413,
+     "path": "src/zarr/codecs/sharding.py",
+     "scope": "_drops_only_unit_axes",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 414,
+     "kind": "Removed",
+     "last_line": 414,
+     "path": "src/zarr/codecs/sharding.py",
+     "scope": "_drops_only_unit_axes",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 415,
+     "kind": "Negated",
+     "last_line": 415,
+     "path": "src/zarr/codecs/sharding.py",
+     "scope": "_drops_only_unit_axes",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 416,
+     "kind": "Removed",
+     "last_line": 416,
+     "path": "src/zarr/codecs/sharding.py",
+     "scope": "_drops_only_unit_axes",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 418,
+     "kind": "Removed",
+     "last_line": 418,
+     "path": "src/zarr/codecs/sharding.py",
+     "scope": "_drops_only_unit_axes",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 419,
+     "kind": "Removed",
+     "last_line": 419,
+     "path": "src/zarr/codecs/sharding.py",
+     "scope": "_drops_only_unit_axes",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 818,
+     "kind": "Removed",
+     "last_line": 818,
+     "path": "src/zarr/codecs/sharding.py",
+     "scope": "ShardingCodec._encode_partial_sync",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 1373,
+     "kind": "Removed",
+     "last_line": 1373,
+     "path": "src/zarr/codecs/sharding.py",
+     "scope": "ShardingCodec._encode_partial_single",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 1456,
+     "kind": "Removed",
+     "last_line": 1456,
+     "path": "src/zarr/codecs/sharding.py",
+     "scope": "ShardingCodec._get_shard_indexer_and_value",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 1457,
+     "kind": "Removed",
+     "last_line": 1461,
+     "path": "src/zarr/codecs/sharding.py",
+     "scope": "ShardingCodec._get_shard_indexer_and_value",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 1463,
+     "kind": "Negated",
+     "last_line": 1465,
+     "path": "src/zarr/codecs/sharding.py",
+     "scope": "ShardingCodec._get_shard_indexer_and_value",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 1467,
+     "kind": "Removed",
+     "last_line": 1467,
+     "path": "src/zarr/codecs/sharding.py",
+     "scope": "ShardingCodec._get_shard_indexer_and_value",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 1468,
+     "kind": "Removed",
+     "last_line": 1468,
+     "path": "src/zarr/codecs/sharding.py",
+     "scope": "ShardingCodec._get_shard_indexer_and_value",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    }
+   ],
+   "left_out": [],
+   "not_edited": [
+    "changes/4316.bugfix.md"
+   ],
+   "not_run": 0,
+   "not_valid_python": 0,
+   "noticed": 12,
+   "state": "Ran",
+   "unnoticed": 3
+  },
+  "repo": "zarr-developers/zarr-python",
+  "shape": {
+   "agreed": "NotProposed",
+   "faults": [],
+   "proposed": [],
+   "state": "NothingProposed"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 10,
+     "usd": 0.0
+    }
+   },
+   "calls": 10,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Stated",
+     "name": "R1",
+     "text": "a.oindex[np.array([3, 1, 2]), 1, np.array([0, 2])] = np.arange(6, dtype=\"int32\").reshape(3, 2)"
+    },
+    {
+     "basis": "Answered",
+     "name": "Q1",
+     "text": "Value shape that keeps the integer axis as length 1. The people of the change settled it. In their words: \"The helper now ravels only when `value.shape` is `sel_shape` minus zero or more unit axes (`_drops_only_unit_axes`).\""
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "Accept a value whose shape equals the orthogonal selection shape with integer-indexed axes dropped (e.g. (3,2) in the ticket example), the same as for an unsharded array."
+     ],
+     "topic": "Accepted value shape for mixed int-array/integer oindex writes on sharded arrays"
+    },
+    {
+     "choices": [
+      "Handle it the same way as an integer array: the integer axis is dropped and the value must match the remaining selection shape."
+     ],
+     "topic": "Boolean mask mixed with an integer"
+    },
+    {
+     "choices": [
+      "Produce identical results with the sync/fused and batched/async pipelines, and with nested sharding codecs."
+     ],
+     "topic": "Consistency across codec pipelines and nesting"
+    },
+    {
+     "choices": [
+      "Behave exactly as an unsharded zarr array does for the same selection; no sharding-specific semantics."
+     ],
+     "topic": "Duplicate indices in an integer array"
+    },
+    {
+     "choices": [
+      "Raise the same ValueError (numpy-style broadcast/shape mismatch) that an unsharded array raises, reporting the user's full selection shape rather than an internal per-chunk shape such as (1,)."
+     ],
+     "topic": "Mismatched value shape error"
+    },
+    {
+     "choices": [
+      "Wrap around against the dimension length, as for unsharded arrays. Out-of-bounds values raise the usual IndexError (BoundsCheckError)."
+     ],
+     "topic": "Negative integers and negative array entries"
+    },
+    {
+     "choices": [
+      "Support integer scalars in any dimension (leading, middle, trailing) and more than one at once, mixed with integer arrays, boolean arrays or slices."
+     ],
+     "topic": "Position and count of integer axes"
+    },
+    {
+     "choices": [
+      "oindex getitem on a sharded array returns an array with integer axes dropped (shape (3,2) in the example), identical to the unsharded result."
+     ],
+     "topic": "Reading with a mixed int-array/integer selection"
+    },
+    {
+     "choices": [
+      "Succeeds with no error. Afterwards a[[3,1,2],1,[0,2]] equals value[i,j] at array position (idx0[i], 1, idx2[j]), the same as numpy orthogonal assignment. Every other element keeps its previous value."
+     ],
+     "topic": "Result of the ticket's example write"
+    },
+    {
+     "choices": [
+      "Broadcast a scalar to every selected element, as for unsharded arrays."
+     ],
+     "topic": "Scalar value with mixed selection"
+    },
+    {
+     "choices": [
+      "Write and read correctly across shard and inner-chunk boundaries. Elements outside the selection keep their existing values."
+     ],
+     "topic": "Selections spanning multiple shards or inner chunks"
+    },
+    {
+     "choices": [
+      "Leave them unchanged. Inner chunks that are absent and untouched stay absent."
+     ],
+     "topic": "Shards and inner chunks the selection does not touch"
+    },
+    {
+     "choices": [
+      "Honor the given order: value row i lands at index array[i] (e.g. rows go to 3, 1, 2), and reading back with the same oindex returns the values in that same order."
+     ],
+     "topic": "Unsorted integer-array indices"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [
+      {
+       "detail": "Failed",
+       "kind": "GuardDoesNotPass",
+       "subject": "tests/test_oindex_mixed_int_sharding.py::test_value_of_same_size_but_other_shape_is_refused_and_nothing_written"
+      }
+     ],
+     "state": "RefusedAtTheSeal",
+     "told": ""
+    },
+    {
+     "attempt": "Rewrite",
+     "faults": [],
+     "state": "HeldAtTheSeal",
+     "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- checks_something: GuardDoesNotPass on tests/test_oindex_mixed_int_sharding.py::test_value_of_same_size_but_other_shape_is_refused_and_nothing_written: Failed\nThe end of pytest's output for that set on the code as it is today:\n<the start, cut>\n============================= slowest 10 durations =============================\n\n(<n> durations < <s> hidden.  Use -vv to show these durations.)\n=========================== short test summary info ============================\nFAILED tests/test_oindex_mixed_int_sharding.py::test_ticket_example_mixed_oindex_write_stores_the_values\nFAILED tests/test_oindex_mixed_int_sharding.py::test_value_with_selection_shape_without_integer_axis_is_written_per_element\nFAILED tests/test_oindex_mixed_int_sharding.py::test_value_of_same_size_but_other_shape_is_refused_and_nothing_written\n3 failed, 1 passed in <seconds>s\n\n"
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "SealableAfterRewrite",
+   "files": {
+    "tests/test_oindex_mixed_int_sharding.py": "import numpy as np\nimport pytest\n\nimport zarr\nfrom zarr.codecs import BytesCodec, ShardingCodec\nfrom zarr.storage import MemoryStore\n\n\ndef make_array():\n    a = zarr.create_array(\n        MemoryStore(),\n        shape=(4, 4, 4),\n        chunks=(2, 4, 4),\n        dtype=\"int32\",\n        serializer=ShardingCodec(chunk_shape=(2, 2, 2), codecs=(BytesCodec(),)),\n        compressors=None,\n        fill_value=0,\n    )\n    a[:] = np.arange(64, dtype=\"int32\").reshape(4, 4, 4)\n    return a\n\n\ndef test_full_write_on_the_sharded_array_reads_back():\n    \"\"\"The sharded array of the ticket stores a full write and returns it when read back.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    a = make_array()\n    np.testing.assert_array_equal(\n        np.asarray(a[:]), np.arange(64, dtype=\"int32\").reshape(4, 4, 4)\n    )\n\n\ndef test_ticket_example_mixed_oindex_write_stores_the_values():\n    \"\"\"The ticket's mixed integer-array and integer oindex write succeeds and the array then matches numpy orthogonal assignment.\n\n    Checks the answer on: R1\n    \"\"\"\n    a = make_array()\n    a.oindex[np.array([3, 1, 2]), 1, np.array([0, 2])] = np.arange(6, dtype=\"int32\").reshape(3, 2)\n    expected = np.arange(64, dtype=\"int32\").reshape(4, 4, 4)\n    value = np.arange(6, dtype=\"int32\").reshape(3, 2)\n    for i, r in enumerate([3, 1, 2]):\n        for j, c in enumerate([0, 2]):\n            expected[r, 1, c] = value[i, j]\n    np.testing.assert_array_equal(np.asarray(a[:]), expected)\n\n\ndef test_value_with_integer_axis_dropped_is_written_per_element():\n    \"\"\"A value whose shape is the selection shape with the unit integer axis removed is written element by element to its positions.\n\n    Checks the answer on: Q1\n    \"\"\"\n    a = make_array()\n    value = np.arange(6, dtype=\"int32\").reshape(3, 2) + 100\n    idx0 = np.array([3, 1, 2])\n    idx2 = np.array([0, 2])\n    a.oindex[idx0, 1, idx2] = value\n    data = np.asarray(a[:])\n    for i, r in enumerate(idx0):\n        for j, c in enumerate(idx2):\n            assert data[r, 1, c] == value[i, j]\n\n\ndef test_value_of_same_size_but_unrelated_shape_is_refused():\n    \"\"\"A flat value with as many elements as the selection, whose shape is not the selection shape minus unit axes, is refused and the array keeps its values.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    a = make_array()\n    with pytest.raises((ValueError, IndexError)):\n        a.oindex[np.array([3, 1, 2]), 1, np.array([0, 2])] = np.arange(6, dtype=\"int32\") + 100\n    np.testing.assert_array_equal(\n        np.asarray(a[:]), np.arange(64, dtype=\"int32\").reshape(4, 4, 4)\n    )\n"
+   },
+   "files_left_out": [
+    {
+     "path": "src/zarr/core/indexing.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "src/zarr/core/chunk_utils.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "src/zarr/core/codec_pipeline.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "src/zarr/core/array.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "src/zarr/abc/codec.py",
+     "reason": "ForSize"
+    },
+    {
+     "path": "src/zarr/core/buffer/core.py",
+     "reason": "ForSize"
+    }
+   ],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [
+    {
+     "asked": "Settled",
+     "choice": "Also accept a value shaped (3, 1, 2), since it broadcasts to (3, 2) after the singleton axis is squeezed. Any other mismatched shape raises.",
+     "choices": [
+      "Accept it only if it broadcasts to the dropped-axis shape (e.g. (3,1,2) is not accepted unless an unsharded array accepts it). Mirror whatever the unsharded/numpy path does rather than adding sharding-specific leniency.",
+      "Also accept a value shaped (3, 1, 2), since it broadcasts to (3, 2) after the singleton axis is squeezed. Any other mismatched shape raises."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "Q1",
+     "quote": "The helper now ravels only when `value.shape` is `sel_shape` minus zero or more unit axes (`_drops_only_unit_axes`).",
+     "quote_from": [
+      "PullRequestComment"
+     ],
+     "said": "AChoice",
+     "topic": "Value shape that keeps the integer axis as length 1"
+    }
+   ],
+   "requirement_changes": [
+    {
+     "fate": "Unchanged",
+     "quote": "",
+     "quote_from": [],
+     "sentence": "a.oindex[np.array([3, 1, 2]), 1, np.array([0, 2])] = np.arange(6, dtype=\"int32\").reshape(3, 2)"
+    }
+   ],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "a.oindex[np.array([3, 1, 2]), 1, np.array([0, 2])] = np.arange(6, dtype=\"int32\").reshape(3, 2)"
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "RequirementChanges"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "zarr-developers__zarr-python-4316",
+  "tests": [
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "The sharded array of the ticket stores a full write and returns it when read back.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-11": "Passed",
+     "attempt-12": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/test_oindex_mixed_int_sharding.py::test_full_write_on_the_sharded_array_reads_back"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "The ticket's mixed integer-array and integer oindex write succeeds and the array then matches numpy orthogonal assignment.",
+    "outcomes": {
+     "attempt-1": "Failed",
+     "attempt-11": "Passed",
+     "attempt-12": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/test_oindex_mixed_int_sharding.py::test_ticket_example_mixed_oindex_write_stores_the_values"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "A value whose shape is the selection shape with the unit integer axis removed is written element by element to its positions.",
+    "outcomes": {
+     "attempt-1": "Failed",
+     "attempt-11": "Passed",
+     "attempt-12": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/test_oindex_mixed_int_sharding.py::test_value_with_integer_axis_dropped_is_written_per_element"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "A flat value with as many elements as the selection, whose shape is not the selection shape minus unit axes, is refused and the array keeps its values.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-11": "Passed",
+     "attempt-12": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/test_oindex_mixed_int_sharding.py::test_value_of_same_size_but_unrelated_shape_is_refused"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "gold",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "attempt-2",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-3",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-11",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-12",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "14c7bd633db0d00207c561d26bb3ae1bab408072401fbdbc5a5b9aa6d36f7442",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 1,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Failed"
+     },
+     {
+      "attempts": 3,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     },
+     {
+      "attempts": 1,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 5
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 1,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Failed"
+     },
+     {
+      "attempts": 3,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     },
+     {
+      "attempts": 1,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 5
+   },
+   "by_ending": {
+    "SealableAfterRewrite": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "Ran": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 12,
+    "total": 15,
+    "unnoticed": 3
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 4,
+    "tests": 4
+   },
+   "spend": {
+    "calls": 10,
+    "usd": 0.0
+   }
+  }
+ }
+}

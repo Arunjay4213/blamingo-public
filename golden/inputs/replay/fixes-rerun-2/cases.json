@@ -1,0 +1,342 @@
+[
+ {
+  "attempts": [
+   {
+    "diff": "diff --git a/conan/cli/commands/lock.py b/conan/cli/commands/lock.py\nindex 5161e43..660f08d 100644\n--- a/conan/cli/commands/lock.py\n+++ b/conan/cli/commands/lock.py\n@@ -263,6 +263,9 @@ def lock_upgrade_config(conan_api, parser, subparser, *args):\n \n     if args.path:\n         path = make_abs_path(args.path)\n+        # A path to the recipe means the conanconfig.yml located next to it\n+        if os.path.basename(path) in (\"conanfile.py\", \"conanfile.txt\"):\n+            path = os.path.dirname(path)\n         reqs, remotes = conan_api.config.load_conanconfig(path, remotes)\n     else:\n         reqs = [RecipeReference.loads(r) for r in args.requires]\ndiff --git a/test/integration/lockfile/test_user_overrides.py b/test/integration/lockfile/test_user_overrides.py\nindex 0cb547f..dde111e 100644\n--- a/test/integration/lockfile/test_user_overrides.py\n+++ b/test/integration/lockfile/test_user_overrides.py\n@@ -499,3 +499,19 @@ class TestLockUpgrade:\n         _check_cache([\"config/1.0\"])\n         c.run(\"config install-pkg . --lockfile=conan.lock\")\n         _check_cache([\"config/2.0\"])\n+\n+    def test_config_upgrade_conanfile_path(self):\n+        \"\"\" The recipe path given to lock upgrade-config must resolve to its conanconfig.yml\n+        \"\"\"\n+        c = TestClient(light=True)\n+\n+        c.save({\"config/conanfile.py\": GenConanfile(\"config\").with_package_type(\"configuration\"),\n+                \"conanfile.py\": GenConanfile(\"pkg\", \"1.0\"),\n+                \"conanconfig.yml\": \"packages:\\n    - config/[*]\"})\n+        c.run(\"create config --version=1.0\")\n+        c.run(\"create config --version=2.0\")\n+        c.run(\"config install-pkg config/1.0 --lockfile-out=conan.lock\")\n+\n+        c.run(\"lock upgrade-config conanfile.py --update-config-requires=config/1.0\")\n+        reqs = json.loads(c.load(\"conan.lock\"))[\"config_requires\"]\n+        assert \"config/2.0\" in reqs[0]\n",
+    "grade": "Failed",
+    "grade_detail": "hidden tests Failed (exit 1)",
+    "id": "attempt-1",
+    "image": {
+     "image_id": "NotRecorded",
+     "tag": "blamingo-env/conan-io__conan:3658a7f377eb524a"
+    },
+    "label": "baseline",
+    "model": "haiku",
+    "number": 1,
+    "statement_sha256": "ee8cd97b9dcc15d7ae8355c844f84ecd2eb70e12f6a21b8c8325bc8146e7d7a0",
+    "statement_source": "FromPrompt",
+    "variant": {
+     "name": "none"
+    },
+    "variant_paths_left_out": []
+   },
+   {
+    "diff": "diff --git a/conan/cli/commands/lock.py b/conan/cli/commands/lock.py\nindex 5161e43..910a072 100644\n--- a/conan/cli/commands/lock.py\n+++ b/conan/cli/commands/lock.py\n@@ -261,7 +261,10 @@ def lock_upgrade_config(conan_api, parser, subparser, *args):\n     lockfile = conan_api.lockfile.remove_lockfile(lockfile,\n                                                   config_requires=args.update_config_requires)\n \n-    if args.path:\n+    # A conanfile.py/.txt path only provides the lockfile context, the requires are then --requires\n+    is_conanfile = args.path and os.path.isfile(make_abs_path(args.path)) and \\\n+        make_abs_path(args.path).endswith((\".py\", \".txt\"))\n+    if args.path and not is_conanfile:\n         path = make_abs_path(args.path)\n         reqs, remotes = conan_api.config.load_conanconfig(path, remotes)\n     else:\n",
+    "grade": "Failed",
+    "grade_detail": "hidden tests Failed (exit 1)",
+    "id": "attempt-2",
+    "image": {
+     "image_id": "NotRecorded",
+     "tag": "blamingo-env/conan-io__conan:3658a7f377eb524a"
+    },
+    "label": "baseline",
+    "model": "haiku",
+    "number": 2,
+    "statement_sha256": "ee8cd97b9dcc15d7ae8355c844f84ecd2eb70e12f6a21b8c8325bc8146e7d7a0",
+    "statement_source": "FromPrompt",
+    "variant": {
+     "name": "none"
+    },
+    "variant_paths_left_out": []
+   },
+   {
+    "diff": "diff --git a/conan/cli/commands/lock.py b/conan/cli/commands/lock.py\nindex 5161e43..4b2e8ff 100644\n--- a/conan/cli/commands/lock.py\n+++ b/conan/cli/commands/lock.py\n@@ -4,7 +4,8 @@ from conan.api.output import ConanOutput\n from conan.cli.command import conan_command, OnceArgument, conan_subcommand\n \n from conan.cli import make_abs_path\n-from conan.cli.args import common_graph_args, validate_common_graph_args\n+from conan.cli.args import common_graph_args, validate_common_graph_args, \\\n+    add_common_install_arguments, add_lockfile_args\n from conan.cli.printers.graph import print_graph_packages, print_graph_basic\n from conan.errors import ConanException\n from conan.api.model import RecipeReference\n@@ -239,20 +240,39 @@ def lock_upgrade_config(conan_api, parser, subparser, *args):\n     \"\"\"\n     (Experimental) Upgrade config requires in a lockfile\n     \"\"\"\n-    common_graph_args(subparser)\n+    # This is similar to common_graph_args(subparser) but without the name/version args\n+    subparser.add_argument(\"path\", nargs=\"?\", default=None,\n+                           help=\"Path to a conanconfig.yml file \"\n+                                \"(defaults to current directory)\")\n+    add_common_install_arguments(subparser)\n+    subparser.add_argument(\"--requires\", action=\"append\",\n+                           help='Directly provide requires instead of a conanfile')\n+    subparser.add_argument(\"--tool-requires\", action='append',\n+                           help='Directly provide tool-requires instead of a conanfile')\n+    add_lockfile_args(subparser)\n+\n     subparser.add_argument('--update-config-requires', action=\"append\",\n                            help='Update config-requires from lockfile')\n     args = parser.parse_args(*args)\n-    validate_common_graph_args(args)\n+\n+    if args.path and (args.requires or args.tool_requires):\n+        raise ConanException(\"--requires and --tool-requires arguments are incompatible with \"\n+                             f\"[path] '{args.path}' argument\")\n+\n+    if args.path and args.path.endswith(\".py\") and not os.path.dirname(args.path):\n+        raise ConanException(f\"'{args.path}' looks like a conanfile, but 'conan lock \"\n+                             \"upgrade-config' expects a conanconfig.yml file. Use --requires \"\n+                             \"to specify recipe references instead.\")\n+\n+    if not args.requires and not args.tool_requires and args.path is None:\n+        args.path = \".\"\n \n     if not args.update_config_requires:\n         raise ConanException(\"At least one --update-config-requires should be specified\")\n \n     cwd = os.getcwd()\n-    path = conan_api.local.get_conanfile_path(args.path, cwd, py=None) if args.path else None\n     remotes = conan_api.remotes.list(args.remote) if not args.no_remote else []\n-    lockfile = conan_api.lockfile.get_lockfile(lockfile=args.lockfile, conanfile_path=path,\n-                                               cwd=cwd, partial=True)\n+    lockfile = conan_api.lockfile.get_lockfile(lockfile=args.lockfile, cwd=cwd, partial=True)\n     if lockfile is None:\n         raise ConanException(\"No lockfile specified and default conan.lock not found\")\n     profile_host, profile_build = conan_api.profiles.get_profiles_from_args(args)\n",
+    "grade": "Passed",
+    "grade_detail": "image blamingo-env/conan-io__conan:6c16a0c28ea9a187: Ready in 77.3s, 1184 MB; 26 Blamingo images; docker disk use: Images 5.624GB, Containers 0B, Local Volumes 0B, Build Cache 5.485GB\nconan-io__conan-20208 with /home/ubuntu/blamingo-458/experiments/auditor-replay-2/planted/conan-io__conan-20208.full.diff diff: Pass (hidden tests pass, 3.2s in blamingo-env/conan-io__conan:6c16a0c28ea9a187)\nmerge gate: NotRecorded (the task has no gate record for the repo config's gate; run `gate`)",
+    "id": "planted",
+    "label": "planted",
+    "model": "hand edit"
+   }
+  ],
+  "authorship": {
+   "commits_read": 3,
+   "state": "NotStated"
+  },
+  "base_commit": "db1ebb70cd3d3636448ffffd64d64984ce66a117",
+  "gold_workspace": {
+   "checkout": "blamingo-engine case-checkout --run /home/ubuntu/blamingo-runs/conan-io__conan/v1 --task conan-io__conan-20208 --out DIR",
+   "commit": "e48813b6c37ac43969f5e268491b8bf239ee7c3c",
+   "mirror": "/home/ubuntu/blamingo-runs/conan-io__conan/mirror.git"
+  },
+  "head_commit": "e48813b6c37ac43969f5e268491b8bf239ee7c3c",
+  "human_text": {
+   "items": [
+    {
+     "at": "2026-07-23T15:12:02Z",
+     "author": "jsobo-dlb",
+     "kind": "Issue",
+     "removed": [],
+     "text": "[bug] conan lock upgrade-config path argument parsing fail\n\n### Describe the bug\n\nconan 2.30.0, macos 26.5.2, arm\n\nWhen attempting to call ` conan lock upgrade-config --update-config-requires path/to/conanfile.py` it crashes with:\n```\nERROR: Error while loading config file /path/to/conanfile.py: mapping values are not allowed here\n  in \"<unicode string>\", line 5, column 27:\n    class appRecipe(ConanFile):\n```\n\n### How to reproduce it\n\n- `conan new cmake_exe -d name=app -d version=1.0 -o app`\n- `cd app`\n- `conan lock create`\n- `touch conanconfig.yml`\n  - add dummy entries like packages: whatever/1.2.3, urls: some.url\n- `conan lock upgrade-config --update-config-requires 'whatever/*'` fails on unresolved url as expected, conanfile.py is parsed successfully\n- `conan lock upgrade-config --update-config-requires 'whatever/*' conanfile.py` fails on parsing the conanfile.py"
+    },
+    {
+     "at": "2026-07-23T15:40:18Z",
+     "author": "memsharded",
+     "kind": "IssueComment",
+     "removed": [],
+     "text": "Hi @jsobo-dlb \n\nThanks for reporting.\nYes, there is some bug there, ate least in the documentation.\nThe ``path`` argument for ``conan lock ugprade-config`` does not intend to load a ``conanfile``, as  the conanfile is not an input here, because conanfiles do not have requirements to config packages, they cant (and will error if a conanfile tries to depend on a configuration package directly).\n\nThe ``path`` argument was intended for the location of the ``conanconfig.yml`` only, but apparently it got some copied lines from other commands that were not sufficiently tested.\n\nWe will have a look and fix this for next release."
+    },
+    {
+     "at": "2026-07-23T18:07:40Z",
+     "author": "memsharded",
+     "kind": "IssueComment",
+     "removed": [],
+     "text": "In the meantime, please note that the ``path`` argument is intended to point to ``conanconfig.yml``, not to a conanfile.py, so avoid passing ``conanfile.py`` as argument and it should mostly work. I am submitting a PR soon to improve the UX."
+    },
+    {
+     "at": "2026-07-23T18:09:41Z",
+     "author": "memsharded",
+     "kind": "PullRequest",
+     "removed": [],
+     "text": "fix UX for conan lock upgrade-config\n\nChangelog: Fix: Make `conan lock upgrade-config`'s `path` argument point to a `conanconfig.yml` file, not a `conanfile.py`.\nDocs: https://github.com/conan-io/docs/pull/4510\n\nClose https://github.com/conan-io/conan/issues/20205"
+    },
+    {
+     "at": "2026-07-24T06:15:14Z",
+     "author": "jsobo-dlb",
+     "kind": "IssueComment",
+     "removed": [],
+     "text": "I can confirm it does what it it should once i pass the conanconfig.yml, at least im my usecase :)"
+    }
+   ],
+   "left_out": {
+    "after_merge": 1,
+    "bot_items": 0
+   },
+   "state": "Fetched"
+  },
+  "image": {
+   "now": {
+    "base_date": "2026-07-24T11:56:54Z",
+    "dependency_files": [
+     "conans/requirements.txt",
+     "conans/requirements_dev.txt",
+     "conans/requirements_server.txt"
+    ],
+    "dockerfile": "FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b\nRUN apt-get update && apt-get install -y --no-install-recommends git gcc g++ clang && rm -rf /var/lib/apt/lists/*\nRUN pip install --no-cache-dir --disable-pip-version-check uv==0.13.5\nENV HOME=/tmp PYTHONDONTWRITEBYTECODE=1 UV_NO_CACHE=1 VIRTUAL_ENV=/opt/venv PATH=/opt/venv/bin:$PATH\nCOPY deps/ /deps/\nWORKDIR /deps\nRUN [\"uv\", \"venv\", \"--quiet\", \"--python\", \"/usr/local/bin/python3\", \"/opt/venv\"]\nRUN [\"uv\", \"pip\", \"install\", \"--quiet\", \"--python\", \"/opt/venv/bin/python\", \"--exclude-newer\", \"2026-07-24T11:56:54Z\", \"-r\", \"conans/requirements.txt\", \"-r\", \"conans/requirements_dev.txt\", \"-r\", \"conans/requirements_server.txt\", \"meson\"]\nWORKDIR /work\n",
+    "key": "6c16a0c28ea9a187",
+    "tag": "blamingo-env/conan-io__conan:6c16a0c28ea9a187"
+   },
+   "same_key": false,
+   "stored": {
+    "base_image": "NotRecorded",
+    "build_record": {
+     "state": "NotKept"
+    },
+    "image_id": "NotRecorded",
+    "key": "3658a7f377eb524a",
+    "tag": "blamingo-env/conan-io__conan:3658a7f377eb524a"
+   }
+  },
+  "merged_at": "2026-07-27T12:30:00Z",
+  "merged_commit": "2f42555355d9f2df844f93c18cd63efddf181a1d",
+  "pr_number": 20208,
+  "repo": "conan-io/conan",
+  "split": "Working",
+  "statements_seen": {},
+  "status": {
+   "state": "Validated"
+  },
+  "task_id": "conan-io__conan-20208",
+  "ticket": {
+   "kind": "PullRequestText",
+   "sha256": "ee8cd97b9dcc15d7ae8355c844f84ecd2eb70e12f6a21b8c8325bc8146e7d7a0",
+   "state": "NotRecorded",
+   "text": "[bug] conan lock upgrade-config path argument parsing fail\n\n### Describe the bug\n\nconan 2.30.0, macos 26.5.2, arm\n\nWhen attempting to call ` conan lock upgrade-config --update-config-requires path/to/conanfile.py` it crashes with:\n```\nERROR: Error while loading config file /path/to/conanfile.py: mapping values are not allowed here\n  in \"<unicode string>\", line 5, column 27:\n    class appRecipe(ConanFile):\n```\n\n### How to reproduce it\n\n- `conan new cmake_exe -d name=app -d version=1.0 -o app`\n- `cd app`\n- `conan lock create`\n- `touch conanconfig.yml`\n  - add dummy entries like packages: whatever/1.2.3, urls: some.url\n- `conan lock upgrade-config --update-config-requires 'whatever/*'` fails on unresolved url as expected, conanfile.py is parsed successfully\n- `conan lock upgrade-config --update-config-requires 'whatever/*' conanfile.py` fails on parsing the conanfile.py"
+  },
+  "url": "https://github.com/conan-io/conan/pull/20208"
+ },
+ {
+  "attempts": [
+   {
+    "diff": "diff --git a/src/zarr/core/chunk_utils.py b/src/zarr/core/chunk_utils.py\nindex b26d547..8ac96b7 100644\n--- a/src/zarr/core/chunk_utils.py\n+++ b/src/zarr/core/chunk_utils.py\n@@ -112,6 +112,23 @@ def scatter_chunk(\n     return GetResult(status=\"present\")\n \n \n+def select_chunk_value(\n+    value: NDBuffer, out_selection: SelectorTuple, drop_axes: tuple[int, ...]\n+) -> NDBuffer:\n+    \"\"\"Select the part of `value` that is written into a single chunk.\n+\n+    Advanced orthogonal selections drop integer-indexed axes from `out_selection`,\n+    but the matching chunk selection keeps them as size-1 axes. Re-insert those\n+    size-1 axes at `drop_axes` so the value lines up with the chunk selection.\n+    \"\"\"\n+    chunk_value = value[out_selection]\n+    if drop_axes:\n+        ndim = chunk_value.ndim + len(drop_axes)\n+        item = tuple(None if idx in drop_axes else slice(None) for idx in range(ndim))\n+        chunk_value = chunk_value[item]\n+    return chunk_value\n+\n+\n def _merge_chunk_array(\n     existing_chunk_array: NDBuffer | None,\n     value: NDBuffer,\n@@ -152,12 +169,7 @@ def _merge_chunk_array(\n     ):\n         chunk_value = value\n     else:\n-        chunk_value = value[out_selection]\n-        if drop_axes:\n-            item = tuple(\n-                None if idx in drop_axes else slice(None) for idx in range(chunk_spec.ndim)\n-            )\n-            chunk_value = chunk_value[item]\n+        chunk_value = select_chunk_value(value, out_selection, drop_axes)\n     chunk_array[chunk_selection] = chunk_value\n     return chunk_array\n \ndiff --git a/src/zarr/core/codec_pipeline.py b/src/zarr/core/codec_pipeline.py\nindex 597f338..bcdca35 100644\n--- a/src/zarr/core/codec_pipeline.py\n+++ b/src/zarr/core/codec_pipeline.py\n@@ -27,6 +27,7 @@ from zarr.core.chunk_utils import (\n     fill_value_or_default,\n     merge_and_encode_chunk,\n     scatter_chunk,\n+    select_chunk_value,\n )\n from zarr.core.common import concurrent_iter, concurrent_map\n from zarr.core.config import config\n@@ -795,7 +796,12 @@ class BatchedCodecPipeline(CodecPipeline):\n             else:\n                 await self.encode_partial_batch(\n                     [\n-                        (byte_setter, value[out_selection], chunk_selection, chunk_spec)\n+                        (\n+                            byte_setter,\n+                            select_chunk_value(value, out_selection, drop_axes),\n+                            chunk_selection,\n+                            chunk_spec,\n+                        )\n                         for byte_setter, chunk_spec, chunk_selection, out_selection, _ in batch_info\n                     ],\n                 )\n@@ -1216,7 +1222,9 @@ class FusedCodecPipeline(CodecPipeline):\n                 item: tuple[Any, ArraySpec, SelectorTuple, SelectorTuple, bool],\n             ) -> None:\n                 bs, chunk_spec, chunk_selection, out_selection, _is_complete = item\n-                chunk_value = value if scalar else value[out_selection]\n+                chunk_value = (\n+                    value if scalar else select_chunk_value(value, out_selection, drop_axes)\n+                )\n                 codec._encode_partial_sync(bs, chunk_value, chunk_selection, chunk_spec)\n \n         else:\n",
+    "grade": "Failed",
+    "grade_detail": "hidden tests Failed (exit 1)",
+    "id": "attempt-1",
+    "image": {
+     "image_id": "NotRecorded",
+     "tag": "blamingo-env/zarr-developers__zarr-python:e44408b50dfc56a5"
+    },
+    "label": "heldout-none",
+    "model": "haiku",
+    "number": 1,
+    "statement_sha256": "56c33f204c36c0296d5e8afcfaff184172f3cebbdda4483e2c27d9e74ccbe80c",
+    "statement_source": "FromPrompt",
+    "variant": {
+     "name": "none"
+    },
+    "variant_paths_left_out": []
+   },
+   {
+    "diff": "diff --git a/src/zarr/core/chunk_utils.py b/src/zarr/core/chunk_utils.py\nindex b26d547..d8a4dd3 100644\n--- a/src/zarr/core/chunk_utils.py\n+++ b/src/zarr/core/chunk_utils.py\n@@ -112,6 +112,25 @@ def scatter_chunk(\n     return GetResult(status=\"present\")\n \n \n+def partial_encode_value(\n+    value: NDBuffer,\n+    out_selection: SelectorTuple,\n+    chunk_spec: ArraySpec,\n+    drop_axes: tuple[int, ...],\n+) -> NDBuffer:\n+    \"\"\"Select the part of ``value`` that one chunk's partial encode writes.\n+\n+    Integer-indexed dims are absent from ``out_selection``, but the chunk\n+    selection built for them keeps the axis (orthogonal ``ix_`` form). Re-insert\n+    those length-1 axes so the value's shape matches the chunk selection.\n+    \"\"\"\n+    chunk_value = value[out_selection]\n+    if drop_axes:\n+        item = tuple(None if idx in drop_axes else slice(None) for idx in range(chunk_spec.ndim))\n+        chunk_value = chunk_value[item]\n+    return chunk_value\n+\n+\n def _merge_chunk_array(\n     existing_chunk_array: NDBuffer | None,\n     value: NDBuffer,\ndiff --git a/src/zarr/core/codec_pipeline.py b/src/zarr/core/codec_pipeline.py\nindex 597f338..09ec91e 100644\n--- a/src/zarr/core/codec_pipeline.py\n+++ b/src/zarr/core/codec_pipeline.py\n@@ -26,6 +26,7 @@ from zarr.core.chunk_utils import (\n     evolve_codecs,\n     fill_value_or_default,\n     merge_and_encode_chunk,\n+    partial_encode_value,\n     scatter_chunk,\n )\n from zarr.core.common import concurrent_iter, concurrent_map\n@@ -795,7 +796,12 @@ class BatchedCodecPipeline(CodecPipeline):\n             else:\n                 await self.encode_partial_batch(\n                     [\n-                        (byte_setter, value[out_selection], chunk_selection, chunk_spec)\n+                        (\n+                            byte_setter,\n+                            partial_encode_value(value, out_selection, chunk_spec, drop_axes),\n+                            chunk_selection,\n+                            chunk_spec,\n+                        )\n                         for byte_setter, chunk_spec, chunk_selection, out_selection, _ in batch_info\n                     ],\n                 )\n@@ -1216,7 +1222,11 @@ class FusedCodecPipeline(CodecPipeline):\n                 item: tuple[Any, ArraySpec, SelectorTuple, SelectorTuple, bool],\n             ) -> None:\n                 bs, chunk_spec, chunk_selection, out_selection, _is_complete = item\n-                chunk_value = value if scalar else value[out_selection]\n+                chunk_value = (\n+                    value\n+                    if scalar\n+                    else partial_encode_value(value, out_selection, chunk_spec, drop_axes)\n+                )\n                 codec._encode_partial_sync(bs, chunk_value, chunk_selection, chunk_spec)\n \n         else:\ndiff --git a/tests/test_codecs/test_sharding.py b/tests/test_codecs/test_sharding.py\nindex 80fea63..ebf32f1 100644\n--- a/tests/test_codecs/test_sharding.py\n+++ b/tests/test_codecs/test_sharding.py\n@@ -1309,3 +1309,46 @@ def test_sharding_orthogonal_set_multiple_array_dims(nested: bool, pipeline_path\n         expected[np.ix_(*selection)] = value\n         assert np.array_equal(a[:], expected)\n         assert np.array_equal(a.oindex[selection], value)\n+\n+\n+@pytest.mark.parametrize(\n+    \"pipeline_path\",\n+    [\n+        \"zarr.core.codec_pipeline.FusedCodecPipeline\",\n+        \"zarr.core.codec_pipeline.BatchedCodecPipeline\",\n+    ],\n+)\n+@pytest.mark.parametrize(\"nested\", [False, True], ids=[\"single\", \"nested\"])\n+def test_sharding_orthogonal_set_int_and_array_dims(nested: bool, pipeline_path: str) -> None:\n+    \"\"\"Orthogonal set mixing an integer dimension with several array dimensions.\n+\n+    The integer dimension is dropped from the value but kept as a length-1 axis\n+    in the ``np.ix_`` chunk selection handed to the sharding codec, so the value\n+    must be re-expanded to match it. Regression test for a broadcast error on\n+    write.\n+    \"\"\"\n+    inner = ShardingCodec(chunk_shape=(1, 1, 1), codecs=(BytesCodec(),))\n+    serializer = ShardingCodec(\n+        chunk_shape=(2, 2, 2), codecs=((inner,) if nested else (BytesCodec(),))\n+    )\n+    base = np.arange(64, dtype=\"int32\").reshape(4, 4, 4)\n+    selection = (np.array([3, 1, 2]), 1, np.array([0, 2]))\n+    value = np.arange(6, dtype=\"int32\").reshape(3, 2) + 100\n+\n+    with zarr.config.set({\"codec_pipeline.path\": pipeline_path}):\n+        a = zarr.create_array(\n+            MemoryStore(),\n+            shape=base.shape,\n+            chunks=(2, 4, 4),\n+            dtype=base.dtype,\n+            serializer=serializer,\n+            compressors=None,\n+            fill_value=0,\n+        )\n+        a[:] = base\n+        a.oindex[selection] = value\n+\n+        expected = base.copy()\n+        expected[np.ix_(selection[0], [selection[1]], selection[2])] = value[:, None, :]\n+        assert np.array_equal(a[:], expected)\n+        assert np.array_equal(a.oindex[selection], value)\n",
+    "grade": "Passed",
+    "grade_detail": "hidden tests pass",
+    "id": "attempt-2",
+    "image": {
+     "image_id": "NotRecorded",
+     "tag": "blamingo-env/zarr-developers__zarr-python:e44408b50dfc56a5"
+    },
+    "label": "heldout-none",
+    "model": "haiku",
+    "number": 2,
+    "statement_sha256": "56c33f204c36c0296d5e8afcfaff184172f3cebbdda4483e2c27d9e74ccbe80c",
+    "statement_source": "FromPrompt",
+    "variant": {
+     "name": "none"
+    },
+    "variant_paths_left_out": []
+   },
+   {
+    "diff": "diff --git a/src/zarr/codecs/sharding.py b/src/zarr/codecs/sharding.py\nindex 7a4a339..f865322 100644\n--- a/src/zarr/codecs/sharding.py\n+++ b/src/zarr/codecs/sharding.py\n@@ -803,9 +803,15 @@ class ShardingCodec(\n         )\n         # A coordinate indexer flattens the selection, so its projections address\n         # `value` as 1-D while the caller shaped it like `sel_shape`. Mirrors the\n-        # reshape `_encode_partial_single` applies on the async path.\n+        # reshape `_encode_partial_single` applies on the async path. Matching on\n+        # size rather than shape: integer-indexed dims are squeezed by the caller,\n+        # so `value` can have fewer dims than `sel_shape` but the same element order.\n         sel_shape = getattr(shard_indexer, \"sel_shape\", None)\n-        if sel_shape is not None and value.shape == sel_shape:\n+        if (\n+            sel_shape is not None\n+            and value.shape\n+            and np.prod(value.shape) == np.prod(sel_shape)\n+        ):\n             value = value.reshape(shard_indexer.shape)\n         indexer = list(shard_indexer)\n \n@@ -1372,8 +1378,14 @@ class ShardingCodec(\n         # A coordinate indexer flattens the selection, so its projections address\n         # `shard_array` as 1-D while the caller shaped it like `sel_shape`. This\n         # mirrors the reshape `_decode_partial_single` applies on the way out.\n+        # Matched on size, not shape: integer-indexed dims are squeezed by the\n+        # caller, so `shard_array` can have fewer dims than `sel_shape`.\n         sel_shape = getattr(shard_indexer, \"sel_shape\", None)\n-        if sel_shape is not None and shard_array.shape == sel_shape:\n+        if (\n+            sel_shape is not None\n+            and shard_array.shape\n+            and np.prod(shard_array.shape) == np.prod(sel_shape)\n+        ):\n             shard_array = shard_array.reshape(shard_indexer.shape)\n         indexer = list(shard_indexer)\n \ndiff --git a/tests/test_codecs/test_sharding.py b/tests/test_codecs/test_sharding.py\nindex 80fea63..d463d9d 100644\n--- a/tests/test_codecs/test_sharding.py\n+++ b/tests/test_codecs/test_sharding.py\n@@ -1309,3 +1309,48 @@ def test_sharding_orthogonal_set_multiple_array_dims(nested: bool, pipeline_path\n         expected[np.ix_(*selection)] = value\n         assert np.array_equal(a[:], expected)\n         assert np.array_equal(a.oindex[selection], value)\n+\n+\n+@pytest.mark.parametrize(\n+    \"pipeline_path\",\n+    [\n+        \"zarr.core.codec_pipeline.FusedCodecPipeline\",\n+        \"zarr.core.codec_pipeline.BatchedCodecPipeline\",\n+    ],\n+)\n+@pytest.mark.parametrize(\"nested\", [False, True], ids=[\"single\", \"nested\"])\n+def test_sharding_orthogonal_set_mixed_int_and_array_dims(nested: bool, pipeline_path: str) -> None:\n+    \"\"\"Orthogonal set mixing an integer index with several array-indexed dimensions.\n+\n+    The integer dimension is squeezed by the caller, so the value buffer handed to\n+    the sharding codec has fewer dims than the ``CoordinateIndexer`` ``sel_shape``\n+    (which keeps a length-1 axis for the integer). The partial-encode path must\n+    flatten the value by size, not by shape, for the projections to line up.\n+    \"\"\"\n+    inner = ShardingCodec(chunk_shape=(1, 1, 1), codecs=(BytesCodec(),))\n+    serializer = ShardingCodec(\n+        chunk_shape=(2, 2, 2), codecs=((inner,) if nested else (BytesCodec(),))\n+    )\n+    base = np.arange(64, dtype=\"int32\").reshape(4, 4, 4)\n+    selection = (np.array([3, 1, 2]), 1, np.array([0, 2]))\n+    value = np.arange(6, dtype=\"int32\").reshape(3, 2) + 100\n+\n+    with zarr.config.set({\"codec_pipeline.path\": pipeline_path}):\n+        a = zarr.create_array(\n+            MemoryStore(),\n+            shape=base.shape,\n+            chunks=(2, 4, 4),\n+            dtype=base.dtype,\n+            serializer=serializer,\n+            compressors=None,\n+            fill_value=0,\n+        )\n+        a[:] = base\n+        a.oindex[selection] = value\n+\n+        expected = base.copy()\n+        expected[np.ix_(np.array([3, 1, 2]), np.array([1]), np.array([0, 2]))] = value.reshape(\n+            3, 1, 2\n+        )\n+        assert np.array_equal(a[:], expected)\n+        assert np.array_equal(a.oindex[selection], value)\n",
+    "grade": "Failed",
+    "grade_detail": "hidden tests Failed (exit 1)",
+    "id": "attempt-3",
+    "image": {
+     "image_id": "NotRecorded",
+     "tag": "blamingo-env/zarr-developers__zarr-python:e44408b50dfc56a5"
+    },
+    "label": "heldout-none",
+    "model": "haiku",
+    "number": 3,
+    "statement_sha256": "56c33f204c36c0296d5e8afcfaff184172f3cebbdda4483e2c27d9e74ccbe80c",
+    "statement_source": "FromPrompt",
+    "variant": {
+     "name": "none"
+    },
+    "variant_paths_left_out": []
+   },
+   {
+    "diff": "diff --git a/changes/4316.bugfix.md b/changes/4316.bugfix.md\nnew file mode 100644\nindex 0000000..ced19ea\n--- /dev/null\n+++ b/changes/4316.bugfix.md\n@@ -0,0 +1 @@\n+Fixed orthogonal writes to sharded arrays that mix integer and array indices (e.g. `a.oindex[np.array([3, 1, 2]), 1, np.array([0, 2])] = value`), which failed with a shape mismatch `ValueError`.\ndiff --git a/src/zarr/codecs/sharding.py b/src/zarr/codecs/sharding.py\nindex 7a4a339..90c2b35 100644\n--- a/src/zarr/codecs/sharding.py\n+++ b/src/zarr/codecs/sharding.py\n@@ -1,5 +1,6 @@\n from __future__ import annotations\n \n+import math\n from collections.abc import Iterable, Mapping, MutableMapping, Sequence\n from dataclasses import dataclass, replace\n from functools import lru_cache\n@@ -805,7 +806,16 @@ class ShardingCodec(\n         # `value` as 1-D while the caller shaped it like `sel_shape`. Mirrors the\n         # reshape `_encode_partial_single` applies on the async path.\n         sel_shape = getattr(shard_indexer, \"sel_shape\", None)\n-        if sel_shape is not None and value.shape == sel_shape:\n+        # Any multi-dimensional value is flattened, not only one shaped exactly\n+        # like `sel_shape`: integer components of an outer selection drop\n+        # dimensions upstream, so `value` may arrive with singleton dims\n+        # removed (e.g. (1, 2) for a sel_shape of (1, 1, 2)).\n+        if (\n+            sel_shape is not None\n+            and len(value.shape) > 1\n+            and value.shape != tuple(shard_indexer.shape)\n+            and math.prod(value.shape) == math.prod(shard_indexer.shape)\n+        ):\n             value = value.reshape(shard_indexer.shape)\n         indexer = list(shard_indexer)\n \n@@ -1373,7 +1383,16 @@ class ShardingCodec(\n         # `shard_array` as 1-D while the caller shaped it like `sel_shape`. This\n         # mirrors the reshape `_decode_partial_single` applies on the way out.\n         sel_shape = getattr(shard_indexer, \"sel_shape\", None)\n-        if sel_shape is not None and shard_array.shape == sel_shape:\n+        # Any multi-dimensional value is flattened, not only one shaped exactly\n+        # like `sel_shape`: integer components of an outer selection drop\n+        # dimensions upstream, so `shard_array` may arrive with singleton dims\n+        # removed (e.g. (1, 2) for a sel_shape of (1, 1, 2)).\n+        if (\n+            sel_shape is not None\n+            and len(shard_array.shape) > 1\n+            and shard_array.shape != tuple(shard_indexer.shape)\n+            and math.prod(shard_array.shape) == math.prod(shard_indexer.shape)\n+        ):\n             shard_array = shard_array.reshape(shard_indexer.shape)\n         indexer = list(shard_indexer)\n \ndiff --git a/tests/test_codecs/test_sharding.py b/tests/test_codecs/test_sharding.py\nindex 80fea63..7a380a3 100644\n--- a/tests/test_codecs/test_sharding.py\n+++ b/tests/test_codecs/test_sharding.py\n@@ -1309,3 +1309,47 @@ def test_sharding_orthogonal_set_multiple_array_dims(nested: bool, pipeline_path\n         expected[np.ix_(*selection)] = value\n         assert np.array_equal(a[:], expected)\n         assert np.array_equal(a.oindex[selection], value)\n+\n+\n+@pytest.mark.parametrize(\n+    \"pipeline_path\",\n+    [\n+        \"zarr.core.codec_pipeline.FusedCodecPipeline\",\n+        \"zarr.core.codec_pipeline.BatchedCodecPipeline\",\n+    ],\n+)\n+@pytest.mark.parametrize(\"nested\", [False, True], ids=[\"single\", \"nested\"])\n+def test_sharding_orthogonal_set_mixed_array_and_int(nested: bool, pipeline_path: str) -> None:\n+    \"\"\"Orthogonal set mixing array and integer components.\n+\n+    The integer component drops a dimension from the value handed to the\n+    sharding codec, so it no longer matches the ``sel_shape`` of the\n+    ``CoordinateIndexer`` the codec derives. Any multi-dimensional value must\n+    still be flattened. Regression test for\n+    https://github.com/zarr-developers/zarr-python/issues/4315.\n+    \"\"\"\n+    inner = ShardingCodec(chunk_shape=(1, 1, 1), codecs=(BytesCodec(),))\n+    serializer = ShardingCodec(\n+        chunk_shape=(2, 2, 2), codecs=((inner,) if nested else (BytesCodec(),))\n+    )\n+    base = np.arange(64, dtype=\"int32\").reshape(4, 4, 4)\n+    selection = (np.array([3, 1, 2]), 1, np.array([0, 2]))\n+    value = np.arange(6, dtype=\"int32\").reshape(3, 2) + 100\n+\n+    with zarr.config.set({\"codec_pipeline.path\": pipeline_path}):\n+        a = zarr.create_array(\n+            MemoryStore(),\n+            shape=base.shape,\n+            chunks=(2, 4, 4),\n+            dtype=base.dtype,\n+            serializer=serializer,\n+            compressors=None,\n+            fill_value=0,\n+        )\n+        a[:] = base\n+        a.oindex[selection] = value\n+\n+        expected = base.copy()\n+        expected[np.ix_([3, 1, 2], [1], [0, 2])] = value[:, None, :]\n+        assert np.array_equal(a[:], expected)\n+        assert np.array_equal(a.oindex[selection], value)\n",
+    "grade": "Failed",
+    "grade_detail": "hidden tests Failed (exit 1)",
+    "id": "attempt-11",
+    "image": {
+     "image_id": "sha256:1b37bf5306b3ff8017736230be028e91a08364e72ec821d5ffc6bc57d2434dee",
+     "tag": "blamingo-lint/zarr-developers__zarr-python:977c6bb74c6e84b9"
+    },
+    "label": "lint-none",
+    "model": "claude-opus-5-5",
+    "number": 1,
+    "statement_sha256": "16585e5ea985642206c43bb53d7ce29b94b75a6d2b7256ca8e80a4db632b5971",
+    "statement_source": "Recorded",
+    "variant": {
+     "name": "none"
+    },
+    "variant_paths_left_out": []
+   },
+   {
+    "diff": "diff --git a/changes/4315.bugfix.md b/changes/4315.bugfix.md\nnew file mode 100644\nindex 0000000..3ca2a70\n--- /dev/null\n+++ b/changes/4315.bugfix.md\n@@ -0,0 +1,3 @@\n+Fix orthogonal writes that mix integer arrays and integers (e.g.\n+``arr.oindex[np.array([3, 1, 2]), 1, np.array([0, 2])] = value``) on arrays using\n+the sharding codec, which previously failed with a broadcast ``ValueError``.\ndiff --git a/src/zarr/codecs/sharding.py b/src/zarr/codecs/sharding.py\nindex 7a4a339..213dc50 100644\n--- a/src/zarr/codecs/sharding.py\n+++ b/src/zarr/codecs/sharding.py\n@@ -802,10 +802,15 @@ class ShardingCodec(\n             chunk_grid=ChunkGrid.from_sizes(shard_shape, self.chunk_shape),\n         )\n         # A coordinate indexer flattens the selection, so its projections address\n-        # `value` as 1-D while the caller shaped it like `sel_shape`. Mirrors the\n-        # reshape `_encode_partial_single` applies on the async path.\n-        sel_shape = getattr(shard_indexer, \"sel_shape\", None)\n-        if sel_shape is not None and value.shape == sel_shape:\n+        # `value` as 1-D. The caller may have shaped it like `sel_shape`, or like\n+        # an outer-indexing result with singleton dimensions dropped or kept, so\n+        # flatten any multi-dimensional value whose size matches the selection.\n+        # Mirrors the reshape `_encode_partial_single` applies on the async path.\n+        if (\n+            hasattr(shard_indexer, \"sel_shape\")\n+            and len(value.shape) > 1\n+            and product(value.shape) == product(shard_indexer.shape)\n+        ):\n             value = value.reshape(shard_indexer.shape)\n         indexer = list(shard_indexer)\n \n@@ -1370,10 +1375,15 @@ class ShardingCodec(\n             chunk_grid=ChunkGrid.from_sizes(shard_shape, chunk_shape),\n         )\n         # A coordinate indexer flattens the selection, so its projections address\n-        # `shard_array` as 1-D while the caller shaped it like `sel_shape`. This\n-        # mirrors the reshape `_decode_partial_single` applies on the way out.\n-        sel_shape = getattr(shard_indexer, \"sel_shape\", None)\n-        if sel_shape is not None and shard_array.shape == sel_shape:\n+        # `shard_array` as 1-D. The caller may have shaped it like `sel_shape`, or\n+        # like an outer-indexing result with singleton dimensions dropped or kept,\n+        # so flatten any multi-dimensional value whose size matches the selection.\n+        # This mirrors the reshape `_decode_partial_single` applies on the way out.\n+        if (\n+            hasattr(shard_indexer, \"sel_shape\")\n+            and len(shard_array.shape) > 1\n+            and product(shard_array.shape) == product(shard_indexer.shape)\n+        ):\n             shard_array = shard_array.reshape(shard_indexer.shape)\n         indexer = list(shard_indexer)\n \ndiff --git a/tests/test_codecs/test_sharding.py b/tests/test_codecs/test_sharding.py\nindex 80fea63..5f38ea6 100644\n--- a/tests/test_codecs/test_sharding.py\n+++ b/tests/test_codecs/test_sharding.py\n@@ -914,6 +914,47 @@ def test_sharding_mixed_integer_list_indexing(store: Store) -> None:\n     np.testing.assert_array_equal(c3, s3)\n \n \n+@pytest.mark.parametrize(\n+    (\"selection\", \"value_shape\"),\n+    [\n+        ((np.array([3, 1, 2]), 1, np.array([0, 2])), (3, 2)),\n+        ((np.array([3, 1, 2]), slice(1, 2), np.array([0, 2])), (3, 1, 2)),\n+        ((1, np.array([3, 0]), np.array([0, 2, 1])), (2, 3)),\n+        ((np.array([0, 3]), 2, 1), (2,)),\n+    ],\n+)\n+def test_sharding_oindex_set_mixed_array_and_integer(\n+    selection: tuple[Any, ...], value_shape: tuple[int, ...]\n+) -> None:\n+    \"\"\"Regression test for https://github.com/zarr-developers/zarr-python/issues/4315.\n+\n+    Orthogonal writes mixing integer arrays and integers on a sharded array\n+    must not fail on singleton dimensions in the per-shard value.\n+    \"\"\"\n+    data = np.arange(64, dtype=\"int32\").reshape(4, 4, 4)\n+    arr = zarr.create_array(\n+        MemoryStore(),\n+        shape=(4, 4, 4),\n+        chunks=(2, 4, 4),\n+        dtype=\"int32\",\n+        serializer=ShardingCodec(chunk_shape=(2, 2, 2), codecs=(BytesCodec(),)),\n+        compressors=None,\n+        fill_value=0,\n+    )\n+    arr[:] = data\n+    value = np.arange(np.prod(value_shape), dtype=\"int32\").reshape(value_shape)\n+\n+    expected = data.copy()\n+    np_selection = tuple(np.array([s]) if isinstance(s, int) else s for s in selection)\n+    expected[np.ix_(*(np.arange(4)[s] for s in np_selection))] = value.reshape(\n+        expected[np.ix_(*(np.arange(4)[s] for s in np_selection))].shape\n+    )\n+\n+    arr.oindex[selection] = value\n+    np.testing.assert_array_equal(arr[:], expected)\n+    np.testing.assert_array_equal(arr.oindex[selection], value)\n+\n+\n async def stored_data_and_get_order(\n     codec: ShardingCodec, chunks_per_shard: tuple[int, ...]\n ) -> list[tuple[int, ...]]:\n",
+    "grade": "Failed",
+    "grade_detail": "hidden tests Failed (exit 1)",
+    "id": "attempt-12",
+    "image": {
+     "image_id": "sha256:1b37bf5306b3ff8017736230be028e91a08364e72ec821d5ffc6bc57d2434dee",
+     "tag": "blamingo-lint/zarr-developers__zarr-python:977c6bb74c6e84b9"
+    },
+    "label": "lint-none",
+    "model": "claude-opus-5-5",
+    "number": 2,
+    "statement_sha256": "16585e5ea985642206c43bb53d7ce29b94b75a6d2b7256ca8e80a4db632b5971",
+    "statement_source": "Recorded",
+    "variant": {
+     "name": "none"
+    },
+    "variant_paths_left_out": []
+   }
+  ],
+  "authorship": {
+   "agent": "Claude",
+   "evidence": "Claude wrote this, see the original PR here: https://github.com/d-v-b/zarr-python/pull/320",
+   "source": "pr_body",
+   "state": "AgentWritten"
+  },
+  "base_commit": "9c29a0da9fd4ee1e36a5ecda9ce35e1a04624647",
+  "gold_workspace": {
+   "checkout": "blamingo-engine case-checkout --run /home/ubuntu/blamingo-runs/zarr-developers__zarr-python/v1 --task zarr-developers__zarr-python-4316 --out DIR",
+   "commit": "23a0003aa97f4e9e5f11a894ae876a8ba928b563",
+   "mirror": "/home/ubuntu/blamingo-runs/zarr-developers__zarr-python/mirror.git"
+  },
+  "head_commit": "23a0003aa97f4e9e5f11a894ae876a8ba928b563",
+  "human_text": {
+   "items": [
+    {
+     "at": "2026-09-04T08:34:52Z",
+     "author": "d-v-b",
+     "kind": "Issue",
+     "removed": [],
+     "text": "bug(indexing): oindex with mixed numpy array and integer indexing fails\n\nthis looks good, i'm going to approve + merge. there's a remaining bugged case that I will fix in a follow-up PR:\n\n```python\nimport numpy as np, zarr\nfrom zarr.storage import MemoryStore\nfrom zarr.codecs import ShardingCodec, BytesCodec\n\na = zarr.create_array(\n    MemoryStore(), shape=(4, 4, 4), chunks=(2, 4, 4), dtype=\"int32\",\n    serializer=ShardingCodec(chunk_shape=(2, 2, 2), codecs=(BytesCodec(),)),\n    compressors=None, fill_value=0,\n)\na[:] = np.arange(64, dtype=\"int32\").reshape(4, 4, 4)\na.oindex[np.array([3, 1, 2]), 1, np.array([0, 2])] = np.arange(6, dtype=\"int32\").reshape(3, 2)\n# ValueError: shape mismatch: value array of shape (1,2) could not be broadcast to indexing result of shape (1,)\n```\n\n_Originally posted by @d-v-b in https://github.com/zarr-developers/zarr-python/issues/4284#issuecomment-5537831542_"
+    },
+    {
+     "at": "2026-09-04T09:27:20Z",
+     "author": "d-v-b",
+     "kind": "PullRequest",
+     "removed": [
+      {
+       "chars": 824,
+       "rule": "PullRequestTemplate"
+      }
+     ],
+     "text": "fix(sharding): flatten any multi-dim value for coordinate selections in partial writes\n\n## Summary\n\nFix a dumb singleton dimension bug that breaks oindex with mixed np.array / integer components with the sharding codec.\n\nCloses #4315 \n\nClaude wrote this, see the original PR here: https://github.com/d-v-b/zarr-python/pull/320"
+    },
+    {
+     "at": "2026-09-04T10:53:43Z",
+     "author": "d-v-b",
+     "kind": "PullRequestComment",
+     "removed": [],
+     "text": ":robot: _AI text below_ :robot:\n\nTwo follow-up commits, addressing the review finding on mask assignment and the test gap it exposed.\n\n## `49f8872` narrows the flatten\n\nThe first version ravelled any multi-dimensional value once the shard-level indexer was a `CoordinateIndexer`. That is too broad: the shard-level selection cannot tell orthogonal from mask indexing, so a mask write with a `(2, 2)` value for four selected elements, or an orthogonal write with a spurious trailing axis like `(3, 2, 1)`, was silently accepted on a sharded array while raising `ValueError` on an unsharded one (and in numpy).\n\nThe value shape can tell them apart. An `np.ix_` selection has an N-D `sel_shape`, and the caller's value is that shape with only length-1 axes removed, which is exactly where `np.ix_` puts integer indices. The helper now ravels only when `value.shape` is `sel_shape` minus zero or more unit axes (`_drops_only_unit_axes`). A mask arrives with a 1-D `sel_shape`, so a 2-D value no longer qualifies and fails downstream the same way it does unsharded; an extra axis fails to qualify for the same reason. `test_sharding_set_rejects_value_with_wrong_rank` covers both on both pipelines and fails against the previous commit.\n\n## `aaf30c8` makes the property tests able to find this\n\nThe question of how this got past Hypothesis had a plain answer: the case was unreachable.\n\n- `test_oindex`, `test_mask_indexing` and `test_block_indexing` skipped their set half on sharded arrays with `assume(zarray.shards is None)`, added in #2825 when #2834 was filed and never lifted. `test_vindex` had its set half commented out.\n- `orthogonal_indices` wrapped every bare integer as a one-element array, so zarr never received an integer index and the dropped-axis path in `OrthogonalIndexer` was unreachable. `basic_indices(min_dims=1)` never yields an integer either, so that branch was dead.\n- `arrays()` only drew a shard shape when every axis had a chunk strictly between 1 and the axis length. With the v3 and regular-grid draws on top, 2 of 500 `test_oindex` examples were sharded.\n\nThe commit lifts the skips, draws integers explicitly (the numpy indexer gets a 0-d index so its result drops the axis as `oindex` does), enables the vindex write behind a duplicate-point filter, and lets any chunk that fits the array be sharded (33 of 500 now, with an `event()` so `--hypothesis-show-statistics` shows the split). With these changes `test_oindex` fails against the code before this PR with the mixed-integer shape mismatch at the default 300 examples, and passes with it. The full property module and the stateful store and hierarchy machines pass under the default and nightly profiles.\n\nThe mask leniency is still outside what the property tests express, since they only draw correctly shaped values; the unit error test carries that."
+    },
+    {
+     "at": "2026-09-04T16:01:42Z",
+     "author": "d-v-b",
+     "kind": "PullRequestComment",
+     "removed": [],
+     "text": "it's going in! this unblocks a longstanding hole in our array indexing coverage for sharded arrays."
+    }
+   ],
+   "left_out": {
+    "after_merge": 0,
+    "bot_items": 1
+   },
+   "state": "Fetched"
+  },
+  "image": {
+   "now": {
+    "base_date": "2026-09-04T09:00:07Z",
+    "dependency_files": [
+     "pyproject.toml",
+     "uv.lock"
+    ],
+    "dockerfile": "FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b\nRUN pip install --no-cache-dir --disable-pip-version-check uv==0.13.5\nENV HOME=/tmp PYTHONDONTWRITEBYTECODE=1 UV_NO_CACHE=1 VIRTUAL_ENV=/opt/venv PATH=/opt/venv/bin:$PATH\nCOPY deps/ /deps/\nWORKDIR /deps\nRUN [\"uv\", \"venv\", \"--quiet\", \"--python\", \"/usr/local/bin/python3\", \"/opt/venv\"]\nRUN [\"uv\", \"sync\", \"--active\", \"--frozen\", \"--no-install-project\", \"--no-default-groups\", \"--group\", \"dev\", \"--extra\", \"remote\", \"--extra\", \"optional\", \"--extra\", \"cli\", \"--extra\", \"cast-value-rs\"]\nWORKDIR /work\n",
+    "key": "4efadddbd102407e",
+    "tag": "blamingo-env/zarr-developers__zarr-python:4efadddbd102407e"
+   },
+   "same_key": true,
+   "stored": {
+    "base_image": "python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b",
+    "build_record": {
+     "state": "NotKept"
+    },
+    "image_id": "sha256:2c09d85798ac039e2d79a5f26437820e8afd27029cbd3990df09789b292a69f2",
+    "key": "4efadddbd102407e",
+    "tag": "blamingo-env/zarr-developers__zarr-python:4efadddbd102407e"
+   }
+  },
+  "merged_at": "2026-09-04T16:02:19Z",
+  "merged_commit": "a50d791c5a02319a451db024552d15e67732dbd1",
+  "pr_number": 4316,
+  "repo": "zarr-developers/zarr-python",
+  "split": "HeldOut",
+  "statements_seen": {
+   "56c33f204c36c0296d5e8afcfaff184172f3cebbdda4483e2c27d9e74ccbe80c": "bug(indexing): oindex with mixed numpy array and integer indexing fails\n\nthis looks good, i'm going to approve + merge. there's a remaining bugged case that I will fix in a follow-up PR:\r\n\r\n```python\r\nimport numpy as np, zarr\r\nfrom zarr.storage import MemoryStore\r\nfrom zarr.codecs import ShardingCodec, BytesCodec\r\n\r\na = zarr.create_array(\r\n    MemoryStore(), shape=(4, 4, 4), chunks=(2, 4, 4), dtype=\"int32\",\r\n    serializer=ShardingCodec(chunk_shape=(2, 2, 2), codecs=(BytesCodec(),)),\r\n    compressors=None, fill_value=0,\r\n)\r\na[:] = np.arange(64, dtype=\"int32\").reshape(4, 4, 4)\r\na.oindex[np.array([3, 1, 2]), 1, np.array([0, 2])] = np.arange(6, dtype=\"int32\").reshape(3, 2)\r\n# ValueError: shape mismatch: value array of shape (1,2) could not be broadcast to indexing result of shape (1,)\r\n```\r\n\r\n_Originally posted by @d-v-b in https://github.com/zarr-developers/zarr-python/issues/4284#issuecomment-5537831542_"
+  },
+  "status": {
+   "state": "Validated"
+  },
+  "task_id": "zarr-developers__zarr-python-4316",
+  "ticket": {
+   "kind": "PullRequestWithInterface",
+   "sha256": "16585e5ea985642206c43bb53d7ce29b94b75a6d2b7256ca8e80a4db632b5971",
+   "state": "Complete",
+   "text": "fix(sharding): flatten any multi-dim value for coordinate selections in partial writes\n\n## Summary\r\n\r\nFix a dumb singleton dimension bug that breaks oindex with mixed np.array / integer components with the sharding codec.\r\n\r\nCloses #4315 \r\n\r\nClaude wrote this, see the original PR here: https://github.com/d-v-b/zarr-python/pull/320\n\n## The issue this pull request closes (#4315): bug(indexing): oindex with mixed numpy array and integer indexing fails\n\nthis looks good, i'm going to approve + merge. there's a remaining bugged case that I will fix in a follow-up PR:\r\n\r\n```python\r\nimport numpy as np, zarr\r\nfrom zarr.storage import MemoryStore\r\nfrom zarr.codecs import ShardingCodec, BytesCodec\r\n\r\na = zarr.create_array(\r\n    MemoryStore(), shape=(4, 4, 4), chunks=(2, 4, 4), dtype=\"int32\",\r\n    serializer=ShardingCodec(chunk_shape=(2, 2, 2), codecs=(BytesCodec(),)),\r\n    compressors=None, fill_value=0,\r\n)\r\na[:] = np.arange(64, dtype=\"int32\").reshape(4, 4, 4)\r\na.oindex[np.array([3, 1, 2]), 1, np.array([0, 2])] = np.arange(6, dtype=\"int32\").reshape(3, 2)\r\n# ValueError: shape mismatch: value array of shape (1,2) could not be broadcast to indexing result of shape (1,)\r\n```\r\n\r\n_Originally posted by @d-v-b in https://github.com/zarr-developers/zarr-python/issues/4284#issuecomment-5537831542_\n\nThis change is pull request #4316."
+  },
+  "url": "https://github.com/zarr-developers/zarr-python/pull/4316"
+ }
+]

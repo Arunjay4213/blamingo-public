@@ -1,0 +1,20 @@
+13680:
+    they did not appear in the generated API documentation. A changelog entry
+    has been added in `doc/changes/dev/12379.other.rst`.
+13911:
+    Also fixes a bug where we read `gantry_angle` as a float when it's an int in the acq file, and changed some write orders to match the order in which things are written as well. I don't think these need a changelog entry,
+14036:
+    1. Move from `mypy` to `ty`, including as pre-commit as `ty` is fast enough :rocket:
+    8. Switch to `prek` in CIs instead of `pre-commit` (pre-commit fails because our pre-commit env is too large now)
+    - Could switch contrib guide from `pre-commit` to `prek` if we wanted
+14100:
+    - Ruff check and format check passed
+14163:
+    - ruff check and format
+14164:
+    - ruff check and format
+14181:
+    No changelog entry needed I think since it's so minor. Changes drafted with Claude Opus 5 and reviewed/iterated by me.
+14211:
+    - Ruff check passed.
+8 of 44 Validated statements name a gated rule

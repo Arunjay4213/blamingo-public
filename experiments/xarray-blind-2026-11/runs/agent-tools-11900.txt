@@ -1,0 +1,35 @@
+start 2026-11-19T07:34:48Z; load 2.74 3.07 5.03
+workspace: /var/tmp/xarray226-tools-pydata__xarray-11900
+sealed
+image blamingo-env/pydata__xarray:d4bdc7b48c368c50: Ready in 96.3s, 2364 MB; 4 Blamingo images; docker disk use: Images 12.44GB, Containers 12.29kB, Local Volumes 0B, Build Cache 2.364GB
+image blamingo-lint/pydata__xarray:28519e6e3145b3fe: Ready in 2.4s, 2397 MB; 5 Blamingo images; docker disk use: Images 12.48GB, Containers 12.29kB, Local Volumes 0B, Build Cache 2.397GB
+shell: /var/tmp/xarray226-tools-pydata__xarray-11900.tools/bash
+run a line in the container: /var/tmp/xarray226-tools-pydata__xarray-11900.tools/bash --line '<line>'
+[ruff --version] -> ruff 0.17.3 
+[python -m ruff --version] -> ruff 0.17.3 
+[/opt/venv/bin/python -m ruff --version] -> ruff 0.17.3 
+[ruff check --no-fix xarray/core/dataarray.py] -> All checks passed! 
+[ruff format --check xarray/core/dataarray.py] -> 1 file already formatted 
+[mypy --version] -> mypy 2.4.1 (compiled: yes) 
+[python -m mypy --version] -> mypy 2.4.1 (compiled: yes) 
+[/opt/venv/bin/python -m mypy --version] -> mypy 2.4.1 (compiled: yes) 
+[black --version] -> bash: line 1: black: command not found 
+[python -m black --version] -> /opt/venv/bin/python: No module named black 
+[/opt/venv/bin/python -m black --version] -> /opt/venv/bin/python: No module named black 
+[pre-commit --version] -> pre-commit 4.7.0 
+[pre-commit run --all-files] -> An error has occurred: FatalError: git failed. Is it installed, and are you in a Git repository directory? Check the log at /tmp/.cache/pre-commit/pre-commit.log 
+[pixi --version] -> bash: line 1: pixi: command not found 
+[pixi exec pre-commit run --all-files] -> bash: line 1: pixi: command not found 
+[pixi run -e test-py314-with-typing -- python -m mypy] -> bash: line 1: pixi: command not found 
+[uv run mypy --version] -> mypy 2.4.1 (compiled: yes) 
+[ruff check --force-exclude --no-fix --show-fixes xarray/core/dataarray.py xarray/core/dataset.py] -> All checks passed! 
+[ruff format --force-exclude --check xarray/core/dataarray.py xarray/core/dataset.py] -> 2 files already formatted 
+[python -m ruff --version] -> ruff 0.17.3 
+[uv run ruff --version] -> ruff 0.17.3 
+end 2026-11-19T07:36:38Z; load 2.83 2.95 4.77
+Untagged: blamingo-env/pydata__xarray:d4bdc7b48c368c50
+Deleted: sha256:97b783f7f42ea6dd6a5d620ee4a99e02689d9e59de2e4969739ec884f4fceafb
+Untagged: blamingo-lint/pydata__xarray:28519e6e3145b3fe
+Deleted: sha256:38aa777ba6d67303a5920742516610ecaec84b3937490f3d28fc40f660307dcb
+removed images: blamingo-env/pydata__xarray:d4bdc7b48c368c50
+blamingo-lint/pydata__xarray:28519e6e3145b3fe

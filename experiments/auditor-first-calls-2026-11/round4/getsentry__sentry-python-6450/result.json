@@ -1,0 +1,236 @@
+{
+  "task_id": "getsentry__sentry-python-6450",
+  "ticket_source": "Issue",
+  "ticket_chars": 1154,
+  "auditable": "Yes",
+  "prepare": {
+    "state": "Done",
+    "detail": "",
+    "outside_documents": [],
+    "alternatives": [],
+    "files": [
+      "sentry_sdk/tracing_utils.py",
+      "sentry_sdk/utils.py"
+    ],
+    "files_not_in_the_repo": []
+  },
+  "notes": {
+    "writer_chars": 124901,
+    "reading_chars": 55755,
+    "files_left_out_for_size": [
+      "sentry_sdk/utils.py"
+    ]
+  },
+  "requirements": {
+    "state": "Done",
+    "detail": "",
+    "listed": [
+      {
+        "sentence": "BUG: Baggage.from_incoming_header silently drops sentry items when baggage values contain '=' characters",
+        "kind": "Requirement",
+        "name": "R1"
+      },
+      {
+        "sentence": "For example, the header `sentry-release=v1.0==1,sentry-trace_id=abc123` produces `{'trace_id': 'abc123'}` instead of `{'release': 'v1.0==1', 'trace_id': 'abc123'}`.",
+        "kind": "Example"
+      }
+    ]
+  },
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": 11
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": 11
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": 11
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": "",
+    "points": 11
+  },
+  "assumptions_given_no_test": [
+    {
+      "topic": "Baggage properties (';...') in values",
+      "choice": "Unchanged: keep everything after the first '=', including any ';property' suffix, as the value."
+    },
+    {
+      "topic": "Duplicate sentry keys in one header",
+      "choice": "Unchanged: the last occurrence wins."
+    },
+    {
+      "topic": "Effect on mutability",
+      "choice": "A sentry item that contains '=' in its value counts as sentry baggage, so the resulting Baggage is frozen (mutable=False) like any other sentry item."
+    },
+    {
+      "topic": "Empty value such as 'sentry-release='",
+      "choice": "Accept it and store an empty string for the key."
+    },
+    {
+      "topic": "Item consisting only of '=' or starting with '='",
+      "choice": "Treat it as a third-party item with an empty key, as now, and never raise an error."
+    },
+    {
+      "topic": "Percent-encoded '=' (%3D) in values",
+      "choice": "Keep the existing unquoting, so '%3D' decodes to '='. Literal and encoded '=' give the same value."
+    },
+    {
+      "topic": "Re-serializing values that contain '='",
+      "choice": "Keep the existing serialize behaviour: '=' is percent-encoded as %3D in the outgoing header (e.g. 'sentry-release=v1.0%3D%3D1')."
+    },
+    {
+      "topic": "Sentry keys containing extra hyphens (e.g. 'sentry-a-b')",
+      "choice": "Out of scope: keep the existing key extraction unchanged."
+    },
+    {
+      "topic": "Third-party items whose values contain '='",
+      "choice": "Keep them verbatim in third_party_items instead of dropping them, as already happens for other third-party items."
+    },
+    {
+      "topic": "Where to split a sentry baggage item",
+      "choice": "Split only on the first '='. The key is everything before it, and the value is everything after it with any further '=' kept (e.g. 'v1.0==1')."
+    },
+    {
+      "topic": "Whitespace around '=' or within the item",
+      "choice": "Unchanged: only strip the whole item, and do not trim key or value separately."
+    }
+  ],
+  "stand_in": {
+    "state": "Done",
+    "detail": ""
+  },
+  "questions": [
+    {
+      "kind": "Example",
+      "topic": "The ticket gives this only as an example: For example, the header `sentry-release=v1.0==1,sentry-trace_id=abc123` produces `{'trace_id': 'abc123'}` instead of `{'release': 'v1.0==1', 'trace_id': 'abc123'}`.",
+      "choices": [
+        "The software must give exactly this form",
+        "Any form that says the same is acceptable"
+      ],
+      "asked": "NobodySettledIt"
+    }
+  ],
+  "tests": {
+    "answers": 1,
+    "attempts": [
+      {
+        "attempt": "first",
+        "state": "Done",
+        "detail": "",
+        "checks": {
+          "claims": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "checks_something": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "steady": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names_from_the_top_of_the_workspace": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names": {
+            "root": ".",
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "files_without_a_guard": [],
+          "held": true,
+          "tests_that_name_no_sentence": []
+        }
+      }
+    ],
+    "files": {
+      "tests/test_baggage_values_with_equals.py": "from sentry_sdk.tracing_utils import Baggage\n\n\ndef test_sentry_items_without_equals_in_values_are_parsed():\n    \"\"\"A baggage header whose sentry values contain no '=' yields all its sentry items.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    baggage = Baggage.from_incoming_header(\n        \"sentry-release=v1.0,sentry-trace_id=abc123\"\n    )\n    assert baggage.sentry_items == {\"release\": \"v1.0\", \"trace_id\": \"abc123\"}\n\n\ndef test_ticket_example_keeps_release_with_equals_in_value():\n    \"\"\"The ticket's header keeps the release item whose value contains '=' next to the trace id.\n\n    Checks the answer on: R1\n    \"\"\"\n    baggage = Baggage.from_incoming_header(\n        \"sentry-release=v1.0==1,sentry-trace_id=abc123\"\n    )\n    assert baggage.sentry_items == {\"release\": \"v1.0==1\", \"trace_id\": \"abc123\"}\n\n\ndef test_base64_padded_sentry_value_is_kept_whole():\n    \"\"\"A sentry item whose value ends in base64 '==' padding is kept with its full value.\n\n    Checks the answer on: R1\n    \"\"\"\n    baggage = Baggage.from_incoming_header(\"sentry-release=YWJjZA==\")\n    assert baggage.sentry_items == {\"release\": \"YWJjZA==\"}\n\n\ndef test_item_with_equals_does_not_affect_later_sentry_items():\n    \"\"\"Sentry items with and without '=' in their values are all kept, in any position.\n\n    Checks the answer on: R1\n    \"\"\"\n    baggage = Baggage.from_incoming_header(\n        \"sentry-trace_id=abc123,sentry-transaction=a=b=c,sentry-environment=prod\"\n    )\n    assert baggage.sentry_items == {\n        \"trace_id\": \"abc123\",\n        \"transaction\": \"a=b=c\",\n        \"environment\": \"prod\",\n    }\n"
+    },
+    "tests": [
+      {
+        "test": "tests/test_baggage_values_with_equals.py::test_sentry_items_without_equals_in_values_are_parsed",
+        "behaviour": "A baggage header whose sentry values contain no '=' yields all its sentry items.",
+        "topic": "R1",
+        "role": "Guard",
+        "basis": "Stated",
+        "base": "Passed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/test_baggage_values_with_equals.py::test_ticket_example_keeps_release_with_equals_in_value",
+        "behaviour": "The ticket's header keeps the release item whose value contains '=' next to the trace id.",
+        "topic": "R1",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/test_baggage_values_with_equals.py::test_base64_padded_sentry_value_is_kept_whole",
+        "behaviour": "A sentry item whose value ends in base64 '==' padding is kept with its full value.",
+        "topic": "R1",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/test_baggage_values_with_equals.py::test_item_with_equals_does_not_affect_later_sentry_items",
+        "behaviour": "Sentry items with and without '=' in their values are all kept, in any position.",
+        "topic": "R1",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      }
+    ]
+  },
+  "seal": "Sealed",
+  "runs": {
+    "base": {
+      "state": "Completed",
+      "detail": "----------- generated xml file: /blamingo-out/junit.xml ------------------\n============================= slowest 5 durations ==============================\n0.00s setup    tests/test_baggage_values_with_equals.py::test_sentry_items_without_equals_in_values_are_parsed\n0.00s call     tests/test_baggage_values_with_equals.py::test_ticket_example_keeps_release_with_equals_in_value\n0.00s call     tests/test_baggage_values_with_equals.py::test_item_with_equals_does_not_affect_later_sentry_items\n0.00s call     tests/test_baggage_values_with_equals.py::test_base64_padded_sentry_value_is_kept_whole\n0.00s setup    tests/test_baggage_values_with_equals.py::test_base64_padded_sentry_value_is_kept_whole\n=========================== short test summary info ============================\nFAILED tests/test_baggage_values_with_equals.py::test_ticket_example_keeps_release_with_equals_in_value - AssertionError: assert {'trace_id': 'abc123'} == {'release': 'v1.0==1', 'trace_id': 'abc123'}\n  \n  Common items:\n  {'trace_id': 'abc123'}\n  Right contains 1 more item:\n  {'release': 'v1.0==1'}\n  \n  Full diff:\n    {\n  -     'release': 'v1.0==1',\n        'trace_id': 'abc123',\n    }\nFAILED tests/test_baggage_values_with_equals.py::test_base64_padded_sentry_value_is_kept_whole - AssertionError: assert {} == {'release': 'YWJjZA=='}\n  \n  Right contains 1 more item:\n  {'release': 'YWJjZA=='}\n  \n  Full diff:\n  + {}\n  - {\n  -     'release': 'YWJjZA==',\n  - }\nFAILED tests/test_baggage_values_with_equals.py::test_item_with_equals_does_not_affect_later_sentry_items - AssertionError: assert {'trace_id': 'abc123', 'environment': 'prod'} == {'trace_id': 'abc123', 'transaction': 'a=b=c', 'environment': 'prod'}\n  \n  Common items:\n  {'environment': 'prod', 'trace_id': 'abc123'}\n  Right contains 1 more item:\n  {'transaction': 'a=b=c'}\n  \n  Full diff:\n    {\n        'environment': 'prod',\n        'trace_id': 'abc123',\n  -     'transaction': 'a=b=c',\n    }\nERROR tests/test_baggage_values_with_equals.py::test_ticket_example_keeps_release_with_equals_in_value - ValueError: too many values to unpack (expected 2, got 4)\nERROR tests/test_baggage_values_with_equals.py::test_base64_padded_sentry_value_is_kept_whole - ValueError: too many values to unpack (expected 2, got 4)\nERROR tests/test_baggage_values_with_equals.py::test_item_with_equals_does_not_affect_later_sentry_items - ValueError: too many values to unpack (expected 2, got 4)\n==================== 3 failed, 1 passed, 3 errors in 0.50s =====================\n"
+    },
+    "gold": {
+      "state": "Completed",
+      "detail": "============================= test session starts ==============================\nplatform linux -- Python 3.14.10, pytest-9.0.3, pluggy-1.6.0 -- /opt/venv/bin/python\nrootdir: /work\nconfigfile: pyproject.toml\nplugins: forked-1.6.0, cov-7.1.0, localserver-0.10.0, asyncio-1.4.0, anyio-4.13.0, timeout-2.4.0\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function\ncollecting ... collected 4 items\n\ntests/test_baggage_values_with_equals.py::test_sentry_items_without_equals_in_values_are_parsed PASSED\ntests/test_baggage_values_with_equals.py::test_ticket_example_keeps_release_with_equals_in_value PASSED\ntests/test_baggage_values_with_equals.py::test_base64_padded_sentry_value_is_kept_whole PASSED\ntests/test_baggage_values_with_equals.py::test_item_with_equals_does_not_affect_later_sentry_items PASSED\n\n----------------- generated xml file: /blamingo-out/junit.xml ------------------\n============================= slowest 5 durations ==============================\n0.00s setup    tests/test_baggage_values_with_equals.py::test_sentry_items_without_equals_in_values_are_parsed\n0.00s setup    tests/test_baggage_values_with_equals.py::test_ticket_example_keeps_release_with_equals_in_value\n0.00s setup    tests/test_baggage_values_with_equals.py::test_base64_padded_sentry_value_is_kept_whole\n0.00s setup    tests/test_baggage_values_with_equals.py::test_item_with_equals_does_not_affect_later_sentry_items\n0.00s call     tests/test_baggage_values_with_equals.py::test_sentry_items_without_equals_in_values_are_parsed\n============================== 4 passed in 0.09s ===============================\n"
+    }
+  },
+  "edits": {
+    "state": "Ran",
+    "verdict": "Passed",
+    "not_edited": [],
+    "left_out": [],
+    "edits": [
+      {
+        "path": "sentry_sdk/tracing_utils.py",
+        "scope_kind": "Function",
+        "scope": "Baggage.from_incoming_header",
+        "first_line": 722,
+        "last_line": 722,
+        "kind": "Removed",
+        "state": "Noticed"
+      }
+    ]
+  },
+  "usd": 0.760816
+}

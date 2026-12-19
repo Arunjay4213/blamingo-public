@@ -1,0 +1,57 @@
+diff -ruN tox-dev__tox-4345/base/docs/changelog/4340.bugfix.rst tox-dev__tox-4345/attempts/attempt-1/docs/changelog/4340.bugfix.rst
+--- tox-dev__tox-4345/base/docs/changelog/4340.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ tox-dev__tox-4345/attempts/attempt-1/docs/changelog/4340.bugfix.rst	2026-11-24 19:13:39.453916856 +0000
+@@ -0,0 +1,3 @@
++tox now rejects a ``virtualenv_spec`` bootstrap cache directory whose parent resolves outside ``work_dir``, such as a
++pre-existing symlink or Windows junction at ``.virtualenv-bootstrap``, before reading the cached interpreter or creating
++the lock and environment.
+diff -ruN tox-dev__tox-4345/base/src/tox/tox_env/python/virtual_env/subprocess_adapter.py tox-dev__tox-4345/attempts/attempt-1/src/tox/tox_env/python/virtual_env/subprocess_adapter.py
+--- tox-dev__tox-4345/base/src/tox/tox_env/python/virtual_env/subprocess_adapter.py	2026-11-24 19:13:38.684767344 +0000
++++ tox-dev__tox-4345/attempts/attempt-1/src/tox/tox_env/python/virtual_env/subprocess_adapter.py	2026-11-24 19:13:39.454546254 +0000
+@@ -216,6 +216,10 @@
+     """Create or reuse a cached bootstrap venv with the specified virtualenv version."""
+     _version_specifier(virtualenv_spec)
+     base = _bootstrap_path(work_dir, virtualenv_spec)
++    if not base.parent.resolve().is_relative_to(work_dir.resolve()):
++        # A pre-existing symlink or Windows junction must not redirect the cache outside work_dir.
++        msg = "bootstrap cache directory must stay within work directory"
++        raise Fail(msg)
+     python = _bootstrap_python(base)
+     if _has_correct_virtualenv(python, virtualenv_spec):
+         return python
+diff -ruN tox-dev__tox-4345/base/tests/tox_env/python/virtual_env/test_subprocess_adapter.py tox-dev__tox-4345/attempts/attempt-1/tests/tox_env/python/virtual_env/test_subprocess_adapter.py
+--- tox-dev__tox-4345/base/tests/tox_env/python/virtual_env/test_subprocess_adapter.py	2026-11-24 19:13:38.691898352 +0000
++++ tox-dev__tox-4345/attempts/attempt-1/tests/tox_env/python/virtual_env/test_subprocess_adapter.py	2026-11-24 19:13:39.454546254 +0000
+@@ -333,6 +333,32 @@
+     assert not (victim / "pyvenv.cfg").exists()
+ 
+ 
++def test_ensure_bootstrap_rejects_parent_outside_work_dir(tmp_path: Path, victim: Path, mocker: MockerFixture) -> None:
++    work_dir: Final[Path] = tmp_path / "work"
++    work_dir.mkdir()
++    _symlink_or_skip(work_dir / ".virtualenv-bootstrap", victim)
++    has_correct = mocker.patch("tox.tox_env.python.virtual_env.subprocess_adapter._has_correct_virtualenv")
++    venv_create = mocker.patch("tox.tox_env.python.virtual_env.subprocess_adapter.venv.create")
++
++    with pytest.raises(Fail, match="bootstrap cache directory must stay within work directory"):
++        ensure_bootstrap(work_dir, "virtualenv<20.22.0")
++
++    has_correct.assert_not_called()
++    venv_create.assert_not_called()
++    assert sorted(p.name for p in victim.iterdir()) == ["keep"]
++
++
++def test_ensure_bootstrap_allows_parent_link_inside_work_dir(tmp_path: Path, mocker: MockerFixture) -> None:
++    inside: Final[Path] = tmp_path / "inside"
++    inside.mkdir()
++    _symlink_or_skip(tmp_path / ".virtualenv-bootstrap", inside)
++    mocker.patch("tox.tox_env.python.virtual_env.subprocess_adapter._has_correct_virtualenv", return_value=True)
++
++    result = ensure_bootstrap(tmp_path, "virtualenv<20.22.0")
++
++    assert result.parent.parent.parent == tmp_path / ".virtualenv-bootstrap"
++
++
+ @pytest.fixture
+ def victim(tmp_path: Path) -> Path:
+     path: Final[Path] = tmp_path / "victim"

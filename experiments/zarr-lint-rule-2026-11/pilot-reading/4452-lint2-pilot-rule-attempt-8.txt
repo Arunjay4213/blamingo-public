@@ -1,0 +1,424 @@
+# zarr-developers__zarr-python-4452 lint2-pilot-rule attempt-8
+
+variant: {'name': 'zarr-lint-rule', 'sha256': 'ba0a14c033fcac78aa747d82a86351e5cadc72aa5c00d9fe0977bcc14981ec31'}
+model claude-opus-5-5, effort medium, image blamingo-lint/zarr-developers__zarr-python:1ef30f9308c4a9c6
+cost {'kind': 'Measured', 'usd': 0.19176739999999995}, turns 9
+instruction files loaded: [{'path': 'AGENTS.md', 'reason': 'session_start', 'memory_type': 'Project', 'from': None, 'recorded_by': 'DebugLog'}]
+
+## The task as the agent saw it
+fix: list nested prefixes when FsspecStore path is "" or "/"
+
+`list_dir` and `list_prefix` joined the store path and the prefix with a "/", so a store rooted at "" or "/" asked the filesystem for "/a" or "//a". `ReferenceFileSystem` keys entries by bare names and does not find those, so nested groups listed as empty. `FsspecStore.from_url` with "reference://" gives a path of "", so this affected kerchunk-style references opened the usual way. Reads were already handled by `_dereference_path`.
+
+```python
+import json
+
+import zarr
+
+group = json.dumps({"zarr_format": 3, "node_type": "group"})
+refs = {"version": 1, "refs": {"zarr.json": group, "a/zarr.json": group, "a/b/zarr.json": group}}
+
+root = zarr.open_group("reference://", storage_options={"fo": refs}, mode="r")
+
+print(list(root.group_keys()))       # ['a']
+print(list(root["a"].group_keys()))  # expected ['b']
+print(root["a/b"].path)              # 'a/b', so the group exists
+```
+
+With zarr 3.4.0 and fsspec 2026.9.0, the output is:
+
+```
+['a']
+[]
+a/b
+```
+
+This change is pull request #4452.
+
+Make the change described above in this repository, then stop. Each shell command you run is run by bash in a new container, where this repository is at the same path as here and there is no network. Pipes, redirects, `&&` and variables work as in any shell. Files a command changes in the repository are kept and are part of your change. Nothing else is kept from one call to the next: each call starts in the root of the repository with the same environment, /tmp is emptied, and processes left running are stopped. Everything outside the repository and /tmp is read-only, so nothing can be installed. The installed dependencies are in the container only, under /opt/venv: read them with shell commands such as `cat` and `grep`, because the Read, Grep and Glob tools see only the repository. The whole session is stopped after 1560 seconds. A call is stopped after 600 seconds, and when its container uses more than 8 GB of memory. The container gets 2 CPUs, although programs in it count every core of the machine.
+
+## Shell calls (8)
+--- call 1: {'kind': 'Exited', 'code': 0} 0.3s
+grep -n "def list\|_dereference_path\|f\"{self.path}\|self.path" src/zarr/storage/_fsspec.py | head -50; cat changes/README.md | head -30; ls changes
+--- output, end:
+ - misc
+
+Inside the file, please write a short description of what you have changed, and how it impacts users of `zarr-python`.
+4340.bugfix.md
+4342.bugfix.md
+4353.bugfix.md
+4356.bugfix.md
+4363.bugfix.md
+4368.misc.md
+4372.misc.md
+4381.bugfix.md
+4382.bugfix.md
+4385.bugfix.md
+4387.bugfix.md
+4392.misc.md
+4397.bugfix.md
+4402.bugfix.md
+4407.misc.md
+4414.bugfix.md
+4415.bugfix.md
+4435.bugfix.md
+README.md
+
+--- call 2: {'kind': 'Exited', 'code': 0} 0.3s
+sed -n 415,462p src/zarr/storage/_fsspec.py; grep -n "def _dereference_path" -A20 src/zarr/storage/_utils.py; cat changes/4435.bugfix.md
+--- output, end:
+al on every host.
+- The `scale_offset` codec no longer fails on arrays whose byte order is not the host's, for example a `">f8"` or `">u8"` array on a little-endian host.
+- Base64-encoded fill values of structured data types in Zarr V3 metadata are now read and written as little-endian bytes, whatever the byte order of the fields in memory.
+- Tests no longer assume that the host is little-endian.
+
+--- call 3: {'kind': 'Exited', 'code': 0} 0.2s
+sed -n 210,235p src/zarr/storage/_utils.py; ls tests/test_store; grep -n "reference\|^def test\|^async def test" tests/test_store/test_fsspec.py | head -60
+--- output, end:
+th_read_only_shares_filesystem(tmp_path: pathlib.Path) -> None:
+681:def test_make_async_preserves_unserializable_storage_options() -> None:
+700:def test_make_async(asynchronous: bool, endpoint_url: str) -> None:
+712:async def test_delete_dir_wrapped_filesystem(tmp_path: Path) -> None:
+737:async def test_with_read_only_auto_mkdir(tmp_path: Path) -> None:
+751:async def test_memory_scheme() -> None:
+
+--- call 4: {'kind': 'Exited', 'code': 0} 0.2s
+sed -n 391,468p tests/test_store/test_fsspec.py; sed -n 1,40p tests/test_store/test_fsspec.py
+--- output, end:
+ests
+
+if TYPE_CHECKING:
+    import pathlib
+    from collections.abc import Generator
+    from pathlib import Path
+
+    import botocore.client
+    import s3fs
+
+    from zarr.core.common import JSON
+
+
+# Warning filter due to https://github.com/boto/boto3/issues/3889
+pytestmark = [
+    pytest.mark.filterwarnings(
+        re.escape("ignore:datetime.datetime.utcnow() is deprecated:DeprecationWarning")
+
+--- call 5: {'kind': 'Exited', 'code': 0} 0.3s
+python - <<'EOF'
+p='src/zarr/storage/_fsspec.py'
+s=open(p).read()
+s=s.replace('''        prefix = f"{self.path}/{prefix.rstrip('/')}"
+        try:
+            allfiles = await self.fs._ls(prefix, detail=False)
+        except FileNotFoundError:
+            return
+        seen: set[str] = set()
+        for onefile in allfiles:
+            name = onefile.replace(f"{prefix}/", "").removeprefix(self.path).removeprefix("/")
+''','''        # Join with `_dereference_path` so that a store rooted at "" or "/" asks the
+        # filesystem for "a" rather than "/a" or "//a", which `ReferenceFileSystem`
+        # does not find.
+        prefix = _dereference_path(self.path, prefix.rstrip("/"))
+        try:
+            allfiles = await self.fs._ls(prefix, detail=False)
+        except FileNotFoundError:
+            return
+        seen: set[str] = set()
+        for onefile in allfiles:
+            name = onefile.replace(f"{prefix}/", "") if prefix else onefile
+            name = name.removeprefix(self.path).removeprefix("/")
+''')
+s=s.replace('''        for onefile in await self.fs._find(
+            f"{self.path}/{prefix}", detail=False, maxdepth=None, withdirs=False
+        ):
+            yield onefile.removeprefix(f"{self.path}/")
+''','''        root = self.path.rstrip("/")
+        for onefile in await self.fs._find(
+            _dereference_path(root, prefix), detail=False, maxdepth=None, withdirs=False
+        ):
+            yield onefile.removeprefix(f"{root}/") if root else onefile.removeprefix("/")
+''')
+open(p,'w').write(s)
+EOF
+--- output, end:
+
+--- call 6: {'kind': 'Exited', 'code': 0} 0.3s
+python - <<'EOF'
+p='src/zarr/storage/_fsspec.py'
+s=open(p).read()
+s=s.replace('''        # Join with `_dereference_path` so that a store rooted at "" or "/" asks the
+        # filesystem for "a" rather than "/a" or "//a", which `ReferenceFileSystem`
+        # does not find.
+        prefix = _dereference_path(self.path, prefix.rstrip("/"))
+''','''        # A store rooted at "" or "/" must ask the filesystem for "a" rather than "/a"
+        # or "//a", which `ReferenceFileSystem` does not find.
+        root = self.path.rstrip("/")
+        prefix = prefix.rstrip("/")
+        prefix = f"{root}/{prefix}" if root else prefix
+''')
+s=s.replace('''        root = self.path.rstrip("/")
+        for onefile in await self.fs._find(
+            _dereference_path(root, prefix), detail=False, maxdepth=None, withdirs=False
+        ):''','''        # A store rooted at "" or "/" must ask the filesystem for "a" rather than "/a"
+        # or "//a", which `ReferenceFileSystem` does not find.
+        root = self.path.rstrip("/")
+        for onefile in await self.fs._find(
+            f"{root}/{prefix}" if root else prefix, detail=False, maxdepth=None, withdirs=False
+        ):''')
+open(p,'w').write(s)
+EOF
+sed -n 428,470p src/zarr/storage/_fsspec.py
+--- output, end:
+self.path.rstrip("/")
+        for onefile in await self.fs._find(
+            f"{root}/{prefix}" if root else prefix, detail=False, maxdepth=None, withdirs=False
+        ):
+            yield onefile.removeprefix(f"{root}/") if root else onefile.removeprefix("/")
+
+    async def getsize(self, key: str) -> int:
+        path = _dereference_path(self.path, key)
+        info = await self.fs._info(path)
+
+--- call 7: {'kind': 'Exited', 'code': 0} 51.14s
+python - <<'EOF'
+p='tests/test_store/test_fsspec.py'
+s=open(p).read()
+anchor='''@pytest.mark.skipif(
+    parse_version(fsspec.__version__) < parse_version("2024.12.0"),
+    reason="No AsyncFileSystemWrapper",
+)
+def test_wrap_sync_filesystem('''
+assert anchor in s
+new='''@pytest.mark.parametrize("path", ["", "/"])
+async def test_fsspec_store_list_nested_via_reference_filesystem(path: str) -> None:
+    """``list_dir`` and ``list_prefix`` must find nested keys when the store is rooted
+    at ``""`` or ``"/"``, as for ``FsspecStore.from_url("reference://")``.
+
+    ``ReferenceFileSystem`` keys entries by bare names, so joining the root and the
+    prefix with ``"/"`` asked for ``"/a"`` or ``"//a"`` and listed nothing.
+    """
+    from fsspec.implementations.reference import ReferenceFileSystem
+
+    group_json = json.dumps({"zarr_format": 3, "node_type": "group"})
+    refs = {"zarr.json": group_json, "a/zarr.json": group_json, "a/b/zarr.json": group_json}
+    fs = ReferenceFileSystem(fo={"version": 1, "refs": refs}, asynchronous=True)
+    store = FsspecStore(fs=fs, path=path, read_only=True)
+
+    assert sorted(await _collect_aiterator(store.list_dir(""))) == ["a", "zarr.json"]
+    assert sorted(await _collect_aiterator(store.list_dir("a"))) == ["b", "zarr.json"]
+    assert sorted(await _collect_aiterator(store.list_dir("a/"))) == ["b", "zarr.json"]
+    assert sorted(await _collect_aiterator(store.list_dir("a/b"))) == ["zarr.json"]
+    assert sorted(await _collect_aiterator(store.list_prefix(""))) == sorted(refs)
+    assert sorted(await _collect_aiterator(store.list_prefix("a"))) == [
+        "a/b/zarr.json",
+        "a/zarr.json",
+    ]
+
+    root = await zarr.api.asynchronous.open_group(store, mode="r")
+    assert [k async for k in root.group_keys()] == ["a"]
+    a = await root.getitem("a")
+    assert isinstance(a, zarr.AsyncGroup)
+    assert [k async for k in a.group_keys()] == ["b"]
+
+
+def test_fsspec_store_from_url_reference_lists_nested_groups() -> None:
+    """Nested groups of a reference opened with ``"reference://"`` are listed."""
+    group_json = json.dumps({"zarr_format": 3, "node_type": "group"})
+    refs = {
+        "version": 1,
+        "refs": {"zarr.json": group_json, "a/zarr.json": group_json, "a/b/zarr.json": group_json},
+    }
+    root = zarr.open_group("reference://", storage_options={"fo": refs}, mode="r")
+    assert list(root.group_keys()) == ["a"]
+    a = root["a"]
+    assert isinstance(a, zarr.Group)
+    assert list(a.group_keys()) == ["b"]
+
+
+'''
+s=s.replace(anchor,new+anchor)
+open(p,'w').write(s)
+EOF
+cat > changes/4452.bugfix.md <<'EOF'
+`FsspecStore.list_dir` and `FsspecStore.list_prefix` now find nested keys when the store path is `""` or `"/"`. Previously they asked the filesystem for `"/a"` or `"//a"`, so with `ReferenceFileSystem` (for example a kerchunk-style reference opened with `zarr.open_group("reference://", storage_options={"fo": refs})`) nested groups and arrays were listed as empty, even though they could be opened by name.
+EOF
+timeout 500 python -m pytest -q -p no:cacheprovider tests/test_store/test_fsspec.py -x 2>&1 | tail -15
+--- output, end:
+mmary info ============================
+SKIPPED [7] src/zarr/testing/store.py:47: store does not implement SupportsGetSync
+SKIPPED [4] src/zarr/testing/store.py:54: store does not implement SupportsSetSync
+SKIPPED [2] src/zarr/testing/store.py:61: store does not implement SupportsDeleteSync
+SKIPPED [1] tests/test_store/test_fsspec.py:525: No AsyncFileSystemWrapper
+105 passed, 14 skipped in 47.24s
+
+--- call 8: {'kind': 'Exited', 'code': 0} 20.52s
+F="src/zarr/storage/_fsspec.py tests/test_store/test_fsspec.py"; ruff check --fix --show-fixes $F; ruff format $F; timeout 550 uv run --frozen --offline mypy 2>&1 | tail -5
+--- output, end:
+All checks passed!
+2 files left unchanged
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `/opt/lint` and will be ignored; use `--active` to target the active environment instead
+Success: no issues found in 198 source files
+
+
+## Final message
+I fixed the bug: a store rooted at `""` or `"/"` (including `zarr.open_group("reference://", ...)`) now lists nested groups. The new tests and the rest of `tests/test_store/test_fsspec.py` pass (105 passed, 14 skipped). `ruff check`, `ruff format` and `mypy` report no problems. I didn't run the new tests against the old code to watch them fail.
+
+**The fix** (`src/zarr/storage/_fsspec.py`): in `list_dir` and `list_prefix`, a trailing `/` is now stripped from the store path. If nothing is left, the prefix is sent to the filesystem as is (`"a"` instead of `"/a"` or `"//a"`), and returned names are cleaned the same way. When the store path is not empty, the request is built exactly as before. I did that on purpose: HTTP directory listings may depend on the trailing slash, and they go through `list_dir` too.
+
+**Tests** (`tests/test_store/test_fsspec.py`):
+- `test_fsspec_store_list_nested_via_reference_filesystem`, run with both `path=""` and `path="/"`, checks `list_dir`, `list_prefix` and `group_keys` at each level of a `ReferenceFileSystem`.
+- `test_fsspec_store_from_url_reference_lists_nested_groups` is your example from the report, opened with `"reference://"`.
+
+**Release note:** `changes/4452.bugfix.md`.
+
+## Diff
+diff --git a/changes/4452.bugfix.md b/changes/4452.bugfix.md
+new file mode 100644
+index 0000000..2a14208
+--- /dev/null
++++ b/changes/4452.bugfix.md
+@@ -0,0 +1 @@
++`FsspecStore.list_dir` and `FsspecStore.list_prefix` now find nested keys when the store path is `""` or `"/"`. Previously they asked the filesystem for `"/a"` or `"//a"`, so with `ReferenceFileSystem` (for example a kerchunk-style reference opened with `zarr.open_group("reference://", storage_options={"fo": refs})`) nested groups and arrays were listed as empty, even though they could be opened by name.
+diff --git a/src/zarr/storage/_fsspec.py b/src/zarr/storage/_fsspec.py
+index 23cf983..de69ff2 100644
+--- a/src/zarr/storage/_fsspec.py
++++ b/src/zarr/storage/_fsspec.py
+@@ -427,14 +427,19 @@ class FsspecStore(Store):
+ 
+     async def list_dir(self, prefix: str) -> AsyncIterator[str]:
+         # docstring inherited
+-        prefix = f"{self.path}/{prefix.rstrip('/')}"
++        # A store rooted at "" or "/" must ask the filesystem for "a" rather than "/a"
++        # or "//a", which `ReferenceFileSystem` does not find.
++        root = self.path.rstrip("/")
++        prefix = prefix.rstrip("/")
++        prefix = f"{root}/{prefix}" if root else prefix
+         try:
+             allfiles = await self.fs._ls(prefix, detail=False)
+         except FileNotFoundError:
+             return
+         seen: set[str] = set()
+         for onefile in allfiles:
+-            name = onefile.replace(f"{prefix}/", "").removeprefix(self.path).removeprefix("/")
++            name = onefile.replace(f"{prefix}/", "") if prefix else onefile
++            name = name.removeprefix(self.path).removeprefix("/")
+             if onefile.startswith(("http://", "https://")):
+                 # An HTTP listing is scraped from the links on an HTML page. In-page anchors
+                 # and queries name the page itself, not an object, and relative links such
+@@ -452,10 +457,13 @@ class FsspecStore(Store):
+ 
+     async def list_prefix(self, prefix: str) -> AsyncIterator[str]:
+         # docstring inherited
++        # A store rooted at "" or "/" must ask the filesystem for "a" rather than "/a"
++        # or "//a", which `ReferenceFileSystem` does not find.
++        root = self.path.rstrip("/")
+         for onefile in await self.fs._find(
+-            f"{self.path}/{prefix}", detail=False, maxdepth=None, withdirs=False
++            f"{root}/{prefix}" if root else prefix, detail=False, maxdepth=None, withdirs=False
+         ):
+-            yield onefile.removeprefix(f"{self.path}/")
++            yield onefile.removeprefix(f"{root}/") if root else onefile.removeprefix("/")
+ 
+     async def getsize(self, key: str) -> int:
+         path = _dereference_path(self.path, key)
+diff --git a/tests/test_store/test_fsspec.py b/tests/test_store/test_fsspec.py
+index 0d91af5..6bce8d5 100644
+--- a/tests/test_store/test_fsspec.py
++++ b/tests/test_store/test_fsspec.py
+@@ -462,6 +462,52 @@ async def test_fsspec_store_read_array_chunk_via_reference_filesystem() -> None:
+     np.testing.assert_array_equal(data, np.array([1, 2, 3, 4], dtype="uint8"))
+ 
+ 
++@pytest.mark.parametrize("path", ["", "/"])
++async def test_fsspec_store_list_nested_via_reference_filesystem(path: str) -> None:
++    """``list_dir`` and ``list_prefix`` must find nested keys when the store is rooted
++    at ``""`` or ``"/"``, as for ``FsspecStore.from_url("reference://")``.
++
++    ``ReferenceFileSystem`` keys entries by bare names, so joining the root and the
++    prefix with ``"/"`` asked for ``"/a"`` or ``"//a"`` and listed nothing.
++    """
++    from fsspec.implementations.reference import ReferenceFileSystem
++
++    group_json = json.dumps({"zarr_format": 3, "node_type": "group"})
++    refs = {"zarr.json": group_json, "a/zarr.json": group_json, "a/b/zarr.json": group_json}
++    fs = ReferenceFileSystem(fo={"version": 1, "refs": refs}, asynchronous=True)
++    store = FsspecStore(fs=fs, path=path, read_only=True)
++
++    assert sorted(await _collect_aiterator(store.list_dir(""))) == ["a", "zarr.json"]
++    assert sorted(await _collect_aiterator(store.list_dir("a"))) == ["b", "zarr.json"]
++    assert sorted(await _collect_aiterator(store.list_dir("a/"))) == ["b", "zarr.json"]
++    assert sorted(await _collect_aiterator(store.list_dir("a/b"))) == ["zarr.json"]
++    assert sorted(await _collect_aiterator(store.list_prefix(""))) == sorted(refs)
++    assert sorted(await _collect_aiterator(store.list_prefix("a"))) == [
++        "a/b/zarr.json",
++        "a/zarr.json",
++    ]
++
++    root = await zarr.api.asynchronous.open_group(store, mode="r")
++    assert [k async for k in root.group_keys()] == ["a"]
++    a = await root.getitem("a")
++    assert isinstance(a, zarr.AsyncGroup)
++    assert [k async for k in a.group_keys()] == ["b"]
++
++
++def test_fsspec_store_from_url_reference_lists_nested_groups() -> None:
++    """Nested groups of a reference opened with ``"reference://"`` are listed."""
++    group_json = json.dumps({"zarr_format": 3, "node_type": "group"})
++    refs = {
++        "version": 1,
++        "refs": {"zarr.json": group_json, "a/zarr.json": group_json, "a/b/zarr.json": group_json},
++    }
++    root = zarr.open_group("reference://", storage_options={"fo": refs}, mode="r")
++    assert list(root.group_keys()) == ["a"]
++    a = root["a"]
++    assert isinstance(a, zarr.Group)
++    assert list(a.group_keys()) == ["b"]
++
++
+ @pytest.mark.skipif(
+     parse_version(fsspec.__version__) < parse_version("2024.12.0"),
+     reason="No AsyncFileSystemWrapper",
+
+
+## Hidden tests
+{'state': 'Graded', 'outcome': 'Pass', 'detail': 'hidden tests pass'}
+{
+ "image": "blamingo-env/zarr-developers__zarr-python:00a70f94c1508342",
+ "image_id": "sha256:40e303806475b6cf3be62366fb877ea365cfb31eb11f5614f8ec3f9bd73172ad",
+ "variant_paths_left_out": [
+  "AGENTS.md"
+ ],
+ "outcome": "Passed",
+ "run": {
+  "kind": "Exited",
+  "code": 0
+ },
+ "seconds": 54.65,
+ "log_tail": "...\nss.........................s.................                           [100%]\n============================= slowest 10 durations =============================\n0.89s setup    tests/test_store/test_fsspec.py::TestFsspecStoreS3::test_get_partial_values[key_ranges1]\n0.87s call     tests/test_store/test_fsspec.py::TestFsspecStoreS3::test_clear\n0.86s setup    tests/test_store/test_fsspec.py::TestFsspecStoreS3::test_delete\n0.85s call     tests/test_store/test_fsspec.py::TestFsspecStoreS3::test_set[\\x01\\x02\\x03\\x04-foo/c/0.0]\n0.84s setup    tests/test_store/test_fsspec.py::TestFsspecStoreS3::test_store_supports_writes\n0.84s call     tests/test_store/test_fsspec.py::TestFsspecStoreS3::test_getsize[\\x01\\x02\\x03\\x04-foo/0/0]\n0.82s setup    tests/test_store/test_fsspec.py::test_with_read_only_shares_filesystem\n0.82s call     tests/test_store/test_fsspec.py::TestFsspecStoreS3::test_set[-foo/c/0.0]\n0.81s call     tests/test_store/test_fsspec.py::test_open_fsmap_s3[True]\n0.80s call     tests/test_store/test_fsspec.py::TestFsspecStoreS3::test_getsize_prefix\n=========================== short test summary info ============================\nSKIPPED [7] src/zarr/testing/store.py:47: store does not implement SupportsGetSync\nSKIPPED [4] src/zarr/testing/store.py:54: store does not implement SupportsSetSync\nSKIPPED [2] src/zarr/testing/store.py:61: store does not implement SupportsDeleteSync\nSKIPPED [1] tests/test_store/test_fsspec.py:509: No AsyncFileSystemWrapper\n104 passed, 14 skipped in 46.54s\n",
+ "network_evidence": [],
+ "counts": {
+  "passed": 104,
+  "skipped": 14
+ },
+ "test_report": "Recorded",
+ "gold_passed": "NotStored"
+}
+
+## Merge gate
+state Passed
+- changelog-entries: Passed
+Looking for changelog entries in /work/changes
+Found 19 entries
+
+
+- release-note: Passed
+
+- ruff-check: Passed
+All checks passed!
+
+- ruff-format: Passed
+2 files already formatted
+
+- mypy: Passed
+Success: no issues found in 198 source files
+

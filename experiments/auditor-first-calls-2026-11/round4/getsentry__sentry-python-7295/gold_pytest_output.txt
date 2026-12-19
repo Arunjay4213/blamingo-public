@@ -1,0 +1,67 @@
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+________ test_tool_span_with_send_default_pii_records_input_and_output _________
+tests/tracing/test_span_decorator_data_collection.py:40: in test_tool_span_with_send_default_pii_records_input_and_output
+    span = _span_with_op(events, OP.GEN_AI_EXECUTE_TOOL)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/tracing/test_span_decorator_data_collection.py:11: in _span_with_op
+    assert len(spans) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])
+__ test_chat_span_keeps_operation_name_when_gen_ai_inputs_collection_disabled __
+tests/tracing/test_span_decorator_data_collection.py:64: in test_chat_span_keeps_operation_name_when_gen_ai_inputs_collection_disabled
+    span = _span_with_op(events, OP.GEN_AI_CHAT)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/tracing/test_span_decorator_data_collection.py:11: in _span_with_op
+    assert len(spans) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])
+_ test_chat_span_omits_prompt_messages_when_gen_ai_inputs_collection_disabled __
+tests/tracing/test_span_decorator_data_collection.py:85: in test_chat_span_omits_prompt_messages_when_gen_ai_inputs_collection_disabled
+    span = _span_with_op(events, OP.GEN_AI_CHAT)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/tracing/test_span_decorator_data_collection.py:11: in _span_with_op
+    assert len(spans) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])
+__ test_agent_span_omits_system_prompt_when_gen_ai_inputs_collection_disabled __
+tests/tracing/test_span_decorator_data_collection.py:108: in test_agent_span_omits_system_prompt_when_gen_ai_inputs_collection_disabled
+    span = _span_with_op(events, OP.GEN_AI_INVOKE_AGENT)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/tracing/test_span_decorator_data_collection.py:11: in _span_with_op
+    assert len(spans) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])
+______ test_tool_span_records_input_when_gen_ai_inputs_collection_enabled ______
+tests/tracing/test_span_decorator_data_collection.py:131: in test_tool_span_records_input_when_gen_ai_inputs_collection_enabled
+    span = _span_with_op(events, OP.GEN_AI_EXECUTE_TOOL)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/tracing/test_span_decorator_data_collection.py:11: in _span_with_op
+    assert len(spans) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])
+_____ test_tool_span_records_output_when_gen_ai_outputs_collection_enabled _____
+tests/tracing/test_span_decorator_data_collection.py:154: in test_tool_span_records_output_when_gen_ai_outputs_collection_enabled
+    span = _span_with_op(events, OP.GEN_AI_EXECUTE_TOOL)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/tracing/test_span_decorator_data_collection.py:11: in _span_with_op
+    assert len(spans) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])
+_ test_async_tool_span_records_input_and_output_when_gen_ai_collection_enabled _
+tests/tracing/test_span_decorator_data_collection.py:177: in test_async_tool_span_records_input_and_output_when_gen_ai_collection_enabled
+    span = _span_with_op(events, OP.GEN_AI_EXECUTE_TOOL)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/tracing/test_span_decorator_data_collection.py:11: in _span_with_op
+    assert len(spans) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])
+=========================== short test summary info ============================
+FAILED tests/tracing/test_span_decorator_data_collection.py::test_tool_span_with_send_default_pii_records_input_and_output
+FAILED tests/tracing/test_span_decorator_data_collection.py::test_chat_span_keeps_operation_name_when_gen_ai_inputs_collection_disabled
+FAILED tests/tracing/test_span_decorator_data_collection.py::test_chat_span_omits_prompt_messages_when_gen_ai_inputs_collection_disabled
+FAILED tests/tracing/test_span_decorator_data_collection.py::test_agent_span_omits_system_prompt_when_gen_ai_inputs_collection_disabled
+FAILED tests/tracing/test_span_decorator_data_collection.py::test_tool_span_records_input_when_gen_ai_inputs_collection_enabled
+FAILED tests/tracing/test_span_decorator_data_collection.py::test_tool_span_records_output_when_gen_ai_outputs_collection_enabled
+FAILED tests/tracing/test_span_decorator_data_collection.py::test_async_tool_span_records_input_and_output_when_gen_ai_collection_enabled
+7 failed in 1.18s

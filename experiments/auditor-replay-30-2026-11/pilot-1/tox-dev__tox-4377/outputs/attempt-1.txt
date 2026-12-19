@@ -1,0 +1,46 @@
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+___________ test_fresh_tox_in_group_writable_project_stages_package ____________
+tests/util/test_file_view_group_writable_work_dir.py:61: in test_fresh_tox_in_group_writable_project_stages_package
+    result = create_session_view(package, staging_path(project), project)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+______________ test_owner_only_tox_stays_owner_only_after_staging ______________
+tests/util/test_file_view_group_writable_work_dir.py:80: in test_owner_only_tox_stays_owner_only_after_staging
+    result = create_session_view(package, staging_path(project), project)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+_____________ test_old_tox_with_group_writable_dirs_stages_package _____________
+tests/util/test_file_view_group_writable_work_dir.py:97: in test_old_tox_with_group_writable_dirs_stages_package
+    result = create_session_view(package, staging_path(project), project)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+______ test_old_tox_staging_dirs_lose_group_write_and_staging_again_works ______
+tests/util/test_file_view_group_writable_work_dir.py:113: in test_old_tox_staging_dirs_lose_group_write_and_staging_again_works
+    first = create_session_view(package, staging_path(project), project)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+___________________ test_old_tox_without_tmp_stages_package ____________________
+tests/util/test_file_view_group_writable_work_dir.py:132: in test_old_tox_without_tmp_stages_package
+    result = create_session_view(package, staging_path(project), project)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+________ test_group_writable_project_left_alone_when_old_tox_is_staged _________
+tests/util/test_file_view_group_writable_work_dir.py:148: in test_group_writable_project_left_alone_when_old_tox_is_staged
+    result = create_session_view(package, staging_path(project), project)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+_______________ test_group_writable_work_dir_becomes_owner_only ________________
+tests/util/test_file_view_group_writable_work_dir.py:163: in test_group_writable_work_dir_becomes_owner_only
+    result = create_session_view(package, staging_path(project), project)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+=========================== short test summary info ============================
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_fresh_tox_in_group_writable_project_stages_package
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_owner_only_tox_stays_owner_only_after_staging
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_old_tox_with_group_writable_dirs_stages_package
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_old_tox_staging_dirs_lose_group_write_and_staging_again_works
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_old_tox_without_tmp_stages_package
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_group_writable_project_left_alone_when_old_tox_is_staged
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_group_writable_work_dir_becomes_owner_only
+7 failed in 0.23s

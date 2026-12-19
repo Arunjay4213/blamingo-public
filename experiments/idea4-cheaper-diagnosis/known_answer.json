@@ -1,0 +1,425 @@
+{
+ "seed": 20261117,
+ "sims": 2000,
+ "checks": {
+  "OneThenMoreWhereArmsDiffer": {
+   "false_accept_at_most_0.05": true,
+   "accepts_planted_at_least_as_often_as_full": false,
+   "failed_rows": [
+    "MostlyFixed/VaryingRise/R=3",
+    "MostlyVarying/VaryingRise/R=3",
+    "MostlyFixed/NeverToAlways/R=2",
+    "MostlyFixed/VaryingRise/R=2",
+    "MostlyVarying/VaryingRise/R=2"
+   ]
+  },
+  "GroupSequential": {
+   "false_accept_at_most_0.05": true,
+   "accepts_planted_at_least_as_often_as_full": false,
+   "failed_rows": [
+    "MostlyFixed/NeverToAlways/R=3",
+    "MostlyFixed/VaryingRise/R=3",
+    "MostlyVarying/NeverToAlways/R=3",
+    "MostlyVarying/VaryingRise/R=3"
+   ]
+  }
+ },
+ "rows": [
+  {
+   "mix": "MostlyFixed",
+   "effect": "None",
+   "rounds": 3,
+   "tasks": 30,
+   "sims": 2000,
+   "accept_rate": {
+    "Full": 0.014,
+    "OneThenMoreWhereArmsDiffer": 0.01,
+    "GroupSequential": 0.0095
+   },
+   "accepted_by_full_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 25,
+    "GroupSequential": 11
+   },
+   "accepted_by_design_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 17,
+    "GroupSequential": 2
+   },
+   "paired_se": {
+    "Full": 0.0,
+    "OneThenMoreWhereArmsDiffer": 0.0032,
+    "GroupSequential": 0.0018
+   },
+   "attempts_share_of_full": {
+    "Full": 1.0,
+    "OneThenMoreWhereArmsDiffer": 0.426,
+    "GroupSequential": 0.8094
+   },
+   "labels_same_as_full": "4039/4039"
+  },
+  {
+   "mix": "MostlyFixed",
+   "effect": "NeverToAlways",
+   "rounds": 3,
+   "tasks": 30,
+   "sims": 2000,
+   "accept_rate": {
+    "Full": 0.2465,
+    "OneThenMoreWhereArmsDiffer": 0.342,
+    "GroupSequential": 0.203
+   },
+   "accepted_by_full_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 110,
+    "GroupSequential": 91
+   },
+   "accepted_by_design_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 301,
+    "GroupSequential": 4
+   },
+   "paired_se": {
+    "Full": 0.0,
+    "OneThenMoreWhereArmsDiffer": 0.0099,
+    "GroupSequential": 0.0048
+   },
+   "attempts_share_of_full": {
+    "Full": 1.0,
+    "OneThenMoreWhereArmsDiffer": 0.4818,
+    "GroupSequential": 0.9521
+   },
+   "labels_same_as_full": "5090/5090"
+  },
+  {
+   "mix": "MostlyFixed",
+   "effect": "VaryingRise",
+   "rounds": 3,
+   "tasks": 30,
+   "sims": 2000,
+   "accept_rate": {
+    "Full": 0.5575,
+    "OneThenMoreWhereArmsDiffer": 0.2945,
+    "GroupSequential": 0.5075
+   },
+   "accepted_by_full_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 554,
+    "GroupSequential": 106
+   },
+   "accepted_by_design_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 28,
+    "GroupSequential": 6
+   },
+   "paired_se": {
+    "Full": 0.0,
+    "OneThenMoreWhereArmsDiffer": 0.0105,
+    "GroupSequential": 0.0052
+   },
+   "attempts_share_of_full": {
+    "Full": 1.0,
+    "OneThenMoreWhereArmsDiffer": 0.4425,
+    "GroupSequential": 0.9298
+   },
+   "labels_same_as_full": "5604/5604"
+  },
+  {
+   "mix": "MostlyVarying",
+   "effect": "None",
+   "rounds": 3,
+   "tasks": 30,
+   "sims": 2000,
+   "accept_rate": {
+    "Full": 0.0165,
+    "OneThenMoreWhereArmsDiffer": 0.0135,
+    "GroupSequential": 0.011
+   },
+   "accepted_by_full_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 24,
+    "GroupSequential": 14
+   },
+   "accepted_by_design_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 18,
+    "GroupSequential": 3
+   },
+   "paired_se": {
+    "Full": 0.0,
+    "OneThenMoreWhereArmsDiffer": 0.0032,
+    "GroupSequential": 0.0021
+   },
+   "attempts_share_of_full": {
+    "Full": 1.0,
+    "OneThenMoreWhereArmsDiffer": 0.5049,
+    "GroupSequential": 0.8124
+   },
+   "labels_same_as_full": "4049/4049"
+  },
+  {
+   "mix": "MostlyVarying",
+   "effect": "NeverToAlways",
+   "rounds": 3,
+   "tasks": 30,
+   "sims": 2000,
+   "accept_rate": {
+    "Full": 0.161,
+    "OneThenMoreWhereArmsDiffer": 0.2195,
+    "GroupSequential": 0.1295
+   },
+   "accepted_by_full_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 93,
+    "GroupSequential": 74
+   },
+   "accepted_by_design_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 210,
+    "GroupSequential": 11
+   },
+   "paired_se": {
+    "Full": 0.0,
+    "OneThenMoreWhereArmsDiffer": 0.0086,
+    "GroupSequential": 0.0046
+   },
+   "attempts_share_of_full": {
+    "Full": 1.0,
+    "OneThenMoreWhereArmsDiffer": 0.5519,
+    "GroupSequential": 0.9288
+   },
+   "labels_same_as_full": "4698/4698"
+  },
+  {
+   "mix": "MostlyVarying",
+   "effect": "VaryingRise",
+   "rounds": 3,
+   "tasks": 30,
+   "sims": 2000,
+   "accept_rate": {
+    "Full": 0.9,
+    "OneThenMoreWhereArmsDiffer": 0.657,
+    "GroupSequential": 0.878
+   },
+   "accepted_by_full_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 502,
+    "GroupSequential": 47
+   },
+   "accepted_by_design_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 16,
+    "GroupSequential": 3
+   },
+   "paired_se": {
+    "Full": 0.0,
+    "OneThenMoreWhereArmsDiffer": 0.01,
+    "GroupSequential": 0.0035
+   },
+   "attempts_share_of_full": {
+    "Full": 1.0,
+    "OneThenMoreWhereArmsDiffer": 0.5358,
+    "GroupSequential": 0.8302
+   },
+   "labels_same_as_full": "7070/7070"
+  },
+  {
+   "mix": "MostlyFixed",
+   "effect": "None",
+   "rounds": 2,
+   "tasks": 30,
+   "sims": 2000,
+   "accept_rate": {
+    "Full": 0.0095,
+    "OneThenMoreWhereArmsDiffer": 0.004,
+    "GroupSequential": 0.0095
+   },
+   "accepted_by_full_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 14,
+    "GroupSequential": 0
+   },
+   "accepted_by_design_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 3,
+    "GroupSequential": 0
+   },
+   "paired_se": {
+    "Full": 0.0,
+    "OneThenMoreWhereArmsDiffer": 0.0021,
+    "GroupSequential": 0.0
+   },
+   "attempts_share_of_full": {
+    "Full": 1.0,
+    "OneThenMoreWhereArmsDiffer": 0.5715,
+    "GroupSequential": 1.0
+   },
+   "labels_same_as_full": "4027/4027"
+  },
+  {
+   "mix": "MostlyFixed",
+   "effect": "NeverToAlways",
+   "rounds": 2,
+   "tasks": 30,
+   "sims": 2000,
+   "accept_rate": {
+    "Full": 0.1345,
+    "OneThenMoreWhereArmsDiffer": 0.1155,
+    "GroupSequential": 0.1345
+   },
+   "accepted_by_full_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 126,
+    "GroupSequential": 0
+   },
+   "accepted_by_design_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 88,
+    "GroupSequential": 0
+   },
+   "paired_se": {
+    "Full": 0.0,
+    "OneThenMoreWhereArmsDiffer": 0.0073,
+    "GroupSequential": 0.0
+   },
+   "attempts_share_of_full": {
+    "Full": 1.0,
+    "OneThenMoreWhereArmsDiffer": 0.6083,
+    "GroupSequential": 1.0
+   },
+   "labels_same_as_full": "4500/4500"
+  },
+  {
+   "mix": "MostlyFixed",
+   "effect": "VaryingRise",
+   "rounds": 2,
+   "tasks": 30,
+   "sims": 2000,
+   "accept_rate": {
+    "Full": 0.372,
+    "OneThenMoreWhereArmsDiffer": 0.1875,
+    "GroupSequential": 0.372
+   },
+   "accepted_by_full_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 384,
+    "GroupSequential": 0
+   },
+   "accepted_by_design_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 15,
+    "GroupSequential": 0
+   },
+   "paired_se": {
+    "Full": 0.0,
+    "OneThenMoreWhereArmsDiffer": 0.0091,
+    "GroupSequential": 0.0
+   },
+   "attempts_share_of_full": {
+    "Full": 1.0,
+    "OneThenMoreWhereArmsDiffer": 0.583,
+    "GroupSequential": 1.0
+   },
+   "labels_same_as_full": "5119/5119"
+  },
+  {
+   "mix": "MostlyVarying",
+   "effect": "None",
+   "rounds": 2,
+   "tasks": 30,
+   "sims": 2000,
+   "accept_rate": {
+    "Full": 0.01,
+    "OneThenMoreWhereArmsDiffer": 0.009,
+    "GroupSequential": 0.01
+   },
+   "accepted_by_full_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 10,
+    "GroupSequential": 0
+   },
+   "accepted_by_design_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 8,
+    "GroupSequential": 0
+   },
+   "paired_se": {
+    "Full": 0.0,
+    "OneThenMoreWhereArmsDiffer": 0.0021,
+    "GroupSequential": 0.0
+   },
+   "attempts_share_of_full": {
+    "Full": 1.0,
+    "OneThenMoreWhereArmsDiffer": 0.6313,
+    "GroupSequential": 1.0
+   },
+   "labels_same_as_full": "4038/4038"
+  },
+  {
+   "mix": "MostlyVarying",
+   "effect": "NeverToAlways",
+   "rounds": 2,
+   "tasks": 30,
+   "sims": 2000,
+   "accept_rate": {
+    "Full": 0.098,
+    "OneThenMoreWhereArmsDiffer": 0.102,
+    "GroupSequential": 0.098
+   },
+   "accepted_by_full_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 70,
+    "GroupSequential": 0
+   },
+   "accepted_by_design_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 78,
+    "GroupSequential": 0
+   },
+   "paired_se": {
+    "Full": 0.0,
+    "OneThenMoreWhereArmsDiffer": 0.0061,
+    "GroupSequential": 0.0
+   },
+   "attempts_share_of_full": {
+    "Full": 1.0,
+    "OneThenMoreWhereArmsDiffer": 0.6655,
+    "GroupSequential": 1.0
+   },
+   "labels_same_as_full": "4400/4400"
+  },
+  {
+   "mix": "MostlyVarying",
+   "effect": "VaryingRise",
+   "rounds": 2,
+   "tasks": 30,
+   "sims": 2000,
+   "accept_rate": {
+    "Full": 0.698,
+    "OneThenMoreWhereArmsDiffer": 0.498,
+    "GroupSequential": 0.698
+   },
+   "accepted_by_full_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 436,
+    "GroupSequential": 0
+   },
+   "accepted_by_design_only": {
+    "Full": 0,
+    "OneThenMoreWhereArmsDiffer": 36,
+    "GroupSequential": 0
+   },
+   "paired_se": {
+    "Full": 0.0,
+    "OneThenMoreWhereArmsDiffer": 0.0099,
+    "GroupSequential": 0.0
+   },
+   "attempts_share_of_full": {
+    "Full": 1.0,
+    "OneThenMoreWhereArmsDiffer": 0.656,
+    "GroupSequential": 1.0
+   },
+   "labels_same_as_full": "6392/6392"
+  }
+ ]
+}

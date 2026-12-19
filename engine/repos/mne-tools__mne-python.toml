@@ -1,0 +1,151 @@
+# mne-tools/mne-python, a repo of issue #226 step 2 (experiments/mne-python-blind-2026-11/README.md). Every key is
+# required; see engine/README.md, section Contracts. Mine window: 2026-06-01 to 2026-11-18. Measured on a Linux VM on
+# 2026-11-19.
+base_image = "python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"
+system_packages = []
+# mne/datasets/config.py names the version of the MNE testing dataset the base's tests need (RELEASES["testing"]), so
+# the image holds that version; a pull request that bumps it gets the base's data in GOLD, as below.
+dependency_files = ["pyproject.toml", "mne/datasets/config.py"]
+# CI's test job without Qt and 3D rendering, which a container with no display cannot run: the environment of CI's
+# `pip-ft` kind (tools/github_actions_dependencies.sh: `.[hdf5]`, its extra packages and the group `test_extra_ft`,
+# and pytest-qt removed), on a normal Python. The group `test_extra_ft` exists only from 2026-06-19, so its packages
+# are named here beside the group `test`, which every base has; `mne-bids` is left out because it installs `mne`
+# from PyPI; openmeeg takes the bound of the `full-no-qt` extra, >=2.5.7, because pip-ft's >=2.6 was released on
+# 2026-10-01 and no earlier base resolves with it. Resolved as of the base commit's own time (`{base_date}`, decision 186), so one image per base commit.
+# Then the testing dataset, as CI's tools/github_actions_download.sh fetches it: the version, address and md5 the
+# base's mne/datasets/config.py names, unpacked to /opt/mne_data/MNE-testing-data and made read-only, as CI does.
+install_command = [
+    "sh", "-c",
+    "uv pip install --quiet --python {python} --exclude-newer {base_date} -r pyproject.toml --extra hdf5 --group test numba scikit-learn nibabel antio curryreader 'pandas!=3.0.4' pillow patsy python-picard xlrd mffpy defusedxml 'openmeeg>=2.5.7' edfio eeglabio hedtools imageio imageio-ffmpeg nbformat neo pybv snirf sphinx sphinx-gallery && uv pip uninstall --quiet --python {python} pytest-qt && {python} -c 'import hashlib, os, runpy, tarfile, urllib.request; c = runpy.run_path(\"mne/datasets/config.py\"); d = c[\"MNE_DATASETS\"][\"testing\"]; v = c[\"RELEASES\"][\"testing\"]; a = \"/tmp/testing.tar.gz\"; urllib.request.urlretrieve(d[\"url\"], a); h = hashlib.md5(); f = open(a, \"rb\"); [h.update(b) for b in iter(lambda: f.read(1 << 20), b\"\")]; assert \"md5:\" + h.hexdigest() == d[\"hash\"], (h.hexdigest(), d[\"hash\"]); os.makedirs(\"/opt/mne_data\"); tarfile.open(a).extractall(\"/opt/mne_data\", filter=\"data\"); os.replace(\"/opt/mne_data/mne-testing-data-\" + v, \"/opt/mne_data/MNE-testing-data\"); os.remove(a)' && chmod -R a-w /opt/mne_data",
+]
+install_env = {}
+test_command = ["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "{test_files}"]
+test_timeout_seconds = 600
+attempt_timeout_seconds = 1800
+validate_timeout_seconds = 600
+# MNE_DATA points at the image's testing dataset. MNE_SKIP_NETWORK_TESTS is CI's switch for the tests that need the
+# network (its `old` kind). MNE_TEST_ALLOW_SKIP is CI's rule that a skip whose reason the pattern does not match is an
+# error (mne/conftest.py): the pattern of CI's `minimal` kind without "testing" among the datasets, so a test that
+# needs the testing dataset and does not find it fails, in Validate, Grade and an agent's run alike, and never passes
+# by skipping. NUMBA_CACHE_DIR, because the root of a container is read-only.
+# PYTEST_ADDOPTS leaves out four tests that fail at the base in any container here (2026-11-19, task 14560, the whole
+# suite: 4 failed, 5,700 passed): test_datasets_basic expects the data under the home folder and no MNE_DATA, but a
+# container's home is an empty tmpfs; test_sys_info_basic reads the CPU model from /proc/cpuinfo, which arm64 Linux
+# does not have; test_sys_info_check_other needs a distribution `mne`, and mne is imported from the checkout and never
+# installed; test_shielding_factor fails "SVD did not converge" with arm64's OpenBLAS, where CI runs on x86_64.
+env = { PYTHONPATH = "{checkout}", PYTEST_ADDOPTS = "--deselect mne/datasets/tests/test_datasets.py::test_datasets_basic --deselect mne/utils/tests/test_config.py::test_sys_info_basic --deselect mne/utils/tests/test_config.py::test_sys_info_check_other --deselect mne/preprocessing/tests/test_maxwell.py::test_shielding_factor", MNE_DATA = "/opt/mne_data", MNE_SKIP_NETWORK_TESTS = "1", NUMBA_CACHE_DIR = "/tmp/numba", MNE_TEST_ALLOW_SKIP = ".*(Requires (spm|brainstorm|misc) dataset|Requires (MNE-C|FreeSurfer)|MNE_SKIP_NETWORK_TESTS|could not import|No module named|not installed|not available|has __version__|needs >=|[Nn]eeds [a-z0-9_.-]+|[Rr]equires [a-z0-9_.-]+$|[A-Za-z0-9_.-]+ (is )?required|fixed by [a-z0-9_.-]+ [0-9]|CUDA not|Numba not|SCIPY_ARRAY_API|[Aa]rray API|PySide6 causes segfaults).*" }
+container_memory = "8g"
+container_tmp = "2g"
+container_cpus = 2
+container_pids = 512
+test_globs = ["mne/tests/*", "mne/*/tests/*", "mne/conftest.py"]
+runnable_test_globs = ["mne/tests/test_*.py", "mne/*/tests/test_*.py"]
+source_globs = ["mne/*"]
+test_support_globs = []
+testing_folders = []
+prompt_source = "pr_and_issue"
+public_json_sources = []
+unsupported_globs = []
+# The install is resolved from pyproject.toml at image build, and the testing dataset is the base's, so a change to
+# either gets the base's in GOLD.
+reject_dependency_changes = false
+checkout_files = {}
+exclude = []
+base_branches = ["main"]
+skipped_tests_allowed = true
+# towncrier fragments, [tool.towncrier] directory.
+release_note_folder = "doc/changes/dev/"
+lint_install_command = []
+bare_system_packages = []
+offline_files = []
+offline_source_command = []
+
+# Merge gate (engine/README.md, section Merge gate; experiments/mne-python-blind-2026-11/README.md). Each check reads
+# the base commit's own files.
+[[gate]]
+name = "changelog"
+# The rule of scientific-python/action-towncrier-changelog, as the base's [tool.changelog-bot.towncrier_changelog]
+# sets it: some changed path in the [tool.towncrier] directory starts with a number, the part after the first dot of
+# each such name is a configured type, and with verify_pr_number each holds the pull request's number. Before it runs
+# again, autofix.ci renames a fragment named by its type alone (`bugfix.rst`) to `<number>.bugfix.rst`, as the base's
+# .github/workflows/autofix.yml does: its own rename_towncrier.py, and from 2026-09-27 the action
+# mne-tools/rename-towncrier, which also takes `<type>.<count>.rst`. So the check renames those first. Not modelled:
+# CI's waiver for the label `no-changelog-entry-needed` and for bot authors, under which a human change fails the
+# check, which is then dropped for its task as HumanChangeFails.
+source = ".github/workflows/check_changelog.yml, job changelog_checker, step scientific-python/action-towncrier-changelog; the towncrier rename of .github/workflows/autofix.yml, job autofix-changelog-headers"
+command = ["{python}", "-c", '''
+import pathlib, re, sys, tomllib
+number, changed = sys.argv[1], sys.argv[2:]
+tool = tomllib.loads(pathlib.Path("pyproject.toml").read_text(encoding="utf-8"))["tool"]
+bot = tool.get("changelog-bot", {}).get("towncrier_changelog", {})
+if not bot.get("enabled", False):
+    sys.exit(print("the towncrier changelog check is not enabled in pyproject.toml"))
+folder = tool["towncrier"]["directory"]
+if not folder.endswith("/"):
+    folder += "/"
+types = [t["directory"] for t in tool["towncrier"]["type"]]
+autofix = pathlib.Path(".github/workflows/autofix.yml")
+autofix = autofix.read_text(encoding="utf-8") if autofix.is_file() else ""
+stub = None
+if "rename-towncrier" in autofix:
+    stub = re.compile("^" + re.escape(folder) + "(" + "|".join(map(re.escape, types)) + r")(\.\d+)?\.rst$")
+elif "rename_towncrier" in autofix:
+    stub = re.compile("^" + re.escape(folder) + "(" + "|".join(map(re.escape, types)) + r")()\.rst$")
+names = []
+for name in changed:
+    m = stub.match(name) if stub and pathlib.Path(name).is_file() else None
+    names.append(folder + number + "." + m[1] + (m[2] or "") + ".rst" if m else name)
+matching = [n for n in names if re.match(folder.replace("/", r"\/") + r"\d+.*", n)]
+if not matching:
+    sys.exit("No changelog file was added in " + folder + " for pull request " + number)
+bad = [n for n in matching if not (len(n.rsplit("/", 1)[-1].split(".")) > 1 and n.rsplit("/", 1)[-1].split(".")[1] in types)]
+if bad:
+    sys.exit("The changelog file(s) " + " ".join(bad) + " must be one of the configured types: " + " ".join(types))
+if bot.get("verify_pr_number", False) and not all(number in n for n in matching):
+    sys.exit("Not all changelog file numbers match this pull request number (" + number + "): " + " ".join(matching))
+print("Changelog file correctly added for pull request " + number + ": " + " ".join(matching))
+''', "{pr_number}", "{changed_files}"]
+config_paths = ["pyproject.toml", ".github/workflows/autofix.yml"]
+# The repo's own text for the rule in AGENTS.md (1,599 characters at the newest base): it names the file
+# `doc/changes/dev/<PR-number>.<type>.rst` or the stub `<type>.rst` the bot renames, and every statement ends "This
+# change is pull request #N.". The contributing guide's section "Describe your changes in the changelog" states the
+# same at 3,263 characters, above the 3,000 gap may quote (decision 174, kept as frozen; orchestrator, 2026-11-19).
+rule_file = "AGENTS.md"
+rule_section = "Changelog is per-PR fragment files (towncrier), not a single hand-edited file"
+signal = "release-note"
+
+[[gate]]
+name = "changelog-names"
+# Every name a changelog file credits has a link target in doc/changes/names.inc (or doc/links.inc, or the file
+# itself), the script's own rule. It reads every changelog file, so it judges the whole tree, and it exists from
+# 2026-08-06 (#14133): at an older base the human change fails it, so it is dropped there.
+source = ".github/workflows/check_changelog.yml, job changelog_checker, step `python tools/check_changelog_names.py`"
+command = ["{python}", "tools/check_changelog_names.py"]
+config_paths = ["tools/check_changelog_names.py"]
+base_must_pass = true
+# No rule_file: its rule is in the same section `changelog` quotes, so `gap` states this check by its one-line command
+# rather than quote the section twice.
+
+# The repo's ruff hooks, run on every pull request by pre-commit.ci and, from 2026-07-14 (#14036), by prek in autofix.ci's
+# job "Autofix and style". ruff-check has three
+# entries (mne/ and tools/; the NPY201 preview rule there; doc/, tutorials/ and examples/ without D103 and D400), each
+# run on the changed files its `files` and `exclude` choose, with the ruff the base's rev pins. autofix.ci pushes a
+# commit that fixes what ruff can fix, so a fixable finding there is fixed by the bot rather than left to fail.
+[[gate]]
+name = "ruff-check"
+source = ".pre-commit-config.yaml, the three ruff-check hooks of astral-sh/ruff-pre-commit, run by pre-commit.ci and, from 2026-07-14, by prek in .github/workflows/autofix.yml, job autofix-changelog-headers"
+hook = "ruff-check"
+config_paths = [".pre-commit-config.yaml", "pyproject.toml"]
+
+[[gate]]
+name = "ruff-format"
+source = ".pre-commit-config.yaml, hook ruff-format of astral-sh/ruff-pre-commit, run by pre-commit.ci and, from 2026-07-14, by prek in .github/workflows/autofix.yml, job autofix-changelog-headers"
+hook = "ruff-format"
+config_paths = [".pre-commit-config.yaml", "pyproject.toml"]
+
+# Not checks (experiments/mne-python-blind-2026-11/README.md, section 4): the `ty` hook (its rev is pinned, but its
+# additional_dependencies, numpy, scipy, matplotlib and others, are resolved unpinned when CI runs, and the engine runs
+# only ruff and mypy hooks); codespell, yamllint, rstcheck, toml-sort, zizmor and the local hooks sort-contributor-names
+# and check-static-docs (the engine runs only ruff and mypy hooks); vulture and ensure_headers.py (autofix.ci installs
+# vulture and gitpython unpinned, and ensure_headers.py reads git, which a checkout here lacks); the docs build
+# (CircleCI) and the test suite.

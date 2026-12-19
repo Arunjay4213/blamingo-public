@@ -1,0 +1,443 @@
+{
+  "task_id": "tox-dev__tox-4320",
+  "merged_at": "2026-10-30T23:40:01Z",
+  "authorship": "NotStated",
+  "ticket_source": "Issue",
+  "ticket_chars": 9855,
+  "other_items": 2,
+  "repo_notes_chars": 37814,
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Overall behaviour for extend plus marker",
+          "choice": "Supported, not rejected. The marker is attached to every item that the replace table extends into the list, so the configured package names are installed under that marker. The table keys 'value' and 'marker' are never installed."
+        },
+        {
+          "topic": "Resulting requirement text",
+          "choice": "Each extended item becomes '<item>; <marker>', for example 'demo-ci-plugin; python_version >= '3.11''."
+        },
+        {
+          "topic": "Item that already has a marker",
+          "choice": "Combine the two markers as '<item without marker>; (<existing>) and (<table marker>)'."
+        },
+        {
+          "topic": "Replace result is a single string rather than a list",
+          "choice": "Treat it as one item and append it with the marker applied."
+        },
+        {
+          "topic": "Condition false or empty result",
+          "choice": "Nothing is added to the list, with no error and no warning."
+        },
+        {
+          "topic": "Marker does not match the current platform",
+          "choice": "Pass the marked requirement to the installer as usual and let the installer skip it. Tox does not evaluate the marker itself."
+        },
+        {
+          "topic": "Empty marker string",
+          "choice": "Treat it as no marker and extend the items unchanged."
+        },
+        {
+          "topic": "Invalid marker syntax",
+          "choice": "Fail configuration loading with an error that names the config key and shows the invalid marker."
+        },
+        {
+          "topic": "Extended items that are not plain requirements (option lines such as -r or -c, or non-string items)",
+          "choice": "Reject with a configuration error saying that marker cannot be applied to that item. Do not silently drop the marker."
+        },
+        {
+          "topic": "Marker on extend in keys that are not dependency lists (commands, env_list, set_env and similar)",
+          "choice": "Reject with a configuration error stating that marker is only supported for requirement lists."
+        },
+        {
+          "topic": "Other replace types (ref, env) combined with extend and marker",
+          "choice": "Same behaviour as the 'if' type: the marker is applied to each extended item."
+        },
+        {
+          "topic": "Behaviour without extend",
+          "choice": "Unchanged from today: a marked result is a single item and is not unrolled."
+        }
+      ]
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Overall fix strategy for extend plus marker",
+          "choice": "Keep the configured package names and apply the marker to each item spliced into the list, instead of rejecting the table. Neither 'value' nor 'marker' is ever installed."
+        },
+        {
+          "topic": "How the marker is attached to each extended item",
+          "choice": "Each extended item gets the same per-item marked form that a non-extend marked replace already produces, so pip sees 'pkg; <marker>' for each one."
+        },
+        {
+          "topic": "Extended item that already carries its own marker",
+          "choice": "Combine both markers as '(existing) and (table marker)' so that both conditions must hold."
+        },
+        {
+          "topic": "Extended items that cannot take a marker (pip option lines such as -r/-c/-e, or local paths)",
+          "choice": "Fail configuration loading with a clear error that names the entry and says a marker cannot be applied to it."
+        },
+        {
+          "topic": "Extended items that are nested tables or lists rather than strings",
+          "choice": "Fail configuration loading with an error saying that marker with extend only supports string entries."
+        },
+        {
+          "topic": "Condition false or empty extended result with a marker",
+          "choice": "Add nothing to the list, with no error and no leftover marker entry."
+        },
+        {
+          "topic": "Replace result that is a single string rather than a list, with extend and marker",
+          "choice": "Treat it as one item and apply the marker to it."
+        },
+        {
+          "topic": "Extend plus marker used in a non-requirement setting (e.g. commands, set_env, env_list)",
+          "choice": "Reject with a configuration error saying marker is only supported for requirement lists such as deps and requires."
+        },
+        {
+          "topic": "Invalid marker expression",
+          "choice": "Report an invalid-marker configuration error that includes the marker text, rather than passing it through to pip."
+        },
+        {
+          "topic": "Scope across replace kinds",
+          "choice": "Apply the same per-item marker handling to every replace type that supports extend (if, ref, env, posargs), not only 'if'."
+        },
+        {
+          "topic": "Display in tox config output",
+          "choice": "Show each extended entry as 'pkg; marker' strings, matching what gets installed."
+        }
+      ]
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Overall fix approach",
+          "choice": "Keep the configured package names: when a replace table has both extend = true and marker, splice each resulting entry into the list with the marker attached, instead of splicing in the wrapper table."
+        },
+        {
+          "topic": "Format of the marker on each extended entry",
+          "choice": "Append the marker to every string entry as \"<entry>; <marker>\", e.g. \"demo-linux-only; sys_platform == 'linux'\"."
+        },
+        {
+          "topic": "Entry that already carries its own marker",
+          "choice": "Combine both markers as \"(<existing>) and (<table marker>)\" so both conditions must hold."
+        },
+        {
+          "topic": "Entries that cannot take a marker (pip options such as -r, -c, -e, or URLs/paths)",
+          "choice": "Fail configuration loading with an error that names the offending entry and says a marker cannot be applied to it."
+        },
+        {
+          "topic": "Non-string entries produced by the extend (nested tables or lists)",
+          "choice": "Apply the marker recursively to string leaves after resolving nested replacements. Reject any remaining non-string values with a configuration error."
+        },
+        {
+          "topic": "Condition false or empty result",
+          "choice": "Add nothing to the list, the same as without a marker. The marker is ignored."
+        },
+        {
+          "topic": "Invalid marker syntax",
+          "choice": "Report a configuration error naming the key and the invalid marker. Never install anything for that entry."
+        },
+        {
+          "topic": "Who evaluates the marker",
+          "choice": "Leave it in the requirement string so the installer (pip, or provisioning's requirement check) evaluates it, matching how non-extended marked entries already behave."
+        },
+        {
+          "topic": "Marker plus extend on non-requirement keys (e.g. commands, set_env)",
+          "choice": "Reject with a configuration error saying marker is only supported for requirement lists."
+        },
+        {
+          "topic": "show-config output",
+          "choice": "Show the expanded entries with their attached markers, not a table with value/marker keys."
+        }
+      ]
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": ""
+  },
+  "stand_in": {
+    "state": "Done",
+    "detail": ""
+  },
+  "points": [
+    {
+      "topic": "Behaviour without extend",
+      "choices": [
+        "Unchanged from today: a marked result is a single item and is not unrolled."
+      ],
+      "readers_by_choice": {
+        "Unchanged from today: a marked result is a single item and is not unrolled.": [
+          "reader-1"
+        ]
+      },
+      "silent_readers": [
+        "reader-2",
+        "reader-3"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Unchanged from today: a marked result is a single item and is not unrolled.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Condition false or empty result",
+      "choices": [
+        "Nothing is added to the list, with no error and no warning."
+      ],
+      "readers_by_choice": {
+        "Nothing is added to the list, with no error and no warning.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Nothing is added to the list, with no error and no warning.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Display in tox config output",
+      "choices": [
+        "Show each extended entry as 'pkg; marker' strings, matching what gets installed."
+      ],
+      "readers_by_choice": {
+        "Show each extended entry as 'pkg; marker' strings, matching what gets installed.": [
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Show each extended entry as 'pkg; marker' strings, matching what gets installed.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Empty marker string",
+      "choices": [
+        "Treat it as no marker and extend the items unchanged."
+      ],
+      "readers_by_choice": {
+        "Treat it as no marker and extend the items unchanged.": [
+          "reader-1"
+        ]
+      },
+      "silent_readers": [
+        "reader-2",
+        "reader-3"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Treat it as no marker and extend the items unchanged.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Extended items that are nested tables or lists rather than strings",
+      "choices": [
+        "Fail configuration loading with an error saying that marker with extend only supports string entries.",
+        "Apply the marker recursively to string leaves after resolving nested replacements. Reject any remaining non-string values with a configuration error."
+      ],
+      "readers_by_choice": {
+        "Fail configuration loading with an error saying that marker with extend only supports string entries.": [
+          "reader-2"
+        ],
+        "Apply the marker recursively to string leaves after resolving nested replacements. Reject any remaining non-string values with a configuration error.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1"
+      ],
+      "kind": "Disagreed",
+      "ask": "Asked",
+      "choice": "Apply the marker recursively to string leaves after resolving nested replacements. Reject any remaining non-string values with a configuration error.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Extended items that are not plain requirements (option lines such as -r or -c, or non-string items)",
+      "choices": [
+        "Reject with a configuration error saying that marker cannot be applied to that item. Do not silently drop the marker."
+      ],
+      "readers_by_choice": {
+        "Reject with a configuration error saying that marker cannot be applied to that item. Do not silently drop the marker.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Reject with a configuration error saying that marker cannot be applied to that item. Do not silently drop the marker.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Invalid marker syntax",
+      "choices": [
+        "Fail configuration loading with an error that names the config key and shows the invalid marker."
+      ],
+      "readers_by_choice": {
+        "Fail configuration loading with an error that names the config key and shows the invalid marker.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Fail configuration loading with an error that names the config key and shows the invalid marker.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Item that already has a marker",
+      "choices": [
+        "Combine the two markers as '<item without marker>; (<existing>) and (<table marker>)'."
+      ],
+      "readers_by_choice": {
+        "Combine the two markers as '<item without marker>; (<existing>) and (<table marker>)'.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Combine the two markers as '<item without marker>; (<existing>) and (<table marker>)'.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Marker does not match the current platform",
+      "choices": [
+        "Pass the marked requirement to the installer as usual and let the installer skip it. Tox does not evaluate the marker itself."
+      ],
+      "readers_by_choice": {
+        "Pass the marked requirement to the installer as usual and let the installer skip it. Tox does not evaluate the marker itself.": [
+          "reader-1",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-2"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Pass the marked requirement to the installer as usual and let the installer skip it. Tox does not evaluate the marker itself.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Marker on extend in keys that are not dependency lists (commands, env_list, set_env and similar)",
+      "choices": [
+        "Reject with a configuration error stating that marker is only supported for requirement lists."
+      ],
+      "readers_by_choice": {
+        "Reject with a configuration error stating that marker is only supported for requirement lists.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Reject with a configuration error stating that marker is only supported for requirement lists.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Other replace types (ref, env) combined with extend and marker",
+      "choices": [
+        "Same behaviour as the 'if' type: the marker is applied to each extended item."
+      ],
+      "readers_by_choice": {
+        "Same behaviour as the 'if' type: the marker is applied to each extended item.": [
+          "reader-1",
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-3"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Same behaviour as the 'if' type: the marker is applied to each extended item.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Overall behaviour for extend plus marker",
+      "choices": [
+        "Supported, not rejected. The marker is attached to every item that the replace table extends into the list, so the configured package names are installed under that marker. The table keys 'value' and 'marker' are never installed."
+      ],
+      "readers_by_choice": {
+        "Supported, not rejected. The marker is attached to every item that the replace table extends into the list, so the configured package names are installed under that marker. The table keys 'value' and 'marker' are never installed.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Supported, not rejected. The marker is attached to every item that the replace table extends into the list, so the configured package names are installed under that marker. The table keys 'value' and 'marker' are never installed.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Replace result is a single string rather than a list",
+      "choices": [
+        "Treat it as one item and append it with the marker applied."
+      ],
+      "readers_by_choice": {
+        "Treat it as one item and append it with the marker applied.": [
+          "reader-1",
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-3"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Treat it as one item and append it with the marker applied.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Resulting requirement text",
+      "choices": [
+        "Each extended item becomes '<item>; <marker>', for example 'demo-ci-plugin; python_version >= '3.11''."
+      ],
+      "readers_by_choice": {
+        "Each extended item becomes '<item>; <marker>', for example 'demo-ci-plugin; python_version >= '3.11''.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Each extended item becomes '<item>; <marker>', for example 'demo-ci-plugin; python_version >= '3.11''.",
+      "basis": "Assumed"
+    }
+  ],
+  "tests": {
+    "state": "NotTried",
+    "detail": "tests were not asked for in this run",
+    "files": {},
+    "behaviours": {}
+  },
+  "usd": 0.36518
+}

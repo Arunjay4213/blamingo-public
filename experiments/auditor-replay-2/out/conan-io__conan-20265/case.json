@@ -1,0 +1,257 @@
+{
+  "task_id": "conan-io__conan-20265",
+  "repo": "conan-io/conan",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Refused",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "outline": "Whole",
+    "files_left_out": [
+      {
+        "path": "conan/internal/graph/proxy.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "conan/internal/model/workspace.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "conan/api/subapi/local.py",
+        "reason": "ForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "NotTried",
+        "detail": "No question was asked."
+      },
+      {
+        "step": "RequirementChanges",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "If I have a package in a workspace that has a `python_requires` referencing a package that is on a remote, but not in the cache, `conan workspace create` cannot resolve the `python_requires` and emits a `No remote defined` error.",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [],
+    "assumptions": [
+      {
+        "topic": "Behaviour with --no-remote when a python_requires is missing from the cache",
+        "choices": [
+          "Resolve only in the cache and fail with the existing \"Cannot resolve python_requires '<ref>'\" error; do not fall back to any remote."
+        ]
+      },
+      {
+        "topic": "Effect of --update on python_requires resolution during export",
+        "choices": [
+          "Do not check remotes for newer versions during export. Use the cached python_requires if present and download only when missing; --update keeps applying to the later graph computation only."
+        ]
+      },
+      {
+        "topic": "Error when the python_requires is on none of the selected remotes",
+        "choices": [
+          "Keep the existing message, \"Cannot resolve python_requires '<ref>': <reason>\", raised during the export step before any package is built."
+        ]
+      },
+      {
+        "topic": "Lockfile applied to python_requires during the export step",
+        "choices": [
+          "Pass the workspace lockfile (explicit --lockfile or the default one) to the export step, so locked python_requires versions and revisions are respected there too."
+        ]
+      },
+      {
+        "topic": "Output when a python_requires is downloaded during export",
+        "choices": [
+          "Show the standard recipe download messages under the 'Exporting workspace recipes to Conan cache' section; add no extra workspace-specific messages."
+        ]
+      },
+      {
+        "topic": "Remotes used to resolve python_requires while exporting workspace recipes in 'conan workspace create'",
+        "choices": [
+          "Use the same remotes the command uses for the rest of the run: all enabled remotes by default, or only those given with -r/--remote."
+        ]
+      },
+      {
+        "topic": "python_requires that point to another package in the same workspace",
+        "choices": [
+          "Keep resolving them as workspace editables during export, as today, without contacting remotes for them."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "If I have a package in a workspace that has a `python_requires` referencing a package that is on a remote, but not in the cache, `conan workspace create` cannot resolve the `python_requires` and emits a `No remote defined` error."
+      }
+    ],
+    "requirement_changes": [
+      {
+        "sentence": "If I have a package in a workspace that has a `python_requires` referencing a package that is on a remote, but not in the cache, `conan workspace create` cannot resolve the `python_requires` and emits a `No remote defined` error.",
+        "fate": "Unchanged",
+        "quote": "",
+        "quote_from": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "RefusedAtTheSeal",
+        "told": "",
+        "faults": [
+          {
+            "kind": "GuardDoesNotPass",
+            "subject": "test/integration/workspace/test_workspace_create_remote_python_requires.py::test_workspace_install_fetches_python_requires_from_remote",
+            "detail": "Failed"
+          }
+        ]
+      },
+      {
+        "attempt": "Rewrite",
+        "state": "RefusedAtTheSeal",
+        "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- checks_something: GuardDoesNotPass on test/integration/workspace/test_workspace_create_remote_python_requires.py::test_workspace_install_fetches_python_requires_from_remote: Failed\nThe end of pytest's output for that set on the code as it is today:\n\\\n                f'{self.columns.lru} ' \\\n                f'FROM {self.table_name} ' \\\n                f\"WHERE {self.columns.reference} = '{str(ref)}' \" \\\n                f'GROUP BY {self.columns.reference} '  # OTHERWISE IT FAILS THE MAX()\n    \n        with self.db_connection() as conn:\n            r = conn.execute(query)\n            row = r.fetchone()\n        if row is None:\n>           raise ConanReferenceDoesNotExistInDB(f\"Recipe '{ref}' not found\")\nE           conan.internal.errors.ConanReferenceDoesNotExistInDB: Recipe 'pyreq/0.1' not found\n\n/work/conan/internal/cache/db/recipes_table.py:105: ConanReferenceDoesNotExistInDB\n---------------------------- Captured stdout setup -----------------------------\nRemoved remotes:\nconancenter: https://center2.conan.io [Verify SSL: True, Enabled: True]\nRemove summary:\nLocal Cache\n  pyreq/0.1#5913a3b1f06cdf87409bc3d0976aa99a: Removed recipe and all binaries\n---------------------------- Captured stderr setup -----------------------------\nWARN: Workspace found: /tmp/pytest-of-unknown/pytest-0/test_workspace_create_resolves0/ws\nWARN: experimental: The Workspace feature is experimental\nconanws.py doesn't exist in /tmp/pytest-of-unknown/pytest-0/test_workspace_create_resolves0/ws, using default behavior\nWARN: Workspace found: /tmp/pytest-of-unknown/pytest-0/test_workspace_create_resolves0/ws\nWARN: experimental: The Workspace feature is experimental\nconanws.py doesn't exist in /tmp/pytest-of-unknown/pytest-0/test_workspace_create_resolves0/ws, using default behavior\nWARN: Workspace found: /tmp/pytest-of-unknown/pytest-0/test_workspace_create_resolves0/ws\nWARN: experimental: The Workspace feature is experimental\nconanws.py doesn't exist in /tmp/pytest-of-unknown/pytest-0/test_workspace_create_resolves0/ws, using default behavior\npyreq/0.1: Not found in local cache, looking in remotes...\npyreq/0.1: Checking remote: myremote\npyreq/0.1: Downloaded recipe revision 5913a3b1f06cdf87409bc3d0976aa99a\nReference 'pkg/0.1' added to workspace\nWARN: Workspace found: /tmp/pytest-of-unknown/pytest-0/test_workspace_create_resolves0/ws\nWARN: experimental: The Workspace feature is experimental\nconanws.py doesn't exist in /tmp/pytest-of-unknown/pytest-0/test_workspace_create_resolves0/ws, using default behavior\n----------------------------- Captured stderr call -----------------------------\nWARN: Workspace found: /tmp/pytest-of-unknown/pytest-0/test_workspace_create_resolves0/ws\nWARN: experimental: The Workspace feature is experimental\nconanws.py doesn't exist in /tmp/pytest-of-unknown/pytest-0/test_workspace_create_resolves0/ws, using default behavior\n=========================== short test summary info ============================\nFAILED test/integration/workspace/test_workspace_create_remote_python_requires.py::test_workspace_install_fetches_python_requires_from_remote\nFAILED test/integration/workspace/test_workspace_create_remote_python_requires.py::test_workspace_create_resolves_python_requires_from_remote\n2 failed in 0.61s\n\n",
+        "faults": [
+          {
+            "kind": "AssertsAnUnsaidLiteral",
+            "subject": "test/integration/workspace/test_workspace_create_remote_python_requires.py::test_workspace_create_resolves_python_requires_from_remote",
+            "detail": "pyreq/0.1: Downloaded recipe revision"
+          }
+        ]
+      }
+    ],
+    "files": {
+      "test/integration/workspace/test_workspace_create_remote_python_requires.py": "import json\nimport textwrap\n\nimport pytest\n\nfrom conan.test.utils.tools import TestClient\n\n\nPYREQ = textwrap.dedent('''\\\n    from conan import ConanFile\n\n    class MyBase:\n        pass\n\n    class PyReq(ConanFile):\n        name = \"pyreq\"\n        version = \"0.1\"\n        package_type = \"python-require\"\n    ''')\n\nPKG = textwrap.dedent('''\\\n    from conan import ConanFile\n\n    class Pkg(ConanFile):\n        name = \"pkg\"\n        version = \"0.1\"\n        python_requires = \"pyreq/0.1\"\n        python_requires_extend = \"pyreq.MyBase\"\n    ''')\n\n\n@pytest.fixture\ndef client():\n    c = TestClient(default_server_user=True)\n    c.save({\"pyreq/conanfile.py\": PYREQ})\n    c.run(\"create pyreq\")\n    c.run(\"upload pyreq/0.1 -r default -c\")\n    c.save({\"ws/pkg/conanfile.py\": PKG})\n    c.current_folder = c.current_folder + \"/ws\"\n    c.run(\"workspace init .\")\n    c.run(\"workspace add pkg\")\n    c.run(\"remove -c pyreq/0.1\")\n    return c\n\n\ndef test_setup_has_python_requires_only_on_remote(client):\n    \"\"\"The python_requires package is on the remote but not in the cache, and the package is in the workspace.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    client.run('list \"pyreq/*\" --format=json')\n    local = json.loads(client.stdout)\n    assert \"pyreq/0.1\" not in local.get(\"Local Cache\", {})\n    client.run('list \"pyreq/*\" -r default --format=json')\n    remote = json.loads(client.stdout)\n    assert \"pyreq/0.1\" in remote[\"default\"]\n    client.run(\"workspace info\")\n    assert \"pkg\" in client.stdout\n\n\ndef test_workspace_create_resolves_python_requires_from_remote(client):\n    \"\"\"Workspace create downloads the python_requires from the remote and creates the package in the cache.\n\n    Checks the answer on: R1\n    \"\"\"\n    client.run(\"workspace create\")\n    assert \"No remote defined\" not in client.out\n    assert \"pyreq/0.1: Downloaded recipe revision\" in client.out\n    client.run('list \"pkg/0.1:*\" --format=json')\n    data = json.loads(client.stdout)\n    revisions = data[\"Local Cache\"][\"pkg/0.1\"][\"revisions\"]\n    assert revisions\n    rev = list(revisions.values())[0]\n    assert rev.get(\"packages\")\n\n\ndef test_workspace_create_leaves_python_requires_in_cache(client):\n    \"\"\"After workspace create the python_requires that was only on the remote is in the cache.\n\n    Checks the answer on: R1\n    \"\"\"\n    client.run(\"workspace create\")\n    assert \"No remote defined\" not in client.out\n    client.run('list \"pyreq/*\" --format=json')\n    data = json.loads(client.stdout)\n    assert \"pyreq/0.1\" in data[\"Local Cache\"]\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "test/integration/workspace/test_workspace_create_remote_python_requires.py::test_setup_has_python_requires_only_on_remote",
+      "behaviour": "The python_requires package is on the remote but not in the cache, and the package is in the workspace.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard"
+    },
+    {
+      "test": "test/integration/workspace/test_workspace_create_remote_python_requires.py::test_workspace_create_resolves_python_requires_from_remote",
+      "behaviour": "Workspace create downloads the python_requires from the remote and creates the package in the cache.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour"
+    },
+    {
+      "test": "test/integration/workspace/test_workspace_create_remote_python_requires.py::test_workspace_create_leaves_python_requires_in_cache",
+      "behaviour": "After workspace create the python_requires that was only on the remote is in the cache.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour"
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "NoSealedSuite",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "NoSealedSuite",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-2",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "NoSealedSuite"
+  },
+  "spend": {
+    "calls": 9,
+    "usd": 1.5255999999999998,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 9,
+        "usd": 1.5255999999999998
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

@@ -1,0 +1,99 @@
+# A repo of issue #226, step 2 (experiments/sympy-blind-2026-11/README.md). Every key is required; see engine/README.md,
+# section Contracts. Mine window: 2026-06-01 to 2026-11-18. Read from .github/workflows/runtests.yml and
+# requirements-dev.txt at the base commits on 2026-11-19; the step paused before the limits were measured.
+# CI's jobs Code Quality and Tests run on Python 3.14 at every base of the window.
+base_image = "python:3.14-slim@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f"
+system_packages = []
+# CI's Tests job: `pip install -r requirements-dev.txt`, then `pip install .`, whose only dependency is mpmath, which
+# requirements-dev.txt also names. The engine imports sympy from the checkout, so the project is not installed.
+# requirements-dev.txt pins nothing, so the resolution is as of the base commit's own date (decision 185), as for tox
+# and moto.
+# setuptools: CI's Code Quality job installs it, and its step `bin/test_setup.py` (the gate check `setup-lists`)
+# imports setup.py.
+dependency_files = ["requirements-dev.txt"]
+install_command = [
+    "uv", "pip", "install", "--quiet", "--python", "{python}", "--exclude-newer", "{base_date}",
+    "-r", "requirements-dev.txt", "setuptools",
+]
+install_env = {}
+test_command = ["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "{test_files}"]
+# Placeholders, not measurements: the whole suite's time and memory were not measured before #226 step 2 paused
+# (experiments/sympy-blind-2026-11/README.md, section 6). No agent may run on this config until they are.
+test_timeout_seconds = 600
+attempt_timeout_seconds = 1500
+validate_timeout_seconds = 300
+# CI runs `pytest -n auto --timeout 10`; the per-test timeout of 10 s is left out, because at 2 CPUs on a shared machine
+# it would fail tests that CI's runners pass in time. pyproject.toml's addopts already leave out the `slow` and `tooslow`
+# tests, as CI's Tests job does.
+env = { PYTHONPATH = "{checkout}" }
+container_memory = "4g"
+container_tmp = "512m"
+container_cpus = 2
+container_pids = 512
+test_globs = ["sympy/*/tests/*"]
+runnable_test_globs = ["sympy/*/tests/test_*.py"]
+source_globs = ["sympy/*"]
+test_support_globs = []
+testing_folders = []
+prompt_source = "pr_and_issue"
+public_json_sources = []
+unsupported_globs = []
+# The install is resolved from requirements-dev.txt at image build, so a change to it gets its own image.
+reject_dependency_changes = false
+# From 2026-08-29 sympy/release.py takes the version from sympy/_version.py, which setuptools-scm writes into a wheel,
+# and else from `git describe`, and raises ImportError when that finds no tag. A checkout here has no tags, so this
+# stand-in gives the version; at older bases release.py sets it itself and nothing imports this file.
+checkout_files = { "sympy/_version.py" = "from __future__ import annotations\n\n__version__ = \"1.15.0.dev0\"\n__commit_id__: str | None = None\n" }
+exclude = []
+base_branches = ["master"]
+skipped_tests_allowed = true
+# Release notes go in the pull request description, which sympy-bot checks; no file of the diff holds them.
+release_note_folder = ""
+lint_install_command = []
+bare_system_packages = []
+offline_files = []
+offline_source_command = []
+
+# Merge gate (engine/README.md, section Merge gate; experiments/sympy-blind-2026-11/README.md): the steps of CI's job
+# Code Quality, which runs first on every pull request and blocks the rest, that a diff can be graded on and that need
+# no tool CI installs unpinned. Each judges the whole tree, as CI runs it, so each must pass at the base.
+# sympy/testing/tests/test_code_quality.py, which `bin/test quality` runs. Its test_files, the test that reads every
+# file (trailing whitespace, tabs, implicit imports, unicode, the __future__ import), is marked @slow at 96 of the
+# 100 Validated bases, so CI's step `bin/test quality` deselects it there and CI's job Slow Tests (`pytest -m slow`)
+# runs it. `-m ""` replaces pyproject.toml's `-m 'not slow and not tooslow'`, so the check runs the file's tests of
+# both jobs at every base.
+[[gate]]
+name = "code-quality"
+source = ".github/workflows/runtests.yml, job code-quality, step `Basic code quality tests` (`bin/test quality`), and job tests-slow (`pytest -m slow`) for its test_files"
+command = ["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "-m", "", "sympy/testing/tests/test_code_quality.py"]
+base_must_pass = true
+# sympy/testing/quality_unicode.py is not a config path: it holds the whitelist of files that may hold unicode, and
+# the check's own message tells a contributor to add a file there (29815 does), so editing it is following the rule.
+config_paths = ["sympy/testing/tests/test_code_quality.py"]
+rule_file = "doc/src/contributing/new-contributors-guide/writing-tests.md"
+rule_section = "Code Quality Checks"
+
+[[gate]]
+name = "invalid-escapes"
+source = ".github/workflows/runtests.yml, job code-quality, step `Detect invalid escapes like '\\e'`"
+command = ["{python}", "-We:invalid", "-We::SyntaxWarning", "-m", "compileall", "-f", "-q", "sympy/"]
+base_must_pass = true
+config_paths = []
+
+# bin/test_setup.py asks that setup.py lists every package and test package; CI ran it until 2026-11-03, when the
+# package list moved to pyproject.toml and the step was removed. At a base without it there is no such rule, so the
+# check passes.
+[[gate]]
+name = "setup-lists"
+source = ".github/workflows/runtests.yml, job code-quality, step `Test all modules are listed in setup.py` (`bin/test_setup.py`), until 2026-11-03"
+command = ["sh", "-c", "test ! -f bin/test_setup.py || exec {python} bin/test_setup.py"]
+base_must_pass = true
+config_paths = ["bin/test_setup.py", "bin/generate_module_list.py", "bin/generate_test_list.py"]
+
+# Not checks, each a step of CI on a pull request: `ruff check sympy`, `flake8 sympy` (until 2026-09-03),
+# `bin/slotscheck`, `mypy sympy` (jobs Mypy and Mypy With python-flint) and `sphinx-lint doc/` are installed unpinned
+# from requirements-dev.txt when CI runs, so no image holds the version a base's CI ran, as tox's type env
+# (decision 170); writing-tests.md asks for "the latest version of Ruff". Check Authors (`bin/mailmap_check.py`) reads
+# commit authors, not the diff. sympy-bot's release-notes status reads the pull request description, not the diff.
+# Docs builds (Build Docs, CircleCI), doctests, the test jobs, sdist Check, Python 2 Import check and Benchmarks are
+# builds or tests, not rule checks.

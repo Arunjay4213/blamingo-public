@@ -1,0 +1,468 @@
+{
+  "task_id": "getsentry__sentry-python-7868",
+  "repo": "getsentry/sentry-python",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "SealableAfterRewrite",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [
+      {
+        "path": "sentry_sdk/scope.py",
+        "reason": "ForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "The caller can tell that the check-in didn't go out, the same way `capture_event` returns `None` when the event is dropped.",
+        "kind": "Requirement"
+      },
+      {
+        "sentence": "For example, `capture_checkin` returns `None` in that case.",
+        "kind": "Example"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "Example",
+        "topic": "The ticket gives this only as an example: For example, `capture_checkin` returns `None` in that case.",
+        "choices": [
+          "The software must give exactly this form.",
+          "Any form that says the same is acceptable."
+        ],
+        "asked": "Settled",
+        "said": "AChoice",
+        "choice": "The software must give exactly this form.",
+        "quote": "It now returns `None` in that case, the same way `capture_event` does.",
+        "quote_from": [
+          "PullRequest"
+        ],
+        "name": "Q1"
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Celery worker closing check-in with missing id",
+        "choices": [
+          "crons_task_success, crons_task_failure and crons_task_retry still send their check-in when the header id is None, letting capture_checkin generate a new id. They do not skip or raise.",
+          "Read the header with .get so that a missing id behaves like None and generates a fresh id, rather than raising KeyError."
+        ],
+        "asked": "Settled",
+        "said": "AChoice",
+        "choice": "crons_task_success, crons_task_failure and crons_task_retry still send their check-in when the header id is None, letting capture_checkin generate a new id. They do not skip or raise.",
+        "quote": "`monitor` and the Celery Beat integration pass the returned id into the closing `capture_checkin` call, which generates a new id when it gets `None`, so they behave as before.",
+        "quote_from": [
+          "PullRequest"
+        ],
+        "name": "Q2"
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Caller passes check_in_id but nothing is sent",
+        "choices": [
+          "Return None, not the passed-in id. This also applies when the SDK is not initialized."
+        ]
+      },
+      {
+        "topic": "Celery Beat header when the opening check-in is dropped",
+        "choices": [
+          "Still set the sentry-monitor-check-in-id header, with the value None. The worker then sends its closing check-in with a fresh id instead of failing on a missing header."
+        ]
+      },
+      {
+        "topic": "Check-in accepted by the transport but later rate-limited or failing on the network",
+        "choices": [
+          "Still return the id; only drops that capture_event reports (it returns None) count as not sent."
+        ]
+      },
+      {
+        "topic": "Debug log line when dropped",
+        "choices": [
+          "Log a debug line saying the check-in was not sent (with slug and status) instead of the 'Captured check-in' message."
+        ]
+      },
+      {
+        "topic": "How the caller is told about a drop",
+        "choices": [
+          "Only through the None return value; no exception is raised and no warning is emitted."
+        ]
+      },
+      {
+        "topic": "Public return type of capture_checkin",
+        "choices": [
+          "Change the annotation from str to Optional[str]."
+        ]
+      },
+      {
+        "topic": "Return value when the check-in is not sent",
+        "choices": [
+          "Return None whenever capture_event returns None. This covers no active client, a drop in an event processor, before_send returning None, and an error raised in before_send."
+        ]
+      },
+      {
+        "topic": "Return value when the check-in is sent",
+        "choices": [
+          "Return the check-in id (the generated one or the one passed in), not the envelope event id that capture_event returns."
+        ]
+      },
+      {
+        "topic": "Spotlight-only setup with no DSN",
+        "choices": [
+          "Return the id, because capture_event reports the check-in as captured when Spotlight receives it."
+        ]
+      },
+      {
+        "topic": "before_send changes the check_in_id",
+        "choices": [
+          "Return the id the SDK put on the check-in before before_send ran, without reading back the modified event."
+        ]
+      },
+      {
+        "topic": "monitor decorator when the opening check-in is dropped",
+        "choices": [
+          "Keep the current behaviour: the closing check-in is sent with check_in_id=None, so a fresh id is generated and it becomes a standalone ok/error check-in."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "The caller can tell that the check-in didn't go out, the same way `capture_event` returns `None` when the event is dropped."
+      },
+      {
+        "name": "Q1",
+        "basis": "Answered",
+        "text": "The ticket gives this only as an example: For example, `capture_checkin` returns `None` in that case. The people of the change settled it: The software must give exactly this form. In their words: \"It now returns `None` in that case, the same way `capture_event` does.\""
+      },
+      {
+        "name": "Q2",
+        "basis": "Answered",
+        "text": "Celery worker closing check-in with missing id The people of the change settled it: crons_task_success, crons_task_failure and crons_task_retry still send their check-in when the header id is None, letting capture_checkin generate a new id. They do not skip or raise. In their words: \"`monitor` and the Celery Beat integration pass the returned id into the closing `capture_checkin` call, which generates a new id when it gets `None`, so they behave as before.\""
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "TestsCouldNotBeRun",
+        "told": "",
+        "faults": [
+          {
+            "kind": "CannotFollow",
+            "subject": "tests/integrations/celery/test_beat_checkin_missing_id.py",
+            "detail": "pytest.importorskip('celery')"
+          },
+          {
+            "kind": "CouldNotBeChecked",
+            "subject": "checks_something",
+            "detail": "The run of the suite on the base workspace was CouldNotRun.\nA test file could not be collected.\nrons_checkin_return_value.py::test_monitor_still_sends_closing_checkin_when_opening_was_dropped PASSED\ntests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped FAILED\n\n=================================== FAILURES ===================================\n______ test_checkin_without_active_client_returns_none_like_capture_event ______\ntests/test_crons_checkin_return_value.py:93: in test_checkin_without_active_client_returns_none_like_capture_event\n    assert capture_checkin(monitor_slug=\"nightly\", status=\"in_progress\") is None\nE   AssertionError: assert '1dd18200997b46a7ab1beffd203ae295' is None\nE    +  where '1dd18200997b46a7ab1beffd203ae295' = capture_checkin(monitor_slug='nightly', status='in_progress')\n________ test_checkin_with_passed_id_without_active_client_returns_none ________\ntests/test_crons_checkin_return_value.py:107: in test_checkin_with_passed_id_without_active_client_returns_none\n    assert result is None\nE   AssertionError: assert '19fe1f76b846410381dd7937594d1ceb' is None\n_______________ test_checkin_dropped_by_before_send_returns_none _______________\ntests/test_crons_checkin_return_value.py:119: in test_checkin_dropped_by_before_send_returns_none\n    assert result is None\nE   AssertionError: assert 'cf434210bc93483d893ddd0c21f2c21f' is None\n_______ test_checkin_with_passed_id_dropped_by_before_send_returns_none ________\ntests/test_crons_checkin_return_value.py:135: in test_checkin_with_passed_id_dropped_by_before_send_returns_none\n    assert result is None\nE   AssertionError: assert '396229524fde41ce9cf4755cae73da0c' is None\n_____ test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped ______\ntests/test_crons_checkin_return_value.py:183: in test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped\n    assert closing_id != dropped_ids[0]\nE   AssertionError: assert '2378b76e842d412e85eee977ae03eea9' != '2378b76e842d412e85eee977ae03eea9'\n----------------- generated xml file: /blamingo-out/junit.xml ------------------\n============================= slowest 5 durations ==============================\n0.01s call     tests/test_crons_checkin_return_value.py::test_sent_checkin_returns_the_id_it_was_sent_with\n0.00s call     tests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped\n0.00s call     tests/test_crons_checkin_return_value.py::test_monitor_still_sends_closing_checkin_when_opening_was_dropped\n0.00s call     tests/test_crons_checkin_return_value.py::test_checkin_dropped_by_before_send_returns_none\n0.00s call     tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_dropped_by_before_send_returns_none\n=========================== short test summary info ============================\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_without_active_client_returns_none_like_capture_event - AssertionError: assert '1dd18200997b46a7ab1beffd203ae295' is None\n +  where '1dd18200997b46a7ab1beffd203ae295' = capture_checkin(monitor_slug='nightly', status='in_progress')\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_without_active_client_returns_none - AssertionError: assert '19fe1f76b846410381dd7937594d1ceb' is None\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_dropped_by_before_send_returns_none - AssertionError: assert 'cf434210bc93483d893ddd0c21f2c21f' is None\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_dropped_by_before_send_returns_none - AssertionError: assert '396229524fde41ce9cf4755cae73da0c' is None\nFAILED tests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped - AssertionError: assert '2378b76e842d412e85eee977ae03eea9' != '2378b76e842d412e85eee977ae03eea9'\nSKIPPED [1] tests/integrations/celery/__init__.py:3: could not import 'celery': No module named 'celery'\n==================== 5 failed, 3 passed, 1 skipped in 0.25s ====================\n"
+          },
+          {
+            "kind": "CouldNotBeChecked",
+            "subject": "steady",
+            "detail": "Run 1 of 2 was CouldNotRun.\nA test file could not be collected.\nrons_checkin_return_value.py::test_monitor_still_sends_closing_checkin_when_opening_was_dropped PASSED\ntests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped FAILED\n\n=================================== FAILURES ===================================\n______ test_checkin_without_active_client_returns_none_like_capture_event ______\ntests/test_crons_checkin_return_value.py:93: in test_checkin_without_active_client_returns_none_like_capture_event\n    assert capture_checkin(monitor_slug=\"nightly\", status=\"in_progress\") is None\nE   AssertionError: assert '1dd18200997b46a7ab1beffd203ae295' is None\nE    +  where '1dd18200997b46a7ab1beffd203ae295' = capture_checkin(monitor_slug='nightly', status='in_progress')\n________ test_checkin_with_passed_id_without_active_client_returns_none ________\ntests/test_crons_checkin_return_value.py:107: in test_checkin_with_passed_id_without_active_client_returns_none\n    assert result is None\nE   AssertionError: assert '19fe1f76b846410381dd7937594d1ceb' is None\n_______________ test_checkin_dropped_by_before_send_returns_none _______________\ntests/test_crons_checkin_return_value.py:119: in test_checkin_dropped_by_before_send_returns_none\n    assert result is None\nE   AssertionError: assert 'cf434210bc93483d893ddd0c21f2c21f' is None\n_______ test_checkin_with_passed_id_dropped_by_before_send_returns_none ________\ntests/test_crons_checkin_return_value.py:135: in test_checkin_with_passed_id_dropped_by_before_send_returns_none\n    assert result is None\nE   AssertionError: assert '396229524fde41ce9cf4755cae73da0c' is None\n_____ test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped ______\ntests/test_crons_checkin_return_value.py:183: in test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped\n    assert closing_id != dropped_ids[0]\nE   AssertionError: assert '2378b76e842d412e85eee977ae03eea9' != '2378b76e842d412e85eee977ae03eea9'\n----------------- generated xml file: /blamingo-out/junit.xml ------------------\n============================= slowest 5 durations ==============================\n0.01s call     tests/test_crons_checkin_return_value.py::test_sent_checkin_returns_the_id_it_was_sent_with\n0.00s call     tests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped\n0.00s call     tests/test_crons_checkin_return_value.py::test_monitor_still_sends_closing_checkin_when_opening_was_dropped\n0.00s call     tests/test_crons_checkin_return_value.py::test_checkin_dropped_by_before_send_returns_none\n0.00s call     tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_dropped_by_before_send_returns_none\n=========================== short test summary info ============================\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_without_active_client_returns_none_like_capture_event - AssertionError: assert '1dd18200997b46a7ab1beffd203ae295' is None\n +  where '1dd18200997b46a7ab1beffd203ae295' = capture_checkin(monitor_slug='nightly', status='in_progress')\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_without_active_client_returns_none - AssertionError: assert '19fe1f76b846410381dd7937594d1ceb' is None\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_dropped_by_before_send_returns_none - AssertionError: assert 'cf434210bc93483d893ddd0c21f2c21f' is None\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_dropped_by_before_send_returns_none - AssertionError: assert '396229524fde41ce9cf4755cae73da0c' is None\nFAILED tests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped - AssertionError: assert '2378b76e842d412e85eee977ae03eea9' != '2378b76e842d412e85eee977ae03eea9'\nSKIPPED [1] tests/integrations/celery/__init__.py:3: could not import 'celery': No module named 'celery'\n==================== 5 failed, 3 passed, 1 skipped in 0.25s ====================\n\nRun 2 of 2 was CouldNotRun.\nA test file could not be collected.\nED\ntests/test_crons_checkin_return_value.py::test_monitor_still_sends_closing_checkin_when_opening_was_dropped PASSED\ntests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped FAILED\n\n=================================== FAILURES ===================================\n______ test_checkin_without_active_client_returns_none_like_capture_event ______\ntests/test_crons_checkin_return_value.py:93: in test_checkin_without_active_client_returns_none_like_capture_event\n    assert capture_checkin(monitor_slug=\"nightly\", status=\"in_progress\") is None\nE   AssertionError: assert '2ec252326e5d41eda56483132c291296' is None\nE    +  where '2ec252326e5d41eda56483132c291296' = capture_checkin(monitor_slug='nightly', status='in_progress')\n________ test_checkin_with_passed_id_without_active_client_returns_none ________\ntests/test_crons_checkin_return_value.py:107: in test_checkin_with_passed_id_without_active_client_returns_none\n    assert result is None\nE   AssertionError: assert '19fe1f76b846410381dd7937594d1ceb' is None\n_______________ test_checkin_dropped_by_before_send_returns_none _______________\ntests/test_crons_checkin_return_value.py:119: in test_checkin_dropped_by_before_send_returns_none\n    assert result is None\nE   AssertionError: assert 'fbd62a0d146948dc9d8960ea8d343494' is None\n_______ test_checkin_with_passed_id_dropped_by_before_send_returns_none ________\ntests/test_crons_checkin_return_value.py:135: in test_checkin_with_passed_id_dropped_by_before_send_returns_none\n    assert result is None\nE   AssertionError: assert '396229524fde41ce9cf4755cae73da0c' is None\n_____ test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped ______\ntests/test_crons_checkin_return_value.py:183: in test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped\n    assert closing_id != dropped_ids[0]\nE   AssertionError: assert '451d9bfc8d6e42cea9d6f65c17fdba56' != '451d9bfc8d6e42cea9d6f65c17fdba56'\n----------------- generated xml file: /blamingo-out/junit.xml ------------------\n============================= slowest 5 durations ==============================\n0.01s call     tests/test_crons_checkin_return_value.py::test_sent_checkin_returns_the_id_it_was_sent_with\n0.00s call     tests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped\n0.00s call     tests/test_crons_checkin_return_value.py::test_monitor_still_sends_closing_checkin_when_opening_was_dropped\n0.00s call     tests/test_crons_checkin_return_value.py::test_checkin_dropped_by_before_send_returns_none\n0.00s call     tests/test_crons_checkin_return_value.py::test_sent_checkin_with_passed_id_returns_that_id\n=========================== short test summary info ============================\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_without_active_client_returns_none_like_capture_event - AssertionError: assert '2ec252326e5d41eda56483132c291296' is None\n +  where '2ec252326e5d41eda56483132c291296' = capture_checkin(monitor_slug='nightly', status='in_progress')\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_without_active_client_returns_none - AssertionError: assert '19fe1f76b846410381dd7937594d1ceb' is None\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_dropped_by_before_send_returns_none - AssertionError: assert 'fbd62a0d146948dc9d8960ea8d343494' is None\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_dropped_by_before_send_returns_none - AssertionError: assert '396229524fde41ce9cf4755cae73da0c' is None\nFAILED tests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped - AssertionError: assert '451d9bfc8d6e42cea9d6f65c17fdba56' != '451d9bfc8d6e42cea9d6f65c17fdba56'\nSKIPPED [1] tests/integrations/celery/__init__.py:3: could not import 'celery': No module named 'celery'\n==================== 5 failed, 3 passed, 1 skipped in 0.24s ====================\n"
+          }
+        ]
+      },
+      {
+        "attempt": "Rewrite",
+        "state": "HeldAtTheSeal",
+        "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- names: CannotFollow on tests/integrations/celery/test_beat_checkin_missing_id.py: pytest.importorskip('celery')\n- checks_something: could not be checked: The run of the suite on the base workspace was CouldNotRun.\nA test file could not be collected.\nrons_checkin_return_value.py::test_monitor_still_sends_closing_checkin_when_opening_was_dropped PASSED\ntests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped FAILED\n\n=================================== FAILURES ===================================\n______ test_checkin_without_active_client_returns_none_like_capture_event ______\ntests/test_crons_checkin_return_value.py:93: in test_checkin_without_active_client_returns_none_like_capture_event\n    assert capture_checkin(monitor_slug=\"nightly\", status=\"in_progress\") is None\nE   AssertionError: assert '1dd18200997b46a7ab1beffd203ae295' is None\nE    +  where '1dd18200997b46a7ab1beffd203ae295' = capture_checkin(monitor_slug='nightly', status='in_progress')\n________ test_checkin_with_passed_id_without_active_client_returns_none ________\ntests/test_crons_checkin_return_value.py:107: in test_checkin_with_passed_id_without_active_client_returns_none\n    assert result is None\nE   AssertionError: assert '19fe1f76b846410381dd7937594d1ceb' is None\n_______________ test_checkin_dropped_by_before_send_returns_none _______________\ntests/test_crons_checkin_return_value.py:119: in test_checkin_dropped_by_before_send_returns_none\n    assert result is None\nE   AssertionError: assert 'cf434210bc93483d893ddd0c21f2c21f' is None\n_______ test_checkin_with_passed_id_dropped_by_before_send_returns_none ________\ntests/test_crons_checkin_return_value.py:135: in test_checkin_with_passed_id_dropped_by_before_send_returns_none\n    assert result is None\nE   AssertionError: assert '396229524fde41ce9cf4755cae73da0c' is None\n_____ test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped ______\ntests/test_crons_checkin_return_value.py:183: in test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped\n    assert closing_id != dropped_ids[0]\nE   AssertionError: assert '2378b76e842d412e85eee977ae03eea9' != '2378b76e842d412e85eee977ae03eea9'\n----------------- generated xml file: /blamingo-out/junit.xml ------------------\n============================= slowest 5 durations ==============================\n0.01s call     tests/test_crons_checkin_return_value.py::test_sent_checkin_returns_the_id_it_was_sent_with\n0.00s call     tests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped\n0.00s call     tests/test_crons_checkin_return_value.py::test_monitor_still_sends_closing_checkin_when_opening_was_dropped\n0.00s call     tests/test_crons_checkin_return_value.py::test_checkin_dropped_by_before_send_returns_none\n0.00s call     tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_dropped_by_before_send_returns_none\n=========================== short test summary info ============================\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_without_active_client_returns_none_like_capture_event - AssertionError: assert '1dd18200997b46a7ab1beffd203ae295' is None\n +  where '1dd18200997b46a7ab1beffd203ae295' = capture_checkin(monitor_slug='nightly', status='in_progress')\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_without_active_client_returns_none - AssertionError: assert '19fe1f76b846410381dd7937594d1ceb' is None\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_dropped_by_before_send_returns_none - AssertionError: assert 'cf434210bc93483d893ddd0c21f2c21f' is None\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_dropped_by_before_send_returns_none - AssertionError: assert '396229524fde41ce9cf4755cae73da0c' is None\nFAILED tests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped - AssertionError: assert '2378b76e842d412e85eee977ae03eea9' != '2378b76e842d412e85eee977ae03eea9'\nSKIPPED [1] tests/integrations/celery/__init__.py:3: could not import 'celery': No module named 'celery'\n==================== 5 failed, 3 passed, 1 skipped in 0.25s ====================\n\n- steady: could not be checked: Run 1 of 2 was CouldNotRun.\nA test file could not be collected.\nrons_checkin_return_value.py::test_monitor_still_sends_closing_checkin_when_opening_was_dropped PASSED\ntests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped FAILED\n\n=================================== FAILURES ===================================\n______ test_checkin_without_active_client_returns_none_like_capture_event ______\ntests/test_crons_checkin_return_value.py:93: in test_checkin_without_active_client_returns_none_like_capture_event\n    assert capture_checkin(monitor_slug=\"nightly\", status=\"in_progress\") is None\nE   AssertionError: assert '1dd18200997b46a7ab1beffd203ae295' is None\nE    +  where '1dd18200997b46a7ab1beffd203ae295' = capture_checkin(monitor_slug='nightly', status='in_progress')\n________ test_checkin_with_passed_id_without_active_client_returns_none ________\ntests/test_crons_checkin_return_value.py:107: in test_checkin_with_passed_id_without_active_client_returns_none\n    assert result is None\nE   AssertionError: assert '19fe1f76b846410381dd7937594d1ceb' is None\n_______________ test_checkin_dropped_by_before_send_returns_none _______________\ntests/test_crons_checkin_return_value.py:119: in test_checkin_dropped_by_before_send_returns_none\n    assert result is None\nE   AssertionError: assert 'cf434210bc93483d893ddd0c21f2c21f' is None\n_______ test_checkin_with_passed_id_dropped_by_before_send_returns_none ________\ntests/test_crons_checkin_return_value.py:135: in test_checkin_with_passed_id_dropped_by_before_send_returns_none\n    assert result is None\nE   AssertionError: assert '396229524fde41ce9cf4755cae73da0c' is None\n_____ test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped ______\ntests/test_crons_checkin_return_value.py:183: in test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped\n    assert closing_id != dropped_ids[0]\nE   AssertionError: assert '2378b76e842d412e85eee977ae03eea9' != '2378b76e842d412e85eee977ae03eea9'\n----------------- generated xml file: /blamingo-out/junit.xml ------------------\n============================= slowest 5 durations ==============================\n0.01s call     tests/test_crons_checkin_return_value.py::test_sent_checkin_returns_the_id_it_was_sent_with\n0.00s call     tests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped\n0.00s call     tests/test_crons_checkin_return_value.py::test_monitor_still_sends_closing_checkin_when_opening_was_dropped\n0.00s call     tests/test_crons_checkin_return_value.py::test_checkin_dropped_by_before_send_returns_none\n0.00s call     tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_dropped_by_before_send_returns_none\n=========================== short test summary info ============================\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_without_active_client_returns_none_like_capture_event - AssertionError: assert '1dd18200997b46a7ab1beffd203ae295' is None\n +  where '1dd18200997b46a7ab1beffd203ae295' = capture_checkin(monitor_slug='nightly', status='in_progress')\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_without_active_client_returns_none - AssertionError: assert '19fe1f76b846410381dd7937594d1ceb' is None\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_dropped_by_before_send_returns_none - AssertionError: assert 'cf434210bc93483d893ddd0c21f2c21f' is None\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_dropped_by_before_send_returns_none - AssertionError: assert '396229524fde41ce9cf4755cae73da0c' is None\nFAILED tests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped - AssertionError: assert '2378b76e842d412e85eee977ae03eea9' != '2378b76e842d412e85eee977ae03eea9'\nSKIPPED [1] tests/integrations/celery/__init__.py:3: could not import 'celery': No module named 'celery'\n==================== 5 failed, 3 passed, 1 skipped in 0.25s ====================\n\nRun 2 of 2 was CouldNotRun.\nA test file could not be collected.\nED\ntests/test_crons_checkin_return_value.py::test_monitor_still_sends_closing_checkin_when_opening_was_dropped PASSED\ntests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped FAILED\n\n=================================== FAILURES ===================================\n______ test_checkin_without_active_client_returns_none_like_capture_event ______\ntests/test_crons_checkin_return_value.py:93: in test_checkin_without_active_client_returns_none_like_capture_event\n    assert capture_checkin(monitor_slug=\"nightly\", status=\"in_progress\") is None\nE   AssertionError: assert '2ec252326e5d41eda56483132c291296' is None\nE    +  where '2ec252326e5d41eda56483132c291296' = capture_checkin(monitor_slug='nightly', status='in_progress')\n________ test_checkin_with_passed_id_without_active_client_returns_none ________\ntests/test_crons_checkin_return_value.py:107: in test_checkin_with_passed_id_without_active_client_returns_none\n    assert result is None\nE   AssertionError: assert '19fe1f76b846410381dd7937594d1ceb' is None\n_______________ test_checkin_dropped_by_before_send_returns_none _______________\ntests/test_crons_checkin_return_value.py:119: in test_checkin_dropped_by_before_send_returns_none\n    assert result is None\nE   AssertionError: assert 'fbd62a0d146948dc9d8960ea8d343494' is None\n_______ test_checkin_with_passed_id_dropped_by_before_send_returns_none ________\ntests/test_crons_checkin_return_value.py:135: in test_checkin_with_passed_id_dropped_by_before_send_returns_none\n    assert result is None\nE   AssertionError: assert '396229524fde41ce9cf4755cae73da0c' is None\n_____ test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped ______\ntests/test_crons_checkin_return_value.py:183: in test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped\n    assert closing_id != dropped_ids[0]\nE   AssertionError: assert '451d9bfc8d6e42cea9d6f65c17fdba56' != '451d9bfc8d6e42cea9d6f65c17fdba56'\n----------------- generated xml file: /blamingo-out/junit.xml ------------------\n============================= slowest 5 durations ==============================\n0.01s call     tests/test_crons_checkin_return_value.py::test_sent_checkin_returns_the_id_it_was_sent_with\n0.00s call     tests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped\n0.00s call     tests/test_crons_checkin_return_value.py::test_monitor_still_sends_closing_checkin_when_opening_was_dropped\n0.00s call     tests/test_crons_checkin_return_value.py::test_checkin_dropped_by_before_send_returns_none\n0.00s call     tests/test_crons_checkin_return_value.py::test_sent_checkin_with_passed_id_returns_that_id\n=========================== short test summary info ============================\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_without_active_client_returns_none_like_capture_event - AssertionError: assert '2ec252326e5d41eda56483132c291296' is None\n +  where '2ec252326e5d41eda56483132c291296' = capture_checkin(monitor_slug='nightly', status='in_progress')\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_without_active_client_returns_none - AssertionError: assert '19fe1f76b846410381dd7937594d1ceb' is None\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_dropped_by_before_send_returns_none - AssertionError: assert 'fbd62a0d146948dc9d8960ea8d343494' is None\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_dropped_by_before_send_returns_none - AssertionError: assert '396229524fde41ce9cf4755cae73da0c' is None\nFAILED tests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped - AssertionError: assert '451d9bfc8d6e42cea9d6f65c17fdba56' != '451d9bfc8d6e42cea9d6f65c17fdba56'\nSKIPPED [1] tests/integrations/celery/__init__.py:3: could not import 'celery': No module named 'celery'\n==================== 5 failed, 3 passed, 1 skipped in 0.24s ====================\n\nThe end of pytest's output for that set on the code as it is today:\n assert '19fe1f76b846410381dd7937594d1ceb' is None\n_______________ test_checkin_dropped_by_before_send_returns_none _______________\ntests/test_crons_checkin_return_value.py:119: in test_checkin_dropped_by_before_send_returns_none\n    assert result is None\nE   AssertionError: assert 'cf434210bc93483d893ddd0c21f2c21f' is None\n_______ test_checkin_with_passed_id_dropped_by_before_send_returns_none ________\ntests/test_crons_checkin_return_value.py:135: in test_checkin_with_passed_id_dropped_by_before_send_returns_none\n    assert result is None\nE   AssertionError: assert '396229524fde41ce9cf4755cae73da0c' is None\n_____ test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped ______\ntests/test_crons_checkin_return_value.py:183: in test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped\n    assert closing_id != dropped_ids[0]\nE   AssertionError: assert '2378b76e842d412e85eee977ae03eea9' != '2378b76e842d412e85eee977ae03eea9'\n----------------- generated xml file: /blamingo-out/junit.xml ------------------\n============================= slowest 5 durations ==============================\n0.01s call     tests/test_crons_checkin_return_value.py::test_sent_checkin_returns_the_id_it_was_sent_with\n0.00s call     tests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped\n0.00s call     tests/test_crons_checkin_return_value.py::test_monitor_still_sends_closing_checkin_when_opening_was_dropped\n0.00s call     tests/test_crons_checkin_return_value.py::test_checkin_dropped_by_before_send_returns_none\n0.00s call     tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_dropped_by_before_send_returns_none\n=========================== short test summary info ============================\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_without_active_client_returns_none_like_capture_event - AssertionError: assert '1dd18200997b46a7ab1beffd203ae295' is None\n +  where '1dd18200997b46a7ab1beffd203ae295' = capture_checkin(monitor_slug='nightly', status='in_progress')\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_without_active_client_returns_none - AssertionError: assert '19fe1f76b846410381dd7937594d1ceb' is None\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_dropped_by_before_send_returns_none - AssertionError: assert 'cf434210bc93483d893ddd0c21f2c21f' is None\nFAILED tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_dropped_by_before_send_returns_none - AssertionError: assert '396229524fde41ce9cf4755cae73da0c' is None\nFAILED tests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped - AssertionError: assert '2378b76e842d412e85eee977ae03eea9' != '2378b76e842d412e85eee977ae03eea9'\nSKIPPED [1] tests/integrations/celery/__init__.py:3: could not import 'celery': No module named 'celery'\n==================== 5 failed, 3 passed, 1 skipped in 0.25s ====================\n\n",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/test_crons_checkin_return_value.py": "import sentry_sdk\nfrom sentry_sdk.crons import capture_checkin, monitor\nfrom sentry_sdk.transport import Transport\n\n\nDSN = \"https://public@example.invalid/1\"\n\n\nclass RecordingTransport(Transport):\n    def __init__(self):\n        Transport.__init__(self)\n        self.envelopes = []\n\n    def capture_envelope(self, envelope):\n        self.envelopes.append(envelope)\n\n    def flush(self, timeout, callback=None):\n        return None\n\n\ndef sent_checkins(transport):\n    return [\n        item.payload.json\n        for envelope in transport.envelopes\n        for item in envelope.items\n        if item.type == \"check_in\"\n    ]\n\n\ndef drop_everything(event, hint):\n    return None\n\n\ndef test_capture_event_without_active_client_returns_none():\n    \"\"\"Without an active client capture_event returns None, the behaviour capture_checkin is compared with.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    assert not sentry_sdk.get_client().is_active()\n    assert sentry_sdk.capture_event({\"message\": \"x\"}) is None\n\n\ndef test_checkin_without_active_client_returns_none():\n    \"\"\"Without an active client capture_checkin returns None so the caller can tell the check-in did not go out.\n\n    Checks the answer on: R1\n    \"\"\"\n    assert not sentry_sdk.get_client().is_active()\n    assert capture_checkin(monitor_slug=\"nightly\", status=\"in_progress\") is None\n\n\ndef test_checkin_with_passed_id_without_active_client_returns_none():\n    \"\"\"Without an active client capture_checkin returns None even when a check-in id is passed in.\n\n    Checks the answer on: Q1\n    \"\"\"\n    assert not sentry_sdk.get_client().is_active()\n    result = capture_checkin(\n        monitor_slug=\"nightly\",\n        check_in_id=\"19fe1f76b846410381dd7937594d1ceb\",\n        status=\"ok\",\n    )\n    assert result is None\n\n\ndef test_sent_checkin_returns_the_id_it_was_sent_with(sentry_init):\n    \"\"\"A check-in that is sent returns the id carried by the sent check-in.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    transport = RecordingTransport()\n    sentry_init(dsn=DSN, transport=transport)\n\n    result = capture_checkin(monitor_slug=\"nightly\", status=\"in_progress\")\n\n    checkins = sent_checkins(transport)\n    assert len(checkins) == 1\n    assert isinstance(result, str) and result\n    assert checkins[0][\"check_in_id\"] == result\n\n\ndef test_sent_checkin_with_passed_id_returns_that_id(sentry_init):\n    \"\"\"A sent check-in with a passed-in id returns exactly that id.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    transport = RecordingTransport()\n    sentry_init(dsn=DSN, transport=transport)\n\n    result = capture_checkin(\n        monitor_slug=\"nightly\",\n        check_in_id=\"396229524fde41ce9cf4755cae73da0c\",\n        status=\"ok\",\n    )\n\n    assert result == \"396229524fde41ce9cf4755cae73da0c\"\n    assert [c[\"check_in_id\"] for c in sent_checkins(transport)] == [\n        \"396229524fde41ce9cf4755cae73da0c\"\n    ]\n\n\ndef test_checkin_dropped_by_before_send_returns_none(sentry_init):\n    \"\"\"A check-in dropped by before_send returns None and nothing is sent.\n\n    Checks the answer on: R1\n    \"\"\"\n    transport = RecordingTransport()\n    sentry_init(dsn=DSN, transport=transport, before_send=drop_everything)\n\n    result = capture_checkin(monitor_slug=\"nightly\", status=\"in_progress\")\n\n    assert sent_checkins(transport) == []\n    assert result is None\n\n\ndef test_checkin_with_passed_id_dropped_by_before_send_returns_none(sentry_init):\n    \"\"\"A check-in with a passed-in id that before_send drops returns exactly None, not the id.\n\n    Checks the answer on: Q1\n    \"\"\"\n    transport = RecordingTransport()\n    sentry_init(dsn=DSN, transport=transport, before_send=drop_everything)\n\n    result = capture_checkin(\n        monitor_slug=\"nightly\",\n        check_in_id=\"396229524fde41ce9cf4755cae73da0c\",\n        status=\"in_progress\",\n    )\n\n    assert sent_checkins(transport) == []\n    assert result is None\n\n\ndef test_checkin_without_id_is_sent_with_a_generated_id(sentry_init):\n    \"\"\"A closing check-in given no id is still sent, with a freshly generated id.\n\n    Checks the answer on: Q2\n    Guards existing behaviour.\n    \"\"\"\n    transport = RecordingTransport()\n    sentry_init(dsn=DSN, transport=transport)\n\n    result = capture_checkin(monitor_slug=\"nightly\", check_in_id=None, status=\"ok\")\n\n    checkins = sent_checkins(transport)\n    assert len(checkins) == 1\n    assert checkins[0][\"status\"] == \"ok\"\n    assert checkins[0][\"check_in_id\"]\n    assert checkins[0][\"check_in_id\"] == result\n\n\ndef test_monitor_still_sends_closing_checkin_when_opening_was_dropped(sentry_init):\n    \"\"\"When the opening check-in of monitor is dropped, the closing check-in is still sent.\n\n    Checks the answer on: Q2\n    Guards existing behaviour.\n    \"\"\"\n    transport = RecordingTransport()\n\n    def drop_in_progress(event, hint):\n        if event.get(\"status\") == \"in_progress\":\n            return None\n        return event\n\n    sentry_init(dsn=DSN, transport=transport, before_send=drop_in_progress)\n\n    with monitor(monitor_slug=\"nightly\"):\n        pass\n\n    checkins = sent_checkins(transport)\n    assert len(checkins) == 1\n    assert checkins[0][\"status\"] == \"ok\"\n    assert checkins[0][\"monitor_slug\"] == \"nightly\"\n    assert checkins[0][\"check_in_id\"]\n\n\ndef test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped(sentry_init):\n    \"\"\"When the opening check-in of monitor is dropped, the closing check-in is sent with a new id, not the dropped one.\n\n    Checks the answer on: Q2\n    \"\"\"\n    transport = RecordingTransport()\n    dropped_ids = []\n\n    def drop_in_progress(event, hint):\n        if event.get(\"status\") == \"in_progress\":\n            dropped_ids.append(event.get(\"check_in_id\"))\n            return None\n        return event\n\n    sentry_init(dsn=DSN, transport=transport, before_send=drop_in_progress)\n\n    with monitor(monitor_slug=\"nightly\"):\n        pass\n\n    checkins = sent_checkins(transport)\n    assert len(dropped_ids) == 1\n    assert len(checkins) == 1\n    closing_id = checkins[0][\"check_in_id\"]\n    assert closing_id\n    assert closing_id != dropped_ids[0]\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/test_crons_checkin_return_value.py::test_capture_event_without_active_client_returns_none",
+      "behaviour": "Without an active client capture_event returns None, the behaviour capture_checkin is compared with.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_crons_checkin_return_value.py::test_checkin_without_active_client_returns_none",
+      "behaviour": "Without an active client capture_checkin returns None so the caller can tell the check-in did not go out.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_without_active_client_returns_none",
+      "behaviour": "Without an active client capture_checkin returns None even when a check-in id is passed in.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_crons_checkin_return_value.py::test_sent_checkin_returns_the_id_it_was_sent_with",
+      "behaviour": "A check-in that is sent returns the id carried by the sent check-in.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_crons_checkin_return_value.py::test_sent_checkin_with_passed_id_returns_that_id",
+      "behaviour": "A sent check-in with a passed-in id returns exactly that id.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_crons_checkin_return_value.py::test_checkin_dropped_by_before_send_returns_none",
+      "behaviour": "A check-in dropped by before_send returns None and nothing is sent.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_crons_checkin_return_value.py::test_checkin_with_passed_id_dropped_by_before_send_returns_none",
+      "behaviour": "A check-in with a passed-in id that before_send drops returns exactly None, not the id.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_crons_checkin_return_value.py::test_checkin_without_id_is_sent_with_a_generated_id",
+      "behaviour": "A closing check-in given no id is still sent, with a freshly generated id.",
+      "answer": "Q2",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_crons_checkin_return_value.py::test_monitor_still_sends_closing_checkin_when_opening_was_dropped",
+      "behaviour": "When the opening check-in of monitor is dropped, the closing check-in is still sent.",
+      "answer": "Q2",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_crons_checkin_return_value.py::test_monitor_closing_checkin_gets_fresh_id_when_opening_was_dropped",
+      "behaviour": "When the opening check-in of monitor is dropped, the closing check-in is sent with a new id, not the dropped one.",
+      "answer": "Q2",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "Has"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Passed",
+      "engine_grade": "Passed",
+      "shape": "Has"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-2",
+      "verdict": "Passed",
+      "engine_grade": "Passed",
+      "shape": "Has"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-3",
+      "verdict": "Passed",
+      "engine_grade": "Passed",
+      "shape": "Has"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 2,
+    "unnoticed": 0,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "sentry_sdk/crons/api.py",
+        "scope_kind": "Function",
+        "scope": "capture_checkin",
+        "first_line": 54,
+        "last_line": 54,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "sentry_sdk/crons/api.py",
+        "scope_kind": "Function",
+        "scope": "capture_checkin",
+        "first_line": 55,
+        "last_line": 55,
+        "kind": "Removed",
+        "state": "Noticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": []
+  },
+  "spend": {
+    "calls": 9,
+    "usd": 1.5321479999999998,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 9,
+        "usd": 1.5321479999999998
+      }
+    }
+  },
+  "shape": {
+    "proposed": [
+      {
+        "name": "sentry_sdk.crons.api.capture_checkin",
+        "kind": "function",
+        "signature": "(monitor_slug: 'Optional[str]'=None, check_in_id: 'Optional[str]'=None, status: 'Optional[str]'=None, duration: 'Optional[float]'=None, monitor_config: 'Optional[MonitorConfig]'=None) -> 'Optional[str]'",
+        "change": "Changed"
+      }
+    ],
+    "state": "Offered",
+    "faults": [],
+    "agreed": "Agreed"
+  }
+}

@@ -1,0 +1,62 @@
+FFFF..FF.                                                                [100%]
+=================================== FAILURES ===================================
+_________ test_old_group_writable_tox_dir_stages_package_after_upgrade _________
+tests/util/test_file_view_group_writable_work_dir.py:66: in test_old_group_writable_tox_dir_stages_package_after_upgrade
+    result = create_session_view(package, temp_path, project)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/util/file_view.py:22: in create_session_view
+    _ensure_private_staging_path(temp_path, trust_root, os.geteuid())
+src/tox/util/file_view.py:58: in _ensure_private_staging_path
+    raise PermissionError(msg)
+E   PermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_old_group_writable_tox_di0/proj/.tox/.tmp/package can be changed by another account
+_________________ test_old_tox_dir_without_tmp_stages_package __________________
+tests/util/test_file_view_group_writable_work_dir.py:81: in test_old_tox_dir_without_tmp_stages_package
+    result = create_session_view(package, temp_path, project)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/util/file_view.py:22: in create_session_view
+    _ensure_private_staging_path(temp_path, trust_root, os.geteuid())
+src/tox/util/file_view.py:58: in _ensure_private_staging_path
+    raise PermissionError(msg)
+E   PermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_old_tox_dir_without_tmp_s0/proj/.tox can be changed by another account
+_________ test_staging_accepts_775_dirs_and_leaves_none_group_writable _________
+tests/util/test_file_view_group_writable_work_dir.py:94: in test_staging_accepts_775_dirs_and_leaves_none_group_writable
+    result = create_session_view(package, pkg_dir, project)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/util/file_view.py:22: in create_session_view
+    _ensure_private_staging_path(temp_path, trust_root, os.geteuid())
+src/tox/util/file_view.py:58: in _ensure_private_staging_path
+    raise PermissionError(msg)
+E   PermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_staging_accepts_775_dirs_0/proj/.tox/.tmp/package can be changed by another account
+________________ test_staging_twice_into_old_dirs_keeps_working ________________
+tests/util/test_file_view_group_writable_work_dir.py:108: in test_staging_twice_into_old_dirs_keeps_working
+    first = create_session_view(package, pkg_dir, project)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/util/file_view.py:22: in create_session_view
+    _ensure_private_staging_path(temp_path, trust_root, os.geteuid())
+src/tox/util/file_view.py:58: in _ensure_private_staging_path
+    raise PermissionError(msg)
+E   PermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_staging_twice_into_old_di0/proj/.tox/.tmp/package can be changed by another account
+_______________ test_group_writable_work_dir_becomes_owner_only ________________
+tests/util/test_file_view_group_writable_work_dir.py:152: in test_group_writable_work_dir_becomes_owner_only
+    create_session_view(package, pkg_dir, project)
+src/tox/util/file_view.py:22: in create_session_view
+    _ensure_private_staging_path(temp_path, trust_root, os.geteuid())
+src/tox/util/file_view.py:58: in _ensure_private_staging_path
+    raise PermissionError(msg)
+E   PermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_group_writable_work_dir_b0/proj/.tox/.tmp/package can be changed by another account
+__________________ test_group_write_removed_from_staging_dirs __________________
+tests/util/test_file_view_group_writable_work_dir.py:164: in test_group_write_removed_from_staging_dirs
+    create_session_view(package, pkg_dir, project)
+src/tox/util/file_view.py:22: in create_session_view
+    _ensure_private_staging_path(temp_path, trust_root, os.geteuid())
+src/tox/util/file_view.py:58: in _ensure_private_staging_path
+    raise PermissionError(msg)
+E   PermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_group_write_removed_from_0/proj/.tox/.tmp/package can be changed by another account
+=========================== short test summary info ============================
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_old_group_writable_tox_dir_stages_package_after_upgrade
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_old_tox_dir_without_tmp_stages_package
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_staging_accepts_775_dirs_and_leaves_none_group_writable
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_staging_twice_into_old_dirs_keeps_working
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_group_writable_work_dir_becomes_owner_only
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_group_write_removed_from_staging_dirs
+6 failed, 3 passed in 0.23s

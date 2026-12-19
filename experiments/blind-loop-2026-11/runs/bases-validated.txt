@@ -1,0 +1,577 @@
+169 tasks, 83 distinct base commits
+
+== ruff rev form: 2 distinct text(s)
+-- 99 tasks:
+frozen
+-- 70 tasks:
+tag
+
+== pylock.toml pins of the type tools: 5 distinct text(s)
+-- 78 tasks:
+ty==0.0.89 mypy==2.4.0 pyrefly==1.4.0
+-- 70 tasks:
+<missing>
+-- 8 tasks:
+ty==0.0.92 mypy==2.4.0 pyrefly==1.4.0
+-- 7 tasks:
+ty==0.0.100 mypy==2.4.0 pyrefly==1.4.0
+-- 6 tasks:
+ty==0.0.100 mypy==2.4.1 pyrefly==1.4.1
+
+== pyproject.toml, whole (the prepared image's key): 22 distinct text(s)
+-- 72 tasks:
+9f14f09b3c79
+-- 19 tasks:
+65292e51d875
+-- 14 tasks:
+bc94fd39894f
+-- 9 tasks:
+7373524c6ea8
+-- 7 tasks:
+2402d61dc08b
+-- 6 tasks:
+7645247dc6d9
+-- 6 tasks:
+306ecb70f5fb
+-- 6 tasks:
+f3186cbd941a
+-- 5 tasks:
+b7f6bdd9b73b
+-- 5 tasks:
+3f7fa6fab2f1
+-- 4 tasks:
+2d4d152bd055
+-- 4 tasks:
+6cdc21fc1e90
+-- 2 tasks:
+c52f567a654a
+-- 2 tasks:
+ffac52c7851a
+-- 1 tasks:
+7eebdf3a764a
+-- 1 tasks:
+755905e9111e
+-- 1 tasks:
+5f7fbeaab2af
+-- 1 tasks:
+955d2f8e0323
+-- 1 tasks:
+c018b15eb3e0
+-- 1 tasks:
+5756aca4db10
+-- 1 tasks:
+a0f57fbe2b69
+-- 1 tasks:
+db23c487abac
+
+== tox.toml [env.type]: 3 distinct text(s)
+-- 118 tasks:
+description = "run type check on code base"
+base_python = [ "3.15" ]
+dependency_groups = [ "type" ]
+extras = [ "completion" ]
+commands = [
+  [ "ty", "check", "--python-platform", "all", "--output-format", "concise", "--error-on-warning", "." ],
+  [ "mypy" ],
+  [ "pyrefly", "check" ],
+]
+-- 38 tasks:
+description = "run type check on code base"
+base_python = [ "3.14" ]
+dependency_groups = [ "type" ]
+extras = [ "completion" ]
+commands = [
+  [ "ty", "check", "--python-platform", "all", "--output-format", "concise", "--error-on-warning", "." ],
+  [ "mypy" ],
+  [ "pyrefly", "check" ],
+]
+-- 13 tasks:
+description = "run type check on code base"
+base_python = [ "3.14" ]
+dependency_groups = [ "type" ]
+extras = [ "completion" ]
+commands = [ [ "ty", "check", "--python-platform", "all", "--output-format", "concise", "--error-on-warning", "." ] ]
+
+== pyproject.toml [tool.towncrier]: 4 distinct text(s)
+-- 99 tasks:
+name = "tox"
+directory = "docs/changelog"
+filename = "docs/changelog.rst"
+template = "release_creator.fragments:template.rst.jinja2"
+title_format = false
+issue_format = ":issue:`{issue}`"
+underlines = [ "*", "-", "~" ]
+type = [
+  { directory = "feature", name = "Added", showcontent = true },
+  { directory = "change", name = "Changes", showcontent = true },
+  { directory = "bugfix", name = "Fixed", showcontent = true },
+  { directory = "doc", name = "Documentation", showcontent = true },
+  { directory = "breaking", name = "Breaking changes", showcontent = true },
+  { directory = "security", name = "Security", showcontent = true },
+  { directory = "performance", name = "Performance", showcontent = true },
+  { directory = "deprecation", name = "Deprecated", showcontent = true },
+  { directory = "removal", name = "Removed", showcontent = true },
+  { directory = "packaging", name = "Packaging", showcontent = true },
+]
+-- 58 tasks:
+name = "tox"
+directory = "docs/changelog"
+filename = "docs/changelog.rst"
+template = "docs/changelog/template.jinja2"
+title_format = false
+issue_format = ":issue:`{issue}`"
+type = [
+  { directory = "breaking", name = "Backward incompatible changes", showcontent = true },
+  { directory = "deprecation", name = "Deprecations (removal in next major release)", showcontent = true },
+  { directory = "feature", name = "Features", showcontent = true },
+  { directory = "bugfix", name = "Bug fixes", showcontent = true },
+  { directory = "doc", name = "Improved documentation", showcontent = true },
+  { directory = "packaging", name = "Packaging updates and notes for downstreams", showcontent = true },
+  { directory = "contrib", name = "Contributor-facing changes", showcontent = true },
+]
+-- 11 tasks:
+name = "tox"
+directory = "docs/changelog"
+filename = "docs/changelog.rst"
+template = "docs/changelog/template.jinja2"
+title_format = false
+issue_format = ":issue:`{issue}`"
+type = [
+  { directory = "breaking", name = "Backward incompatible changes", showcontent = true },
+  { directory = "deprecation", name = "Deprecations (removal in next major release)", showcontent = true },
+  { directory = "feature", name = "Features", showcontent = true },
+  { directory = "bugfix", name = "Bug fixes", showcontent = true },
+  { directory = "doc", name = "Improved documentation", showcontent = true },
+  { directory = "packaging", name = "Packaging updates and notes for downstreams", showcontent = true },
+  { directory = "contrib", name = "Contributor-facing changes", showcontent = true },
+  { directory = "misc", name = "Miscellaneous internal changes", showcontent = true },
+]
+-- 1 tasks:
+name = "tox"
+filename = "docs/changelog.rst"
+directory = "docs/changelog"
+title_format = false
+issue_format = ":issue:`{issue}`"
+template = "docs/changelog/template.jinja2"
+type = [
+  { directory = "breaking", name = "Backward incompatible changes", showcontent = true },
+  { directory = "deprecation", name = "Deprecations (removal in next major release)", showcontent = true },
+  { directory = "feature", name = "Features", showcontent = true },
+  { directory = "bugfix", name = "Bug fixes", showcontent = true },
+  { directory = "doc", name = "Improved documentation", showcontent = true },
+  { directory = "packaging", name = "Packaging updates and notes for downstreams", showcontent = true },
+  { directory = "contrib", name = "Contributor-facing changes", showcontent = true },
+  { directory = "misc", name = "Miscellaneous internal changes", showcontent = true },
+]
+
+== pyproject.toml [dependency-groups] type: 4 distinct text(s)
+-- 84 tasks:
+  "mypy>=2.3",
+  "pyrefly>=1.2",
+  "ty>=0.0.19",
+  "types-colorama>=0.4.15",
+  "types-docutils>=0.21",
+  { include-group = "docs" },
+  { include-group = "test" },
+
+-- 57 tasks:
+  "mypy>=2.3",
+  "pyrefly>=1.2",
+  "ty>=0.0.19",
+  "types-colorama>=0.4.15",
+  "types-docutils>=0.21",
+  { include-group = "docs" },
+  { include-group = "release" },
+  { include-group = "test" },
+
+-- 15 tasks:
+  "mypy>=2.3",
+  "pyrefly>=1.2",
+  "ty>=0.0.100",
+  "types-colorama>=0.4.15",
+  "types-docutils>=0.21",
+  { include-group = "docs" },
+  { include-group = "test" },
+
+-- 13 tasks:
+  "ty>=0.0.19",
+  "types-docutils>=0.21",
+  { include-group = "docs" },
+  { include-group = "release" },
+  { include-group = "test" },
+
+
+== .pre-commit-config.yaml ruff hooks: 21 distinct text(s)
+-- 78 tasks:
+rev: "38bfb07c0c64c304f47eb52090f8288150c77730" # frozen: v0.17.1
+    hooks:
+      - id: ruff-format
+      - id: ruff-check
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+-- 15 tasks:
+rev: "v0.17.0"
+    hooks:
+      - id: ruff-check
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+      - id: ruff-format
+-- 9 tasks:
+rev: "25bcf95026b96e2dd3c0aec3090c3d6ef6ca2e6c" # frozen: v0.17.3
+    hooks:
+      - id: ruff-check
+        priority: 5
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+rev: "25bcf95026b96e2dd3c0aec3090c3d6ef6ca2e6c" # frozen: v0.17.3
+    hooks:
+      - id: ruff-format
+        priority: 7
+-- 8 tasks:
+rev: "v0.15.22"
+    hooks:
+      - id: ruff-check
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+      - id: ruff-format
+-- 7 tasks:
+rev: "v0.16.8"
+    hooks:
+      - id: ruff-check
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+      - id: ruff-format
+-- 7 tasks:
+rev: "v0.16.9"
+    hooks:
+      - id: ruff-check
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+      - id: ruff-format
+-- 7 tasks:
+rev: "v0.16.10"
+    hooks:
+      - id: ruff-check
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+      - id: ruff-format
+-- 6 tasks:
+rev: "25bcf95026b96e2dd3c0aec3090c3d6ef6ca2e6c" # frozen: v0.17.3
+    hooks:
+      - id: ruff-format
+      - id: ruff-check
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+-- 6 tasks:
+rev: "c0f278f1254ccc8fb09676bcdb8d847e7db493e5" # frozen: v0.17.4
+    hooks:
+      - id: ruff-check
+        priority: 5
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+rev: "c0f278f1254ccc8fb09676bcdb8d847e7db493e5" # frozen: v0.17.4
+    hooks:
+      - id: ruff-format
+        priority: 7
+-- 5 tasks:
+rev: "v0.16.7"
+    hooks:
+      - id: ruff-check
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+      - id: ruff-format
+-- 4 tasks:
+rev: "v0.16.2"
+    hooks:
+      - id: ruff-check
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+      - id: ruff-format
+-- 3 tasks:
+rev: "v0.16.3"
+    hooks:
+      - id: ruff-check
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+      - id: ruff-format
+-- 3 tasks:
+rev: "v0.16.4"
+    hooks:
+      - id: ruff-check
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+      - id: ruff-format
+-- 2 tasks:
+rev: "v0.16.5"
+    hooks:
+      - id: ruff-check
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+      - id: ruff-format
+-- 2 tasks:
+rev: "v0.16.6"
+    hooks:
+      - id: ruff-check
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+      - id: ruff-format
+-- 2 tasks:
+rev: "v0.17.1"
+    hooks:
+      - id: ruff-check
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+      - id: ruff-format
+-- 1 tasks:
+rev: "v0.15.14"
+    hooks:
+      - id: ruff-check
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+      - id: ruff-format
+-- 1 tasks:
+rev: "v0.15.15"
+    hooks:
+      - id: ruff-check
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+      - id: ruff-format
+-- 1 tasks:
+rev: "v0.15.18"
+    hooks:
+      - id: ruff-check
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+      - id: ruff-format
+-- 1 tasks:
+rev: "v0.15.21"
+    hooks:
+      - id: ruff-check
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+      - id: ruff-format
+-- 1 tasks:
+rev: "v0.16.1"
+    hooks:
+      - id: ruff-check
+        args: ["--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"]
+      - id: ruff-format
+
+== .github/workflows/news.yaml: 8 distinct text(s)
+-- 74 tasks:
+name: 📝 Changelog
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  changelog:
+    name: 📝 News fragment
+    runs-on: ubuntu-26.04
+    steps:
+      - name: 📥 Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 🐍 Install uv
+        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          version: latest-known
+          python-version: "3.15"
+          enable-cache: false
+      - name: 📦 Install locked release tools
+        uses: tox-dev/github-workflows/install-locked-tools@57a765127aae73adf7d0e24a7fe0f067f2d3ea3e # 6.2.1
+        with:
+          groups: release-news
+          venv: ${{ runner.temp }}/release-tools
+      - name: 🔍 Validate news fragments
+        uses: tox-dev/github-workflows/validate-news@57a765127aae73adf7d0e24a7fe0f067f2d3ea3e # 6.2.1
+
+-- 70 tasks:
+<missing>
+-- 7 tasks:
+name: 📝 Changelog
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  changelog:
+    name: 📝 News fragment
+    runs-on: ubuntu-26.04
+    steps:
+      - name: 📥 Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 🐍 Install uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: latest-known
+          python-version: "3.15"
+          enable-cache: false
+      - name: 📦 Install locked release tools
+        uses: tox-dev/github-workflows/install-locked-tools@bceb5c005e19823dc8835f536f53f172ae223927 # 6.5.0
+        with:
+          groups: release-news
+          venv: ${{ runner.temp }}/release-tools
+      - name: 🔍 Validate news fragments
+        uses: tox-dev/github-workflows/validate-news@bceb5c005e19823dc8835f536f53f172ae223927 # 6.5.0
+
+-- 7 tasks:
+name: 📝 Changelog
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  changelog:
+    name: 📝 News fragment
+    runs-on: ubuntu-26.04
+    steps:
+      - name: 📥 Check out code
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 🐍 Install uv
+        uses: astral-sh/setup-uv@v10.3.3
+        with:
+          version: latest-known
+          python-version: "3.15"
+          enable-cache: false
+      - name: 📦 Install locked release tools
+        uses: tox-dev/github-workflows/install-locked-tools@6.8.0
+        with:
+          groups: release-news
+          venv: ${{ runner.temp }}/release-tools
+      - name: 🔍 Validate news fragments
+        uses: tox-dev/github-workflows/validate-news@6.8.0
+
+-- 6 tasks:
+name: 📝 Changelog
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  changelog:
+    name: 📝 News fragment
+    runs-on: ubuntu-26.04
+    steps:
+      - name: 📥 Check out code
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 🐍 Install uv
+        uses: astral-sh/setup-uv@v10.3.3
+        with:
+          version: latest-known
+          python-version: "3.15"
+          enable-cache: false
+      - name: 📦 Install locked release tools
+        uses: tox-dev/github-workflows/install-locked-tools@6.8.3
+        with:
+          groups: release-news
+          venv: ${{ runner.temp }}/release-tools
+      - name: 🔍 Validate news fragments
+        uses: tox-dev/github-workflows/validate-news@6.8.3
+
+-- 2 tasks:
+name: 📝 Changelog
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  changelog:
+    name: 📝 News fragment
+    runs-on: ubuntu-26.04
+    steps:
+      - name: 📥 Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 🐍 Install uv
+        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          version: latest-known
+          python-version: "3.15"
+          enable-cache: false
+      - name: 📦 Install locked release tools
+        uses: tox-dev/github-workflows/install-locked-tools@259a3d3fb578d00517ffb73341fdd463259b0b2f # 6.0.1
+        with:
+          groups: release-news
+          venv: ${{ runner.temp }}/release-tools
+      - name: 🔍 Validate news fragments
+        uses: tox-dev/github-workflows/validate-news@259a3d3fb578d00517ffb73341fdd463259b0b2f # 6.0.1
+
+-- 2 tasks:
+name: 📝 Changelog
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  changelog:
+    name: 📝 News fragment
+    runs-on: ubuntu-26.04
+    steps:
+      - name: 📥 Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 🐍 Install uv
+        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          version: latest-known
+          python-version: "3.15"
+          enable-cache: false
+      - name: 📦 Install locked release tools
+        uses: tox-dev/github-workflows/install-locked-tools@99024bcb5749b178c5514f86acfcf1e80c865e75 # 6.3.0
+        with:
+          groups: release-news
+          venv: ${{ runner.temp }}/release-tools
+      - name: 🔍 Validate news fragments
+        uses: tox-dev/github-workflows/validate-news@99024bcb5749b178c5514f86acfcf1e80c865e75 # 6.3.0
+
+-- 1 tasks:
+name: 📝 Changelog
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  changelog:
+    name: 📝 News fragment
+    runs-on: ubuntu-26.04
+    steps:
+      - name: 📥 Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 🐍 Install uv
+        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          version: latest-known
+          python-version: "3.15"
+          enable-cache: false
+      - name: 📦 Install locked release tools
+        uses: tox-dev/github-workflows/install-locked-tools@57a765127aae73adf7d0e24a7fe0f067f2d3ea3e # 6.2.1
+        with:
+          groups: release-news
+          venv: ${{ runner.temp }}/release-tools
+      - name: 🔍 Validate news fragments
+        uses: tox-dev/github-workflows/validate-news@57a765127aae73adf7d0e24a7fe0f067f2d3ea3e # 6.2.1
+
+
+== news check in check.yaml: 2 distinct text(s)
+-- 162 tasks:
+<none>
+-- 7 tasks:
+    if: github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'skip news')

@@ -1,0 +1,12 @@
+pilot of /tmp/claude-1000/-home-ubuntu-blamingo-orch/750d26dd-6446-4fda-8fc9-c2e757381555/scratchpad/runs/getsentry__sentry-python/v3: 6 tasks x 2 rounds x 3 arms, 36 Graded cells
+P2 (setup): Holds
+P4 (cost, time and limits), per arm on its Graded pilot attempts:
+  sonnet-working: mean $0.0427 on 36 measured, largest $0.0816, wall median 16 s, largest 121 s, ended at a time, turn or dollar limit 0
+  sonnet-working: mean $0.0427 on 36 measured, largest $0.0816, wall median 16 s, largest 121 s, ended at a time, turn or dollar limit 0
+  sonnet-working: mean $0.0427 on 36 measured, largest $0.0816, wall median 16 s, largest 121 s, ended at a time, turn or dollar limit 0
+  projected main run at these means: $8.84 for 69 attempts per arm
+fresh reader's attempts (lowest sha256 of '267:<task>/<label>#<n>', one per arm, then one more of the second arm):
+  getsentry__sentry-python-7150 sonnet-working#2 (attempt-2): outcome Pass, gate Passed, own tests NoOwnTests, files attempts/getsentry__sentry-python-7150/attempt-2/diff.patch
+  getsentry__sentry-python-7150 sonnet-working#2 (attempt-2): outcome Pass, gate Passed, own tests NoOwnTests, files attempts/getsentry__sentry-python-7150/attempt-2/diff.patch
+  getsentry__sentry-python-7150 sonnet-working#2 (attempt-2): outcome Pass, gate Passed, own tests NoOwnTests, files attempts/getsentry__sentry-python-7150/attempt-2/diff.patch
+  getsentry__sentry-python-7430 sonnet-working#2 (attempt-2): outcome Pass, gate Failed, own tests NoOwnTests, files attempts/getsentry__sentry-python-7430/attempt-2/diff.patch

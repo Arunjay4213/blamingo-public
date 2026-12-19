@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0 -- /opt/venv/bin/python
+rootdir: /work
+configfile: pyproject.toml
+plugins: forked-1.6.0, cov-7.1.0, localserver-0.10.0, asyncio-1.4.0, timeout-2.4.0, anyio-4.14.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 6 items
+
+tests/tracing/test_noop_streamed_span_propagation.py::test_setup_noop_streamed_span_is_active_and_headers_are_emitted PASSED
+tests/tracing/test_noop_streamed_span_propagation.py::test_iter_propagation_headers_carry_unsampled_flag_from_noop_span FAILED
+tests/tracing/test_noop_streamed_span_propagation.py::test_get_traceparent_carries_unsampled_flag_from_noop_span FAILED
+tests/tracing/test_noop_streamed_span_propagation.py::test_tracing_enabled_noop_span_does_not_use_propagation_context FAILED
+tests/tracing/test_noop_streamed_span_propagation.py::test_tracing_disabled_uses_propagation_context PASSED
+tests/tracing/test_noop_streamed_span_propagation.py::test_tracing_disabled_with_span_started_uses_propagation_context PASSED
+
+=================================== FAILURES ===================================
+______ test_iter_propagation_headers_carry_unsampled_flag_from_noop_span _______
+tests/tracing/test_noop_streamed_span_propagation.py:44: in test_iter_propagation_headers_carry_unsampled_flag_from_noop_span
+    assert len(parts) == 3
+E   AssertionError: assert 2 == 3
+E    +  where 2 = len(['77dcc2a3feea4d73875e180d4a6c8851', '8b658283c31834d5'])
+__________ test_get_traceparent_carries_unsampled_flag_from_noop_span __________
+tests/tracing/test_noop_streamed_span_propagation.py:62: in test_get_traceparent_carries_unsampled_flag_from_noop_span
+    assert len(parts) == 3
+E   AssertionError: assert 2 == 3
+E    +  where 2 = len(['367c7e3bd77b4f7fbb30c61137a3d119', 'ae812462513912c1'])
+_______ test_tracing_enabled_noop_span_does_not_use_propagation_context ________
+tests/tracing/test_noop_streamed_span_propagation.py:80: in test_tracing_enabled_noop_span_does_not_use_propagation_context
+    assert sentry_trace != propagation_traceparent
+E   AssertionError: assert 'a59eab1654874cdba010ccd0d9e8969e-90e5a47d0accdade' != 'a59eab1654874cdba010ccd0d9e8969e-90e5a47d0accdade'
+============================= slowest 5 durations ==============================
+0.27s call     tests/tracing/test_noop_streamed_span_propagation.py::test_setup_noop_streamed_span_is_active_and_headers_are_emitted
+0.15s call     tests/tracing/test_noop_streamed_span_propagation.py::test_get_traceparent_carries_unsampled_flag_from_noop_span
+0.15s call     tests/tracing/test_noop_streamed_span_propagation.py::test_tracing_enabled_noop_span_does_not_use_propagation_context
+0.15s call     tests/tracing/test_noop_streamed_span_propagation.py::test_tracing_disabled_uses_propagation_context
+0.15s call     tests/tracing/test_noop_streamed_span_propagation.py::test_iter_propagation_headers_carry_unsampled_flag_from_noop_span
+=========================== short test summary info ============================
+FAILED tests/tracing/test_noop_streamed_span_propagation.py::test_iter_propagation_headers_carry_unsampled_flag_from_noop_span - AssertionError: assert 2 == 3
+ +  where 2 = len(['77dcc2a3feea4d73875e180d4a6c8851', '8b658283c31834d5'])
+FAILED tests/tracing/test_noop_streamed_span_propagation.py::test_get_traceparent_carries_unsampled_flag_from_noop_span - AssertionError: assert 2 == 3
+ +  where 2 = len(['367c7e3bd77b4f7fbb30c61137a3d119', 'ae812462513912c1'])
+FAILED tests/tracing/test_noop_streamed_span_propagation.py::test_tracing_enabled_noop_span_does_not_use_propagation_context - AssertionError: assert 'a59eab1654874cdba010ccd0d9e8969e-90e5a47d0accdade' != 'a59eab1654874cdba010ccd0d9e8969e-90e5a47d0accdade'
+========================= 3 failed, 3 passed in 1.16s ==========================

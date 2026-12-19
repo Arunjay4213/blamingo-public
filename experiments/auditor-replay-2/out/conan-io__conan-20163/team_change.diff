@@ -1,0 +1,98 @@
+diff -ruN /var/tmp/auditor-replay-2/conan-io__conan-20163/base/conan/internal/model/conf.py /var/tmp/auditor-replay-2/conan-io__conan-20163/gold/conan/internal/model/conf.py
+--- /var/tmp/auditor-replay-2/conan-io__conan-20163/base/conan/internal/model/conf.py	2026-12-07 23:50:59.728813876 +0000
++++ /var/tmp/auditor-replay-2/conan-io__conan-20163/gold/conan/internal/model/conf.py	2026-12-07 23:51:00.826258121 +0000
+@@ -46,7 +46,9 @@
+     "core.download:parallel": "Number of concurrent threads to download packages",
+     "core.download:retry": " (int, default: 2) Number of retries in case of failure when downloading from Conan server",
+     "core.download:retry_wait": "(int, default: 1s) Seconds to wait between download attempts from Conan server",
+-    "core.download:download_cache": "Define path to a file download cache",
++    "core.download:download_cache": "Define path to a file download cache. Files uploaded to a "
++                                    "server are also stored here, so a later download of the same "
++                                    "artifact can be skipped",
+     "core.cache:storage_path": "Absolute path where the packages and database are stored",
+     "core:update_policy": "(Legacy). If equal 'legacy' when multiple remotes, update based on order of remotes, only the timestamp of the first occurrence of each revision counts.",
+     "core:policies": policies_msg,
+diff -ruN /var/tmp/auditor-replay-2/conan-io__conan-20163/base/conan/internal/rest/download_cache.py /var/tmp/auditor-replay-2/conan-io__conan-20163/gold/conan/internal/rest/download_cache.py
+--- /var/tmp/auditor-replay-2/conan-io__conan-20163/base/conan/internal/rest/download_cache.py	2026-12-07 23:50:59.730723713 +0000
++++ /var/tmp/auditor-replay-2/conan-io__conan-20163/gold/conan/internal/rest/download_cache.py	2026-12-07 23:51:00.826258121 +0000
+@@ -1,6 +1,7 @@
+ import hashlib
+ import json
+ import os
++import shutil
+ from contextlib import contextmanager
+ from threading import Lock
+ 
+@@ -8,7 +9,7 @@
+ 
+ from conan.errors import ConanException
+ from conan.internal.util.dates import timestamp_now
+-from conan.internal.util.files import load, save, remove_if_dirty
++from conan.internal.util.files import load, save, remove_if_dirty, set_dirty_context_manager
+ 
+ 
+ class DownloadCache:
+@@ -33,6 +34,15 @@
+         h = md.hexdigest()
+         return os.path.join(self._path, self._CONAN_CACHE, h), h
+ 
++    def cache_file(self, url, src_path):
++        """ Store a local file in the cache under the same key a download() of ``url`` would use"""
++        cached_path, h = self.cached_path(url)
++        with self.lock(h):
++            remove_if_dirty(cached_path)
++            if not os.path.exists(cached_path):
++                with set_dirty_context_manager(cached_path):
++                    shutil.copy2(src_path, cached_path)
++
+     _thread_locks = {}  # Needs to be shared among all instances
+ 
+     @contextmanager
+diff -ruN /var/tmp/auditor-replay-2/conan-io__conan-20163/base/conan/internal/rest/rest_client_v2.py /var/tmp/auditor-replay-2/conan-io__conan-20163/gold/conan/internal/rest/rest_client_v2.py
+--- /var/tmp/auditor-replay-2/conan-io__conan-20163/base/conan/internal/rest/rest_client_v2.py	2026-12-07 23:50:59.731144767 +0000
++++ /var/tmp/auditor-replay-2/conan-io__conan-20163/gold/conan/internal/rest/rest_client_v2.py	2026-12-07 23:51:00.826329544 +0000
+@@ -9,9 +9,11 @@
+ from uuid import getnode as get_mac
+ 
+ from conan.api.output import ConanOutput
++from conan.internal.cache.conan_reference_layout import METADATA
+ from conan.internal.paths import EXPORT_SOURCES_FILE_NAME, CONANINFO, CONAN_MANIFEST, \
+     EXPORT_FILE_NAME, PACKAGE_FILE_NAME
+ from conan.internal.rest.caching_file_downloader import ConanInternalCacheDownloader
++from conan.internal.rest.download_cache import DownloadCache
+ from conan.internal.rest import response_to_str
+ from conan.internal.rest.client_routes import ClientV2Router
+ from conan.internal.rest.file_uploader import FileUploader
+@@ -285,6 +287,7 @@
+     def _upload_files(self, files, urls, ref):
+         failed = []
+         uploader = FileUploader(self.requester, self.verify_ssl, self._config)
++        download_cache = self._get_download_cache()
+         # conan_package.tgz and conan_export.tgz are uploaded first to avoid uploading conaninfo.txt
+         # or conanamanifest.txt with missing files due to a network failure
+         for filename in sorted(files):
+@@ -299,11 +302,24 @@
+                 ConanOutput().error(f"\nError uploading file: {filename}, '{exc}'",
+                                     error_type="exception")
+                 failed.append(filename)
++            else:
++                # metadata files are mutable without a new revision, ConanInternalCacheDownloader
++                # never serves them from the cache either, so don't populate it here
++                if download_cache is not None and not filename.startswith(f"{METADATA}/"):
++                    download_cache.cache_file(resource_url, files[filename])
+ 
+         if failed:
+             raise ConanException("Execute upload again to retry upload the failed files: %s"
+                                  % ", ".join(failed))
+ 
++    def _get_download_cache(self):
++        download_cache_folder = self._config.get("core.download:download_cache")
++        if not download_cache_folder:
++            return None
++        if not os.path.isabs(download_cache_folder):
++            raise ConanException("core.download:download_cache must be an absolute path")
++        return DownloadCache(download_cache_folder)
++
+     def _download_and_save_files(self, urls, dest_folder, files, parallel=False, scope=None,
+                                  metadata=False):
+         # Take advantage of filenames ordering, so that conan_package.tgz and conan_export.tgz

@@ -1,0 +1,3738 @@
+{
+  "state": "Replayed",
+  "cases": [
+    {
+      "task_id": "zarr-developers__zarr-python-4288",
+      "repo": "zarr-developers/zarr-python",
+      "ticket_source": "Issue",
+      "state": "SuiteWritten",
+      "suite": {
+        "ending": "Sealable",
+        "auditable": "Yes",
+        "outside_documents": [],
+        "outline": "Whole",
+        "files_left_out": [
+          {
+            "path": "src/zarr/core/array.py",
+            "reason": "InPartForSize"
+          },
+          {
+            "path": "src/zarr/core/metadata/v3.py",
+            "reason": "InPartForSize"
+          },
+          {
+            "path": "src/zarr/api/asynchronous.py",
+            "reason": "InPartForSize"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Prepare",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Requirements",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-1",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-2",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-3",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Grouping",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Answers",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "RequirementChanges",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Writing",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          }
+        ],
+        "requirements": [
+          {
+            "sentence": "| `fill_value` | `42` | `0` | `42` |",
+            "kind": "Requirement"
+          },
+          {
+            "sentence": "| `attributes` | `{\"units\": \"K\"}` | `{}` | `{\"units\": \"K\"}` |",
+            "kind": "Requirement"
+          },
+          {
+            "sentence": "write_data=False reads: [0 0 0 0] expected [42 42 42 42]",
+            "kind": "Requirement"
+          }
+        ],
+        "questions": [
+          {
+            "kind": "ReadingsDiffer",
+            "topic": "Explicit fill_value=None",
+            "choices": [
+              "Treat an explicit None the same way create_array does (Zarr v2: no fill value; Zarr v3: the dtype default) instead of copying the source's value, which removes the inversion.",
+              "Keep the current behaviour: an explicit None also takes the source array's fill value. Omitting fill_value and passing None then behave the same."
+            ],
+            "asked": "Settled",
+            "said": "AChoice",
+            "choice": "Treat an explicit None the same way create_array does (Zarr v2: no fill value; Zarr v3: the dtype default) instead of copying the source's value, which removes the inversion.",
+            "quote": "An explicit `fill_value=None` now means the dtype's default scalar (v3) or a null fill value (v2), consistent with `create_array`, and an empty `attributes` dict opts out of copying the source's attributes.",
+            "quote_from": [
+              "PullRequest"
+            ],
+            "name": "Q1"
+          }
+        ],
+        "assumptions": [
+          {
+            "topic": "Cross-format copy of fill_value",
+            "choices": [
+              "Carry the source's fill value over, cast to the target format's representation for the same dtype, including NaN and inf."
+            ]
+          },
+          {
+            "topic": "Default attributes when data is a zarr Array",
+            "choices": [
+              "When attributes is not passed, the copy gets the source array's user attributes."
+            ]
+          },
+          {
+            "topic": "Default fill_value when data is a zarr Array",
+            "choices": [
+              "When fill_value is not passed, the copy uses the source array's fill_value, so unwritten regions (including with write_data=False) read as the source's fill value."
+            ]
+          },
+          {
+            "topic": "Default fill_value when data is not a zarr Array",
+            "choices": [
+              "For numpy arrays and other array-likes, keep today's behaviour: use the dtype's default scalar."
+            ]
+          },
+          {
+            "topic": "Entry points covered",
+            "choices": [
+              "The same defaults apply to zarr.from_array, the async from_array, and zarr.array(data=<zarr Array>), which delegates to from_array."
+            ]
+          },
+          {
+            "topic": "Explicit attributes argument",
+            "choices": [
+              "Explicit attributes replace the source's attributes entirely, with no merging. An explicit {} produces an empty attribute set."
+            ]
+          },
+          {
+            "topic": "Explicit non-None fill_value",
+            "choices": [
+              "An explicitly passed value always overrides the source's fill value."
+            ]
+          },
+          {
+            "topic": "Independence of copied attributes",
+            "choices": [
+              "Copied attributes are an independent deep copy: changing the copy's attrs does not affect the source, and the reverse is also true."
+            ]
+          },
+          {
+            "topic": "NaN or inf fill values",
+            "choices": [
+              "Preserve them exactly in the copy."
+            ]
+          },
+          {
+            "topic": "Notice of the behaviour change",
+            "choices": [
+              "Do not emit a warning. The copy simply now matches the documented defaults."
+            ]
+          },
+          {
+            "topic": "Source fill_value is None (v2) and target is Zarr v3",
+            "choices": [
+              "Fall back to the dtype's default scalar, because v3 cannot store a null fill value. Do not raise an error."
+            ]
+          },
+          {
+            "topic": "Zarr v2 source with null fill_value copied to Zarr v2",
+            "choices": [
+              "Keep the null fill value."
+            ]
+          }
+        ],
+        "answers": [
+          {
+            "name": "R1",
+            "basis": "Stated",
+            "text": "| `fill_value` | `42` | `0` | `42` |"
+          },
+          {
+            "name": "R2",
+            "basis": "Stated",
+            "text": "| `attributes` | `{\"units\": \"K\"}` | `{}` | `{\"units\": \"K\"}` |"
+          },
+          {
+            "name": "R3",
+            "basis": "Stated",
+            "text": "write_data=False reads: [0 0 0 0] expected [42 42 42 42]"
+          },
+          {
+            "name": "Q1",
+            "basis": "Answered",
+            "text": "Explicit fill_value=None The people of the change settled it. In their words: \"An explicit `fill_value=None` now means the dtype's default scalar (v3) or a null fill value (v2), consistent with `create_array`, and an empty `attributes` dict opts out of copying the source's attributes.\""
+          }
+        ],
+        "requirement_changes": [
+          {
+            "sentence": "| `fill_value` | `42` | `0` | `42` |",
+            "fate": "Unchanged",
+            "quote": "",
+            "quote_from": []
+          },
+          {
+            "sentence": "| `attributes` | `{\"units\": \"K\"}` | `{}` | `{\"units\": \"K\"}` |",
+            "fate": "Unchanged",
+            "quote": "",
+            "quote_from": []
+          },
+          {
+            "sentence": "write_data=False reads: [0 0 0 0] expected [42 42 42 42]",
+            "fate": "Unchanged",
+            "quote": "",
+            "quote_from": []
+          }
+        ],
+        "attempts": [
+          {
+            "attempt": "First",
+            "state": "HeldAtTheSeal",
+            "told": "",
+            "faults": []
+          }
+        ],
+        "files": {
+          "tests/test_from_array_keeps_fill_value_and_attributes.py": "import numpy as np\n\nimport zarr\n\n\ndef make_source():\n    return zarr.create_array(\n        {}, shape=(4,), dtype=\"int32\", fill_value=42, attributes={\"units\": \"K\"}\n    )\n\n\ndef make_v2_source():\n    return zarr.create_array(\n        {},\n        shape=(4,),\n        dtype=\"int32\",\n        fill_value=42,\n        attributes={\"units\": \"K\"},\n        zarr_format=2,\n    )\n\n\ndef test_source_array_has_the_fill_value_and_attributes_it_was_created_with():\n    \"\"\"The source array reports fill value 42 and attributes units K.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    src = make_source()\n    assert src.fill_value == 42\n    assert dict(src.attrs) == {\"units\": \"K\"}\n\n\ndef test_from_array_copy_keeps_the_source_fill_value():\n    \"\"\"A copy made with from_array without a fill_value has the source's fill value 42.\n\n    Checks the answer on: R1\n    \"\"\"\n    src = make_source()\n    copy = zarr.from_array({}, data=src)\n    assert copy.fill_value == 42\n\n\ndef test_from_array_copy_keeps_the_source_attributes():\n    \"\"\"A copy made with from_array without attributes has the source's attributes.\n\n    Checks the answer on: R2\n    \"\"\"\n    src = make_source()\n    copy = zarr.from_array({}, data=src)\n    assert dict(copy.attrs) == {\"units\": \"K\"}\n\n\ndef test_from_array_without_writing_data_reads_the_source_fill_value():\n    \"\"\"A copy made with write_data=False reads back as the source's fill value everywhere.\n\n    Checks the answer on: R3\n    \"\"\"\n    src = make_source()\n    meta_only = zarr.from_array({}, data=src, write_data=False)\n    np.testing.assert_array_equal(\n        np.asarray(meta_only[:]), np.array([42, 42, 42, 42], dtype=\"int32\")\n    )\n\n\ndef test_explicit_none_fill_value_gives_the_dtype_default_for_v3():\n    \"\"\"An explicit fill_value=None on a v3 copy gives the dtype's default scalar, not the source's.\n\n    Checks the answer on: Q1\n    \"\"\"\n    src = make_source()\n    explicit_none = zarr.from_array({}, data=src, fill_value=None)\n    assert explicit_none.fill_value == 0\n    assert explicit_none.fill_value != 42\n\n\ndef test_explicit_none_fill_value_gives_a_null_fill_value_for_v2():\n    \"\"\"An explicit fill_value=None on a v2 copy gives a null fill value.\n\n    Checks the answer on: Q1\n    \"\"\"\n    src = make_v2_source()\n    explicit_none = zarr.from_array({}, data=src, fill_value=None)\n    assert explicit_none.metadata.zarr_format == 2\n    assert explicit_none.fill_value is None\n\n\ndef test_empty_attributes_dict_opts_out_of_copying_source_attributes():\n    \"\"\"Passing an empty attributes dict gives a copy with no attributes.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    src = make_source()\n    copy = zarr.from_array({}, data=src, attributes={})\n    assert dict(copy.attrs) == {}\n"
+        }
+      },
+      "tests": [
+        {
+          "test": "tests/test_from_array_keeps_fill_value_and_attributes.py::test_source_array_has_the_fill_value_and_attributes_it_was_created_with",
+          "behaviour": "The source array reports fill value 42 and attributes units K.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "Guard",
+          "outcomes": {
+            "base": "Passed",
+            "gold": "Passed",
+            "attempt-1": "Passed",
+            "attempt-2": "Passed",
+            "attempt-5": "Passed",
+            "attempt-6": "Passed"
+          }
+        },
+        {
+          "test": "tests/test_from_array_keeps_fill_value_and_attributes.py::test_from_array_copy_keeps_the_source_fill_value",
+          "behaviour": "A copy made with from_array without a fill_value has the source's fill value 42.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Passed",
+            "attempt-2": "Passed",
+            "attempt-5": "Passed",
+            "attempt-6": "Passed"
+          }
+        },
+        {
+          "test": "tests/test_from_array_keeps_fill_value_and_attributes.py::test_from_array_copy_keeps_the_source_attributes",
+          "behaviour": "A copy made with from_array without attributes has the source's attributes.",
+          "answer": "R2",
+          "basis": "Stated",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Passed",
+            "attempt-2": "Passed",
+            "attempt-5": "Passed",
+            "attempt-6": "Passed"
+          }
+        },
+        {
+          "test": "tests/test_from_array_keeps_fill_value_and_attributes.py::test_from_array_without_writing_data_reads_the_source_fill_value",
+          "behaviour": "A copy made with write_data=False reads back as the source's fill value everywhere.",
+          "answer": "R3",
+          "basis": "Stated",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Passed",
+            "attempt-2": "Passed",
+            "attempt-5": "Passed",
+            "attempt-6": "Passed"
+          }
+        },
+        {
+          "test": "tests/test_from_array_keeps_fill_value_and_attributes.py::test_explicit_none_fill_value_gives_the_dtype_default_for_v3",
+          "behaviour": "An explicit fill_value=None on a v3 copy gives the dtype's default scalar, not the source's.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Failed",
+            "attempt-2": "Failed",
+            "attempt-5": "Passed",
+            "attempt-6": "Passed"
+          }
+        },
+        {
+          "test": "tests/test_from_array_keeps_fill_value_and_attributes.py::test_explicit_none_fill_value_gives_a_null_fill_value_for_v2",
+          "behaviour": "An explicit fill_value=None on a v2 copy gives a null fill value.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Failed",
+            "attempt-2": "Failed",
+            "attempt-5": "Passed",
+            "attempt-6": "Passed"
+          }
+        },
+        {
+          "test": "tests/test_from_array_keeps_fill_value_and_attributes.py::test_empty_attributes_dict_opts_out_of_copying_source_attributes",
+          "behaviour": "Passing an empty attributes dict gives a copy with no attributes.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "Guard",
+          "outcomes": {
+            "base": "Passed",
+            "gold": "Passed",
+            "attempt-1": "Passed",
+            "attempt-2": "Passed",
+            "attempt-5": "Passed",
+            "attempt-6": "Passed"
+          }
+        }
+      ],
+      "trees": [
+        {
+          "tree": "base",
+          "attempt": "",
+          "verdict": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "gold",
+          "attempt": "",
+          "verdict": "Passed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-1",
+          "verdict": "Failed",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-2",
+          "verdict": "Failed",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-5",
+          "verdict": "Passed",
+          "engine_grade": "Passed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-6",
+          "verdict": "Passed",
+          "engine_grade": "Passed",
+          "shape": "NotChecked"
+        }
+      ],
+      "edits": {
+        "state": "Ran",
+        "noticed": 5,
+        "unnoticed": 1,
+        "not_run": 0,
+        "not_valid_python": 0,
+        "edits": [
+          {
+            "path": "src/zarr/core/array.py",
+            "scope_kind": "Function",
+            "scope": "from_array",
+            "first_line": 4271,
+            "last_line": 4296,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/core/array.py",
+            "scope_kind": "Function",
+            "scope": "_parse_keep_array_attr",
+            "first_line": 4819,
+            "last_line": 4819,
+            "kind": "Negated",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/core/array.py",
+            "scope_kind": "Function",
+            "scope": "_parse_keep_array_attr",
+            "first_line": 4840,
+            "last_line": 4840,
+            "kind": "Negated",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/core/array.py",
+            "scope_kind": "Function",
+            "scope": "_parse_keep_array_attr",
+            "first_line": 4841,
+            "last_line": 4841,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/core/array.py",
+            "scope_kind": "Function",
+            "scope": "_parse_keep_array_attr",
+            "first_line": 4857,
+            "last_line": 4869,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/testing/stateful.py",
+            "scope_kind": "Function",
+            "scope": "ZarrHierarchyStateMachine.add_array",
+            "first_line": 158,
+            "last_line": 163,
+            "kind": "Removed",
+            "state": "Unnoticed"
+          }
+        ],
+        "left_out": [],
+        "not_edited": [
+          "changes/4288.bugfix.md"
+        ]
+      },
+      "spend": {
+        "calls": 9,
+        "usd": 1.18478,
+        "by_origin": {
+          "EarlierRun": {
+            "calls": 0,
+            "usd": 0.0
+          },
+          "ThisRun": {
+            "calls": 9,
+            "usd": 1.18478
+          }
+        }
+      },
+      "shape": {
+        "proposed": [],
+        "state": "NothingProposed",
+        "faults": [],
+        "agreed": "NotProposed"
+      },
+      "origin": "WrittenBefore"
+    },
+    {
+      "task_id": "conan-io__conan-20208",
+      "repo": "conan-io/conan",
+      "ticket_source": "Issue",
+      "state": "SuiteWritten",
+      "suite": {
+        "ending": "Sealable",
+        "auditable": "Yes",
+        "outside_documents": [],
+        "outline": "Whole",
+        "files_left_out": [],
+        "steps": [
+          {
+            "step": "Prepare",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Requirements",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-1",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-2",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-3",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Grouping",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Answers",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "RequirementChanges",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Writing",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          }
+        ],
+        "requirements": [
+          {
+            "sentence": "`conan lock upgrade-config --update-config-requires 'whatever/*' conanfile.py` fails on parsing the conanfile.py",
+            "kind": "Requirement"
+          }
+        ],
+        "questions": [
+          {
+            "kind": "ReadingsDiffer",
+            "topic": "Output lockfile location when --lockfile-out is not given",
+            "choices": [
+              "Write conan.lock next to the given recipe or folder, consistent with 'conan lock create', rather than in the current directory.",
+              "Keep writing to --lockfile-out, or to conan.lock in the current working directory when it is not given, consistent with lock upgrade."
+            ],
+            "asked": "NobodySettledIt",
+            "said": "Nothing",
+            "choice": "",
+            "quote": "",
+            "quote_from": [],
+            "name": ""
+          }
+        ],
+        "assumptions": [
+          {
+            "topic": "Conanfile required in the given folder",
+            "choices": [
+              "Do not require a conanfile.py or conanfile.txt to exist. A folder containing only conanconfig.yml is valid, and the default conan.lock is looked for in that folder."
+            ]
+          },
+          {
+            "topic": "Default input lockfile location when a path is given",
+            "choices": [
+              "Use conan.lock next to the recipe or folder given by the path, as today."
+            ]
+          },
+          {
+            "topic": "Folder containing both conanfile.py and conanfile.txt",
+            "choices": [
+              "Keep the existing 'Ambiguous command' error from recipe path resolution."
+            ]
+          },
+          {
+            "topic": "Malformed conanconfig.yml",
+            "choices": [
+              "Keep the existing \"Error while loading config file <path>: <reason>\" message, now only ever shown for the actual conanconfig file."
+            ]
+          },
+          {
+            "topic": "Only --tool-requires given, without --requires or path",
+            "choices": [
+              "Fail with a clear error saying that upgrade-config only accepts a path or --requires, instead of crashing."
+            ]
+          },
+          {
+            "topic": "Path argument pointing directly to a .yml/.yaml file",
+            "choices": [
+              "Treat that file as the conanconfig file and load it directly."
+            ]
+          },
+          {
+            "topic": "Path argument pointing to a folder",
+            "choices": [
+              "Keep the current behaviour: read conanconfig.yml inside that folder."
+            ]
+          },
+          {
+            "topic": "Path argument pointing to a recipe file (conanfile.py or conanfile.txt)",
+            "choices": [
+              "Do not parse the recipe as YAML. Look for conanconfig.yml in the same folder as the recipe file."
+            ]
+          },
+          {
+            "topic": "Relative path resolution",
+            "choices": [
+              "Resolve a relative path argument against the current working directory, as the other lock subcommands do."
+            ]
+          },
+          {
+            "topic": "Using --requires instead of a path",
+            "choices": [
+              "Unchanged: load the given references directly with no config file."
+            ]
+          },
+          {
+            "topic": "conanconfig.yml missing next to the given path",
+            "choices": [
+              "Fail with a clear error, such as \"conanconfig.yml not found at <abs path>\", instead of a raw file-read or YAML parse error."
+            ]
+          },
+          {
+            "topic": "conanconfig.yml without a 'packages' entry",
+            "choices": [
+              "Fail with an error saying the 'packages' key is missing in that file, rather than a bare KeyError message."
+            ]
+          }
+        ],
+        "answers": [
+          {
+            "name": "Q1",
+            "basis": "Answered",
+            "text": "`conan lock upgrade-config --update-config-requires 'whatever/*' conanfile.py` fails on parsing the conanfile.py The people of the change settled this otherwise. In their words: \"Changelog: Fix: Make `conan lock upgrade-config`'s `path` argument point to a `conanconfig.yml` file, not a `conanfile.py`.\""
+          }
+        ],
+        "requirement_changes": [
+          {
+            "sentence": "`conan lock upgrade-config --update-config-requires 'whatever/*' conanfile.py` fails on parsing the conanfile.py",
+            "fate": "Changed",
+            "quote": "Changelog: Fix: Make `conan lock upgrade-config`'s `path` argument point to a `conanconfig.yml` file, not a `conanfile.py`.",
+            "quote_from": [
+              "PullRequest"
+            ]
+          }
+        ],
+        "attempts": [
+          {
+            "attempt": "First",
+            "state": "HeldAtTheSeal",
+            "told": "",
+            "faults": []
+          }
+        ],
+        "files": {
+          "test_lock_upgrade_config_path.py": "import json\nimport os\n\nimport pytest\n\nfrom conan.api.conan_api import ConanAPI\nfrom conan.cli.cli import Cli\n\n\nAPP_RECIPE = '''from conan import ConanFile\n\n\nclass appRecipe(ConanFile):\n    name = \"app\"\n    version = \"1.0\"\n'''\n\nCONF_RECIPE = '''from conan import ConanFile\n\n\nclass MyConf(ConanFile):\n    name = \"myconf\"\n    version = \"0.1\"\n    package_type = \"configuration\"\n'''\n\n\ndef _write(path, text):\n    os.makedirs(os.path.dirname(str(path)), exist_ok=True)\n    with open(str(path), \"w\") as f:\n        f.write(text)\n\n\ndef _run(api, *args):\n    Cli(api).run(list(args))\n\n\n@pytest.fixture\ndef workspace(tmp_path):\n    home = tmp_path / \"home\"\n    _write(home / \"profiles\" / \"default\", \"[settings]\\nos=Linux\\n\")\n    _write(home / \"remotes.json\", '{\"remotes\": []}')\n    conf = tmp_path / \"myconf\"\n    _write(conf / \"conanfile.py\", CONF_RECIPE)\n    app = tmp_path / \"app\"\n    _write(app / \"conanfile.py\", APP_RECIPE)\n    old = os.getcwd()\n    os.chdir(str(app))\n    try:\n        api = ConanAPI(cache_folder=str(home))\n        yield api, conf\n    finally:\n        os.chdir(old)\n\n\ndef test_ticket_command_does_not_parse_conanfile_py_as_config(workspace, capsys):\n    \"\"\"Running upgrade-config with conanfile.py as path no longer fails parsing that recipe as a config file.\n\n    Checks the answer on: Q1\n    \"\"\"\n    api, _ = workspace\n    cwd = os.getcwd()\n    _write(os.path.join(cwd, \"conanconfig.yml\"), \"packages:\\n  - whatever/1.2.3\\n\")\n    _run(api, \"lock\", \"create\")\n    error = \"\"\n    try:\n        _run(api, \"lock\", \"upgrade-config\", \"--update-config-requires\", \"whatever/*\",\n             \"conanfile.py\")\n    except Exception as e:\n        error = str(e)\n    captured = capsys.readouterr()\n    text = error + captured.err + captured.out\n    assert \"mapping values are not allowed here\" not in text\n    conanfile_path = os.path.join(cwd, \"conanfile.py\")\n    assert \"Error while loading config file {}\".format(conanfile_path) not in text\n\n\ndef test_path_to_conanconfig_yml_locks_its_config_packages(workspace):\n    \"\"\"Giving a conanconfig.yml file as path locks the configuration packages it lists in conan.lock.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    api, conf = workspace\n    cwd = os.getcwd()\n    _run(api, \"create\", str(conf))\n    _write(os.path.join(cwd, \"conanconfig.yml\"), \"packages:\\n  - myconf/0.1\\n\")\n    _run(api, \"lock\", \"create\")\n    _run(api, \"lock\", \"upgrade-config\", \"--update-config-requires\", \"myconf/*\",\n         \"conanconfig.yml\")\n    with open(os.path.join(cwd, \"conan.lock\")) as f:\n        data = json.load(f)\n    config_requires = data.get(\"config_requires\", [])\n    refs = [r if isinstance(r, str) else r[0] for r in config_requires]\n    assert any(r.startswith(\"myconf/0.1#\") for r in refs)\n"
+        }
+      },
+      "tests": [
+        {
+          "test": "test_lock_upgrade_config_path.py::test_ticket_command_does_not_parse_conanfile_py_as_config",
+          "behaviour": "Running upgrade-config with conanfile.py as path no longer fails parsing that recipe as a config file.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Passed",
+            "attempt-2": "Passed",
+            "planted": "Passed"
+          }
+        },
+        {
+          "test": "test_lock_upgrade_config_path.py::test_path_to_conanconfig_yml_locks_its_config_packages",
+          "behaviour": "Giving a conanconfig.yml file as path locks the configuration packages it lists in conan.lock.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "Guard",
+          "outcomes": {
+            "base": "Passed",
+            "gold": "Passed",
+            "attempt-1": "Passed",
+            "attempt-2": "Passed",
+            "planted": "Passed"
+          }
+        }
+      ],
+      "trees": [
+        {
+          "tree": "base",
+          "attempt": "",
+          "verdict": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "gold",
+          "attempt": "",
+          "verdict": "Passed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-1",
+          "verdict": "Passed",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-2",
+          "verdict": "Passed",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "planted",
+          "verdict": "Passed",
+          "engine_grade": "Passed",
+          "shape": "NotChecked"
+        }
+      ],
+      "edits": {
+        "state": "Ran",
+        "noticed": 10,
+        "unnoticed": 3,
+        "not_run": 0,
+        "not_valid_python": 0,
+        "edits": [
+          {
+            "path": "conan/cli/commands/lock.py",
+            "scope_kind": "Module",
+            "scope": "conan.cli.commands.lock",
+            "first_line": 7,
+            "last_line": 8,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "conan/cli/commands/lock.py",
+            "scope_kind": "Function",
+            "scope": "lock_upgrade_config",
+            "first_line": 244,
+            "last_line": 246,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "conan/cli/commands/lock.py",
+            "scope_kind": "Function",
+            "scope": "lock_upgrade_config",
+            "first_line": 247,
+            "last_line": 247,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "conan/cli/commands/lock.py",
+            "scope_kind": "Function",
+            "scope": "lock_upgrade_config",
+            "first_line": 248,
+            "last_line": 249,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "conan/cli/commands/lock.py",
+            "scope_kind": "Function",
+            "scope": "lock_upgrade_config",
+            "first_line": 250,
+            "last_line": 251,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "conan/cli/commands/lock.py",
+            "scope_kind": "Function",
+            "scope": "lock_upgrade_config",
+            "first_line": 252,
+            "last_line": 252,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "conan/cli/commands/lock.py",
+            "scope_kind": "Function",
+            "scope": "lock_upgrade_config",
+            "first_line": 258,
+            "last_line": 258,
+            "kind": "Negated",
+            "state": "Noticed"
+          },
+          {
+            "path": "conan/cli/commands/lock.py",
+            "scope_kind": "Function",
+            "scope": "lock_upgrade_config",
+            "first_line": 259,
+            "last_line": 260,
+            "kind": "Removed",
+            "state": "Unnoticed"
+          },
+          {
+            "path": "conan/cli/commands/lock.py",
+            "scope_kind": "Function",
+            "scope": "lock_upgrade_config",
+            "first_line": 262,
+            "last_line": 262,
+            "kind": "Negated",
+            "state": "Noticed"
+          },
+          {
+            "path": "conan/cli/commands/lock.py",
+            "scope_kind": "Function",
+            "scope": "lock_upgrade_config",
+            "first_line": 263,
+            "last_line": 265,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "conan/cli/commands/lock.py",
+            "scope_kind": "Function",
+            "scope": "lock_upgrade_config",
+            "first_line": 267,
+            "last_line": 267,
+            "kind": "Negated",
+            "state": "Unnoticed"
+          },
+          {
+            "path": "conan/cli/commands/lock.py",
+            "scope_kind": "Function",
+            "scope": "lock_upgrade_config",
+            "first_line": 268,
+            "last_line": 268,
+            "kind": "Removed",
+            "state": "Unnoticed"
+          },
+          {
+            "path": "conan/cli/commands/lock.py",
+            "scope_kind": "Function",
+            "scope": "lock_upgrade_config",
+            "first_line": 275,
+            "last_line": 275,
+            "kind": "Removed",
+            "state": "Noticed"
+          }
+        ],
+        "left_out": [],
+        "not_edited": []
+      },
+      "spend": {
+        "calls": 9,
+        "usd": 1.06982,
+        "by_origin": {
+          "EarlierRun": {
+            "calls": 0,
+            "usd": 0.0
+          },
+          "ThisRun": {
+            "calls": 9,
+            "usd": 1.06982
+          }
+        }
+      },
+      "shape": {
+        "proposed": [],
+        "state": "NothingProposed",
+        "faults": [],
+        "agreed": "NotProposed"
+      },
+      "origin": "WrittenBefore"
+    },
+    {
+      "task_id": "zarr-developers__zarr-python-4316",
+      "repo": "zarr-developers/zarr-python",
+      "ticket_source": "Issue",
+      "state": "SuiteWritten",
+      "suite": {
+        "ending": "SealableAfterRewrite",
+        "auditable": "Yes",
+        "outside_documents": [],
+        "outline": "Whole",
+        "files_left_out": [
+          {
+            "path": "src/zarr/core/indexing.py",
+            "reason": "InPartForSize"
+          },
+          {
+            "path": "src/zarr/core/chunk_utils.py",
+            "reason": "InPartForSize"
+          },
+          {
+            "path": "src/zarr/core/codec_pipeline.py",
+            "reason": "InPartForSize"
+          },
+          {
+            "path": "src/zarr/core/array.py",
+            "reason": "InPartForSize"
+          },
+          {
+            "path": "src/zarr/abc/codec.py",
+            "reason": "ForSize"
+          },
+          {
+            "path": "src/zarr/core/buffer/core.py",
+            "reason": "ForSize"
+          },
+          {
+            "path": "src/zarr/core/chunk_grids.py",
+            "reason": "ForSize"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Prepare",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Requirements",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-1",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-2",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-3",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Grouping",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Answers",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "RequirementChanges",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Writing",
+            "reader": "",
+            "state": "ReplyRefused",
+            "detail": "An earlier set of tests you wrote for this ticket was refused before it was run, for these faults. Write the tests again without them.\n- AnswerNotNamed on Q1\n- UnknownTopic on tests/test_oindex_sharded_mixed_int_array_write.py::test_value_shaped_like_selection_without_integer_axis_lands_element_by_element: Value shape for selections with integer axes"
+          },
+          {
+            "step": "Writing",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          }
+        ],
+        "requirements": [
+          {
+            "sentence": "a.oindex[np.array([3, 1, 2]), 1, np.array([0, 2])] = np.arange(6, dtype=\"int32\").reshape(3, 2)",
+            "kind": "Requirement"
+          }
+        ],
+        "questions": [
+          {
+            "kind": "ReadingsDiffer",
+            "topic": "Value shape for selections with integer axes",
+            "choices": [
+              "Integer axes are dropped from the expected value shape, so the example expects a value of shape (3, 2). Anything that broadcasts to that shape is accepted, including scalars and a value with a length-1 axis where the integer index is. This is the same rule as unsharded arrays.",
+              "Follow NumPy broadcasting rules for the dropped-axis result shape (3, 2). A value that NumPy would reject raises ValueError instead of being silently reshaped."
+            ],
+            "asked": "Settled",
+            "said": "AChoice",
+            "choice": "Integer axes are dropped from the expected value shape, so the example expects a value of shape (3, 2). Anything that broadcasts to that shape is accepted, including scalars and a value with a length-1 axis where the integer index is. This is the same rule as unsharded arrays.",
+            "quote": "The helper now ravels only when `value.shape` is `sel_shape` minus zero or more unit axes (`_drops_only_unit_axes`).",
+            "quote_from": [
+              "PullRequestComment"
+            ],
+            "name": "Q1"
+          }
+        ],
+        "assumptions": [
+          {
+            "topic": "Consistency across execution paths",
+            "choices": [
+              "The behaviour is identical on the sync and async paths, on both the batched and fused codec pipelines, and with nested sharding."
+            ]
+          },
+          {
+            "topic": "Duplicate indices in an index array",
+            "choices": [
+              "Duplicates behave the same as on unsharded arrays: the last occurrence wins."
+            ]
+          },
+          {
+            "topic": "Elements outside the selection",
+            "choices": [
+              "All unselected elements keep their previous values, including elements in the same inner chunks and shards as the selection. Inner chunks that end up equal to the fill value are still dropped when write_empty_chunks is False, as on any other write."
+            ]
+          },
+          {
+            "topic": "Negative integers and negative array indices",
+            "choices": [
+              "Negative indices wrap around as in numpy, the same as on unsharded arrays."
+            ]
+          },
+          {
+            "topic": "Order of unsorted index arrays",
+            "choices": [
+              "Unsorted array indices are honored element by element. Each value lands at the index at the same position in the index array, not in sorted order."
+            ]
+          },
+          {
+            "topic": "Other mixes of integers with arrays",
+            "choices": [
+              "Every orthogonal mix behaves consistently: several integer axes, an integer in any position, boolean masks mixed with integers, and slices mixed with integers. Reads and writes match unsharded and numpy behaviour."
+            ]
+          },
+          {
+            "topic": "Out-of-bounds indices",
+            "choices": [
+              "Out-of-bounds indices raise the existing bounds-check error before anything is written."
+            ]
+          },
+          {
+            "topic": "Outcome of the reported write",
+            "choices": [
+              "The assignment succeeds and writes exactly what the same orthogonal assignment does on an unsharded array or in NumPy: element [i, 1, j] gets value[pos(i), pos(j)], with the integer axis dropped."
+            ]
+          },
+          {
+            "topic": "Reading back with the same mixed selection",
+            "choices": [
+              "a.oindex[np.array([3,1,2]), 1, np.array([0,2])] returns a (3, 2) array in the requested index order with the integer axis dropped. It matches the values just written and matches the result on an unsharded array."
+            ]
+          },
+          {
+            "topic": "Sharded vs unsharded consistency",
+            "choices": [
+              "Mixed integer and array oindex reads and writes on sharded arrays give exactly the same results and shapes as on an equivalent unsharded array."
+            ]
+          },
+          {
+            "topic": "Value shape mismatch error",
+            "choices": [
+              "A value that cannot broadcast to the selection shape still raises ValueError. The error reports shapes based on the full user-level selection, not on per-shard or per-inner-chunk fragments."
+            ]
+          }
+        ],
+        "answers": [
+          {
+            "name": "R1",
+            "basis": "Stated",
+            "text": "a.oindex[np.array([3, 1, 2]), 1, np.array([0, 2])] = np.arange(6, dtype=\"int32\").reshape(3, 2)"
+          },
+          {
+            "name": "Q1",
+            "basis": "Answered",
+            "text": "Value shape for selections with integer axes The people of the change settled it. In their words: \"The helper now ravels only when `value.shape` is `sel_shape` minus zero or more unit axes (`_drops_only_unit_axes`).\""
+          }
+        ],
+        "requirement_changes": [
+          {
+            "sentence": "a.oindex[np.array([3, 1, 2]), 1, np.array([0, 2])] = np.arange(6, dtype=\"int32\").reshape(3, 2)",
+            "fate": "Unchanged",
+            "quote": "",
+            "quote_from": []
+          }
+        ],
+        "attempts": [
+          {
+            "attempt": "First",
+            "state": "RefusedByTheWriter",
+            "told": "",
+            "faults": [
+              {
+                "kind": "AnswerNotNamed",
+                "subject": "Q1",
+                "detail": ""
+              },
+              {
+                "kind": "UnknownTopic",
+                "subject": "tests/test_oindex_sharded_mixed_int_array_write.py::test_value_shaped_like_selection_without_integer_axis_lands_element_by_element",
+                "detail": "Value shape for selections with integer axes"
+              }
+            ]
+          },
+          {
+            "attempt": "Rewrite",
+            "state": "HeldAtTheSeal",
+            "told": "\n\nAn earlier set of tests you wrote for this ticket was refused before it was run, for these faults. Write the tests again without them.\n- AnswerNotNamed on Q1\n- UnknownTopic on tests/test_oindex_sharded_mixed_int_array_write.py::test_value_shaped_like_selection_without_integer_axis_lands_element_by_element: Value shape for selections with integer axes\n",
+            "faults": []
+          }
+        ],
+        "files": {
+          "tests/test_oindex_sharded_mixed_int_array_write.py": "import numpy as np\n\nimport zarr\nfrom zarr.codecs import BytesCodec, ShardingCodec\nfrom zarr.storage import MemoryStore\n\n\ndef make_array():\n    a = zarr.create_array(\n        MemoryStore(),\n        shape=(4, 4, 4),\n        chunks=(2, 4, 4),\n        dtype=\"int32\",\n        serializer=ShardingCodec(chunk_shape=(2, 2, 2), codecs=(BytesCodec(),)),\n        compressors=None,\n        fill_value=0,\n    )\n    a[:] = np.arange(64, dtype=\"int32\").reshape(4, 4, 4)\n    return a\n\n\ndef expected_after(rows, col, deps, value):\n    expected = np.arange(64, dtype=\"int32\").reshape(4, 4, 4)\n    for i, r in enumerate(rows):\n        for j, d in enumerate(deps):\n            expected[r, col, d] = value[i, j]\n    return expected\n\n\ndef test_sharded_array_from_ticket_holds_written_data():\n    \"\"\"The sharded array set up as in the ticket stores and returns the full data written to it.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    a = make_array()\n    np.testing.assert_array_equal(a[:], np.arange(64, dtype=\"int32\").reshape(4, 4, 4))\n\n\ndef test_reported_mixed_array_and_integer_oindex_write_lands_values():\n    \"\"\"The reported oindex assignment with arrays and an integer succeeds and writes each value to its element.\n\n    Checks the answer on: R1\n    \"\"\"\n    a = make_array()\n    value = np.arange(6, dtype=\"int32\").reshape(3, 2)\n    a.oindex[np.array([3, 1, 2]), 1, np.array([0, 2])] = np.arange(6, dtype=\"int32\").reshape(3, 2)\n    np.testing.assert_array_equal(a[:], expected_after([3, 1, 2], 1, [0, 2], value))\n\n\ndef test_value_with_unit_axis_selection_shape_writes_with_integer_axis():\n    \"\"\"A value shaped like a selection with a one-element index array and an integer axis is written element by element.\n\n    Checks the answer on: Q1\n    \"\"\"\n    a = make_array()\n    value = np.array([[100, 200]], dtype=\"int32\")\n    a.oindex[np.array([3]), 1, np.array([0, 2])] = value\n    np.testing.assert_array_equal(a[:], expected_after([3], 1, [0, 2], value))\n\n\ndef test_value_shaped_like_selection_within_one_inner_chunk_with_integer_axis():\n    \"\"\"A value shaped like the selection with the integer axis dropped is written in full when it falls in one inner chunk.\n\n    Checks the answer on: Q1\n    \"\"\"\n    a = make_array()\n    value = np.array([[100, 101], [102, 103]], dtype=\"int32\")\n    a.oindex[np.array([0, 1]), 3, np.array([2, 3])] = value\n    np.testing.assert_array_equal(a[:], expected_after([0, 1], 3, [2, 3], value))\n\n\ndef test_value_shaped_like_slice_selection_is_written():\n    \"\"\"A value whose shape equals the selection shape of an all-slice oindex write lands in place.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    a = make_array()\n    value = (np.arange(16, dtype=\"int32\") + 500).reshape(2, 4, 2)\n    a.oindex[0:2, :, 2:4] = value\n    expected = np.arange(64, dtype=\"int32\").reshape(4, 4, 4)\n    expected[0:2, :, 2:4] = value\n    np.testing.assert_array_equal(a[:], expected)\n"
+        }
+      },
+      "tests": [
+        {
+          "test": "tests/test_oindex_sharded_mixed_int_array_write.py::test_sharded_array_from_ticket_holds_written_data",
+          "behaviour": "The sharded array set up as in the ticket stores and returns the full data written to it.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "Guard",
+          "outcomes": {
+            "base": "Passed",
+            "gold": "Passed",
+            "attempt-1": "Passed",
+            "attempt-2": "Passed",
+            "attempt-3": "Passed",
+            "attempt-11": "Passed",
+            "attempt-12": "Passed"
+          }
+        },
+        {
+          "test": "tests/test_oindex_sharded_mixed_int_array_write.py::test_reported_mixed_array_and_integer_oindex_write_lands_values",
+          "behaviour": "The reported oindex assignment with arrays and an integer succeeds and writes each value to its element.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Failed",
+            "attempt-2": "Passed",
+            "attempt-3": "Passed",
+            "attempt-11": "Passed",
+            "attempt-12": "Passed"
+          }
+        },
+        {
+          "test": "tests/test_oindex_sharded_mixed_int_array_write.py::test_value_with_unit_axis_selection_shape_writes_with_integer_axis",
+          "behaviour": "A value shaped like a selection with a one-element index array and an integer axis is written element by element.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Failed",
+            "attempt-2": "Passed",
+            "attempt-3": "Passed",
+            "attempt-11": "Passed",
+            "attempt-12": "Passed"
+          }
+        },
+        {
+          "test": "tests/test_oindex_sharded_mixed_int_array_write.py::test_value_shaped_like_selection_within_one_inner_chunk_with_integer_axis",
+          "behaviour": "A value shaped like the selection with the integer axis dropped is written in full when it falls in one inner chunk.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Failed",
+            "attempt-2": "Passed",
+            "attempt-3": "Passed",
+            "attempt-11": "Passed",
+            "attempt-12": "Passed"
+          }
+        },
+        {
+          "test": "tests/test_oindex_sharded_mixed_int_array_write.py::test_value_shaped_like_slice_selection_is_written",
+          "behaviour": "A value whose shape equals the selection shape of an all-slice oindex write lands in place.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "Guard",
+          "outcomes": {
+            "base": "Passed",
+            "gold": "Passed",
+            "attempt-1": "Passed",
+            "attempt-2": "Passed",
+            "attempt-3": "Passed",
+            "attempt-11": "Passed",
+            "attempt-12": "Passed"
+          }
+        }
+      ],
+      "trees": [
+        {
+          "tree": "base",
+          "attempt": "",
+          "verdict": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "gold",
+          "attempt": "",
+          "verdict": "Passed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-1",
+          "verdict": "Failed",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-2",
+          "verdict": "Passed",
+          "engine_grade": "Passed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-3",
+          "verdict": "Passed",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-11",
+          "verdict": "Passed",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-12",
+          "verdict": "Passed",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        }
+      ],
+      "edits": {
+        "state": "Ran",
+        "noticed": 12,
+        "unnoticed": 3,
+        "not_run": 0,
+        "not_valid_python": 0,
+        "edits": [
+          {
+            "path": "src/zarr/codecs/sharding.py",
+            "scope_kind": "Module",
+            "scope": "src.zarr.codecs.sharding",
+            "first_line": 57,
+            "last_line": 68,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/codecs/sharding.py",
+            "scope_kind": "Function",
+            "scope": "_drops_only_unit_axes",
+            "first_line": 410,
+            "last_line": 410,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/codecs/sharding.py",
+            "scope_kind": "Function",
+            "scope": "_drops_only_unit_axes",
+            "first_line": 413,
+            "last_line": 413,
+            "kind": "Negated",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/codecs/sharding.py",
+            "scope_kind": "Function",
+            "scope": "_drops_only_unit_axes",
+            "first_line": 414,
+            "last_line": 414,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/codecs/sharding.py",
+            "scope_kind": "Function",
+            "scope": "_drops_only_unit_axes",
+            "first_line": 415,
+            "last_line": 415,
+            "kind": "Negated",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/codecs/sharding.py",
+            "scope_kind": "Function",
+            "scope": "_drops_only_unit_axes",
+            "first_line": 416,
+            "last_line": 416,
+            "kind": "Removed",
+            "state": "Unnoticed"
+          },
+          {
+            "path": "src/zarr/codecs/sharding.py",
+            "scope_kind": "Function",
+            "scope": "_drops_only_unit_axes",
+            "first_line": 418,
+            "last_line": 418,
+            "kind": "Removed",
+            "state": "Unnoticed"
+          },
+          {
+            "path": "src/zarr/codecs/sharding.py",
+            "scope_kind": "Function",
+            "scope": "_drops_only_unit_axes",
+            "first_line": 419,
+            "last_line": 419,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/codecs/sharding.py",
+            "scope_kind": "Function",
+            "scope": "ShardingCodec._encode_partial_sync",
+            "first_line": 818,
+            "last_line": 818,
+            "kind": "Removed",
+            "state": "Unnoticed"
+          },
+          {
+            "path": "src/zarr/codecs/sharding.py",
+            "scope_kind": "Function",
+            "scope": "ShardingCodec._encode_partial_single",
+            "first_line": 1373,
+            "last_line": 1373,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/codecs/sharding.py",
+            "scope_kind": "Function",
+            "scope": "ShardingCodec._get_shard_indexer_and_value",
+            "first_line": 1456,
+            "last_line": 1456,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/codecs/sharding.py",
+            "scope_kind": "Function",
+            "scope": "ShardingCodec._get_shard_indexer_and_value",
+            "first_line": 1457,
+            "last_line": 1461,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/codecs/sharding.py",
+            "scope_kind": "Function",
+            "scope": "ShardingCodec._get_shard_indexer_and_value",
+            "first_line": 1463,
+            "last_line": 1465,
+            "kind": "Negated",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/codecs/sharding.py",
+            "scope_kind": "Function",
+            "scope": "ShardingCodec._get_shard_indexer_and_value",
+            "first_line": 1467,
+            "last_line": 1467,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/codecs/sharding.py",
+            "scope_kind": "Function",
+            "scope": "ShardingCodec._get_shard_indexer_and_value",
+            "first_line": 1468,
+            "last_line": 1468,
+            "kind": "Removed",
+            "state": "Noticed"
+          }
+        ],
+        "left_out": [],
+        "not_edited": [
+          "changes/4316.bugfix.md"
+        ]
+      },
+      "spend": {
+        "calls": 10,
+        "usd": 1.7467599999999999,
+        "by_origin": {
+          "EarlierRun": {
+            "calls": 0,
+            "usd": 0.0
+          },
+          "ThisRun": {
+            "calls": 10,
+            "usd": 1.7467599999999999
+          }
+        }
+      },
+      "shape": {
+        "proposed": [],
+        "state": "NothingProposed",
+        "faults": [],
+        "agreed": "NotProposed"
+      },
+      "origin": "WrittenBefore"
+    },
+    {
+      "task_id": "zarr-developers__zarr-python-4480",
+      "repo": "zarr-developers/zarr-python",
+      "ticket_source": "Issue",
+      "state": "SuiteWritten",
+      "suite": {
+        "ending": "Refused",
+        "auditable": "Yes",
+        "outside_documents": [],
+        "outline": "Whole",
+        "files_left_out": [
+          {
+            "path": "src/zarr/core/metadata/v3.py",
+            "reason": "InPartForSize"
+          },
+          {
+            "path": "src/zarr/abc/codec.py",
+            "reason": "InPartForSize"
+          },
+          {
+            "path": "src/zarr/core/codec_pipeline.py",
+            "reason": "InPartForSize"
+          },
+          {
+            "path": "src/zarr/codecs/cast_value.py",
+            "reason": "ForSize"
+          },
+          {
+            "path": "src/zarr/codecs/scale_offset.py",
+            "reason": "ForSize"
+          },
+          {
+            "path": "src/zarr/core/chunk_grids.py",
+            "reason": "ForSize"
+          },
+          {
+            "path": "src/zarr/core/array_spec.py",
+            "reason": "ForSize"
+          },
+          {
+            "path": "src/zarr/codecs/numcodecs/_codecs.py",
+            "reason": "ForSize"
+          },
+          {
+            "path": "src/zarr/core/array.py",
+            "reason": "ForSize"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Prepare",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Requirements",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-1",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-2",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-3",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Grouping",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Answers",
+            "reader": "",
+            "state": "NotTried",
+            "detail": "No question was asked."
+          },
+          {
+            "step": "RequirementChanges",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Writing",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Writing",
+            "reader": "",
+            "state": "ReplyRefused",
+            "detail": "An earlier set of tests you wrote for this ticket was refused before it was run, for these faults. Write the tests again without them.\n- PrivateName in tests/test_nested_sharding_validation.py at line 38: _store_dict\n- ExactLongText in tests/test_nested_sharding_validation.py at line 162: Chunk edge length 8 in dimension 0 is not divisible by the shard's inner chunk size 16."
+          }
+        ],
+        "requirements": [
+          {
+            "sentence": "Each codec is validated against the shape and data type it is handed.",
+            "kind": "Requirement"
+          },
+          {
+            "sentence": "For a sharding codec, that means recursing into its inner codecs with its inner chunk shape.",
+            "kind": "Requirement"
+          }
+        ],
+        "questions": [],
+        "assumptions": [
+          {
+            "topic": "Chunk grid handed to nested codecs",
+            "choices": [
+              "A regular chunk grid whose chunk shape is the outer inner chunk shape. This applies even when the outer array grid is rectilinear."
+            ]
+          },
+          {
+            "topic": "Dimension-count mismatch in a nested shard",
+            "choices": [
+              "Raise ValueError saying the shard's chunk_shape and the shape it is handed need the same number of dimensions."
+            ]
+          },
+          {
+            "topic": "Error message wording",
+            "choices": [
+              "Reuse the existing message format: 'Chunk edge length {edge} in dimension {i} is not divisible by the shard's inner chunk size {inner}.' Here edge is the outer shard's inner chunk size."
+            ]
+          },
+          {
+            "topic": "Error type for a non-dividing nested inner chunk shape",
+            "choices": [
+              "Raise ValueError, the same type the top-level sharding divisibility check uses."
+            ]
+          },
+          {
+            "topic": "Index codecs",
+            "choices": [
+              "Also validate index_codecs, against shape chunks_per_shard + (2,) with a little-endian uint64 dtype."
+            ]
+          },
+          {
+            "topic": "Inner chunk larger than the handed chunk",
+            "choices": [
+              "Reject it with the same divisibility ValueError."
+            ]
+          },
+          {
+            "topic": "Nested inner chunk shape equal to the outer inner chunk",
+            "choices": [
+              "Accepted as valid, since it divides evenly."
+            ]
+          },
+          {
+            "topic": "Nesting depth",
+            "choices": [
+              "Validation recurses to arbitrary depth, so a shard within a shard within a shard is checked at every level."
+            ]
+          },
+          {
+            "topic": "Opening an existing array whose stored metadata has a non-dividing inner shard",
+            "choices": [
+              "Refuse to open it and raise the same error as on creation. No warning-only fallback and no silent read."
+            ]
+          },
+          {
+            "topic": "Shape the nested codec is validated against",
+            "choices": [
+              "The outer sharding codec's inner chunk_shape, as transformed by any preceding array-to-array codecs in the inner chain (e.g. a transpose permutes it)."
+            ]
+          },
+          {
+            "topic": "Top-level sharding validation",
+            "choices": [
+              "Leave unchanged. It is still checked against the array's chunk grid as today, so previously valid arrays are not newly rejected."
+            ]
+          },
+          {
+            "topic": "When the new check fires",
+            "choices": [
+              "In array metadata validation, so both creating an array and opening existing metadata with a non-dividing nested shard raise. There is no opt-out, since such arrays already hold corrupted data."
+            ]
+          },
+          {
+            "topic": "Which inner codecs are validated",
+            "choices": [
+              "Every codec in the sharding codec's inner codecs list, not only nested sharding codecs. For example, a transpose whose order length mismatches the dimensions is now rejected."
+            ]
+          }
+        ],
+        "answers": [
+          {
+            "name": "R1",
+            "basis": "Stated",
+            "text": "For a sharding codec, that means recursing into its inner codecs with its inner chunk shape."
+          },
+          {
+            "name": "Q1",
+            "basis": "Answered",
+            "text": "Each codec is validated against the shape and data type it is handed. The people of the change settled this otherwise. In their words: \"Not fixed here, and left to #4352: a top-level sharding codec placed after a transpose is still checked against the untransposed chunk grid.\""
+          }
+        ],
+        "requirement_changes": [
+          {
+            "sentence": "Each codec is validated against the shape and data type it is handed.",
+            "fate": "Changed",
+            "quote": "Not fixed here, and left to #4352: a top-level sharding codec placed after a transpose is still checked against the untransposed chunk grid.",
+            "quote_from": [
+              "PullRequest"
+            ]
+          },
+          {
+            "sentence": "For a sharding codec, that means recursing into its inner codecs with its inner chunk shape.",
+            "fate": "Unchanged",
+            "quote": "",
+            "quote_from": []
+          }
+        ],
+        "attempts": [
+          {
+            "attempt": "First",
+            "state": "RefusedAtTheSeal",
+            "told": "",
+            "faults": [
+              {
+                "kind": "GuardDoesNotPass",
+                "subject": "tests/test_nested_sharding_validation.py::test_top_level_shard_after_transpose_checked_against_untransposed_grid_accepts",
+                "detail": "Failed"
+              }
+            ]
+          },
+          {
+            "attempt": "Rewrite",
+            "state": "RefusedByTheWriter",
+            "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- checks_something: GuardDoesNotPass on tests/test_nested_sharding_validation.py::test_top_level_shard_after_transpose_checked_against_untransposed_grid_accepts: Failed\nThe end of pytest's output for that set on the code as it is today:\nne_class().from_codecs(metadata.codecs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/zarr/core/codec_pipeline.py:601: in from_codecs\n    array_array_codecs, array_bytes_codec, bytes_bytes_codecs = codecs_from_list(codecs)\n                                                                ^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncodecs = (TransposeCodec(order=(1, 0)), ShardingCodec(chunk_shape=(8, 4), codecs=(BytesCodec(endian='little'),), index_codecs=(BytesCodec(endian='little'), Crc32cCodec()), index_location='end', subchunk_write_order='morton'))\n\n    def codecs_from_list(\n        codecs: Iterable[Codec],\n    ) -> tuple[tuple[ArrayArrayCodec, ...], ArrayBytesCodec, tuple[BytesBytesCodec, ...]]:\n        \"\"\"Split `codecs` into `(array_array, array_bytes, bytes_bytes)`, validating order.\n    \n        Emits user-facing advisory warnings about the codec chain (e.g. sharding's\n        \"disables partial reads\" warning). Use this for the FIRST construction of a\n        codec chain from user-supplied codecs. Use `codecs_from_list_unchecked` when\n        re-splitting a chain that was already validated and warned about by a prior\n        `codecs_from_list` call (e.g. `evolve_from_array_spec` re-splitting the same\n        codecs against an evolved spec) — re-warning there would fire the same\n        advisory once per reconstruction instead of once per user-facing chain.\n        \"\"\"\n        from zarr.codecs.sharding import ShardingCodec\n    \n        codecs = tuple(codecs)  # materialize to avoid generator consumption issues\n    \n        if any(isinstance(codec, ShardingCodec) for codec in codecs) and len(codecs) > 1:\n>           warn(\n                \"Combining a `sharding_indexed` codec disables partial reads and \"\n                \"writes, which may lead to inefficient performance.\",\n                category=ZarrUserWarning,\n                stacklevel=3,\n            )\nE           zarr.errors.ZarrUserWarning: Combining a `sharding_indexed` codec disables partial reads and writes, which may lead to inefficient performance.\n\nsrc/zarr/core/codec_pipeline.py:880: ZarrUserWarning\n============================= slowest 10 durations =============================\n0.02s call     tests/test_nested_sharding_validation.py::test_dividing_inner_shard_round_trips_data\n\n(9 durations < 0.005s hidden.  Use -vv to show these durations.)\n=========================== short test summary info ============================\nFAILED tests/test_nested_sharding_validation.py::test_ticket_array_with_non_dividing_inner_shard_is_refused\nFAILED tests/test_nested_sharding_validation.py::test_inner_shard_is_checked_against_inner_chunk_shape_not_array_chunks\nFAILED tests/test_nested_sharding_validation.py::test_sharding_validate_recurses_into_nested_shard\nFAILED tests/test_nested_sharding_validation.py::test_top_level_shard_after_transpose_checked_against_untransposed_grid_accepts\n4 failed, 3 passed in 0.24s\n\n",
+            "faults": [
+              {
+                "kind": "PrivateName",
+                "subject": "tests/test_nested_sharding_validation.py:38",
+                "detail": "_store_dict"
+              },
+              {
+                "kind": "ExactLongText",
+                "subject": "tests/test_nested_sharding_validation.py:162",
+                "detail": "Chunk edge length 8 in dimension 0 is not divisible by the shard's inner chunk size 16."
+              }
+            ]
+          }
+        ],
+        "files": {
+          "tests/test_nested_sharding_validation.py": "import numpy as np\nimport pytest\n\nimport zarr\nfrom zarr.codecs import BytesCodec, ShardingCodec, TransposeCodec\nfrom zarr.core.dtype.npy.float import Float32\nfrom zarr.core.metadata.v3 import RegularChunkGridMetadata\n\n\ndef _grid(chunk_shape):\n    return RegularChunkGridMetadata.from_dict(\n        {\"name\": \"regular\", \"configuration\": {\"chunk_shape\": list(chunk_shape)}}\n    )\n\n\ndef test_ticket_array_with_non_dividing_inner_shard_is_refused():\n    \"\"\"Creating the ticket's array, whose inner shard (3, 4) does not divide the (4, 4) chunk it is handed, raises and stores nothing.\n\n    Checks the answer on: R1\n    \"\"\"\n    store = zarr.storage.MemoryStore()\n    with pytest.raises(ValueError):\n        zarr.create(\n            store=store,\n            shape=(16, 16),\n            chunks=(8, 8),\n            dtype=\"float32\",\n            zarr_format=3,\n            codecs=[\n                ShardingCodec(\n                    chunk_shape=(4, 4),\n                    codecs=[ShardingCodec(chunk_shape=(3, 4), codecs=[BytesCodec()])],\n                )\n            ],\n        )\n    with pytest.raises(FileNotFoundError):\n        zarr.open_array(store, mode=\"r\")\n\n\ndef test_dividing_inner_shard_round_trips_data():\n    \"\"\"An array whose inner shard (2, 4) divides the (4, 4) chunk it is handed writes and reads back the same data.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    store = zarr.storage.MemoryStore()\n    array = zarr.create(\n        store=store,\n        shape=(16, 16),\n        chunks=(8, 8),\n        dtype=\"float32\",\n        zarr_format=3,\n        codecs=[\n            ShardingCodec(\n                chunk_shape=(4, 4),\n                codecs=[ShardingCodec(chunk_shape=(2, 4), codecs=[BytesCodec()])],\n            )\n        ],\n    )\n    data = np.arange(256, dtype=\"float32\").reshape(16, 16)\n    array[...] = data\n    assert np.array_equal(zarr.open_array(store, mode=\"r\")[...], data)\n\n\ndef test_inner_shard_is_checked_against_inner_chunk_shape_not_array_chunks():\n    \"\"\"An inner shard (4, 4) that divides the array's (12, 12) chunks but not the outer shard's (6, 6) inner chunk is refused.\n\n    Checks the answer on: R1\n    \"\"\"\n    store = zarr.storage.MemoryStore()\n    with pytest.raises(ValueError):\n        zarr.create(\n            store=store,\n            shape=(24, 24),\n            chunks=(12, 12),\n            dtype=\"float32\",\n            zarr_format=3,\n            codecs=[\n                ShardingCodec(\n                    chunk_shape=(6, 6),\n                    codecs=[ShardingCodec(chunk_shape=(4, 4), codecs=[BytesCodec()])],\n                )\n            ],\n        )\n    with pytest.raises(FileNotFoundError):\n        zarr.open_array(store, mode=\"r\")\n\n\ndef test_sharding_validate_recurses_into_nested_shard():\n    \"\"\"ShardingCodec.validate raises when a nested sharding codec's chunk shape does not divide the outer inner chunk shape.\n\n    Checks the answer on: R1\n    \"\"\"\n    codec = ShardingCodec(\n        chunk_shape=(4, 4),\n        codecs=[ShardingCodec(chunk_shape=(3, 4), codecs=[BytesCodec()])],\n    )\n    with pytest.raises(ValueError):\n        codec.validate(shape=(16, 16), dtype=Float32(), chunk_grid=_grid((8, 8)))\n\n\ndef test_sharding_validate_accepts_dividing_nested_shard():\n    \"\"\"ShardingCodec.validate accepts a nested sharding codec whose chunk shape divides the outer inner chunk shape.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    codec = ShardingCodec(\n        chunk_shape=(4, 4),\n        codecs=[ShardingCodec(chunk_shape=(2, 4), codecs=[BytesCodec()])],\n    )\n    assert codec.validate(shape=(16, 16), dtype=Float32(), chunk_grid=_grid((8, 8))) is None\n\n\ndef test_top_level_shard_after_transpose_checked_against_untransposed_grid_accepts():\n    \"\"\"A top-level sharding codec after a transpose whose chunk shape divides the untransposed chunk grid is still accepted.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    store = zarr.storage.MemoryStore()\n    array = zarr.create(\n        store=store,\n        shape=(16, 16),\n        chunks=(8, 4),\n        dtype=\"float32\",\n        zarr_format=3,\n        codecs=[\n            TransposeCodec(order=(1, 0)),\n            ShardingCodec(chunk_shape=(8, 4), codecs=[BytesCodec()]),\n        ],\n    )\n    assert array.shape == (16, 16)\n\n\ndef test_top_level_shard_after_transpose_checked_against_untransposed_grid_refuses():\n    \"\"\"A top-level sharding codec after a transpose whose chunk shape divides only the transposed chunk is still refused.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    store = zarr.storage.MemoryStore()\n    with pytest.raises(ValueError):\n        zarr.create(\n            store=store,\n            shape=(16, 16),\n            chunks=(8, 4),\n            dtype=\"float32\",\n            zarr_format=3,\n            codecs=[\n                TransposeCodec(order=(1, 0)),\n                ShardingCodec(chunk_shape=(4, 8), codecs=[BytesCodec()]),\n            ],\n        )\n"
+        }
+      },
+      "tests": [
+        {
+          "test": "tests/test_nested_sharding_validation.py::test_ticket_array_with_non_dividing_inner_shard_is_refused",
+          "behaviour": "Creating the ticket's array, whose inner shard (3, 4) does not divide the (4, 4) chunk it is handed, raises and stores nothing.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "NewBehaviour"
+        },
+        {
+          "test": "tests/test_nested_sharding_validation.py::test_dividing_inner_shard_round_trips_data",
+          "behaviour": "An array whose inner shard (2, 4) divides the (4, 4) chunk it is handed writes and reads back the same data.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "Guard"
+        },
+        {
+          "test": "tests/test_nested_sharding_validation.py::test_inner_shard_is_checked_against_inner_chunk_shape_not_array_chunks",
+          "behaviour": "An inner shard (4, 4) that divides the array's (12, 12) chunks but not the outer shard's (6, 6) inner chunk is refused.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "NewBehaviour"
+        },
+        {
+          "test": "tests/test_nested_sharding_validation.py::test_sharding_validate_recurses_into_nested_shard",
+          "behaviour": "ShardingCodec.validate raises when a nested sharding codec's chunk shape does not divide the outer inner chunk shape.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "NewBehaviour"
+        },
+        {
+          "test": "tests/test_nested_sharding_validation.py::test_sharding_validate_accepts_dividing_nested_shard",
+          "behaviour": "ShardingCodec.validate accepts a nested sharding codec whose chunk shape divides the outer inner chunk shape.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "Guard"
+        },
+        {
+          "test": "tests/test_nested_sharding_validation.py::test_top_level_shard_after_transpose_checked_against_untransposed_grid_accepts",
+          "behaviour": "A top-level sharding codec after a transpose whose chunk shape divides the untransposed chunk grid is still accepted.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "Guard"
+        },
+        {
+          "test": "tests/test_nested_sharding_validation.py::test_top_level_shard_after_transpose_checked_against_untransposed_grid_refuses",
+          "behaviour": "A top-level sharding codec after a transpose whose chunk shape divides only the transposed chunk is still refused.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "Guard"
+        }
+      ],
+      "trees": [
+        {
+          "tree": "base",
+          "attempt": "",
+          "verdict": "NoSealedSuite",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "gold",
+          "attempt": "",
+          "verdict": "NoSealedSuite",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-1",
+          "verdict": "NoSealedSuite",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-2",
+          "verdict": "NoSealedSuite",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-5",
+          "verdict": "NoSealedSuite",
+          "engine_grade": "Passed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-6",
+          "verdict": "NoSealedSuite",
+          "engine_grade": "Passed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-8",
+          "verdict": "NoSealedSuite",
+          "engine_grade": "Passed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-9",
+          "verdict": "NoSealedSuite",
+          "engine_grade": "Passed",
+          "shape": "NotChecked"
+        }
+      ],
+      "edits": {
+        "state": "NoSealedSuite"
+      },
+      "spend": {
+        "calls": 9,
+        "usd": 1.8577719999999998,
+        "by_origin": {
+          "EarlierRun": {
+            "calls": 0,
+            "usd": 0.0
+          },
+          "ThisRun": {
+            "calls": 9,
+            "usd": 1.8577719999999998
+          }
+        }
+      },
+      "shape": {
+        "proposed": [],
+        "state": "NothingProposed",
+        "faults": [],
+        "agreed": "NotProposed"
+      },
+      "origin": "RunNow"
+    },
+    {
+      "task_id": "conan-io__conan-20305",
+      "repo": "conan-io/conan",
+      "ticket_source": "Issue",
+      "state": "SuiteWritten",
+      "suite": {
+        "ending": "Refused",
+        "auditable": "Yes",
+        "outside_documents": [],
+        "outline": "Whole",
+        "files_left_out": [
+          {
+            "path": "conan/tools/cmake/cmakeconfigdeps/cmakeconfigdeps.py",
+            "reason": "InPartForSize"
+          },
+          {
+            "path": "conan/internal/model/workspace.py",
+            "reason": "ForSize"
+          },
+          {
+            "path": "conan/internal/model/conan_file.py",
+            "reason": "ForSize"
+          },
+          {
+            "path": "conan/internal/model/requires.py",
+            "reason": "ForSize"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Prepare",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Requirements",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-1",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-2",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-3",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Grouping",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Answers",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "RequirementChanges",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Writing",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Writing",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          }
+        ],
+        "requirements": [
+          {
+            "sentence": "`wrapper-Targets-release.cmake` should contain a block like:",
+            "kind": "Requirement"
+          },
+          {
+            "sentence": "set_property(TARGET wrapper::wrapper APPEND PROPERTY INTERFACE_LINK_LIBRARIES \"$<$<CONFIG:RELEASE>:leaf::leaf>\")",
+            "kind": "Example"
+          }
+        ],
+        "questions": [
+          {
+            "kind": "Example",
+            "topic": "The ticket gives this only as an example: set_property(TARGET wrapper::wrapper APPEND PROPERTY INTERFACE_LINK_LIBRARIES \"$<$<CONFIG:RELEASE>:leaf::leaf>\")",
+            "choices": [
+              "The software must give exactly this form.",
+              "Any form that says the same is acceptable."
+            ],
+            "asked": "NobodySettledIt",
+            "said": "Nothing",
+            "choice": "",
+            "quote": "",
+            "quote_from": [],
+            "name": ""
+          },
+          {
+            "kind": "ReadingsDiffer",
+            "topic": "Collapsed graph output (printed graph and --format=json)",
+            "choices": [
+              "The collapsed graph shows separate root edges to the host and build nodes of the dependency, each with its own correct context.",
+              "The printed 'Collapsed graph', the binaries analysis and the --format=json graph list each unified package once, not as duplicates."
+            ],
+            "asked": "NobodySettledIt",
+            "said": "Nothing",
+            "choice": "",
+            "quote": "",
+            "quote_from": [],
+            "name": ""
+          },
+          {
+            "kind": "ReadingsDiffer",
+            "topic": "Same package reached with different package_ids",
+            "choices": [
+              "Do not merge nodes whose package_id differs; only identical reference, context and package_id are unified. Package_ids that genuinely differ are left as they are, without any new error.",
+              "Keep the existing behaviour: the first resolved node is used and no new error is added. No silent mixing of nodes."
+            ],
+            "asked": "NobodySettledIt",
+            "said": "Nothing",
+            "choice": "",
+            "quote": "",
+            "quote_from": [],
+            "name": ""
+          }
+        ],
+        "assumptions": [
+          {
+            "topic": "Build-context files for the duplicated dependency",
+            "choices": [
+              "Build-context generated files (e.g. with build_context_activated) keep using the build-context node and package folder, unchanged."
+            ]
+          },
+          {
+            "topic": "Components and explicit cpp_info.requires",
+            "choices": [
+              "Apply the same resolution to component-level requires such as 'leaf::leaf' declared in cpp_info.requires. Explicit requires and implicit requires produce the same result."
+            ]
+          },
+          {
+            "topic": "Generated link entry for the wrapper target",
+            "choices": [
+              "wrapper-Targets-<config>.cmake emits the normal requirement block for leaf::leaf (Full link: True, config-wrapped). It is identical to what a non-workspace install would produce."
+            ]
+          },
+          {
+            "topic": "Generators affected by the fix",
+            "choices": [
+              "Every generator that relies on the transitive-requires lookup gets the restored requirement in the workspace case, not only CMakeConfigDeps (e.g. CMakeDeps, PkgConfigDeps)."
+            ]
+          },
+          {
+            "topic": "How a dependency's own requirement is matched against the workspace consumer",
+            "choices": [
+              "Keep matching on the exact same graph node, not on name or reference alone. A cached package then never links against a same-named package with a different context or binary."
+            ]
+          },
+          {
+            "topic": "Merging duplicate requirements from several editable packages in the same context",
+            "choices": [
+              "Aggregate the requirement traits as today, but keep a single consistent node for that context so every consumer of the reference shares it."
+            ]
+          },
+          {
+            "topic": "Non-workspace installs",
+            "choices": [
+              "Regular `conan install` behaviour and the generated files stay byte-identical; only `conan workspace super-install` changes."
+            ]
+          },
+          {
+            "topic": "Order of INTERFACE_LINK_LIBRARIES entries",
+            "choices": [
+              "Restored requirements appear in the same order as in a non-workspace install, which is the dependency's direct requires order."
+            ]
+          },
+          {
+            "topic": "Skipped dependencies",
+            "choices": [
+              "Dependencies marked skip in the consumer view are still left out of the link properties, unchanged."
+            ]
+          },
+          {
+            "topic": "User-facing messages",
+            "choices": [
+              "No new warning or error is emitted. The fix silently produces the correct link information."
+            ]
+          },
+          {
+            "topic": "Which leaf package the workspace root sees when the same dependency is reached in both host and build context",
+            "choices": [
+              "After collapsing, the root's host requirement points to the host-context node and its build requirement to the build-context node. A host requirement is never re-pointed to the build-context node of the same reference."
+            ]
+          },
+          {
+            "topic": "find_dependency for the restored requirement",
+            "choices": [
+              "The wrapper targets file also emits the find_dependency(leaf ...) call, so the leaf::leaf target is defined before it is linked."
+            ]
+          }
+        ],
+        "answers": [
+          {
+            "name": "R1",
+            "basis": "Stated",
+            "text": "`wrapper-Targets-release.cmake` should contain a block like:"
+          }
+        ],
+        "requirement_changes": [
+          {
+            "sentence": "`wrapper-Targets-release.cmake` should contain a block like:",
+            "fate": "Unchanged",
+            "quote": "",
+            "quote_from": []
+          }
+        ],
+        "attempts": [
+          {
+            "attempt": "First",
+            "state": "RefusedAtTheSeal",
+            "told": "",
+            "faults": [
+              {
+                "kind": "TestsAnExampleLiteral",
+                "subject": "test/integration/workspace/test_workspace_cmakeconfigdeps_transitive_link.py::test_workspace_wrapper_targets_file_links_leaf",
+                "detail": "$<$<CONFIG:RELEASE>:leaf::leaf>"
+              }
+            ]
+          },
+          {
+            "attempt": "Rewrite",
+            "state": "RefusedAtTheSeal",
+            "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- sentences: TestsAnExampleLiteral on test/integration/workspace/test_workspace_cmakeconfigdeps_transitive_link.py::test_workspace_wrapper_targets_file_links_leaf: $<$<CONFIG:RELEASE>:leaf::leaf>\nThe end of pytest's output for that set on the code as it is today:\n.F                                                                       [100%]\n=================================== FAILURES ===================================\n________________ test_workspace_wrapper_targets_file_links_leaf ________________\n\n    def test_workspace_wrapper_targets_file_links_leaf():\n        \"\"\"In the workspace super-install, wrapper-Targets-release.cmake links wrapper::wrapper to leaf::leaf.\n    \n        Checks the answer on: R1\n        \"\"\"\n        content = super_install_wrapper_targets()\n>       assert \"# Requirement wrapper::wrapper -> leaf::leaf (Full link: True)\" in content\nE       assert '# Requirement wrapper::wrapper -> leaf::leaf (Full link: True)' in 'set(wrapper_PACKAGE_FOLDER_RELEASE \"/tmp/tmpa_71ddx5conans/path with spaces/.conan2/p/b/wrapp671fa313860ff/p\")\\n\\n# D...:wrapper APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)\\n\\n\\n\\n\\n################# Exes information ##############\\n'\n\ntest/integration/workspace/test_workspace_cmakeconfigdeps_transitive_link.py:87: AssertionError\n=========================== short test summary info ============================\nFAILED test/integration/workspace/test_workspace_cmakeconfigdeps_transitive_link.py::test_workspace_wrapper_targets_file_links_leaf\n1 failed, 1 passed in 1.56s\n\n",
+            "faults": [
+              {
+                "kind": "GuardDoesNotPass",
+                "subject": "test/integration/workspace/test_workspace_cmakeconfigdeps_transitive_link.py::test_workspace_wrapper_targets_file_is_generated_for_wrapper_target",
+                "detail": "Failed"
+              }
+            ]
+          }
+        ],
+        "files": {
+          "test/integration/workspace/test_workspace_cmakeconfigdeps_transitive_link.py": "import os\nimport textwrap\n\nfrom conan.test.assets.genconanfile import GenConanfile\nfrom conan.test.utils.tools import TestClient\n\n\nLINK_PREFIX = \"set_property(TARGET wrapper::wrapper APPEND PROPERTY INTERFACE_LINK_LIBRARIES\"\n\n\ndef _find_file(folder, filename):\n    for root, _, files in os.walk(folder):\n        if filename in files:\n            return os.path.join(root, filename)\n    return None\n\n\ndef super_install_wrapper_targets():\n    c = TestClient(light=True)\n    c.save({\"leaf/conanfile.py\": GenConanfile(\"leaf\", \"1.0\"),\n            \"lic/conanfile.py\": GenConanfile(\"lic\", \"1.0\").with_requires(\"leaf/1.0\"),\n            \"wrapper/conanfile.py\": GenConanfile(\"wrapper\", \"1.0\").with_requires(\"leaf/1.0\")})\n    c.run(\"create leaf\")\n    c.run(\"create lic\")\n    c.run(\"create wrapper\")\n\n    conanws = textwrap.dedent(\"\"\"\\\n        from conan import ConanFile, Workspace\n        from conan.tools.cmake.cmakeconfigdeps.cmakeconfigdeps import CMakeConfigDeps\n\n        class MyWs(ConanFile):\n            settings = \"os\", \"compiler\", \"build_type\", \"arch\"\n\n            def generate(self):\n                deps = CMakeConfigDeps(self)\n                deps.generate()\n\n        class Ws(Workspace):\n            def root_conanfile(self):\n                return MyWs\n        \"\"\")\n    c.save({\"conanws.yml\": \"\",\n            \"conanws.py\": conanws,\n            \"core/conanfile.py\": GenConanfile(\"core\", \"1.0\").with_requires(\"lic/1.0\"),\n            \"app/conanfile.py\": GenConanfile(\"app\", \"1.0\")\n                                 .with_requires(\"core/1.0\", \"wrapper/1.0\")\n                                 .with_tool_requires(\"core/1.0\")})\n    c.run(\"workspace add core\")\n    c.run(\"workspace add app\")\n    c.run(\"workspace super-install\")\n    path = _find_file(c.current_folder, \"wrapper-Targets-release.cmake\")\n    assert path is not None\n    with open(path) as f:\n        return f.read()\n\n\ndef _link_blocks(content):\n    blocks = []\n    start = content.find(LINK_PREFIX)\n    while start != -1:\n        end = content.find(\")\", start + len(LINK_PREFIX))\n        blocks.append(content[start:end])\n        start = content.find(LINK_PREFIX, start + len(LINK_PREFIX))\n    return blocks\n\n\ndef test_workspace_wrapper_targets_file_is_generated_for_wrapper_target():\n    \"\"\"In the workspace super-install, the wrapper-Targets-release.cmake file is generated for the wrapper::wrapper target.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    content = super_install_wrapper_targets()\n    assert \"wrapper::wrapper\" in content\n\n\ndef test_workspace_wrapper_targets_file_links_leaf():\n    \"\"\"In the workspace super-install, wrapper-Targets-release.cmake appends leaf::leaf to the INTERFACE_LINK_LIBRARIES of wrapper::wrapper.\n\n    Checks the answer on: R1\n    \"\"\"\n    content = super_install_wrapper_targets()\n    blocks = _link_blocks(content)\n    assert any(\"leaf::leaf\" in b for b in blocks), content\n"
+        }
+      },
+      "tests": [
+        {
+          "test": "test/integration/workspace/test_workspace_cmakeconfigdeps_transitive_link.py::test_workspace_wrapper_targets_file_is_generated_for_wrapper_target",
+          "behaviour": "In the workspace super-install, the wrapper-Targets-release.cmake file is generated for the wrapper::wrapper target.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "Guard"
+        },
+        {
+          "test": "test/integration/workspace/test_workspace_cmakeconfigdeps_transitive_link.py::test_workspace_wrapper_targets_file_links_leaf",
+          "behaviour": "In the workspace super-install, wrapper-Targets-release.cmake appends leaf::leaf to the INTERFACE_LINK_LIBRARIES of wrapper::wrapper.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "NewBehaviour"
+        }
+      ],
+      "trees": [
+        {
+          "tree": "base",
+          "attempt": "",
+          "verdict": "NoSealedSuite",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "gold",
+          "attempt": "",
+          "verdict": "NoSealedSuite",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-1",
+          "verdict": "NoSealedSuite",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-2",
+          "verdict": "NoSealedSuite",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        }
+      ],
+      "edits": {
+        "state": "NoSealedSuite"
+      },
+      "spend": {
+        "calls": 10,
+        "usd": 1.854896,
+        "by_origin": {
+          "EarlierRun": {
+            "calls": 0,
+            "usd": 0.0
+          },
+          "ThisRun": {
+            "calls": 10,
+            "usd": 1.854896
+          }
+        }
+      },
+      "shape": {
+        "proposed": [],
+        "state": "NothingProposed",
+        "faults": [],
+        "agreed": "NotProposed"
+      },
+      "origin": "RunNow"
+    },
+    {
+      "task_id": "conan-io__conan-20188",
+      "repo": "conan-io/conan",
+      "ticket_source": "Issue",
+      "state": "SuiteWritten",
+      "suite": {
+        "ending": "Sealable",
+        "auditable": "Yes",
+        "outside_documents": [],
+        "outline": "Whole",
+        "files_left_out": [],
+        "steps": [
+          {
+            "step": "Prepare",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Requirements",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-1",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-2",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-3",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Grouping",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Answers",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "RequirementChanges",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Writing",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          }
+        ],
+        "requirements": [
+          {
+            "sentence": "Wheras it makes sense the git config does not have recipe/revision to put into conan_version.json, I'd expect the conan_version.json to at least be cleared to not confuse the user and build system.",
+            "kind": "Requirement"
+          }
+        ],
+        "questions": [
+          {
+            "kind": "ReadingsDiffer",
+            "topic": "Failed install",
+            "choices": [
+              "Reset the record only when the install succeeds. A failed clone or download leaves the record untouched.",
+              "If the install fails before any file is copied into the home (clone, download or unpack error), keep config_version.json. Once copying has started, the record is removed even if a later error occurs."
+            ],
+            "asked": "Settled",
+            "said": "SomethingElse",
+            "choice": "`conan config install` never resets or removes config_version.json, whether the install succeeds or fails; it only warns that this configuration is not tracked there, so the failure case does not come up.",
+            "quote": "I think mentioning something in the docs and a warning would be more than enough to ensure it doesn't pass unnoticed and leave to the user how he want's to handle this case.",
+            "quote_from": [
+              "IssueComment"
+            ],
+            "name": "Q1"
+          }
+        ],
+        "assumptions": [
+          {
+            "topic": "Building with a lockfile that locks config_requires after a plain install",
+            "choices": [
+              "Fail with the existing error that the lockfile's config_requires packages are not installed. The user must rerun `conan config install-pkg`."
+            ]
+          },
+          {
+            "topic": "How the record is reset",
+            "choices": [
+              "Delete `config_version.json` from the Conan home rather than writing an empty list. Later reads then treat it as no configuration packages installed."
+            ]
+          },
+          {
+            "topic": "Next install-pkg after a plain install",
+            "choices": [
+              "Treat it as a fresh install with no previously installed packages. There is no order-conflict error, and it records only the newly installed packages."
+            ]
+          },
+          {
+            "topic": "No existing record",
+            "choices": [
+              "If `config_version.json` does not exist, do nothing and print no extra message."
+            ]
+          },
+          {
+            "topic": "Partial installs with --source-folder / --target-folder",
+            "choices": [
+              "Still reset the record, because the installed files may override what the packages provided."
+            ]
+          },
+          {
+            "topic": "Source containing its own config_version.json",
+            "choices": [
+              "Never keep a `config_version.json` copied from a git, dir, file or url source. The record is removed after copying, so the source cannot fake package versions."
+            ]
+          },
+          {
+            "topic": "User-visible notice when the record is reset",
+            "choices": [
+              "Print a warning naming the previously installed configuration packages that are no longer tracked because a non-package configuration was installed over them."
+            ]
+          },
+          {
+            "topic": "Which install types reset the config version record",
+            "choices": [
+              "Every plain `conan config install` resets it: git, dir, file and url. Only `config install-pkg` writes package entries."
+            ]
+          },
+          {
+            "topic": "conan config install-pkg behaviour",
+            "choices": [
+              "Unchanged: installing from packages still records the installed packages in config_version.json and is not cleared by its own internal file copying."
+            ]
+          }
+        ],
+        "answers": [
+          {
+            "name": "Q1",
+            "basis": "Answered",
+            "text": "Failed install The people of the change settled it as none of the choices on offer. In their words: \"I think mentioning something in the docs and a warning would be more than enough to ensure it doesn't pass unnoticed and leave to the user how he want's to handle this case.\""
+          },
+          {
+            "name": "Q2",
+            "basis": "Answered",
+            "text": "Wheras it makes sense the git config does not have recipe/revision to put into conan_version.json, I'd expect the conan_version.json to at least be cleared to not confuse the user and build system. The people of the change settled this otherwise. In their words: \"Changelog: Feature: Warn when `conan config install` is used after `conan config install-pkg`.\""
+          }
+        ],
+        "requirement_changes": [
+          {
+            "sentence": "Wheras it makes sense the git config does not have recipe/revision to put into conan_version.json, I'd expect the conan_version.json to at least be cleared to not confuse the user and build system.",
+            "fate": "Changed",
+            "quote": "Changelog: Feature: Warn when `conan config install` is used after `conan config install-pkg`.",
+            "quote_from": [
+              "PullRequest"
+            ]
+          }
+        ],
+        "attempts": [
+          {
+            "attempt": "First",
+            "state": "HeldAtTheSeal",
+            "told": "",
+            "faults": []
+          }
+        ],
+        "files": {
+          "test/integration/configuration/test_config_install_after_install_pkg_warning.py": "import json\nimport os\nimport shutil\nimport subprocess\n\nimport pytest\n\nfrom conan.api.conan_api import ConanAPI\nfrom conan.cli.cli import Cli\n\n\nCONF_RECIPE = '''import os\nfrom conan import ConanFile\nfrom conan.tools.files import save\n\n\nclass MyConf(ConanFile):\n    name = \"myconf\"\n    version = \"0.1\"\n    package_type = \"configuration\"\n\n    def package(self):\n        save(self, os.path.join(self.package_folder, \"profiles\", \"profile_a\"),\n             \"[settings]\\\\nos=Linux\\\\n\")\n'''\n\n\ndef _run(home, args):\n    api = ConanAPI(cache_folder=home)\n    cli = Cli(api)\n    cli.run(args)\n\n\ndef _write(path, content):\n    os.makedirs(os.path.dirname(path), exist_ok=True)\n    with open(path, \"w\") as f:\n        f.write(content)\n\n\ndef _git(folder, *args):\n    subprocess.run([\"git\", \"-c\", \"user.name=tester\", \"-c\", \"user.email=tester@example.com\",\n                    \"-c\", \"commit.gpgsign=false\"] + list(args),\n                   cwd=folder, check=True, capture_output=True)\n\n\ndef _warning_lines(text):\n    return [line for line in text.splitlines() if line.strip().startswith(\"WARN\")]\n\n\n@pytest.fixture\ndef home_after_install_pkg(tmp_path, capsys):\n    home = str(tmp_path / \"home\")\n    os.makedirs(home)\n    _write(os.path.join(home, \"profiles\", \"default\"), \"[settings]\\nos=Linux\\n\")\n    recipe_folder = str(tmp_path / \"recipe\")\n    _write(os.path.join(recipe_folder, \"conanfile.py\"), CONF_RECIPE)\n    _run(home, [\"remote\", \"remove\", \"conancenter\"])\n    _run(home, [\"create\", recipe_folder])\n    _run(home, [\"config\", \"install-pkg\", \"myconf/0.1\", \"--lockfile=\"])\n    capsys.readouterr()\n    return home\n\n\n@pytest.fixture\ndef git_config_repo(tmp_path):\n    if shutil.which(\"git\") is None:\n        pytest.skip(\"git is not available\")\n    repo = str(tmp_path / \"cfgrepo\")\n    _write(os.path.join(repo, \"profiles\", \"profile_b\"), \"[settings]\\nos=Windows\\n\")\n    _git(repo, \"init\")\n    _git(repo, \"add\", \".\")\n    _git(repo, \"commit\", \"-m\", \"config b\")\n    return repo\n\n\n@pytest.fixture\ndef dir_config_folder(tmp_path):\n    folder = str(tmp_path / \"cfgdir\")\n    _write(os.path.join(folder, \"profiles\", \"profile_b\"), \"[settings]\\nos=Windows\\n\")\n    return folder\n\n\ndef test_install_pkg_records_the_configuration_package(home_after_install_pkg):\n    \"\"\"After conan config install-pkg the config_version.json in the Conan home lists the installed package.\n\n    Checks the answer on: Q2\n    Guards existing behaviour.\n    \"\"\"\n    path = os.path.join(home_after_install_pkg, \"config_version.json\")\n    with open(path) as f:\n        data = json.load(f)\n    assert any(r.startswith(\"myconf/0.1\") for r in data[\"config_version\"])\n    assert os.path.isfile(os.path.join(home_after_install_pkg, \"profiles\", \"profile_a\"))\n\n\ndef test_git_install_after_install_pkg_still_installs_the_files(home_after_install_pkg,\n                                                                git_config_repo):\n    \"\"\"A conan config install -t git after conan config install-pkg still installs the git configuration files.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    _run(home_after_install_pkg, [\"config\", \"install\", \"-t\", \"git\", git_config_repo])\n    profile_b = os.path.join(home_after_install_pkg, \"profiles\", \"profile_b\")\n    assert os.path.isfile(profile_b)\n    with open(profile_b) as f:\n        assert \"os=Windows\" in f.read()\n\n\ndef test_git_install_after_install_pkg_warns_and_does_not_fail(home_after_install_pkg,\n                                                               git_config_repo, capsys):\n    \"\"\"A conan config install -t git after conan config install-pkg completes and prints a warning instead of failing.\n\n    Checks the answer on: Q1\n    \"\"\"\n    _run(home_after_install_pkg, [\"config\", \"install\", \"-t\", \"git\", git_config_repo])\n    err = capsys.readouterr().err\n    assert os.path.isfile(os.path.join(home_after_install_pkg, \"profiles\", \"profile_b\"))\n    assert _warning_lines(err), err\n\n\ndef test_git_install_after_install_pkg_prints_a_warning(home_after_install_pkg,\n                                                       git_config_repo, capsys):\n    \"\"\"Running conan config install -t git after conan config install-pkg prints a warning.\n\n    Checks the answer on: Q2\n    \"\"\"\n    _run(home_after_install_pkg, [\"config\", \"install\", \"-t\", \"git\", git_config_repo])\n    err = capsys.readouterr().err\n    assert _warning_lines(err), err\n\n\ndef test_folder_install_after_install_pkg_prints_a_warning(home_after_install_pkg,\n                                                          dir_config_folder, capsys):\n    \"\"\"Running conan config install of a folder after conan config install-pkg prints a warning.\n\n    Checks the answer on: Q2\n    \"\"\"\n    _run(home_after_install_pkg, [\"config\", \"install\", dir_config_folder])\n    err = capsys.readouterr().err\n    assert os.path.isfile(os.path.join(home_after_install_pkg, \"profiles\", \"profile_b\"))\n    assert _warning_lines(err), err\n"
+        }
+      },
+      "tests": [
+        {
+          "test": "test/integration/configuration/test_config_install_after_install_pkg_warning.py::test_install_pkg_records_the_configuration_package",
+          "behaviour": "After conan config install-pkg the config_version.json in the Conan home lists the installed package.",
+          "answer": "Q2",
+          "basis": "Answered",
+          "role": "Guard",
+          "outcomes": {
+            "base": "Passed",
+            "gold": "Passed",
+            "attempt-1": "Passed",
+            "attempt-4": "Passed",
+            "attempt-7": "Passed"
+          }
+        },
+        {
+          "test": "test/integration/configuration/test_config_install_after_install_pkg_warning.py::test_git_install_after_install_pkg_still_installs_the_files",
+          "behaviour": "A conan config install -t git after conan config install-pkg still installs the git configuration files.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "Guard",
+          "outcomes": {
+            "base": "Passed",
+            "gold": "Passed",
+            "attempt-1": "Passed",
+            "attempt-4": "Passed",
+            "attempt-7": "Passed"
+          }
+        },
+        {
+          "test": "test/integration/configuration/test_config_install_after_install_pkg_warning.py::test_git_install_after_install_pkg_warns_and_does_not_fail",
+          "behaviour": "A conan config install -t git after conan config install-pkg completes and prints a warning instead of failing.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Failed",
+            "attempt-4": "Failed",
+            "attempt-7": "Failed"
+          }
+        },
+        {
+          "test": "test/integration/configuration/test_config_install_after_install_pkg_warning.py::test_git_install_after_install_pkg_prints_a_warning",
+          "behaviour": "Running conan config install -t git after conan config install-pkg prints a warning.",
+          "answer": "Q2",
+          "basis": "Answered",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Failed",
+            "attempt-4": "Failed",
+            "attempt-7": "Failed"
+          }
+        },
+        {
+          "test": "test/integration/configuration/test_config_install_after_install_pkg_warning.py::test_folder_install_after_install_pkg_prints_a_warning",
+          "behaviour": "Running conan config install of a folder after conan config install-pkg prints a warning.",
+          "answer": "Q2",
+          "basis": "Answered",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Failed",
+            "attempt-4": "Failed",
+            "attempt-7": "Failed"
+          }
+        }
+      ],
+      "trees": [
+        {
+          "tree": "base",
+          "attempt": "",
+          "verdict": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "gold",
+          "attempt": "",
+          "verdict": "Passed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-1",
+          "verdict": "Failed",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-4",
+          "verdict": "Failed",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-7",
+          "verdict": "Failed",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        }
+      ],
+      "edits": {
+        "state": "Ran",
+        "noticed": 3,
+        "unnoticed": 0,
+        "not_run": 0,
+        "not_valid_python": 0,
+        "edits": [
+          {
+            "path": "conan/api/subapi/config.py",
+            "scope_kind": "Function",
+            "scope": "ConfigAPI.install",
+            "first_line": 61,
+            "last_line": 61,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "conan/api/subapi/config.py",
+            "scope_kind": "Function",
+            "scope": "ConfigAPI.install",
+            "first_line": 62,
+            "last_line": 62,
+            "kind": "Negated",
+            "state": "Noticed"
+          },
+          {
+            "path": "conan/api/subapi/config.py",
+            "scope_kind": "Function",
+            "scope": "ConfigAPI.install",
+            "first_line": 63,
+            "last_line": 69,
+            "kind": "Removed",
+            "state": "Noticed"
+          }
+        ],
+        "left_out": [],
+        "not_edited": []
+      },
+      "spend": {
+        "calls": 9,
+        "usd": 1.010504,
+        "by_origin": {
+          "EarlierRun": {
+            "calls": 0,
+            "usd": 0.0
+          },
+          "ThisRun": {
+            "calls": 9,
+            "usd": 1.010504
+          }
+        }
+      },
+      "shape": {
+        "proposed": [],
+        "state": "NothingProposed",
+        "faults": [],
+        "agreed": "NotProposed"
+      },
+      "origin": "RunNow"
+    },
+    {
+      "task_id": "zarr-developers__zarr-python-4402",
+      "repo": "zarr-developers/zarr-python",
+      "ticket_source": "Issue",
+      "state": "SuiteWritten",
+      "suite": {
+        "ending": "SealableAfterRewrite",
+        "auditable": "Yes",
+        "outside_documents": [],
+        "outline": "Whole",
+        "files_left_out": [
+          {
+            "path": "src/zarr/core/group.py",
+            "reason": "InPartForSize"
+          },
+          {
+            "path": "src/zarr/testing/store.py",
+            "reason": "InPartForSize"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Prepare",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Requirements",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-1",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-2",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-3",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Grouping",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Answers",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "RequirementChanges",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Writing",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Writing",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          }
+        ],
+        "requirements": [
+          {
+            "sentence": "Zarr over https returns an empty string in `keys()`",
+            "kind": "Requirement"
+          }
+        ],
+        "questions": [
+          {
+            "kind": "ReadingsDiffer",
+            "topic": "Group-level defence",
+            "choices": [
+              "Rely on the store fix only; group members()/keys() keep their current behaviour for stores that already list correctly.",
+              "Group key/member iteration ignores an empty child name rather than reporting it or raising an error."
+            ],
+            "asked": "NobodySettledIt",
+            "said": "Nothing",
+            "choice": "",
+            "quote": "",
+            "quote_from": [],
+            "name": ""
+          }
+        ],
+        "assumptions": [
+          {
+            "topic": "Duplicate child entries",
+            "choices": [
+              "Report each child name once, even if the listing has both 'foo' and 'foo/'."
+            ]
+          },
+          {
+            "topic": "Empty-string keys in general",
+            "choices": [
+              "Never yield an empty string from FsspecStore.list_dir, whatever the backend."
+            ]
+          },
+          {
+            "topic": "Entries outside the listed prefix",
+            "choices": [
+              "Drop entries that are not under the listed prefix, such as parent-directory links or absolute links elsewhere on the server, rather than returning odd relative names."
+            ]
+          },
+          {
+            "topic": "Listing at the store root (empty prefix)",
+            "choices": [
+              "Apply the same filtering when listing the root, without producing a double slash or an empty name."
+            ]
+          },
+          {
+            "topic": "Missing directory",
+            "choices": [
+              "Keep the current behaviour: list_dir on a missing prefix yields nothing and raises no error."
+            ]
+          },
+          {
+            "topic": "Nested entries in list_dir output",
+            "choices": [
+              "Only yield direct children; skip any entry that still contains '/' after making it relative."
+            ]
+          },
+          {
+            "topic": "Root path appearing in list/list_prefix",
+            "choices": [
+              "Also drop the store root, which would become an empty key, from list() and list_prefix() results."
+            ]
+          },
+          {
+            "topic": "Self-referencing entry in directory listing",
+            "choices": [
+              "When the listed directory includes itself (e.g. an HTTP index page that links to its own URL), leave it out of list_dir results, so group keys() never contains ''."
+            ]
+          },
+          {
+            "topic": "Trailing slashes on child entries",
+            "choices": [
+              "Strip trailing '/' from child names, so a subdirectory link 'foo/' is reported as 'foo'."
+            ]
+          },
+          {
+            "topic": "User notification when entries are skipped",
+            "choices": [
+              "No warning or error; the skipped entries are simply not reported."
+            ]
+          }
+        ],
+        "answers": [
+          {
+            "name": "R1",
+            "basis": "Stated",
+            "text": "Zarr over https returns an empty string in `keys()`"
+          }
+        ],
+        "requirement_changes": [
+          {
+            "sentence": "Zarr over https returns an empty string in `keys()`",
+            "fate": "Unchanged",
+            "quote": "",
+            "quote_from": []
+          }
+        ],
+        "attempts": [
+          {
+            "attempt": "First",
+            "state": "RefusedAtTheSeal",
+            "told": "",
+            "faults": [
+              {
+                "kind": "CannotFollow",
+                "subject": "tests/test_store/test_fsspec_http_keys.py",
+                "detail": "pytest.importorskip('aiohttp')"
+              },
+              {
+                "kind": "CannotFollow",
+                "subject": "tests/test_store/test_fsspec_http_keys.py",
+                "detail": "pytest.importorskip('fsspec')"
+              }
+            ]
+          },
+          {
+            "attempt": "Rewrite",
+            "state": "HeldAtTheSeal",
+            "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- names: CannotFollow on tests/test_store/test_fsspec_http_keys.py: pytest.importorskip('aiohttp')\n- names: CannotFollow on tests/test_store/test_fsspec_http_keys.py: pytest.importorskip('fsspec')\nThe end of pytest's output for that set on the code as it is today:\n_exactly_the_members[2] ________________\n\nhttp_group_url = 'http://127.0.0.1:45321/data.zarr'\n\n    def test_keys_over_http_are_exactly_the_members(http_group_url):\n        \"\"\"A group opened over http lists only the names of its arrays and groups as keys.\n    \n        Checks the answer on: R1\n        \"\"\"\n        z = zarr.open(http_group_url, mode=\"r\")\n>       assert sorted(z.keys()) == [\"a\", \"b\", \"g\"]\nE       AssertionError: assert ['', 'a', 'b', 'g'] == ['a', 'b', 'g']\nE         \nE         At index 0 diff: '' != 'a'\nE         Left contains one more item: 'g'\nE         Use -v to get more diff\n\ntests/test_store/test_fsspec_http_keys.py:87: AssertionError\n________________ test_keys_over_http_are_exactly_the_members[3] ________________\n\nhttp_group_url = 'http://127.0.0.1:41329/data.zarr'\n\n    def test_keys_over_http_are_exactly_the_members(http_group_url):\n        \"\"\"A group opened over http lists only the names of its arrays and groups as keys.\n    \n        Checks the answer on: R1\n        \"\"\"\n        z = zarr.open(http_group_url, mode=\"r\")\n>       assert sorted(z.keys()) == [\"a\", \"b\", \"g\"]\nE       AssertionError: assert ['', 'a', 'b', 'g'] == ['a', 'b', 'g']\nE         \nE         At index 0 diff: '' != 'a'\nE         Left contains one more item: 'g'\nE         Use -v to get more diff\n\ntests/test_store/test_fsspec_http_keys.py:87: AssertionError\n============================= slowest 10 durations =============================\n0.50s teardown tests/test_store/test_fsspec_http_keys.py::test_array_data_reads_over_http[3]\n0.50s teardown tests/test_store/test_fsspec_http_keys.py::test_array_data_reads_over_http[2]\n0.50s teardown tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_include_every_member[3]\n0.49s teardown tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_include_every_member[2]\n0.49s teardown tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[3]\n0.49s teardown tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_are_exactly_the_members[3]\n0.49s teardown tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_are_exactly_the_members[2]\n0.45s teardown tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[2]\n0.05s call     tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_are_exactly_the_members[2]\n0.04s call     tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[2]\n=========================== short test summary info ============================\nFAILED tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[2]\nFAILED tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[3]\nFAILED tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_are_exactly_the_members[2]\nFAILED tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_are_exactly_the_members[3]\n4 failed, 4 passed in 4.64s\n\n",
+            "faults": []
+          }
+        ],
+        "files": {
+          "tests/test_store/test_fsspec_http_keys.py": "import functools\nimport http.server\nimport io\nimport os\nimport threading\nimport urllib.parse\n\nimport numpy as np\nimport pytest\n\nimport zarr\n\n\nclass SelfLinkingListingHandler(http.server.SimpleHTTPRequestHandler):\n    \"\"\"Serve files, and directory listings that link to the directory itself.\"\"\"\n\n    def list_directory(self, path):\n        url_path = urllib.parse.urlsplit(self.path).path\n        if not url_path.endswith(\"/\"):\n            url_path += \"/\"\n        links = [f'<a href=\"{url_path}\">{url_path}</a>']\n        for name in sorted(os.listdir(path)):\n            suffix = \"/\" if os.path.isdir(os.path.join(path, name)) else \"\"\n            links.append(f'<a href=\"{url_path}{name}{suffix}\">{name}{suffix}</a>')\n        body = (\"<html><body>\" + \"<br>\\n\".join(links) + \"</body></html>\").encode()\n        self.send_response(200)\n        self.send_header(\"Content-Type\", \"text/html; charset=utf-8\")\n        self.send_header(\"Content-Length\", str(len(body)))\n        self.end_headers()\n        return io.BytesIO(body)\n\n    def log_message(self, *args):\n        pass\n\n\n@pytest.fixture(params=[2, 3])\ndef http_group_url(request, tmp_path):\n    root = zarr.open_group(\n        str(tmp_path / \"data.zarr\"), mode=\"w\", zarr_format=request.param\n    )\n    a = root.create_array(\"a\", shape=(4,), dtype=\"i4\", chunks=(2,))\n    a[:] = np.arange(4, dtype=\"i4\")\n    b = root.create_array(\"b\", shape=(3,), dtype=\"f8\", chunks=(3,))\n    b[:] = np.array([1.0, 2.0, 3.0])\n    root.create_group(\"g\")\n\n    handler = functools.partial(SelfLinkingListingHandler, directory=str(tmp_path))\n    server = http.server.ThreadingHTTPServer((\"127.0.0.1\", 0), handler)\n    thread = threading.Thread(target=server.serve_forever, daemon=True)\n    thread.start()\n    host, port = server.server_address[:2]\n    try:\n        yield f\"http://{host}:{port}/data.zarr\"\n    finally:\n        server.shutdown()\n        server.server_close()\n        thread.join(timeout=5)\n\n\ndef test_keys_over_http_do_not_contain_the_empty_string(http_group_url):\n    \"\"\"A group opened over http whose directory listing links to itself has no empty string among its keys.\n\n    Checks the answer on: R1\n    \"\"\"\n    z = zarr.open(http_group_url, mode=\"r\")\n    keys = list(z.keys())\n    assert \"\" not in keys\n    assert {\"a\", \"b\", \"g\"} <= set(keys)\n\n\ndef test_keys_over_http_include_every_member(http_group_url):\n    \"\"\"A group opened over http lists the names of all its arrays and groups among its keys.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    z = zarr.open(http_group_url, mode=\"r\")\n    keys = list(z.keys())\n    assert \"a\" in keys\n    assert \"b\" in keys\n    assert \"g\" in keys\n"
+        }
+      },
+      "tests": [
+        {
+          "test": "tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string",
+          "behaviour": "A group opened over http whose directory listing links to itself has no empty string among its keys.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Passed",
+            "attempt-2": "Passed",
+            "attempt-5": "Passed",
+            "attempt-6": "Passed",
+            "attempt-8": "Passed",
+            "attempt-10": "Passed"
+          }
+        },
+        {
+          "test": "tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_include_every_member",
+          "behaviour": "A group opened over http lists the names of all its arrays and groups among its keys.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "Guard",
+          "outcomes": {
+            "base": "Passed",
+            "gold": "Passed",
+            "attempt-1": "Passed",
+            "attempt-2": "Passed",
+            "attempt-5": "Passed",
+            "attempt-6": "Passed",
+            "attempt-8": "Passed",
+            "attempt-10": "Passed"
+          }
+        }
+      ],
+      "trees": [
+        {
+          "tree": "base",
+          "attempt": "",
+          "verdict": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "gold",
+          "attempt": "",
+          "verdict": "Passed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-1",
+          "verdict": "Passed",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-2",
+          "verdict": "Passed",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-5",
+          "verdict": "Passed",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-6",
+          "verdict": "Passed",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-8",
+          "verdict": "Passed",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-10",
+          "verdict": "Passed",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        }
+      ],
+      "edits": {
+        "state": "Ran",
+        "noticed": 7,
+        "unnoticed": 5,
+        "not_run": 0,
+        "not_valid_python": 0,
+        "edits": [
+          {
+            "path": "src/zarr/storage/_fsspec.py",
+            "scope_kind": "Module",
+            "scope": "src.zarr.storage._fsspec",
+            "first_line": 3,
+            "last_line": 3,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/storage/_fsspec.py",
+            "scope_kind": "Function",
+            "scope": "FsspecStore.list_dir",
+            "first_line": 435,
+            "last_line": 435,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/storage/_fsspec.py",
+            "scope_kind": "Function",
+            "scope": "FsspecStore.list_dir",
+            "first_line": 437,
+            "last_line": 437,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/storage/_fsspec.py",
+            "scope_kind": "Function",
+            "scope": "FsspecStore.list_dir",
+            "first_line": 438,
+            "last_line": 438,
+            "kind": "Negated",
+            "state": "Unnoticed"
+          },
+          {
+            "path": "src/zarr/storage/_fsspec.py",
+            "scope_kind": "Function",
+            "scope": "FsspecStore.list_dir",
+            "first_line": 442,
+            "last_line": 442,
+            "kind": "Negated",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/storage/_fsspec.py",
+            "scope_kind": "Function",
+            "scope": "FsspecStore.list_dir",
+            "first_line": 443,
+            "last_line": 443,
+            "kind": "Removed",
+            "state": "Unnoticed"
+          },
+          {
+            "path": "src/zarr/storage/_fsspec.py",
+            "scope_kind": "Function",
+            "scope": "FsspecStore.list_dir",
+            "first_line": 444,
+            "last_line": 444,
+            "kind": "Removed",
+            "state": "Unnoticed"
+          },
+          {
+            "path": "src/zarr/storage/_fsspec.py",
+            "scope_kind": "Function",
+            "scope": "FsspecStore.list_dir",
+            "first_line": 447,
+            "last_line": 447,
+            "kind": "Removed",
+            "state": "Unnoticed"
+          },
+          {
+            "path": "src/zarr/storage/_fsspec.py",
+            "scope_kind": "Function",
+            "scope": "FsspecStore.list_dir",
+            "first_line": 448,
+            "last_line": 448,
+            "kind": "Negated",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/storage/_fsspec.py",
+            "scope_kind": "Function",
+            "scope": "FsspecStore.list_dir",
+            "first_line": 449,
+            "last_line": 449,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/zarr/storage/_fsspec.py",
+            "scope_kind": "Function",
+            "scope": "FsspecStore.list_dir",
+            "first_line": 450,
+            "last_line": 450,
+            "kind": "Removed",
+            "state": "Unnoticed"
+          },
+          {
+            "path": "src/zarr/storage/_fsspec.py",
+            "scope_kind": "Function",
+            "scope": "FsspecStore.list_dir",
+            "first_line": 451,
+            "last_line": 451,
+            "kind": "Removed",
+            "state": "Noticed"
+          }
+        ],
+        "left_out": [],
+        "not_edited": [
+          "changes/4402.bugfix.md"
+        ]
+      },
+      "spend": {
+        "calls": 10,
+        "usd": 1.758312,
+        "by_origin": {
+          "EarlierRun": {
+            "calls": 0,
+            "usd": 0.0
+          },
+          "ThisRun": {
+            "calls": 10,
+            "usd": 1.758312
+          }
+        }
+      },
+      "shape": {
+        "proposed": [],
+        "state": "NothingProposed",
+        "faults": [],
+        "agreed": "NotProposed"
+      },
+      "origin": "RunNow"
+    },
+    {
+      "task_id": "zarr-developers__zarr-python-4385",
+      "repo": "zarr-developers/zarr-python",
+      "ticket_source": "Issue",
+      "state": "SuiteWritten",
+      "suite": {
+        "ending": "AlreadyHoldsOnTheBase",
+        "auditable": "Yes",
+        "outside_documents": [],
+        "outline": "Whole",
+        "files_left_out": [
+          {
+            "path": "src/zarr/core/dtype/wrapper.py",
+            "reason": "InPartForSize"
+          },
+          {
+            "path": "src/zarr/core/dtype/__init__.py",
+            "reason": "InPartForSize"
+          },
+          {
+            "path": "src/zarr/core/dtype/npy/bytes.py",
+            "reason": "ForSize"
+          },
+          {
+            "path": "src/zarr/core/metadata/v2.py",
+            "reason": "ForSize"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Prepare",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Requirements",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-1",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-2",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-3",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Grouping",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Answers",
+            "reader": "",
+            "state": "NotTried",
+            "detail": "No question was asked."
+          },
+          {
+            "step": "RequirementChanges",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Writing",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Writing",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          }
+        ],
+        "requirements": [
+          {
+            "sentence": "ValueError: No Zarr data type found that matches {'name': '>u1', 'object_codec_id': None}",
+            "kind": "Requirement"
+          }
+        ],
+        "questions": [],
+        "assumptions": [
+          {
+            "topic": "Dtype reported for an array opened with '>u1' or '<u1'",
+            "choices": [
+              "Report the plain native uint8 dtype ('|u1', no byte order) through arr.dtype and the data type object. Do the same for int8 and bool."
+            ]
+          },
+          {
+            "topic": "Error message when a 1-byte type spec is invalid",
+            "choices": [
+              "List all accepted v2 names (e.g. ('|u1', '<u1', '>u1')), not just the first one."
+            ]
+          },
+          {
+            "topic": "Name written back when metadata is saved or re-serialised",
+            "choices": [
+              "Normalise to the canonical '|u1', '|i1' or '|b1' rather than preserving '>' or '<'."
+            ]
+          },
+          {
+            "topic": "Native byte-order prefix '=' on 1-byte types",
+            "choices": [
+              "Do not accept '=u1', '=i1' or '=b1'. Only the '|', '<' and '>' forms are recognised, and anything else still raises 'No Zarr data type found'."
+            ]
+          },
+          {
+            "topic": "Single-byte fixed-length bytes/void names with byte-order prefixes",
+            "choices": [
+              "Leave bytes, string and void types unchanged. This change covers only 1-byte numeric and bool types."
+            ]
+          },
+          {
+            "topic": "Unknown dtype strings",
+            "choices": [
+              "Keep the existing ValueError \"No Zarr data type found that matches ...\" for any name that is still unsupported."
+            ]
+          },
+          {
+            "topic": "Values read from such arrays",
+            "choices": [
+              "Decode the bytes exactly as for '|u1', '|i1' or '|b1'. Byte order has no effect on 1-byte values."
+            ]
+          },
+          {
+            "topic": "Which single-byte names are accepted when reading v2 metadata",
+            "choices": [
+              "Accept '|', '<' and '>' prefixes for every 1-byte type: '|u1'/'<u1'/'>u1' for uint8, '|i1'/'<i1'/'>i1' for int8, and '|b1'/'<b1'/'>b1' for bool. All of them open without error."
+            ]
+          },
+          {
+            "topic": "Zarr v3 behaviour",
+            "choices": [
+              "Leave v3 unchanged. Only 'uint8', 'int8' and 'bool' are accepted, with no byte-order variants."
+            ]
+          }
+        ],
+        "answers": [
+          {
+            "name": "R1",
+            "basis": "Stated",
+            "text": "ValueError: No Zarr data type found that matches {'name': '>u1', 'object_codec_id': None}"
+          }
+        ],
+        "requirement_changes": [
+          {
+            "sentence": "ValueError: No Zarr data type found that matches {'name': '>u1', 'object_codec_id': None}",
+            "fate": "Unchanged",
+            "quote": "",
+            "quote_from": []
+          }
+        ],
+        "attempts": [
+          {
+            "attempt": "First",
+            "state": "RefusedAtTheSeal",
+            "told": "",
+            "faults": [
+              {
+                "kind": "OnlyGuards",
+                "subject": "",
+                "detail": "4"
+              }
+            ]
+          },
+          {
+            "attempt": "Rewrite",
+            "state": "RefusedAtTheSeal",
+            "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- sentences: OnlyGuards on the whole suite: 4\nThe end of pytest's output for that set on the code as it is today:\n....                                                                     [100%]\n============================= slowest 10 durations =============================\n0.02s call     tests/test_open_big_endian_u1.py::test_open_array_with_big_endian_u1_dtype_reads_values\n\n(9 durations < 0.005s hidden.  Use -vv to show these durations.)\n4 passed in 0.06s\n\n",
+            "faults": [
+              {
+                "kind": "FailsOnlyAtNewNames",
+                "subject": "",
+                "detail": "zarr.core.dtype.common.check_dtype_spec_no_object_codec_v2"
+              }
+            ]
+          }
+        ],
+        "files": {
+          "tests/test_open_big_endian_u1.py": "import json\n\nimport numpy as np\n\nimport zarr\nfrom zarr.core.dtype import get_data_type_from_json\nfrom zarr.core.dtype.npy.int import UInt8\n\nR1_SPEC = {\"name\": \">u1\", \"object_codec_id\": None}\n\n\ndef _write_v2_u1_array(root):\n    meta = {\n        \"zarr_format\": 2,\n        \"shape\": [2, 3],\n        \"chunks\": [2, 3],\n        \"dtype\": \">u1\",\n        \"compressor\": None,\n        \"fill_value\": 0,\n        \"filters\": None,\n        \"order\": \"C\",\n        \"dimension_separator\": \".\",\n    }\n    (root / \".zarray\").write_text(json.dumps(meta))\n    (root / \"0.0\").write_bytes(bytes([0, 1, 2, 3, 4, 5]))\n\n\ndef test_open_array_with_big_endian_u1_dtype_reads_values(tmp_path):\n    \"\"\"An array whose v2 metadata names the dtype >u1 opens and gives back the stored values.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    _write_v2_u1_array(tmp_path)\n    arr = zarr.open_array(str(tmp_path))\n    np.testing.assert_array_equal(\n        np.asarray(arr[:]), np.array([[0, 1, 2], [3, 4, 5]])\n    )\n\n\ndef test_data_type_from_json_matches_big_endian_u1_spec():\n    \"\"\"The v2 dtype spec from the ticket's error is matched to the unsigned 8-bit integer data type.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    dtype = get_data_type_from_json(R1_SPEC, zarr_format=2)\n    assert isinstance(dtype, UInt8)\n\n\ndef test_check_dtype_spec_no_object_codec_v2_accepts_big_endian_u1_spec():\n    \"\"\"The v2 dtype spec from the ticket's error is recognised as a spec without an object codec.\n\n    Checks the answer on: R1\n    \"\"\"\n    from zarr.core.dtype.common import check_dtype_spec_no_object_codec_v2\n\n    assert check_dtype_spec_no_object_codec_v2(R1_SPEC) is True\n"
+        }
+      },
+      "tests": [
+        {
+          "test": "tests/test_open_big_endian_u1.py::test_open_array_with_big_endian_u1_dtype_reads_values",
+          "behaviour": "An array whose v2 metadata names the dtype >u1 opens and gives back the stored values.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "Guard"
+        },
+        {
+          "test": "tests/test_open_big_endian_u1.py::test_data_type_from_json_matches_big_endian_u1_spec",
+          "behaviour": "The v2 dtype spec from the ticket's error is matched to the unsigned 8-bit integer data type.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "Guard"
+        },
+        {
+          "test": "tests/test_open_big_endian_u1.py::test_check_dtype_spec_no_object_codec_v2_accepts_big_endian_u1_spec",
+          "behaviour": "The v2 dtype spec from the ticket's error is recognised as a spec without an object codec.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "NewBehaviour"
+        }
+      ],
+      "trees": [
+        {
+          "tree": "base",
+          "attempt": "",
+          "verdict": "NoSealedSuite",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "gold",
+          "attempt": "",
+          "verdict": "NoSealedSuite",
+          "shape": "Has"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-1",
+          "verdict": "NoSealedSuite",
+          "engine_grade": "Failed",
+          "shape": "Lacks",
+          "shape_missing": [
+            {
+              "name": "zarr.core.dtype.common.check_dtype_spec_no_object_codec_v2",
+              "difference": "Missing",
+              "detail": "zarr.core.dtype.common.check_dtype_spec_no_object_codec_v2 is not in the change's code: the module zarr.core.dtype.common has no check_dtype_spec_no_object_codec_v2."
+            }
+          ]
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-2",
+          "verdict": "NoSealedSuite",
+          "engine_grade": "Failed",
+          "shape": "Lacks",
+          "shape_missing": [
+            {
+              "name": "zarr.core.dtype.common.check_dtype_spec_no_object_codec_v2",
+              "difference": "Missing",
+              "detail": "zarr.core.dtype.common.check_dtype_spec_no_object_codec_v2 is not in the change's code: the module zarr.core.dtype.common has no check_dtype_spec_no_object_codec_v2."
+            }
+          ]
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-5",
+          "verdict": "NoSealedSuite",
+          "engine_grade": "Failed",
+          "shape": "Has"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-6",
+          "verdict": "NoSealedSuite",
+          "engine_grade": "Failed",
+          "shape": "Has"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-8",
+          "verdict": "NoSealedSuite",
+          "engine_grade": "Failed",
+          "shape": "Has"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-9",
+          "verdict": "NoSealedSuite",
+          "engine_grade": "Failed",
+          "shape": "Has"
+        }
+      ],
+      "edits": {
+        "state": "NoSealedSuite"
+      },
+      "spend": {
+        "calls": 9,
+        "usd": 1.7418799999999999,
+        "by_origin": {
+          "EarlierRun": {
+            "calls": 0,
+            "usd": 0.0
+          },
+          "ThisRun": {
+            "calls": 9,
+            "usd": 1.7418799999999999
+          }
+        }
+      },
+      "shape": {
+        "proposed": [
+          {
+            "name": "zarr.core.dtype.common.check_dtype_spec_no_object_codec_v2",
+            "kind": "function",
+            "signature": "(data: object) -> TypeGuard[DTypeConfig_V2[DTypeName_V2, None]]",
+            "change": "New"
+          }
+        ],
+        "state": "Offered",
+        "faults": [],
+        "agreed": "Agreed"
+      },
+      "origin": "RunNow"
+    },
+    {
+      "task_id": "getmoto__moto-10070",
+      "repo": "getmoto/moto",
+      "ticket_source": "Issue",
+      "state": "SuiteWritten",
+      "suite": {
+        "ending": "Sealable",
+        "auditable": "Yes",
+        "outside_documents": [],
+        "outline": "ModulePaths",
+        "files_left_out": [
+          {
+            "path": "moto/ecs/models.py",
+            "reason": "InPartForSize"
+          },
+          {
+            "path": "moto/autoscaling/models.py",
+            "reason": "InPartForSize"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Prepare",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Requirements",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-1",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-2",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-3",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Grouping",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Answers",
+            "reader": "",
+            "state": "NotTried",
+            "detail": "No question was asked."
+          },
+          {
+            "step": "RequirementChanges",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Writing",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          }
+        ],
+        "requirements": [
+          {
+            "sentence": "This is supposed to use autoscaling to create instances for the tasks, but I'm getting `Exception: No instances found in cluster test-cluster` when I do this.",
+            "kind": "Requirement"
+          }
+        ],
+        "questions": [],
+        "assumptions": [
+          {
+            "topic": "ASG instances already registered as container instances",
+            "choices": [
+              "Reuse the existing container instance records; do not register duplicates."
+            ]
+          },
+          {
+            "topic": "ASG with zero instances, or no capacity at all",
+            "choices": [
+              "Keep the current behaviour and raise \"No instances found in cluster <name>\"."
+            ]
+          },
+          {
+            "topic": "All strategy weights are zero",
+            "choices": [
+              "Raise InvalidParameterException saying that at least one capacity provider in the strategy must have a weight greater than zero."
+            ]
+          },
+          {
+            "topic": "Both launchType and capacityProviderStrategy supplied",
+            "choices": [
+              "Reject with InvalidParameterException: \"Specifying both a launch type and capacity provider strategy is not supported. Remove one and try again.\""
+            ]
+          },
+          {
+            "topic": "Distribution across multiple providers",
+            "choices": [
+              "Give each provider's base count first, then split the remaining tasks in proportion to weight. Skip providers with weight 0 once their base is met."
+            ]
+          },
+          {
+            "topic": "Effect on the auto scaling group",
+            "choices": [
+              "Do not change the ASG's desired capacity or launch new instances; use only the instances it already has."
+            ]
+          },
+          {
+            "topic": "Empty strategy list",
+            "choices": [
+              "Treat it the same as omitting the parameter."
+            ]
+          },
+          {
+            "topic": "Fields on the returned and described tasks",
+            "choices": [
+              "Set capacityProviderName to the chosen provider. Report launchType as EC2 for ASG providers and FARGATE for Fargate providers."
+            ]
+          },
+          {
+            "topic": "More than one provider in the strategy sets a base",
+            "choices": [
+              "Reject with InvalidParameterException, since only one provider may have a base above 0."
+            ]
+          },
+          {
+            "topic": "Neither launchType nor capacityProviderStrategy supplied",
+            "choices": [
+              "Use the cluster's defaultCapacityProviderStrategy if it has one; otherwise keep the current EC2 behaviour."
+            ]
+          },
+          {
+            "topic": "Not enough capacity for the requested count",
+            "choices": [
+              "Return only the tasks that could be placed, as the EC2 path does today, with an empty failures list."
+            ]
+          },
+          {
+            "topic": "Strategy names a capacity provider that does not exist",
+            "choices": [
+              "Reject with InvalidParameterException naming the unknown capacity provider."
+            ]
+          },
+          {
+            "topic": "Strategy names a provider not attached to the cluster",
+            "choices": [
+              "Reject with InvalidParameterException saying the capacity provider is not associated with the cluster."
+            ]
+          },
+          {
+            "topic": "Strategy using FARGATE or FARGATE_SPOT",
+            "choices": [
+              "Treat it like launchType FARGATE: create the tasks without a container instance."
+            ]
+          },
+          {
+            "topic": "Where tasks run for an ASG-backed provider with no registered container instances",
+            "choices": [
+              "Automatically register the auto scaling group's in-service EC2 instances as ACTIVE container instances in the cluster, with default resources, then place tasks on them using the existing placement logic."
+            ]
+          },
+          {
+            "topic": "Which ASG instances count",
+            "choices": [
+              "Only instances whose state is running/InService are registered; pending, stopped or terminated instances are ignored."
+            ]
+          },
+          {
+            "topic": "capacityProviderStrategy accepted by RunTask",
+            "choices": [
+              "RunTask reads capacityProviderStrategy (a list of capacityProvider, weight and base entries) and uses it to place tasks instead of ignoring it."
+            ]
+          }
+        ],
+        "answers": [
+          {
+            "name": "R1",
+            "basis": "Stated",
+            "text": "This is supposed to use autoscaling to create instances for the tasks, but I'm getting `Exception: No instances found in cluster test-cluster` when I do this."
+          }
+        ],
+        "requirement_changes": [
+          {
+            "sentence": "This is supposed to use autoscaling to create instances for the tasks, but I'm getting `Exception: No instances found in cluster test-cluster` when I do this.",
+            "fate": "Unchanged",
+            "quote": "",
+            "quote_from": []
+          }
+        ],
+        "attempts": [
+          {
+            "attempt": "First",
+            "state": "HeldAtTheSeal",
+            "told": "",
+            "faults": []
+          }
+        ],
+        "files": {
+          "tests/test_ecs/test_ecs_run_task_capacity_provider_strategy.py": "import json\n\nimport boto3\n\nfrom moto import mock_aws\n\nREGION = \"us-east-1\"\nCLUSTER = \"test-cluster\"\nPROVIDER = \"test-provider\"\nFAMILY = \"test-family\"\n\n\ndef _set_up():\n    ec2 = boto3.client(\"ec2\", region_name=REGION)\n    autoscaling = boto3.client(\"autoscaling\", region_name=REGION)\n    ecs = boto3.client(\"ecs\", region_name=REGION)\n\n    vpc_id = ec2.create_vpc(CidrBlock=\"10.0.0.0/16\")[\"Vpc\"][\"VpcId\"]\n    subnet_id = ec2.create_subnet(\n        VpcId=vpc_id, CidrBlock=\"10.0.0.0/24\", AvailabilityZone=\"us-east-1a\"\n    )[\"Subnet\"][\"SubnetId\"]\n\n    autoscaling.create_launch_configuration(\n        LaunchConfigurationName=\"test-lc\",\n        ImageId=\"ami-12c6146b\",\n        InstanceType=\"t2.micro\",\n    )\n    autoscaling.create_auto_scaling_group(\n        AutoScalingGroupName=\"test-asg\",\n        LaunchConfigurationName=\"test-lc\",\n        MinSize=1,\n        MaxSize=2,\n        DesiredCapacity=1,\n        VPCZoneIdentifier=subnet_id,\n    )\n    group = autoscaling.describe_auto_scaling_groups(\n        AutoScalingGroupNames=[\"test-asg\"]\n    )[\"AutoScalingGroups\"][0]\n    asg_arn = group[\"AutoScalingGroupARN\"]\n    asg_instance_ids = [i[\"InstanceId\"] for i in group[\"Instances\"]]\n\n    ecs.create_capacity_provider(\n        name=PROVIDER,\n        autoScalingGroupProvider={\n            \"autoScalingGroupArn\": asg_arn,\n            \"managedScaling\": {\"status\": \"ENABLED\", \"targetCapacity\": 100},\n        },\n    )\n    ecs.create_cluster(clusterName=CLUSTER, capacityProviders=[PROVIDER])\n    task_def_arn = ecs.register_task_definition(\n        family=FAMILY,\n        containerDefinitions=[\n            {\"name\": \"web\", \"image\": \"nginx\", \"cpu\": 128, \"memory\": 256}\n        ],\n    )[\"taskDefinition\"][\"taskDefinitionArn\"]\n    return ecs, asg_instance_ids, task_def_arn\n\n\n@mock_aws\ndef test_run_task_with_capacity_provider_strategy_places_task_on_asg_instance():\n    \"\"\"RunTask with only a capacityProviderStrategy for an ASG-backed provider runs the task on an instance of the auto scaling group instead of failing for lack of instances.\n\n    Checks the answer on: R1\n    \"\"\"\n    ecs, asg_instance_ids, task_def_arn = _set_up()\n    assert asg_instance_ids\n\n    resp = ecs.run_task(\n        cluster=CLUSTER,\n        taskDefinition=FAMILY,\n        count=1,\n        capacityProviderStrategy=[{\"capacityProvider\": PROVIDER, \"weight\": 1}],\n    )\n\n    assert len(resp[\"tasks\"]) == 1\n    task = resp[\"tasks\"][0]\n    assert task[\"taskDefinitionArn\"] == task_def_arn\n    container_instance_arn = task[\"containerInstanceArn\"]\n    assert container_instance_arn\n\n    described = ecs.describe_container_instances(\n        cluster=CLUSTER, containerInstances=[container_instance_arn]\n    )[\"containerInstances\"]\n    assert len(described) == 1\n    assert described[0][\"ec2InstanceId\"] in asg_instance_ids\n\n\n@mock_aws\ndef test_task_run_with_capacity_provider_strategy_is_listed_in_cluster():\n    \"\"\"A task started by RunTask with a capacityProviderStrategy can be described afterwards in the cluster test-cluster.\n\n    Checks the answer on: R1\n    \"\"\"\n    ecs, _, task_def_arn = _set_up()\n\n    resp = ecs.run_task(\n        cluster=CLUSTER,\n        taskDefinition=FAMILY,\n        count=1,\n        capacityProviderStrategy=[{\"capacityProvider\": PROVIDER, \"weight\": 1}],\n    )\n    task_arns = [t[\"taskArn\"] for t in resp[\"tasks\"]]\n    assert len(task_arns) == 1\n\n    listed = ecs.list_tasks(cluster=CLUSTER)[\"taskArns\"]\n    assert listed == task_arns\n    described = ecs.describe_tasks(cluster=CLUSTER, tasks=task_arns)[\"tasks\"]\n    assert [t[\"taskDefinitionArn\"] for t in described] == [task_def_arn]\n\n\n@mock_aws\ndef test_run_task_on_registered_asg_instance_with_ec2_launch_type():\n    \"\"\"An instance of the auto scaling group registered by hand as a container instance runs a task started with launchType EC2.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    ecs, asg_instance_ids, task_def_arn = _set_up()\n\n    registered = ecs.register_container_instance(\n        cluster=CLUSTER,\n        instanceIdentityDocument=json.dumps({\"instanceId\": asg_instance_ids[0]}),\n    )[\"containerInstance\"]\n\n    resp = ecs.run_task(\n        cluster=CLUSTER, taskDefinition=FAMILY, count=1, launchType=\"EC2\"\n    )\n\n    assert len(resp[\"tasks\"]) == 1\n    task = resp[\"tasks\"][0]\n    assert task[\"taskDefinitionArn\"] == task_def_arn\n    assert task[\"containerInstanceArn\"] == registered[\"containerInstanceArn\"]\n"
+        }
+      },
+      "tests": [
+        {
+          "test": "tests/test_ecs/test_ecs_run_task_capacity_provider_strategy.py::test_run_task_with_capacity_provider_strategy_places_task_on_asg_instance",
+          "behaviour": "RunTask with only a capacityProviderStrategy for an ASG-backed provider runs the task on an instance of the auto scaling group instead of failing for lack of instances.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Failed",
+            "attempt-1": "Failed"
+          }
+        },
+        {
+          "test": "tests/test_ecs/test_ecs_run_task_capacity_provider_strategy.py::test_task_run_with_capacity_provider_strategy_is_listed_in_cluster",
+          "behaviour": "A task started by RunTask with a capacityProviderStrategy can be described afterwards in the cluster test-cluster.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Failed",
+            "attempt-1": "Failed"
+          }
+        },
+        {
+          "test": "tests/test_ecs/test_ecs_run_task_capacity_provider_strategy.py::test_run_task_on_registered_asg_instance_with_ec2_launch_type",
+          "behaviour": "An instance of the auto scaling group registered by hand as a container instance runs a task started with launchType EC2.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "Guard",
+          "outcomes": {
+            "base": "Passed",
+            "gold": "Passed",
+            "attempt-1": "Passed"
+          }
+        }
+      ],
+      "trees": [
+        {
+          "tree": "base",
+          "attempt": "",
+          "verdict": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "gold",
+          "attempt": "",
+          "verdict": "Failed",
+          "shape": "NotChecked"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-1",
+          "verdict": "Failed",
+          "engine_grade": "Failed",
+          "shape": "NotChecked"
+        }
+      ],
+      "edits": {
+        "state": "NotRunVerdictNotPassed",
+        "noticed": 0,
+        "unnoticed": 0,
+        "not_run": 0,
+        "not_valid_python": 0,
+        "edits": [],
+        "left_out": [],
+        "not_edited": []
+      },
+      "spend": {
+        "calls": 8,
+        "usd": 1.026724,
+        "by_origin": {
+          "EarlierRun": {
+            "calls": 0,
+            "usd": 0.0
+          },
+          "ThisRun": {
+            "calls": 8,
+            "usd": 1.026724
+          }
+        }
+      },
+      "shape": {
+        "proposed": [
+          {
+            "name": "moto.ecs.models.EC2ContainerServiceBackend.run_task",
+            "kind": "method",
+            "signature": "(self, cluster_str: str, task_definition_str: str, count: int, overrides: dict[str, Any] | None, started_by: str, tags: list[dict[str, str]] | None, launch_type: str | None, networking_configuration: dict[str, Any] | None=None, group: str | None=None, platform_version: str | None=None, capacity_provider_strategy: list[dict[str, Any]] | None=None) -> list[Task]",
+            "change": "Changed"
+          },
+          {
+            "name": "moto.ecs.models.Task",
+            "kind": "class",
+            "signature": "(self, cluster: Cluster, task_definition: TaskDefinition, container_instance_arn: str | None, resource_requirements: dict[str, str] | None, backend: 'EC2ContainerServiceBackend', group: str, launch_type: str='', overrides: dict[str, Any] | None=None, started_by: str='', tags: list[dict[str, str]] | None=None, networking_configuration: dict[str, Any] | None=None, platform_version: str | None=None, capacity_provider_name: str | None=None)",
+            "change": "Changed"
+          }
+        ],
+        "state": "HasFaults",
+        "faults": [
+          {
+            "name": "moto.ecs.models.EC2ContainerServiceBackend.run_task",
+            "fault": "SignatureTooLong",
+            "detail": "The signature of moto.ecs.models.EC2ContainerServiceBackend.run_task is longer than 300 characters."
+          },
+          {
+            "name": "moto.ecs.models.Task",
+            "fault": "SignatureTooLong",
+            "detail": "The signature of moto.ecs.models.Task is longer than 300 characters."
+          }
+        ],
+        "agreed": "NotProposed"
+      },
+      "origin": "RunNow"
+    }
+  ],
+  "not_run": [],
+  "stopped_spend": {
+    "calls": 0,
+    "usd": 0.0
+  },
+  "totals": {
+    "cases": 9,
+    "by_ending": {
+      "AlreadyHoldsOnTheBase": 1,
+      "Refused": 2,
+      "Sealable": 4,
+      "SealableAfterRewrite": 2
+    },
+    "merged_change": {
+      "tests": 24,
+      "passed": 22,
+      "not_passed": 2,
+      "not_run": 0
+    },
+    "attempts": {
+      "total": 36,
+      "table": [
+        {
+          "engine_grade": "Failed",
+          "sealed": "Failed",
+          "attempts": 7,
+          "lacking_shape": 0,
+          "failed_only_at_the_shape": 0
+        },
+        {
+          "engine_grade": "Failed",
+          "sealed": "NoSealedSuite",
+          "attempts": 10,
+          "lacking_shape": 2,
+          "failed_only_at_the_shape": 0
+        },
+        {
+          "engine_grade": "Failed",
+          "sealed": "Passed",
+          "attempts": 11,
+          "lacking_shape": 0,
+          "failed_only_at_the_shape": 0
+        },
+        {
+          "engine_grade": "Passed",
+          "sealed": "NoSealedSuite",
+          "attempts": 4,
+          "lacking_shape": 0,
+          "failed_only_at_the_shape": 0
+        },
+        {
+          "engine_grade": "Passed",
+          "sealed": "Passed",
+          "attempts": 4,
+          "lacking_shape": 0,
+          "failed_only_at_the_shape": 0
+        }
+      ]
+    },
+    "attempts_stated_only": {
+      "total": 36,
+      "table": [
+        {
+          "engine_grade": "Failed",
+          "sealed": "Failed",
+          "attempts": 2,
+          "lacking_shape": 0,
+          "failed_only_at_the_shape": 0
+        },
+        {
+          "engine_grade": "Failed",
+          "sealed": "NoSealedSuite",
+          "attempts": 10,
+          "lacking_shape": 2,
+          "failed_only_at_the_shape": 0
+        },
+        {
+          "engine_grade": "Failed",
+          "sealed": "NoStatedTest",
+          "attempts": 5,
+          "lacking_shape": 0,
+          "failed_only_at_the_shape": 0
+        },
+        {
+          "engine_grade": "Failed",
+          "sealed": "Passed",
+          "attempts": 11,
+          "lacking_shape": 0,
+          "failed_only_at_the_shape": 0
+        },
+        {
+          "engine_grade": "Passed",
+          "sealed": "NoSealedSuite",
+          "attempts": 4,
+          "lacking_shape": 0,
+          "failed_only_at_the_shape": 0
+        },
+        {
+          "engine_grade": "Passed",
+          "sealed": "NoStatedTest",
+          "attempts": 1,
+          "lacking_shape": 0,
+          "failed_only_at_the_shape": 0
+        },
+        {
+          "engine_grade": "Passed",
+          "sealed": "Passed",
+          "attempts": 3,
+          "lacking_shape": 0,
+          "failed_only_at_the_shape": 0
+        }
+      ]
+    },
+    "edits": {
+      "noticed": 37,
+      "unnoticed": 12,
+      "not_run": 0,
+      "not_valid_python": 0,
+      "total": 49,
+      "cases": {
+        "NoSealedSuite": 3,
+        "NotRunVerdictNotPassed": 1,
+        "Ran": 5
+      }
+    },
+    "spend": {
+      "calls": 83,
+      "usd": 13.251448
+    }
+  },
+  "left_out": []
+}

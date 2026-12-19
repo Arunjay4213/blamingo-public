@@ -1,0 +1,31 @@
+.FFFF....                                                                [100%]
+=================================== FAILURES ===================================
+________________ test_venv_redirect_path_is_dot_venv_under_root ________________
+tests/util/test_venv_redirect_release.py:26: in test_venv_redirect_path_is_dot_venv_under_root
+    from tox.util.venv_redirect import venv_redirect_path
+E   ImportError: cannot import name 'venv_redirect_path' from 'tox.util.venv_redirect' (/work/src/tox/util/venv_redirect.py)
+_________________ test_release_deletes_redirect_file_tox_wrote _________________
+tests/util/test_venv_redirect_release.py:41: in test_release_deletes_redirect_file_tox_wrote
+    assert release_venv_redirect(file, lambda _: True) is True
+E   AssertionError: assert None is True
+E    +  where None = <function release_venv_redirect at 0xe39f319162a0>(PosixPath('/tmp/pytest-of-unknown/pytest-0/test_release_deletes_redirect_0/.venv'), <function test_release_deletes_redirect_file_tox_wrote.<locals>.<lambda> at 0xe39f30506e80>)
+------------------------------ Captured log call -------------------------------
+WARNING  tox.util.venv_redirect:venv_redirect.py:71 remove .venv redirect file /tmp/pytest-of-unknown/pytest-0/test_release_deletes_redirect_0/.venv, a tox environment lives there
+_____________ test_release_keeps_redirect_file_not_written_by_tox ______________
+tests/util/test_venv_redirect_release.py:55: in test_release_keeps_redirect_file_not_written_by_tox
+    assert release_venv_redirect(file, lambda _: False) is False
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/util/venv_redirect.py:75: in release_venv_redirect
+    raise Fail(msg)
+E   tox.tox_env.errors.Fail: /tmp/pytest-of-unknown/pytest-0/test_release_keeps_redirect_fi0/.venv is a file where this environment should live and not a redirect tox wrote; delete it
+____________________ test_release_leaves_a_directory_alone _____________________
+tests/util/test_venv_redirect_release.py:71: in test_release_leaves_a_directory_alone
+    assert release_venv_redirect(folder, lambda _: True) is False
+E   AssertionError: assert None is False
+E    +  where None = <function release_venv_redirect at 0xe39f319162a0>(PosixPath('/tmp/pytest-of-unknown/pytest-0/test_release_leaves_a_director0/.venv'), <function test_release_leaves_a_directory_alone.<locals>.<lambda> at 0xe39f30507c40>)
+=========================== short test summary info ============================
+FAILED tests/util/test_venv_redirect_release.py::test_venv_redirect_path_is_dot_venv_under_root
+FAILED tests/util/test_venv_redirect_release.py::test_release_deletes_redirect_file_tox_wrote
+FAILED tests/util/test_venv_redirect_release.py::test_release_keeps_redirect_file_not_written_by_tox
+FAILED tests/util/test_venv_redirect_release.py::test_release_leaves_a_directory_alone
+4 failed, 5 passed in 0.49s

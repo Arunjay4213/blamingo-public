@@ -1,0 +1,44 @@
+prove lint-rule (variant zarr-lint-rule) against lint-none, rule accept-rule-4
+plan: 2 rounds, outcome Gate, on 21 held-out tasks (5 left out), stated when judging; nothing recorded before the arms ran shows that they were fixed in advance. It is written to prove-unplanned.json, which result does not read, and never to prove.json
+outcome judged: Gate. An attempt passes when every check of the repo's merge gate that applies to the task passes; the hidden tests are not read. A Graded attempt with no gate result shows as NoGateResult and is in no count.
+left out of both arms by heldout-left-out.txt: zarr-developers__zarr-python-4146 (the ticket states the release-note rule in the author's words), zarr-developers__zarr-python-4332 (the ticket states the release-note rule in the author's words), zarr-developers__zarr-python-4376 (the ticket states the release-note rule in the author's words), zarr-developers__zarr-python-4387 (the ticket states the release-note rule in the author's words), zarr-developers__zarr-python-4270 (the human change adds no release note)
+unplanned verdict: Accepted (PassRateHigherCostNotHigher), power 0.09
+The fix arm passed 41 of 42 matched attempts and the baseline 18 of 42, on 21 held-out tasks (tasks that passed more often with the fix: 16; less often: 0). The gain of +23 holds up (permutation test stratified by task, two-sided, p = 0.0000), and no rise in cost beyond the tolerance of +5% is established. Mean cost per attempt went from $0.2672 to $0.2749 (+3%); the mean cost was higher in 14 tasks and lower in 7, sign test over tasks p = 0.1892.
+lint-none ran with variant none, model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, provider AnthropicApi, remote flags Off, statement PullRequestWithInterface, stop check None, limits 30 turns, $1.00, 1560 s, graded by the gate 1518be4489018fcd
+lint-rule ran with variant zarr-lint-rule, model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, provider AnthropicApi, remote flags Off, statement PullRequestWithInterface, stop check None, limits 30 turns, $1.00, 1560 s, graded by the gate 1518be4489018fcd
+conditions:
+  Holds         SameSettings: both arms ran with one model, effort setting, claude code version, auth, provider, remote flags, shell, test command in prompt, environment, limits, variant, statement kind, stop check, gate definition; the variant is the fix, none against zarr-lint-rule, the one setting the fix arm changes
+  Holds         EnoughTasks: 21 tasks have a matched cell; at least 20 are needed
+  Holds         EnoughRounds: 2 round(s) have matched cells; at least 2 are needed, so that a task's result is more than one attempt
+  Holds         EnoughMatchedCells: 42 of 42 cells are Graded in both arms; at least 90% are needed
+  Holds         CostMeasured: mean cost per matched attempt: baseline $0.2672, fix $0.2749
+  Holds         PassRateHigher: the fix arm passed +23 matched attempts against the baseline; exact two-sided permutation test stratified by task p = 0.0000; needed: a gap above 0 and p <= 0.05
+  Holds         CostNotHigher: mean cost per matched attempt changed by +2.9%; the mean cost was higher in 14 tasks and lower in 7, sign test over tasks p = 0.1892; the condition fails only when the mean rose by more than 5%, more tasks cost more than less, and p <= 0.05
+power: the share of 2000 simulated runs like this one that accept NeverToAlways with 2 tasks, each task's share drawn from Beta(baseline passes + 1, fails + 1); a run with less than 0.8 cannot give Rejected(NoPassRateGain)
+reported, not judged: sign test over tasks p = 0.0000 (16 tasks up, 0 down); largest spread between rounds of one arm 1
+reported, not judged: matched attempts that are a rerun of an Errored one, and Errored attempts by reason: lint-none 0, none; lint-rule 0, none
+exit 0
+
+prove lint-rule (variant zarr-lint-rule) against lint-none, rule accept-rule-4
+plan: 2 rounds, outcome Gate, on 21 held-out tasks (5 left out), stated when judging; nothing recorded before the arms ran shows that they were fixed in advance; with a rule stated after the run, so this is a correction stated after the run, not the planned test. It is written to prove-unplanned.json, which result does not read, and never to prove.json
+outcome judged: Gate. An attempt passes when every check of the repo's merge gate that applies to the task passes; the hidden tests are not read. A Graded attempt with no gate result shows as NoGateResult and is in no count.
+left out of both arms by heldout-left-out.txt: zarr-developers__zarr-python-4146 (the ticket states the release-note rule in the author's words), zarr-developers__zarr-python-4332 (the ticket states the release-note rule in the author's words), zarr-developers__zarr-python-4376 (the ticket states the release-note rule in the author's words), zarr-developers__zarr-python-4387 (the ticket states the release-note rule in the author's words), zarr-developers__zarr-python-4270 (the human change adds no release note)
+set aside after the run by the rule ToolToldMissing, in both arms alike and whatever their gate said: lint-none 13, lint-rule 0; each has no gate result here, so its cell is matched in no arm: 4179 lint-none #2 (gate Passed, told ruff is missing), 4187 lint-none #2 (gate Failed, told mypy/ruff is missing), 4189 lint-none #1 (gate Failed, told mypy is missing), 4201 lint-none #1 (gate Failed, told mypy is missing), 4201 lint-none #2 (gate Failed, told mypy is missing), 4265 lint-none #1 (gate Failed, told mypy/ruff is missing), 4335 lint-none #1 (gate Passed, told mypy is missing), 4335 lint-none #2 (gate Passed, told mypy is missing), 4340 lint-none #1 (gate Failed, told ruff is missing), 4413 lint-none #2 (gate Failed, told mypy/ruff is missing), 4483 lint-none #2 (gate Failed, told mypy/ruff is missing), 4506 lint-none #1 (gate Failed, told mypy/ruff is missing), 4506 lint-none #2 (gate Failed, told mypy is missing)
+unplanned verdict: Inconclusive (TooFewTasks), power -
+The data cannot carry a verdict: 18 tasks have a matched cell; at least 20 are needed.
+lint-none ran with variant none, model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, provider AnthropicApi, remote flags Off, statement PullRequestWithInterface, stop check None, limits 30 turns, $1.00, 1560 s, graded by the gate 1518be4489018fcd
+lint-rule ran with variant zarr-lint-rule, model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, provider AnthropicApi, remote flags Off, statement PullRequestWithInterface, stop check None, limits 30 turns, $1.00, 1560 s, graded by the gate 1518be4489018fcd
+conditions:
+  Holds         SameSettings: both arms ran with one model, effort setting, claude code version, auth, provider, remote flags, shell, test command in prompt, environment, limits, variant, statement kind, stop check, gate definition; the variant is the fix, none against zarr-lint-rule, the one setting the fix arm changes
+  Fails         EnoughTasks: 18 tasks have a matched cell; at least 20 are needed
+  Holds         EnoughRounds: 2 round(s) have matched cells; at least 2 are needed, so that a task's result is more than one attempt
+  Fails         EnoughMatchedCells: 29 of 42 cells are Graded in both arms; at least 90% are needed
+  Holds         CostMeasured: mean cost per matched attempt: baseline $0.2912, fix $0.2986
+  NotEvaluated  PassRateHigher: the fix arm passed +13 matched attempts against the baseline; exact two-sided permutation test stratified by task p = 0.0002; needed: a gap above 0 and p <= 0.05
+  NotEvaluated  CostNotHigher: mean cost per matched attempt changed by +2.5%; the mean cost was higher in 11 tasks and lower in 7, sign test over tasks p = 0.4807; the condition fails only when the mean rose by more than 5%, more tasks cost more than less, and p <= 0.05
+failed: EnoughTasks, EnoughMatchedCells
+power: -, because a data condition failed
+reported, not judged: sign test over tasks p = 0.0005 (12 tasks up, 0 down); largest spread between rounds of one arm 1
+reported, not judged: matched attempts that are a rerun of an Errored one, and Errored attempts by reason: lint-none 0, none; lint-rule 0, none
+exit 0
+prove.json not written

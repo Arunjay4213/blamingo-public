@@ -1,0 +1,371 @@
+{
+  "task_id": "tox-dev__tox-4332",
+  "repo": "tox-dev/tox",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "Expected: Package metadata cleanup must not empty a symlink target.",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Configured meta_dir outside the tox work dir that is a symlink",
+        "choices": [
+          "Apply the same rule (unlink and recreate) wherever meta_dir is configured to point.",
+          "Do not follow or remove it. Fail the package environment with: \"<meta_dir> is a symlink where package metadata should go; delete it\"."
+        ],
+        "asked": "Settled",
+        "said": "AChoice",
+        "choice": "Do not follow or remove it. Fail the package environment with: \"<meta_dir> is a symlink where package metadata should go; delete it\".",
+        "quote": "tox now refuses either form and reports the path before cleanup.",
+        "quote_from": [
+          "PullRequest"
+        ],
+        "name": "Q1"
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Dangling symlink at meta_dir",
+        "choices": [
+          "Handle it like any other symlink: unlink it and create a real directory instead of failing on mkdir.",
+          "Treat it the same as any other symlink at that location: unlink it inside the work dir, fail with the same message outside it.",
+          "Treated the same as any symlink: fail with the same error rather than creating a directory through it."
+        ],
+        "asked": "Settled",
+        "said": "AChoice",
+        "choice": "Treated the same as any symlink: fail with the same error rather than creating a directory through it.",
+        "quote": "tox now refuses either form and reports the path before cleanup.",
+        "quote_from": [
+          "PullRequest"
+        ],
+        "name": "Q2"
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Missing parent directories of meta_dir",
+        "choices": [
+          "Keep the current behaviour: create only the final directory, not its parents.",
+          "Create the missing parents instead of erroring."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "User notice when a symlinked meta_dir is replaced",
+        "choices": [
+          "Log a warning naming the path, e.g. \"<meta_dir> was a symlink, replaced it with a directory\".",
+          "Log a warning that names the link and its target and says the link was removed and replaced with a directory.",
+          "\"<meta_dir path> is a symlink where the package metadata should live; delete it\", matching the existing env_dir symlink message style."
+        ],
+        "asked": "OverTheLimit",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "meta_dir is a symlink",
+        "choices": [
+          "Remove only the link itself, never touching or emptying its target, then create a fresh real directory in its place and continue the run.",
+          "Stop before any metadata work and fail the packaging environment with a tox error. Never follow the link, and leave both the link and its target untouched."
+        ],
+        "asked": "OverTheLimit",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Run outcome after replacing a work-dir symlink",
+        "choices": [
+          "Packaging and the run proceed normally, with exit code unaffected and metadata written into the new real directory.",
+          "Only the dependent run environments fail; the overall tox exit code is non-zero and other unrelated environments still run, as with other packaging Fail errors."
+        ],
+        "asked": "OverTheLimit",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Windows junction at meta_dir",
+        "choices": [
+          "Treat a junction the same as a symlink where Python can detect it: remove the junction, not its contents.",
+          "Where the platform can detect a junction, treat it like a symlink and fail with the same message."
+        ],
+        "asked": "OverTheLimit",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Contents of the symlink target",
+        "choices": [
+          "Always leave them untouched; tox never deletes or writes files through the link."
+        ]
+      },
+      {
+        "topic": "Existing real meta_dir directory",
+        "choices": [
+          "Keep the current behaviour: reuse it as is, with its contents unchanged until metadata preparation."
+        ]
+      },
+      {
+        "topic": "Link planted between the check and its use",
+        "choices": [
+          "Make a best-effort check right before each use; full protection against a link swapped in during that window is not guaranteed."
+        ]
+      },
+      {
+        "topic": "Removing the symlink fails",
+        "choices": [
+          "Fail the package environment with a message naming the path and the OS error; do not fall back to following the link."
+        ]
+      },
+      {
+        "topic": "Symlinked parent directories of meta_dir",
+        "choices": [
+          "Check only the final component. A symlinked env dir is already rejected by the existing env_dir check before metadata is prepared."
+        ]
+      },
+      {
+        "topic": "meta_dir exists as a regular file",
+        "choices": [
+          "Fail the package environment with a clear message such as \"<meta_dir> is a file where package metadata should live; delete it\", instead of a raw traceback."
+        ]
+      },
+      {
+        "topic": "pkg_dir symlinks",
+        "choices": [
+          "Leave pkg_dir behaviour unchanged; this fix only guards meta_dir."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "Expected: Package metadata cleanup must not empty a symlink target."
+      },
+      {
+        "name": "Q1",
+        "basis": "Answered",
+        "text": "Configured meta_dir outside the tox work dir that is a symlink The people of the change settled it: Do not follow or remove it. Fail the package environment with: \"<meta_dir> is a symlink where package metadata should go; delete it\". In their words: \"tox now refuses either form and reports the path before cleanup.\""
+      },
+      {
+        "name": "Q2",
+        "basis": "Answered",
+        "text": "Dangling symlink at meta_dir The people of the change settled it: Treated the same as any symlink: fail with the same error rather than creating a directory through it. In their words: \"tox now refuses either form and reports the path before cleanup.\""
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/tox_env/python/virtual_env/package/test_package_meta_dir_symlink.py": "from __future__ import annotations\n\nimport os\nimport sys\nfrom pathlib import Path\n\nimport pytest\n\nDEMO_PKG_INLINE = Path(__file__).parents[4] / \"demo_pkg_inline\"\n\npytestmark = pytest.mark.skipif(sys.platform == \"win32\", reason=\"needs symlinks\")\n\nMESSAGE_TAIL = \" is a symlink where package metadata should go; delete it\"\n\n\ndef make_project(tox_project, extra_ini=\"\"):\n    ini = \"[testenv]\\ncommands = python -c \\\"print('tests ran')\\\"\\n\" + extra_ini\n    return tox_project(\n        {\n            \"tox.ini\": ini,\n            \"build.py\": (DEMO_PKG_INLINE / \"build.py\").read_text(encoding=\"utf-8\"),\n            \"pyproject.toml\": (DEMO_PKG_INLINE / \"pyproject.toml\").read_text(encoding=\"utf-8\"),\n        }\n    )\n\n\ndef make_data(root):\n    (root / \"backups\").mkdir(parents=True)\n    (root / \"notes.txt\").write_text(\"keep\\n\", encoding=\"utf-8\")\n    (root / \"backups\" / \"db.sql\").write_text(\"keep\\n\", encoding=\"utf-8\")\n    return entries_of(root)\n\n\ndef entries_of(directory):\n    return sorted(path.relative_to(directory).as_posix() for path in directory.rglob(\"*\"))\n\n\ndef output_of(result):\n    return (result.out or \"\") + (result.err or \"\")\n\n\ndef test_plain_meta_dir_in_work_dir_receives_package_metadata(tox_project):\n    \"\"\"When the default meta_dir is a plain directory, tox writes the package metadata there and the run succeeds.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    proj = make_project(tox_project)\n    result = proj.run(\"r\", \"-e\", \"py\")\n    result.assert_success()\n    meta = proj.path / \".tox\" / \".pkg\" / \".meta\"\n    assert meta.is_dir()\n    assert not meta.is_symlink()\n    assert any(name.endswith(\".dist-info\") for name in entries_of(meta))\n\n\ndef test_symlinked_meta_dir_in_work_dir_keeps_target_contents(tox_project, tmp_path):\n    \"\"\"A symlink planted at the default meta_dir does not get its target directory emptied by a tox run.\n\n    Checks the answer on: R1\n    \"\"\"\n    proj = make_project(tox_project)\n    data = tmp_path / \"root-data\"\n    original = make_data(data)\n    pkg_dir = proj.path / \".tox\" / \".pkg\"\n    pkg_dir.mkdir(parents=True)\n    (pkg_dir / \".meta\").symlink_to(data)\n\n    proj.run(\"r\", \"-e\", \"py\")\n\n    after = entries_of(data)\n    for entry in original:\n        assert entry in after\n    assert (data / \"notes.txt\").read_text(encoding=\"utf-8\") == \"keep\\n\"\n    assert (data / \"backups\" / \"db.sql\").read_text(encoding=\"utf-8\") == \"keep\\n\"\n\n\ndef test_plain_configured_meta_dir_outside_work_dir_receives_package_metadata(tox_project, tmp_path):\n    \"\"\"When meta_dir is configured to a plain directory outside the tox work dir, tox writes the package metadata there.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    meta = tmp_path / \"outside\" / \"meta\"\n    meta.mkdir(parents=True)\n    proj = make_project(tox_project, f\"[testenv:.pkg]\\nmeta_dir = {meta}\\n\")\n    result = proj.run(\"r\", \"-e\", \"py\")\n    result.assert_success()\n    assert any(name.endswith(\".dist-info\") for name in entries_of(meta))\n\n\ndef test_symlinked_configured_meta_dir_outside_work_dir_fails_and_is_left_alone(tox_project, tmp_path):\n    \"\"\"A configured meta_dir outside the work dir that is a symlink fails the run with the path in the error and is neither followed nor removed.\n\n    Checks the answer on: Q1\n    \"\"\"\n    data = tmp_path / \"root-data\"\n    original = make_data(data)\n    (tmp_path / \"outside\").mkdir()\n    link = tmp_path / \"outside\" / \"meta-link\"\n    link.symlink_to(data)\n    proj = make_project(tox_project, f\"[testenv:.pkg]\\nmeta_dir = {link}\\n\")\n\n    result = proj.run(\"r\", \"-e\", \"py\")\n\n    assert result.code != 0\n    assert f\"{link}{MESSAGE_TAIL}\" in output_of(result)\n    assert link.is_symlink()\n    assert os.readlink(link) == str(data)\n    assert entries_of(data) == original\n\n\ndef test_dangling_symlink_at_meta_dir_fails_with_the_same_error(tox_project, tmp_path):\n    \"\"\"A dangling symlink at the default meta_dir fails the run with the symlink error and no directory is created through it.\n\n    Checks the answer on: Q2\n    \"\"\"\n    proj = make_project(tox_project)\n    missing = tmp_path / \"missing\" / \"meta\"\n    pkg_dir = proj.path / \".tox\" / \".pkg\"\n    pkg_dir.mkdir(parents=True)\n    link = pkg_dir / \".meta\"\n    link.symlink_to(missing)\n\n    result = proj.run(\"r\", \"-e\", \"py\")\n\n    assert result.code != 0\n    assert f\"{link}{MESSAGE_TAIL}\" in output_of(result)\n    assert link.is_symlink()\n    assert os.readlink(link) == str(missing)\n    assert not missing.exists()\n    assert not missing.parent.exists()\n\n\ndef test_dangling_symlink_at_configured_meta_dir_fails_with_the_same_error(tox_project, tmp_path):\n    \"\"\"A dangling symlink at a configured meta_dir outside the work dir fails the run with the symlink error and nothing is created through it.\n\n    Checks the answer on: Q2\n    \"\"\"\n    missing = tmp_path / \"missing\" / \"meta\"\n    (tmp_path / \"outside\").mkdir()\n    link = tmp_path / \"outside\" / \"meta-link\"\n    link.symlink_to(missing)\n    proj = make_project(tox_project, f\"[testenv:.pkg]\\nmeta_dir = {link}\\n\")\n\n    result = proj.run(\"r\", \"-e\", \"py\")\n\n    assert result.code != 0\n    assert f\"{link}{MESSAGE_TAIL}\" in output_of(result)\n    assert link.is_symlink()\n    assert os.readlink(link) == str(missing)\n    assert not missing.exists()\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/tox_env/python/virtual_env/package/test_package_meta_dir_symlink.py::test_plain_meta_dir_in_work_dir_receives_package_metadata",
+      "behaviour": "When the default meta_dir is a plain directory, tox writes the package metadata there and the run succeeds.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "NotRun"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/virtual_env/package/test_package_meta_dir_symlink.py::test_symlinked_meta_dir_in_work_dir_keeps_target_contents",
+      "behaviour": "A symlink planted at the default meta_dir does not get its target directory emptied by a tox run.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "NotRun"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/virtual_env/package/test_package_meta_dir_symlink.py::test_plain_configured_meta_dir_outside_work_dir_receives_package_metadata",
+      "behaviour": "When meta_dir is configured to a plain directory outside the tox work dir, tox writes the package metadata there.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "NotRun"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/virtual_env/package/test_package_meta_dir_symlink.py::test_symlinked_configured_meta_dir_outside_work_dir_fails_and_is_left_alone",
+      "behaviour": "A configured meta_dir outside the work dir that is a symlink fails the run with the path in the error and is neither followed nor removed.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "NotRun"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/virtual_env/package/test_package_meta_dir_symlink.py::test_dangling_symlink_at_meta_dir_fails_with_the_same_error",
+      "behaviour": "A dangling symlink at the default meta_dir fails the run with the symlink error and no directory is created through it.",
+      "answer": "Q2",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "NotRun"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/virtual_env/package/test_package_meta_dir_symlink.py::test_dangling_symlink_at_configured_meta_dir_fails_with_the_same_error",
+      "behaviour": "A dangling symlink at a configured meta_dir outside the work dir fails the run with the symlink error and nothing is created through it.",
+      "answer": "Q2",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "NotRun"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "CouldNotRun",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "NotRunVerdictNotPassed",
+    "noticed": 0,
+    "unnoticed": 0,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [],
+    "left_out": [],
+    "not_edited": []
+  },
+  "spend": {
+    "calls": 8,
+    "usd": 1.110588,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 8,
+        "usd": 1.110588
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

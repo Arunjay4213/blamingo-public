@@ -1,0 +1,137 @@
+FF.                                                                      [100%]
+=================================== FAILURES ===================================
+_ test_workspace_create_stops_on_build_error_without_missing_binary_for_dependents _
+test/integration/workspace/test_workspace_create_stops_on_error.py:54: in test_workspace_create_stops_on_build_error_without_missing_binary_for_dependents
+    assert "Missing binary" not in c.out
+E   assert 'Missing binary' not in "WARN: Works...package'\n\n"
+E     
+E     'Missing binary' is contained here:
+E       ld
+E       ERROR: Missing binary: pkga/0.1:da39a3ee5e6b4b0d3255bfef95601890afd80709
+E     ?        ++++++++++++++
+E       
+E       pkga/0.1: WARN: Can't find a 'pkga/0.1' package binary 'da39a3ee5e6b4b0d3255bfef95601890afd80709' for the configuration:...
+E     
+E     ...Full output truncated (8 lines hidden), use '-vv' to show
+____ test_workspace_create_reports_failure_when_only_selected_package_fails ____
+/work/test/integration/workspace/test_workspace_create_stops_on_error.py:63
+==================== Command succeeded (failure expected): =====================
+workspace create --pkg=pkga/0.1
+=================================== Output: ====================================
+WARN: Workspace found: /tmp/tmp4_p96h9oconans/path with spaces
+WARN: experimental: The Workspace feature is experimental
+
+======== Input profiles ========
+Profile host:
+[settings]
+os=Linux
+
+Profile build:
+[settings]
+os=Linux
+
+
+**************************************************
+*   Exporting workspace recipes to Conan cache   *
+**************************************************
+
+
+======== Exporting recipe to the cache ========
+pkga/0.1 export
+Exporting package recipe: /tmp/tmp4_p96h9oconans/path with spaces/pkga/conanfile.py
+Copied 1 '.py' file: conanfile.py
+Exported to cache folder: /tmp/tmpb2qhz25gconans/path with spaces/.conan2/p/pkga3e32ec18bd4b9/e
+Exported: pkga/0.1#582cf3804e1b5b08c6d49b27caa66e8d (2026-12-08 10:14:20 UTC)
+
+======== Exporting recipe to the cache ========
+pkgb/0.1 export
+Exporting package recipe: /tmp/tmp4_p96h9oconans/path with spaces/pkgb/conanfile.py
+Copied 1 '.py' file: conanfile.py
+Exported to cache folder: /tmp/tmpb2qhz25gconans/path with spaces/.conan2/p/pkgb9ec4864c63fb5/e
+Exported: pkgb/0.1#c09c29d07f811c29d777f8d18a8e358f (2026-12-08 10:14:20 UTC)
+
+======== Computing dependency graph for each package ========
+
+======== Computing the dependency graph for package: pkga/0.1 ========
+
+======== Computing dependency graph ========
+Graph root
+    cli
+Requirements
+    pkga/0.1#582cf3804e1b5b08c6d49b27caa66e8d - Cache
+
+======== Computing necessary packages ========
+Requirements
+    pkga/0.1#582cf3804e1b5b08c6d49b27caa66e8d:da39a3ee5e6b4b0d3255bfef95601890afd80709 - Build
+
+Aggregating build-order for package: pkga/0.1
+
+**************************************************
+*        Workspace creating each package         *
+**************************************************
+
+
+**************************************************
+*           Workspace create pkga/0.1            *
+**************************************************
+
+Conan create command: create "/tmp/tmp4_p96h9oconans/path with spaces/pkga/conanfile.py"   --name=pkga --version=0.1
+
+
+======== Exporting recipe to the cache ========
+pkga/0.1 export
+Exporting package recipe: /tmp/tmp4_p96h9oconans/path with spaces/pkga/conanfile.py
+Copied 1 '.py' file: conanfile.py
+Exported to cache folder: /tmp/tmpb2qhz25gconans/path with spaces/.conan2/p/pkga3e32ec18bd4b9/e
+Exported: pkga/0.1#582cf3804e1b5b08c6d49b27caa66e8d (2026-12-08 10:14:20 UTC)
+
+======== Input profiles ========
+Profile host:
+[settings]
+os=Linux
+
+Profile build:
+[settings]
+os=Linux
+
+
+======== Computing dependency graph ========
+Graph root
+    cli
+Requirements
+    pkga/0.1#582cf3804e1b5b08c6d49b27caa66e8d - Cache
+
+======== Computing necessary packages ========
+pkga/0.1: Forced build from source
+Requirements
+    pkga/0.1#582cf3804e1b5b08c6d49b27caa66e8d:da39a3ee5e6b4b0d3255bfef95601890afd80709 - Build
+
+======== Installing packages ========
+
+-------- Installing package pkga/0.1 (1 of 1) --------
+Building from source pkga/0.1:da39a3ee5e6b4b0d3255bfef95601890afd80709
+>>> Source step
+Getting sources for pkga/0.1
+Copying sources to build folder
+Sources in /tmp/tmpb2qhz25gconans/path with spaces/.conan2/p/b/pkgaef41ff855bfee/b
+>>> Generate step
+Generating files for pkga/0.1
+Generators folder: /tmp/tmpb2qhz25gconans/path with spaces/.conan2/p/b/pkgaef41ff855bfee/b
+Generating aggregated env files
+Generated aggregated env files: ['conanbuild.sh', 'conanrun.sh']
+Building your package in /tmp/tmpb2qhz25gconans/path with spaces/.conan2/p/b/pkgaef41ff855bfee/b
+>>> Build step
+Building pkga/0.1
+pkga/0.1: Calling build()
+pkga/0.1: RUN: false
+
+pkga/0.1: ERROR: 
+Package 'da39a3ee5e6b4b0d3255bfef95601890afd80709' build failed
+pkga/0.1: WARN: Build folder /tmp/tmpb2qhz25gconans/path with spaces/.conan2/p/b/pkgaef41ff855bfee/b
+
+
+
+=========================== short test summary info ============================
+FAILED test/integration/workspace/test_workspace_create_stops_on_error.py::test_workspace_create_stops_on_build_error_without_missing_binary_for_dependents
+FAILED test/integration/workspace/test_workspace_create_stops_on_error.py::test_workspace_create_reports_failure_when_only_selected_package_fails
+2 failed, 1 passed in 1.11s

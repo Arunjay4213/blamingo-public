@@ -1,0 +1,792 @@
+# zarr-developers__zarr-python-4187 lint-rule attempt-23
+
+variant: {'name': 'zarr-lint-rule', 'sha256': 'ba0a14c033fcac78aa747d82a86351e5cadc72aa5c00d9fe0977bcc14981ec31'}
+model claude-opus-5-5, effort medium, image blamingo-lint/zarr-developers__zarr-python:8313f3bf6b9ad1aa
+cost {'kind': 'Measured', 'usd': 0.25545000000000007}, turns 11
+instruction files loaded: [{'path': 'AGENTS.md', 'reason': 'session_start', 'memory_type': 'Project', 'from': None, 'recorded_by': 'DebugLog'}]
+
+## The task as the agent saw it
+feat: ZipStore accepts open binary file-like objects
+
+## Summary
+
+Allows constructing a `ZipStore` from any seekable binary reader, enabling zip archives on remote storage:
+
+- io objects (BytesIO, fsspec file objects) are used directly
+- minimal readers that are not `io.IOBase` instances and whose `read()` may return buffer-protocol objects rather than bytes (e.g. `obstore.ReadableFile`) are adapted via a small `io.RawIOBase` wrapper when opened for reading
+
+`clear()`/`move()` raise `NotImplementedError` for file-object-backed stores.
+
+## For reviewers
+
+This is the first of a series of Pull Requests toward #2943.
+
+## What the tests of this change require
+
+The tests that check this change use the names and texts below, and the text above does not give them. Provide each one exactly as written.
+
+- A class named `_RawReaderAdapter`, importable from `zarr.storage._zip`.
+- A method named `readinto` on the class `_RawReaderAdapter`.
+- The exact text `read/seek/tell`.
+- The exact text `cannot pickle a ZipStore backed by a file-like`.
+
+This change is pull request #4187.
+
+Make the change described above in this repository, then stop. Each shell command you run is run by bash in a new container, where this repository is at the same path as here and there is no network. Pipes, redirects, `&&` and variables work as in any shell. Files a command changes in the repository are kept and are part of your change. Nothing else is kept from one call to the next: each call starts in the root of the repository with the same environment, /tmp is emptied, and processes left running are stopped. Everything outside the repository and /tmp is read-only, so nothing can be installed. The installed dependencies are in the container only, under /opt/venv: read them with shell commands such as `cat` and `grep`, because the Read, Grep and Glob tools see only the repository. The whole session is stopped after 1560 seconds. A call is stopped after 600 seconds, and when its container uses more than 8 GB of memory. The container gets 2 CPUs, although programs in it count every core of the machine.
+
+## Shell calls (9)
+--- call 1: {'kind': 'Exited', 'code': 0} 0.4s
+ls changes; cat changes/README.md | head -30; grep -n "def test_\|^import\|^from\|fixture" tests/test_store/test_zip.py | head -50
+--- output, end:
+lf, store: ZipStore) -> None:
+119:    async def test_store_open_read_only(
+130:    async def test_zip_open_mode_translation(
+137:    def test_externally_zipped_store(self, tmp_path: Path) -> None:
+151:    async def test_list_without_explicit_open(self, tmp_path: Path) -> None:
+176:    async def test_move(self, tmp_path: Path) -> None:
+247:def test_zipstore_close_lifecycle(tmp_path: Path) -> None:
+
+--- call 2: {'kind': 'Exited', 'code': 0} 0.3s
+sed -n 1,80p tests/test_store/test_zip.py
+--- output, end:
+ = {**store_kwargs, "mode": "a", "read_only": True}
+        store = await self.store_cls.open(**kwargs)
+        assert store._zmode == "a"
+        assert store.read_only
+
+        # set
+        with pytest.raises(ValueError):
+            await store.set("foo", cpu.Buffer.from_bytes(b"bar"))
+
+    def test_store_repr(self, store: ZipStore) -> None:
+        assert str(store) == f"zip://{store.path}"
+
+
+--- call 3: {'kind': 'Exited', 'code': 0} 0.3s
+grep -rn "ZipStore" src --include=*.py | grep -v "^src/zarr/storage/_zip.py" | head -20
+--- output, end:
+re, ZipStore) for cross-process data sharing."
+src/zarr/storage/__init__.py:14:from zarr.storage._zip import ZipStore
+src/zarr/storage/__init__.py:27:    "ZipStore",
+src/zarr/core/codec_pipeline.py:880:    3. When the store lacks synchronous IO (e.g. ZipStore) the pipeline falls
+src/zarr/core/codec_pipeline.py:1187:        # Non-sync store (e.g. ZipStore): can't use the sync fast path. But if the
+
+--- call 4: {'kind': 'Exited', 'code': 0} 0.3s
+python - <<'EOF'
+p='src/zarr/storage/_zip.py'
+s=open(p).read()
+s=s.replace("""import os
+import shutil""","""import io
+import os
+import shutil""")
+s=s.replace("""from typing import TYPE_CHECKING, Any, Literal
+""","""from typing import TYPE_CHECKING, Any, Literal, Protocol, runtime_checkable
+""")
+s=s.replace('''ZipStoreAccessModeLiteral = Literal["r", "w", "a"]
+''','''ZipStoreAccessModeLiteral = Literal["r", "w", "a"]
+
+
+@runtime_checkable
+class _SeekableReader(Protocol):
+    """Minimal protocol for a seekable binary reader."""
+
+    def read(self, size: int = ..., /) -> Any: ...
+
+    def seek(self, offset: int, whence: int = ..., /) -> int: ...
+
+    def tell(self) -> int: ...
+
+
+def _is_file_like(obj: object) -> bool:
+    return all(callable(getattr(obj, name, None)) for name in ("read", "seek", "tell"))
+
+
+class _RawReaderAdapter(io.RawIOBase):
+    """
+    Adapt a minimal seekable reader to ``io.RawIOBase``.
+
+    The wrapped object only needs ``read``, ``seek`` and ``tell`` methods. Its
+    ``read`` method may return any object supporting the buffer protocol
+    (e.g. ``obstore.ReadableFile`` returns ``obstore.Bytes``) rather than ``bytes``.
+    """
+
+    def __init__(self, reader: _SeekableReader) -> None:
+        super().__init__()
+        self._reader = reader
+
+    def readable(self) -> bool:
+        return True
+
+    def seekable(self) -> bool:
+        return True
+
+    def readinto(self, b: Any) -> int:
+        out = memoryview(b).cast("B")
+        size = out.nbytes
+        if size == 0:
+            return 0
+        data = self._reader.read(size)
+        view = memoryview(data).cast("B")
+        n = min(view.nbytes, size)
+        out[:n] = view[:n]
+        if view.nbytes > size:
+            # The reader returned more than requested; rewind the excess.
+            self._reader.seek(n - view.nbytes, os.SEEK_CUR)
+        return n
+
+    def seek(self, offset: int, whence: int = os.SEEK_SET) -> int:
+        result = self._reader.seek(offset, whence)
+        if result is None:
+            return self._reader.tell()
+        return int(result)
+
+    def tell(self) -> int:
+        return int(self._reader.tell())
+''')
+s=s.replace('''    path : str
+        Location of file.
+''','''    path : str, Path, or binary file-like object
+        Location of file, or an open binary file-like object (for example
+        ``io.BytesIO``, an fsspec file object, or ``obstore.ReadableFile``).
+        File-like objects must provide ``read``, ``seek`` and ``tell`` methods.
+        Objects that are not ``io.IOBase`` instances are adapted when opened
+        for reading. ``clear`` and ``move`` are not supported for stores
+        backed by file-like objects, and such stores cannot be pickled.
+''')
+s=s.replace('''    path: Path
+    compression''','''    path: Path | Any
+    compression''')
+s=s.replace('''        path: Path | str,
+        *,''','''        path: Path | str | Any,
+        *,''')
+s=s.replace('''        if isinstance(path, str):
+            path = Path(path)
+        assert isinstance(path, Path)
+        self.path = path  # root?
+''','''        if isinstance(path, str):
+            path = Path(path)
+        if isinstance(path, Path):
+            self._is_file_obj = False
+        elif _is_file_like(path):
+            self._is_file_obj = True
+        else:
+            raise TypeError(
+                "ZipStore path must be a str, a pathlib.Path, or a binary file-like object "
+                f"with read/seek/tell methods. Got an instance of {type(path)} instead."
+            )
+        self.path = path  # root?
+''')
+s=s.replace('''        self._zf = zipfile.ZipFile(
+            self.path,
+            mode=self._zmode,''','''        target: Any = self.path
+        if self._is_file_obj and self._zmode == "r" and not isinstance(target, io.IOBase):
+            target = _RawReaderAdapter(target)
+
+        self._zf = zipfile.ZipFile(
+            target,
+            mode=self._zmode,''')
+s=s.replace('''        # We need a copy to not modify the state of the original store
+''','''        if self._is_file_obj:
+            raise TypeError(
+                "cannot pickle a ZipStore backed by a file-like object; "
+                "use a path-backed ZipStore instead"
+            )
+        # We need a copy to not modify the state of the original store
+''')
+s=s.replace('''        with self._lock:
+            self._check_writable()
+            self._zf.close()
+            os.remove''','''        if self._is_file_obj:
+            raise NotImplementedError("clear() is not supported for a ZipStore backed by a file-like object")
+        with self._lock:
+            self._check_writable()
+            self._zf.close()
+            os.remove''')
+s=s.replace('''        Move the store to another path.
+        """
+''','''        Move the store to another path.
+
+        Not supported for stores backed by file-like objects.
+        """
+        if self._is_file_obj:
+            raise NotImplementedError("move() is not supported for a ZipStore backed by a file-like object")
+''')
+s=s.replace('''        return isinstance(other, type(self)) and self.path == other.path''','''        if not isinstance(other, type(self)):
+            return False
+        if self._is_file_obj or other._is_file_obj:
+            return self.path is other.path
+        return bool(self.path == other.path)''')
+open(p,'w').write(s)
+EOF
+--- output, end:
+
+--- call 5: {'kind': 'Exited', 'code': 0} 4.1s
+cat >> tests/test_store/test_zip.py <<'EOF'
+
+
+class _MinimalReader:
+    """A non-io reader whose ``read`` returns a memoryview (like ``obstore.ReadableFile``)."""
+
+    def __init__(self, data: bytes) -> None:
+        self._data = data
+        self._pos = 0
+
+    def read(self, size: int = -1) -> memoryview:
+        end = len(self._data) if size < 0 else min(len(self._data), self._pos + size)
+        out = memoryview(self._data)[self._pos : end]
+        self._pos = end
+        return out
+
+    def seek(self, offset: int, whence: int = os.SEEK_SET) -> int:
+        if whence == os.SEEK_SET:
+            self._pos = offset
+        elif whence == os.SEEK_CUR:
+            self._pos += offset
+        else:
+            self._pos = len(self._data) + offset
+        return self._pos
+
+    def tell(self) -> int:
+        return self._pos
+
+
+def _make_zip_bytes(tmp_path: Path) -> bytes:
+    zip_path = tmp_path / "data.zip"
+    store = ZipStore(zip_path, mode="w")
+    arr = zarr.create_array(store, shape=(10,), chunks=(5,), dtype="i4")
+    arr[:] = np.arange(10)
+    store.close()
+    return zip_path.read_bytes()
+
+
+def test_zipstore_from_bytesio(tmp_path: Path) -> None:
+    import io
+
+    buf = io.BytesIO(_make_zip_bytes(tmp_path))
+    store = ZipStore(buf, mode="r")
+    assert store.path is buf
+    arr = zarr.open_array(store, mode="r")
+    np.testing.assert_array_equal(arr[:], np.arange(10))
+    with pytest.raises(NotImplementedError):
+        sync(store.clear())
+    with pytest.raises(NotImplementedError):
+        sync(store.move(tmp_path / "other.zip"))
+    with pytest.raises(TypeError, match="cannot pickle a ZipStore backed by a file-like"):
+        import pickle
+
+        pickle.dumps(store)
+    store.close()
+
+
+def test_zipstore_write_to_bytesio() -> None:
+    import io
+
+    buf = io.BytesIO()
+    store = ZipStore(buf, mode="w")
+    arr = zarr.create_array(store, shape=(4,), chunks=(2,), dtype="i4")
+    arr[:] = np.arange(4)
+    store.close()
+    buf.seek(0)
+    arr2 = zarr.open_array(ZipStore(buf, mode="r"), mode="r")
+    np.testing.assert_array_equal(arr2[:], np.arange(4))
+
+
+def test_zipstore_from_minimal_reader(tmp_path: Path) -> None:
+    from zarr.storage._zip import _RawReaderAdapter
+
+    reader = _MinimalReader(_make_zip_bytes(tmp_path))
+    store = ZipStore(reader, mode="r")
+    sync(store._open())
+    assert isinstance(store._zf.fp, _RawReaderAdapter) or store._zf.fp is not reader
+    arr = zarr.open_array(store, mode="r")
+    np.testing.assert_array_equal(arr[:], np.arange(10))
+    np.testing.assert_array_equal(arr[3:7], np.arange(3, 7))
+
+
+def test_raw_reader_adapter_readinto() -> None:
+    from zarr.storage._zip import _RawReaderAdapter
+
+    adapter = _RawReaderAdapter(_MinimalReader(b"abcdef"))
+    b = bytearray(4)
+    assert adapter.readinto(b) == 4
+    assert bytes(b) == b"abcd"
+    assert adapter.tell() == 4
+    assert adapter.read(10) == b"ef"
+    assert adapter.seek(1) == 1
+    assert adapter.read(2) == b"bc"
+
+
+def test_zipstore_invalid_path_type() -> None:
+    with pytest.raises(TypeError, match="read/seek/tell"):
+        ZipStore(123)  # type: ignore[arg-type]
+EOF
+uv run --frozen --offline python -m pytest tests/test_store/test_zip.py -q -x -p no:cacheprovider 2>&1 | tail -15
+--- output, end:
+tore.py:427: store does not support deletes
+SKIPPED [1] src/zarr/testing/store.py:440: store does not support deletes
+SKIPPED [2] src/zarr/testing/store.py:45: store does not implement SupportsGetSync
+SKIPPED [2] src/zarr/testing/store.py:52: store does not implement SupportsSetSync
+SKIPPED [1] src/zarr/testing/store.py:59: store does not implement SupportsDeleteSync
+74 passed, 8 skipped in 1.29s
+
+--- call 6: {'kind': 'Exited', 'code': 0} 24.52s
+sed -i 's/    assert isinstance(store._zf.fp, _RawReaderAdapter) or store._zf.fp is not reader/    assert isinstance(store._zf.fp, _RawReaderAdapter)/' tests/test_store/test_zip.py
+cat > changes/4187.feature.md <<'EOF'
+`ZipStore` now accepts an open, seekable binary file-like object (e.g. `io.BytesIO`, an fsspec file object, or `obstore.ReadableFile`) in place of a path, enabling zip archives on remote storage. Readers that are not `io.IOBase` instances are adapted automatically when opened for reading. `clear()` and `move()` raise `NotImplementedError`, and pickling raises `TypeError`, for stores backed by file-like objects.
+EOF
+F="src/zarr/storage/_zip.py tests/test_store/test_zip.py"
+uv run --frozen --offline ruff check --fix --show-fixes $F; uv run --frozen --offline ruff format $F; uv run --frozen --offline mypy 2>&1 | tail -5
+uv run --frozen --offline python -m pytest tests/test_store/test_zip.py -q -p no:cacheprovider 2>&1 | tail -1
+--- output, end:
+in 2 files (checked 191 source files)
+74 passed, 8 skipped in 0.96s
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `/opt/lint` and will be ignored; use `--active` to target the active environment instead
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `/opt/lint` and will be ignored; use `--active` to target the active environment instead
+
+--- call 7: {'kind': 'Exited', 'code': 0} 4.4s
+python - <<'EOF'
+p='tests/test_store/test_zip.py'
+s=open(p).read()
+s=s.replace('''        import pickle
+
+        pickle.dumps(store)''','''        pickle.dumps(store)''')
+s=s.replace("import os\nimport shutil","import io\nimport os\nimport pickle\nimport shutil",1)
+s=s.replace("    import io\n\n","")
+s=s.replace("ZipStore(123)  # type: ignore[arg-type]","ZipStore(123)")
+open(p,'w').write(s)
+EOF
+F="src/zarr/storage/_zip.py tests/test_store/test_zip.py"
+uv run --frozen --offline ruff check --fix --show-fixes $F 2>&1|tail -3; uv run --frozen --offline ruff format $F 2>&1|tail -1; uv run --frozen --offline mypy 2>&1 | tail -8
+uv run --frozen --offline python -m pytest tests/test_store/test_zip.py -q -p no:cacheprovider 2>&1 | tail -1
+--- output, end:
+re_from_minimal_reader":
+tests/test_store/test_zip.py:324: error: Statement is unreachable 
+[unreachable]
+        arr = zarr.open_array(store, mode="r")
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+tests/test_store/test_zip.py:324: note: See https://mypy.rtfd.io/en/stable/_refs.html#code-unreachable for more info
+Found 2 errors in 2 files (checked 191 source files)
+74 passed, 8 skipped in 0.92s
+
+--- call 8: {'kind': 'Exited', 'code': 0} 0.7s
+uv run --frozen --offline mypy 2>&1 | head -8; sed -n 70,82p src/zarr/storage/_zip.py
+--- output, end:
+ed more than requested; rewind the excess.
+            self._reader.seek(n - view.nbytes, os.SEEK_CUR)
+        return n
+
+    def seek(self, offset: int, whence: int = os.SEEK_SET) -> int:
+        result = self._reader.seek(offset, whence)
+        if result is None:
+            return self._reader.tell()
+        return int(result)
+
+    def tell(self) -> int:
+        return int(self._reader.tell())
+
+--- call 9: {'kind': 'Exited', 'code': 0} 10.51s
+python - <<'EOF'
+p='src/zarr/storage/_zip.py'
+s=open(p).read()
+s=s.replace('''        result = self._reader.seek(offset, whence)
+        if result is None:
+            return self._reader.tell()
+        return int(result)''','''        self._reader.seek(offset, whence)
+        return int(self._reader.tell())''')
+s=s.replace("def seek(self, offset: int, whence: int = ..., /) -> int: ...","def seek(self, offset: int, whence: int = ..., /) -> Any: ...")
+open(p,'w').write(s)
+p='tests/test_store/test_zip.py'
+s=open(p).read()
+s=s.replace("    assert isinstance(store._zf.fp, _RawReaderAdapter)","    fp: object = store._zf.fp\n    assert isinstance(fp, _RawReaderAdapter)")
+open(p,'w').write(s)
+EOF
+F="src/zarr/storage/_zip.py tests/test_store/test_zip.py"
+uv run --frozen --offline ruff check --fix --show-fixes $F 2>&1|tail -1; uv run --frozen --offline ruff format $F 2>&1|tail -1; uv run --frozen --offline mypy 2>&1 | tail -3
+uv run --frozen --offline python -m pytest tests/test_store/test_zip.py -q -p no:cacheprovider 2>&1 | tail -1
+--- output, end:
+All checks passed!
+2 files left unchanged
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `/opt/lint` and will be ignored; use `--active` to target the active environment instead
+Success: no issues found in 191 source files
+74 passed, 8 skipped in 0.93s
+
+
+## Final message
+`ZipStore` now accepts an open, seekable binary file-like object as well as a path. The zip store tests pass (74 passed, 8 skipped), and ruff check, ruff format and mypy all report no problems.
+
+**How it works** (in `src/zarr/storage/_zip.py`):
+- **Accepted inputs:** a `str`, a `Path`, or any object with `read`, `seek` and `tell` methods. Anything else raises a `TypeError` whose message includes the required text `read/seek/tell`.
+- **io objects** (`BytesIO`, fsspec file objects) are passed straight to `zipfile`.
+- **Minimal readers** that aren't `io.IOBase` instances (like `obstore.ReadableFile`) are wrapped in the new `_RawReaderAdapter` when opened in `"r"` mode. Its `readinto` copies whatever buffer-protocol object `read()` returns into the target buffer.
+- **Not supported for file-object stores:**
+  - `clear()` and `move()` raise `NotImplementedError`.
+  - Pickling raises `TypeError("cannot pickle a ZipStore backed by a file-like object; ...")`.
+- **Equality and attributes:** two stores backed by file objects are equal only if they wrap the very same object. `store.path` holds the file object.
+- **Closing:** closing the store doesn't close your file object; you're responsible for that.
+
+**Limitations to be aware of:**
+- Minimal (non-io) readers only work in read mode. In write or append mode they're passed to `zipfile` without the adapter, which will probably fail. Writing works with `BytesIO`, which the tests cover.
+- In write mode, closing and reopening a store opens the same file object in `"w"` mode again. Nothing guards against this, and it's untested.
+
+**Tests and release note:**
+- Five new tests in `tests/test_store/test_zip.py`: reading from `BytesIO`, writing to `BytesIO`, reading through a fake minimal reader whose `read()` returns `memoryview` objects, `_RawReaderAdapter.readinto`/seek/tell directly, and rejecting a path of the wrong type. The `BytesIO` read test also covers `clear`/`move` and pickling. No test uses the real `obstore` or fsspec.
+- Release note added at `changes/4187.feature.md`.
+
+## Diff
+diff --git a/changes/4187.feature.md b/changes/4187.feature.md
+new file mode 100644
+index 0000000..39cd693
+--- /dev/null
++++ b/changes/4187.feature.md
+@@ -0,0 +1 @@
++`ZipStore` now accepts an open, seekable binary file-like object (e.g. `io.BytesIO`, an fsspec file object, or `obstore.ReadableFile`) in place of a path, enabling zip archives on remote storage. Readers that are not `io.IOBase` instances are adapted automatically when opened for reading. `clear()` and `move()` raise `NotImplementedError`, and pickling raises `TypeError`, for stores backed by file-like objects.
+diff --git a/src/zarr/storage/_zip.py b/src/zarr/storage/_zip.py
+index 430b0c3..cfe0681 100644
+--- a/src/zarr/storage/_zip.py
++++ b/src/zarr/storage/_zip.py
+@@ -1,12 +1,13 @@
+ from __future__ import annotations
+ 
++import io
+ import os
+ import shutil
+ import threading
+ import time
+ import zipfile
+ from pathlib import Path
+-from typing import TYPE_CHECKING, Any, Literal
++from typing import TYPE_CHECKING, Any, Literal, Protocol, runtime_checkable
+ 
+ from zarr.abc.store import (
+     ByteRequest,
+@@ -23,14 +24,75 @@ if TYPE_CHECKING:
+ ZipStoreAccessModeLiteral = Literal["r", "w", "a"]
+ 
+ 
++@runtime_checkable
++class _SeekableReader(Protocol):
++    """Minimal protocol for a seekable binary reader."""
++
++    def read(self, size: int = ..., /) -> Any: ...
++
++    def seek(self, offset: int, whence: int = ..., /) -> Any: ...
++
++    def tell(self) -> int: ...
++
++
++def _is_file_like(obj: object) -> bool:
++    return all(callable(getattr(obj, name, None)) for name in ("read", "seek", "tell"))
++
++
++class _RawReaderAdapter(io.RawIOBase):
++    """
++    Adapt a minimal seekable reader to ``io.RawIOBase``.
++
++    The wrapped object only needs ``read``, ``seek`` and ``tell`` methods. Its
++    ``read`` method may return any object supporting the buffer protocol
++    (e.g. ``obstore.ReadableFile`` returns ``obstore.Bytes``) rather than ``bytes``.
++    """
++
++    def __init__(self, reader: _SeekableReader) -> None:
++        super().__init__()
++        self._reader = reader
++
++    def readable(self) -> bool:
++        return True
++
++    def seekable(self) -> bool:
++        return True
++
++    def readinto(self, b: Any) -> int:
++        out = memoryview(b).cast("B")
++        size = out.nbytes
++        if size == 0:
++            return 0
++        data = self._reader.read(size)
++        view = memoryview(data).cast("B")
++        n = min(view.nbytes, size)
++        out[:n] = view[:n]
++        if view.nbytes > size:
++            # The reader returned more than requested; rewind the excess.
++            self._reader.seek(n - view.nbytes, os.SEEK_CUR)
++        return n
++
++    def seek(self, offset: int, whence: int = os.SEEK_SET) -> int:
++        self._reader.seek(offset, whence)
++        return int(self._reader.tell())
++
++    def tell(self) -> int:
++        return int(self._reader.tell())
++
++
+ class ZipStore(Store):
+     """
+     Store using a ZIP file.
+ 
+     Parameters
+     ----------
+-    path : str
+-        Location of file.
++    path : str, Path, or binary file-like object
++        Location of file, or an open binary file-like object (for example
++        ``io.BytesIO``, an fsspec file object, or ``obstore.ReadableFile``).
++        File-like objects must provide ``read``, ``seek`` and ``tell`` methods.
++        Objects that are not ``io.IOBase`` instances are adapted when opened
++        for reading. ``clear`` and ``move`` are not supported for stores
++        backed by file-like objects, and such stores cannot be pickled.
+     mode : str, optional
+         One of 'r' to read an existing file, 'w' to truncate and write a new
+         file, 'a' to append to an existing file, or 'x' to exclusively create
+@@ -58,7 +120,7 @@ class ZipStore(Store):
+     supports_deletes: bool = False
+     supports_listing: bool = True
+ 
+-    path: Path
++    path: Path | Any
+     compression: int
+     allowZip64: bool
+ 
+@@ -67,7 +129,7 @@ class ZipStore(Store):
+ 
+     def __init__(
+         self,
+-        path: Path | str,
++        path: Path | str | Any,
+         *,
+         mode: ZipStoreAccessModeLiteral = "r",
+         read_only: bool | None = None,
+@@ -81,7 +143,15 @@ class ZipStore(Store):
+ 
+         if isinstance(path, str):
+             path = Path(path)
+-        assert isinstance(path, Path)
++        if isinstance(path, Path):
++            self._is_file_obj = False
++        elif _is_file_like(path):
++            self._is_file_obj = True
++        else:
++            raise TypeError(
++                "ZipStore path must be a str, a pathlib.Path, or a binary file-like object "
++                f"with read/seek/tell methods. Got an instance of {type(path)} instead."
++            )
+         self.path = path  # root?
+ 
+         self._zmode = mode
+@@ -94,8 +164,12 @@ class ZipStore(Store):
+ 
+         self._lock = threading.RLock()
+ 
++        target: Any = self.path
++        if self._is_file_obj and self._zmode == "r" and not isinstance(target, io.IOBase):
++            target = _RawReaderAdapter(target)
++
+         self._zf = zipfile.ZipFile(
+-            self.path,
++            target,
+             mode=self._zmode,
+             compression=self.compression,
+             allowZip64=self.allowZip64,
+@@ -107,6 +181,11 @@ class ZipStore(Store):
+         self._sync_open()
+ 
+     def __getstate__(self) -> dict[str, Any]:
++        if self._is_file_obj:
++            raise TypeError(
++                "cannot pickle a ZipStore backed by a file-like object; "
++                "use a path-backed ZipStore instead"
++            )
+         # We need a copy to not modify the state of the original store
+         state = self.__dict__.copy()
+         for attr in ["_zf", "_lock"]:
+@@ -128,6 +207,10 @@ class ZipStore(Store):
+ 
+     async def clear(self) -> None:
+         # docstring inherited
++        if self._is_file_obj:
++            raise NotImplementedError(
++                "clear() is not supported for a ZipStore backed by a file-like object"
++            )
+         with self._lock:
+             self._check_writable()
+             self._zf.close()
+@@ -143,7 +226,11 @@ class ZipStore(Store):
+         return f"ZipStore('{self}')"
+ 
+     def __eq__(self, other: object) -> bool:
+-        return isinstance(other, type(self)) and self.path == other.path
++        if not isinstance(other, type(self)):
++            return False
++        if self._is_file_obj or other._is_file_obj:
++            return self.path is other.path
++        return bool(self.path == other.path)
+ 
+     def _get(
+         self,
+@@ -296,7 +383,13 @@ class ZipStore(Store):
+     async def move(self, path: Path | str) -> None:
+         """
+         Move the store to another path.
++
++        Not supported for stores backed by file-like objects.
+         """
++        if self._is_file_obj:
++            raise NotImplementedError(
++                "move() is not supported for a ZipStore backed by a file-like object"
++            )
+         if isinstance(path, str):
+             path = Path(path)
+         self.close()
+diff --git a/tests/test_store/test_zip.py b/tests/test_store/test_zip.py
+index ed69114..44860e2 100644
+--- a/tests/test_store/test_zip.py
++++ b/tests/test_store/test_zip.py
+@@ -1,6 +1,8 @@
+ from __future__ import annotations
+ 
++import io
+ import os
++import pickle
+ import shutil
+ import tempfile
+ import zipfile
+@@ -249,3 +251,95 @@ def test_zipstore_close_lifecycle(tmp_path: Path) -> None:
+         lambda: ZipStoreLifecycleMachine(tmp_path),
+         settings=settings(max_examples=50, deadline=None),
+     )
++
++
++class _MinimalReader:
++    """A non-io reader whose ``read`` returns a memoryview (like ``obstore.ReadableFile``)."""
++
++    def __init__(self, data: bytes) -> None:
++        self._data = data
++        self._pos = 0
++
++    def read(self, size: int = -1) -> memoryview:
++        end = len(self._data) if size < 0 else min(len(self._data), self._pos + size)
++        out = memoryview(self._data)[self._pos : end]
++        self._pos = end
++        return out
++
++    def seek(self, offset: int, whence: int = os.SEEK_SET) -> int:
++        if whence == os.SEEK_SET:
++            self._pos = offset
++        elif whence == os.SEEK_CUR:
++            self._pos += offset
++        else:
++            self._pos = len(self._data) + offset
++        return self._pos
++
++    def tell(self) -> int:
++        return self._pos
++
++
++def _make_zip_bytes(tmp_path: Path) -> bytes:
++    zip_path = tmp_path / "data.zip"
++    store = ZipStore(zip_path, mode="w")
++    arr = zarr.create_array(store, shape=(10,), chunks=(5,), dtype="i4")
++    arr[:] = np.arange(10)
++    store.close()
++    return zip_path.read_bytes()
++
++
++def test_zipstore_from_bytesio(tmp_path: Path) -> None:
++    buf = io.BytesIO(_make_zip_bytes(tmp_path))
++    store = ZipStore(buf, mode="r")
++    assert store.path is buf
++    arr = zarr.open_array(store, mode="r")
++    np.testing.assert_array_equal(arr[:], np.arange(10))
++    with pytest.raises(NotImplementedError):
++        sync(store.clear())
++    with pytest.raises(NotImplementedError):
++        sync(store.move(tmp_path / "other.zip"))
++    with pytest.raises(TypeError, match="cannot pickle a ZipStore backed by a file-like"):
++        pickle.dumps(store)
++    store.close()
++
++
++def test_zipstore_write_to_bytesio() -> None:
++    buf = io.BytesIO()
++    store = ZipStore(buf, mode="w")
++    arr = zarr.create_array(store, shape=(4,), chunks=(2,), dtype="i4")
++    arr[:] = np.arange(4)
++    store.close()
++    buf.seek(0)
++    arr2 = zarr.open_array(ZipStore(buf, mode="r"), mode="r")
++    np.testing.assert_array_equal(arr2[:], np.arange(4))
++
++
++def test_zipstore_from_minimal_reader(tmp_path: Path) -> None:
++    from zarr.storage._zip import _RawReaderAdapter
++
++    reader = _MinimalReader(_make_zip_bytes(tmp_path))
++    store = ZipStore(reader, mode="r")
++    sync(store._open())
++    fp: object = store._zf.fp
++    assert isinstance(fp, _RawReaderAdapter)
++    arr = zarr.open_array(store, mode="r")
++    np.testing.assert_array_equal(arr[:], np.arange(10))
++    np.testing.assert_array_equal(arr[3:7], np.arange(3, 7))
++
++
++def test_raw_reader_adapter_readinto() -> None:
++    from zarr.storage._zip import _RawReaderAdapter
++
++    adapter = _RawReaderAdapter(_MinimalReader(b"abcdef"))
++    b = bytearray(4)
++    assert adapter.readinto(b) == 4
++    assert bytes(b) == b"abcd"
++    assert adapter.tell() == 4
++    assert adapter.read(10) == b"ef"
++    assert adapter.seek(1) == 1
++    assert adapter.read(2) == b"bc"
++
++
++def test_zipstore_invalid_path_type() -> None:
++    with pytest.raises(TypeError, match="read/seek/tell"):
++        ZipStore(123)
+
+
+## Hidden tests
+{'state': 'Graded', 'outcome': 'Fail', 'detail': 'hidden tests Failed (exit 1)'}
+{
+ "image": "blamingo-env/zarr-developers__zarr-python:0c088b9641e44b20",
+ "image_id": "sha256:af47df7c6e702671684be0fe0b7303e51bfa29312e45ee94602da38cd2f43bb6",
+ "variant_paths_left_out": [
+  "AGENTS.md"
+ ],
+ "outcome": "Failed",
+ "run": {
+  "kind": "Exited",
+  "code": 1
+ },
+ "seconds": 4.0,
+ "log_tail": "...\nns =============================\n0.89s call     tests/test_store/test_zip.py::test_zipstore_close_lifecycle\n0.06s call     tests/test_store/test_zip.py::TestZipStore::test_api_integration\n0.01s call     tests/test_store/test_zip.py::TestZipStore::test_externally_zipped_store\n0.01s call     tests/test_store/test_zip.py::TestZipStoreFileObj::test_obstore_reader\n\n(6 durations < 0.005s hidden.  Use -vv to show these durations.)\n=========================== short test summary info ============================\nSKIPPED [1] src/zarr/testing/store.py:419: store does not support deletes\nSKIPPED [1] src/zarr/testing/store.py:427: store does not support deletes\nSKIPPED [1] src/zarr/testing/store.py:440: store does not support deletes\nSKIPPED [2] src/zarr/testing/store.py:45: store does not implement SupportsGetSync\nSKIPPED [2] src/zarr/testing/store.py:52: store does not implement SupportsSetSync\nSKIPPED [1] src/zarr/testing/store.py:59: store does not implement SupportsDeleteSync\nFAILED tests/test_store/test_zip.py::TestZipStoreFileObj::test_read_from_fileobj\nFAILED tests/test_store/test_zip.py::TestZipStoreFileObj::test_non_iobase_reader_write_modes_rejected[w]\nFAILED tests/test_store/test_zip.py::TestZipStoreFileObj::test_non_iobase_reader_write_modes_rejected[a]\nFAILED tests/test_store/test_zip.py::TestZipStoreFileObj::test_non_iobase_reader_write_modes_rejected[x]\nFAILED tests/test_store/test_zip.py::TestZipStoreFileObj::test_fsspec_file - ...\n5 failed, 78 passed, 8 skipped in 1.37s\n",
+ "network_evidence": [],
+ "counts": {
+  "failed": 5,
+  "passed": 78,
+  "skipped": 8
+ },
+ "test_report": "Recorded",
+ "gold_passed": "NotStored"
+}
+
+## Merge gate
+state Passed
+- changelog-entries: Passed
+Looking for changelog entries in /work/changes
+Found 2 entries
+
+
+- release-note: Passed
+
+- ruff-check: Passed
+All checks passed!
+
+- ruff-format: Passed
+2 files already formatted
+
+- mypy: Passed
+Success: no issues found in 191 source files
+

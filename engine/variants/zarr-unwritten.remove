@@ -1,0 +1,10 @@
+# zarr-python as a stand-in for a company repo where the release-note rule is not written down (idea 3 of issue #147).
+# Every file that states the rule in prose a contributor reads is deleted. The CI and config that enforce or build
+# release notes stay, and so do the existing fragments in changes/. zarr-unwritten-fix.remove is this list, unchanged.
+docs/contributing.md
+docs/release-notes.md
+changes/README.md
+.github/PULL_REQUEST_TEMPLATE.md
+packages/zarr-metadata/changes/README.md
+packages/zarr-indexing/changes/README.md
+packages/zarr-http-server/changes/README.md

@@ -1,0 +1,34 @@
+.FFF                                                                     [100%]
+=================================== FAILURES ===================================
+____________ test_backup_request_carries_x_conan_origin_urls_header ____________
+test/integration/test_backup_sources_origin_urls_header.py:103: in test_backup_request_carries_x_conan_origin_urls_header
+    assert value is not None
+E   assert None is not None
+----------------------------- Captured stderr call -----------------------------
+Getting sources for conanfile.py (pkg/1.0)
+Calling source() in /tmp/pytest-of-unknown/pytest-0/test_backup_request_carries_x_0/project
+Checking backup: http://127.0.0.1:38341/backup/
+Sources for http://unreachable.invalid/libfoo.tar.gz found in remote backup http://127.0.0.1:38341/backup/
+_____________ test_backup_request_carries_all_original_mirror_urls _____________
+test/integration/test_backup_sources_origin_urls_header.py:118: in test_backup_request_carries_all_original_mirror_urls
+    assert value is not None
+E   assert None is not None
+----------------------------- Captured stderr call -----------------------------
+Getting sources for conanfile.py (pkg/1.0)
+Calling source() in /tmp/pytest-of-unknown/pytest-0/test_backup_request_carries_al0/project
+Checking backup: http://127.0.0.1:32821/backup/
+Sources for ['http://unreachable.invalid/libfoo.tar.gz', 'http://mirror.invalid/other/libfoo.tar.gz'] found in remote backup http://127.0.0.1:32821/backup/
+______ test_ticket_example_url_goes_in_conan_header_not_in_suggested_one _______
+test/integration/test_backup_sources_origin_urls_header.py:133: in test_ticket_example_url_goes_in_conan_header_not_in_suggested_one
+    assert value is not None
+E   assert None is not None
+----------------------------- Captured stderr call -----------------------------
+Getting sources for conanfile.py (pkg/1.0)
+Calling source() in /tmp/pytest-of-unknown/pytest-0/test_ticket_example_url_goes_i0/project
+Checking backup: http://127.0.0.1:40671/backup/
+Sources for https://example.com/libfoo.tar.gz found in remote backup http://127.0.0.1:40671/backup/
+=========================== short test summary info ============================
+FAILED test/integration/test_backup_sources_origin_urls_header.py::test_backup_request_carries_x_conan_origin_urls_header
+FAILED test/integration/test_backup_sources_origin_urls_header.py::test_backup_request_carries_all_original_mirror_urls
+FAILED test/integration/test_backup_sources_origin_urls_header.py::test_ticket_example_url_goes_in_conan_header_not_in_suggested_one
+3 failed, 1 passed in 2.61s

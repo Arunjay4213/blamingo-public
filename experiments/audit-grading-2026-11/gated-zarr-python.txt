@@ -1,0 +1,51 @@
+4146:
+  [pull_request] - `uvx prek run --files src/zarr/api/asynchronous.py tests/test_api.py changes/3352.bugfix.md`
+4189:
+  [pull_request] - `ruff check` and `ruff format --check` clean.
+4279:
+  [pull_request] Full suite: 6908 passed, 461 skipped, 4 xfailed. ruff 0.16.0 check and format clean. mypy 2.3.0 clean.
+4330:
+  [pull_request] Remove the recursive attribute validator and its depth limit, restoring the existing attribute handling through the JSON reader/writer and the metadata constructor. Keep msgspec validation for structu
+  [pull_request] Validation on current upstream main plus this fix: 2,188 tests passed and 48 skipped across the JSON parsing, metadata, group, and array suites in the Python 3.12 minimal Hatch environment. Ruff lint 
+  [pull_request] - [x] Update the existing unreleased changelog entry
+4332:
+  [pull_request] - [x] Update the unreleased changelog entry
+4353:
+  [pull_request] `LocalStore.get` and `set` already run their disk I/O in a worker thread via `asyncio.to_thread`, but nine other async methods did not: `open`/`_open` (and so the lazy open reached from `get`/`set`), 
+  [pull_request] Full `tests/` suite on the merged branch: 8787 passed, 1291 skipped, 4 xfailed. mypy, ruff and ruff-format clean.
+  [pull_request] - **#4363** (replace runtime asserts with explicit checks). The five redundant `assert isinstance(key, str)` it removed from `_local.py` stay removed; one of them sat on the line where this branch swi
+  [pull_request] Split out of https://github.com/d-v-b/zarr-python/pull/191, whose remaining content is lint-rule enablement.
+4359:
+  [pull_request] AI-written polish on top of #4358. Fixes the changelog entry, removes some double backticks, removes a 0.0 delay, adds test improvements.
+  [pull_request] **Changelog**: the fragment said the retry "deliberately does not cover the `exclusive` path", but the code routes that path through the retry and only excludes `FileExistsError` (183). Reworded to ma
+  [pull_request] - ruff, mypy, codespell, numpydoc-validation, towncrier: pass
+4376:
+  [pull_request] <summary>Stack and release notes</summary>
+4381:
+  [pull_request] - Ruff, formatting, spelling, docstring checks and changelog draft build passed.
+  [pull_request] - Native Windows mypy reports two existing unused-ignore errors in
+  [pull_request] `mypy --platform linux` passes for 196 files; this is type analysis, not a Linux runtime test.
+  [pull_request] Codex implemented the code, tests and changelog, ran the local checks, and
+4387:
+  [pull_request] Follows #4385 (merged): its review asked for dtype resolution to take a resolver, to support recursive dtypes. Independent of #4386. It also renames the `changes/351.bugfix.md` fragment #4385 merged u
+4408:
+  [pull_request] The full test suite passes locally, and so does mypy.
+4412:
+  [pull_request] On `main`, 41 of the new group and `*_like` cases and one `open_like` case fail. The full test suite passes locally, and so does mypy.
+4413:
+  [pull_request] 14 of the new cases fail on `main`. The full test suite passes locally, and so does mypy.
+4414:
+  [pull_request] The full test suite passes locally, and so does mypy.
+4415:
+  [pull_request] On this branch `tests/test_api.py` is 355 passed, 9 skipped (CuPy not installed), and `ruff check`, `ruff format --check` and `mypy` are clean on the touched files.
+4450:
+  [pull_request] - The changelog fragment is named after this PR.
+4475:
+  [pull_request] Mirrored from fork PR d-v-b/zarr-python#388. The changelog fragment is named after this PR.
+4480:
+  [pull_request] The full suite and `prek run --all-files` pass locally.
+4557:
+  [pull_request] - `tests/test_store/test_core.py`, `tests/test_v2.py`, and `tests/test_api.py` pass, including the existing `default_compressor` deprecation-warning test. Ruff, mypy, and the other pre-commit hooks pa
+4616:
+  [pull_request] `test_migrate_null_fill_value` creates a v2 array with `fill_value=None` for an int and a float dtype, writes one of its two chunks, migrates it through the CLI and checks the fill value and the data.
+zarr-developers/zarr-python: 20 of 62 Validated statements name a gated rule; lines by part: {'pull_request': 30}

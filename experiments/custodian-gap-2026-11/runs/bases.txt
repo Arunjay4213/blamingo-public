@@ -1,0 +1,72 @@
+95 base commits
+== ci.yml Lint job: 1 forms
+-- 165 tasks, 10463 to 11325
+   uv sync --only-group lint --no-install-workspace
+   terraform_version: "1.5.5"
+   make lint
+   bash <(curl https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash)
+   ./actionlint -color
+== Makefile lint: 2 forms
+-- 114 tasks, 10463 to 11325
+   lint:
+   	uv run --no-project ruff check c7n tests tools
+   # See black config in pyproject.toml for included dirs
+   	uv run --no-project black --check .
+   	terraform fmt -check -recursive .
+-- 51 tasks, 10475 to 10942
+   lint:
+   	uv run --no-project ruff check c7n tests tools
+   	uv run --no-project black --check $(FMT_SET)
+   	terraform fmt -check -recursive .
+== Makefile FMT_SET: 2 forms
+-- 114 tasks, 10463 to 11325
+   (none)
+-- 51 tasks, 10475 to 10942
+   FMT_SET := tools/c7n_left tools/c7n_mailer tools/c7n_oci tools/c7n_kube tools/c7n_awscc
+== [tool.black]: 2 forms
+-- 114 tasks, 10463 to 11325
+   [tool.black]
+   skip-string-normalization = true
+   line-length = 100
+   include = '''
+   (
+       tools/c7n_left/.*\.py$
+       | tools/c7n_mailer/.*\.py$
+       | tools/c7n_oci/.*\.py$
+       | tools/c7n_kube/.*\.py$
+       | tools/c7n_awscc/.*\.py$
+   )
+   '''
+-- 51 tasks, 10475 to 10942
+   [tool.black]
+   skip-string-normalization = true
+   line-length = 100
+== [tool.ruff] and lint: 1 forms
+-- 165 tasks, 10463 to 11325
+   [tool.ruff]
+   line-length = 100
+   exclude = ["__init__.py"]
+   [tool.ruff.lint]
+   preview = true
+   select = ["E", "F", "W"]
+   # E741 - single char variables
+   # E401 - multiple imports in a single line
+   ignore = ["E741", "E401"]
+== pre-commit config: 1 forms
+-- 165 tasks, 10463 to 11325
+   no
+== locked ruff, black: 7 forms
+-- 48 tasks, 10463 to 11044
+   0.15.20, 26.5.1
+-- 3 tasks, 10476 to 10505
+   0.14.4, 24.10.0
+-- 55 tasks, 10481 to 11325
+   0.16.9, 26.5.1
+-- 22 tasks, 10620 to 10885
+   0.15.12, 26.3.1
+-- 4 tasks, 10628 to 10676
+   0.15.4, 24.10.0
+-- 8 tasks, 10872 to 11074
+   0.16.4, 26.5.1
+-- 25 tasks, 10913 to 11163
+   0.16.6, 26.5.1

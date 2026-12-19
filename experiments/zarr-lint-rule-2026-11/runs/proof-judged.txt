@@ -1,0 +1,60 @@
+variants: lint-none ['{"name": "none"}']; lint-rule ['{"name": "zarr-lint-rule", "sha256": "ba0a14c033fcac78aa747d82a86351e5cadc72aa5c00d9fe0977bcc14981ec31"}']
+
+=== outcome Gate (JUDGED, the planned outcome); rule accept-rule-3, at least 20 tasks
+verdict: Accepted (PassRateHigherCostNotHigher)
+The fix arm passed 41 of 42 matched attempts and the baseline 18 of 42, on 21 held-out tasks (tasks that passed more often with the fix: 16; less often: 0). The gain of +23 holds up (permutation test stratified by task, two-sided, p = 0.0000), and no rise in cost beyond the tolerance of +5% is established. Mean cost per attempt went from $0.2672 to $0.2749 (+3%); the mean cost was higher in 14 tasks and lower in 7, sign test over tasks p = 0.1892.
+lint-none ran with model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, remote flags Off, statement PullRequestWithInterface
+lint-rule ran with model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, remote flags Off, statement PullRequestWithInterface
+conditions:
+  Holds         SameSettings: both arms ran with one model, effort setting, claude code version, auth, remote flags, shell, test command in prompt, environment, statement kind
+  Holds         EnoughTasks: 21 tasks have a matched cell; at least 20 are needed
+  Holds         EnoughRounds: 2 round(s) have matched cells; at least 2 are needed, so that a task's result is more than one attempt
+  Holds         EnoughMatchedCells: 42 of 42 cells are Graded in both arms; at least 90% are needed
+  Holds         CostMeasured: mean cost per matched attempt: baseline $0.2672, fix $0.2749
+  Holds         PassRateHigher: the fix arm passed +23 matched attempts against the baseline; exact two-sided permutation test stratified by task p = 0.0000; needed: a gap above 0 and p <= 0.05
+  Holds         CostNotHigher: mean cost per matched attempt changed by +2.9%; the mean cost was higher in 14 tasks and lower in 7, sign test over tasks p = 0.1892; the condition fails only when the mean rose by more than 5%, more tasks cost more than less, and p <= 0.05
+power: 0.13 for NeverToAlways with 2 tasks (2000 simulated runs); a run with less than 0.8 cannot give Rejected for no gain
+reported, not judged: sign test over tasks p = 0.0000 (16 tasks up, 0 down); largest spread between rounds of one arm 1
+reported, not judged: matched attempts that are a rerun of an Errored one, and Errored attempts by reason: lint-none 0, none; lint-rule 0, none
+
+=== outcome Tests (reported, not judged); rule accept-rule-3, at least 20 tasks
+verdict: Inconclusive (TooLittlePowerToRuleOutAGain)
+The fix arm passed 30 of 42 matched attempts and the baseline 32 of 42, on 21 held-out tasks (tasks that passed more often with the fix: 0; less often: 2). The gap of -2 is not shown to be a gain (permutation test stratified by task, two-sided, p = 0.5000), and this run could not have shown one: a fix that makes the 2 tasks with the lowest baseline pass share pass every attempt would be accepted in 21% of runs like this one, and at least 80% is needed before a run without a gain may say there is none. So this run cannot tell whether the fix helps. A new run with more rounds, fixed before it starts, could. Mean cost per attempt went from $0.2672 to $0.2749 (+3%); the mean cost was higher in 14 tasks and lower in 7, sign test over tasks p = 0.1892.
+lint-none ran with model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, remote flags Off, statement PullRequestWithInterface
+lint-rule ran with model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, remote flags Off, statement PullRequestWithInterface
+conditions:
+  Holds         SameSettings: both arms ran with one model, effort setting, claude code version, auth, remote flags, shell, test command in prompt, environment, statement kind
+  Holds         EnoughTasks: 21 tasks have a matched cell; at least 20 are needed
+  Holds         EnoughRounds: 2 round(s) have matched cells; at least 2 are needed, so that a task's result is more than one attempt
+  Holds         EnoughMatchedCells: 42 of 42 cells are Graded in both arms; at least 90% are needed
+  Holds         CostMeasured: mean cost per matched attempt: baseline $0.2672, fix $0.2749
+  Fails         PassRateHigher: the fix arm passed -2 matched attempts against the baseline; exact two-sided permutation test stratified by task p = 0.5000; needed: a gap above 0 and p <= 0.05
+  Holds         CostNotHigher: mean cost per matched attempt changed by +2.9%; the mean cost was higher in 14 tasks and lower in 7, sign test over tasks p = 0.1892; the condition fails only when the mean rose by more than 5%, more tasks cost more than less, and p <= 0.05
+failed: PassRateHigher
+power: 0.21 for NeverToAlways with 2 tasks (2000 simulated runs); a run with less than 0.8 cannot give Rejected for no gain
+reported, not judged: sign test over tasks p = 0.5000 (0 tasks up, 2 down); largest spread between rounds of one arm 0
+reported, not judged: matched attempts that are a rerun of an Errored one, and Errored attempts by reason: lint-none 0, none; lint-rule 0, none
+
+=== outcome TestsAndGate (reported, not judged); rule accept-rule-3, at least 20 tasks
+verdict: Accepted (PassRateHigherCostNotHigher)
+The fix arm passed 29 of 42 matched attempts and the baseline 14 of 42, on 21 held-out tasks (tasks that passed more often with the fix: 11; less often: 0). The gain of +15 holds up (permutation test stratified by task, two-sided, p = 0.0000), and no rise in cost beyond the tolerance of +5% is established. Mean cost per attempt went from $0.2672 to $0.2749 (+3%); the mean cost was higher in 14 tasks and lower in 7, sign test over tasks p = 0.1892.
+lint-none ran with model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, remote flags Off, statement PullRequestWithInterface
+lint-rule ran with model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, remote flags Off, statement PullRequestWithInterface
+conditions:
+  Holds         SameSettings: both arms ran with one model, effort setting, claude code version, auth, remote flags, shell, test command in prompt, environment, statement kind
+  Holds         EnoughTasks: 21 tasks have a matched cell; at least 20 are needed
+  Holds         EnoughRounds: 2 round(s) have matched cells; at least 2 are needed, so that a task's result is more than one attempt
+  Holds         EnoughMatchedCells: 42 of 42 cells are Graded in both arms; at least 90% are needed
+  Holds         CostMeasured: mean cost per matched attempt: baseline $0.2672, fix $0.2749
+  Holds         PassRateHigher: the fix arm passed +15 matched attempts against the baseline; exact two-sided permutation test stratified by task p = 0.0000; needed: a gap above 0 and p <= 0.05
+  Holds         CostNotHigher: mean cost per matched attempt changed by +2.9%; the mean cost was higher in 14 tasks and lower in 7, sign test over tasks p = 0.1892; the condition fails only when the mean rose by more than 5%, more tasks cost more than less, and p <= 0.05
+power: 0.15 for NeverToAlways with 2 tasks (2000 simulated runs); a run with less than 0.8 cannot give Rejected for no gain
+reported, not judged: sign test over tasks p = 0.0010 (11 tasks up, 0 down); largest spread between rounds of one arm 2
+reported, not judged: matched attempts that are a rerun of an Errored one, and Errored attempts by reason: lint-none 0, none; lint-rule 0, none
+
+split, Gate, reported, not judged: authorship AgentWritten: 16 tasks; lint-none 13/32, lint-rule 31/32, gap +18, permutation p 0.0000
+
+split, Gate, reported, not judged: authorship NotStated: 5 tasks; lint-none 5/10, lint-rule 10/10, gap +5, permutation p 0.0278
+
+  lint-none: a new test function in 34 of 42 Graded attempts
+  lint-rule: a new test function in 42 of 42 Graded attempts

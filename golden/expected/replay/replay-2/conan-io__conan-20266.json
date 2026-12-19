@@ -1,0 +1,571 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 96387,
+   "prompt_sha256": "ab714b3faf50756042be816780660432d121746e1e42f02a833f6ec897ffc6fd",
+   "reply_sha256": "e56b8a432315eb18bbbb96165d52b66a5ee4ed463cb346d1f3ee75a22b81a9b2"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 2589,
+   "prompt_sha256": "834f6486dc73509de5c246de68b9d598c67c8735d631ae593a619620c7ef44d6",
+   "reply_sha256": "13d56910cf1d82d2efce4755a74a0911325a2d9fa320d8fbc0b243d126b9db6b"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 92081,
+   "prompt_sha256": "dae4d5f779ab83e2a025e9927e23d426051080bd8a47703a04836c41a8103eff",
+   "reply_sha256": "a09a30cd89fb664e98db56f759a304bbe103a0adc12543d4fd2343aa010aba6b"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 92081,
+   "prompt_sha256": "dae4d5f779ab83e2a025e9927e23d426051080bd8a47703a04836c41a8103eff",
+   "reply_sha256": "ef62a0e490eebbece16282b13ebdf10dafe654ca6a7d28d779751458f92eccd7"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 92081,
+   "prompt_sha256": "dae4d5f779ab83e2a025e9927e23d426051080bd8a47703a04836c41a8103eff",
+   "reply_sha256": "4126dd072e767ce49ddd7c218379c9ec1c630fba430604e154a442cbb27115dd"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 5808,
+   "prompt_sha256": "df3fb0de9b302d67330fc37ad101108eff17a550083d02510e53f322b36f7ed7",
+   "reply_sha256": "11d105bdb8a56ba32ec554b8dfcffafdee4de67a8287c1d3fd42693e1c067d10"
+  },
+  {
+   "call": "stand_in_requirements",
+   "prompt_chars": 3005,
+   "prompt_sha256": "fe066c4b5c4e66d0a0b77bfd630e35d69fceaba3a79f70c750f0b3ce13792cab",
+   "reply_sha256": "5b507d62d81944e496f3cfbecf577967ab71c6afc0a1848373fa139f0de6174e"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 193276,
+   "prompt_sha256": "42567883adc318627e42ec2b2bb3e73c2f0aa01040b542d140d7d2ecbb1d3349",
+   "reply_sha256": "4c0ae77cc95059e71d0a5ef8ee38cd1d0cd52d1d08be0af40b8bc54c6aee343d"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 196683,
+   "prompt_sha256": "e66329abdfd2c9b3f3a5e7ddcd955f376df7afb22dce1a6b11602b941a815cb7",
+   "reply_sha256": "4956421d9024789f29a2bbd774c796f0485b88de487116242d86b4482ea03b83"
+  }
+ ],
+ "case": {
+  "edits": {
+   "edits": [
+    {
+     "first_line": 58,
+     "kind": "Negated",
+     "last_line": 58,
+     "path": "conan/api/subapi/command.py",
+     "scope": "CommandAPI.run",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 59,
+     "kind": "Negated",
+     "last_line": 59,
+     "path": "conan/api/subapi/command.py",
+     "scope": "CommandAPI.run",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 60,
+     "kind": "Removed",
+     "last_line": 60,
+     "path": "conan/api/subapi/command.py",
+     "scope": "CommandAPI.run",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 61,
+     "kind": "Negated",
+     "last_line": 61,
+     "path": "conan/api/subapi/command.py",
+     "scope": "CommandAPI.run",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 62,
+     "kind": "Removed",
+     "last_line": 62,
+     "path": "conan/api/subapi/command.py",
+     "scope": "CommandAPI.run",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 63,
+     "kind": "Removed",
+     "last_line": 63,
+     "path": "conan/api/subapi/command.py",
+     "scope": "CommandAPI.run",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 64,
+     "kind": "Negated",
+     "last_line": 64,
+     "path": "conan/api/subapi/command.py",
+     "scope": "CommandAPI.run",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 65,
+     "kind": "Removed",
+     "last_line": 65,
+     "path": "conan/api/subapi/command.py",
+     "scope": "CommandAPI.run",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 217,
+     "kind": "Removed",
+     "last_line": 217,
+     "path": "conan/cli/commands/workspace.py",
+     "scope": "_install_build",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 232,
+     "kind": "Removed",
+     "last_line": 232,
+     "path": "conan/cli/commands/workspace.py",
+     "scope": "_install_build",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 387,
+     "kind": "Removed",
+     "last_line": 387,
+     "path": "conan/cli/commands/workspace.py",
+     "scope": "workspace_create",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 398,
+     "kind": "Removed",
+     "last_line": 398,
+     "path": "conan/cli/commands/workspace.py",
+     "scope": "workspace_create",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    }
+   ],
+   "left_out": [],
+   "not_edited": [],
+   "not_run": 0,
+   "not_valid_python": 0,
+   "noticed": 4,
+   "state": "Ran",
+   "unnoticed": 8
+  },
+  "repo": "conan-io/conan",
+  "shape": {
+   "agreed": "Agreed",
+   "faults": [],
+   "proposed": [
+    {
+     "change": "Changed",
+     "kind": "method",
+     "name": "conan.api.subapi.command.CommandAPI.run",
+     "signature": "(self, cmd, raise_on_errors=True)"
+    }
+   ],
+   "state": "Offered"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 9,
+     "usd": 0.0
+    }
+   },
+   "calls": 9,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Stated",
+     "name": "R1",
+     "text": "I think that `conan workspace create` should stop on the first error."
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "Treat an install error that the inner `conan create` reports in its result, rather than raises, as a failure. Do the same for a raised exception."
+     ],
+     "topic": "Detecting failure of the inner create"
+    },
+    {
+     "choices": [
+      "Print the original build error, followed by a final error naming the package that failed, e.g. \"ERROR: Workspace create failed for package 'pkga/0.1': <original error>\"."
+     ],
+     "topic": "Error message"
+    },
+    {
+     "choices": [
+      "Exit with the standard Conan general error code (non-zero, 1), the same as a failing `conan create`."
+     ],
+     "topic": "Exit code"
+    },
+    {
+     "choices": [
+      "Treat these the same as workspace packages: a failed `install` of an external package also stops the whole command with a non-zero exit."
+     ],
+     "topic": "Failures in external (non-workspace) dependency builds"
+    },
+    {
+     "choices": [
+      "Do not add a keep-going or continue-on-error flag. Stopping on the first error is the only behaviour."
+     ],
+     "topic": "Option to continue past errors"
+    },
+    {
+     "choices": [
+      "Leave packages that were created successfully before the failure in the cache. Do not roll them back or remove them."
+     ],
+     "topic": "Packages already created before the failure"
+    },
+    {
+     "choices": [
+      "Do not print a list of the remaining packages that were not built. The error naming the failed package is sufficient."
+     ],
+     "topic": "Summary of skipped packages"
+    },
+    {
+     "choices": [
+      "Abort `conan workspace create` as soon as any package's create or external build fails. Do not attempt any later packages in the build order, including unrelated ones in the same level."
+     ],
+     "topic": "When to stop"
+    },
+    {
+     "choices": [
+      "Treat a failing test_package during a package's create as a failure of that package and stop the workspace create."
+     ],
+     "topic": "test_package failure"
+    },
+    {
+     "choices": [
+      "Do not run test_package for the package whose build failed, as plain `conan create` already does."
+     ],
+     "topic": "test_package of the failed package"
+    },
+    {
+     "choices": [
+      "Give `conan workspace build` and `conan workspace install` the same stop-on-first-error behaviour and non-zero exit if they do not already have it."
+     ],
+     "topic": "workspace build/install commands"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [
+      {
+       "detail": "ERROR:",
+       "kind": "AssertsAnUnsaidLiteral",
+       "subject": "test/integration/workspace/test_workspace_create_stops_on_error.py::test_workspace_create_fails_when_the_only_package_fails_to_build"
+      },
+      {
+       "detail": "build failed",
+       "kind": "AssertsAnUnsaidLiteral",
+       "subject": "test/integration/workspace/test_workspace_create_stops_on_error.py::test_workspace_create_fails_when_the_only_package_fails_to_build"
+      },
+      {
+       "detail": "build failed",
+       "kind": "AssertsAnUnsaidLiteral",
+       "subject": "test/integration/workspace/test_workspace_create_stops_on_error.py::test_workspace_create_stops_after_failed_build_and_does_not_create_dependents"
+      }
+     ],
+     "state": "RefusedAtTheSeal",
+     "told": ""
+    },
+    {
+     "attempt": "Rewrite",
+     "faults": [],
+     "state": "HeldAtTheSeal",
+     "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- literals: AssertsAnUnsaidLiteral on test/integration/workspace/test_workspace_create_stops_on_error.py::test_workspace_create_fails_when_the_only_package_fails_to_build: ERROR:\n- literals: AssertsAnUnsaidLiteral on test/integration/workspace/test_workspace_create_stops_on_error.py::test_workspace_create_fails_when_the_only_package_fails_to_build: build failed\n- literals: AssertsAnUnsaidLiteral on test/integration/workspace/test_workspace_create_stops_on_error.py::test_workspace_create_stops_after_failed_build_and_does_not_create_dependents: build failed\nThe end of pytest's output for that set on the code as it is today:\n<the start, cut>\n======== Computing necessary packages ========\nRequirements\n    pkga/0.1#<hex>:<hex> - Build\n\nAggregating build-order for package: pkga/0.1\n\n**************************************************\n*        Workspace creating each package         *\n**************************************************\n\n\n**************************************************\n*           Workspace create pkga/0.1            *\n**************************************************\n\nConan create command: create \"/tmp/tmp<tmp>conans/path with spaces/pkga/conanfile.py\"   --name=pkga --version=0.1\n\n\n======== Exporting recipe to the cache ========\npkga/0.1 export\nExporting package recipe: /tmp/tmp<tmp>conans/path with spaces/pkga/conanfile.py\nCopied 1 '.py' file: conanfile.py\nExported to cache folder: /tmp/tmp<tmp>conans/path with spaces/.conan2/p/pkg<hex>/e\nExported: pkga/0.1#<hex> (<time>)\n\n======== Input profiles ========\nProfile host:\n[settings]\narch=armv8\nbuild_type=Release\ncompiler=gcc\ncompiler.libcxx=libstdc++11\ncompiler.version=8\nos=Linux\n\nProfile build:\n[settings]\narch=armv8\nbuild_type=Release\ncompiler=gcc\ncompiler.libcxx=libstdc++11\ncompiler.version=8\nos=Linux\n\n\n======== Computing dependency graph ========\nGraph root\n    cli\nRequirements\n    pkga/0.1#<hex> - Cache\n\n======== Computing necessary packages ========\npkga/0.1: Forced build from source\nRequirements\n    pkga/0.1#<hex>:<hex> - Build\n\n======== Installing packages ========\n\n-------- Installing package pkga/0.1 (1 of 1) --------\nBuilding from source pkga/0.1:<hex>\n>>> Source step\nGetting sources for pkga/0.1\nCopying sources to build folder\nSources in /tmp/tmp<tmp>conans/path with spaces/.conan2/p/b/pkg<hex>/b\n>>> Generate step\nGenerating files for pkga/0.1\nGenerators folder: /tmp/tmp<tmp>conans/path with spaces/.conan2/p/b/pkg<hex>/b\nGenerating aggregated env files\nGenerated aggregated env files: ['conanbuild.sh', 'conanrun.sh']\nBuilding your package in /tmp/tmp<tmp>conans/path with spaces/.conan2/p/b/pkg<hex>/b\n>>> Build step\nBuilding pkga/0.1\npkga/0.1: Calling build()\npkga/0.1: RUN: false\n\npkga/0.1: ERROR: \nPackage '<hex>' build failed\npkga/0.1: WARN: Build folder /tmp/tmp<tmp>conans/path with spaces/.conan2/p/b/pkg<hex>/b\n\n\n\n=========================== short test summary info ============================\nFAILED test/integration/workspace/test_workspace_create_stops_on_error.py::test_workspace_create_stops_after_failed_build_and_does_not_create_dependents\nFAILED test/integration/workspace/test_workspace_create_stops_on_error.py::test_workspace_create_fails_when_the_only_package_fails_to_build\n2 failed, 1 passed in <seconds>s\n\n"
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "SealableAfterRewrite",
+   "files": {
+    "test/integration/workspace/test_workspace_create_stops_on_error.py": "import textwrap\n\nfrom conan.test.utils.tools import TestClient\n\n\nPKGA_FAILING = textwrap.dedent('''\n    from conan import ConanFile\n\n    class PkgaConanfile(ConanFile):\n        name = \"pkga\"\n        version = \"0.1\"\n\n        def build(self):\n            self.run(\"false\")\n    ''')\n\nPKGA_OK = textwrap.dedent('''\n    from conan import ConanFile\n\n    class PkgaConanfile(ConanFile):\n        name = \"pkga\"\n        version = \"0.1\"\n    ''')\n\nPKGB = textwrap.dedent('''\n    from conan import ConanFile\n\n    class PkgbConanfile(ConanFile):\n        name = \"pkgb\"\n        version = \"0.1\"\n\n        def requirements(self):\n            self.requires(\"pkga/0.1\")\n    ''')\n\n\ndef _workspace(pkga):\n    c = TestClient(light=True)\n    c.save({\"pkga/conanfile.py\": pkga,\n            \"pkgb/conanfile.py\": PKGB})\n    c.run(\"workspace init\")\n    c.run(\"workspace add pkga\")\n    c.run(\"workspace add pkgb\")\n    return c\n\n\ndef test_workspace_create_stops_on_build_error_without_missing_binary_for_dependents():\n    \"\"\"Workspace create fails when pkga fails to build and stops there, so pkgb never reports a Missing binary error.\n\n    Checks the answer on: R1\n    \"\"\"\n    c = _workspace(PKGA_FAILING)\n    c.run(\"workspace create\", assert_error=True)\n    assert \"Missing binary\" not in c.out\n\n\ndef test_workspace_create_reports_failure_when_only_selected_package_fails():\n    \"\"\"Workspace create of only the failing pkga ends with an error instead of succeeding.\n\n    Checks the answer on: R1\n    \"\"\"\n    c = _workspace(PKGA_FAILING)\n    c.run(\"workspace create --pkg=pkga/0.1\", assert_error=True)\n    assert \"pkga/0.1\" in c.out\n    assert \"Missing binary\" not in c.out\n\n\ndef test_workspace_create_without_errors_creates_all_packages():\n    \"\"\"Workspace create with no build error creates pkga and pkgb so pkgb can be installed from the cache.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    c = _workspace(PKGA_OK)\n    c.run(\"workspace create\")\n    assert \"Missing binary\" not in c.out\n    c.run(\"install --requires=pkgb/0.1\")\n    assert \"pkgb/0.1\" in c.out\n    assert \"Missing binary\" not in c.out\n"
+   },
+   "files_left_out": [
+    {
+     "path": "conan/internal/graph/install_graph.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "conan/internal/model/workspace.py",
+     "reason": "ForSize"
+    }
+   ],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [],
+   "requirement_changes": [
+    {
+     "fate": "Unchanged",
+     "quote": "",
+     "quote_from": [],
+     "sentence": "I think that `conan workspace create` should stop on the first error."
+    }
+   ],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "I think that `conan workspace create` should stop on the first error."
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "No question was asked.",
+     "reader": "",
+     "state": "NotTried",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "RequirementChanges"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "conan-io__conan-20266",
+  "tests": [
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "Workspace create fails when pkga fails to build and stops there, so pkgb never reports a Missing binary error.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-4": "Passed",
+     "attempt-7": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "test/integration/workspace/test_workspace_create_stops_on_error.py::test_workspace_create_stops_on_build_error_without_missing_binary_for_dependents"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "Workspace create of only the failing pkga ends with an error instead of succeeding.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-4": "Passed",
+     "attempt-7": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "test/integration/workspace/test_workspace_create_stops_on_error.py::test_workspace_create_reports_failure_when_only_selected_package_fails"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "Workspace create with no build error creates pkga and pkgb so pkgb can be installed from the cache.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-4": "Passed",
+     "attempt-7": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "test/integration/workspace/test_workspace_create_stops_on_error.py::test_workspace_create_without_errors_creates_all_packages"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "",
+    "shape": "Has",
+    "tree": "gold",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Failed",
+    "shape": "Lacks",
+    "shape_failures": "NoSealedFailure",
+    "shape_missing": [
+     {
+      "detail": "conan.api.subapi.command.CommandAPI.run lacks the parameter `raise_on_errors`, and the agreed signature is (self, cmd, raise_on_errors=True).",
+      "difference": "SignatureDiffers",
+      "name": "conan.api.subapi.command.CommandAPI.run"
+     }
+    ],
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-4",
+    "engine_grade": "Failed",
+    "shape": "Lacks",
+    "shape_failures": "NoSealedFailure",
+    "shape_missing": [
+     {
+      "detail": "conan.api.subapi.command.CommandAPI.run lacks the parameter `raise_on_errors`, and the agreed signature is (self, cmd, raise_on_errors=True).",
+      "difference": "SignatureDiffers",
+      "name": "conan.api.subapi.command.CommandAPI.run"
+     }
+    ],
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-7",
+    "engine_grade": "Failed",
+    "shape": "Lacks",
+    "shape_failures": "NoSealedFailure",
+    "shape_missing": [
+     {
+      "detail": "conan.api.subapi.command.CommandAPI.run lacks the parameter `raise_on_errors`, and the agreed signature is (self, cmd, raise_on_errors=True).",
+      "difference": "SignatureDiffers",
+      "name": "conan.api.subapi.command.CommandAPI.run"
+     }
+    ],
+    "tree": "attempt",
+    "verdict": "Passed"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "a42e150ba97a67af7929c70e8c08de78ab2c3e3ca11ce21a1ee03ece32196313",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 3,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 3,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 3
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 3,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 3,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 3
+   },
+   "by_ending": {
+    "SealableAfterRewrite": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "Ran": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 4,
+    "total": 12,
+    "unnoticed": 8
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 3,
+    "tests": 3
+   },
+   "spend": {
+    "calls": 9,
+    "usd": 0.0
+   }
+  }
+ }
+}

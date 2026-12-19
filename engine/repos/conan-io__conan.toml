@@ -1,0 +1,68 @@
+# Second real target. Every key is required; see engine/README.md, section Contracts.
+# Commands from the Linux CI workflow and the probe in research_notes/zarr-python-probe.md, section 3 (conan).
+# Mine window: 2026-07-16 to 2026-11-16.
+base_image = "python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"
+# Some integration tests run git. Two find a compiler: `test_detect_clang_gcc_toolchain` runs `clang` and
+# `test_qbsprofile_rcflags` needs a C++ compiler; conan's CI image has both, as a developer's Linux machine does.
+# cmake and the other build tools of test/functional are left out on purpose (see runnable_test_globs and env).
+system_packages = ["git", "gcc", "g++", "clang"]
+dependency_files = ["conans/requirements.txt", "conans/requirements_dev.txt", "conans/requirements_server.txt"]
+# No lock file, only ranges, so the resolution is as of the base commit's own date: every image gets the newest
+# versions released before that base was committed, whatever day it is built.
+install_command = [
+    "uv", "pip", "install", "--quiet", "--python", "{python}", "--exclude-newer", "{base_date}",
+    "-r", "conans/requirements.txt", "-r", "conans/requirements_dev.txt", "-r", "conans/requirements_server.txt",
+    "meson",
+]
+# No installer setting: every package comes from PyPI, or from the address its lock file names.
+install_env = {}
+test_command = ["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "{test_files}"]
+test_timeout_seconds = 600
+# `pytest -n auto test`, which with PYTEST_ADDOPTS is test/unittests and test/integration, takes 158 s at 2 CPUs with
+# a 2 GB /tmp (2026-11-17, task 20472).
+attempt_timeout_seconds = 1380
+# Each BASE, RED and GOLD run; the probe measured 1 to 11 s per run.
+validate_timeout_seconds = 300
+# conan is imported from the checkout, as CI does. PYTEST_ADDOPTS leaves test/functional out of a run over `test`,
+# as CI does, which runs it in a separate stage in an image with cmake, autotools, ninja, bazel, qbs and more: here 319
+# of its tests error on a missing tool (2026-11-17, task 20472). A file named on the command line still runs.
+env = { PYTHONPATH = "{checkout}", PYTEST_ADDOPTS = "--ignore=test/functional" }
+# requirements_dev.txt brings pytest-xdist "to launch in N cores with pytest -n". Measured on a Linux VM on 2026-11-17
+# for `pytest -n auto test/unittests test/integration`, which starts 8 workers because a container shows the
+# machine's 8 cores: a peak of 1.6 GiB, done in 164 s. 2 GB left a fifth of that as room, so 4 GB.
+container_memory = "4g"
+# conan's tests make a temporary folder per client under /tmp and never remove it: the whole of test/unittests and
+# test/integration leaves 678 MB there, so with 512 MB, 886 of its tests failed with `No space left on device`
+# (2026-11-17, task 20472). The peak of that run, /tmp included, was 1.9 GiB.
+container_tmp = "2g"
+container_cpus = 2
+container_pids = 256
+test_globs = ["test/*"]
+# Only unit and integration tests, which are pure Python. Functional tests need cmake and other tools and skip
+# without them; a pull request that touches only functional tests is NoTestChange.
+runnable_test_globs = [
+    "test/unittests/*test_*.py", "test/unittests/*_test.py",
+    "test/integration/*test_*.py", "test/integration/*_test.py",
+]
+source_globs = ["conan/*", "conans/*"]
+test_support_globs = []
+# conan's testing module, `conan.test` (TestClient, GenConanfile, the test servers), which no conan source imports.
+testing_folders = ["conan/test"]
+# Most pull requests close an issue that describes the problem, and the body states the change.
+prompt_source = "pr_and_issue"
+public_json_sources = []
+unsupported_globs = []
+# Images are built from the base commit's requirement files.
+reject_dependency_changes = true
+checkout_files = {}
+exclude = []
+# Backports to release/2.x repeat work from develop2.
+base_branches = ["develop2"]
+# Tests marked for a missing tool skip silently and would look like a pass.
+skipped_tests_allowed = false
+release_note_folder = ""
+lint_install_command = []
+# Bare environment: not verified on this repo. The offline source then holds only the prepared environment's packages.
+bare_system_packages = []
+offline_files = []
+offline_source_command = []

@@ -1,0 +1,46 @@
+Thu Nov 19 02:56:16 UTC 2026
+ 02:56:16 up 27 days,  3:17,  3 users,  load average: 35.84, 29.71, 21.51
+[33mSKIPPED[0m [4] mne/viz/tests/test_3d.py:501: could not import 'pyvista': No module named 'pyvista'
+[33mSKIPPED[0m [2] mne/viz/tests/test_3d.py:964: could not import 'pyvista_js': No module named 'pyvista_js'
+[33mSKIPPED[0m [1] mne/viz/backends/tests/test_renderer.py:298: could not import 'pyvista': No module named 'pyvista'
+[33mSKIPPED[0m [1] mne/viz/backends/tests/test_renderer.py:298: could not import 'pyvista_js': No module named 'pyvista_js'
+[33mSKIPPED[0m [1] mne/viz/tests/test_3d.py:1536: could not import 'pyvista': No module named 'pyvista'
+[33mSKIPPED[0m [1] mne/viz/tests/test_3d.py:1606: could not import 'pyvista': No module named 'pyvista'
+[33mSKIPPED[0m [4] mne/viz/tests/test_3d_mpl.py:51: could not import 'dipy': No module named 'dipy'
+[33mSKIPPED[0m [1] mne/viz/tests/test_3d.py:1136: could not import 'pyvista': No module named 'pyvista'
+[33mSKIPPED[0m [1] mne/viz/tests/test_3d_mpl.py:151: could not import 'dipy': No module named 'dipy'
+[33mSKIPPED[0m [1] mne/viz/tests/test_3d_mpl.py:196: could not import 'dipy': No module named 'dipy'
+[33mSKIPPED[0m [4] mne/viz/tests/test_3d.py:501: could not import 'pyvista_js': No module named 'pyvista_js'
+[33mSKIPPED[0m [1] mne/viz/tests/test_3d.py:1136: could not import 'pyvista_js': No module named 'pyvista_js'
+[33mSKIPPED[0m [1] mne/viz/tests/test_3d.py:1162: could not import 'pyvista': No module named 'pyvista'
+[33mSKIPPED[0m [1] mne/viz/tests/test_3d.py:603: could not import 'pyvista': No module named 'pyvista'
+[33mSKIPPED[0m [1] mne/viz/tests/test_3d.py:603: could not import 'pyvista_js': No module named 'pyvista_js'
+[33mSKIPPED[0m [2] mne/viz/tests/test_3d.py:964: could not import 'pyvista': No module named 'pyvista'
+[33mSKIPPED[0m [1] mne/tests/test_transforms.py:618: could not import 'dipy': No module named 'dipy'
+[33mSKIPPED[0m [1] mne/time_frequency/tests/test_ar.py:22: could not import 'statsmodels': No module named 'statsmodels'
+[33mSKIPPED[0m [1] mne/viz/tests/test_3d.py:1361: could not import 'pyvista': No module named 'pyvista'
+[33mSKIPPED[0m [1] mne/viz/tests/test_3d.py:1361: could not import 'pyvista_js': No module named 'pyvista_js'
+[33mSKIPPED[0m [1] mne/viz/tests/test_raw.py:1105: Qt API None has version None but pyqtgraph needs >= 5.12!
+[33mSKIPPED[0m [1] mne/viz/tests/test_raw.py:1457: Requires pytest-qt
+[33mSKIPPED[0m [1] mne/tests/test_dipole.py:123: Requires MNE-C
+[33mXFAIL[0m mne/_fiff/tests/test_constants.py::[1mtest_dict_completion[dict_2-FIFFV_(MNE_)?COORD_-extras2][0m - Intentional mismatch tested by test_coord_frame_consistency
+[33mXFAIL[0m mne/export/tests/test_export.py::[1mtest_edf_roundtrip[chtypes_edf.edf][0m - edfio float rounding of physical range
+[33mXFAIL[0m mne/export/tests/test_export.py::[1mtest_edf_roundtrip[SC4001EC-Hypnogram.edf][0m - annot-only?
+[33mXFAIL[0m mne/export/tests/test_export.py::[1mtest_edf_roundtrip[test_edf_stim_resamp.edf][0m - unequal sfreq → upsampling → allclose fail
+[33mXFAIL[0m mne/export/tests/test_export.py::[1mtest_edf_roundtrip[test_reduced.edf][0m - unequal sfreq → upsampling → allclose fail
+[33mXFAIL[0m mne/tests/test_epochs.py::[1mtest_bids_splits_fail_for_bad_fname_ending[test-epo.fif-epochs_to_split1][0m - No check when not splitting
+[33mXFAIL[0m mne/tests/test_epochs.py::[1mtest_bids_splits_fail_for_bad_fname_ending[a_b_c-epo.fif-epochs_to_split0][0m - No check for several bids clauses
+[33mXFAIL[0m mne/tests/test_epochs.py::[1mtest_bids_splits_fail_for_bad_fname_ending[a_b_c-epo.fif-epochs_to_split1][0m - No check for several bids clauses
+[33mXFAIL[0m mne/viz/backends/tests/test_renderer.py::[1mtest_backend_environment_setup[foo][0m
+[31mFAILED[0m mne/datasets/tests/test_datasets.py::[1mtest_datasets_basic[0m - AssertionError: assert PosixPath('/opt/mne_data') == (PosixPath('/tmp/pytes...
+[31mFAILED[0m mne/preprocessing/tests/test_maxwell.py::[1mtest_shielding_factor[0m - RuntimeWarning: SVD error (SVD did not converge for slice = 0.), attempting...
+[31mFAILED[0m mne/utils/tests/test_config.py::[1mtest_sys_info_basic[0m - AssertionError: assert '?' not in 'Platform Li...eject, pymef'
+[31mFAILED[0m mne/utils/tests/test_config.py::[1mtest_sys_info_check_other[0m - AssertionError: assert None is not None
+[31m[31m[1m4 failed[0m, [32m5700 passed[0m, [33m938 skipped[0m, [33m9 xfailed[0m[31m in 1143.56s (0:19:03)[0m[0m
+Attempting to create new mne-python configuration file:
+/tmp/.mne/mne-python.json
+Could not read the /tmp/.mne/mne-python.json json file during the writing. Assuming it is empty. Got: Expecting value: line 1 column 1 (char 0)
+exit 1, 1150 s
+memory.peak 10353278976 bytes
+pids.peak 425
+Thu Nov 19 03:15:35 UTC 2026

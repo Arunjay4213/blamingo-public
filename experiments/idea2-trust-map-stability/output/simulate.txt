@@ -1,0 +1,43 @@
+Label part, exact: chance two halves of n tasks get the same label / n tasks give the true rate's label
+  p 0.50 (Not ready for agents yet): same label from n=8, true label >=0.7 from n=5, >=0.9 from n=12
+  p 0.60 (Not ready for agents yet): same label from n=28, true label >=0.7 from n=11, >=0.9 from n=45
+  p 0.70 (A human approves each change): same label from n=None, true label >=0.7 from n=None, >=0.9 from n=None
+  p 0.80 (A human approves each change): same label from n=34, true label >=0.7 from n=17, >=0.9 from n=44
+  p 0.85 (A human approves each change): same label from n=61, true label >=0.7 from n=32, >=0.9 from n=93
+  p 0.90 (Agent can merge on its own): same label from n=None, true label >=0.7 from n=None, >=0.9 from n=None
+  p 0.95 (Agent can merge on its own): same label from n=20, true label >=0.7 from n=10, >=0.9 from n=40
+  p 0.97 (Agent can merge on its own): same label from n=10, true label >=0.7 from n=5, >=0.9 from n=20
+Correlation part, simulated: 6 areas, true rates evenly spaced
+        wide n/half   5: mean of medians 0.626, share of data sets passing 0.795
+        wide n/half  10: mean of medians 0.814, share of data sets passing 0.990
+        wide n/half  15: mean of medians 0.871, share of data sets passing 1.000
+        wide n/half  20: mean of medians 0.911, share of data sets passing 1.000
+        wide n/half  30: mean of medians 0.947, share of data sets passing 1.000
+        wide n/half  40: mean of medians 0.961, share of data sets passing 1.000
+        wide n/half  60: mean of medians 0.981, share of data sets passing 1.000
+        wide n/half  80: mean of medians 0.992, share of data sets passing 1.000
+      medium n/half   5: mean of medians 0.358, share of data sets passing 0.355
+      medium n/half  10: mean of medians 0.566, share of data sets passing 0.690
+      medium n/half  15: mean of medians 0.680, share of data sets passing 0.895
+      medium n/half  20: mean of medians 0.765, share of data sets passing 0.980
+      medium n/half  30: mean of medians 0.836, share of data sets passing 1.000
+      medium n/half  40: mean of medians 0.880, share of data sets passing 1.000
+      medium n/half  60: mean of medians 0.920, share of data sets passing 1.000
+      medium n/half  80: mean of medians 0.937, share of data sets passing 1.000
+      narrow n/half   5: mean of medians 0.177, share of data sets passing 0.210
+      narrow n/half  10: mean of medians 0.230, share of data sets passing 0.245
+      narrow n/half  15: mean of medians 0.346, share of data sets passing 0.385
+      narrow n/half  20: mean of medians 0.415, share of data sets passing 0.465
+      narrow n/half  30: mean of medians 0.559, share of data sets passing 0.675
+      narrow n/half  40: mean of medians 0.612, share of data sets passing 0.780
+      narrow n/half  60: mean of medians 0.742, share of data sets passing 0.945
+      narrow n/half  80: mean of medians 0.781, share of data sets passing 0.980
+False pass by chance: every area at 0.8
+  4 areas, 10 per half: share of data sets with median >= 0.5: 0.183
+  4 areas, 20 per half: share of data sets with median >= 0.5: 0.133
+  5 areas, 10 per half: share of data sets with median >= 0.5: 0.077
+  5 areas, 20 per half: share of data sets with median >= 0.5: 0.107
+  6 areas, 10 per half: share of data sets with median >= 0.5: 0.060
+  6 areas, 20 per half: share of data sets with median >= 0.5: 0.047
+  8 areas, 10 per half: share of data sets with median >= 0.5: 0.027
+  8 areas, 20 per half: share of data sets with median >= 0.5: 0.017

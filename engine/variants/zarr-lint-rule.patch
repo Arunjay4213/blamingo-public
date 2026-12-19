@@ -1,0 +1,12 @@
+diff --git a/AGENTS.md b/AGENTS.md
+new file mode 100644
+index 0000000..e702379
+--- /dev/null
++++ b/AGENTS.md
+@@ -0,0 +1,6 @@
++Before you stop, do these three things for every change:
++
++1. Run the hooks of `.pre-commit-config.yaml` on the files you changed, as pre-commit does, and fix what they report until they pass: `ruff-check` (`ruff check --fix --show-fixes`), `ruff-format` (`ruff format`), and the local `mypy` hook (`uv run --frozen mypy`, which checks what `[tool.mypy]` in `pyproject.toml` names).
++   mypy must report no error in a file you changed.
++2. Add a test function (`def test_...`) under `tests/` that checks the change.
++3. Add a release note as `changes/README.md` says: a new file in `changes/` named `<pull request number>.<type>.md`, where `<type>` is one of `feature`, `bugfix`, `doc`, `removal`, `misc`, holding a short description of what you have changed and how it impacts users of `zarr-python`.

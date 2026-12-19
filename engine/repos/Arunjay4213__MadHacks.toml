@@ -1,0 +1,79 @@
+# Fifth target, and the owner's own repo: the three Python packages engine/, commands/ and steering/, with contracts/
+# (schemas and their checker, imported by all three). Every key is required; see engine/README.md, section Contracts.
+# Measured on a Linux VM on 2026-11-16. Mine window: 2026-11-14 to 2026-11-16, the whole history.
+base_image = "python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"
+system_packages = []
+# commands/ and contracts/ have no requirement file: they use the standard library and what engine/ lists.
+# engine/requirements-gpu.txt and commands/requirements-semantic.txt are the GPU model packages and an optional
+# matcher. No test in the default selection imports them, and they are not installed.
+dependency_files = ["engine/requirements.txt", "steering/requirements.txt"]
+# No lock file, only ranges, so the resolution is as of the base commit's own date, as for moto.
+# A requirement file that the base commit does not have yet is left out; pytest is named so the list is never empty.
+install_command = [
+    "sh", "-c",
+    "set -- pytest; for f in engine/requirements.txt steering/requirements.txt; do if [ -f \"$f\" ]; then set -- \"$@\" -r \"$f\"; fi; done; uv pip install --quiet --python {python} --exclude-newer {base_date} \"$@\"",
+]
+# uv's torch backend `cpu`: on arm64 too, the torch wheel on PyPI brings 19 more packages, the CUDA libraries and
+# triton (2.15.0, resolved on 2026-11-16). With it uv takes torch 2.15.0+cpu from PyTorch's CPU index and every other
+# package from PyPI. It is a setting of the image and not a flag of the command above, so the Bare image's first stage
+# fetches each wheel from the same index.
+install_env = { UV_TORCH_BACKEND = "cpu" }
+# Run from the repo root, so the root pytest.ini applies: from pull request 181 on its `addopts = -m "not tools"`
+# leaves out the tests of the demo and evaluation tools, as the repo's own `python -m pytest -q` does.
+test_command = ["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "{test_files}"]
+# The whole default selection at the newest commit (1,008 tests) takes 88 s in a container with these limits and no
+# network, and the `tools` tests 47 s. No test needs a GPU, a model file or the network: the model backend and the
+# LLM readers are replaced by stand-ins and recorded replies.
+test_timeout_seconds = 600
+# `python -m pytest -q` takes 99 s at 2 CPUs (2026-11-17, task 288).
+attempt_timeout_seconds = 1200
+validate_timeout_seconds = 300
+# The packages are imported from the checkout by their folder names (`from engine.reader import ...`).
+env = { PYTHONPATH = "{checkout}" }
+# Measured on a Linux VM on 2026-11-17: the whole default selection, `python -m pytest -q`, peaks at 1.0 GiB in 103 s.
+# The repo has no pytest-xdist, so no run starts a worker per core.
+container_memory = "4g"
+container_tmp = "512m"
+container_cpus = 2
+container_pids = 512
+# acceptance/ holds the cases and recorded model replies that engine/tests/test_acceptance_sentences.py checks, so it
+# is test data and travels in the test patch.
+test_globs = ["engine/tests/*", "commands/tests/*", "steering/tests/*", "acceptance/*"]
+runnable_test_globs = ["engine/tests/test_*.py", "commands/tests/test_*.py", "steering/tests/test_*.py"]
+# Code and the data files code reads. Markdown, sample pictures and requirement lists in these folders are not source:
+# every pull request here updates a README, and its lines would count as fix code in the leak and fairness checks.
+source_globs = [
+    "engine/*.py", "engine/*.json", "engine/*.html", "engine/*.service", "engine/*.sh",
+    "commands/*.py", "commands/*.json", "steering/*.py", "contracts/*.py", "contracts/*.json",
+]
+test_support_globs = []
+testing_folders = []
+prompt_source = "pr_and_issue"
+public_json_sources = []
+# web/ and lucid-studio/ are JavaScript and TypeScript with their own node tests. The image has no node, so a change
+# there cannot be run or graded, and a pull request that also touches one of them asks for work no hidden test checks.
+unsupported_globs = ["web/*", "lucid-studio/*"]
+# The requirement files hold ranges, and the image resolves them as of one date whatever the base commit says, so a
+# pull request that adds a requirement gets an image without it at its base commit.
+reject_dependency_changes = true
+checkout_files = {}
+# 180: its branch holds the four commits of pull request 178 under other hashes (the same 124 changed lines), so its
+# patches hold that change too, and its title asks for none of it. Its own change is engine/demo_prompts.json and one
+# test file. Found by comparing merge-base..head with what the merge commit brought to main, for all 187.
+exclude = [
+    { pr = 180, reason = "StackedOnAnotherPullRequest: the patches also hold the whole change of pull request 178" },
+]
+base_branches = ["main"]
+# A skipped hidden test here would be one that waits for a GPU, a model file, a missing program or an optional
+# package, so a skip in GOLD rejects the task by name (TestsSkipped) and is never counted as a pass.
+# At the newest commit 4 tests skip, all in engine/tests/test_recorder.py, which needs the program ffmpeg. It is not
+# installed: the one pull request that touches that file (55) is rejected by the fairness check before any container.
+skipped_tests_allowed = false
+release_note_folder = ""
+lint_install_command = []
+# Bare environment: checked by hand on task 143 (engine/README.md, Verify step 29). The repo has no project to build
+# and its documented installs read requirement files only, so the prepared environment's packages are the whole
+# offline source and no key adds to it.
+bare_system_packages = []
+offline_files = []
+offline_source_command = []

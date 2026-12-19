@@ -1,0 +1,45 @@
+diff --git a/AGENTS.md b/AGENTS.md
+new file mode 100644
+index 0000000..50393d5
+--- /dev/null
++++ b/AGENTS.md
+@@ -0,0 +1,39 @@
++# AGENTS.md
++
++## Before you stop
++
++Do each of these for every change; this repository's own checks fail a pull request that skips one:
++
++- Run `python -c 'import fnmatch, pathlib, sys, tomllib
++t = tomllib.loads(pathlib.Path("pyproject.toml").read_text())["tool"]["towncrier"]
++folder = pathlib.Path(t.get("directory", "newsfragments"))
++suffix = pathlib.Path(t.get("filename", "NEWS.rst")).suffix
++types = {str(x.get("directory") or str(x.get("name", "")).lower()) for x in t["type"]} if "type" in t else {"feature", "bugfix", "doc", "removal", "misc"}
++ignored = {".gitignore", ".gitkeep", ".keep", "readme", "readme.md", "readme.rst", "*~"}
++if isinstance(t.get("template"), str):
++    ignored.add(pathlib.Path(t["template"]).name.lower())
++valid, bad = [], []
++for name in sys.argv[1:]:
++    p = pathlib.Path(name)
++    if p.parent != folder or not p.is_file() or any(fnmatch.fnmatch(p.name.lower(), i) for i in ignored):
++        continue
++    parts = p.stem.split(".")
++    if len(parts) > 2 and parts[-1].isdigit():
++        parts.pop()
++    ident, kind = (".".join(parts[:-1]), parts[-1]) if len(parts) >= 2 else ("", "")
++    ok = p.suffix == suffix and kind in types and ident not in ("", "+") and p.read_text(encoding="utf-8").strip()
++    (valid if ok else bad).append(name)
++if bad:
++    sys.exit("not a valid fragment: " + " ".join(bad))
++if not valid:
++    sys.exit(f"no changelog fragment in {folder}/")
++print("fragments:", " ".join(valid))
++' '<the files you changed>'` at the repository root and fix what it reports until it exits 0.
++- Run `ruff check --force-exclude --no-fix --unsafe-fixes --exit-non-zero-on-fix` on the `.py`, `.pyi` and `.ipynb` files you changed, as the `ruff-check` hook of `.pre-commit-config.yaml` does, and fix what it reports until it passes.
++- Run `ruff format --force-exclude --check` on the `.py`, `.pyi` and `.ipynb` files you changed, as the `ruff-format` hook of `.pre-commit-config.yaml` does, and fix what it reports until it passes.
++
++Nearly every merged pull request here also does these, which no check enforces:
++
++- Add a test function (`def test_...`) in a file under `tests/` that checks the change.
++- Add a release note: a new file under `docs/changelog/`.
++- Update the documentation the change affects, under `docs/` or in the `.rst` or `.md` file that covers it.

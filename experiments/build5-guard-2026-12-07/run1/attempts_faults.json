@@ -1,0 +1,27 @@
+[
+  {
+    "attempt": "First",
+    "faults": [
+      {
+        "kind": "GuardDoesNotPass",
+        "subject": "server/tests/test_github_retry_after.py::test_403_without_retry_after_is_not_retried"
+      },
+      {
+        "kind": "GuardDoesNotPass",
+        "subject": "server/tests/test_github_retry_after.py::test_404_is_not_retried"
+      },
+      {
+        "kind": "GuardDoesNotPass",
+        "subject": "server/tests/test_github_retry_after.py::test_502_is_retried_until_it_succeeds"
+      },
+      {
+        "kind": "GuardDoesNotPass",
+        "subject": "server/tests/test_github_retry_after.py::test_503_waits_one_then_two_seconds"
+      }
+    ]
+  },
+  {
+    "attempt": "Rewrite",
+    "faults": []
+  }
+]

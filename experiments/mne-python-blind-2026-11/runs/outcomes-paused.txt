@@ -1,0 +1,37 @@
+sample: 120 tasks
+  Candidate: 54
+  Validated: 44
+  Rejected(NotRed): 14
+  Rejected(EnvFailed): 6
+  Rejected(NotGold): 1
+  Rejected(MessageCannotBeStated): 1
+
+13773 NotRed: NotRed with skips (17 passed, 108 skipped) | new tests pass on old code
+13932 NotRed: NotRed | new tests pass on old code
+13966 EnvFailed: EnvFailed | BASE Failed: touched tests fail on old code
+14016 NotGold: NotGold | new tests fail with the human fix
+14031 NotRed: NotRed with skips (1 passed, 36 skipped) | new tests pass on old code
+14033 NotRed: NotRed with skips (16 passed, 33 skipped) | new tests pass on old code
+14059 EnvFailed: a time or memory limit: TimedOut | BASE TimedOut: {'kind': 'TimedOut', 'detail': 'killed after 600s'}
+14062 NotRed: NotRed with skips (2 passed, 37 skipped) | new tests pass on old code
+14066 EnvFailed: a time or memory limit: TimedOut | BASE TimedOut: {'kind': 'TimedOut', 'detail': 'killed after 600s'}
+14072 EnvFailed: a time or memory limit: TimedOut | BASE TimedOut: {'kind': 'TimedOut', 'detail': 'killed after 600s'}
+14085 NotRed: NotRed with skips (2 passed, 37 skipped) | new tests pass on old code
+14087 NotRed: NotRed with skips (1 passed, 6 skipped) | new tests pass on old code
+14102 NotRed: NotRed with skips (2 passed, 38 skipped) | new tests pass on old code
+14110 NotRed: NotRed with skips (325 passed, 41 skipped) | new tests pass on old code
+14118 NotRed: NotRed with skips (13 passed, 584 skipped) | new tests pass on old code
+14142 EnvFailed: a time or memory limit: TimedOut | BASE TimedOut: {'kind': 'TimedOut', 'detail': 'killed after 600s'}
+14150 NotRed: NotRed with skips (1 passed, 22 skipped) | new tests pass on old code
+14187 NotRed: NotRed with skips (2 passed, 39 skipped) | new tests pass on old code
+14193 EnvFailed: a time or memory limit: TimedOut | RED1 TimedOut: {'kind': 'TimedOut', 'detail': 'killed after 600s'}
+14204 NotRed: NotRed with skips (16 passed, 48 skipped) | new tests pass on old code
+14231 NotRed: NotRed with skips (0 passed, 7 skipped) | new tests pass on old code
+14455 MessageCannotBeStated: MessageCannotBeStated | the test line `assert repr(interp["eeg"]) == "<InterpolationData | 15 EEG channels>"` at mne/channels/tests/test_interpolation.py:182 checks a message the fix f
+
+  NotRed with skips: 13
+  a time or memory limit: TimedOut: 5
+  NotRed: 1
+  EnvFailed: 1
+  NotGold: 1
+  MessageCannotBeStated: 1

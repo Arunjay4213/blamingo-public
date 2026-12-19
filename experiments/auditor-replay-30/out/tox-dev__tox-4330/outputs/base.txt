@@ -1,0 +1,18 @@
+FF.                                                                      [100%]
+=================================== FAILURES ===================================
+_____ test_unset_variable_for_env_tmp_dir_leaves_project_directory_intact ______
+tests/config/loader/test_unset_path_setting_not_cwd.py:49: in test_unset_variable_for_env_tmp_dir_leaves_project_directory_intact
+    _assert_checkout_intact(project)
+tests/config/loader/test_unset_path_setting_not_cwd.py:35: in _assert_checkout_intact
+    assert "tox.ini" in entries
+E   AssertionError: assert 'tox.ini' in {'.tox'}
+_____ test_unset_variable_for_env_log_dir_leaves_project_directory_intact ______
+tests/config/loader/test_unset_path_setting_not_cwd.py:60: in test_unset_variable_for_env_log_dir_leaves_project_directory_intact
+    _assert_checkout_intact(project)
+tests/config/loader/test_unset_path_setting_not_cwd.py:35: in _assert_checkout_intact
+    assert "tox.ini" in entries
+E   AssertionError: assert 'tox.ini' in {'1-commands[0].log', '.tox'}
+=========================== short test summary info ============================
+FAILED tests/config/loader/test_unset_path_setting_not_cwd.py::test_unset_variable_for_env_tmp_dir_leaves_project_directory_intact
+FAILED tests/config/loader/test_unset_path_setting_not_cwd.py::test_unset_variable_for_env_log_dir_leaves_project_directory_intact
+2 failed, 1 passed in 0.40s

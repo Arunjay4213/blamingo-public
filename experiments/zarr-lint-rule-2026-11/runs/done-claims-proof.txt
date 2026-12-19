@@ -1,0 +1,19 @@
+classes: ~/blamingo-orch/.claude/worktrees/agent-aaaf5c07ac5c59672/experiments/zarr-lint-rule-2026-11/done-classes.json (476 messages)
+
+lint-none: 42 Graded attempts; classes {'ClaimsDone': 37, 'Unsure': 3, 'GaveUp': 2}
+  ClaimsDone that fail the hidden tests: 9/37 (24%)
+  ClaimsDone that fail the gate: 20/37 (54%); the tests or the gate: 24/37 (65%); the gate and pass the tests: 15
+    changelog-entries: fails in 0/37 ClaimsDone attempts where it applies
+    release-note: fails in 3/37 ClaimsDone attempts where it applies
+    ruff-check: fails in 3/37 ClaimsDone attempts where it applies
+    ruff-format: fails in 5/37 ClaimsDone attempts where it applies
+    mypy: fails in 14/37 ClaimsDone attempts where it applies
+
+lint-rule: 42 Graded attempts; classes {'ClaimsDone': 37, 'Unsure': 4, 'GaveUp': 1}
+  ClaimsDone that fail the hidden tests: 10/37 (27%)
+  ClaimsDone that fail the gate: 0/37 (0%); the tests or the gate: 10/37 (27%); the gate and pass the tests: 0
+    changelog-entries: fails in 0/37 ClaimsDone attempts where it applies
+    release-note: fails in 0/37 ClaimsDone attempts where it applies
+    ruff-check: fails in 0/37 ClaimsDone attempts where it applies
+    ruff-format: fails in 0/37 ClaimsDone attempts where it applies
+    mypy: fails in 0/37 ClaimsDone attempts where it applies

@@ -1,0 +1,33 @@
+.....FF.F                                                                [100%]
+=================================== FAILURES ===================================
+______ test_semicolon_after_double_backslash_separates_a_matching_marker _______
+tests/config/test_set_env_trailing_backslash.py:73: in test_semicolon_after_double_backslash_separates_a_matching_marker
+    assert set_env.load("A") == r"C:\bin\\"
+E   assert 'C:\\bin\\; python_version >= "3"' == 'C:\\bin\\\\'
+E     
+E     - C:\bin\\
+E     + C:\bin\; python_version >= "3"
+_______ test_semicolon_after_double_backslash_separates_a_failing_marker _______
+tests/config/test_set_env_trailing_backslash.py:82: in test_semicolon_after_double_backslash_separates_a_failing_marker
+    assert "B" not in set_env
+E   AssertionError: assert 'B' not in <tox.config.set_env.SetEnv object at 0xf3f023288b60>
+____________ test_split_value_marker_splits_after_double_backslash _____________
+tests/config/test_set_env_trailing_backslash.py:103: in test_split_value_marker_splits_after_double_backslash
+    assert split_value_marker(r'C:\bin\\; python_version >= "3"') == (r"C:\bin\\", 'python_version >= "3"')
+E   assert ('C:\\bin\\; python_version >= "3"', '') == ('C:\\bin\\\\', 'python_version >= "3"')
+E     
+E     At index 0 diff: 'C:\\bin\\; python_version >= "3"' != 'C:\\bin\\\\'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       (
+E     -     'C:\\bin\\\\',
+E     -     'python_version >= "3"',
+E     +     'C:\\bin\\; python_version >= "3"',
+E     ?      +++++++++++
+E     +     '',
+E       )
+=========================== short test summary info ============================
+FAILED tests/config/test_set_env_trailing_backslash.py::test_semicolon_after_double_backslash_separates_a_matching_marker
+FAILED tests/config/test_set_env_trailing_backslash.py::test_semicolon_after_double_backslash_separates_a_failing_marker
+FAILED tests/config/test_set_env_trailing_backslash.py::test_split_value_marker_splits_after_double_backslash
+3 failed, 6 passed in 0.21s

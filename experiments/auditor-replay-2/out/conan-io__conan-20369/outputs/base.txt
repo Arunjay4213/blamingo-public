@@ -1,0 +1,22 @@
+..FF                                                                     [100%]
+=================================== FAILURES ===================================
+_________ test_experimental_warning_suppressed_with_core_conf_argument _________
+tests/test_workspace_experimental_warning_skip.py:76: in test_experimental_warning_suppressed_with_core_conf_argument
+    assert "The Workspace feature is experimental" not in result.stderr
+E   AssertionError: assert 'The Workspa...experimental' not in 'WARN: Works...the cache:\n'
+E     
+E     'The Workspace feature is experimental' is contained here:
+E       rimental: The Workspace feature is experimental
+E       Profiles found in the cache:
+____________ test_experimental_warning_suppressed_with_global_conf _____________
+tests/test_workspace_experimental_warning_skip.py:90: in test_experimental_warning_suppressed_with_global_conf
+    assert "The Workspace feature is experimental" not in result.stderr
+E   AssertionError: assert 'The Workspa...experimental' not in 'WARN: Works...the cache:\n'
+E     
+E     'The Workspace feature is experimental' is contained here:
+E       rimental: The Workspace feature is experimental
+E       Profiles found in the cache:
+=========================== short test summary info ============================
+FAILED tests/test_workspace_experimental_warning_skip.py::test_experimental_warning_suppressed_with_core_conf_argument
+FAILED tests/test_workspace_experimental_warning_skip.py::test_experimental_warning_suppressed_with_global_conf
+2 failed, 2 passed in 6.76s

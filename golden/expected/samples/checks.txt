@@ -1,0 +1,145 @@
+== 1. A suite with a test that passes already is not sealed, and is sealed once the test is corrected ==
+
+$ cat before/bank.py
+def balance(accounts, name):
+    return accounts[name]
+
+
+def fee(amount: int) -> int:
+    """A transfer costs 2, and is free from an amount of 500."""
+    if amount >= 500:
+        return 0
+    return 2
+
+$ cat first/auditor_tests/test_transfer.py
+import bank
+
+
+def test_transfer_keeps_the_total():
+    """A transfer leaves the sum of the two balances unchanged.
+
+    Checks the ticket.
+    """
+    accounts = {"a": 100, "b": 20}
+    bank.transfer(accounts, "a", "b", 30)
+    assert accounts["a"] + accounts["b"] == 120
+
+
+def test_a_transfer_to_the_same_account_changes_nothing():
+    """A transfer from an account to itself leaves its balance as it was.
+
+    Checks the answer on: same account
+    """
+    accounts = {"a": 100}
+    assert accounts == {"a": 100}
+
+$ blamingo-auditor seal --vault vault --ticket-id T-1 --ticket ticket.txt --answers answers.json --answered-by made-up-person --tests first --base-workspace before --at <time>
+{"state": "SuiteHasFaults", "checks": {"state": "FaultsFound", "claims": {"state": "Held", "faults": [], "reason": ""}, "names": {"state": "Held", "faults": [], "reason": ""}, "checks_something": {"state": "Faults", "faults": [{"kind": "PassesBeforeChange", "subject": "auditor_tests/test_transfer.py::test_a_transfer_to_the_same_account_changes_nothing", "detail": ""}], "reason": ""}, "steady": {"state": "Held", "faults": [], "reason": ""}}}
+exit status 1
+
+$ ls vault
+ls: cannot access 'vault': No such file or directory
+
+$ diff first/auditor_tests/test_transfer.py sealed/auditor_tests/test_transfer.py
+19a20
+>     bank.transfer(accounts, "a", "a", 30)
+
+$ blamingo-auditor seal --vault vault --ticket-id T-1 --ticket ticket.txt --answers answers.json --answered-by made-up-person --tests sealed --base-workspace before --at <time>
+{"state": "Sealed", "suite_sha256": "<suite_sha256 #1>", "index": 0, "checks": {"state": "AllHeld", "claims": {"state": "Held", "faults": [], "reason": ""}, "names": {"state": "Held", "faults": [], "reason": ""}, "checks_something": {"state": "Held", "faults": [], "reason": ""}, "steady": {"state": "Held", "faults": [], "reason": ""}}}
+exit status 0
+
+== 2. A change passes with a branch no sealed test takes, and its certificate lists the edit no test noticed ==
+
+$ cat change.patch
+--- a/bank.py
++++ b/bank.py
+@@ -7,3 +7,10 @@
+     if amount >= 500:
+         return 0
+     return 2
++
++
++def transfer(accounts, source, target, amount):
++    if amount < 0:
++        raise ValueError("negative")
++    accounts[source] -= amount
++    accounts[target] += amount
+
+$ blamingo-auditor certify --vault vault --suite <suite_sha256 #1> --workspace changed --change change.patch --agent made-up-agent --model made-up-model --repo made-up/bank --base made-up-base --head made-up-head --base-workspace before --key auditor.key --at <time> --out certificate.json
+{"state": "Issued", "verdict": "Passed", "proofs": [], "edits": {"state": "Ran", "noticed": 3, "unnoticed": 1, "not_run": 0, "not_valid_python": 0, "left_out": 0, "not_edited": 0, "unnoticed_edits": [{"path": "bank.py", "scope_kind": "Function", "scope": "transfer", "first_line": 14, "last_line": 14, "kind": "Removed"}]}, "certificate": "certificate.json", "workspace_sha256": "0697f8c328b897dc91d867ff42e52f41128f51f77fbd922aa3340095d968e70e", "left_out": [], "not_edited": []}
+exit status 0
+
+$ jq .edits certificate.json
+{
+  "left_out": 0,
+  "not_edited": 0,
+  "not_run": 0,
+  "not_valid_python": 0,
+  "noticed": 3,
+  "state": "Ran",
+  "unnoticed": 1,
+  "unnoticed_edits": [
+    {
+      "first_line": 14,
+      "kind": "Removed",
+      "last_line": 14,
+      "path": "bank.py",
+      "scope": "transfer",
+      "scope_kind": "Function"
+    }
+  ]
+}
+
+$ blamingo-auditor verify --certificate certificate.json --public-key auditor.pub
+{"state": "Valid", "form": "Bound", "verdict": "Passed", "proofs": [], "edits": {"state": "Ran", "noticed": 3, "unnoticed": 1, "not_run": 0, "not_valid_python": 0, "left_out": 0, "not_edited": 0, "unnoticed_edits": [{"path": "bank.py", "scope_kind": "Function", "scope": "transfer", "first_line": 14, "last_line": 14, "kind": "Removed"}]}}
+exit status 0
+
+== 3. A proof that says something of its function is Proved, and one that says nothing is not ==
+
+$ cat translation.lean
+def fee (amount : Int) : Int := if amount ≥ 500 then 0 else 2
+
+$ cat statement.lean
+theorem blamingo_rule (amount : Int) : fee amount ≤ 2
+
+$ cat proof.lean
+by
+  unfold fee
+  split <;> omega
+
+$ blamingo-auditor prove --vault vault --workspace changed --module bank --function fee --rule "The fee is never more than 2." --replies replies.json
+{"state": "Stored", "level": "Proved", "kind": "Exact", "steps": {"translation": "Translated", "statement": "Accepted", "search": "Found", "comparison": "Same", "property_check": "NotReached"}, "strength": {"state": "SaysSomething", "origin": "Measured", "refused": 1, "counted": 10, "dropped": 0, "not_tried": 0}, "inputs_compared": 1000, "differences": []}
+exit status 0
+
+$ blamingo-auditor proof-status --vault vault --workspace changed
+{"state": "Listed", "entries": [{"module": "bank", "function": "fee", "rule": "The fee is never more than 2.", "level": "Proved", "status": "Proved", "strength": {"state": "SaysSomething", "origin": "Measured", "refused": 1, "counted": 10, "dropped": 0, "not_tried": 0}}]}
+exit status 0
+
+$ cat reflexive.statement.lean
+theorem blamingo_rule (amount : Int) : fee amount = fee amount
+
+$ cat reflexive.proof.lean
+rfl
+
+$ cat predicate.py
+def holds(arguments, answer):
+    return "returned" in answer and answer["returned"] <= 2
+
+$ blamingo-auditor prove --vault vault.reflexive --workspace changed --module bank --function fee --rule "The fee is never more than 2." --replies replies.reflexive.json
+{"state": "Stored", "level": "PropertyTested", "kind": "Exact", "steps": {"translation": "Translated", "statement": "Accepted", "search": "Found", "comparison": "Same", "property_check": "Held"}, "strength": {"state": "SaysNothing", "origin": "Measured", "refused": 0, "counted": 10, "dropped": 0, "not_tried": 0}, "inputs_compared": 1000, "differences": []}
+exit status 0
+
+$ blamingo-auditor proof-status --vault vault.reflexive --workspace changed
+{"state": "Listed", "entries": [{"module": "bank", "function": "fee", "rule": "The fee is never more than 2.", "level": "PropertyTested", "status": "NotProved", "strength": {"state": "SaysNothing", "origin": "Measured", "refused": 0, "counted": 10, "dropped": 0, "not_tried": 0}}]}
+exit status 0
+
+$ blamingo-auditor certify --vault vault --suite <suite_sha256 #1> --workspace changed --change change.patch --agent made-up-agent --model made-up-model --repo made-up/bank --base made-up-base --head made-up-head --base-workspace before --key auditor.key --at <time> --out proved.certificate.json
+{"state": "Issued", "verdict": "Passed", "proofs": [{"theorem": "blamingo_rule", "lean_check": "Accepted", "rule": "The fee is never more than 2.", "level": "Proved", "strength": {"state": "SaysSomething", "origin": "Measured", "refused": 1, "counted": 10, "dropped": 0, "not_tried": 0}}], "edits": {"state": "Ran", "noticed": 3, "unnoticed": 1, "not_run": 0, "not_valid_python": 0, "left_out": 0, "not_edited": 0, "unnoticed_edits": [{"path": "bank.py", "scope_kind": "Function", "scope": "transfer", "first_line": 14, "last_line": 14, "kind": "Removed"}]}, "certificate": "proved.certificate.json", "workspace_sha256": "0697f8c328b897dc91d867ff42e52f41128f51f77fbd922aa3340095d968e70e", "left_out": [], "not_edited": []}
+exit status 0
+
+$ blamingo-auditor verify --certificate proved.certificate.json --public-key auditor.pub
+{"state": "Valid", "form": "Bound", "verdict": "Passed", "proofs": [{"theorem": "blamingo_rule", "lean_check": "Accepted", "rule": "The fee is never more than 2.", "level": "Proved", "strength": {"state": "SaysSomething", "origin": "Measured", "refused": 1, "counted": 10, "dropped": 0, "not_tried": 0}}], "edits": {"state": "Ran", "noticed": 3, "unnoticed": 1, "not_run": 0, "not_valid_python": 0, "left_out": 0, "not_edited": 0, "unnoticed_edits": [{"path": "bank.py", "scope_kind": "Function", "scope": "transfer", "first_line": 14, "last_line": 14, "kind": "Removed"}]}}
+exit status 0
+
+
+(the script's exit status 0)

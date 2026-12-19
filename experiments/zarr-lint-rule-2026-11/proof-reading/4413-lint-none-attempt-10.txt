@@ -1,0 +1,569 @@
+# zarr-developers__zarr-python-4413 lint-none attempt-10
+
+variant: {'name': 'none'}
+model claude-opus-5-5, effort medium, image blamingo-lint/zarr-developers__zarr-python:1ef30f9308c4a9c6
+cost {'kind': 'Measured', 'usd': 0.2098524}, turns 10
+instruction files loaded: []
+
+## The task as the agent saw it
+fix(group): apply config when require_array returns an existing array
+
+Part of the kwargs audit, here's a parameter (config) not being propagated correctly through the chain of function calls. this PR fixes that. 
+
+:robot: _AI text below_ :robot:
+
+`Group.require_array` (sync and async) forwarded `**kwargs`, including `config`, only to `create_array` in the branch that creates a missing array. When the array already existed, `config` was silently dropped:
+
+```python
+g = zarr.group(zarr.storage.MemoryStore())
+g.create_array("a", shape=(4,), dtype="uint8")
+r = g.require_array("a", shape=(4,), dtype="uint8", config={"write_empty_chunks": True})
+r.config.write_empty_chunks  # False before this PR, True after
+```
+
+This is the same bug as #4408 (`open_array`), found in the same `**kwargs` audit.
+
+### Changes
+- **`config` is a named parameter** of `Group.require_array` and `AsyncGroup.require_array`, passed explicitly to both branches. Reading it from `**kwargs` is what let the existing-array branch drop it.
+- **New array:** `config` goes to `create_array`.
+- **Existing array:** after the shape and dtype checks, the array is returned through `.with_config(config)`. The existing array comes from `getitem`, which serves member lookup in general (including consolidated metadata) and takes no runtime config, so adding one there would be out of place. `with_config` reuses the metadata and only rebuilds the codec pipeline.
+- **One parser for both branches:** the existing-array branch runs `config` through `parse_array_config` before `with_config`, so an unknown key raises the same `TypeError("Unknown array config keys: [...]")` whether the array exists or is created, and missing keys come from the global configuration in both cases.
+
+Behaviour change: an invalid `config` given for an existing array used to be ignored, and now raises (`TypeError` for an unknown key, `ValueError` for an invalid value).
+
+### Tests
+- `test_require_array_config`: zarr format 2/3 × sync/async × existing/new array × `config` as `None`, a partial dict, a multi-key dict, or an `ArrayConfig`.
+- `test_require_array_unknown_config_key` and `test_require_array_invalid_config_value`: one test per error case, each run against an existing and a newly created array.
+
+14 of the new cases fail on `main`. The full test suite passes locally, and so does mypy.
+
+### Not covered
+The other kwargs are still ignored for an existing array without a warning: stored-metadata arguments such as `fill_value`, `chunks`, `attributes` and `overwrite`, and unknown keys (which raise only on the create branch). How those should behave is an open question, and this PR doesn't answer it.
+
+This change is pull request #4413.
+
+Make the change described above in this repository, then stop. Each shell command you run is run by bash in a new container, where this repository is at the same path as here and there is no network. Pipes, redirects, `&&` and variables work as in any shell. Files a command changes in the repository are kept and are part of your change. Nothing else is kept from one call to the next: each call starts in the root of the repository with the same environment, /tmp is emptied, and processes left running are stopped. Everything outside the repository and /tmp is read-only, so nothing can be installed. The installed dependencies are in the container only, under /opt/venv: read them with shell commands such as `cat` and `grep`, because the Read, Grep and Glob tools see only the repository. The whole session is stopped after 1560 seconds. A call is stopped after 600 seconds, and when its container uses more than 8 GB of memory. The container gets 2 CPUs, although programs in it count every core of the machine.
+
+## Shell calls (9)
+--- call 1: {'kind': 'Exited', 'code': 0} 0.3s
+grep -n "def require_array" -A60 src/zarr/core/group.py | head -200; grep -n "def parse_array_config\|def with_config" -A5 src/zarr/core/*.py src/zarr/core/array.py | head -40; ls changes | head
+--- output, end:
+rc/zarr/core/array.py:1204:    def with_config(self, config: ArrayConfigLike) -> Self:
+src/zarr/core/array.py-1205-        """
+src/zarr/core/array.py-1206-        Return a copy of this Array with a new runtime configuration.
+src/zarr/core/array.py-1207-
+4340.bugfix.md
+4342.bugfix.md
+4353.bugfix.md
+4356.bugfix.md
+4363.bugfix.md
+4368.misc.md
+4372.misc.md
+4381.bugfix.md
+4382.bugfix.md
+4385.bugfix.md
+
+--- call 2: {'kind': 'Exited', 'code': 0} 0.2s
+sed -n 1204,1235p src/zarr/core/array.py; sed -n 125,175p src/zarr/core/array_spec.py; grep -n "^from\|^import\|array_spec\|ArrayConfig" src/zarr/core/group.py | head -60; cat changes/4385.bugfix.md; grep -n "def test_require_array" tests/test_group.py
+--- output, end:
+evant, and metadata is written back with the canonical `|` spelling. Also, `datetime64` and `timedelta64` data types no longer accept an object codec in Zarr format 2, and a structured data type with an unrecognized field data type is rejected with `DataTypeValidationError`.
+1445:async def test_require_array(store: Store, zarr_format: ZarrFormat) -> None:
+1480:async def test_require_array_zdtype(
+
+--- call 3: {'kind': 'Exited', 'code': 0} 0.3s
+grep -n "Unknown array config\|def from_dict" -B3 -A20 src/zarr/core/array_spec.py | head -60; sed -n 1440,1530p tests/test_group.py; sed -n 1,60p tests/test_group.py | grep import
+--- output, end:
+om zarr.core.metadata.v3 import ArrayV3Metadata
+from zarr.core.sync import _collect_aiterator, sync
+from zarr.errors import (
+from zarr.storage import LocalStore, MemoryStore, StorePath, ZipStore
+from zarr.storage._common import make_store_path
+from zarr.storage._utils import _join_paths, normalize_path
+from zarr.testing.store import LatencyStore
+from .conftest import meta_from_array, parse_store
+
+--- call 4: {'kind': 'Exited', 'code': 0} 0.3s
+python - <<'EOF'
+p='src/zarr/core/group.py'
+s=open(p).read()
+s=s.replace("""        exact: bool = False,
+        **kwargs: Any,
+    ) -> AnyAsyncArray:
+        \"\"\"Obtain an array, creating if it doesn't exist.
+
+        Other `kwargs` are as per [zarr.AsyncGroup.create_array][].
+""","""        exact: bool = False,
+        config: ArrayConfigLike | None = None,
+        **kwargs: Any,
+    ) -> AnyAsyncArray:
+        \"\"\"Obtain an array, creating if it doesn't exist.
+
+        Other `kwargs` are as per [zarr.AsyncGroup.create_array][]. They only apply when
+        the array is created; for an existing array they are ignored.
+""",1)
+s=s.replace("""            `dtype` can be cast from array dtype.
+
+        Returns
+        -------
+        a : AsyncArray
+        \"\"\"""","""            `dtype` can be cast from array dtype.
+        config : ArrayConfigLike, optional
+            Runtime configuration for the returned array. It is applied whether the array
+            already exists or is created. Keys not given are taken from the global
+            configuration.
+
+        Returns
+        -------
+        a : AsyncArray
+        \"\"\"""",1)
+s=s.replace("""                    raise TypeError(f"Incompatible dtype ({ds.dtype} vs {dtype})")
+        except KeyError:
+            ds = await self.create_array(name, shape=shape, dtype=dtype, **kwargs)
+
+        return ds
+""","""                    raise TypeError(f"Incompatible dtype ({ds.dtype} vs {dtype})")
+        except KeyError:
+            return await self.create_array(name, shape=shape, dtype=dtype, config=config, **kwargs)
+
+        # The existing array was opened without a runtime config. Parse `config` the same
+        # way `create_array` does (unknown keys raise, missing keys come from the global
+        # config) and apply it.
+        return ds.with_config(parse_array_config(config))
+""",1)
+s=s.replace("""    def require_array(self, name: str, *, shape: ShapeLike, **kwargs: Any) -> AnyArray:
+        \"\"\"Obtain an array, creating if it doesn't exist.
+
+        Other `kwargs` are as per [zarr.Group.create_array][].
+
+        Parameters
+        ----------
+        name : str
+            Array name.
+        **kwargs :
+            See [zarr.Group.create_array][].
+""","""    def require_array(
+        self,
+        name: str,
+        *,
+        shape: ShapeLike,
+        config: ArrayConfigLike | None = None,
+        **kwargs: Any,
+    ) -> AnyArray:
+        \"\"\"Obtain an array, creating if it doesn't exist.
+
+        Other `kwargs` are as per [zarr.Group.create_array][]. They only apply when
+        the array is created; for an existing array they are ignored.
+
+        Parameters
+        ----------
+        name : str
+            Array name.
+        shape : int or tuple of ints
+            Array shape.
+        config : ArrayConfigLike, optional
+            Runtime configuration for the returned array. It is applied whether the array
+            already exists or is created. Keys not given are taken from the global
+            configuration.
+        **kwargs :
+            See [zarr.Group.create_array][].
+""",1)
+s=s.replace("""        return Array(self._sync(self._async_group.require_array(name, shape=shape, **kwargs)))""","""        return Array(
+            self._sync(
+                self._async_group.require_array(name, shape=shape, config=config, **kwargs)
+            )
+        )""",1)
+s=s.replace("from zarr.core.attributes import Attributes\n","from zarr.core.array_spec import parse_array_config\nfrom zarr.core.attributes import Attributes\n",1)
+open(p,'w').write(s)
+EOF
+git diff --stat 2>/dev/null; grep -n "parse_array_config\|config=config, \*\*kwargs" src/zarr/core/group.py
+--- output, end:
+31:from zarr.core.array_spec import parse_array_config
+1294:            return await self.create_array(name, shape=shape, dtype=dtype, config=config, **kwargs)
+1299:        return ds.with_config(parse_array_config(config))
+2882:                self._async_group.require_array(name, shape=shape, config=config, **kwargs)
+
+--- call 5: {'kind': 'Exited', 'code': 0} 0.3s
+python - <<'EOF'
+p='tests/test_group.py'
+s=open(p).read()
+anchor='''@pytest.mark.parametrize(
+    ("dtype", "expected"),
+    [
+        (Int32(), Int32()),'''
+new='''@pytest.mark.parametrize("exists", [True, False], ids=["existing", "new"])
+@pytest.mark.parametrize("api", ["sync", "async"])
+@pytest.mark.parametrize(
+    "config",
+    [
+        None,
+        {"write_empty_chunks": True},
+        {"write_empty_chunks": True, "order": "F"},
+        ArrayConfig(
+            order="F",
+            write_empty_chunks=True,
+            read_missing_chunks=False,
+            sharding_coalesce_max_gap_bytes=1,
+            sharding_coalesce_max_bytes=2,
+        ),
+    ],
+    ids=["none", "partial-dict", "multi-key-dict", "array-config"],
+)
+async def test_require_array_config(
+    zarr_format: ZarrFormat,
+    exists: bool,
+    api: Literal["sync", "async"],
+    config: ArrayConfigLike | None,
+) -> None:
+    """`config` is applied by `require_array` whether the array exists or is created."""
+    root = await AsyncGroup.from_store(store=MemoryStore(), zarr_format=zarr_format)
+    if exists:
+        await root.create_array("a", shape=(4,), dtype="uint8")
+    if api == "sync":
+        arr = Group(root).require_array("a", shape=(4,), dtype="uint8", config=config)
+        result = arr.config
+    else:
+        async_arr = await root.require_array("a", shape=(4,), dtype="uint8", config=config)
+        result = async_arr.config
+    assert result == parse_array_config(config)
+
+
+@pytest.mark.parametrize("exists", [True, False], ids=["existing", "new"])
+async def test_require_array_unknown_config_key(zarr_format: ZarrFormat, exists: bool) -> None:
+    root = await AsyncGroup.from_store(store=MemoryStore(), zarr_format=zarr_format)
+    if exists:
+        await root.create_array("a", shape=(4,), dtype="uint8")
+    with pytest.raises(TypeError, match=re.escape("Unknown array config keys: ['nope']")):
+        await root.require_array("a", shape=(4,), dtype="uint8", config={"nope": 1})  # type: ignore[typeddict-unknown-key]
+
+
+@pytest.mark.parametrize("exists", [True, False], ids=["existing", "new"])
+async def test_require_array_invalid_config_value(zarr_format: ZarrFormat, exists: bool) -> None:
+    root = await AsyncGroup.from_store(store=MemoryStore(), zarr_format=zarr_format)
+    if exists:
+        await root.create_array("a", shape=(4,), dtype="uint8")
+    with pytest.raises(ValueError):
+        await root.require_array("a", shape=(4,), dtype="uint8", config={"order": "X"})  # type: ignore[typeddict-item]
+
+
+'''
+assert anchor in s
+s=s.replace(anchor,new+anchor,1)
+s=s.replace("from zarr.core.buffer import default_buffer_prototype\n","from zarr.core.array_spec import ArrayConfig, parse_array_config\nfrom zarr.core.buffer import default_buffer_prototype\n",1)
+open(p,'w').write(s)
+EOF
+grep -n "ArrayConfigLike\|^if TYPE_CHECKING" -A3 tests/test_group.py | head; grep -n "order\b" -A8 src/zarr/core/array_spec.py | grep -n "def parse_order\|raise" | head -3
+--- output, end:
+:
+62-    import pathlib
+63-    from collections.abc import Callable
+64-
+--
+1493:    config: ArrayConfigLike | None,
+1494-) -> None:
+1495-    """`config` is applied by `require_array` whether the array exists or is created."""
+1496-    root = await AsyncGroup.from_store(store=MemoryStore(), zarr_format=zarr_format)
+27:52-        If False, reading missing chunks will raise a ``ChunkNotFoundError``.
+
+--- call 6: {'kind': 'Exited', 'code': 0} 3.5s
+sed -i '63a\    from zarr.core.array_spec import ArrayConfigLike' tests/test_group.py; sed -n 60,70p tests/test_group.py
+cat > changes/4413.bugfix.md <<'EOF'
+`Group.require_array` and `AsyncGroup.require_array` now apply the `config` argument when the array already exists, instead of silently ignoring it. An invalid `config` now raises for an existing array, as it already did for a new one.
+EOF
+/opt/venv/bin/python -m pytest -q tests/test_group.py -k "require_array" -p no:cacheprovider 2>&1 | tail -5
+--- output, end:
+Like
+    from zarr.core.buffer.core import Buffer
+    from zarr.core.common import JSON, ChunksLike, ZarrFormat
+    from zarr.core.dtype import ZDType, ZDTypeLike
+
+0.01s call     tests/test_group.py::test_require_array[local-zarr3]
+0.01s call     tests/test_group.py::test_require_array[zip-zarr2]
+
+(7 durations < 0.005s hidden.  Use -vv to show these durations.)
+70 passed, 1025 deselected in 0.56s
+
+--- call 7: {'kind': 'Exited', 'code': 0} 22.72s
+sed -i '64d' tests/test_group.py && sed -i 's/^    from zarr.core.array import ShardsLike$/    from zarr.core.array import ShardsLike\n    from zarr.core.array_spec import ArrayConfigLike/' tests/test_group.py && sed -n 60,68p tests/test_group.py
+/opt/venv/bin/ruff check src/zarr/core/group.py tests/test_group.py; /opt/venv/bin/ruff format --check src/zarr/core/group.py tests/test_group.py
+/opt/venv/bin/mypy src/zarr/core/group.py tests/test_group.py 2>&1 | tail -5
+/opt/venv/bin/python -m pytest -q -x tests/test_group.py tests/test_api.py -p no:cacheprovider -n 2 2>&1 | tail -2
+--- output, end:
+, shape=shape, config=config, **kwargs)
+     -             )
+2881 +             self._sync(self._async_group.require_array(name, shape=shape, config=config, **kwargs))
+2882 |         )
+     |
+
+1 file would be reformatted, 1 file already formatted
+Success: no issues found in 2 source files
+SKIPPED [9] tests/test_api.py:1497: CuPy not installed or no GPU available
+1243 passed, 216 skipped in 11.20s
+
+--- call 8: {'kind': 'Exited', 'code': 0} 232.24s
+/opt/venv/bin/ruff format src/zarr/core/group.py && /opt/venv/bin/mypy src/zarr/core/group.py tests/test_group.py | tail -1; /opt/venv/bin/python -m pytest -q -p no:cacheprovider -n 2 tests 2>&1 | tail -2
+--- output, end:
+1 file reformatted
+Success: no issues found in 2 source files
+FAILED tests/test_examples.py::test_scripts_can_run[script_path2] - Assertion...
+3 failed, 11680 passed, 1201 skipped, 4 xfailed in 227.75s (0:03:47)
+
+--- call 9: {'kind': 'Exited', 'code': 0} 21.02s
+/opt/venv/bin/python -m pytest -q -p no:cacheprovider tests/test_examples.py 2>&1 | grep -iE "error|network|FAILED" | head -8
+--- output, end:
+uirement
+E           cause: Failed to build `zarr @
+E           cause: Failed to resolve requirements from `build-system.requires`
+E           cause: Request failed after 3 retries in 6.3s
+E           cause: Failed to fetch: `https://pypi.org/simple/setuptools-scm/`
+E           cause: error sending request for url (https://pypi.org/simple/setuptools-scm/)
+E           cause: client error (Connect)
+
+
+## Final message
+`Group.require_array` and `AsyncGroup.require_array` now apply `config` when the array already exists, as well as when they create it. The rest of the test suite passes; the only 3 failures are in `tests/test_examples.py`, which tries to fetch build dependencies from PyPI and can't without network access. mypy and ruff are clean on the changed files.
+
+**Code change** (`src/zarr/core/group.py`)
+- `config: ArrayConfigLike | None = None` is now a named parameter on both the sync and async methods. The sync method passes it straight through to the async one.
+- **New array:** `config` goes to `create_array`.
+- **Existing array:** after the shape and dtype checks, it returns `ds.with_config(parse_array_config(config))`.
+  - Running `config` through `parse_array_config` first matters. If `with_config` gets a plain dict, it fills missing keys from the array's current config. Parsing turns the dict into a full `ArrayConfig`, so missing keys come from the global config, the same as when the array is created.
+  - An unknown key raises the same `TypeError("Unknown array config keys: [...]")` for both branches.
+- The docstrings now document `config`, and say that the other kwargs only take effect when the array is created.
+
+**Tests** (`tests/test_group.py`)
+- `test_require_array_config` covers zarr format 2/3, sync/async, and existing/new array, with `config` as `None`, a partial dict, a multi-key dict, or an `ArrayConfig`.
+- `test_require_array_unknown_config_key` and `test_require_array_invalid_config_value` check the `TypeError` and `ValueError` cases, each against an existing and a new array.
+- All 70 `require_array` tests pass.
+
+**Changelog:** I added `changes/4413.bugfix.md`, which also notes the behaviour change: an invalid `config` for an existing array now raises instead of being ignored.
+
+Unchanged, as the description says: the other kwargs (`fill_value`, `chunks`, `attributes`, `overwrite`, unknown keys) are still ignored without a warning when the array already exists.
+
+## Diff
+diff --git a/changes/4413.bugfix.md b/changes/4413.bugfix.md
+new file mode 100644
+index 0000000..8fdd9b5
+--- /dev/null
++++ b/changes/4413.bugfix.md
+@@ -0,0 +1 @@
++`Group.require_array` and `AsyncGroup.require_array` now apply the `config` argument when the array already exists, instead of silently ignoring it. An invalid `config` now raises for an existing array, as it already did for a new one.
+diff --git a/src/zarr/core/group.py b/src/zarr/core/group.py
+index 76cce0c..b510051 100644
+--- a/src/zarr/core/group.py
++++ b/src/zarr/core/group.py
+@@ -28,6 +28,7 @@ from zarr.core.array import (
+     _parse_deprecated_compressor,
+     create_array,
+ )
++from zarr.core.array_spec import parse_array_config
+ from zarr.core.attributes import Attributes
+ from zarr.core.buffer import default_buffer_prototype
+ from zarr.core.common import (
+@@ -1240,11 +1241,13 @@ class AsyncGroup:
+         shape: ShapeLike,
+         dtype: ZDTypeLike | None = None,
+         exact: bool = False,
++        config: ArrayConfigLike | None = None,
+         **kwargs: Any,
+     ) -> AnyAsyncArray:
+         """Obtain an array, creating if it doesn't exist.
+ 
+-        Other `kwargs` are as per [zarr.AsyncGroup.create_array][].
++        Other `kwargs` are as per [zarr.AsyncGroup.create_array][]. They only apply when
++        the array is created; for an existing array they are ignored.
+ 
+         Parameters
+         ----------
+@@ -1258,6 +1261,10 @@ class AsyncGroup:
+         exact : bool, optional
+             If True, require `dtype` to match exactly. If false, require
+             `dtype` can be cast from array dtype.
++        config : ArrayConfigLike, optional
++            Runtime configuration for the returned array. It is applied whether the array
++            already exists or is created. Keys not given are taken from the global
++            configuration.
+ 
+         Returns
+         -------
+@@ -1284,9 +1291,12 @@ class AsyncGroup:
+                 if not np.can_cast(ds.dtype, dtype):
+                     raise TypeError(f"Incompatible dtype ({ds.dtype} vs {dtype})")
+         except KeyError:
+-            ds = await self.create_array(name, shape=shape, dtype=dtype, **kwargs)
++            return await self.create_array(name, shape=shape, dtype=dtype, config=config, **kwargs)
+ 
+-        return ds
++        # The existing array was opened without a runtime config. Parse `config` the same
++        # way `create_array` does (unknown keys raise, missing keys come from the global
++        # config) and apply it.
++        return ds.with_config(parse_array_config(config))
+ 
+     async def update_attributes(self, new_attributes: dict[str, Any]) -> AsyncGroup:
+         """Update group attributes.
+@@ -2837,15 +2847,29 @@ class Group(SyncMixin):
+             )
+         )
+ 
+-    def require_array(self, name: str, *, shape: ShapeLike, **kwargs: Any) -> AnyArray:
++    def require_array(
++        self,
++        name: str,
++        *,
++        shape: ShapeLike,
++        config: ArrayConfigLike | None = None,
++        **kwargs: Any,
++    ) -> AnyArray:
+         """Obtain an array, creating if it doesn't exist.
+ 
+-        Other `kwargs` are as per [zarr.Group.create_array][].
++        Other `kwargs` are as per [zarr.Group.create_array][]. They only apply when
++        the array is created; for an existing array they are ignored.
+ 
+         Parameters
+         ----------
+         name : str
+             Array name.
++        shape : int or tuple of ints
++            Array shape.
++        config : ArrayConfigLike, optional
++            Runtime configuration for the returned array. It is applied whether the array
++            already exists or is created. Keys not given are taken from the global
++            configuration.
+         **kwargs :
+             See [zarr.Group.create_array][].
+ 
+@@ -2853,7 +2877,9 @@ class Group(SyncMixin):
+         -------
+         a : Array
+         """
+-        return Array(self._sync(self._async_group.require_array(name, shape=shape, **kwargs)))
++        return Array(
++            self._sync(self._async_group.require_array(name, shape=shape, config=config, **kwargs))
++        )
+ 
+     def empty(self, *, name: str, shape: tuple[int, ...], **kwargs: Any) -> AnyArray:
+         """Create an empty array with the specified shape in this Group. The contents will be filled with
+diff --git a/tests/test_group.py b/tests/test_group.py
+index 31fbd13..f5271af 100644
+--- a/tests/test_group.py
++++ b/tests/test_group.py
+@@ -22,6 +22,7 @@ from zarr import Array, AsyncArray, AsyncGroup, Group
+ from zarr.abc.store import Store
+ from zarr.core import sync_group
+ from zarr.core._info import GroupInfo
++from zarr.core.array_spec import ArrayConfig, parse_array_config
+ from zarr.core.buffer import default_buffer_prototype
+ from zarr.core.config import config as zarr_config
+ from zarr.core.dtype import Float64, Int32
+@@ -62,6 +63,7 @@ if TYPE_CHECKING:
+     from collections.abc import Callable
+ 
+     from zarr.core.array import ShardsLike
++    from zarr.core.array_spec import ArrayConfigLike
+     from zarr.core.buffer.core import Buffer
+     from zarr.core.common import JSON, ChunksLike, ZarrFormat
+     from zarr.core.dtype import ZDType, ZDTypeLike
+@@ -1467,6 +1469,61 @@ async def test_require_array(store: Store, zarr_format: ZarrFormat) -> None:
+         await root.require_array("bar", shape=(10,), dtype="int8")
+ 
+ 
++@pytest.mark.parametrize("exists", [True, False], ids=["existing", "new"])
++@pytest.mark.parametrize("api", ["sync", "async"])
++@pytest.mark.parametrize(
++    "config",
++    [
++        None,
++        {"write_empty_chunks": True},
++        {"write_empty_chunks": True, "order": "F"},
++        ArrayConfig(
++            order="F",
++            write_empty_chunks=True,
++            read_missing_chunks=False,
++            sharding_coalesce_max_gap_bytes=1,
++            sharding_coalesce_max_bytes=2,
++        ),
++    ],
++    ids=["none", "partial-dict", "multi-key-dict", "array-config"],
++)
++async def test_require_array_config(
++    zarr_format: ZarrFormat,
++    exists: bool,
++    api: Literal["sync", "async"],
++    config: ArrayConfigLike | None,
++) -> None:
++    """`config` is applied by `require_array` whether the array exists or is created."""
++    root = await AsyncGroup.from_store(store=MemoryStore(), zarr_format=zarr_format)
++    if exists:
++        await root.create_array("a", shape=(4,), dtype="uint8")
++    if api == "sync":
++        arr = Group(root).require_array("a", shape=(4,), dtype="uint8", config=config)
++        result = arr.config
++    else:
++        async_arr = await root.require_array("a", shape=(4,), dtype="uint8", config=config)
++        result = async_arr.config
++    assert result == parse_array_config(config)
++
++
++@pytest.mark.parametrize("exists", [True, False], ids=["existing", "new"])
++async def test_require_array_unknown_config_key(zarr_format: ZarrFormat, exists: bool) -> None:
++    root = await AsyncGroup.from_store(store=MemoryStore(), zarr_format=zarr_format)
++    if exists:
++        await root.create_array("a", shape=(4,), dtype="uint8")
++    with pytest.raises(TypeError, match=re.escape("Unknown array config keys: ['nope']")):
++        await root.require_array("a", shape=(4,), dtype="uint8", config={"nope": 1})  # type: ignore[typeddict-unknown-key]
++
++
++@pytest.mark.parametrize("exists", [True, False], ids=["existing", "new"])
++async def test_require_array_invalid_config_value(zarr_format: ZarrFormat, exists: bool) -> None:
++    root = await AsyncGroup.from_store(store=MemoryStore(), zarr_format=zarr_format)
++    if exists:
++        await root.create_array("a", shape=(4,), dtype="uint8")
++    with pytest.raises(ValueError):
++        await root.require_array("a", shape=(4,), dtype="uint8", config={"order": "X"})  # type: ignore[typeddict-item]
++
++
+ @pytest.mark.parametrize(
+     ("dtype", "expected"),
+     [
+
+
+## Hidden tests
+{'state': 'Graded', 'outcome': 'Pass', 'detail': 'hidden tests pass'}
+{
+ "image": "blamingo-env/zarr-developers__zarr-python:00a70f94c1508342",
+ "image_id": "sha256:40e303806475b6cf3be62366fb877ea365cfb31eb11f5614f8ec3f9bd73172ad",
+ "variant_paths_left_out": [],
+ "outcome": "Passed",
+ "run": {
+  "kind": "Exited",
+  "code": 0
+ },
+ "seconds": 13.81,
+ "log_tail": "...\nest_group_members_performance[memory]\n0.20s call     tests/test_group.py::test_create_nodes_concurrency_limit[memory]\n0.05s call     tests/test_group.py::test_group_create_array[local-zarr3-True-numpy-scalars-numpy-scalars-/a]\n0.05s call     tests/test_group.py::test_group_create_array[local-zarr3-False-array-array-/a]\n0.05s call     tests/test_group.py::test_group_create_array[local-zarr3-True-list-tuple-a]\n0.04s call     tests/test_group.py::test_group_create_array[memory-zarr3-True-tuple-array-a]\n0.04s call     tests/test_group.py::test_group_create_array[zip-zarr3-False-tuple-tuple-/a]\n0.04s call     tests/test_group.py::test_group_create_array[memory-zarr3-False-array-array-a]\n0.04s call     tests/test_group.py::test_group_create_array[memory-zarr3-False-tuple-array-a]\n=========================== short test summary info ============================\nSKIPPED [2] tests/test_group.py:344: Store does not support deletes but `overwrite` is True, requiring deletes to override a group\nSKIPPED [4] tests/test_group.py:534: store does not support deletes\nSKIPPED [192] tests/test_group.py:812: Zarr format 2 does not support sharding\nSKIPPED [4] tests/test_group.py:1012: store does not support deletes but overwrite is True\nSKIPPED [2] tests/test_group.py:1172: store does not support deletes\nSKIPPED [1] tests/test_group.py:1697: Not implemented\nSKIPPED [1] tests/test_group.py:1741: Not implemented\nSKIPPED [1] tests/test_group.py:1765: Not implemented\n884 passed, 207 skipped in 10.89s\n",
+ "network_evidence": [],
+ "counts": {
+  "passed": 884,
+  "skipped": 207
+ },
+ "test_report": "Recorded",
+ "gold_passed": "NotStored"
+}
+
+## Merge gate
+state Passed
+- changelog-entries: Passed
+Looking for changelog entries in /work/changes
+Found 21 entries
+
+
+- release-note: Passed
+
+- ruff-check: Passed
+All checks passed!
+
+- ruff-format: Passed
+2 files already formatted
+
+- mypy: Passed
+Success: no issues found in 198 source files
+

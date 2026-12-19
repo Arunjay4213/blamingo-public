@@ -1,0 +1,20 @@
+KA1: planted spread, 6 areas of 40 counted tasks (SYNTHETIC)
+  PASS  counted tasks and passes per area equal the generated ones: recovered {'SYNTHETIC/planted:SYNTHETIC/area_a': (11, 40), 'SYNTHETIC/planted:SYNTHETIC/area_b': (16, 40), 'SYNTHETIC/planted:SYNTHETIC/area_c': (25, 40), 'SYNTHETIC/planted:SYNTHETIC/area_d': (30, 40), 'SYNTHETIC/planted:SYNTHETIC/area_e': (30, 40), 'SYNTHETIC/planted:SYNTHETIC/area_f': (40, 40)}, generated {'SYNTHETIC/planted:SYNTHETIC/area_a': (11, 40), 'SYNTHETIC/planted:SYNTHETIC/area_b': (16, 40), 'SYNTHETIC/planted:SYNTHETIC/area_c': (25, 40), 'SYNTHETIC/planted:SYNTHETIC/area_d': (30, 40), 'SYNTHETIC/planted:SYNTHETIC/area_e': (30, 40), 'SYNTHETIC/planted:SYNTHETIC/area_f': (40, 40)}
+  PASS  SYNTHETIC/planted:SYNTHETIC/area_a rate within 3 standard errors of planted 0.2: 11/40 = 0.275, 3 SE = 0.190
+  PASS  SYNTHETIC/planted:SYNTHETIC/area_b rate within 3 standard errors of planted 0.4: 16/40 = 0.400, 3 SE = 0.232
+  PASS  SYNTHETIC/planted:SYNTHETIC/area_c rate within 3 standard errors of planted 0.6: 25/40 = 0.625, 3 SE = 0.232
+  PASS  SYNTHETIC/planted:SYNTHETIC/area_d rate within 3 standard errors of planted 0.75: 30/40 = 0.750, 3 SE = 0.205
+  PASS  SYNTHETIC/planted:SYNTHETIC/area_e rate within 3 standard errors of planted 0.85: 30/40 = 0.750, 3 SE = 0.169
+  PASS  SYNTHETIC/planted:SYNTHETIC/area_f rate within 3 standard errors of planted 0.97: 40/40 = 1.000, 3 SE = 0.081
+  PASS  median split-half Spearman at least 0.8: median 0.899 over 2000 splits
+  PASS  SYNTHETIC/planted:SYNTHETIC/area_a label agreement within 0.03 of exact hypergeometric: empirical 1.000, exact 1.000
+  PASS  SYNTHETIC/planted:SYNTHETIC/area_b label agreement within 0.03 of exact hypergeometric: empirical 1.000, exact 1.000
+  PASS  SYNTHETIC/planted:SYNTHETIC/area_c label agreement within 0.03 of exact hypergeometric: empirical 0.498, exact 0.486
+  PASS  SYNTHETIC/planted:SYNTHETIC/area_d label agreement within 0.03 of exact hypergeometric: empirical 0.728, exact 0.727
+  PASS  SYNTHETIC/planted:SYNTHETIC/area_e label agreement within 0.03 of exact hypergeometric: empirical 0.710, exact 0.727
+  PASS  SYNTHETIC/planted:SYNTHETIC/area_f label agreement within 0.03 of exact hypergeometric: empirical 1.000, exact 1.000
+KA2: null, 6 areas of 40 tasks all planted at 0.80, 20 data sets (SYNTHETIC)
+  PASS  mean of median Spearman between -0.15 and 0.15: mean 0.088; medians [0.05, 0.25, 0.16, -0.09, -0.02, -0.05, 0.52, -0.09, -0.19, 0.21, 0.18, -0.21, 0.12, 0.31, 0.38, 0.37, -0.39, 0.03, 0.25, -0.04]
+Bookkeeping: halves disjoint and complete (asserted on every split above)
+  PASS  every split's halves were disjoint and complete: split_once asserts it on each area of each split
+KNOWN-ANSWER CHECK: PASSED

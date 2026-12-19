@@ -1,0 +1,10 @@
+......F..                                                                [100%]
+=================================== FAILURES ===================================
+_______________ test_tox_run_creates_missing_work_dir_owner_only _______________
+tests/util/test_file_view_staging_umask.py:161: in test_tox_run_creates_missing_work_dir_owner_only
+    assert mode_of(work_dir) == 0o700
+E   AssertionError: assert 509 == 448
+E    +  where 509 = mode_of(PosixPath('/tmp/pytest-of-unknown/pytest-0/test_tox_run_creates_missing_w0/p/.tox'))
+=========================== short test summary info ============================
+FAILED tests/util/test_file_view_staging_umask.py::test_tox_run_creates_missing_work_dir_owner_only
+1 failed, 8 passed in 0.43s

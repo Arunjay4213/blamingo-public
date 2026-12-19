@@ -1,0 +1,280 @@
+{
+  "task_id": "tox-dev__tox-4436",
+  "ticket_source": "Issue",
+  "ticket_chars": 1596,
+  "auditable": "Yes",
+  "prepare": {
+    "state": "Done",
+    "detail": "",
+    "outside_documents": [],
+    "alternatives": [],
+    "files": [
+      "src/tox/tox_env/python/pip/req/args.py",
+      "src/tox/tox_env/python/pip/req/file.py",
+      "src/tox/tox_env/python/pip/req_file.py",
+      "src/tox/tox_env/python/pip/pip_install.py"
+    ],
+    "files_not_in_the_repo": []
+  },
+  "notes": {
+    "writer_chars": 106789,
+    "reading_chars": 70160,
+    "files_left_out_for_size": []
+  },
+  "requirements": {
+    "state": "Done",
+    "detail": "",
+    "listed": [
+      {
+        "sentence": "`--use-feature` in deps or a requirements file rejects feature names that pip accepts",
+        "kind": "Requirement",
+        "name": "R1"
+      },
+      {
+        "sentence": "The same happens with the option inline in `deps`, and with `--use-feature=truststore`, which pip 24.0 and 26.3 both accept.",
+        "kind": "Requirement",
+        "name": "R2"
+      },
+      {
+        "sentence": "The valid names depend on the pip version installed in the environment, and pip already rejects unknown names with a clear error, so tox doesn't need to check them.",
+        "kind": "Requirement",
+        "name": "R3"
+      }
+    ]
+  },
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": 9
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": 9
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": 10
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": "",
+    "points": 10
+  },
+  "assumptions_given_no_test": [
+    {
+      "topic": "--use-feature with no value",
+      "choice": "Keep the current argument error that the option expects one argument"
+    },
+    {
+      "topic": "2020-resolver and other retired names",
+      "choice": "tox accepts them and passes them to pip, which decides whether they are still valid for the installed pip version"
+    },
+    {
+      "topic": "Changing the feature list in an existing environment",
+      "choice": "Adding or removing any feature name, including newly allowed ones, recreates the environment as other install flag changes already do"
+    },
+    {
+      "topic": "Empty value such as --use-feature=",
+      "choice": "Do not check it in tox; pass it on and let pip reject it"
+    },
+    {
+      "topic": "Names pip does not know",
+      "choice": "tox passes them through unchanged, and pip's own error at install time fails the environment; tox adds no warning or error of its own"
+    },
+    {
+      "topic": "Related option --use-deprecated",
+      "choice": "Out of scope. It stays an unrecognized argument, as it is today."
+    },
+    {
+      "topic": "Repeated or multiple features",
+      "choice": "Keep the current behaviour: drop exact duplicates, sort the names, and give pip one --use-feature flag per name"
+    },
+    {
+      "topic": "Shown configuration",
+      "choice": "Rendered deps lines show the feature names exactly as given, merged with the other global options as today"
+    },
+    {
+      "topic": "Spelling of feature names",
+      "choice": "Pass each name exactly as written, with no change to case or separators and no splitting on commas"
+    },
+    {
+      "topic": "Which feature names tox accepts",
+      "choice": "Accept any value for --use-feature, in deps and in requirements files, with no list of allowed names in tox"
+    }
+  ],
+  "stand_in": {
+    "state": "NotTried",
+    "detail": "nothing to ask"
+  },
+  "questions": [],
+  "tests": {
+    "answers": 3,
+    "attempts": [
+      {
+        "attempt": "first",
+        "state": "Done",
+        "detail": "",
+        "checks": {
+          "claims": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "checks_something": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "steady": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names_from_the_top_of_the_workspace": {
+            "state": "Faults",
+            "reason": "",
+            "faults": [
+              {
+                "kind": "UnknownModule",
+                "subject": "tests/tox_env/python/pip/test_use_feature_names.py",
+                "detail": "tox.tox_env.python.pip.req_file"
+              }
+            ]
+          },
+          "names": {
+            "root": "src",
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "files_without_a_guard": [],
+          "held": true,
+          "tests_that_name_no_sentence": []
+        }
+      }
+    ],
+    "files": {
+      "tests/tox_env/python/pip/test_use_feature_names.py": "from __future__ import annotations\n\nfrom typing import TYPE_CHECKING\n\nimport pytest\n\nfrom tox.tox_env.python.pip.req.args import build_parser\nfrom tox.tox_env.python.pip.req.file import RequirementsFile\nfrom tox.tox_env.python.pip.req_file import PythonDeps\n\nif TYPE_CHECKING:\n    from pathlib import Path\n\n\ndef _req_file(tmp_path: Path, content: str) -> RequirementsFile:\n    path = tmp_path / \"requirements.txt\"\n    path.write_text(content)\n    return RequirementsFile(path, constraint=False)\n\n\ndef test_requirements_file_fast_deps_still_reaches_pip(tmp_path: Path) -> None:\n    \"\"\"A requirements file that enables fast-deps hands that feature on to the pip arguments.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    req_file = _req_file(tmp_path, \"--use-feature=fast-deps\\nsix\\n\")\n    assert req_file.options.features_enabled == [\"fast-deps\"]\n    assert req_file.as_root_args == [\"six\", \"--use-feature\", \"fast-deps\"]\n\n\ndef test_requirements_file_inprocess_build_deps_reaches_pip(tmp_path: Path) -> None:\n    \"\"\"A requirements file that enables inprocess-build-deps hands that feature on to the pip arguments.\n\n    Checks the answer on: R1\n    \"\"\"\n    req_file = _req_file(tmp_path, \"--use-feature=inprocess-build-deps\\nsix\\n\")\n    assert req_file.options.features_enabled == [\"inprocess-build-deps\"]\n    assert req_file.as_root_args == [\"six\", \"--use-feature\", \"inprocess-build-deps\"]\n\n\ndef test_deps_referencing_requirements_file_with_inprocess_build_deps(tmp_path: Path) -> None:\n    \"\"\"Deps that include a requirements file enabling inprocess-build-deps keep that feature and the requirement.\n\n    Checks the answer on: R1\n    \"\"\"\n    (tmp_path / \"requirements.txt\").write_text(\"--use-feature=inprocess-build-deps\\nsix\\n\")\n    deps = PythonDeps(\"-r requirements.txt\", tmp_path)\n    assert deps.options.features_enabled == [\"inprocess-build-deps\"]\n    assert [str(req) for req in deps.requirements] == [\"six\"]\n\n\ndef test_inline_deps_fast_deps_still_reaches_pip(tmp_path: Path) -> None:\n    \"\"\"An inline deps entry that enables fast-deps hands that feature on to the pip arguments.\n\n    Checks the answer on: R2\n    Guards existing behaviour.\n    \"\"\"\n    deps = PythonDeps(\"--use-feature=fast-deps\\nsix\", tmp_path)\n    assert deps.as_root_args == [\"six\", \"--use-feature\", \"fast-deps\"]\n\n\ndef test_inline_deps_truststore_reaches_pip(tmp_path: Path) -> None:\n    \"\"\"An inline deps entry that enables truststore hands that feature on to the pip arguments.\n\n    Checks the answer on: R2\n    \"\"\"\n    deps = PythonDeps(\"--use-feature=truststore\\nsix\", tmp_path)\n    assert deps.options.features_enabled == [\"truststore\"]\n    assert deps.as_root_args == [\"six\", \"--use-feature\", \"truststore\"]\n\n\ndef test_inline_deps_inprocess_build_deps_reaches_pip(tmp_path: Path) -> None:\n    \"\"\"An inline deps entry that enables inprocess-build-deps with a space hands that feature on to pip.\n\n    Checks the answer on: R2\n    \"\"\"\n    deps = PythonDeps(\"--use-feature inprocess-build-deps\\nsix\", tmp_path)\n    assert deps.as_root_args == [\"six\", \"--use-feature\", \"inprocess-build-deps\"]\n\n\ndef test_requirements_file_truststore_reaches_pip(tmp_path: Path) -> None:\n    \"\"\"A requirements file that enables truststore hands that feature on to the pip arguments.\n\n    Checks the answer on: R2\n    \"\"\"\n    req_file = _req_file(tmp_path, \"--use-feature=truststore\\nsix\\n\")\n    assert req_file.as_root_args == [\"six\", \"--use-feature\", \"truststore\"]\n\n\ndef test_parser_still_reads_fast_deps() -> None:\n    \"\"\"The requirement option parser reads fast-deps as an enabled feature.\n\n    Checks the answer on: R3\n    Guards existing behaviour.\n    \"\"\"\n    opts = build_parser().parse_args([\"--use-feature\", \"fast-deps\"])\n    assert opts.features_enabled == [\"fast-deps\"]\n\n\n@pytest.mark.parametrize(\n    \"feature\",\n    [\"venv-isolation\", \"no-binary-enable-wheel-cache\", \"build-constraint\", \"some-future-feature\"],\n)\ndef test_parser_reads_any_feature_name(feature: str) -> None:\n    \"\"\"The requirement option parser reads any feature name without checking it against a fixed list.\n\n    Checks the answer on: R3\n    \"\"\"\n    opts = build_parser().parse_args([\"--use-feature\", feature])\n    assert opts.features_enabled == [feature]\n\n\ndef test_unknown_feature_name_is_left_for_pip(tmp_path: Path) -> None:\n    \"\"\"A feature name tox does not know is passed on to pip unchanged instead of being rejected by tox.\n\n    Checks the answer on: R3\n    \"\"\"\n    req_file = _req_file(tmp_path, \"--use-feature=not-a-real-feature\\nsix\\n\")\n    assert req_file.as_root_args == [\"six\", \"--use-feature\", \"not-a-real-feature\"]\n    deps = PythonDeps(\"--use-feature=venv-isolation\\nsix\", tmp_path)\n    assert deps.as_root_args == [\"six\", \"--use-feature\", \"venv-isolation\"]\n"
+    },
+    "tests": [
+      {
+        "test": "tests/tox_env/python/pip/test_use_feature_names.py::test_requirements_file_fast_deps_still_reaches_pip",
+        "behaviour": "A requirements file that enables fast-deps hands that feature on to the pip arguments.",
+        "topic": "R1",
+        "role": "Guard",
+        "basis": "Stated",
+        "base": "Passed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/tox_env/python/pip/test_use_feature_names.py::test_requirements_file_inprocess_build_deps_reaches_pip",
+        "behaviour": "A requirements file that enables inprocess-build-deps hands that feature on to the pip arguments.",
+        "topic": "R1",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/tox_env/python/pip/test_use_feature_names.py::test_deps_referencing_requirements_file_with_inprocess_build_deps",
+        "behaviour": "Deps that include a requirements file enabling inprocess-build-deps keep that feature and the requirement.",
+        "topic": "R1",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/tox_env/python/pip/test_use_feature_names.py::test_inline_deps_fast_deps_still_reaches_pip",
+        "behaviour": "An inline deps entry that enables fast-deps hands that feature on to the pip arguments.",
+        "topic": "R2",
+        "role": "Guard",
+        "basis": "Stated",
+        "base": "Passed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/tox_env/python/pip/test_use_feature_names.py::test_inline_deps_truststore_reaches_pip",
+        "behaviour": "An inline deps entry that enables truststore hands that feature on to the pip arguments.",
+        "topic": "R2",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/tox_env/python/pip/test_use_feature_names.py::test_inline_deps_inprocess_build_deps_reaches_pip",
+        "behaviour": "An inline deps entry that enables inprocess-build-deps with a space hands that feature on to pip.",
+        "topic": "R2",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/tox_env/python/pip/test_use_feature_names.py::test_requirements_file_truststore_reaches_pip",
+        "behaviour": "A requirements file that enables truststore hands that feature on to the pip arguments.",
+        "topic": "R2",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/tox_env/python/pip/test_use_feature_names.py::test_parser_still_reads_fast_deps",
+        "behaviour": "The requirement option parser reads fast-deps as an enabled feature.",
+        "topic": "R3",
+        "role": "Guard",
+        "basis": "Stated",
+        "base": "Passed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/tox_env/python/pip/test_use_feature_names.py::test_parser_reads_any_feature_name",
+        "behaviour": "The requirement option parser reads any feature name without checking it against a fixed list.",
+        "topic": "R3",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/tox_env/python/pip/test_use_feature_names.py::test_unknown_feature_name_is_left_for_pip",
+        "behaviour": "A feature name tox does not know is passed on to pip unchanged instead of being rejected by tox.",
+        "topic": "R3",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      }
+    ]
+  },
+  "seal": "Sealed",
+  "runs": {
+    "base": {
+      "state": "Completed",
+      "detail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/argparse.py:1914: in parse_known_args\n    return self._parse_known_args2(args, namespace, intermixed=False)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/argparse.py:1945: in _parse_known_args2\n    self.error(str(err))\n/usr/local/lib/python3.12/argparse.py:2650: in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = _OurArgumentParser(prog='', usage=None, description=None, formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=False)\nstatus = 2\nmessage = \": error: argument --use-feature: invalid choice: 'not-a-real-feature' (choose from 2020-resolver, fast-deps)\\n\"\n\n    @override\n    def exit(self, status: int = 0, message: str | None = None) -> NoReturn:\n        message = \"\" if message is None else message\n        msg = message.lstrip(\": \").rstrip()\n        msg = msg.removeprefix(\"error: \")\n>       raise ValueError(msg)\nE       ValueError: argument --use-feature: invalid choice: 'not-a-real-feature' (choose from 2020-resolver, fast-deps)\n\nsrc/tox/tox_env/python/pip/req/args.py:45: ValueError\n=========================== short test summary info ============================\nFAILED tests/tox_env/python/pip/test_use_feature_names.py::test_requirements_file_inprocess_build_deps_reaches_pip\nFAILED tests/tox_env/python/pip/test_use_feature_names.py::test_deps_referencing_requirements_file_with_inprocess_build_deps\nFAILED tests/tox_env/python/pip/test_use_feature_names.py::test_inline_deps_truststore_reaches_pip\nFAILED tests/tox_env/python/pip/test_use_feature_names.py::test_inline_deps_inprocess_build_deps_reaches_pip\nFAILED tests/tox_env/python/pip/test_use_feature_names.py::test_requirements_file_truststore_reaches_pip\nFAILED tests/tox_env/python/pip/test_use_feature_names.py::test_parser_reads_any_feature_name[venv-isolation]\nFAILED tests/tox_env/python/pip/test_use_feature_names.py::test_parser_reads_any_feature_name[no-binary-enable-wheel-cache]\nFAILED tests/tox_env/python/pip/test_use_feature_names.py::test_parser_reads_any_feature_name[build-constraint]\nFAILED tests/tox_env/python/pip/test_use_feature_names.py::test_parser_reads_any_feature_name[some-future-feature]\nFAILED tests/tox_env/python/pip/test_use_feature_names.py::test_unknown_feature_name_is_left_for_pip\n10 failed, 3 passed in 0.74s\n"
+    },
+    "gold": {
+      "state": "Completed",
+      "detail": ".............                                                            [100%]\n13 passed in 0.21s\n"
+    }
+  },
+  "edits": {
+    "state": "NothingToEdit",
+    "verdict": "Passed",
+    "not_edited": [
+      "docs/changelog/4435.bugfix.rst"
+    ],
+    "left_out": [],
+    "edits": []
+  },
+  "usd": 0.755844
+}

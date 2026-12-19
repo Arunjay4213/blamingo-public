@@ -1,0 +1,500 @@
+{
+  "run": "getsentry__sentry-python/v3",
+  "label": "sonnet-working",
+  "variant": "sentry-gap-rule",
+  "gate_definition_sha256": "9d6f89c835e4319c",
+  "rules": {
+    "HUMAN_MIN_SHARE": 0.9,
+    "MIN_GAP_TASKS": 2,
+    "MIN_ATTEMPTS_PER_TASK": 3,
+    "MIN_TASK_MISSES": 2,
+    "MIN_MISS_SHARE": 0.5,
+    "COVERED_BY": {
+      "test-file": "test-function"
+    },
+    "RULE_QUOTE_MAX_CHARS": 3000,
+    "PASS_TEST_LEVEL": 0.05
+  },
+  "tasks": 23,
+  "attempts": 69,
+  "attempts_with_gate_result": 69,
+  "tasks_with_too_few_attempts": [],
+  "rows": [
+    {
+      "kind": "GateCheck",
+      "name": "ruff-check",
+      "human": {
+        "has": 23,
+        "of": 23
+      },
+      "attempts": {
+        "has": 60,
+        "of": 69
+      },
+      "task_misses": {
+        "getsentry__sentry-python-6702": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-6757": [
+          1,
+          3
+        ],
+        "getsentry__sentry-python-6976": [
+          1,
+          3
+        ],
+        "getsentry__sentry-python-7430": [
+          1,
+          3
+        ],
+        "getsentry__sentry-python-7786": [
+          1,
+          3
+        ],
+        "getsentry__sentry-python-7933": [
+          2,
+          3
+        ]
+      },
+      "tasks": [
+        "getsentry__sentry-python-6702",
+        "getsentry__sentry-python-7933"
+      ],
+      "verdict": "Counts"
+    },
+    {
+      "kind": "GateCheck",
+      "name": "ruff-format",
+      "human": {
+        "has": 23,
+        "of": 23
+      },
+      "attempts": {
+        "has": 65,
+        "of": 69
+      },
+      "task_misses": {
+        "getsentry__sentry-python-6702": [
+          1,
+          3
+        ],
+        "getsentry__sentry-python-6791": [
+          2,
+          3
+        ],
+        "getsentry__sentry-python-6821": [
+          1,
+          3
+        ]
+      },
+      "tasks": [
+        "getsentry__sentry-python-6791"
+      ],
+      "verdict": "TooFewTasks"
+    },
+    {
+      "kind": "GateCheck",
+      "name": "raise-from-none",
+      "human": {
+        "has": 23,
+        "of": 23
+      },
+      "attempts": {
+        "has": 69,
+        "of": 69
+      },
+      "task_misses": {},
+      "tasks": [],
+      "verdict": "TooFewTasks"
+    },
+    {
+      "kind": "GateCheck",
+      "name": "mypy",
+      "human": {
+        "has": 23,
+        "of": 23
+      },
+      "attempts": {
+        "has": 63,
+        "of": 69
+      },
+      "task_misses": {
+        "getsentry__sentry-python-6702": [
+          1,
+          3
+        ],
+        "getsentry__sentry-python-7274": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7430": [
+          1,
+          3
+        ],
+        "getsentry__sentry-python-7692": [
+          1,
+          3
+        ]
+      },
+      "tasks": [
+        "getsentry__sentry-python-7274"
+      ],
+      "verdict": "TooFewTasks"
+    },
+    {
+      "kind": "Signal",
+      "name": "test-file",
+      "human": {
+        "has": 23,
+        "of": 23
+      },
+      "attempts": {
+        "has": 16,
+        "of": 69
+      },
+      "task_misses": {
+        "getsentry__sentry-python-6555": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-6692": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-6702": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-6791": [
+          2,
+          3
+        ],
+        "getsentry__sentry-python-6821": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-6897": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-6976": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7143": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7144": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7150": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7184": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7274": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7295": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7422": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7430": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7692": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7694": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7786": [
+          3,
+          3
+        ]
+      },
+      "tasks": [
+        "getsentry__sentry-python-6555",
+        "getsentry__sentry-python-6692",
+        "getsentry__sentry-python-6702",
+        "getsentry__sentry-python-6791",
+        "getsentry__sentry-python-6821",
+        "getsentry__sentry-python-6897",
+        "getsentry__sentry-python-6976",
+        "getsentry__sentry-python-7143",
+        "getsentry__sentry-python-7144",
+        "getsentry__sentry-python-7150",
+        "getsentry__sentry-python-7184",
+        "getsentry__sentry-python-7274",
+        "getsentry__sentry-python-7295",
+        "getsentry__sentry-python-7422",
+        "getsentry__sentry-python-7430",
+        "getsentry__sentry-python-7692",
+        "getsentry__sentry-python-7694",
+        "getsentry__sentry-python-7786"
+      ],
+      "verdict": "Counts"
+    },
+    {
+      "kind": "Signal",
+      "name": "test-function",
+      "human": {
+        "has": 20,
+        "of": 23
+      },
+      "attempts": {
+        "has": 7,
+        "of": 69
+      },
+      "task_misses": {
+        "getsentry__sentry-python-6555": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-6692": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-6702": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-6757": [
+          2,
+          3
+        ],
+        "getsentry__sentry-python-6791": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-6821": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-6976": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7143": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7144": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7150": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7184": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7274": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7295": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7422": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7692": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7694": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7868": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-7933": [
+          3,
+          3
+        ]
+      },
+      "tasks": [
+        "getsentry__sentry-python-6555",
+        "getsentry__sentry-python-6692",
+        "getsentry__sentry-python-6702",
+        "getsentry__sentry-python-6757",
+        "getsentry__sentry-python-6791",
+        "getsentry__sentry-python-6821",
+        "getsentry__sentry-python-6976",
+        "getsentry__sentry-python-7143",
+        "getsentry__sentry-python-7144",
+        "getsentry__sentry-python-7150",
+        "getsentry__sentry-python-7184",
+        "getsentry__sentry-python-7274",
+        "getsentry__sentry-python-7295",
+        "getsentry__sentry-python-7422",
+        "getsentry__sentry-python-7692",
+        "getsentry__sentry-python-7694",
+        "getsentry__sentry-python-7868",
+        "getsentry__sentry-python-7933"
+      ],
+      "verdict": "HumanShareLow"
+    },
+    {
+      "kind": "Signal",
+      "name": "deprecation",
+      "human": {
+        "has": 3,
+        "of": 23
+      },
+      "attempts": {
+        "has": 5,
+        "of": 69
+      },
+      "task_misses": {
+        "getsentry__sentry-python-6702": [
+          3,
+          3
+        ],
+        "getsentry__sentry-python-6821": [
+          1,
+          3
+        ]
+      },
+      "tasks": [
+        "getsentry__sentry-python-6702"
+      ],
+      "verdict": "HumanShareLow"
+    },
+    {
+      "kind": "Signal",
+      "name": "docs",
+      "human": {
+        "has": 1,
+        "of": 23
+      },
+      "attempts": {
+        "has": 0,
+        "of": 69
+      },
+      "task_misses": {
+        "getsentry__sentry-python-6702": [
+          3,
+          3
+        ]
+      },
+      "tasks": [
+        "getsentry__sentry-python-6702"
+      ],
+      "verdict": "HumanShareLow"
+    },
+    {
+      "kind": "Signal",
+      "name": "public-export",
+      "human": {
+        "has": 2,
+        "of": 23
+      },
+      "attempts": {
+        "has": 3,
+        "of": 69
+      },
+      "task_misses": {
+        "getsentry__sentry-python-7184": [
+          3,
+          3
+        ]
+      },
+      "tasks": [
+        "getsentry__sentry-python-7184"
+      ],
+      "verdict": "HumanShareLow"
+    },
+    {
+      "kind": "Signal",
+      "name": "release-note",
+      "human": {
+        "has": 0,
+        "of": 0
+      },
+      "attempts": {
+        "has": 0,
+        "of": 0
+      },
+      "task_misses": {},
+      "tasks": [],
+      "verdict": "NoValue"
+    },
+    {
+      "kind": "Signal",
+      "name": "type-stub",
+      "human": {
+        "has": 0,
+        "of": 23
+      },
+      "attempts": {
+        "has": 0,
+        "of": 69
+      },
+      "task_misses": {},
+      "tasks": [],
+      "verdict": "HumanShareLow"
+    },
+    {
+      "kind": "Signal",
+      "name": "config",
+      "human": {
+        "has": 0,
+        "of": 23
+      },
+      "attempts": {
+        "has": 0,
+        "of": 69
+      },
+      "task_misses": {},
+      "tasks": [],
+      "verdict": "HumanShareLow"
+    },
+    {
+      "kind": "Signal",
+      "name": "annotated",
+      "human": {
+        "has": 1,
+        "of": 21
+      },
+      "attempts": {
+        "has": 17,
+        "of": 25
+      },
+      "task_misses": {},
+      "tasks": [],
+      "verdict": "HumanShareLow"
+    }
+  ],
+  "best_case": {
+    "tasks": 23,
+    "attempts": 69,
+    "passed": 52,
+    "best_case_passed": 56,
+    "p": 0.426216448,
+    "pass_test_level": 0.05,
+    "accepted": false
+  },
+  "result": "BestCaseNotAccepted"
+}

@@ -1,0 +1,9 @@
+url = "git@github.com:Arunjay4213/blamingo.git"
+runner = "split"
+image = "python:3.12-slim"
+python = "/usr/local/bin/python"
+user = "1001:118"
+import_paths = ["server/src", "connector/src", "auditor/src"]
+lock_folders = ["server", "connector", "auditor"]
+
+[environment]

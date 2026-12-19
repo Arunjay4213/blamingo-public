@@ -1,0 +1,30 @@
+diff -ruN /var/tmp/auditor-replay-30/getsentry__sentry-python-8215/base/sentry_sdk/utils.py /var/tmp/auditor-replay-30/getsentry__sentry-python-8215/gold/sentry_sdk/utils.py
+--- /var/tmp/auditor-replay-30/getsentry__sentry-python-8215/base/sentry_sdk/utils.py	2026-11-24 19:16:34.048158572 +0000
++++ /var/tmp/auditor-replay-30/getsentry__sentry-python-8215/gold/sentry_sdk/utils.py	2026-11-24 19:16:34.979571534 +0000
+@@ -28,6 +28,11 @@
+     # Python 3.10 and below
+     BaseExceptionGroup = None  # type: ignore
+ 
++try:
++    from importlib import metadata as importlib_metadata
++except ImportError:
++    importlib_metadata = None  # type: ignore[assignment]
++
+ from typing import TYPE_CHECKING
+ 
+ import sentry_sdk
+@@ -1841,6 +1846,14 @@
+         _replace_hyphens_dots_and_underscores_with_dashes(package)
+     )
+ 
++    if importlib_metadata is not None:
++        # Look up the single distribution instead of scanning (and parsing
++        # the metadata of) every installed package on each call.
++        try:
++            return parse_version(importlib_metadata.version(normalized_package))
++        except importlib_metadata.PackageNotFoundError:
++            return None
++
+     installed_packages = {
+         _replace_hyphens_dots_and_underscores_with_dashes(module): v
+         for module, v in _get_installed_modules().items()

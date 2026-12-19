@@ -1,0 +1,499 @@
+{
+  "task_id": "tox-dev__tox-4180",
+  "merged_at": "2026-10-28T01:18:34Z",
+  "authorship": "AgentWritten",
+  "ticket_source": "Issue",
+  "ticket_chars": 1073,
+  "other_items": 1,
+  "repo_notes_chars": 36123,
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Order of substitution and globbing",
+          "choice": "Substitute references in `pattern` first, then glob the resulting string. The expected output `echo <root>/sub/x1.txt` follows from this."
+        },
+        {
+          "topic": "When `default` is substituted",
+          "choice": "Substitute `default` only when the pattern matches nothing. An unused default is never evaluated, so it cannot raise errors."
+        },
+        {
+          "topic": "List-valued `default`",
+          "choice": "Substitute each element of a list default separately and keep it as a list. With `extend = true` it then splices into the command as separate arguments, so `[\"{tox_root}\"]` becomes `<root>`."
+        },
+        {
+          "topic": "String-valued `default`",
+          "choice": "Substitute a string default as a single string and return it in the same shape as before the fix."
+        },
+        {
+          "topic": "Nested replace tables inside `pattern` or `default`",
+          "choice": "Resolve nested `{ replace = ... }` tables, for example env or posargs, recursively, just like any other TOML value."
+        },
+        {
+          "topic": "Glob characters coming from substituted values",
+          "choice": "Treat `*`, `?` and `[` that come from a substituted value (such as an env var) as glob syntax, matching INI behaviour."
+        },
+        {
+          "topic": "Escaped braces in `pattern`",
+          "choice": "Turn escaped braces into literal braces in the glob pattern and do not treat them as references, as INI does."
+        },
+        {
+          "topic": "Matched file paths containing braces",
+          "choice": "Return glob results verbatim and never substitute them again."
+        },
+        {
+          "topic": "Relative patterns after substitution",
+          "choice": "Keep the existing rule: a pattern that is still relative after substitution is resolved against tox_root."
+        },
+        {
+          "topic": "Pattern that substitutes to a non-string",
+          "choice": "Raise the same configuration error as for any invalid glob `pattern` value."
+        },
+        {
+          "topic": "Unset env var without default inside `pattern`",
+          "choice": "Behave exactly as `{env:X}` does elsewhere in TOML; add no glob-specific special case."
+        },
+        {
+          "topic": "Circular references in `pattern` or `default`",
+          "choice": "Report them with the existing circular-reference error used by the other directives."
+        },
+        {
+          "topic": "Other keys in the glob table",
+          "choice": "Substitute only `pattern` and `default`. Leave `replace` and `extend` untouched."
+        },
+        {
+          "topic": "Match ordering and joining",
+          "choice": "Leave these unchanged: matches stay sorted, and in the non-extend form they are joined with spaces as before."
+        }
+      ]
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Order of substitution and globbing",
+          "choice": "Substitute references in `pattern` first, then glob with the result, matching the INI `{glob:...}` behaviour."
+        },
+        {
+          "topic": "When `default` is substituted",
+          "choice": "Substitute `default` only when the glob has no matches, so a broken reference in an unused default never raises an error."
+        },
+        {
+          "topic": "List-valued `default`",
+          "choice": "Substitute each string element of a list `default` separately and keep it a list. With `extend = true` the elements spread into the command."
+        },
+        {
+          "topic": "String-valued `default`",
+          "choice": "Substitute a plain string `default` the same way as a list element."
+        },
+        {
+          "topic": "Nested replace tables inside `pattern` or `default`",
+          "choice": "Resolve nested `{ replace = ... }` tables recursively, as other TOML directives already do."
+        },
+        {
+          "topic": "Pattern that is not a string after substitution",
+          "choice": "Fail with the same kind of config error used for an invalid glob pattern, naming the `pattern` key."
+        },
+        {
+          "topic": "Glob metacharacters coming from substituted values",
+          "choice": "Do not escape them. Characters such as `*` or `?` from a variable act as wildcards, consistent with INI."
+        },
+        {
+          "topic": "Relative pattern after substitution",
+          "choice": "Resolve it against tox_root as before. A substituted absolute path is used as-is."
+        },
+        {
+          "topic": "Unresolvable reference in `pattern`",
+          "choice": "Raise the same error any other TOML directive gives for that unresolved reference, rather than treating the text literally."
+        },
+        {
+          "topic": "Escaped braces in `pattern` or `default`",
+          "choice": "Treat escaped braces as literal text, following the existing TOML substitution escaping rules."
+        },
+        {
+          "topic": "Output shape when there are matches",
+          "choice": "Keep the existing output: sorted absolute paths, spread when `extend = true` and space-joined otherwise."
+        },
+        {
+          "topic": "No matches and no `default`",
+          "choice": "Keep the existing result: an empty value, which with `extend = true` adds no arguments."
+        }
+      ]
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Which keys of the glob table get substituted",
+          "choice": "Substitute `pattern` and `default` only. `extend` and `replace` keep their current behaviour."
+        },
+        {
+          "topic": "When default is substituted",
+          "choice": "Substitute `default` eagerly, before globbing, as the INI form does. A bad reference inside `default` errors even when the pattern matches."
+        },
+        {
+          "topic": "Default given as a list",
+          "choice": "Substitute every element, then emit the substituted list as the fallback, spread into the command when extend is true."
+        },
+        {
+          "topic": "Default given as a plain string",
+          "choice": "Substitute the string and use it as the single fallback value."
+        },
+        {
+          "topic": "Nested replace tables inside pattern or default",
+          "choice": "Resolve them recursively, like any other TOML value, before globbing."
+        },
+        {
+          "topic": "Glob metacharacters introduced by substitution",
+          "choice": "Treat them as glob syntax, not literals, matching INI behaviour where substitution happens before globbing."
+        },
+        {
+          "topic": "Relative pattern after substitution",
+          "choice": "Resolve it against tox_root as today, so `sub/*.txt` yields absolute paths under the project root."
+        },
+        {
+          "topic": "posargs inside pattern",
+          "choice": "Substitute `{posargs}` into the pattern as a space-joined string, like other string substitutions in TOML."
+        },
+        {
+          "topic": "Escaped braces in pattern or default",
+          "choice": "Leave escaped braces literal after substitution, the same as other TOML string substitution."
+        },
+        {
+          "topic": "Unknown or failing reference in pattern",
+          "choice": "Use the same error and fallback behaviour as substitutions elsewhere in TOML, for example missing env vars without a default. No special handling for glob."
+        },
+        {
+          "topic": "Non-string pattern after substitution",
+          "choice": "Keep the existing type error for a pattern that is not a string. No new message."
+        },
+        {
+          "topic": "No match and no default",
+          "choice": "Unchanged: produce nothing, so the argument is dropped when extend is true and is an empty string otherwise."
+        }
+      ]
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": ""
+  },
+  "stand_in": {
+    "state": "Done",
+    "detail": ""
+  },
+  "points": [
+    {
+      "topic": "Circular references in `pattern` or `default`",
+      "choices": [
+        "Report them with the existing circular-reference error used by the other directives."
+      ],
+      "readers_by_choice": {
+        "Report them with the existing circular-reference error used by the other directives.": [
+          "reader-1"
+        ]
+      },
+      "silent_readers": [
+        "reader-2",
+        "reader-3"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Report them with the existing circular-reference error used by the other directives.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Escaped braces in `pattern`",
+      "choices": [
+        "Turn escaped braces into literal braces in the glob pattern and do not treat them as references, as INI does."
+      ],
+      "readers_by_choice": {
+        "Turn escaped braces into literal braces in the glob pattern and do not treat them as references, as INI does.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Turn escaped braces into literal braces in the glob pattern and do not treat them as references, as INI does.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Glob characters coming from substituted values",
+      "choices": [
+        "Treat `*`, `?` and `[` that come from a substituted value (such as an env var) as glob syntax, matching INI behaviour."
+      ],
+      "readers_by_choice": {
+        "Treat `*`, `?` and `[` that come from a substituted value (such as an env var) as glob syntax, matching INI behaviour.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Treat `*`, `?` and `[` that come from a substituted value (such as an env var) as glob syntax, matching INI behaviour.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "List-valued `default`",
+      "choices": [
+        "Substitute each element of a list default separately and keep it as a list. With `extend = true` it then splices into the command as separate arguments, so `[\"{tox_root}\"]` becomes `<root>`."
+      ],
+      "readers_by_choice": {
+        "Substitute each element of a list default separately and keep it as a list. With `extend = true` it then splices into the command as separate arguments, so `[\"{tox_root}\"]` becomes `<root>`.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Substitute each element of a list default separately and keep it as a list. With `extend = true` it then splices into the command as separate arguments, so `[\"{tox_root}\"]` becomes `<root>`.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Match ordering and joining",
+      "choices": [
+        "Leave these unchanged: matches stay sorted, and in the non-extend form they are joined with spaces as before."
+      ],
+      "readers_by_choice": {
+        "Leave these unchanged: matches stay sorted, and in the non-extend form they are joined with spaces as before.": [
+          "reader-1",
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-3"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Leave these unchanged: matches stay sorted, and in the non-extend form they are joined with spaces as before.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Matched file paths containing braces",
+      "choices": [
+        "Return glob results verbatim and never substitute them again."
+      ],
+      "readers_by_choice": {
+        "Return glob results verbatim and never substitute them again.": [
+          "reader-1"
+        ]
+      },
+      "silent_readers": [
+        "reader-2",
+        "reader-3"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Return glob results verbatim and never substitute them again.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Nested replace tables inside `pattern` or `default`",
+      "choices": [
+        "Resolve nested `{ replace = ... }` tables, for example env or posargs, recursively, just like any other TOML value."
+      ],
+      "readers_by_choice": {
+        "Resolve nested `{ replace = ... }` tables, for example env or posargs, recursively, just like any other TOML value.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Resolve nested `{ replace = ... }` tables, for example env or posargs, recursively, just like any other TOML value.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "No matches and no `default`",
+      "choices": [
+        "Keep the existing result: an empty value, which with `extend = true` adds no arguments."
+      ],
+      "readers_by_choice": {
+        "Keep the existing result: an empty value, which with `extend = true` adds no arguments.": [
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Keep the existing result: an empty value, which with `extend = true` adds no arguments.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Order of substitution and globbing",
+      "choices": [
+        "Substitute references in `pattern` first, then glob the resulting string. The expected output `echo <root>/sub/x1.txt` follows from this."
+      ],
+      "readers_by_choice": {
+        "Substitute references in `pattern` first, then glob the resulting string. The expected output `echo <root>/sub/x1.txt` follows from this.": [
+          "reader-1",
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-3"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Substitute references in `pattern` first, then glob the resulting string. The expected output `echo <root>/sub/x1.txt` follows from this.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Other keys in the glob table",
+      "choices": [
+        "Substitute only `pattern` and `default`. Leave `replace` and `extend` untouched."
+      ],
+      "readers_by_choice": {
+        "Substitute only `pattern` and `default`. Leave `replace` and `extend` untouched.": [
+          "reader-1",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-2"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Substitute only `pattern` and `default`. Leave `replace` and `extend` untouched.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Pattern that substitutes to a non-string",
+      "choices": [
+        "Raise the same configuration error as for any invalid glob `pattern` value."
+      ],
+      "readers_by_choice": {
+        "Raise the same configuration error as for any invalid glob `pattern` value.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Raise the same configuration error as for any invalid glob `pattern` value.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Relative patterns after substitution",
+      "choices": [
+        "Keep the existing rule: a pattern that is still relative after substitution is resolved against tox_root."
+      ],
+      "readers_by_choice": {
+        "Keep the existing rule: a pattern that is still relative after substitution is resolved against tox_root.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Keep the existing rule: a pattern that is still relative after substitution is resolved against tox_root.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "String-valued `default`",
+      "choices": [
+        "Substitute a string default as a single string and return it in the same shape as before the fix."
+      ],
+      "readers_by_choice": {
+        "Substitute a string default as a single string and return it in the same shape as before the fix.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Substitute a string default as a single string and return it in the same shape as before the fix.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Unset env var without default inside `pattern`",
+      "choices": [
+        "Behave exactly as `{env:X}` does elsewhere in TOML; add no glob-specific special case."
+      ],
+      "readers_by_choice": {
+        "Behave exactly as `{env:X}` does elsewhere in TOML; add no glob-specific special case.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Behave exactly as `{env:X}` does elsewhere in TOML; add no glob-specific special case.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "When `default` is substituted",
+      "choices": [
+        "Substitute `default` only when the pattern matches nothing. An unused default is never evaluated, so it cannot raise errors.",
+        "Substitute `default` eagerly, before globbing, as the INI form does. A bad reference inside `default` errors even when the pattern matches."
+      ],
+      "readers_by_choice": {
+        "Substitute `default` only when the pattern matches nothing. An unused default is never evaluated, so it cannot raise errors.": [
+          "reader-1",
+          "reader-2"
+        ],
+        "Substitute `default` eagerly, before globbing, as the INI form does. A bad reference inside `default` errors even when the pattern matches.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Disagreed",
+      "ask": "Asked",
+      "choice": "Substitute `default` only when the pattern matches nothing. An unused default is never evaluated, so it cannot raise errors.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "posargs inside pattern",
+      "choices": [
+        "Substitute `{posargs}` into the pattern as a space-joined string, like other string substitutions in TOML."
+      ],
+      "readers_by_choice": {
+        "Substitute `{posargs}` into the pattern as a space-joined string, like other string substitutions in TOML.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-2"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Substitute `{posargs}` into the pattern as a space-joined string, like other string substitutions in TOML.",
+      "basis": "Assumed"
+    }
+  ],
+  "tests": {
+    "state": "NotTried",
+    "detail": "tests were not asked for in this run",
+    "files": {},
+    "behaviours": {}
+  },
+  "usd": 0.320748
+}

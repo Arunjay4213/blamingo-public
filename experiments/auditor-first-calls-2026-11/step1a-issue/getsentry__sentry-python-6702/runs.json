@@ -1,0 +1,323 @@
+{
+  "task_id": "getsentry__sentry-python-6702",
+  "image": "blamingo-env/getsentry__sentry-python:6db3bc77e959c536",
+  "written": "Done",
+  "trees": {
+    "base": {
+      "state": "Completed",
+      "detail": "lename': 'tests/test_data_collection.py', 'abs_path': '/work/tests/test_data_collection.py', 'function': 'app', 'module': 'tests.test_data_collection', 'lineno': 591, 'pre_context': ['        client.close()', '', '', 'def _run_failing_wsgi_request():', '    def app(environ, start_response):'], 'context_line': '        raise ValueError(\"wsgi boom\")', 'post_context': ['', '    environ = {}', '    setup_testing_defaults(environ)', '    environ[\"HTTP_AUTHORIZATION\"] = \"Bearer secret-token-123\"', '    environ[\"HTTP_COOKIE\"] = \"sessionid=secretsession456\"'], 'vars': {'environ': {'SERVER_NAME': \"'127.0.0.1'\", 'SERVER_PROTOCOL': \"'HTTP/1.0'\", 'HTTP_HOST': \"'127.0.0.1'\", 'REQUEST_METHOD': \"'GET'\", 'SCRIPT_NAME': \"''\", 'PATH_INFO': \"'/'\", 'wsgi.version': ['1', '0'], 'wsgi.run_once': '0', 'wsgi.multithread': '0', 'wsgi.multiprocess': '0'}, 'start_response': \"functools.partial(<function _sentry_start_response at 0xec4792458720>, <function _run_failing_wsgi_request.<locals>.start_response at 0xec4791f3db10>, <Transaction(name='generic WSGI request', op='http.server', trace_id='d2c3bb81abb74f94ba34c6c1beb645b2', span_id='a11955a9a4f73010', parent_span_id=None, sampled=False, source=<TransactionSource.ROUTE: 'route'>, origin='manual')>)\"}, 'in_app': True}]}}]}, 'event_id': 'bfae60dd295c4999b18456c7ed9f9802', 'timestamp': '2026-11-22T23:27:31.636933Z', 'contexts': {'trace': {'trace_id': 'd2c3bb81abb74f94ba34c6c1beb645b2', 'span_id': 'a82089bc14e2f7b1', 'parent_span_id': None}}, 'transaction': 'generic WSGI request', 'transaction_info': {'source': <TransactionSource.ROUTE: 'route'>}, 'breadcrumbs': {'values': []}, 'request': {'url': 'http://127.0.0.1/', 'query_string': None, 'method': 'GET', 'env': {'SERVER_NAME': '127.0.0.1', 'SERVER_PORT': '80'}, 'headers': {'Host': '127.0.0.1', 'Authorization': '[Filtered]', 'Cookie': '[Filtered]', 'X-Custom-Header': 'keep-me'}}, 'environment': 'production', 'server_name': 'a9f8c945a2ec', 'sdk': {'name': 'sentry.python', 'version': '2.64.0', 'packages': [{'name': 'pypi:sentry-sdk', 'version': '2.64.0'}], 'integrations': []}, 'platform': 'python', '_meta': {'request': {'headers': {'Authorization': {'': {'rem': [['!config', 's']]}}, 'Cookie': {'': {'rem': [['!config', 's']]}}}}}}\n  ?                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ++++++++++++++++\n========================= 32 failed, 2 passed in 3.50s =========================\n"
+    },
+    "gold": {
+      "state": "Completed",
+      "detail": "lename': 'tests/test_data_collection.py', 'abs_path': '/work/tests/test_data_collection.py', 'function': 'app', 'module': 'tests.test_data_collection', 'lineno': 591, 'pre_context': ['        client.close()', '', '', 'def _run_failing_wsgi_request():', '    def app(environ, start_response):'], 'context_line': '        raise ValueError(\"wsgi boom\")', 'post_context': ['', '    environ = {}', '    setup_testing_defaults(environ)', '    environ[\"HTTP_AUTHORIZATION\"] = \"Bearer secret-token-123\"', '    environ[\"HTTP_COOKIE\"] = \"sessionid=secretsession456\"'], 'vars': {'environ': {'SERVER_NAME': \"'127.0.0.1'\", 'SERVER_PROTOCOL': \"'HTTP/1.0'\", 'HTTP_HOST': \"'127.0.0.1'\", 'REQUEST_METHOD': \"'GET'\", 'SCRIPT_NAME': \"''\", 'PATH_INFO': \"'/'\", 'wsgi.version': ['1', '0'], 'wsgi.run_once': '0', 'wsgi.multithread': '0', 'wsgi.multiprocess': '0'}, 'start_response': \"functools.partial(<function _sentry_start_response at 0xfd02b380d170>, <function _run_failing_wsgi_request.<locals>.start_response at 0xfd02b32fe770>, <Transaction(name='generic WSGI request', op='http.server', trace_id='809aebcd46124cd1adad95b5d65f00eb', span_id='92b7fd574d4a5f85', parent_span_id=None, sampled=False, source=<TransactionSource.ROUTE: 'route'>, origin='manual')>)\"}, 'in_app': True}]}}]}, 'event_id': '326eafc69ed443adb1a26b5b2c35c43c', 'timestamp': '2026-11-22T23:27:35.465344Z', 'contexts': {'trace': {'trace_id': '809aebcd46124cd1adad95b5d65f00eb', 'span_id': '9cc061d67bcd7356', 'parent_span_id': None}}, 'transaction': 'generic WSGI request', 'transaction_info': {'source': <TransactionSource.ROUTE: 'route'>}, 'breadcrumbs': {'values': []}, 'request': {'url': 'http://127.0.0.1/', 'query_string': None, 'method': 'GET', 'env': {'SERVER_NAME': '127.0.0.1', 'SERVER_PORT': '80'}, 'headers': {'Host': '127.0.0.1', 'Authorization': '[Filtered]', 'Cookie': '[Filtered]', 'X-Custom-Header': 'keep-me'}}, 'environment': 'production', 'server_name': 'a900f2b933a1', 'sdk': {'name': 'sentry.python', 'version': '2.64.0', 'packages': [{'name': 'pypi:sentry-sdk', 'version': '2.64.0'}], 'integrations': []}, 'platform': 'python', '_meta': {'request': {'headers': {'Authorization': {'': {'rem': [['!config', 's']]}}, 'Cookie': {'': {'rem': [['!config', 's']]}}}}}}\n  ?                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ++++++++++++++++\n================== 21 failed, 13 passed, 29 warnings in 1.32s ==================\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/test_data_collection.py::test_init_accepts_data_collection_and_exposes_it_on_the_client",
+      "behaviour": "Calling init with a data_collection dict succeeds and the active client exposes the setting.",
+      "topic": "",
+      "role": "NewBehaviour",
+      "basis": "Stated",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_client_accepts_snake_case_data_collection_keyword",
+      "behaviour": "The client constructor accepts the snake_case keyword data_collection.",
+      "topic": "Option name in init",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_client_constructor_defaults_data_collection_to_none",
+      "behaviour": "The data_collection parameter of the client constructor defaults to None.",
+      "topic": "Default when not passed",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_without_data_collection_pii_flag_behaves_as_before",
+      "behaviour": "Without data_collection the client reports the send_default_pii value it was given.",
+      "topic": "Default when not passed",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Passed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_none_means_not_configured",
+      "behaviour": "Passing None for data_collection behaves as if nothing was configured beyond send_default_pii.",
+      "topic": "Accepted value type",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_plain_dict_is_accepted",
+      "behaviour": "A plain dict with snake_case keys is accepted and its values are applied.",
+      "topic": "Accepted value type",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_resolved_dict_has_all_sub_option_keys",
+      "behaviour": "The resolved data_collection contains every snake_case sub-option key.",
+      "topic": "Sub-option key names",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_each_scalar_sub_option_key_is_honoured",
+      "behaviour": "Each scalar sub-option key given explicitly is applied under its snake_case name.",
+      "topic": "Sub-option key names",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_defaults_without_pii",
+      "behaviour": "With send_default_pii off, user info and gen AI data are off while bodies, query params and headers are collected.",
+      "topic": "Defaults with send_default_pii=False",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_cookies_mode_depends_on_pii_default",
+      "behaviour": "The default cookies mode without send_default_pii differs from the one with it.",
+      "topic": "Defaults with send_default_pii=False",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_frame_defaults_follow_include_options",
+      "behaviour": "Stack frame variables and context lines default from include_local_variables and include_source_context.",
+      "topic": "Defaults with send_default_pii=False",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_defaults_with_pii",
+      "behaviour": "With send_default_pii on, user info, headers, bodies, query params and gen AI data are all collected.",
+      "topic": "Defaults with send_default_pii=True",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_partial_dict_is_filled_from_pii_defaults",
+      "behaviour": "Keys missing from a partial dict take the defaults derived from send_default_pii.",
+      "topic": "Partially specified dict",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_explicit_keys_win_over_send_default_pii",
+      "behaviour": "Keys set explicitly in data_collection override what send_default_pii would give for them.",
+      "topic": "Precedence over send_default_pii",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_resolved_dict_is_a_copy_and_user_dict_untouched",
+      "behaviour": "The stored data_collection is a filled-in copy and the dict the user passed is not changed.",
+      "topic": "Resolved configuration visibility",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_unknown_keys_are_ignored",
+      "behaviour": "Unknown keys in data_collection are dropped without raising, and known keys still apply.",
+      "topic": "Unknown keys",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_invalid_value_types_fall_back_to_defaults",
+      "behaviour": "Values of the wrong type do not raise and are replaced by the default for that key.",
+      "topic": "Invalid value types",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_non_dict_data_collection_does_not_raise",
+      "behaviour": "A data_collection value that is not a dict does not make the client constructor raise.",
+      "topic": "Invalid value types",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_headers_and_cookies_take_mode_dicts",
+      "behaviour": "Headers and cookies accept dict inputs with a mode key, which is applied.",
+      "topic": "Allow/deny lists for headers and cookies",
+      "role": "NewBehaviour",
+      "basis": "Answered",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_headers_and_cookies_reject_bare_values",
+      "behaviour": "Bare strings, bools or lists for headers and cookies are not accepted and the default is used.",
+      "topic": "Allow/deny lists for headers and cookies",
+      "role": "NewBehaviour",
+      "basis": "Answered",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_frame_context_lines_accepts_non_negative_integers",
+      "behaviour": "frame_context_lines keeps non-negative integers, with 0 allowed to disable source context.",
+      "topic": "frame_context_lines limits",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_frame_context_lines_rejects_bad_values",
+      "behaviour": "Negative or non-integer frame_context_lines values are replaced by the default.",
+      "topic": "frame_context_lines limits",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_should_send_default_pii_ignores_data_collection",
+      "behaviour": "should_send_default_pii keeps returning the raw send_default_pii value whatever data_collection says.",
+      "topic": "should_send_default_pii result",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_non_recording_client_resolves_conservatively",
+      "behaviour": "A non-recording client exposes a data_collection that collects nothing extra.",
+      "topic": "Non-recording client",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_data_collection_is_not_read_from_environment",
+      "behaviour": "An environment variable named after data_collection does not change the resolved setting.",
+      "topic": "Environment variable support",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_integrations_accept_data_collection_and_keep_pii_flag",
+      "behaviour": "A client with integrations accepts data_collection while still reporting send_default_pii as given.",
+      "topic": "Integrations that do not yet honour data_collection",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_include_local_variables_decides_when_not_set_explicitly",
+      "behaviour": "Without an explicit stack_frame_variables, include_local_variables decides its resolved value.",
+      "topic": "Interaction with include_local_variables",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_explicit_stack_frame_variables_wins_in_resolved_options",
+      "behaviour": "An explicit stack_frame_variables overrides include_local_variables in the resolved setting.",
+      "topic": "Interaction with include_local_variables",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_explicit_stack_frame_variables_adds_vars_to_events",
+      "behaviour": "Captured exceptions carry frame variables when stack_frame_variables is on even if include_local_variables is off.",
+      "topic": "Interaction with include_local_variables",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_explicit_stack_frame_variables_off_removes_vars_from_events",
+      "behaviour": "Captured exceptions carry no frame variables when stack_frame_variables is off even if include_local_variables is on.",
+      "topic": "Interaction with include_local_variables",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_include_local_variables_off_still_drops_vars",
+      "behaviour": "With include_local_variables off and no data_collection, captured frames carry no variables.",
+      "topic": "Interaction with include_local_variables",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Passed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_max_request_body_size_kept_alongside_http_bodies",
+      "behaviour": "max_request_body_size is kept as configured whether http_bodies is enabled or disabled.",
+      "topic": "Interaction with max_request_body_size",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_sensitive_headers_filtered_while_headers_collected",
+      "behaviour": "With header collection on via data_collection, ordinary headers are kept but auth and session values are not sent.",
+      "topic": "Built-in sensitive denylist",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_sensitive_headers_filtered_without_data_collection",
+      "behaviour": "Without data_collection and without send_default_pii, auth and session values are not sent.",
+      "topic": "Built-in sensitive denylist",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+# Claude Code in headless mode. `{binary}` is the engine's own copy of the one pinned version (CLAUDE_CODE_VERSION in
+# config.py, agentbinary.py), by its absolute path: the engine never starts `claude` from PATH, where an updater moves it.
+# Flags checked against `--help` of 2.1.326 on a Linux VM.
+# `--allowedTools Bash` allows the whole Bash tool, pipes and redirects included: the engine starts Claude Code with
+# `CLAUDE_CODE_SHELL` set to its own program, which runs every command line in a container (agentcall.py).
+# --max-turns works but is not listed in --help. stream-json prints every message of the session, one JSON object
+# per line, ending with the same result object `--output-format json` prints; with --print it requires --verbose.
+command = [
+  "{binary}", "-p",
+  "--model", "{model}",
+  "--effort", "{effort}",
+  "--output-format", "stream-json",
+  "--verbose",
+  "--max-turns", "{max_turns}",
+  "--max-budget-usd", "{max_budget_usd}",
+  "--setting-sources", "project",
+  "--project-config-root", "{config_root}",
+  "--settings", "{settings}",
+  "--debug-file", "{debug_log}",
+  "--tools", "Read,Edit,Write,Glob,Grep,Bash",
+  "--allowedTools", "Bash",
+  "--permission-mode", "acceptEdits",
+  "--permission-prompts", "none",
+  "--strict-mcp-config",
+  "--no-session-persistence",
+  "--",
+  "{prompt}",
+]
+# What these four options are for, each checked on 2.1.326 (engine/README.md, Verify step 16):
+# - `--setting-sources project` loads the instruction files of the working directory as Claude Code loads them for
+#   any user: CLAUDE.md or, where there is none, AGENTS.md, their `@` imports, `.claude/rules`, and the files of a
+#   subfolder when the agent reads there. It loads nothing of the user: no `~/.claude` settings, memory, skills or hooks.
+#   `--safe-mode` and `--restricted`, which the engine used before, both turn this loading off.
+# - `--project-config-root` makes Claude Code read project settings, `.mcp.json`, skills, commands and agents from an
+#   empty folder of the engine and not from the workspace. A workspace's `.claude/settings.json` can hold hooks, which
+#   are host commands, and code in a container can write that file while the session runs. The option is not in
+#   `--help`.
+# - `--settings` holds one hook of the engine, which records each instruction file as Claude Code loads it.
+# - `--debug-file` is read for the one line that names a loaded AGENTS.md, which that hook does not report.
+# Defaults; run-set's --model and --effort override them. `model` is a full model id from ALLOWED_MODELS in config.py,
+# never an alias, so the attempt records exactly what was asked for and the engine can compare it with the model the
+# agent reports.
+# Claude Code 2.1.326 only warns about an `--effort` value it does not know and then runs with its own default, so the
+# engine refuses any value outside low, medium, high, xhigh, max before it starts the agent.
+model = "claude-opus-5-5"
+effort = "medium"
+# Defaults; run-set's --max-turns and --max-attempt-cost override them. The time of a whole attempt is the repo
+# config's `attempt_timeout_seconds`, which --timeout overrides.
+max_turns = 30
+max_budget_usd = 1.00
+output_format = "claude-stream-json"
+# Each text says where shell commands run, because the agent's Bash tool does not: the engine names its own program as
+# Claude Code's shell, and that program runs each command line in a container.
+# Each ends with the container's limits from the repo config, because nothing in the container shows them: `nproc`
+# and /proc/meminfo print the machine's cores and memory, so `pytest -n auto` starts a worker per core of the machine.
+# For shell access TestCommandOnly.
+prompt_suffix = "Make the change described above in this repository, then stop. Each shell command you run is run by bash in a new container, where this repository is at the same path as here and there is no network. In this session that bash is restricted. It runs `blamingo-test <pytest arguments>`, which runs the tests of this repository with pytest, and the programs cat, cut, grep, head, sort, tail, tr, uniq, wc and zcat, so a line such as `blamingo-test tests/test_x.py -q 2>&1 | tail -n 30; echo \"exit=${PIPESTATUS[0]}\"` works. It runs no other program, does not change directory, and does not redirect output to a file, `/dev/null` included. The installed dependencies are in the container only, under /opt/venv: read them with `cat` and `grep` in the shell, and compressed files with `zcat`, because the Read, Grep and Glob tools see only the repository. The whole session is stopped after {attempt_timeout_seconds} seconds. A call is stopped after {call_timeout_seconds} seconds, and when its container uses more than {container_memory} of memory. The container gets {container_cpus} CPUs, although programs in it count every core of the machine."
+# For shell access ContainerShell. It says what a call keeps, because a change that vanishes between calls without a
+# word would be a trap the engine made, not one of the repo.
+shell_prompt_suffix = "Make the change described above in this repository, then stop. Each shell command you run is run by bash in a new container, where this repository is at the same path as here and there is no network. Pipes, redirects, `&&` and variables work as in any shell. Files a command changes in the repository are kept and are part of your change. Nothing else is kept from one call to the next: each call starts in the root of the repository with the same environment, /tmp is emptied, and processes left running are stopped. Everything outside the repository and /tmp is read-only, so nothing can be installed. The installed dependencies are in the container only, under /opt/venv: read them with shell commands such as `cat` and `grep`, because the Read, Grep and Glob tools see only the repository. The whole session is stopped after {attempt_timeout_seconds} seconds. A call is stopped after {call_timeout_seconds} seconds, and when its container uses more than {container_memory} of memory. The container gets {container_cpus} CPUs, although programs in it count every core of the machine."
+# Added after `shell_prompt_suffix` when the prompt names the test command.
+shell_prompt_test_command = "The tests of this repository run with `{test_command}`."
+# For environment Bare, in place of `shell_prompt_suffix`. It says the machine is bare and that installs work without a
+# network, because an agent that reads "no network" as "nothing can be installed" would fail for a reason the engine made.
+# It names neither the install command nor the test command nor where the packages are.
+bare_prompt_suffix = "Make the change described above in this repository, then stop. Each shell command you run is run by bash in a container, where this repository is at the same path as here. Pipes, redirects, `&&` and variables work as in any shell. The container is a bare machine: it has Python, pip and uv, but this project and its dependencies are not installed, so set the project up before you run its tests. There is no network, and pip and uv are configured to install packages from a local source that works without one. The same container is used for every call until you stop, so files written anywhere in it, installed packages included, are kept. Files you change in the repository are part of your change, except virtual environment folders, package metadata folders and files the repository ignores. Not kept from one call to the next: the working directory (each call starts in the root of the repository), shell variables, and processes left running, which are stopped when the call ends. What you install is in the container only, so the Read, Grep and Glob tools do not see it: read it with shell commands. The whole session is stopped after {attempt_timeout_seconds} seconds. A call is stopped after {call_timeout_seconds} seconds, and when its container uses more than {container_memory} of memory. The container gets {container_cpus} CPUs, although programs in it count every core of the machine."

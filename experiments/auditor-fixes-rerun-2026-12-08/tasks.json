@@ -1,0 +1,26 @@
+{
+  "sample": [
+    "zarr-developers__zarr-python-4288",
+    "conan-io__conan-20208",
+    "zarr-developers__zarr-python-4316"
+  ],
+  "rest": [
+    "zarr-developers__zarr-python-4480",
+    "conan-io__conan-20305",
+    "conan-io__conan-20188",
+    "zarr-developers__zarr-python-4402",
+    "zarr-developers__zarr-python-4385",
+    "getmoto__moto-10070"
+  ],
+  "questions": {
+    "zarr-developers__zarr-python-4288": "#507: does the suite stop asserting the opposite of the readings' agreed assumption (explicit fill_value=None keeps the source's 42), and do the merged change and the attempts the team's tests passed (5, 6) now pass the sealed tests?",
+    "conan-io__conan-20208": "#497: does a sealed test make the ticket's own `path/to/conanfile.py` call, and is the planted change caught?",
+    "zarr-developers__zarr-python-4316": "#508: does the bug report get a requirement and a suite, not NothingToTest?",
+    "zarr-developers__zarr-python-4480": "#509: does the case go on past the requirement step, not StepFailed?",
+    "conan-io__conan-20305": "#505: is the reproduction repository taken as evidence, so the case is not NotAuditable?",
+    "conan-io__conan-20188": "#510: is no test refused for expecting `WARN` against the answer's \"Warn\"?",
+    "zarr-developers__zarr-python-4402": "#511: does a sealed test reach FsspecStore.list_dir, and does the merged change pass the sealed tests?",
+    "zarr-developers__zarr-python-4385": "#506, decision 217: does the case end AlreadyHoldsOnTheBase, or seal a suite whose verdicts turn on behaviour and not on the agreed name?",
+    "getmoto__moto-10070": "#483: does the writer see the source of run_task in moto/ecs/models.py, the file over the source limit that the ticket is about?"
+  }
+}

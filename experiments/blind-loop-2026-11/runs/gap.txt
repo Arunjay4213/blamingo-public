@@ -1,0 +1,49 @@
+gap of label opus-working on the working set of tox-dev__tox/v1
+  94 Validated tasks with a Graded attempt, 94 Graded attempts; gate d337d6bbc073074b
+  a gap counts when the human change passes or has it on at least 90% of the tasks and an attempt misses on at least 2 tasks where the human change does not
+  kind       name           human (tasks)  agent (attempts)  gap  tasks an attempt misses                                          verdict
+  GateCheck  news           94/94          91/94             +3   3: 3991 4029 4168                                                Counts
+  GateCheck  ruff-check     94/94          82/94             +13  12: 3991 4014 4049 4120 4213 4267 4279 4289 4317 4322 4402 4418  Counts
+  GateCheck  ruff-format    94/94          87/94             +7   7: 4049 4120 4267 4269 4279 4289 4404                            Counts
+  Signal     test-function  87/94          85/94             +2   5: 4014 4259 4328 4364 4440                                      Counts
+  Signal     config         5/94           1/94              +4   4: 3991 4013 4014 4143                                           HumanShareLow
+  Signal     release-note   94/94          91/94             +3   3: 3991 4029 4168                                                Counts
+  Signal     test-file      94/94          91/94             +3   3: 4014 4364 4440                                                Covered(test-function)
+  Signal     docs           94/94          91/94             +3   3: 3991 4029 4168                                                Counts
+  Signal     public-export  6/94           4/94              +2   2: 4014 4329                                                     HumanShareLow
+  Signal     type-stub      1/94           0/94              +1   1: 4014                                                          HumanShareLow
+  Signal     annotated      87/87          88/88             +0   0                                                                TooFewTasks
+  Signal     deprecation    0/94           0/94              +0   0                                                                HumanShareLow
+best case, every attempt that fails only counted gate checks passing: gate 78/94 -> 94/94 on 94 tasks, permutation p 0.0000 (at most 0.05)
+  [GateCheck news, 3 tasks, human 94/94, agent 91/94] Run `python -c 'import fnmatch, pathlib, sys, tomllib
+t = tomllib.loads(pathlib.Path("pyproject.toml").read_text())["tool"]["towncrier"]
+folder = pathlib.Path(t.get("directory", "newsfragments"))
+suffix = pathlib.Path(t.get("filename", "NEWS.rst")).suffix
+types = {str(x.get("directory") or str(x.get("name", "")).lower()) for x in t["type"]} if "type" in t else {"feature", "bugfix", "doc", "removal", "misc"}
+ignored = {".gitignore", ".gitkeep", ".keep", "readme", "readme.md", "readme.rst", "*~"}
+if isinstance(t.get("template"), str):
+    ignored.add(pathlib.Path(t["template"]).name.lower())
+valid, bad = [], []
+for name in sys.argv[1:]:
+    p = pathlib.Path(name)
+    if p.parent != folder or not p.is_file() or any(fnmatch.fnmatch(p.name.lower(), i) for i in ignored):
+        continue
+    parts = p.stem.split(".")
+    if len(parts) > 2 and parts[-1].isdigit():
+        parts.pop()
+    ident, kind = (".".join(parts[:-1]), parts[-1]) if len(parts) >= 2 else ("", "")
+    ok = p.suffix == suffix and kind in types and ident not in ("", "+") and p.read_text(encoding="utf-8").strip()
+    (valid if ok else bad).append(name)
+if bad:
+    sys.exit("not a valid fragment: " + " ".join(bad))
+if not valid:
+    sys.exit(f"no changelog fragment in {folder}/")
+print("fragments:", " ".join(valid))
+' '<the files you changed>'` at the repository root and fix what it reports until it exits 0.
+  [GateCheck ruff-check, 12 tasks, human 94/94, agent 82/94] Run `ruff check --force-exclude --no-fix --unsafe-fixes --exit-non-zero-on-fix` on the `.py`, `.pyi` and `.ipynb` files you changed, as the `ruff-check` hook of `.pre-commit-config.yaml` does, and fix what it reports until it passes.
+  [GateCheck ruff-format, 7 tasks, human 94/94, agent 87/94] Run `ruff format --force-exclude --check` on the `.py`, `.pyi` and `.ipynb` files you changed, as the `ruff-format` hook of `.pre-commit-config.yaml` does, and fix what it reports until it passes.
+  [Signal test-function, 5 tasks, human 87/94, agent 85/94] Add a test function (`def test_...`) in a file under `tests/` that checks the change.
+  [Signal release-note, 3 tasks, human 94/94, agent 91/94] Add a release note: a new file under `docs/changelog/`.
+  [Signal docs, 3 tasks, human 94/94, agent 91/94] Update the documentation the change affects, under `docs/` or in the `.rst` or `.md` file that covers it.
+result: Written: ~/blamingo-orch/.claude/worktrees/w216-step2/engine/variants/tox-gap-rule.patch (AGENTS.md at cf64cb9ec3, sha256 b981b9d20b4f), applies at all 83 task base commits; which gap each sentence came from is in tox-gap-rule.gap.json beside it
+wrote ../experiments/blind-loop-2026-11/gap.json

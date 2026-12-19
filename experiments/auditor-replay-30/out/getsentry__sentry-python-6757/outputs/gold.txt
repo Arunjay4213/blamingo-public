@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0 -- /opt/venv/bin/python
+rootdir: /work
+configfile: pyproject.toml
+plugins: forked-1.6.0, cov-7.1.0, localserver-0.10.0, asyncio-1.4.0, timeout-2.4.0, anyio-4.14.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 6 items
+
+tests/tracing/test_noop_streamed_span_propagation.py::test_setup_noop_streamed_span_is_active_and_headers_are_emitted PASSED
+tests/tracing/test_noop_streamed_span_propagation.py::test_iter_propagation_headers_carry_unsampled_flag_from_noop_span PASSED
+tests/tracing/test_noop_streamed_span_propagation.py::test_get_traceparent_carries_unsampled_flag_from_noop_span PASSED
+tests/tracing/test_noop_streamed_span_propagation.py::test_tracing_enabled_noop_span_does_not_use_propagation_context PASSED
+tests/tracing/test_noop_streamed_span_propagation.py::test_tracing_disabled_uses_propagation_context PASSED
+tests/tracing/test_noop_streamed_span_propagation.py::test_tracing_disabled_with_span_started_uses_propagation_context PASSED
+
+============================= slowest 5 durations ==============================
+0.27s call     tests/tracing/test_noop_streamed_span_propagation.py::test_setup_noop_streamed_span_is_active_and_headers_are_emitted
+0.16s call     tests/tracing/test_noop_streamed_span_propagation.py::test_get_traceparent_carries_unsampled_flag_from_noop_span
+0.15s call     tests/tracing/test_noop_streamed_span_propagation.py::test_iter_propagation_headers_carry_unsampled_flag_from_noop_span
+0.15s call     tests/tracing/test_noop_streamed_span_propagation.py::test_tracing_enabled_noop_span_does_not_use_propagation_context
+0.15s call     tests/tracing/test_noop_streamed_span_propagation.py::test_tracing_disabled_with_span_started_uses_propagation_context
+============================== 6 passed in 1.15s ===============================

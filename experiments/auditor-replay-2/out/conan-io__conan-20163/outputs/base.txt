@@ -1,0 +1,32 @@
+..FFF                                                                    [100%]
+=================================== FAILURES ===================================
+_______________ test_cache_file_makes_following_download_a_noop ________________
+test/unittests/client/rest/test_download_cache_populated_on_upload.py:131: in test_cache_file_makes_following_download_a_noop
+    DownloadCache(cache_folder).cache_file(url, src)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DownloadCache' object has no attribute 'cache_file'
+_________ test_cache_file_stores_copy_at_cached_path_and_keeps_source __________
+test/unittests/client/rest/test_download_cache_populated_on_upload.py:155: in test_cache_file_stores_copy_at_cached_path_and_keeps_source
+    cache.cache_file(url, src)
+    ^^^^^^^^^^^^^^^^
+E   AttributeError: 'DownloadCache' object has no attribute 'cache_file'
+________ test_uploaded_compressed_package_is_served_from_download_cache ________
+test/unittests/client/rest/test_download_cache_populated_on_upload.py:39: in get
+    raise AssertionError("network access not expected: %s" % url)
+E   AssertionError: network access not expected: http://fake.remote/v2/v2/conans/pkg/1.0/_/_/revisions/rrev1/packages/pkgid1/revisions/prev1/files/conan_package.tgz
+
+During handling of the above exception, another exception occurred:
+test/unittests/client/rest/test_download_cache_populated_on_upload.py:182: in test_uploaded_compressed_package_is_served_from_download_cache
+    downloader.download(tgz_url, dest, auth=None, verify_ssl=True, retry=0, retry_wait=0)
+conan/internal/rest/caching_file_downloader.py:174: in download
+    self._file_downloader.download(url, cached_path, retry=retry,
+conan/internal/rest/file_downloader.py:39: in download
+    self._download_file(url, auth, headers, file_path, verify_ssl)
+conan/internal/rest/file_downloader.py:81: in _download_file
+    raise ConanException("Error downloading file %s: '%s'" % (url, exc))
+E   conan.errors.ConanException: Error downloading file http://fake.remote/v2/v2/conans/pkg/1.0/_/_/revisions/rrev1/packages/pkgid1/revisions/prev1/files/conan_package.tgz: 'network access not expected: http://fake.remote/v2/v2/conans/pkg/1.0/_/_/revisions/rrev1/packages/pkgid1/revisions/prev1/files/conan_package.tgz'
+=========================== short test summary info ============================
+FAILED test/unittests/client/rest/test_download_cache_populated_on_upload.py::test_cache_file_makes_following_download_a_noop
+FAILED test/unittests/client/rest/test_download_cache_populated_on_upload.py::test_cache_file_stores_copy_at_cached_path_and_keeps_source
+FAILED test/unittests/client/rest/test_download_cache_populated_on_upload.py::test_uploaded_compressed_package_is_served_from_download_cache
+3 failed, 2 passed in 0.31s

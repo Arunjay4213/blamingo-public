@@ -1,0 +1,299 @@
+{
+  "task_id": "getsentry__sentry-python-8215",
+  "repo": "getsentry/sentry-python",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [
+      {
+        "path": "sentry_sdk/integrations/mcp.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "sentry_sdk/integrations/__init__.py",
+        "reason": "ForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "NotTried",
+        "detail": "No question was asked."
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "Checking Flask's minimum version costs about as much as looking up one package.",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [],
+    "assumptions": [
+      {
+        "topic": "Broken or unreadable metadata",
+        "choices": [
+          "If the lookup raises any other exception, or the version is None or empty, return None instead of letting sentry_sdk.init() fail."
+        ]
+      },
+      {
+        "topic": "Caching of single lookups",
+        "choices": [
+          "No caching. Each package_version call does one targeted lookup, and it does not fill the shared installed-modules list."
+        ]
+      },
+      {
+        "topic": "Effect of None on integrations",
+        "choices": [
+          "Unchanged: integrations get None and react through the existing _check_minimum_version handling, with no new warning or log message."
+        ]
+      },
+      {
+        "topic": "How a package is looked up on Python 3.8+",
+        "choices": [
+          "Call importlib.metadata.version(name) for just the requested package. Do not scan or parse every installed distribution."
+        ]
+      },
+      {
+        "topic": "How the package name is looked up",
+        "choices": [
+          "Pass the given name to importlib.metadata.version. If that is not found, retry with the PEP 503 normalized form (lowercase, runs of -_. collapsed to '-') and then with the underscore form. This keeps names like 'huggingface_hub' or 'Flask' resolving the same way they do today, including on Python 3.8/3.9."
+        ]
+      },
+      {
+        "topic": "Modules list sent on events",
+        "choices": [
+          "Unchanged: ModulesIntegration still builds the full installed-modules list lazily on the first non-transaction event and attaches it as before."
+        ]
+      },
+      {
+        "topic": "Package not installed",
+        "choices": [
+          "Return None when every name variant raises PackageNotFoundError. Do not fall back to the full scan of installed packages."
+        ]
+      },
+      {
+        "topic": "Python < 3.8 or no importlib.metadata",
+        "choices": [
+          "Keep the existing behaviour: scan all installed modules (pkg_resources) and match on the normalized name."
+        ]
+      },
+      {
+        "topic": "Same package installed more than once on sys.path",
+        "choices": [
+          "Use the first match on sys.path, the one importlib.metadata.version picks. This matches the first-wins behaviour of the current scan."
+        ]
+      },
+      {
+        "topic": "Unparseable version string",
+        "choices": [
+          "Unchanged: run the string through parse_version and return None if it cannot be parsed."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "Checking Flask's minimum version costs about as much as looking up one package."
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/test_package_version_lookup_cost.py": "import ast\nimport os\nimport subprocess\nimport sys\n\nimport pytest\n\nimport sentry_sdk\n\nFILLER_COUNT = 6000\n\nSCRIPT = (\n    \"import time\\n\"\n    \"from sentry_sdk.utils import package_version\\n\"\n    \"t = time.perf_counter()\\n\"\n    \"v = package_version('flask')\\n\"\n    \"d = time.perf_counter() - t\\n\"\n    \"print(repr((v, d)))\\n\"\n)\n\n\ndef _write_dist(base, dir_name, name, version):\n    dist_dir = base / dir_name\n    dist_dir.mkdir()\n    (dist_dir / \"METADATA\").write_text(\n        \"Metadata-Version: 2.1\\nName: %s\\nVersion: %s\\n\" % (name, version)\n    )\n\n\n@pytest.fixture(scope=\"module\")\ndef environments(tmp_path_factory):\n    small = tmp_path_factory.mktemp(\"few_packages\")\n    _write_dist(small, \"flask-2.3.0.dist-info\", \"Flask\", \"2.3.0\")\n\n    big = tmp_path_factory.mktemp(\"many_packages\")\n    _write_dist(big, \"flask-2.3.0.dist-info\", \"Flask\", \"2.3.0\")\n    for i in range(FILLER_COUNT):\n        _write_dist(\n            big,\n            \"filler_pkg_%d-1.0.0.dist-info\" % i,\n            \"filler-pkg-%d\" % i,\n            \"1.0.%d\" % i,\n        )\n    return small, big\n\n\ndef _run(extra_path):\n    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(sentry_sdk.__file__)))\n    env = dict(os.environ)\n    parts = [str(extra_path), repo_root]\n    if env.get(\"PYTHONPATH\"):\n        parts.append(env[\"PYTHONPATH\"])\n    env[\"PYTHONPATH\"] = os.pathsep.join(parts)\n    out = subprocess.run(\n        [sys.executable, \"-c\", SCRIPT],\n        env=env,\n        stdout=subprocess.PIPE,\n        stderr=subprocess.PIPE,\n        check=True,\n        universal_newlines=True,\n    ).stdout\n    last_line = out.strip().splitlines()[-1]\n    return ast.literal_eval(last_line)\n\n\ndef _best(extra_path, runs=3):\n    results = [_run(extra_path) for _ in range(runs)]\n    versions = {r[0] for r in results}\n    return versions, min(r[1] for r in results)\n\n\ndef test_flask_version_is_found_with_few_or_many_packages_installed(environments):\n    \"\"\"Looking up Flask's version gives its parsed version whether few or many packages are installed.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    small, big = environments\n    assert _run(small)[0] == (2, 3, 0)\n    assert _run(big)[0] == (2, 3, 0)\n\n\ndef test_flask_version_lookup_cost_does_not_grow_with_installed_packages(environments):\n    \"\"\"Looking up Flask's version with thousands of extra installed packages costs about as much as with none extra.\n\n    Checks the answer on: R1\n    \"\"\"\n    small, big = environments\n    # warm the file system cache for both environments\n    _run(small)\n    _run(big)\n\n    small_versions, small_time = _best(small)\n    big_versions, big_time = _best(big)\n\n    assert small_versions == {(2, 3, 0)}\n    assert big_versions == {(2, 3, 0)}\n    assert big_time <= 3 * small_time + 0.05, (\n        \"package_version('flask') took %.1f ms with %d extra packages, \"\n        \"but %.1f ms without them\"\n        % (big_time * 1000, FILLER_COUNT, small_time * 1000)\n    )\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/test_package_version_lookup_cost.py::test_flask_version_is_found_with_few_or_many_packages_installed",
+      "behaviour": "Looking up Flask's version gives its parsed version whether few or many packages are installed.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_package_version_lookup_cost.py::test_flask_version_lookup_cost_does_not_grow_with_installed_packages",
+      "behaviour": "Looking up Flask's version with thousands of extra installed packages costs about as much as with none extra.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Passed",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-2",
+      "verdict": "Passed",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-3",
+      "verdict": "Passed",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 3,
+    "unnoticed": 2,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "sentry_sdk/utils.py",
+        "scope_kind": "Module",
+        "scope": "sentry_sdk.utils",
+        "first_line": 32,
+        "last_line": 32,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "sentry_sdk/utils.py",
+        "scope_kind": "Module",
+        "scope": "sentry_sdk.utils",
+        "first_line": 34,
+        "last_line": 34,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "sentry_sdk/utils.py",
+        "scope_kind": "Function",
+        "scope": "package_version",
+        "first_line": 1849,
+        "last_line": 1849,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "sentry_sdk/utils.py",
+        "scope_kind": "Function",
+        "scope": "package_version",
+        "first_line": 1853,
+        "last_line": 1853,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "sentry_sdk/utils.py",
+        "scope_kind": "Function",
+        "scope": "package_version",
+        "first_line": 1855,
+        "last_line": 1855,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": []
+  },
+  "spend": {
+    "calls": 7,
+    "usd": 0.993804,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 7,
+        "usd": 0.993804
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

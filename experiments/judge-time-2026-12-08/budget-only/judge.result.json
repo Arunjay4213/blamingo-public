@@ -1,0 +1,1215 @@
+{
+ "state": "Passed",
+ "task": "t20261203-1",
+ "head_commit": "5146df9738a048738d9c7afd572d1bb012d0b16b",
+ "feedback": "",
+ "failed_behaviours": [],
+ "skipped_behaviours": [],
+ "verdict": "Passed",
+ "edits_state": "TimeBudgetReached",
+ "edits_run": 87,
+ "edits_not_run": 63,
+ "unnoticed_edits": [
+  {
+   "path": "connector/src/blamingo_connector/relay.py",
+   "scope_kind": "Class",
+   "scope": "TaskEnding",
+   "first_line": 36,
+   "last_line": 36,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/relay.py",
+   "scope_kind": "Class",
+   "scope": "TaskEnding",
+   "first_line": 37,
+   "last_line": 37,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/relay.py",
+   "scope_kind": "Class",
+   "scope": "TaskEnding",
+   "first_line": 38,
+   "last_line": 38,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/relay.py",
+   "scope_kind": "Class",
+   "scope": "TaskEnding",
+   "first_line": 39,
+   "last_line": 39,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/relay.py",
+   "scope_kind": "Class",
+   "scope": "JudgeRunState",
+   "first_line": 45,
+   "last_line": 45,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/relay.py",
+   "scope_kind": "Class",
+   "scope": "JudgeRunState",
+   "first_line": 46,
+   "last_line": 46,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/relay.py",
+   "scope_kind": "Class",
+   "scope": "JudgeRunState",
+   "first_line": 47,
+   "last_line": 47,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/relay.py",
+   "scope_kind": "Class",
+   "scope": "JudgeRunState",
+   "first_line": 48,
+   "last_line": 48,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/relay.py",
+   "scope_kind": "Class",
+   "scope": "JudgeRunState",
+   "first_line": 49,
+   "last_line": 49,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/relay.py",
+   "scope_kind": "Class",
+   "scope": "JudgeRunState",
+   "first_line": 50,
+   "last_line": 50,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/relay.py",
+   "scope_kind": "Class",
+   "scope": "JudgeRunState",
+   "first_line": 51,
+   "last_line": 51,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/relay.py",
+   "scope_kind": "Class",
+   "scope": "TaskStatus",
+   "first_line": 93,
+   "last_line": 93,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/relay.py",
+   "scope_kind": "Class",
+   "scope": "TaskStatus",
+   "first_line": 94,
+   "last_line": 94,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/relay.py",
+   "scope_kind": "Function",
+   "scope": "post_task",
+   "first_line": 149,
+   "last_line": 149,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/relay.py",
+   "scope_kind": "Function",
+   "scope": "get_task",
+   "first_line": 183,
+   "last_line": 189,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/relay.py",
+   "scope_kind": "Function",
+   "scope": "_known_name",
+   "first_line": 193,
+   "last_line": 193,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/relay.py",
+   "scope_kind": "Function",
+   "scope": "_known_name",
+   "first_line": 193,
+   "last_line": 193,
+   "kind": "Negated"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Module",
+   "scope": "connector.src.blamingo_connector.server",
+   "first_line": 23,
+   "last_line": 23,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Module",
+   "scope": "connector.src.blamingo_connector.server",
+   "first_line": 43,
+   "last_line": 56,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Module",
+   "scope": "connector.src.blamingo_connector.server",
+   "first_line": 57,
+   "last_line": 57,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Module",
+   "scope": "connector.src.blamingo_connector.server",
+   "first_line": 59,
+   "last_line": 59,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Module",
+   "scope": "connector.src.blamingo_connector.server",
+   "first_line": 60,
+   "last_line": 63,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Module",
+   "scope": "connector.src.blamingo_connector.server",
+   "first_line": 65,
+   "last_line": 71,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Module",
+   "scope": "connector.src.blamingo_connector.server",
+   "first_line": 73,
+   "last_line": 81,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Module",
+   "scope": "connector.src.blamingo_connector.server",
+   "first_line": 77,
+   "last_line": 77,
+   "kind": "Negated"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Module",
+   "scope": "connector.src.blamingo_connector.server",
+   "first_line": 82,
+   "last_line": 82,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Module",
+   "scope": "connector.src.blamingo_connector.server",
+   "first_line": 152,
+   "last_line": 165,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Function",
+   "scope": "build_server.wait",
+   "first_line": 281,
+   "last_line": 281,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Function",
+   "scope": "build_server.wait",
+   "first_line": 282,
+   "last_line": 282,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Function",
+   "scope": "build_server.shown",
+   "first_line": 286,
+   "last_line": 286,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Function",
+   "scope": "build_server.shown",
+   "first_line": 289,
+   "last_line": 289,
+   "kind": "Negated"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Function",
+   "scope": "build_server.shown",
+   "first_line": 290,
+   "last_line": 290,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Function",
+   "scope": "build_server.shown",
+   "first_line": 292,
+   "last_line": 292,
+   "kind": "Negated"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Function",
+   "scope": "build_server.shown",
+   "first_line": 293,
+   "last_line": 293,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Function",
+   "scope": "build_server.shown",
+   "first_line": 294,
+   "last_line": 294,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Function",
+   "scope": "build_server.shown",
+   "first_line": 295,
+   "last_line": 295,
+   "kind": "Negated"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Function",
+   "scope": "build_server.shown",
+   "first_line": 296,
+   "last_line": 296,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Function",
+   "scope": "build_server.shown",
+   "first_line": 297,
+   "last_line": 297,
+   "kind": "Negated"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Function",
+   "scope": "build_server.shown",
+   "first_line": 298,
+   "last_line": 298,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Function",
+   "scope": "build_server.shown",
+   "first_line": 299,
+   "last_line": 299,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Class",
+   "scope": "ShownVerdict",
+   "first_line": 333,
+   "last_line": 333,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Class",
+   "scope": "ShownVerdict",
+   "first_line": 334,
+   "last_line": 334,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Class",
+   "scope": "ShownVerdict",
+   "first_line": 335,
+   "last_line": 335,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Class",
+   "scope": "ShownVerdict",
+   "first_line": 336,
+   "last_line": 336,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Function",
+   "scope": "why",
+   "first_line": 346,
+   "last_line": 346,
+   "kind": "Negated"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Function",
+   "scope": "why",
+   "first_line": 347,
+   "last_line": 347,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Function",
+   "scope": "why",
+   "first_line": 349,
+   "last_line": 351,
+   "kind": "Negated"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Function",
+   "scope": "why",
+   "first_line": 353,
+   "last_line": 353,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/src/blamingo_connector/server.py",
+   "scope_kind": "Function",
+   "scope": "why",
+   "first_line": 354,
+   "last_line": 354,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/tests/fake_blamingo.py",
+   "scope_kind": "Class",
+   "scope": "FakeTask",
+   "first_line": 27,
+   "last_line": 27,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/tests/fake_blamingo.py",
+   "scope_kind": "Class",
+   "scope": "FakeTask",
+   "first_line": 28,
+   "last_line": 28,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/tests/fake_blamingo.py",
+   "scope_kind": "Class",
+   "scope": "FakeBlamingo",
+   "first_line": 71,
+   "last_line": 71,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/tests/fake_blamingo.py",
+   "scope_kind": "Function",
+   "scope": "FakeBlamingo.answer",
+   "first_line": 105,
+   "last_line": 105,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/tests/fake_blamingo.py",
+   "scope_kind": "Function",
+   "scope": "FakeBlamingo.answer",
+   "first_line": 105,
+   "last_line": 105,
+   "kind": "Negated"
+  },
+  {
+   "path": "connector/tests/fake_blamingo.py",
+   "scope_kind": "Function",
+   "scope": "FakeBlamingo.answer",
+   "first_line": 106,
+   "last_line": 106,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/tests/fake_blamingo.py",
+   "scope_kind": "Function",
+   "scope": "FakeBlamingo.answer",
+   "first_line": 112,
+   "last_line": 112,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/tests/fake_blamingo.py",
+   "scope_kind": "Function",
+   "scope": "FakeBlamingo.answer",
+   "first_line": 113,
+   "last_line": 113,
+   "kind": "Negated"
+  },
+  {
+   "path": "connector/tests/fake_blamingo.py",
+   "scope_kind": "Function",
+   "scope": "FakeBlamingo.answer",
+   "first_line": 114,
+   "last_line": 114,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/tests/fake_blamingo.py",
+   "scope_kind": "Function",
+   "scope": "FakeBlamingo.answer",
+   "first_line": 115,
+   "last_line": 115,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/tests/fake_blamingo.py",
+   "scope_kind": "Function",
+   "scope": "FakeBlamingo.answer",
+   "first_line": 125,
+   "last_line": 125,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/tests/fake_blamingo.py",
+   "scope_kind": "Function",
+   "scope": "FakeBlamingo.answer",
+   "first_line": 132,
+   "last_line": 132,
+   "kind": "Removed"
+  },
+  {
+   "path": "connector/tests/fake_blamingo.py",
+   "scope_kind": "Function",
+   "scope": "FakeBlamingo.answer",
+   "first_line": 136,
+   "last_line": 136,
+   "kind": "Removed"
+  },
+  {
+   "path": "server/src/blamingo_server/github.py",
+   "scope_kind": "Function",
+   "scope": "api_request",
+   "first_line": 238,
+   "last_line": 238,
+   "kind": "Negated"
+  },
+  {
+   "path": "server/src/blamingo_server/github.py",
+   "scope_kind": "Function",
+   "scope": "api_request",
+   "first_line": 245,
+   "last_line": 245,
+   "kind": "Negated"
+  },
+  {
+   "path": "server/src/blamingo_server/relay.py",
+   "scope_kind": "Function",
+   "scope": "_answer",
+   "first_line": 126,
+   "last_line": 127,
+   "kind": "Removed"
+  },
+  {
+   "path": "vault-repo/e2e/client.py",
+   "scope_kind": "Class",
+   "scope": "ClientMode",
+   "first_line": 19,
+   "last_line": 19,
+   "kind": "Removed"
+  },
+  {
+   "path": "vault-repo/e2e/client.py",
+   "scope_kind": "Class",
+   "scope": "ClientMode",
+   "first_line": 20,
+   "last_line": 20,
+   "kind": "Removed"
+  },
+  {
+   "path": "vault-repo/e2e/client.py",
+   "scope_kind": "Module",
+   "scope": "vault-repo.e2e.client",
+   "first_line": 23,
+   "last_line": 23,
+   "kind": "Removed"
+  },
+  {
+   "path": "vault-repo/e2e/client.py",
+   "scope_kind": "Module",
+   "scope": "vault-repo.e2e.client",
+   "first_line": 24,
+   "last_line": 24,
+   "kind": "Removed"
+  },
+  {
+   "path": "vault-repo/e2e/client.py",
+   "scope_kind": "Class",
+   "scope": "ScenarioState",
+   "first_line": 30,
+   "last_line": 30,
+   "kind": "Removed"
+  },
+  {
+   "path": "vault-repo/e2e/client.py",
+   "scope_kind": "Module",
+   "scope": "vault-repo.e2e.client",
+   "first_line": 70,
+   "last_line": 70,
+   "kind": "Removed"
+  },
+  {
+   "path": "vault-repo/e2e/client.py",
+   "scope_kind": "Function",
+   "scope": "run_scenario",
+   "first_line": 125,
+   "last_line": 125,
+   "kind": "Removed"
+  },
+  {
+   "path": "vault-repo/e2e/client.py",
+   "scope_kind": "Function",
+   "scope": "run_scenario",
+   "first_line": 128,
+   "last_line": 128,
+   "kind": "Removed"
+  }
+ ],
+ "attempts_used": 1,
+ "attempts_left": 4,
+ "certificate": {
+  "agent": "claude-code",
+  "answers": [],
+  "base_commit": "30dbf67a34b71d8306ae502b63c5459134bac639",
+  "change_sha256": "3fccae46c7e3f3c18ee68e988218ac6b5d495d634a537165bc99d3a84ac2591e",
+  "edits": {
+   "left_out": 5,
+   "not_edited": 4,
+   "not_run": 63,
+   "not_valid_python": 0,
+   "noticed": 14,
+   "state": "TimeBudgetReached",
+   "unnoticed": 73,
+   "unnoticed_edits": [
+    {
+     "first_line": 36,
+     "kind": "Removed",
+     "last_line": 36,
+     "path": "connector/src/blamingo_connector/relay.py",
+     "scope": "TaskEnding",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 37,
+     "kind": "Removed",
+     "last_line": 37,
+     "path": "connector/src/blamingo_connector/relay.py",
+     "scope": "TaskEnding",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 38,
+     "kind": "Removed",
+     "last_line": 38,
+     "path": "connector/src/blamingo_connector/relay.py",
+     "scope": "TaskEnding",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 39,
+     "kind": "Removed",
+     "last_line": 39,
+     "path": "connector/src/blamingo_connector/relay.py",
+     "scope": "TaskEnding",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 45,
+     "kind": "Removed",
+     "last_line": 45,
+     "path": "connector/src/blamingo_connector/relay.py",
+     "scope": "JudgeRunState",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 46,
+     "kind": "Removed",
+     "last_line": 46,
+     "path": "connector/src/blamingo_connector/relay.py",
+     "scope": "JudgeRunState",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 47,
+     "kind": "Removed",
+     "last_line": 47,
+     "path": "connector/src/blamingo_connector/relay.py",
+     "scope": "JudgeRunState",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 48,
+     "kind": "Removed",
+     "last_line": 48,
+     "path": "connector/src/blamingo_connector/relay.py",
+     "scope": "JudgeRunState",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 49,
+     "kind": "Removed",
+     "last_line": 49,
+     "path": "connector/src/blamingo_connector/relay.py",
+     "scope": "JudgeRunState",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 50,
+     "kind": "Removed",
+     "last_line": 50,
+     "path": "connector/src/blamingo_connector/relay.py",
+     "scope": "JudgeRunState",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 51,
+     "kind": "Removed",
+     "last_line": 51,
+     "path": "connector/src/blamingo_connector/relay.py",
+     "scope": "JudgeRunState",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 93,
+     "kind": "Removed",
+     "last_line": 93,
+     "path": "connector/src/blamingo_connector/relay.py",
+     "scope": "TaskStatus",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 94,
+     "kind": "Removed",
+     "last_line": 94,
+     "path": "connector/src/blamingo_connector/relay.py",
+     "scope": "TaskStatus",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 149,
+     "kind": "Removed",
+     "last_line": 149,
+     "path": "connector/src/blamingo_connector/relay.py",
+     "scope": "post_task",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 183,
+     "kind": "Removed",
+     "last_line": 189,
+     "path": "connector/src/blamingo_connector/relay.py",
+     "scope": "get_task",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 193,
+     "kind": "Removed",
+     "last_line": 193,
+     "path": "connector/src/blamingo_connector/relay.py",
+     "scope": "_known_name",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 193,
+     "kind": "Negated",
+     "last_line": 193,
+     "path": "connector/src/blamingo_connector/relay.py",
+     "scope": "_known_name",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 23,
+     "kind": "Removed",
+     "last_line": 23,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "connector.src.blamingo_connector.server",
+     "scope_kind": "Module"
+    },
+    {
+     "first_line": 43,
+     "kind": "Removed",
+     "last_line": 56,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "connector.src.blamingo_connector.server",
+     "scope_kind": "Module"
+    },
+    {
+     "first_line": 57,
+     "kind": "Removed",
+     "last_line": 57,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "connector.src.blamingo_connector.server",
+     "scope_kind": "Module"
+    },
+    {
+     "first_line": 59,
+     "kind": "Removed",
+     "last_line": 59,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "connector.src.blamingo_connector.server",
+     "scope_kind": "Module"
+    },
+    {
+     "first_line": 60,
+     "kind": "Removed",
+     "last_line": 63,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "connector.src.blamingo_connector.server",
+     "scope_kind": "Module"
+    },
+    {
+     "first_line": 65,
+     "kind": "Removed",
+     "last_line": 71,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "connector.src.blamingo_connector.server",
+     "scope_kind": "Module"
+    },
+    {
+     "first_line": 73,
+     "kind": "Removed",
+     "last_line": 81,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "connector.src.blamingo_connector.server",
+     "scope_kind": "Module"
+    },
+    {
+     "first_line": 77,
+     "kind": "Negated",
+     "last_line": 77,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "connector.src.blamingo_connector.server",
+     "scope_kind": "Module"
+    },
+    {
+     "first_line": 82,
+     "kind": "Removed",
+     "last_line": 82,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "connector.src.blamingo_connector.server",
+     "scope_kind": "Module"
+    },
+    {
+     "first_line": 152,
+     "kind": "Removed",
+     "last_line": 165,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "connector.src.blamingo_connector.server",
+     "scope_kind": "Module"
+    },
+    {
+     "first_line": 281,
+     "kind": "Removed",
+     "last_line": 281,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "build_server.wait",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 282,
+     "kind": "Removed",
+     "last_line": 282,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "build_server.wait",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 286,
+     "kind": "Removed",
+     "last_line": 286,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "build_server.shown",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 289,
+     "kind": "Negated",
+     "last_line": 289,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "build_server.shown",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 290,
+     "kind": "Removed",
+     "last_line": 290,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "build_server.shown",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 292,
+     "kind": "Negated",
+     "last_line": 292,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "build_server.shown",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 293,
+     "kind": "Removed",
+     "last_line": 293,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "build_server.shown",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 294,
+     "kind": "Removed",
+     "last_line": 294,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "build_server.shown",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 295,
+     "kind": "Negated",
+     "last_line": 295,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "build_server.shown",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 296,
+     "kind": "Removed",
+     "last_line": 296,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "build_server.shown",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 297,
+     "kind": "Negated",
+     "last_line": 297,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "build_server.shown",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 298,
+     "kind": "Removed",
+     "last_line": 298,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "build_server.shown",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 299,
+     "kind": "Removed",
+     "last_line": 299,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "build_server.shown",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 333,
+     "kind": "Removed",
+     "last_line": 333,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "ShownVerdict",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 334,
+     "kind": "Removed",
+     "last_line": 334,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "ShownVerdict",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 335,
+     "kind": "Removed",
+     "last_line": 335,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "ShownVerdict",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 336,
+     "kind": "Removed",
+     "last_line": 336,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "ShownVerdict",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 346,
+     "kind": "Negated",
+     "last_line": 346,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "why",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 347,
+     "kind": "Removed",
+     "last_line": 347,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "why",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 349,
+     "kind": "Negated",
+     "last_line": 351,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "why",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 353,
+     "kind": "Removed",
+     "last_line": 353,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "why",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 354,
+     "kind": "Removed",
+     "last_line": 354,
+     "path": "connector/src/blamingo_connector/server.py",
+     "scope": "why",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 27,
+     "kind": "Removed",
+     "last_line": 27,
+     "path": "connector/tests/fake_blamingo.py",
+     "scope": "FakeTask",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 28,
+     "kind": "Removed",
+     "last_line": 28,
+     "path": "connector/tests/fake_blamingo.py",
+     "scope": "FakeTask",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 71,
+     "kind": "Removed",
+     "last_line": 71,
+     "path": "connector/tests/fake_blamingo.py",
+     "scope": "FakeBlamingo",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 105,
+     "kind": "Removed",
+     "last_line": 105,
+     "path": "connector/tests/fake_blamingo.py",
+     "scope": "FakeBlamingo.answer",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 105,
+     "kind": "Negated",
+     "last_line": 105,
+     "path": "connector/tests/fake_blamingo.py",
+     "scope": "FakeBlamingo.answer",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 106,
+     "kind": "Removed",
+     "last_line": 106,
+     "path": "connector/tests/fake_blamingo.py",
+     "scope": "FakeBlamingo.answer",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 112,
+     "kind": "Removed",
+     "last_line": 112,
+     "path": "connector/tests/fake_blamingo.py",
+     "scope": "FakeBlamingo.answer",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 113,
+     "kind": "Negated",
+     "last_line": 113,
+     "path": "connector/tests/fake_blamingo.py",
+     "scope": "FakeBlamingo.answer",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 114,
+     "kind": "Removed",
+     "last_line": 114,
+     "path": "connector/tests/fake_blamingo.py",
+     "scope": "FakeBlamingo.answer",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 115,
+     "kind": "Removed",
+     "last_line": 115,
+     "path": "connector/tests/fake_blamingo.py",
+     "scope": "FakeBlamingo.answer",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 125,
+     "kind": "Removed",
+     "last_line": 125,
+     "path": "connector/tests/fake_blamingo.py",
+     "scope": "FakeBlamingo.answer",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 132,
+     "kind": "Removed",
+     "last_line": 132,
+     "path": "connector/tests/fake_blamingo.py",
+     "scope": "FakeBlamingo.answer",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 136,
+     "kind": "Removed",
+     "last_line": 136,
+     "path": "connector/tests/fake_blamingo.py",
+     "scope": "FakeBlamingo.answer",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 238,
+     "kind": "Negated",
+     "last_line": 238,
+     "path": "server/src/blamingo_server/github.py",
+     "scope": "api_request",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 245,
+     "kind": "Negated",
+     "last_line": 245,
+     "path": "server/src/blamingo_server/github.py",
+     "scope": "api_request",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 126,
+     "kind": "Removed",
+     "last_line": 127,
+     "path": "server/src/blamingo_server/relay.py",
+     "scope": "_answer",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 19,
+     "kind": "Removed",
+     "last_line": 19,
+     "path": "vault-repo/e2e/client.py",
+     "scope": "ClientMode",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 20,
+     "kind": "Removed",
+     "last_line": 20,
+     "path": "vault-repo/e2e/client.py",
+     "scope": "ClientMode",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 23,
+     "kind": "Removed",
+     "last_line": 23,
+     "path": "vault-repo/e2e/client.py",
+     "scope": "vault-repo.e2e.client",
+     "scope_kind": "Module"
+    },
+    {
+     "first_line": 24,
+     "kind": "Removed",
+     "last_line": 24,
+     "path": "vault-repo/e2e/client.py",
+     "scope": "vault-repo.e2e.client",
+     "scope_kind": "Module"
+    },
+    {
+     "first_line": 30,
+     "kind": "Removed",
+     "last_line": 30,
+     "path": "vault-repo/e2e/client.py",
+     "scope": "ScenarioState",
+     "scope_kind": "Class"
+    },
+    {
+     "first_line": 70,
+     "kind": "Removed",
+     "last_line": 70,
+     "path": "vault-repo/e2e/client.py",
+     "scope": "vault-repo.e2e.client",
+     "scope_kind": "Module"
+    },
+    {
+     "first_line": 125,
+     "kind": "Removed",
+     "last_line": 125,
+     "path": "vault-repo/e2e/client.py",
+     "scope": "run_scenario",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 128,
+     "kind": "Removed",
+     "last_line": 128,
+     "path": "vault-repo/e2e/client.py",
+     "scope": "run_scenario",
+     "scope_kind": "Function"
+    }
+   ]
+  },
+  "head_commit": "5146df9738a048738d9c7afd572d1bb012d0b16b",
+  "issued_at": "2026-12-08T01:28:08Z",
+  "model": "unknown",
+  "proofs": [],
+  "repo": "Arunjay4213/blamingo",
+  "signature": "3fZ2PuL2j6F00TLUH9FhNPduB9JnOWQ95lHUqNuMgtFsQz1QvRem11iCRDhYKOo+VDqb6gaiLNjJMmw5H1uAAA==",
+  "suite_sha256": "7dfbf7f4ceaf83eb6d4cbec3b9de65632d2c1ecb63651575c167cb2d7b8baccd",
+  "ticket_id": "t20261203-1",
+  "verdict": "Passed",
+  "workspace_sha256": "58f54c4dbe29ff74a956400218a06075153b49870d3a1eb26b460658f28a9d23"
+ },
+ "proofs": [],
+ "proofs_state": "NoRuleToProve",
+ "proofs_spend_usd": 0.0,
+ "spend_usd": 0
+}

@@ -1,0 +1,45 @@
+diff -ruN /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4402/base/changes/4402.bugfix.md /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4402/gold/changes/4402.bugfix.md
+--- /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4402/base/changes/4402.bugfix.md	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4402/gold/changes/4402.bugfix.md	2026-12-07 23:52:41.931243401 +0000
+@@ -0,0 +1,5 @@
++Fixed `FsspecStore.list_dir` over HTTP returning entries that are not children
++of the listed directory. A link to the site root on the index page made a group
++list itself as a member named `""`, in-page anchor links such as `#usage` were
++returned as keys, and directory names kept a trailing `/`. `list_dir` now
++returns each direct child once, by its bare name.
+diff -ruN /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4402/base/src/zarr/storage/_fsspec.py /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4402/gold/src/zarr/storage/_fsspec.py
+--- /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4402/base/src/zarr/storage/_fsspec.py	2026-12-07 23:52:40.836252910 +0000
++++ /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4402/gold/src/zarr/storage/_fsspec.py	2026-12-07 23:52:41.931243401 +0000
+@@ -1,5 +1,6 @@
+ from __future__ import annotations
+ 
++import posixpath
+ import warnings
+ from contextlib import suppress
+ from typing import TYPE_CHECKING, Any
+@@ -431,8 +432,23 @@
+             allfiles = await self.fs._ls(prefix, detail=False)
+         except FileNotFoundError:
+             return
+-        for onefile in (a.replace(f"{prefix}/", "") for a in allfiles):
+-            yield onefile.removeprefix(self.path).removeprefix("/")
++        seen: set[str] = set()
++        for onefile in allfiles:
++            name = onefile.replace(f"{prefix}/", "").removeprefix(self.path).removeprefix("/")
++            if onefile.startswith(("http://", "https://")):
++                # An HTTP listing is scraped from the links on an HTML page. In-page anchors
++                # and queries name the page itself, not an object, and relative links such
++                # as "./a" need normalizing.
++                if "#" in name or "?" in name:
++                    continue
++                name = posixpath.normpath(name)
++            # Only direct children, each once: an HTTP listing marks directories with a
++            # trailing "/", and a link back to the listed directory reduces to "" or ".".
++            name = name.rstrip("/")
++            if name in ("", ".", "..") or "/" in name or name in seen:
++                continue
++            seen.add(name)
++            yield name
+ 
+     async def list_prefix(self, prefix: str) -> AsyncIterator[str]:
+         # docstring inherited

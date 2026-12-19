@@ -1,0 +1,22 @@
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4259/base/docs/changelog/4237.bugfix.rst /var/tmp/auditor-replay-30/tox-dev__tox-4259/gold/docs/changelog/4237.bugfix.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4259/base/docs/changelog/4237.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4259/gold/docs/changelog/4237.bugfix.rst	2026-11-24 19:16:42.727369354 +0000
+@@ -0,0 +1 @@
++Mask values when a flag or environment variable name contains a secret keyword after a newline.
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4259/base/src/tox/util/redact.py /var/tmp/auditor-replay-30/tox-dev__tox-4259/gold/src/tox/util/redact.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4259/base/src/tox/util/redact.py	2026-11-24 19:16:42.304427352 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4259/gold/src/tox/util/redact.py	2026-11-24 19:16:42.729098413 +0000
+@@ -31,10 +31,10 @@
+     ( {keywords} )      # one of the secret keywords
+     .*                  # any suffix
+     """.format(keywords="|".join(_SECRET_KEYWORDS)),
+-    re.VERBOSE | re.IGNORECASE,
++    re.VERBOSE | re.IGNORECASE | re.DOTALL,  # a newline before a keyword must not expose its value
+ )
+-# Compile once for command logging; broken INI quotes and semicolon-separated overrides can fuse flags into one token.
+-_INLINE_FLAG_REGEX: Final[re.Pattern[str]] = re.compile(r"""(?<![^\s'"=;])-[^\s'"=]*=""")
++# Compile once for command logging; broken quotes, semicolons, and line breaks can fuse flags into one token.
++_INLINE_FLAG_REGEX: Final[re.Pattern[str]] = re.compile(r"""(?<![^\s'"=;])-(?:[^\s'"=]|[\r\n])*=""")
+ 
+ 
+ def redact_value(name: str, value: str) -> str:

@@ -1,0 +1,38 @@
+.FF.FFF                                                                  [100%]
+=================================== FAILURES ===================================
+_____________________ test_no_provision_error_hides_secret _____________________
+tests/test_mask_url_userinfo.py:44: in test_no_provision_error_hides_secret
+    assert "example-password" not in outcome.out
+E   AssertionError: assert 'example-password' not in 'ROOT: HandledError| provisioning explicitly disabled within /opt/venv/bin/python, but is missing [requires (has)]: demo-pkg @ https://user:example-password@example.invalid/demo_pkg-1.0-py3-none-any.whl\n'
+E     
+E     'example-password' is contained here:
+E       ROOT: HandledError| provisioning explicitly disabled within /opt/venv/bin/python, but is missing [requires (has)]: demo-pkg @ https://user:example-password@example.invalid/demo_pkg-1.0-py3-none-any.whl
+E     ?                                                                                                                                            ++++++++++++++++
+_________________ test_no_provision_error_masks_whole_userinfo _________________
+tests/test_mask_url_userinfo.py:54: in test_no_provision_error_masks_whole_userinfo
+    assert f"demo-pkg @ {MASKED_URL}" in outcome.out
+E   AssertionError: assert 'demo-pkg @ https://****@example.invalid/demo_pkg-1.0-py3-none-any.whl' in 'ROOT: HandledError| provisioning explicitly disabled within /opt/venv/bin/python, but is missing [requires (has)]: demo-pkg @ https://user:example-password@example.invalid/demo_pkg-1.0-py3-none-any.whl\n'
+E    +  where 'ROOT: HandledError| provisioning explicitly disabled within /opt/venv/bin/python, but is missing [requires (has)]: demo-pkg @ https://user:example-password@example.invalid/demo_pkg-1.0-py3-none-any.whl\n' = code: -2\ncmd: /opt/venv/bin/python -m tox l --no-provision\ncwd: /tmp/pytest-of-unknown/pytest-0/test_no_provision_error_masks_0/p\nstandard output\nROOT: HandledError| provisioning explicitly disabled within /opt/venv/bin/python, but is missing [requires (has)]: demo-pkg @ https://user:example-password@example.invalid/demo_pkg-1.0-py3-none-any.whl\n.out
+_____________________ test_displayed_command_hides_secret ______________________
+tests/test_mask_url_userinfo.py:77: in test_displayed_command_hides_secret
+    assert "example-password" not in shown
+E   AssertionError: assert 'example-password' not in 'python -m pip install https://user:example-password@example.invalid/demo_pkg-1.0-py3-none-any.whl'
+E     
+E     'example-password' is contained here:
+E       python -m pip install https://user:example-password@example.invalid/demo_pkg-1.0-py3-none-any.whl
+E     ?                                    ++++++++++++++++
+_____________ test_displayed_command_masks_userinfo_in_requirement _____________
+tests/test_mask_url_userinfo.py:88: in test_displayed_command_masks_userinfo_in_requirement
+    assert MASKED_URL in shown
+E   assert 'https://****@example.invalid/demo_pkg-1.0-py3-none-any.whl' in "python -m pip install 'demo-pkg @ https://user:example-password@example.invalid/demo_pkg-1.0-py3-none-any.whl'"
+______________ test_displayed_command_masks_userinfo_in_bare_url _______________
+tests/test_mask_url_userinfo.py:100: in test_displayed_command_masks_userinfo_in_bare_url
+    assert MASKED_URL in shown
+E   AssertionError: assert 'https://****@example.invalid/demo_pkg-1.0-py3-none-any.whl' in 'python -m pip install https://user:example-password@example.invalid/demo_pkg-1.0-py3-none-any.whl'
+=========================== short test summary info ============================
+FAILED tests/test_mask_url_userinfo.py::test_no_provision_error_hides_secret
+FAILED tests/test_mask_url_userinfo.py::test_no_provision_error_masks_whole_userinfo
+FAILED tests/test_mask_url_userinfo.py::test_displayed_command_hides_secret
+FAILED tests/test_mask_url_userinfo.py::test_displayed_command_masks_userinfo_in_requirement
+FAILED tests/test_mask_url_userinfo.py::test_displayed_command_masks_userinfo_in_bare_url
+5 failed, 2 passed in 0.32s

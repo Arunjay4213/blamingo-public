@@ -1,0 +1,91 @@
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4327/base/docs/changelog/4221.bugfix.rst /var/tmp/auditor-replay-30/tox-dev__tox-4327/gold/docs/changelog/4221.bugfix.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4327/base/docs/changelog/4221.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4327/gold/docs/changelog/4221.bugfix.rst	2026-11-24 19:16:51.631585615 +0000
+@@ -0,0 +1,2 @@
++A TOML type mismatch no longer includes an expanded string or container value. A malformed ``commands`` setting with
++``{env:...}`` reports its type instead of the substituted text.
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4327/base/src/tox/config/loader/toml/__init__.py /var/tmp/auditor-replay-30/tox-dev__tox-4327/gold/src/tox/config/loader/toml/__init__.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4327/base/src/tox/config/loader/toml/__init__.py	2026-11-24 19:16:51.192538918 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4327/gold/src/tox/config/loader/toml/__init__.py	2026-11-24 19:16:51.633001330 +0000
+@@ -110,6 +110,17 @@
+         return result
+ 
+     @override
++    def to(self, raw: TomlTypes, of_type: type[_V] | UnionType, factory: Factory[_V]) -> _V:
++        # Built-in numeric conversion errors quote input that may contain a substituted secret.
++        if isinstance(raw, str) and (of_type is int or of_type is float):
++            try:
++                return super().to(raw, of_type, factory)
++            except ValueError:
++                msg: Final[str] = f"value of type 'str' is not of type {of_type.__name__!r}"
++                raise TypeError(msg) from None
++        return super().to(raw, of_type, factory)
++
++    @override
+     def substitute(self, value: str, conf: Config, args: ConfigLoadArgs, *, of_type: type[_V] | UnionType) -> str:
+         reference: Final[TomlReplaceLoader] = TomlReplaceLoader(conf, self)
+         if of_type in {PythonDeps, PythonConstraints}:
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4327/base/src/tox/config/loader/toml/_validate.py /var/tmp/auditor-replay-30/tox-dev__tox-4327/gold/src/tox/config/loader/toml/_validate.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4327/base/src/tox/config/loader/toml/_validate.py	2026-11-24 19:16:51.192999926 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4327/gold/src/tox/config/loader/toml/_validate.py	2026-11-24 19:16:51.633029526 +0000
+@@ -34,9 +34,8 @@
+             for va in val:
+                 validate(va, entry_type)
+         else:
+-            msg = f"{val!r} is not list"
++            msg = f"{_describe(val)} is not list"
+     elif isclass(of_type) and issubclass(of_type, Command):
+-        # first we cast it to list then create commands, so for now validate it as a nested list
+         validate(val, list[str])
+     elif isclass(of_type) and issubclass(of_type, EnvList):
+         # validation is performed by TomlLoader.to_env_list
+@@ -49,8 +48,8 @@
+             for va in val.values():
+                 validate(va, value_type)
+         else:
+-            msg = f"{val!r} is not dictionary"
+-    elif casting_to in {Union, UnionType}:  # handle Optional values
++            msg = f"{_describe(val)} is not dictionary"
++    elif casting_to in {Union, UnionType}:
+         args: list[type[Any]] = list(type_args)
+         for arg in args:
+             try:
+@@ -59,27 +58,34 @@
+             except TypeError:
+                 pass
+         else:
+-            msg = f"{val!r} is not union of {', '.join(a.__name__ for a in args)}"
++            msg = f"{_describe(val)} is not union of {', '.join(a.__name__ for a in args)}"
+     elif casting_to in {Literal, type(Literal)}:
+         choice = type_args
+         if val not in choice:
+-            msg = f"{val!r} is not one of literal {','.join(repr(i) for i in choice)}"
++            msg = f"{_describe(val)} is not one of literal {','.join(repr(i) for i in choice)}"
+     elif not isinstance(val, of_type):
+         if issubclass(of_type, (bool, str, int)):
+             fail = True  # the enclosing branch established the value is not an instance already
+         else:
+-            try:  # check if it can be converted
++            try:
+                 cast("Callable[[TomlTypes], object]", of_type)(val)
+                 fail = False
+             except Exception:  # ruff:ignore[blind-except]
+                 fail = True
+         if fail:
+-            msg = f"{val!r} is not of type {of_type.__name__!r}"
++            msg = f"{_describe(val)} is not of type {of_type.__name__!r}"
+     if msg:
+         raise TypeError(msg)
+     return cast("T", val)
+ 
+ 
++def _describe(value: TomlTypes) -> str:
++    # Substitution can put secret text in values.
++    if value is None or isinstance(value, (bool, int, float)):
++        return repr(value)
++    return f"value of type {type(value).__name__!r}"
++
++
+ __all__ = [
+     "validate",
+ ]

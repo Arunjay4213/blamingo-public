@@ -1,0 +1,32 @@
+..FF                                                                     [100%]
+=================================== FAILURES ===================================
+_____________ test_empty_override_resolves_factor_to_empty_string ______________
+tests/config/test_factor_env_override_empty.py:72: in test_empty_override_resolves_factor_to_empty_string
+    assert lines == ["description = Mode []"]
+E   AssertionError: assert ['description = Mode [strict]'] == ['description = Mode []']
+E     
+E     At index 0 diff: 'description = Mode [strict]' != 'description = Mode []'
+E     
+E     Full diff:
+E       [
+E     -     'description = Mode []',
+E     +     'description = Mode [strict]',
+E     ?                          ++++++
+E       ]
+_______ test_empty_override_wins_over_env_factor_when_a_default_is_given _______
+tests/config/test_factor_env_override_empty.py:81: in test_empty_override_wins_over_env_factor_when_a_default_is_given
+    assert lines == ["description = Mode []"]
+E   AssertionError: assert ['description = Mode [strict]'] == ['description = Mode []']
+E     
+E     At index 0 diff: 'description = Mode [strict]' != 'description = Mode []'
+E     
+E     Full diff:
+E       [
+E     -     'description = Mode []',
+E     +     'description = Mode [strict]',
+E     ?                          ++++++
+E       ]
+=========================== short test summary info ============================
+FAILED tests/config/test_factor_env_override_empty.py::test_empty_override_resolves_factor_to_empty_string
+FAILED tests/config/test_factor_env_override_empty.py::test_empty_override_wins_over_env_factor_when_a_default_is_given
+2 failed, 2 passed in 0.28s

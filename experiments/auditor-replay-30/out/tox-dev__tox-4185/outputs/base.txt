@@ -1,0 +1,44 @@
+FFF.FF.                                                                  [100%]
+=================================== FAILURES ===================================
+_________________ test_env_default_ending_in_backslash_is_used _________________
+tests/config/loader/toml/test_toml_set_env_trailing_backslash.py:24: in test_env_default_ending_in_backslash_is_used
+    assert load_set_env_value(tox_project, entry, "TRAIL") == "C:\\tools\\"
+E   AssertionError: assert '{env:NOPE_TRAIL_TOX_4183_X:C:\\tools}' == 'C:\\tools\\'
+E     
+E     - C:\tools\
+E     + {env:NOPE_TRAIL_TOX_4183_X:C:\tools}
+_________________ test_env_default_of_a_lone_backslash_is_used _________________
+tests/config/loader/toml/test_toml_set_env_trailing_backslash.py:33: in test_env_default_of_a_lone_backslash_is_used
+    assert load_set_env_value(tox_project, entry, "BARE") == "\\"
+E   AssertionError: assert '{env:NOPE_BARE_TOX_4183_X:}' == '\\'
+E     
+E     - \
+E     + {env:NOPE_BARE_TOX_4183_X:}
+_____________ test_env_default_ending_in_three_backslashes_is_used _____________
+tests/config/loader/toml/test_toml_set_env_trailing_backslash.py:42: in test_env_default_ending_in_three_backslashes_is_used
+    assert load_set_env_value(tox_project, entry, "THREE") == "a\\\\\\"
+E   AssertionError: assert '{env:NOPE_THREE_TOX_4183_X:a\\\\}' == 'a\\\\\\'
+E     
+E     - a\\\
+E     + {env:NOPE_THREE_TOX_4183_X:a\\}
+________________ test_glob_default_ending_in_backslash_is_used _________________
+tests/config/loader/toml/test_toml_set_env_trailing_backslash.py:61: in test_glob_default_ending_in_backslash_is_used
+    assert load_set_env_value(tox_project, entry, "G") == "C:\\tools\\"
+E   AssertionError: assert '{glob:no-such-file-tox-4183-*.none:C:\\tools}' == 'C:\\tools\\'
+E     
+E     - C:\tools\
+E     + {glob:no-such-file-tox-4183-*.none:C:\tools}
+________________ test_glob_default_of_a_lone_backslash_is_used _________________
+tests/config/loader/toml/test_toml_set_env_trailing_backslash.py:70: in test_glob_default_of_a_lone_backslash_is_used
+    assert load_set_env_value(tox_project, entry, "G") == "\\"
+E   AssertionError: assert '{glob:no-such-file-tox-4183-*.none:}' == '\\'
+E     
+E     - \
+E     + {glob:no-such-file-tox-4183-*.none:}
+=========================== short test summary info ============================
+FAILED tests/config/loader/toml/test_toml_set_env_trailing_backslash.py::test_env_default_ending_in_backslash_is_used
+FAILED tests/config/loader/toml/test_toml_set_env_trailing_backslash.py::test_env_default_of_a_lone_backslash_is_used
+FAILED tests/config/loader/toml/test_toml_set_env_trailing_backslash.py::test_env_default_ending_in_three_backslashes_is_used
+FAILED tests/config/loader/toml/test_toml_set_env_trailing_backslash.py::test_glob_default_ending_in_backslash_is_used
+FAILED tests/config/loader/toml/test_toml_set_env_trailing_backslash.py::test_glob_default_of_a_lone_backslash_is_used
+5 failed, 2 passed in 0.36s

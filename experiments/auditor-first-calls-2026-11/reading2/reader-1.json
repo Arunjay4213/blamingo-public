@@ -1,0 +1,190 @@
+{
+  "tickets": [
+    {
+      "task_id": "getsentry__sentry-python-6790",
+      "failing_tests": [
+        {
+          "test": "tests/test_data_collection_experiment_flag.py::test_data_collection_experiment_key_is_an_optional_bool",
+          "class": "DifferentBehaviour",
+          "reason": "The merged change declares the key as `\"data_collection\": Optional[DataCollectionUserOptions]` (consts.py hunk at line 87, and the traceback diff `Name(id='DataCollectionUserOptions')` against `Name(id='bool')`), so the experiment takes the whole structured config dict, not a boolean switch."
+        },
+        {
+          "test": "tests/test_data_collection_experiment_flag.py::test_client_keeps_data_collection_experiment_value",
+          "class": "DifferentBehaviour",
+          "reason": "With True and False the merged change now reads `options.get(\"_experiments\", {}).get(\"data_collection\")` (data_collection.py line 223) and rejects a bool with `TypeError: data_collection must be a dict, got 'bool'` (data_collection.py:239 in the traceback); only the None case passes, so the value is validated as a dict, not kept as a bool."
+        }
+      ],
+      "tests_checking_something_unstated": [
+        {
+          "test": "tests/test_data_collection_experiment_flag.py::test_data_collection_key_sits_beside_existing_experiment_keys",
+          "reason": "Marked basis Stated (checks the ticket), but the one-line ticket names neither `_experiments` nor `enable_logs`; both come from the PR text and the repo, not the ticket."
+        },
+        {
+          "test": "tests/test_data_collection_experiment_flag.py::test_client_without_experiment_has_no_data_collection_flag_set",
+          "reason": "It checks the flag default (unset), which is the separate point `Flag default` that was left out as unsupported; its named point is only about name and location."
+        },
+        {
+          "test": "tests/test_data_collection_experiment_flag.py::test_client_keeps_data_collection_experiment_value",
+          "reason": "It checks that the raw value is stored unchanged in `client.options[\"_experiments\"]` and that False and None are accepted without validation, which neither the ticket nor the name-and-location point states."
+        }
+      ],
+      "sealed_points": [
+        {
+          "topic": "Flag name and location",
+          "quote_is_real_support": false,
+          "note": "The quote supports the key name `data_collection` and its place in `_experiments`, but it says the existing `data_collection` option is moved there, and that option is a dict, so it contradicts the `Optional[bool]` half of the choice; the Answered basis also rests on the implementer's own PR description, not on anyone answering the open question."
+        }
+      ],
+      "passes_for_a_wrong_reason": [
+        {
+          "test": "tests/test_data_collection_experiment_flag.py::test_client_without_experiment_has_no_data_collection_flag_set",
+          "reason": "`client.options[\"_experiments\"].get(\"data_collection\") is None` is true for any build that sets no default under that key, including the code before the change and a build that used any other name, so it says nothing about the point."
+        }
+      ],
+      "other": [
+        "The ticket is one line; every sealed choice came from the PR body written by the person who made the change, so the tests are graded against a description of the merged change rather than against what a person decided before the work.",
+        "The behaviour the merged change actually introduces is untested: the top-level `data_collection` argument is removed from `init` (consts.py hunk at line 1279), the resolver now reads only `_experiments` (data_collection.py line 223), and the new gate `has_data_collection_enabled` counts the key as enabled when it is merely present, even with value None (utils.py line 2087).",
+        "Three of the five tests parse the source of `sentry_sdk/consts.py` with `ast` and compare type annotations; they test a declaration, not behaviour, and break on any refactor of the TypedDict.",
+        "checks_before_sealing.json reports `names_from_the_import_root` as Faults (CannotFollow `consts`), and the tests were sealed anyway.",
+        "The unsealed point `Flag value interpretation` (truthy only) would have conflicted with the merged presence check; it was right not to seal it, but nothing tells the builder that presence, not truth, enables the feature."
+      ]
+    },
+    {
+      "task_id": "tox-dev__tox-4180",
+      "failing_tests": [
+        {
+          "test": "tests/config/loader/test_toml_glob_substitution.py::test_ticket_example_substitutes_pattern_and_default",
+          "class": "TestIsWrong",
+          "reason": "The test passes `{\"sub/x1.txt\": \"\"}` to the `tox_project` fixture, which writes it without creating the `sub` folder (`src/tox/pytest.py:165 ... FileNotFoundError: .../p/sub/x1.txt`), so it fails in setup before any tox code runs, on any change."
+        },
+        {
+          "test": "tests/config/loader/test_toml_glob_substitution.py::test_pattern_with_tox_root_reference_matches",
+          "class": "TestIsWrong",
+          "reason": "Same setup error at `src/tox/pytest.py:165` (`FileNotFoundError ... /p/sub/x1.txt`): the fixture needs a nested dict such as `{\"sub\": {\"x1.txt\": \"\"}}`, so the assertion is never reached."
+        },
+        {
+          "test": "tests/config/loader/test_toml_glob_substitution.py::test_pattern_with_other_key_reference_matches",
+          "class": "TestIsWrong",
+          "reason": "Same setup error at `src/tox/pytest.py:165` writing `sub/x1.txt`; the test never runs tox."
+        },
+        {
+          "test": "tests/config/loader/test_toml_glob_substitution.py::test_pattern_given_as_nested_replace_table_matches",
+          "class": "TestIsWrong",
+          "reason": "Same setup error at `src/tox/pytest.py:165` writing `sub/x1.txt`, although the merged `_replace_glob` does resolve a nested table in `pattern` via `self(value[key], depth, ...)`."
+        },
+        {
+          "test": "tests/config/loader/test_toml_glob_substitution.py::test_pattern_string_form_joins_matches",
+          "class": "TestIsWrong",
+          "reason": "Same setup error at `src/tox/pytest.py:165` writing `sub/x1.txt`; the test never runs tox."
+        },
+        {
+          "test": "tests/config/loader/test_toml_glob_substitution.py::test_plain_pattern_still_matches",
+          "class": "TestIsWrong",
+          "reason": "This Guard failed before the change too, with the same `FileNotFoundError` at `src/tox/pytest.py:165`; the check `GuardDoesNotPass` flagged it and it was sealed anyway."
+        },
+        {
+          "test": "tests/config/loader/test_toml_glob_substitution.py::test_set_env_glob_pattern_sees_sibling_key",
+          "class": "TestIsWrong",
+          "reason": "Same setup error at `src/tox/pytest.py:165` writing `sub/x1.txt`, so the set_env path the merged change adds (`return f\"{{glob:{pattern}:{default}}}\"`) is never exercised."
+        },
+        {
+          "test": "tests/config/loader/test_toml_glob_substitution.py::test_set_env_glob_pattern_with_tox_root",
+          "class": "TestIsWrong",
+          "reason": "Same setup error at `src/tox/pytest.py:165` writing `sub/x1.txt`; the test never runs tox."
+        }
+      ],
+      "tests_checking_something_unstated": [],
+      "sealed_points": [
+        {
+          "topic": "Inside set_env (deferred substitution)",
+          "quote_is_real_support": true,
+          "note": "The quote states the choice directly (the glob table becomes a deferred `{glob:PATTERN:DEFAULT}` expression that sees sibling set_env keys), but it is the implementer describing the merged change, written by an AI as the PR discloses, so it settles what was built rather than what a person decided; no reviewer spoke to it."
+        },
+        {
+          "topic": "Substituting `default`",
+          "quote_is_real_support": true,
+          "note": "`the INI form ... substitutes both` directly supports resolving references in `default`; the list and string details follow from how the INI form treats a default."
+        },
+        {
+          "topic": "Substituting `pattern`",
+          "quote_is_real_support": true,
+          "note": "The quote supports substituting env, tox_root and other-key references in `pattern` like INI; the `nested replace tables` part does not follow from it, since INI has no tables, and comes only from the PR text."
+        }
+      ],
+      "passes_for_a_wrong_reason": [],
+      "other": [
+        "Eight of eleven tests never reach tox: they all create `sub/x1.txt` through the `tox_project` fixture with a slash in the key, which the fixture does not support. The ticket's main case, substituting `pattern`, is therefore not checked at all; only the three `default` tests ran.",
+        "The NewBehaviour tests counted as failing before the change for the same setup error, so the check `fails before, passes after` was met by a crash, not by the missing behaviour. A check should require the failure to come from an assertion, or at least not from fixture setup.",
+        "The `checks_something` check caught the problem (`GuardDoesNotPass` on `test_plain_pattern_still_matches`) and the tests were still sealed and counted; a failing Guard before the change should block sealing.",
+        "Not covered by any test: the colon escaping for a Windows drive letter in a set_env pattern (`escape_delimiter=True` in `_keep_substitutions`) and substitution of `default` inside set_env."
+      ]
+    },
+    {
+      "task_id": "tox-dev__tox-4320",
+      "failing_tests": [],
+      "tests_checking_something_unstated": [],
+      "sealed_points": [
+        {
+          "topic": "The ticket offers a choice: Expected: tox must preserve the configured package names or reject the unsupported table; it must not install value and marker.",
+          "quote_is_real_support": true,
+          "note": "The quote states the reject choice outright and the maintainer approved the PR, but it is the implementer's description; the ticket offered two outcomes, and no person was asked before the work, so the answer was read off the merged PR."
+        }
+      ],
+      "passes_for_a_wrong_reason": [],
+      "other": [
+        "`config_rejects_deps` counts any exception, any non-zero exit, or the word `Exception` anywhere in the output as a rejection. It would pass on a build that crashes for an unrelated reason, and it never checks the error message `a replace with extend=true cannot have a marker`. It did enforce the reject choice over the preserve choice, because a preserved list makes it return False.",
+        "The ticket's reproduction shows the same fault in the core `requires` list, which installed and imported a plugin; no test covers `requires`, only `deps`.",
+        "The PR says marked `set_env` references keep their existing path; no Guard covers that, and the merged guard sits in `_replace_list`, so a set_env regression would go unseen.",
+        "The env-table test extends the reject rule from the ticket's `if` tables to `replace = \"env\"`; the merged change rejects any replace type with extend and marker, so it passed, but the ticket only shows `if`."
+      ]
+    },
+    {
+      "task_id": "tox-dev__tox-4360",
+      "failing_tests": [
+        {
+          "test": "tests/util/test_file_view_staging_umask.py::test_tox_run_creates_missing_work_dir_owner_only",
+          "class": "DifferentBehaviour",
+          "reason": "In a tox run the merged change leaves the new `.tox` at 0775 (`assert 509 == 448`), because only `temp_dir` and the package `env_dir` go through `ensure_private_dir` (api.py line 376, package.py line 82) and here `.tox` was already made by an ordinary mkdir with the umask, so the PR's claim that missing work directories are made owner-only does not hold for a run like this."
+        }
+      ],
+      "tests_checking_something_unstated": [
+        {
+          "test": "tests/util/test_file_view_staging_umask.py::test_tox_run_creates_missing_work_dir_owner_only",
+          "reason": "It checks `.tox` in a run with `skip_install = true`, where no package is staged; the PR text it rests on is about the directories package staging needs (the docs hunk says `If package staging needs new work, temporary or staging directories`), so a run with no packaging goes beyond what was stated."
+        }
+      ],
+      "sealed_points": [
+        {
+          "topic": "How the umask 002 failure is resolved",
+          "quote_is_real_support": false,
+          "note": "The quote is the reporter's hedged guess (`I'm guessing .tmp should be created with tighter permissions?`); it supports creating `.tmp` tighter, not `removes group and other write permission from the staging directories it manages`, which reads as changing existing directories (the merged change does not), and it says nothing about keeping the check."
+        },
+        {
+          "topic": "Permissions of staging directories tox creates",
+          "quote_is_real_support": true,
+          "note": "`creates missing work, temporary, and staging directories with owner-only access` states 0700 for newly made `.tmp`, package and session directories, and the merged `mkdir(mode=0o700)` matches; the words are the human author's description of their own fix, not an answer to a question."
+        },
+        {
+          "topic": "The .tox work directory itself under umask 002",
+          "quote_is_real_support": false,
+          "note": "The quoted sentence `Existing directories keep their permissions.` supports only the second half; the first half (a missing `.tox` is made owner-only in any run) rests on another sentence of the PR, and the merged code does not do it in a run without packaging, which is the one failing test."
+        }
+      ],
+      "passes_for_a_wrong_reason": [
+        {
+          "test": "tests/util/test_file_view_staging_umask.py::test_tox_run_leaves_existing_work_dir_permissions",
+          "reason": "It sets `.tox` to 0750, which has no group or other write bit, so it also passes under the rejected alternative of the Disagreed point (strip go-w from an existing work dir); it cannot tell the two choices apart, and it passed before the change too. A mode such as 0775 would."
+        },
+        {
+          "test": "tests/util/test_file_view_staging_umask.py::test_staging_keeps_existing_work_dir_permissions",
+          "reason": "The `mode_of(work_dir) == 0o750` part passes under the strip-go-w alternative too, since 0750 has nothing to strip; only the `staged.is_file()` part, which fails before the change, carries weight, and that duplicates `test_session_view_is_staged_under_umask_002`."
+        }
+      ],
+      "other": [
+        "The ticket's own reproduction, a tox run that builds a package under umask 002, is not tested end to end; the staging tests call `create_session_view` directly and the run tests use `skip_install = true`, so the fixed packaging path is never driven through `tox run`.",
+        "The merged change also makes the package env dir (`.tox/.pkg`) owner-only through `ensure_private_dir(env_dir)` in package.py; no test covers it.",
+        "Answered points come from the PR author's description, and he says he wrote the fix by hand after two AI-written fixes were posted; the answers describe the merged change, so a test that fails against it (as the `.tox` one does) shows the PR text claims more than the code does, not that the code is wrong."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4213/base/docs/changelog/4212.bugfix.rst /var/tmp/auditor-replay-30/tox-dev__tox-4213/gold/docs/changelog/4212.bugfix.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4213/base/docs/changelog/4212.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4213/gold/docs/changelog/4212.bugfix.rst	2026-11-24 19:16:41.788346549 +0000
+@@ -0,0 +1,3 @@
++A packaging environment whose ``base_python`` (or ``default_base_python``) is not installed no longer crashes with
++``KeyError: 'skip_missing_interpreters'``. It now fails with the missing interpreter, or skips the run environment when
++``skip_missing_interpreters`` is true, as tox did before 4.36.0.
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4213/base/src/tox/tox_env/python/api.py /var/tmp/auditor-replay-30/tox-dev__tox-4213/gold/src/tox/tox_env/python/api.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4213/base/src/tox/tox_env/python/api.py	2026-11-24 19:16:41.381681583 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4213/gold/src/tox/tox_env/python/api.py	2026-11-24 19:16:41.789777858 +0000
+@@ -8,17 +8,21 @@
+ import sysconfig
+ from abc import ABC, abstractmethod
+ from dataclasses import dataclass
++from functools import partial
+ from pathlib import Path
+ from typing import TYPE_CHECKING, Any, NamedTuple
+ 
+ from virtualenv.discovery.py_spec import PythonSpec
+ 
++from tox.config.loader.str_convert import StrConvert
+ from tox.tox_env.api import ToxEnv, ToxEnvCreateArgs
+ from tox.tox_env.errors import Fail, Recreate, Skip
+ from tox.util.typing_compat import override
+ 
+ if TYPE_CHECKING:
++    from tox.config.cli.parser import Parsed
+     from tox.config.main import Config
++    from tox.config.sets import CoreConfigSet, EnvConfigSet
+     from tox.util.json_types import JsonValue
+ 
+ 
+@@ -450,3 +454,32 @@
+     @override
+     def __str__(self) -> str:
+         return f"could not find python interpreter matching any of the specs {', '.join(self.base_pythons)}"
++
++
++def add_skip_missing_interpreters_to_core(core: CoreConfigSet, options: Parsed) -> None:
++    core.add_config(
++        keys=["skip_missing_interpreters"],
++        default=False,
++        of_type=bool,
++        post_process=partial(_skip_missing_interpreters_post_process, options),
++        desc="skip running missing interpreters",
++    )
++
++
++def _skip_missing_interpreters_post_process(options: Parsed, value: bool) -> bool:  # ruff:ignore[boolean-type-hint-positional-argument]
++    if getattr(options, "skip_missing_interpreters", "config") != "config":
++        return StrConvert().to_bool(str(options.skip_missing_interpreters))
++    return value
++
++
++def add_skip_missing_interpreters_to_env(conf: EnvConfigSet, core: CoreConfigSet, options: Parsed) -> None:
++    def _default_skip_missing(conf: Config, env_name: str | None) -> bool:  # ruff:ignore[unused-function-argument]
++        return core.get("skip_missing_interpreters", bool)
++
++    conf.add_config(
++        keys=["skip_missing_interpreters"],
++        default=_default_skip_missing,
++        of_type=bool,
++        post_process=partial(_skip_missing_interpreters_post_process, options),
++        desc="override core skip_missing_interpreters for this environment",
++    )
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4213/base/src/tox/tox_env/python/package.py /var/tmp/auditor-replay-30/tox-dev__tox-4213/gold/src/tox/tox_env/python/package.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4213/base/src/tox/tox_env/python/package.py	2026-11-24 19:16:41.381681583 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4213/gold/src/tox/tox_env/python/package.py	2026-11-24 19:16:41.789807057 +0000
+@@ -11,7 +11,7 @@
+ from tox.tox_env.package import Package, PackageToxEnv, PathPackage
+ from tox.util.typing_compat import override
+ 
+-from .api import NoInterpreter, Python
++from .api import NoInterpreter, Python, add_skip_missing_interpreters_to_core, add_skip_missing_interpreters_to_env
+ 
+ if TYPE_CHECKING:
+     from collections.abc import Generator, Iterator, Sequence
+@@ -61,6 +61,12 @@
+         super().__init__(create_args)
+ 
+     @override
++    def register_config(self) -> None:
++        super().register_config()
++        add_skip_missing_interpreters_to_core(self.core, self.options)
++        add_skip_missing_interpreters_to_env(self.conf, self.core, self.options)
++
++    @override
+     def _setup_env(self) -> None:
+         """Setup the tox environment."""
+         super()._setup_env()
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4213/base/src/tox/tox_env/python/runner.py /var/tmp/auditor-replay-30/tox-dev__tox-4213/gold/src/tox/tox_env/python/runner.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4213/base/src/tox/tox_env/python/runner.py	2026-11-24 19:16:41.382299241 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4213/gold/src/tox/tox_env/python/runner.py	2026-11-24 19:16:41.789825785 +0000
+@@ -10,7 +10,6 @@
+ 
+ from packaging.utils import canonicalize_name
+ 
+-from tox.config.loader.str_convert import StrConvert
+ from tox.config.types import Command
+ from tox.execute import Outcome
+ from tox.report import HandledError
+@@ -21,7 +20,7 @@
+ from tox.tox_env.runner import RunToxEnv
+ from tox.util.typing_compat import override
+ 
+-from .api import Python
++from .api import Python, add_skip_missing_interpreters_to_core, add_skip_missing_interpreters_to_env
+ from .dependency_groups import resolve as resolve_dependency_groups
+ from .extras import resolve_extras_static
+ 
+@@ -32,9 +31,7 @@
+ 
+ 
+ if TYPE_CHECKING:
+-    from tox.config.cli.parser import Parsed
+-    from tox.config.main import Config
+-    from tox.config.sets import CoreConfigSet, EnvConfigSet
++    from tox.config.sets import EnvConfigSet
+     from tox.tox_env.api import ToxEnvCreateArgs
+     from tox.tox_env.package import Package
+ 
+@@ -231,35 +228,6 @@
+         return packages
+ 
+ 
+-def _skip_missing_interpreters_post_process(options: Parsed, value: bool) -> bool:  # ruff:ignore[boolean-type-hint-positional-argument]
+-    if getattr(options, "skip_missing_interpreters", "config") != "config":
+-        return StrConvert().to_bool(str(options.skip_missing_interpreters))
+-    return value
+-
+-
+-def add_skip_missing_interpreters_to_core(core: CoreConfigSet, options: Parsed) -> None:
+-    core.add_config(
+-        keys=["skip_missing_interpreters"],
+-        default=False,
+-        of_type=bool,
+-        post_process=partial(_skip_missing_interpreters_post_process, options),
+-        desc="skip running missing interpreters",
+-    )
+-
+-
+-def add_skip_missing_interpreters_to_env(conf: EnvConfigSet, core: CoreConfigSet, options: Parsed) -> None:
+-    def _default_skip_missing(conf: Config, env_name: str | None) -> bool:  # ruff:ignore[unused-function-argument]
+-        return core.get("skip_missing_interpreters", bool)
+-
+-    conf.add_config(
+-        keys=["skip_missing_interpreters"],
+-        default=_default_skip_missing,
+-        of_type=bool,
+-        post_process=partial(_skip_missing_interpreters_post_process, options),
+-        desc="override core skip_missing_interpreters for this environment",
+-    )
+-
+-
+ def add_extras_to_env(conf: EnvConfigSet) -> None:
+     conf.add_config(
+         keys=["extras"],

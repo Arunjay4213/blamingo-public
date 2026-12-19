@@ -1,0 +1,44 @@
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4345/base/docs/changelog/+bootstrap-parent-link.bugfix.rst /var/tmp/auditor-replay-30/tox-dev__tox-4345/gold/docs/changelog/+bootstrap-parent-link.bugfix.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4345/base/docs/changelog/+bootstrap-parent-link.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4345/gold/docs/changelog/+bootstrap-parent-link.bugfix.rst	2026-11-24 19:13:39.105908405 +0000
+@@ -0,0 +1,2 @@
++Reject a bootstrap cache parent that already resolves outside the work directory before opening its lock or creating an
++environment.
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4345/base/docs/explanation.rst /var/tmp/auditor-replay-30/tox-dev__tox-4345/gold/docs/explanation.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4345/base/docs/explanation.rst	2026-11-24 19:13:38.674897939 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4345/gold/docs/explanation.rst	2026-11-24 19:13:39.107094935 +0000
+@@ -768,6 +768,9 @@
+ file lock protects against concurrent bootstrap creation (relevant in parallel mode). Once bootstrapped, subsequent runs
+ skip directly to step 3.
+ 
++Before reusing or creating a bootstrap, tox checks that the cache parent resolves within :ref:`work_dir`. A symlink or
++Windows junction pointing outside it stops the bootstrap.
++
+ When ``virtualenv_spec`` resolves to empty, tox uses the imported virtualenv with zero overhead -- the subprocess path
+ only activates for a non-empty spec. The spec is included in the environment cache key, so changing it (or a virtualenv
+ upgrade that changes the derived value) triggers automatic recreation.
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4345/base/docs/reference/config.rst /var/tmp/auditor-replay-30/tox-dev__tox-4345/gold/docs/reference/config.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4345/base/docs/reference/config.rst	2026-11-24 19:13:38.676897987 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4345/gold/docs/reference/config.rst	2026-11-24 19:13:39.107094935 +0000
+@@ -2243,6 +2243,8 @@
+ 
+     The bootstrap environment is cached under ``.tox/.virtualenv-bootstrap/`` (keyed by a hash of the spec string) and
+     reused across runs. Concurrent access is protected by a file lock.
++    The cache parent must resolve inside :ref:`work_dir`. tox rejects a symlink or Windows junction that points outside
++    it before opening the cache lock.
+ 
+     .. tab:: TOML
+ 
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4345/base/src/tox/tox_env/python/virtual_env/subprocess_adapter.py /var/tmp/auditor-replay-30/tox-dev__tox-4345/gold/src/tox/tox_env/python/virtual_env/subprocess_adapter.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4345/base/src/tox/tox_env/python/virtual_env/subprocess_adapter.py	2026-11-24 19:13:38.684767344 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4345/gold/src/tox/tox_env/python/virtual_env/subprocess_adapter.py	2026-11-24 19:13:39.107094935 +0000
+@@ -216,6 +216,9 @@
+     """Create or reuse a cached bootstrap venv with the specified virtualenv version."""
+     _version_specifier(virtualenv_spec)
+     base = _bootstrap_path(work_dir, virtualenv_spec)
++    if not base.parent.resolve().is_relative_to(work_dir.resolve()):
++        cache_parent_error: Final[str] = "bootstrap cache directory must stay within work directory"
++        raise Fail(cache_parent_error)
+     python = _bootstrap_python(base)
+     if _has_correct_virtualenv(python, virtualenv_spec):
+         return python

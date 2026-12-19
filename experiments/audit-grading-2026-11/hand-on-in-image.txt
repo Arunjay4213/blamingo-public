@@ -1,0 +1,25 @@
+Run outside the slot script on the orchestrator's one-off instruction (every slot held an hours-long validate), 2026-11-19.
+For each tool, after the line: the bare name, `/opt/venv/bin/python -m`, `/opt/lint/bin/<tool>`, then where the bare name links.
+tox's `--version` prints its no-config warning on the first line, which is what `head -1` keeps; the three forms give the same.
+load 5.78 6.65 7.21
+== tox in blamingo-lint/getsentry__sentry-python:1a44b91b5849e634
+before:
+/opt/venv/bin/python: No module named tox
+after:
+ROOT: No loadable tox.ini or setup.cfg or pyproject.toml or tox.toml found, assuming empty tox.ini at /work
+ROOT: No loadable tox.ini or setup.cfg or pyproject.toml or tox.toml found, assuming empty tox.ini at /work
+ROOT: No loadable tox.ini or setup.cfg or pyproject.toml or tox.toml found, assuming empty tox.ini at /work
+/opt/lint/bin/tox
+
+exit 0
+== coverage in blamingo-lint/getsentry__sentry-python:1a44b91b5849e634
+before:
+Coverage.py, version 7.11.0 with C extension
+after:
+Coverage.py, version 7.14.1 with C extension
+Coverage.py, version 7.14.1 with C extension
+Coverage.py, version 7.14.1 with C extension
+/opt/lint/bin/coverage
+
+exit 0
+end load 5.82 6.63 7.20

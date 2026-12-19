@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# The golden-set guard (decision 220, golden/README.md): runs the set on this checkout and compares its outputs with
+# the frozen ones in golden/expected/. Exit 0 when they are the same, 1 when any differs or a part failed, 2 when an
+# input is missing.
+#   golden/check                  every part; needs the Linux VM's trees under /var/tmp, its docker images, and Lean 4.36.0
+#   golden/check --ci             only the parts GitHub's runner can run (lean461, samples, constants)
+#   golden/check --update         runs, prints every difference, then writes this run's outputs as the frozen ones,
+#                                 unless a part failed
+#   golden/check --jobs N         parts run N at a time (4 by default)
+#   golden/check --tasks SET/TASK ...   only those replay cases, and no other part (to look into one case)
+# Each run is kept under $GOLDEN_RUNS (/var/tmp/blamingo-golden/runs by default), named by commit and time.
+set -euo pipefail
+
+here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+repo=$(cd -- "$here/.." && pwd)
+parts=(replay lean461 samples constants)
+compare_flags=()
+update_flags=()
+run_flags=()
+while (( $# )); do
+  case "$1" in
+    --ci) parts=(lean461 samples constants); shift ;;
+    --update) update_flags+=(--update); shift ;;
+    --jobs) run_flags+=(--jobs "$2"); shift 2 ;;
+    --tasks)
+      parts=(replay)
+      shift
+      tasks=()
+      while (( $# )) && [[ $1 != --* ]]; do tasks+=("$1"); shift; done
+      run_flags+=(--tasks "${tasks[@]}")
+      compare_flags+=(--tasks "${tasks[@]}")
+      ;;
+    *) echo "usage: golden/check [--ci] [--update] [--jobs N] [--tasks SET/TASK ...]" >&2; exit 2 ;;
+  esac
+done
+
+if [[ " ${parts[*]} " == *" replay "* ]]; then
+  # Two runs of the replay part at once on one machine load it enough to time tests out, which reads as a difference.
+  exec {lock}>"${GOLDEN_LOCK:-/var/tmp/golden-check.lock}"
+  echo "golden: waiting for any other run of the replay part on this machine" >&2
+  flock "$lock"
+fi
+
+runs=${GOLDEN_RUNS:-/var/tmp/blamingo-golden/runs}
+out="$runs/$(git -C "$repo" rev-parse --short HEAD)-$(date -u +%Y%m%dT%H%M%SZ)"
+mkdir -p "$out"
+echo "golden: the run's folder is $out" >&2
+ran=0
+python3 -I "$here/golden.py" run --out "$out" --parts "${parts[@]}" "${run_flags[@]}" || ran=$?
+if (( ran == 2 )); then
+  exit 2
+fi
+if (( ran != 0 )); then
+  # The differences are still printed, to show what the failed part changed; nothing is frozen from a failed run.
+  python3 -I "$here/golden.py" compare --out "$out" --parts "${parts[@]}" "${compare_flags[@]}" || true
+  echo "golden: a part failed (see 'a part failed' above), so the check fails and nothing was written to expected/" >&2
+  exit 1
+fi
+python3 -I "$here/golden.py" compare --out "$out" --parts "${parts[@]}" "${compare_flags[@]}" "${update_flags[@]}"

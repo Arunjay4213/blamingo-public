@@ -1,0 +1,17 @@
+[project]
+name = "blamingo-auditor"
+version = "0.0.0"
+description = "Seals tests of behaviour before a coding agent starts, decides on the change, and signs the verdict."
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic==2.12.0",
+    "cryptography==50.0.2",
+    "pytest==9.2.0",
+]
+
+[project.scripts]
+blamingo-auditor = "blamingo_auditor.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9,<0.20"]
+build-backend = "uv_build"

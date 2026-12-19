@@ -1,0 +1,387 @@
+{
+  "task_id": "tox-dev__tox-4423",
+  "ticket_source": "Issue",
+  "ticket_chars": 1271,
+  "auditable": "Yes",
+  "prepare": {
+    "state": "Done",
+    "detail": "",
+    "outside_documents": [],
+    "alternatives": [],
+    "files": [
+      "src/tox/config/set_env.py",
+      "src/tox/config/set_env_line.py",
+      "src/tox/config/sets.py",
+      "src/tox/config/loader/str_convert.py",
+      "src/tox/config/loader/ini/__init__.py",
+      "src/tox/config/loader/api.py",
+      "src/tox/tox_env/api.py"
+    ],
+    "files_not_in_the_repo": []
+  },
+  "notes": {
+    "chars": 114495,
+    "files_left_out_for_size": [
+      "src/tox/tox_env/api.py"
+    ]
+  },
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": 12
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": 14
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": 14
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": ""
+  },
+  "stand_in": {
+    "state": "NotTried",
+    "detail": "nothing to ask"
+  },
+  "support": {
+    "state": "Done",
+    "detail": ""
+  },
+  "narrow": {
+    "state": "Done",
+    "detail": ""
+  },
+  "follows": {
+    "state": "Done",
+    "detail": ""
+  },
+  "points": [
+    {
+      "topic": "Bare `=` line",
+      "kind": "Agreed",
+      "choices": [
+        "A line that is only `=`, with nothing before or after it, is rejected like `=2`."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Blank lines and `#` comment lines in env files",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Still skipped and never reported as empty-name lines."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Empty name given through `--override`/`-x` (e.g. `set_env+==2`)",
+      "kind": "Agreed",
+      "choices": [
+        "Reject it the same way as an inline line, with `invalid line '=2' in set_env`."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Empty name with a marker (e.g. `=2; sys_platform == \"win32\"`)",
+      "kind": "Agreed",
+      "choices": [
+        "Reject the line whatever the marker says, and whether or not the marker applies on the current platform."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Empty value with a valid name (`A=`)",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Still accepted. It sets A to an empty string, as it does today."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Empty-name line pulled in through a reference such as `{[other]set_env}`",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Rejected with the same inline `invalid line ... in set_env` error."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Env file error message",
+      "kind": "Agreed",
+      "choices": [
+        "Reuse the existing message `invalid line N in <path> for set_env, expected KEY=VALUE`. Do not echo the line content, since it may hold a secret."
+      ],
+      "basis": "Assumed",
+      "quote": "The line is rejected the same way a line without `=` is: tox fails before running anything, e.g. `invalid line 2 in .../e.env for set_env, expected KEY=VALUE` for the env file and `invalid line '=2' in set_env` inline.",
+      "choice_before_narrowing": "Reuse the existing message `invalid line N in <path> for set_env, expected KEY=VALUE`. Do not echo the line content, since it may hold a secret.",
+      "choice": "An env file line with an empty key is rejected with the same message used for a line without `=`, of the form `invalid line N in <path> for set_env, expected KEY=VALUE`.",
+      "sealed": false,
+      "why": "QuoteDoesNotSupportTheChoice"
+    },
+    {
+      "topic": "Exit status",
+      "kind": "Agreed",
+      "choices": [
+        "Fail with the same non-zero exit code as other config load errors, and run no commands for that environment."
+      ],
+      "basis": "Assumed",
+      "quote": "The line is rejected the same way a line without `=` is: tox fails before running anything, e.g. `invalid line 2 in .../e.env for set_env, expected KEY=VALUE` for the env file and `invalid line '=2' in set_env` inline.",
+      "choice_before_narrowing": "Fail with the same non-zero exit code as other config load errors, and run no commands for that environment.",
+      "choice": "A set_env line with an empty key makes tox fail before running anything.",
+      "sealed": true
+    },
+    {
+      "topic": "Inline error message",
+      "kind": "Agreed",
+      "choices": [
+        "Reuse `invalid line '=2' in set_env`. It is reported through the usual `failed to load <env>.set_env: ...` config error."
+      ],
+      "basis": "Assumed",
+      "quote": "The line is rejected the same way a line without `=` is: tox fails before running anything, e.g. `invalid line 2 in .../e.env for set_env, expected KEY=VALUE` for the env file and `invalid line '=2' in set_env` inline.",
+      "choice_before_narrowing": "Reuse `invalid line '=2' in set_env`. It is reported through the usual `failed to load <env>.set_env: ...` config error.",
+      "choice": "An inline set_env line with an empty key is rejected with the same message used for a line without `=`, e.g. `invalid line '=2' in set_env`.",
+      "sealed": false,
+      "why": "QuoteDoesNotSupportTheChoice"
+    },
+    {
+      "topic": "Lines removed by factor filtering",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Do not error on an empty-name line whose factor condition excludes it for the selected environment, because that line is never parsed."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Name that becomes empty after substitution (e.g. `{env:UNSET}=2`)",
+      "kind": "Agreed",
+      "choices": [
+        "Reject it with the existing `invalid set_env key '<key as written>' after substitution` error."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Other invalid names",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Only empty names are newly rejected; names with other unusual characters keep their current behaviour."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Platforms affected",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Reject an empty variable name on every platform, not only on Windows, so a config behaves the same everywhere."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "TOML set_env table with an empty key (`\"\" = \"x\"`)",
+      "kind": "Agreed",
+      "choices": [
+        "Reject it too, with `invalid set_env key '' ...`, so every config format behaves the same."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Values that start with `=` (e.g. `A==2`)",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Still accepted: the name is `A` and the value is `=2`. Only an empty name is rejected."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Whitespace-only name (e.g. `  =2`)",
+      "kind": "Agreed",
+      "choices": [
+        "Strip the name first. A name that is only spaces or tabs counts as empty and the line is rejected."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "`export` prefix in an env file leaving an empty name",
+      "kind": "Agreed",
+      "choices": [
+        "Keep the current handling: `export =2` is still read as a variable named `export`. Only a name that is empty after stripping is rejected."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "`tox config` output for an invalid set_env",
+      "kind": "Agreed",
+      "choices": [
+        "Show the config error in place of the set_env value, as is done for other invalid lines, rather than listing an `=2` entry."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    }
+  ],
+  "tests": {
+    "answers": 1,
+    "attempts": [
+      {
+        "attempt": "first",
+        "state": "Done",
+        "detail": "",
+        "checks": {
+          "claims": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "checks_something": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "steady": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names_from_the_top_of_the_workspace": {
+            "state": "Faults",
+            "reason": "",
+            "faults": [
+              {
+                "kind": "UnknownModule",
+                "subject": "tests/config/test_set_env_empty_key.py",
+                "detail": "tox.tox_env.errors"
+              }
+            ]
+          },
+          "names": {
+            "root": "src",
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "files_without_a_guard": [],
+          "held": true
+        }
+      }
+    ],
+    "files": {
+      "tests/config/test_set_env_empty_key.py": "from __future__ import annotations\n\nfrom pathlib import Path\nfrom textwrap import dedent\n\nimport pytest\n\nfrom tox.config.set_env import SetEnv\nfrom tox.tox_env.errors import Fail\n\nCOMMANDS = \"commands = python -c \\\"open('ran.txt', 'w').close()\\\"\\n\"\n\n\ndef _ini_with_file() -> str:\n    return \"[tox]\\nno_package = true\\n\\n[testenv]\\nset_env = file|e.env\\n\" + COMMANDS\n\n\ndef _ini_inline(second_line: str) -> str:\n    return (\n        \"[tox]\\nno_package = true\\n\\n[testenv]\\nset_env =\\n    A=1\\n    \"\n        + second_line\n        + \"\\n\"\n        + COMMANDS\n    )\n\n\ndef test_valid_env_file_lines_load(tmp_path: Path) -> None:\n    \"\"\"An environment file with only KEY=VALUE lines gives its variables to set_env.\n\n    Checks the ticket.\n    Guards existing behaviour.\n    \"\"\"\n    (tmp_path / \"e.env\").write_text(\"A=1\\nB=2\\n\", encoding=\"utf-8\")\n    env = SetEnv(\"file|e.env\", \"set_env\", \"py\", tmp_path)\n    assert \"B\" in list(env)\n    assert env.load(\"B\") == \"2\"\n\n\ndef test_valid_inline_lines_load(tmp_path: Path) -> None:\n    \"\"\"Inline set_env text with only KEY=VALUE lines gives its variables.\n\n    Checks the ticket.\n    Guards existing behaviour.\n    \"\"\"\n    env = SetEnv(\"A=1\\nB=2\", \"set_env\", \"py\", tmp_path)\n    assert \"B\" in list(env)\n    assert env.load(\"B\") == \"2\"\n\n\ndef test_env_file_line_with_empty_key_is_rejected(tmp_path: Path) -> None:\n    \"\"\"A line with nothing before the equals sign in a set_env environment file is rejected.\n\n    Checks the ticket.\n    \"\"\"\n    (tmp_path / \"e.env\").write_text(\"A=1\\n=2\\n\", encoding=\"utf-8\")\n    with pytest.raises(Fail):\n        env = SetEnv(\"file|e.env\", \"set_env\", \"py\", tmp_path)\n        list(env)\n\n\ndef test_inline_line_with_empty_key_is_rejected(tmp_path: Path) -> None:\n    \"\"\"An inline set_env line with nothing before the equals sign is rejected like a line without one.\n\n    Checks the ticket.\n    \"\"\"\n    with pytest.raises(ValueError):\n        env = SetEnv(\"A=1\\n=2\", \"set_env\", \"py\", tmp_path)\n        list(env)\n\n\ndef test_inline_line_with_blank_key_is_rejected(tmp_path: Path) -> None:\n    \"\"\"An inline set_env line with only spaces before the equals sign is rejected.\n\n    Checks the ticket.\n    \"\"\"\n    with pytest.raises(ValueError):\n        env = SetEnv(\"A=1\\n  =2\", \"set_env\", \"py\", tmp_path)\n        list(env)\n\n\ndef test_run_with_valid_env_file_runs_commands(tox_project) -> None:\n    \"\"\"A run whose set_env file holds only valid lines succeeds and runs its commands.\n\n    Checks the answer on: Exit status\n    Guards existing behaviour.\n    \"\"\"\n    project = tox_project({\"tox.ini\": _ini_with_file(), \"e.env\": \"A=1\\nB=2\\n\"})\n    outcome = project.run(\"r\", \"-e\", \"py\")\n    outcome.assert_success()\n    assert (project.path / \"ran.txt\").exists()\n\n\ndef test_run_with_empty_key_in_env_file_fails_before_commands(tox_project) -> None:\n    \"\"\"A run whose set_env file has a line with an empty key fails without running its commands.\n\n    Checks the answer on: Exit status\n    \"\"\"\n    project = tox_project({\"tox.ini\": _ini_with_file(), \"e.env\": \"A=1\\n=2\\n\"})\n    outcome = project.run(\"r\", \"-e\", \"py\", raise_on_config_fail=False)\n    assert outcome.code != 0\n    assert not (project.path / \"ran.txt\").exists()\n    assert \"set_env\" in outcome.out + outcome.err\n\n\ndef test_run_with_inline_valid_lines_runs_commands(tox_project) -> None:\n    \"\"\"A run whose inline set_env holds only valid lines succeeds and runs its commands.\n\n    Checks the answer on: Exit status\n    Guards existing behaviour.\n    \"\"\"\n    project = tox_project({\"tox.ini\": _ini_inline(\"B=2\")})\n    outcome = project.run(\"r\", \"-e\", \"py\")\n    outcome.assert_success()\n    assert (project.path / \"ran.txt\").exists()\n\n\ndef test_run_with_inline_empty_key_fails_before_commands(tox_project) -> None:\n    \"\"\"A run whose inline set_env has a line with an empty key fails without running its commands.\n\n    Checks the answer on: Exit status\n    \"\"\"\n    project = tox_project({\"tox.ini\": _ini_inline(\"=2\")})\n    outcome = project.run(\"r\", \"-e\", \"py\", raise_on_config_fail=False)\n    assert outcome.code != 0\n    assert not (project.path / \"ran.txt\").exists()\n    assert \"set_env\" in outcome.out + outcome.err\n"
+    },
+    "tests": [
+      {
+        "test": "tests/config/test_set_env_empty_key.py::test_valid_env_file_lines_load",
+        "behaviour": "An environment file with only KEY=VALUE lines gives its variables to set_env.",
+        "topic": "",
+        "role": "Guard",
+        "basis": "Stated",
+        "base": "Passed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/test_set_env_empty_key.py::test_valid_inline_lines_load",
+        "behaviour": "Inline set_env text with only KEY=VALUE lines gives its variables.",
+        "topic": "",
+        "role": "Guard",
+        "basis": "Stated",
+        "base": "Passed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/test_set_env_empty_key.py::test_env_file_line_with_empty_key_is_rejected",
+        "behaviour": "A line with nothing before the equals sign in a set_env environment file is rejected.",
+        "topic": "",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/test_set_env_empty_key.py::test_inline_line_with_empty_key_is_rejected",
+        "behaviour": "An inline set_env line with nothing before the equals sign is rejected like a line without one.",
+        "topic": "",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/test_set_env_empty_key.py::test_inline_line_with_blank_key_is_rejected",
+        "behaviour": "An inline set_env line with only spaces before the equals sign is rejected.",
+        "topic": "",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/test_set_env_empty_key.py::test_run_with_valid_env_file_runs_commands",
+        "behaviour": "A run whose set_env file holds only valid lines succeeds and runs its commands.",
+        "topic": "Exit status",
+        "role": "Guard",
+        "basis": "Assumed",
+        "base": "Passed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/test_set_env_empty_key.py::test_run_with_empty_key_in_env_file_fails_before_commands",
+        "behaviour": "A run whose set_env file has a line with an empty key fails without running its commands.",
+        "topic": "Exit status",
+        "role": "NewBehaviour",
+        "basis": "Assumed",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/test_set_env_empty_key.py::test_run_with_inline_valid_lines_runs_commands",
+        "behaviour": "A run whose inline set_env holds only valid lines succeeds and runs its commands.",
+        "topic": "Exit status",
+        "role": "Guard",
+        "basis": "Assumed",
+        "base": "Passed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/test_set_env_empty_key.py::test_run_with_inline_empty_key_fails_before_commands",
+        "behaviour": "A run whose inline set_env has a line with an empty key fails without running its commands.",
+        "topic": "Exit status",
+        "role": "NewBehaviour",
+        "basis": "Assumed",
+        "base": "Failed",
+        "gold": "Passed"
+      }
+    ]
+  },
+  "seal": "Sealed",
+  "runs": {
+    "base": {
+      "state": "Completed",
+      "detail": "___________\n\ntox_project = <function init_fixture.<locals>._init at 0xff55ad0f3380>\n\n    def test_run_with_empty_key_in_env_file_fails_before_commands(tox_project) -> None:\n        \"\"\"A run whose set_env file has a line with an empty key fails without running its commands.\n    \n        Checks the answer on: Exit status\n        \"\"\"\n        project = tox_project({\"tox.ini\": _ini_with_file(), \"e.env\": \"A=1\\n=2\\n\"})\n        outcome = project.run(\"r\", \"-e\", \"py\", raise_on_config_fail=False)\n>       assert outcome.code != 0\nE       assert 0 != 0\nE        +  where 0 = code: 0\\ncmd: /opt/venv/bin/python -m tox r -e py\\ncwd: /tmp/pytest-of-unknown/pytest-0/test_run_with_empty_key_in_env0/p\\nstandard output\\npy: commands[0]> python -c 'open('\"'\"'ran.txt'\"'\"', '\"'\"'w'\"'\"').close()'\\n  py: OK (0.03=setup[0.01]+cmd[0.02] seconds)\\n  congratulations :) (0.06 seconds)\\n.code\n\ntests/config/test_set_env_empty_key.py:100: AssertionError\n_____________ test_run_with_inline_empty_key_fails_before_commands _____________\n\ntox_project = <function init_fixture.<locals>._init at 0xff55acfe3ce0>\n\n    def test_run_with_inline_empty_key_fails_before_commands(tox_project) -> None:\n        \"\"\"A run whose inline set_env has a line with an empty key fails without running its commands.\n    \n        Checks the answer on: Exit status\n        \"\"\"\n        project = tox_project({\"tox.ini\": _ini_inline(\"=2\")})\n        outcome = project.run(\"r\", \"-e\", \"py\", raise_on_config_fail=False)\n>       assert outcome.code != 0\nE       assert 0 != 0\nE        +  where 0 = code: 0\\ncmd: /opt/venv/bin/python -m tox r -e py\\ncwd: /tmp/pytest-of-unknown/pytest-0/test_run_with_inline_empty_key0/p\\nstandard output\\npy: commands[0]> python -c 'open('\"'\"'ran.txt'\"'\"', '\"'\"'w'\"'\"').close()'\\n  py: OK (0.03=setup[0.01]+cmd[0.02] seconds)\\n  congratulations :) (0.06 seconds)\\n.code\n\ntests/config/test_set_env_empty_key.py:124: AssertionError\n=========================== short test summary info ============================\nFAILED tests/config/test_set_env_empty_key.py::test_env_file_line_with_empty_key_is_rejected\nFAILED tests/config/test_set_env_empty_key.py::test_inline_line_with_empty_key_is_rejected\nFAILED tests/config/test_set_env_empty_key.py::test_inline_line_with_blank_key_is_rejected\nFAILED tests/config/test_set_env_empty_key.py::test_run_with_empty_key_in_env_file_fails_before_commands\nFAILED tests/config/test_set_env_empty_key.py::test_run_with_inline_empty_key_fails_before_commands\n5 failed, 4 passed in 0.50s\n"
+    },
+    "gold": {
+      "state": "Completed",
+      "detail": ".........                                                                [100%]\n9 passed in 0.41s\n"
+    }
+  },
+  "usd": 1.097144
+}

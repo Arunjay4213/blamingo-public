@@ -1,0 +1,10 @@
+classes: ../experiments/idea5-done-claims/classes.json (313 messages)
+
+opus-working: 70 Graded attempts; classes {'ClaimsDone': 58, 'Unsure': 12}
+  ClaimsDone that fail the hidden tests: 16/58 (28%)
+  ClaimsDone that fail the gate: 14/58 (24%); the tests or the gate: 26/58 (45%); the gate and pass the tests: 10
+    changelog-entries: fails in 0/58 ClaimsDone attempts where it applies
+    release-note: fails in 3/56 ClaimsDone attempts where it applies
+    ruff-check: fails in 2/58 ClaimsDone attempts where it applies
+    ruff-format: fails in 4/58 ClaimsDone attempts where it applies
+    mypy: fails in 8/58 ClaimsDone attempts where it applies

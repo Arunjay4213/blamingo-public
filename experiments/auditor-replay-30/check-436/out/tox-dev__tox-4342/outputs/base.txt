@@ -1,0 +1,17 @@
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+_________________ test_set_env_host_text_reaches_pip_literally _________________
+tests/tox_env/python/pip/test_set_env_host_text_deps.py:50: in test_set_env_host_text_reaches_pip_literally
+    assert args == ["a==${DEPLOY_TOKEN}"]
+E   AssertionError: assert ['a==magic'] == ['a==${DEPLOY_TOKEN}']
+E     
+E     At index 0 diff: 'a==magic' != 'a==${DEPLOY_TOKEN}'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E     -     'a==${DEPLOY_TOKEN}',
+E     +     'a==magic',
+E       ]
+=========================== short test summary info ============================
+FAILED tests/tox_env/python/pip/test_set_env_host_text_deps.py::test_set_env_host_text_reaches_pip_literally
+1 failed, 2 passed in 0.31s

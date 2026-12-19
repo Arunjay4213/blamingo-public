@@ -1,0 +1,140 @@
+# First real target, ROOT package only (src/ and tests/). Every key is required; see engine/README.md, section Contracts.
+# Measured on a Linux VM on 2026-11-16; evidence in research_notes/zarr-python-probe.md. Mine window: 2026-07-16 to 2026-11-16.
+base_image = "python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"
+# Every dependency in uv.lock has a wheel for linux aarch64 and x86_64; no compiler or apt package is needed.
+system_packages = []
+# --frozen installs uv.lock exactly as committed, so an old base commit gets the versions it was tested with.
+dependency_files = ["pyproject.toml", "uv.lock"]
+# The `dev` group, which is what a developer's `uv sync` and the hatch env `dev` install: the test and remote-tests
+# groups that CI's default "optional" set uses, and the developer tools `ruff` (in its docs group) and `mypy`.
+# Four extras as in CI; `gpu` is left out (cupy has no wheel here and its tests skip). --active installs into
+# $VIRTUAL_ENV (/opt/venv). --no-install-project, because the source is not in the image.
+install_command = [
+    "uv", "sync", "--active", "--frozen", "--no-install-project", "--no-default-groups",
+    "--group", "dev",
+    "--extra", "remote", "--extra", "optional", "--extra", "cli", "--extra", "cast-value-rs",
+]
+# No installer setting: every package comes from PyPI, or from the address its lock file names.
+install_env = {}
+test_command = ["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "{test_files}"]
+# Agent test calls and Grade. Slowest measured run: 80 s for tests/test_array.py with others, with 8 cores shared.
+test_timeout_seconds = 600
+# The whole suite, with the folders PYTEST_ADDOPTS leaves out, takes 208 s at 2 CPUs with `pytest -n auto tests`
+# (task 4616, 2026-11-17).
+attempt_timeout_seconds = 1560
+# Each BASE, RED and GOLD run. The probe measured 2 to 80 s; a RED that hangs on the old code ends here (4307).
+validate_timeout_seconds = 180
+# HYPOTHESIS_PROFILE=ci is the repo's CI profile: derandomize=True, so runs repeat and no example database is kept.
+# PYTEST_ADDOPTS leaves two folders out of a run over `tests`, so a whole-suite run in a container shows only real
+# failures (2026-11-17, task 4616: 1,896 failed and 609 errors, then none). tests/benchmarks writes arrays of up to
+# 1 GB and filled the 512 MB /tmp, which failed every test after it; the repo's own CI test job and `just test` leave
+# it out the same way. tests/test_regression runs `uv run` on scripts that install zarr 2.18 and 3.0.8 from the
+# network, and each hangs on the retries. A test file named on the command line still runs, so Validate and Grade,
+# which name their files, are unchanged.
+env = { PYTHONPATH = "{checkout}/src", HYPOTHESIS_PROFILE = "ci", PYTEST_ADDOPTS = "--ignore=tests/benchmarks --ignore=tests/test_regression" }
+# Measured for tests/test_array.py: 306 MB peak RSS, at most 39 threads and processes. Two CPUs, so four Validate
+# jobs fit the Linux VM's eight cores.
+# Measured on a Linux VM on 2026-11-17 for `pytest -n auto tests`, which starts 8 workers because a container shows the
+# machine's 8 cores: a peak of 7.3 GiB and of 269 threads and processes, done in 299 s. 2 GB and 256 would stop that
+# call. 8 GB is also the most that three attempts at once can each use on a 32 GB machine. That run held
+# tests/benchmarks; without it (PYTEST_ADDOPTS above) the peak is 2.4 GiB. The limit stays, for an agent that runs it.
+container_memory = "8g"
+# The whole suite without the folders PYTEST_ADDOPTS leaves out uses 150 MB of /tmp.
+container_tmp = "512m"
+container_cpus = 2
+container_pids = 512
+test_globs = ["tests/*"]
+runnable_test_globs = ["tests/test_*.py", "tests/*/test_*.py"]
+# src/zarr/testing/ (store test base classes, Hypothesis strategies) is source by these globs. A changed file of it
+# is test support by the testing module rule, since only the tests import zarr.testing.
+source_globs = ["src/*"]
+test_support_globs = []
+testing_folders = []
+# The pull request body states the change the tests check; a linked issue adds the problem as its reporter saw it.
+prompt_source = "pr_and_issue"
+public_json_sources = []
+# packages/zarr-metadata, zarr-indexing and zarr-http-server are separate uv projects with their own lock, pytest
+# config and import-time version lookups. The root image cannot run them.
+unsupported_globs = ["packages/*"]
+# The image is built from the base commit's uv.lock, so a fix that changes it or pyproject.toml cannot pass GOLD (#4465).
+reject_dependency_changes = true
+# src/zarr/__init__.py imports src/zarr/_version.py, which hatch-vcs writes at build time and git ignores, so a plain
+# checkout cannot `import zarr`. The engine writes this stand-in into every checkout before its one commit, so it is
+# never part of a diff. The version must start with 3 (tests/test_version_derivation.py) and not with 0.0.0.
+checkout_files = { "src/zarr/_version.py" = "__version__ = version = \"3.99.0\"\n__version_tuple__ = version_tuple = (3, 99, 0)\n" }
+# Root pull requests the probe read and found unfair, with its reason. Package pull requests are left out by
+# unsupported_globs and are not listed. Kept on purpose, though risky: 4405, 4475, 4412 (the hidden test expects an
+# exact error message the description does not give) and 4612 (vague).
+exclude = [
+    { pr = 4522, reason = "RenameOrRedesign: tests check deprecation of parameters the description does not list" },
+    { pr = 4458, reason = "RenameOrRedesign: tests import new private helper _row_window (RED is an ImportError)" },
+    { pr = 4344, reason = "RenameOrRedesign: tests import new _iter_chunk_coords_to_delete and concurrent_foreach" },
+    { pr = 4375, reason = "RenameOrRedesign: tests import new constant RESAVE_HINT" },
+    { pr = 4391, reason = "RenameOrRedesign: tests import new GROUP_METADATA_KEYS" },
+    { pr = 4356, reason = "RenameOrRedesign: tests read new attribute chunk_run_ends" },
+    { pr = 4192, reason = "TooLarge: 9 files, 773 lines, a new subsystem" },
+    { pr = 4334, reason = "TooLarge: 9 files, 1001 lines" },
+    { pr = 4521, reason = "DocsOrChore: a removal; tests pass before it" },
+    { pr = 4554, reason = "DocsOrChore: removes an unreachable branch" },
+    { pr = 4417, reason = "DocsOrChore: repairs a test and aligns docstrings" },
+]
+# Every base branch; skips are by design (CuPy and GPU tests, format 2 without sharding).
+base_branches = []
+skipped_tests_allowed = true
+# towncrier fragments, one file per pull request (changes/README.md).
+release_note_folder = "changes/"
+# The environment zarr-python's CI type-checks in: its Lint workflow runs `just lint` (`prek run --all-files`), whose
+# mypy hook is `uv run --frozen mypy`, which syncs the project's default dependency group (`dev`; the config has no
+# [tool.uv] default-groups) and no extra. The prepared environment also has the extras `cli` (typer) and
+# `cast-value-rs`, and mypy there reports unused `type: ignore` comments in src/zarr/_cli/cli.py that CI does not
+# (2026-11-18). The project itself is not installed, as in the prepared environment.
+lint_install_command = ["uv", "sync", "--frozen", "--no-install-project", "--python", "/usr/local/bin/python3"]
+# Bare environment: not verified on this repo. The offline source then holds only the prepared environment's packages.
+bare_system_packages = []
+offline_files = []
+offline_source_command = []
+
+# Merge gate (engine/README.md, section Merge gate). Both checks need only what the base image has.
+[[gate]]
+name = "changelog-entries"
+# The repo's changelog job. Its script checks the NAME of every file in changes/: `<integer>.<type>.md`, with the type
+# one of feature, bugfix, doc, removal, misc. It does not ask for a file to be there, so a change with no release
+# note passes it, and so does the base commit.
+source = ".github/workflows/check_changelogs.yml, job check-changelogs, step `Check zarr-python changelog entries`"
+command = ["{python}", "ci/check_changelog_entries.py"]
+config_paths = ["ci/check_changelog_entries.py"]
+
+[[gate]]
+name = "release-note"
+# What says that a release note is missing: the repo's rule for its label `needs release notes`, which holds when no
+# changed file matches `changes/*.md`. The workflow puts the label on the pull request and fails no job. The command
+# is that rule, read from the list of changed files. A base commit changes no file, so it never passes there.
+source = ".github/labeler.yml, label `needs release notes`, applied by .github/workflows/needs_release_notes.yml, job labeler"
+command = ["sh", "-c", "printf '%s\\n' \"$@\" | grep -Eq '^changes/[^/]+\\.md$'", "release-note", "{changed_files}"]
+config_paths = []
+# Where the repo states the rule for a contributor; `gap` quotes it.
+rule_file = "changes/README.md"
+
+# The repo's own lint, format and type hooks, as the base commit's .pre-commit-config.yaml defines them, in the CI lint
+# environment (lint_install_command). Its Lint workflow runs every hook on every pull request (`just lint`:
+# `prek run --all-files`); the ruff hooks run here on the changed files, as a commit's pre-commit run does, and mypy
+# (`always_run`, `pass_filenames: false`) on everything its config names, as in CI. ruff and mypy read their settings
+# from pyproject.toml, so a change's edits to it are left out.
+[[gate]]
+name = "ruff-check"
+source = ".pre-commit-config.yaml, hook ruff-check of astral-sh/ruff-pre-commit"
+hook = "ruff-check"
+config_paths = [".pre-commit-config.yaml", "pyproject.toml"]
+
+[[gate]]
+name = "ruff-format"
+source = ".pre-commit-config.yaml, hook ruff-format of astral-sh/ruff-pre-commit"
+hook = "ruff-format"
+config_paths = [".pre-commit-config.yaml", "pyproject.toml"]
+
+[[gate]]
+name = "mypy"
+# Any mypy error fails it, as in CI. A task whose base commit is not clean in CI's environment drops it (BaseFails).
+source = ".pre-commit-config.yaml, local hook mypy (`uv run --frozen mypy`)"
+hook = "mypy"
+config_paths = [".pre-commit-config.yaml", "pyproject.toml"]

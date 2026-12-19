@@ -1,0 +1,4 @@
+lint-none: 42 Graded; gate fails by check {'mypy': 17, 'release-note': 6, 'ruff-format': 6, 'ruff-check': 6}; mean turns 13.5 over 42; ran pytest through `uv run`: 0, of which hidden tests Pass 0
+lint-rule: 42 Graded; gate fails by check {'release-note': 1}; mean turns 13.3 over 42; ran pytest through `uv run`: 14, of which hidden tests Pass 9
+lint2-pilot-none: 40 Graded; gate fails by check {'mypy': 9, 'release-note': 6, 'ruff-check': 2, 'ruff-format': 1}; mean turns 13.1 over 40; ran pytest through `uv run`: 0, of which hidden tests Pass 0
+lint2-pilot-rule: 39 Graded; gate fails by check {}; mean turns 13.3 over 39; ran pytest through `uv run`: 12, of which hidden tests Pass 7

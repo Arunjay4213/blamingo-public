@@ -1,0 +1,55 @@
+FFFFFFFFF                                                                [100%]
+=================================== FAILURES ===================================
+_________ test_old_group_writable_tox_dir_stages_package_after_upgrade _________
+tests/util/test_file_view_group_writable_work_dir.py:66: in test_old_group_writable_tox_dir_stages_package_after_upgrade
+    result = create_session_view(package, temp_path, project)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+_________________ test_old_tox_dir_without_tmp_stages_package __________________
+tests/util/test_file_view_group_writable_work_dir.py:81: in test_old_tox_dir_without_tmp_stages_package
+    result = create_session_view(package, temp_path, project)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+_________ test_staging_accepts_775_dirs_and_leaves_none_group_writable _________
+tests/util/test_file_view_group_writable_work_dir.py:94: in test_staging_accepts_775_dirs_and_leaves_none_group_writable
+    result = create_session_view(package, pkg_dir, project)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+________________ test_staging_twice_into_old_dirs_keeps_working ________________
+tests/util/test_file_view_group_writable_work_dir.py:108: in test_staging_twice_into_old_dirs_keeps_working
+    first = create_session_view(package, pkg_dir, project)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+___________________ test_fresh_tox_dir_is_created_owner_only ___________________
+tests/util/test_file_view_group_writable_work_dir.py:124: in test_fresh_tox_dir_is_created_owner_only
+    result = create_session_view(package, temp_path, project)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+___________ test_group_writable_project_dir_with_fresh_tox_dir_works ___________
+tests/util/test_file_view_group_writable_work_dir.py:139: in test_group_writable_project_dir_with_fresh_tox_dir_works
+    result = create_session_view(package, temp_path, project)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+_______________ test_group_writable_work_dir_becomes_owner_only ________________
+tests/util/test_file_view_group_writable_work_dir.py:152: in test_group_writable_work_dir_becomes_owner_only
+    create_session_view(package, pkg_dir, project)
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+__________________ test_group_write_removed_from_staging_dirs __________________
+tests/util/test_file_view_group_writable_work_dir.py:164: in test_group_write_removed_from_staging_dirs
+    create_session_view(package, pkg_dir, project)
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+________________ test_fresh_staging_dirs_are_not_group_writable ________________
+tests/util/test_file_view_group_writable_work_dir.py:180: in test_fresh_staging_dirs_are_not_group_writable
+    create_session_view(package, temp_path, project)
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+=========================== short test summary info ============================
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_old_group_writable_tox_dir_stages_package_after_upgrade
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_old_tox_dir_without_tmp_stages_package
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_staging_accepts_775_dirs_and_leaves_none_group_writable
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_staging_twice_into_old_dirs_keeps_working
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_fresh_tox_dir_is_created_owner_only
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_group_writable_project_dir_with_fresh_tox_dir_works
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_group_writable_work_dir_becomes_owner_only
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_group_write_removed_from_staging_dirs
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_fresh_staging_dirs_are_not_group_writable
+9 failed in 0.22s

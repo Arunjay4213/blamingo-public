@@ -1,0 +1,506 @@
+{
+  "tickets": [
+    {
+      "task_id": "tox-dev__tox-4180",
+      "failing_tests": [
+        {
+          "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_unused_default_is_never_evaluated",
+          "class": "DifferentBehaviour",
+          "reason": "The merged change substitutes `default` eagerly together with `pattern` (diff lines 41-43, `for key in (\"pattern\", \"default\")`), so the `{description}` default raises `CircularChainError` (traceback line 55) even though the pattern matches."
+        }
+      ],
+      "tests_checking_something_unstated": [],
+      "questions": [
+        {
+          "topic": "When `default` is substituted",
+          "really_open": true,
+          "answer_supported": true,
+          "note": "The ticket does not say when the default is evaluated, and the pull request text does not either, so 'Nothing' is a fair reading. But the ticket frames the expected result as 'what the equivalent INI config gives', and the INI form substitutes eagerly (reader-3's choice). The merged change does the same, so the majority's assumption went against the ticket's own framing."
+        }
+      ],
+      "other": [
+        "The only failure is the one Disagreed point. The stand-in found nothing, the majority choice (lazy) became the Assumed test, and the team built the minority choice (eager, as INI does). Where the ticket says 'match the other form', the tool should prefer the choice that matches that other form, or at least not pin the opposite as a NewBehaviour test.",
+        "test_pattern_resolving_to_non_string_raises_invalid_pattern_error is a weak Guard. It only checks that two loads raise exceptions of the same type, and in this loader nearly every load failure is wrapped as HandledError (see traceback lines 75-77). It would pass for almost any error, including an unrelated one.",
+        "No test covers the second half of the team's change: a glob table inside `set_env` now becomes a `{glob:PATTERN:DEFAULT}` expression read late, with colons outside substitutions escaped for Windows drive letters (diff lines 44-47, 78-86; PR paragraph 2). None of the readings raised a glob table inside set_env, so that path is untested.",
+        "Two Guards (test_plain_pattern_matches_are_sorted_and_space_joined, test_no_match_and_no_default_adds_no_arguments) passed before and after, as Guards should. No Guard failed before the change."
+      ]
+    },
+    {
+      "task_id": "tox-dev__tox-4320",
+      "failing_tests": [
+        {
+          "test": "tests/config/loader/test_toml_marker_extend.py::test_extend_with_marker_installs_configured_packages_not_table_keys",
+          "class": "DifferentBehaviour",
+          "reason": "The merged change rejects an extending table with a nonempty marker (diff lines 26-29), and the test gets `MatchError: a replace with extend=true cannot have a marker` (traceback line 49) instead of the marked package list."
+        },
+        {
+          "test": "tests/config/loader/test_toml_marker_extend.py::test_marker_is_attached_to_every_extended_item",
+          "class": "DifferentBehaviour",
+          "reason": "The merged change rejects extend plus marker instead of attaching the marker to each item (traceback line 98, diff lines 26-29)."
+        },
+        {
+          "test": "tests/config/loader/test_toml_marker_extend.py::test_resulting_requirement_text_joins_item_and_marker",
+          "class": "DifferentBehaviour",
+          "reason": "No '<item>; <marker>' text is ever produced, because the table is rejected with MatchError (traceback line 147)."
+        },
+        {
+          "test": "tests/config/loader/test_toml_marker_extend.py::test_config_output_shows_marked_entries",
+          "class": "DifferentBehaviour",
+          "reason": "`tox config` raises MatchError instead of listing marked entries (traceback line 196)."
+        },
+        {
+          "test": "tests/config/loader/test_toml_marker_extend.py::test_marked_result_without_extend_stays_one_item",
+          "class": "DifferentBehaviour",
+          "reason": "Both before and after the change, a marked if table without extend in `deps` fails to load with 'deps expected str, list[str], or list[Requirement], got list with invalid items: [1] dict' (traceback line 213), so the 'existing behaviour' this Guard protects never existed; the merged change leaves that path alone (diff line 24)."
+        },
+        {
+          "test": "tests/config/loader/test_toml_marker_extend.py::test_false_condition_adds_nothing",
+          "class": "CannotTell",
+          "reason": "The MatchError at traceback line 263 is certainly raised by the bundled true-condition `demo-shown` table. Whether the false-condition table alone would also be rejected depends on the condition of the branch just before diff line 23, which the diff cuts off."
+        },
+        {
+          "test": "tests/config/loader/test_toml_marker_extend.py::test_empty_marker_extends_items_unchanged",
+          "class": "TestIsWrong",
+          "reason": "The merged change treats an empty marker as no marker (diff line 26 `elif val.get(\"marker\")`, PR: 'a nonempty marker'), but the test bundles a second table with a nonempty marker, which raises MatchError (traceback line 312). A change that does exactly the sentence would still fail it."
+        },
+        {
+          "test": "tests/config/loader/test_toml_marker_extend.py::test_single_string_result_is_appended_with_marker",
+          "class": "DifferentBehaviour",
+          "reason": "A marked extending table with a string result is rejected, not appended with the marker (traceback line 361)."
+        },
+        {
+          "test": "tests/config/loader/test_toml_marker_extend.py::test_existing_marker_is_combined",
+          "class": "DifferentBehaviour",
+          "reason": "No markers are combined, because the table is rejected with MatchError (traceback line 410)."
+        },
+        {
+          "test": "tests/config/loader/test_toml_marker_extend.py::test_marker_for_other_platform_is_kept",
+          "class": "DifferentBehaviour",
+          "reason": "The requirement is not kept with its marker, because the table is rejected (traceback line 459)."
+        },
+        {
+          "test": "tests/config/loader/test_toml_marker_extend.py::test_ref_replace_with_extend_and_marker",
+          "class": "DifferentBehaviour",
+          "reason": "The guard applies to every replace type with extend (diff line 24 checks only `val.get(\"replace\") and val.get(\"extend\")`), so a ref table with a marker is rejected too (traceback line 508)."
+        },
+        {
+          "test": "tests/config/loader/test_toml_marker_extend.py::test_option_lines_are_rejected",
+          "class": "DifferentNameOrShape",
+          "reason": "The merged change does reject the option line with an error about the marker, but the message deliberately leaves out the table contents (PR: 'The error omits the table contents'), so `requirements.txt` / `constraints.txt` is not in the text (traceback lines 514, 520)."
+        },
+        {
+          "test": "tests/config/loader/test_toml_marker_extend.py::test_invalid_marker_fails_naming_key_and_marker",
+          "class": "NotBuilt",
+          "reason": "The merged change never parses or validates the marker; it rejects any nonempty marker on extend with a fixed message that names neither the key nor the marker (traceback line 526, diff lines 26-29)."
+        },
+        {
+          "test": "tests/config/loader/test_toml_marker_extend.py::test_marker_on_commands_is_rejected",
+          "class": "DifferentNameOrShape",
+          "reason": "Commands with extend plus marker are rejected as the sentence asks, but the message is 'a replace with extend=true cannot have a marker' and has no word 'requirement' (traceback line 532)."
+        }
+      ],
+      "tests_checking_something_unstated": [
+        {
+          "test": "tests/config/loader/test_toml_marker_extend.py::test_extend_with_marker_installs_configured_packages_not_table_keys",
+          "reason": "It is labelled Stated, but the ticket says 'tox must preserve the configured package names or reject the unsupported table'. The test requires the preserve branch and the exact 'demo-linux-only; sys_platform == ...' form, neither of which the ticket states."
+        },
+        {
+          "test": "tests/config/loader/test_toml_marker_extend.py::test_false_condition_adds_nothing",
+          "reason": "Besides its point (a false condition adds nothing), it requires a true-condition marked table to produce 'demo-shown; sys_platform == ...', which belongs to the 'Overall behaviour' point."
+        },
+        {
+          "test": "tests/config/loader/test_toml_marker_extend.py::test_empty_marker_extends_items_unchanged",
+          "reason": "It also requires a nonempty-marker table to produce 'beta; sys_platform == ...', which its point (empty marker) does not state."
+        },
+        {
+          "test": "tests/config/loader/test_toml_marker_extend.py::test_marked_result_without_extend_stays_one_item",
+          "reason": "It requires a marked non-extend table to load into `deps` without error, a premise that neither the ticket nor the point states and that is false in the code before the change."
+        }
+      ],
+      "questions": [
+        {
+          "topic": "Extended items that are nested tables or lists rather than strings",
+          "really_open": true,
+          "answer_supported": true,
+          "note": "The quote ('A TOML list entry with extend = true and a nonempty marker now raises MatchError') supports the stand-in's 'SomethingElse' answer well. The question only arose because the readings assumed support. The real open decision, support or reject, sits one level up and was never asked."
+        }
+      ],
+      "other": [
+        "The main finding: the ticket names two acceptable outcomes ('preserve the configured package names or reject the unsupported table'). All three readings agreed on 'support', the point was recorded as Agreed and NotAQuestion, and the team chose 'reject'. 10 of the 14 failures follow from that one unasked decision. Agreement among the readings should not turn off asking when the ticket itself offers alternatives.",
+        "Guard test_marked_result_without_extend_stays_one_item failed before the change (traceback line 213). Its premise about existing behaviour is false, and the tool shipped it as a Guard without checking that it passes on the code before the change.",
+        "test_non_string_item_is_rejected and test_nested_extended_items_raise_match_error pass only because the merged change rejects every extend-plus-marker table. test_non_string_item_is_rejected checks only that 'marker' is in the text, so it does not test its own point (an error that names the item).",
+        "No Guard checks what the PR says stays: markers on `set_env` values still work. No test covers `requires`, the second key the ticket shows being exploited.",
+        "In every failing show_deps test, the MatchError escapes `project.run` as a raw exception (traceback lines 10-49), not wrapped as 'failed to load py.deps' the way other load errors are (compare tox-4180 traceback line 77). A user running `tox config` probably sees a traceback that does not name the key. The files do not confirm this."
+      ]
+    },
+    {
+      "task_id": "tox-dev__tox-4360",
+      "failing_tests": [
+        {
+          "test": "tests/util/test_file_view_staging_permissions.py::test_work_dir_outside_project_does_not_check_its_parents",
+          "class": "NotBuilt",
+          "reason": "The merged change only changes how directories are created (diff lines 37, 57, 78, 84, 95-100) and leaves `_ensure_private_staging_path` alone, so a world-writable parent outside the tox root is still rejected (traceback line 11 names `.../shared`)."
+        },
+        {
+          "test": "tests/util/test_file_view_staging_permissions.py::test_rejection_names_offending_dir_owner_and_mode",
+          "class": "NotBuilt",
+          "reason": "The rejection message is unchanged, 'package staging path <path> can be changed by another account', with no mode, owner or hint (traceback line 15); the diff does not touch it."
+        },
+        {
+          "test": "tests/util/test_file_view_staging_permissions.py::test_symlinked_staging_path_is_rejected",
+          "class": "DifferentBehaviour",
+          "reason": "Both before and after the change, `create_session_view` unlinks a symlinked staging path and creates a real directory (diff lines 75-76; docs line 12: 'tox replaces the link with a directory'), so nothing raises (traceback line 20). This Guard's premise about existing behaviour is false."
+        },
+        {
+          "test": "tests/util/test_file_view_staging_permissions.py::test_rejected_staging_dir_is_a_clean_env_failure",
+          "class": "NotBuilt",
+          "reason": "The merged change does not touch how the PermissionError is reported, so the output still shows 'py: internal error' with a traceback (traceback line 29)."
+        },
+        {
+          "test": "tests/util/test_file_view_staging_permissions.py::test_staging_dir_owned_by_other_account_is_rejected",
+          "class": "CannotTell",
+          "reason": "pytest skipped it (output line 1 shows 's', line 66 '2 skipped') because the run was not root (skipif at test line 275), yet test_outcomes.json records it as Errored. It never ran."
+        },
+        {
+          "test": "tests/util/test_file_view_staging_permissions.py::test_windows_staging_skips_ownership_checks",
+          "class": "CannotTell",
+          "reason": "Windows-only test skipped on Linux (test line 339; output line 66 '2 skipped') but recorded as Errored. It never ran."
+        }
+      ],
+      "tests_checking_something_unstated": [
+        {
+          "test": "tests/util/test_file_view_staging_permissions.py::test_existing_group_writable_staging_dir_is_left_as_is",
+          "reason": "The answer only says existing directories keep their permissions. The test also asserts that such a directory is rejected, which neither the answer nor the ticket states (it follows from the unchanged check)."
+        },
+        {
+          "test": "tests/util/test_file_view_staging_permissions.py::test_untightenable_staging_dir_stops_with_same_error",
+          "reason": "Its point is 'chmod not permitted', but it never makes chmod fail. It only checks that an existing 0777 directory is rejected, which is a different statement."
+        },
+        {
+          "test": "tests/util/test_file_view_staging_permissions.py::test_other_tox_content_still_follows_umask",
+          "reason": "It checks that the process umask is unchanged and that a directory the test itself makes follows it. It never looks at a directory tox creates, which is what the point is about."
+        }
+      ],
+      "questions": [
+        {
+          "topic": "Error message",
+          "really_open": false,
+          "answer_supported": true,
+          "note": "The ticket asks only that tox stop rejecting directories it just created. A richer message is a new feature the readings added, not a decision the ticket leaves open. 'Nothing' is correct: the PR says nothing about the message."
+        },
+        {
+          "topic": "Existing group/world-writable staging dirs left by earlier runs",
+          "really_open": true,
+          "answer_supported": true,
+          "note": "A real decision, since users upgrading from the broken release have such directories. 'Existing directories keep their permissions.' supports the stand-in's answer directly."
+        },
+        {
+          "topic": "Which directories get tightened",
+          "really_open": true,
+          "answer_supported": true,
+          "note": "The quote ('creates missing work, temporary, and staging directories with owner-only access') supports the answer. Correctly recorded as SomethingElse, since neither reading's choice matched."
+        }
+      ],
+      "other": [
+        "Skipped tests are recorded as 'Errored' in test_outcomes.json both before and after (pytest output line 66 says '2 skipped'). That is a harness labelling bug: a skip is not an error, and it hides that two Guards never ran.",
+        "Guard test_symlinked_staging_path_is_rejected failed before the change. Its premise contradicts both the existing code and the docs in the diff. The tool should drop or flag a Guard that fails on the code before the change.",
+        "The 'Custom work_dir outside the project root' choice (stop checking parents outside the trust root) weakens the security check that PR #4305 added: a world-writable, non-sticky ancestor is exactly the case where another account can rename the path. It was RaisedBySome and never asked. The team did not build it, which is correct.",
+        "test_other_tox_content_still_follows_umask passes, but the merged change does make some non-staging .tox content owner-only: `.tox` itself when missing (via ensure_private_dir's parent recursion, diff lines 37, 95-100) and the packaging env_dir (diff line 57). The point 'only the staging directories are forced to owner-only' is partly contradicted, and the test cannot see it.",
+        "test_existing_group_writable_staging_dir_is_left_as_is pins the merged behaviour that an existing 0775 staging directory (or `.tox` made 0775 by an earlier run under umask 002) is still rejected. Users who ran 4.67.5 on Ubuntu (umask 002 by default, per osfrickler) may keep failing until they delete `.tox`, unless something not visible here clears `.tox/.tmp`. The test locks this in as correct without flagging it."
+      ]
+    },
+    {
+      "task_id": "getsentry__sentry-python-6790",
+      "failing_tests": [
+        {
+          "test": "tests/test_data_collection_flag.py::test_enabling_the_flag_through_experiments_is_logged_once_at_init",
+          "class": "NotBuilt",
+          "reason": "The merged change adds no init log about data collection (no logging anywhere in the diff). Its `_experiments[\"data_collection\"]` takes a settings dict, not True, so init raises `TypeError: data_collection must be a dict, got 'bool'` (traceback line 19) before any log could appear."
+        },
+        {
+          "test": "tests/test_data_collection_flag.py::test_debug_init_with_flag_on_logs_data_collection_enabled_once",
+          "class": "NotBuilt",
+          "reason": "There is no 'data collection enabled' debug log in the diff. The bool value also raises TypeError at init (traceback line 36)."
+        },
+        {
+          "test": "tests/test_data_collection_flag.py::test_debug_init_with_flag_off_does_not_log_data_collection",
+          "class": "DifferentNameOrShape",
+          "reason": "In the merged change, 'off' means leaving the `data_collection` key out of `_experiments` (diff lines 81, 96). Passing False raises TypeError (traceback line 53). With the key left out, nothing is logged."
+        },
+        {
+          "test": "tests/test_data_collection_flag.py::test_flag_off_keeps_send_default_pii_behaviour",
+          "class": "DifferentNameOrShape",
+          "reason": "With the key left out, the merged change derives behaviour from send_default_pii (diff docs lines 58-59). The test expresses 'off' as `{\"data_collection\": False}`, which raises TypeError (traceback line 71)."
+        },
+        {
+          "test": "tests/test_data_collection_flag.py::test_flag_on_still_attaches_non_personal_request_data",
+          "class": "DifferentNameOrShape",
+          "reason": "The merged change turns the feature on with a dict under `_experiments[\"data_collection\"]` (diff lines 66, 81). True raises TypeError at init (traceback line 89), so the request data was never examined."
+        },
+        {
+          "test": "tests/test_data_collection_flag.py::test_flag_on_alone_does_not_collect_more_pii",
+          "class": "DifferentNameOrShape",
+          "reason": "It fails on the value shape (True instead of a dict, traceback line 107). Whether an empty dict would collect the client IP with send_default_pii off depends on whether the WSGI integration reads the resolved config yet, which the files do not show; the docs say data_collection takes precedence (diff line 60)."
+        },
+        {
+          "test": "tests/test_data_collection_flag.py::test_flag_on_derives_defaults_from_send_default_pii",
+          "class": "DifferentNameOrShape",
+          "reason": "True raises TypeError (traceback line 125). The merged change expects a settings dict."
+        },
+        {
+          "test": "tests/test_data_collection_flag.py::test_should_send_default_pii_unchanged_with_flag_on",
+          "class": "DifferentNameOrShape",
+          "reason": "True raises TypeError at init (traceback line 142). The diff does not touch should_send_default_pii, so with a dict value it would most likely be unchanged."
+        },
+        {
+          "test": "tests/test_data_collection_flag.py::test_flag_only_takes_effect_on_reinit",
+          "class": "NotBuilt",
+          "reason": "The test detects 'on' through an init log that the merged change never writes. The bool value also raises TypeError on the second init (traceback line 159)."
+        },
+        {
+          "test": "tests/test_data_collection_flag.py::test_truthy_non_boolean_flag_value_turns_flag_on",
+          "class": "DifferentBehaviour",
+          "reason": "The merged change raises TypeError for a non-dict value at init (traceback line 186, `got 'str'`). The point says non-boolean values are judged by truthiness and init is never blocked."
+        },
+        {
+          "test": "tests/test_data_collection_flag.py::test_falsy_non_boolean_flag_value_keeps_flag_off",
+          "class": "DifferentBehaviour",
+          "reason": "A falsy value 0 raises TypeError at init (traceback line 203) instead of leaving the flag off. `has_data_collection_enabled` counts any present key as enabled (diff line 96)."
+        },
+        {
+          "test": "tests/test_data_collection_flag.py::test_client_without_dsn_with_flag_on_is_inactive",
+          "class": "DifferentNameOrShape",
+          "reason": "True raises TypeError at init (traceback line 218). The test also failed before the change, for a reason these files do not show."
+        },
+        {
+          "test": "tests/test_data_collection_flag.py::test_flag_on_does_not_crash_the_users_app",
+          "class": "DifferentNameOrShape",
+          "reason": "The crash is the TypeError at init from passing True instead of a dict (traceback line 236), not an error in the data-collection logic at event time."
+        },
+        {
+          "test": "tests/test_data_collection_flag.py::test_flag_off_ignores_data_collection_and_keeps_pii_off",
+          "class": "DifferentNameOrShape",
+          "reason": "'Off' in the merged change means the key is absent. `{\"data_collection\": False}` raises TypeError (traceback line 254)."
+        }
+      ],
+      "tests_checking_something_unstated": [
+        {
+          "test": "tests/test_data_collection_flag.py::test_enabling_the_flag_through_experiments_is_logged_once_at_init",
+          "reason": "Its point is the flag's name and location, but it checks for exactly one init log message, which comes from the RaisedBySome 'Debug logging' point, not from this point or the ticket."
+        },
+        {
+          "test": "tests/test_data_collection_flag.py::test_flag_only_takes_effect_on_reinit",
+          "reason": "It measures 'takes effect' only through the debug log message, which the 'Changing the flag after init' point does not mention."
+        },
+        {
+          "test": "tests/test_data_collection_flag.py::test_truthy_non_boolean_flag_value_turns_flag_on",
+          "reason": "It checks 'on' through the init log message, which the 'Non-boolean flag values' point does not state."
+        },
+        {
+          "test": "tests/test_data_collection_flag.py::test_flag_on_still_attaches_non_personal_request_data",
+          "reason": "It also asserts that the client IP is not collected, which belongs to the 'Interaction with send_default_pii' point, not to 'Behaviour when the flag is on'."
+        },
+        {
+          "test": "tests/test_data_collection_flag.py::test_client_without_dsn_with_flag_on_is_inactive",
+          "reason": "It asserts `is_active()` is False for a client without a DSN. The point only says the flag reads as off and nothing is collected."
+        },
+        {
+          "test": "tests/test_data_collection_flag.py::test_flag_off_ignores_data_collection_and_keeps_pii_off",
+          "reason": "Its point is about data-collection settings given while the flag is off, plus a debug log. The test passes no settings and checks no log; it checks only plain send_default_pii=False behaviour."
+        }
+      ],
+      "questions": [
+        {
+          "topic": "Name and location of the flag",
+          "really_open": true,
+          "answer_supported": false,
+          "note": "The one-line ticket does leave this open. The stand-in returned 'AChoice' with an empty quote. The PR says the existing `data_collection` config moves into `_experiments`, which supports the location but not the value True: the value is the settings dict itself. An answer with no quote should not be recorded as Answered."
+        }
+      ],
+      "other": [
+        "The main finding: the readings did not notice that `data_collection` already existed as a top-level dict option in the code before the change (the diff removes it at consts.py lines 16 and 24-41). The 'feature flag' was moving that dict under `_experiments`, not adding a boolean. Every test that passes True, False, 'yes' or 0 crashes at init with TypeError, which is 14 of 18 tests.",
+        "9 of the 11 Guards passed before the change only because the code before the change ignored unknown `_experiments` keys. They did not guard any real existing behaviour of a flag. Labelling them Guards hides that they were vacuous.",
+        "Guard test_client_without_dsn_with_flag_on_is_inactive failed before the change. A Guard that fails on the code before the change should be dropped or flagged before it is shipped.",
+        "test_flag_is_not_enabled_without_init_option, the test for 'no environment variable', never sets an environment variable, so it cannot detect an override. It passes vacuously.",
+        "No test checks what the team actually changed: that `_experiments={\"data_collection\": {...}}` is resolved into the client options, and that the top-level `data_collection=` keyword is gone."
+      ]
+    },
+    {
+      "task_id": "getsentry__sentry-python-6702",
+      "failing_tests": [
+        {
+          "test": "tests/test_data_collection.py::test_client_accepts_snake_case_data_collection_keyword",
+          "class": "DifferentNameOrShape",
+          "reason": "The snake_case keyword `data_collection` is accepted (diff line 158), but gen-AI settings are nested as `gen_ai: {inputs, outputs}` (diff lines 71, 349), so `dc[\"gen_ai_inputs\"]` raises KeyError (traceback line 7)."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_none_means_not_configured",
+          "class": "TestIsWrong",
+          "reason": "The merged change resolves None from send_default_pii exactly as the sentence says (diff lines 453-457), but the test compares it with `data_collection={}`, which is an explicit configuration with `provided_by_user: True` (traceback lines 15-18)."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_resolved_dict_has_all_sub_option_keys",
+          "class": "DifferentNameOrShape",
+          "reason": "All categories are in the resolved dict, but gen-AI sits under `gen_ai` rather than `gen_ai_inputs`/`gen_ai_outputs` (traceback lines 25-27; diff line 349)."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_each_scalar_sub_option_key_is_honoured",
+          "class": "DifferentNameOrShape",
+          "reason": "`http_bodies` is a list of body types and `query_params` a mode dict in the merged change (diff lines 68-69). Passing `http_bodies: False` raises `TypeError: 'bool' object is not iterable` (traceback line 49)."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_defaults_without_pii",
+          "class": "DifferentBehaviour",
+          "reason": "Once any data_collection dict is given, the merged change uses spec defaults and ignores send_default_pii (diff line 342 `d.get(\"user_info\", True)`, lines 440-446), so `user_info` is True (traceback line 53). Even with data_collection omitted, query params would be mode 'off' (diff lines 283, 298), not collected as the point says."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_cookies_mode_depends_on_pii_default",
+          "class": "TestIsWrong",
+          "reason": "With data_collection omitted, the merged change does give different cookie modes ('off' without PII, 'denylist' with it, diff line 283). The test uses `data_collection={}`, an explicit config that ignores send_default_pii, so both are 'denylist' (traceback line 57)."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_defaults_with_pii",
+          "class": "DifferentNameOrShape",
+          "reason": "`user_info` passed; it fails on the guessed key `gen_ai_inputs` (traceback line 62). Gen-AI is nested and `http_bodies` is a list in the merged change."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_partial_dict_is_filled_from_pii_defaults",
+          "class": "DifferentBehaviour",
+          "reason": "The merged change fills missing keys from spec defaults, not from send_default_pii (diff lines 309-353; 'send_default_pii is deprecated and ignored when data_collection is set', lines 441-444). The traceback (line 66) shows `query_params: False` silently turned into `{'mode': 'denylist'}`."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_explicit_keys_win_over_send_default_pii",
+          "class": "DifferentNameOrShape",
+          "reason": "Explicit keys do win (`user_info` False passed at test line 293), but the test reads the guessed key `gen_ai_inputs` and gets KeyError (traceback line 71)."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_resolved_dict_is_a_copy_and_user_dict_untouched",
+          "class": "DifferentNameOrShape",
+          "reason": "The copy and no-mutation checks pass. It fails only on the guessed sub-key names `gen_ai_inputs`/`gen_ai_outputs` (traceback lines 77-79)."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_invalid_value_types_fall_back_to_defaults",
+          "class": "DifferentBehaviour",
+          "reason": "The merged change does not fall back on wrong types. `query_params: True` reaches `_kvcb_from_value` and raises `AttributeError: 'bool' object has no attribute 'get'` from init (traceback line 103), and invalid modes raise ValueError (diff lines 362-367)."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_non_dict_data_collection_does_not_raise",
+          "class": "DifferentBehaviour",
+          "reason": "The merged change deliberately raises `TypeError: data_collection must be a dict` (diff lines 434-439; traceback line 119)."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_headers_and_cookies_take_mode_dicts",
+          "class": "DifferentNameOrShape",
+          "reason": "Mode dicts are accepted (the cookies half passed), but HTTP headers nest the mode under `request` (diff lines 58-62, 375-384), so `dc[\"http_headers\"][\"mode\"]` raises KeyError (traceback line 124)."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_headers_and_cookies_reject_bare_values",
+          "class": "DifferentBehaviour",
+          "reason": "Bare values are not replaced by the default. A string reaches `_kvcb_from_value` and init raises `AttributeError: 'str' object has no attribute 'get'` (traceback line 148)."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_frame_context_lines_rejects_bad_values",
+          "class": "NotBuilt",
+          "reason": "The merged change only handles None and bool for frame_context_lines (diff lines 323-329) and keeps -1 as given (traceback line 153)."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_data_collection_is_not_read_from_environment",
+          "class": "TestIsWrong",
+          "reason": "The environment variable is ignored, as the sentence says (the assert at test line 479 passed). The test then also requires `data_collection={}` with send_default_pii off to give `user_info` False, which concerns partial dicts, not environment variables (traceback line 157)."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_explicit_stack_frame_variables_adds_vars_to_events",
+          "class": "NotBuilt",
+          "reason": "The PR says the resolved option 'doesn't currently hook up to anything'. Captured frames carry no vars (traceback line 161)."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_explicit_stack_frame_variables_off_removes_vars_from_events",
+          "class": "NotBuilt",
+          "reason": "Not hooked up yet (PR: 'They don't currently hook up to anything'). The frame still carries `marker_local` (traceback line 168)."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_max_request_body_size_kept_alongside_http_bodies",
+          "class": "DifferentNameOrShape",
+          "reason": "`http_bodies` is a list of body types in the merged change (diff lines 68, 335-339). Passing True raises `TypeError: 'bool' object is not iterable` (traceback line 190)."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_sensitive_headers_filtered_while_headers_collected",
+          "class": "TestIsWrong",
+          "reason": "The 'secret-token-123' found by `repr(event)` comes from the test's own source lines captured as frame context and from the `environ` local variable (traceback line 198), not from the request headers. Any SDK that captures source context fails this check."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_sensitive_headers_filtered_without_data_collection",
+          "class": "TestIsWrong",
+          "reason": "Same cause: the secret appears in the frame's source context and vars (traceback line 208). That is why this Guard also failed before the change."
+        }
+      ],
+      "tests_checking_something_unstated": [
+        {
+          "test": "tests/test_data_collection.py::test_client_accepts_snake_case_data_collection_keyword",
+          "reason": "Its point is the top-level keyword name, but it also requires a sub-key named `gen_ai_inputs`, which belongs to the 'Sub-option key names' point."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_none_means_not_configured",
+          "reason": "It requires None to equal the result of `data_collection={}`, which depends on the Assumed partial-dict choice, not on its own point."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_explicit_keys_win_over_send_default_pii",
+          "reason": "Test line 303 asserts that an unset key (`gen_ai_inputs`) follows send_default_pii, which is the partial-dict point, not precedence."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_resolved_dict_is_a_copy_and_user_dict_untouched",
+          "reason": "Besides the copy check, it requires the full guessed set of sub-key names."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_headers_and_cookies_reject_bare_values",
+          "reason": "The answer says only that inputs are dicts with a `mode` key. The test also requires bare values to be silently replaced by the default, which nobody stated."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_data_collection_is_not_read_from_environment",
+          "reason": "Its second half checks the `{}` defaults with send_default_pii off, which has nothing to do with environment variables."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_explicit_stack_frame_variables_adds_vars_to_events",
+          "reason": "It requires the option to change captured events, while the ticket says it 'won't yet be respected by all integrations' and the point only says which value wins."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_explicit_stack_frame_variables_off_removes_vars_from_events",
+          "reason": "Same as above: it requires event-level effect the ticket says may not be wired yet."
+        },
+        {
+          "test": "tests/test_data_collection.py::test_sensitive_headers_filtered_while_headers_collected",
+          "reason": "Through `repr(event)` it requires the secret to be absent from the whole event, including local variables and source lines, which is far beyond the denylist point."
+        }
+      ],
+      "questions": [
+        {
+          "topic": "Allow/deny lists for headers and cookies",
+          "really_open": false,
+          "answer_supported": true,
+          "note": "The ticket links the spec as the source of 'expected behaviour', and the spec defines key-value collection as `{mode, terms}`, so this was not truly open; the readings did not use the spec. The quote ('if someone provides \"off\", it should be provided as { mode: \"off\" }') supports the stand-in's answer."
+        },
+        {
+          "topic": "Partially specified dict",
+          "really_open": true,
+          "answer_supported": true,
+          "note": "The ticket text does not settle it, and the PR text is ambiguous ('based on what the user provided, and whether or not send_default_pii ... was set'), so 'Nothing' is fair. The Assumed majority choice (fill from send_default_pii) is the opposite of what was built (spec defaults; send_default_pii ignored and deprecated). This one assumption broke at least six tests."
+        },
+        {
+          "topic": "Sub-option key names",
+          "really_open": false,
+          "answer_supported": true,
+          "note": "The linked spec fixes the field names and nesting, so it was not truly open. Nothing in the PR text gives them, so 'Nothing' is accurate. Both readings' choices were wrong on shape: gen_ai is nested, http_bodies is a list, cookies/query_params/http_headers.request are mode dicts."
+        }
+      ],
+      "other": [
+        "The main finding: the ticket names a spec as the definition of expected behaviour, and the readings guessed its shapes instead of using it. 8 failures are pure shape guesses (gen_ai nesting, http_bodies as a list, mode dicts, http_headers.request). If the spec cannot be fetched, the tool should say so and ask, not guess.",
+        "Many tests use `data_collection={}` as a stand-in for 'defaults' or 'not configured' (test_none_means_not_configured, test_defaults_without_pii, test_cookies_mode_depends_on_pii_default, test_data_collection_is_not_read_from_environment, test_headers_and_cookies_take_mode_dicts). That ties them all to the Assumed partial-dict choice, so one wrong assumption failed tests whose own points the merged change meets.",
+        "Both sensitive-header tests are broken by design: `repr(event)` includes the test's own source lines and local variables, so they can never pass while source context or local variables are captured. The Guard version failed before the change for this reason and was still shipped.",
+        "test_headers_and_cookies_take_mode_dicts' cookies half passes trivially, because with `{}` both the 'on' and the 'off' resolutions give mode 'denylist', so the 'collecting' and 'disabled' modes it builds are identical.",
+        "test_should_send_default_pii_ignores_data_collection passes, but the dicts it passes use `gen_ai_inputs`/`gen_ai_outputs`, which the merged change ignores without a word. The test is right for a weaker reason than intended.",
+        "Worth telling the team: in the merged change, a falsy value for a key-value category (`cookies: False`, `query_params: False`) becomes `{}` and so mode 'denylist', meaning the data is collected (diff lines 344, 347 `d.get(...) or {}`; traceback line 66). A user who writes False to turn collection off gets it on.",
+        "Three Disagreed points (Built-in sensitive denylist, Defaults with send_default_pii=False, Integrations that do not yet honour data_collection) were not asked because of the question limit (NotAskedOverLimit), yet tests were written for them on assumed choices."
+      ]
+    }
+  ]
+}

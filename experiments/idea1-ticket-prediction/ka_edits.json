@@ -1,0 +1,37 @@
+[
+  {"task": "cloud-custodian__cloud-custodian-10812",
+   "tested": "A ClientError whose code is ResourceNotFoundException is skipped (augment returns []), and another ClientError (AccessDenied) is raised.",
+   "deletions": [
+     {"from": "Fix: c7n/query.py:750", "to": "works with all AWS clients."},
+     {"from": "Tests added (tests/test_iam.py):", "to": "is still silently skipped"}]},
+  {"task": "cloud-custodian__cloud-custodian-10934",
+   "tested": "Besides value_path per resource: value_from keeps its one-time caching (get_values called once) and takes precedence over value_path.",
+   "deletions": [
+     {"from": ", while `key`/`op`/`value`/`value_from`/", "to": "retain their original one-time caching"}]},
+  {"task": "cloud-custodian__cloud-custodian-11148",
+   "tested": "resolve must not mutate the caller's headers dict (it stays {'authorization': ...}), and repeat calls hit the cache.",
+   "deletions": [
+     {"from": "I also stopped mutating the caller's headers dict.", "to": "repeat calls still hit the cache."},
+     {"from": "- `test_resolve_does_not_mutate_headers`", "to": "caching keeps working across calls."}]},
+  {"task": "cloud-custodian__cloud-custodian-11198",
+   "tested": "iam-profile is universal_taggable: tag actions (mark-for-op) and the marked-for-op filter are registered, and tag/remove-tag call the tagging API.",
+   "deletions": [
+     {"from": "The resource is also marked `universal_taggable`", "to": "are available on `iam-profile`."},
+     {"from": "- `post-finding` on `iam-profile` now tags the profile", "to": "as it does for other taggable resources."},
+     {"from": " and tag actions on `iam-profile`", "to": " and tag actions on `iam-profile`"}]},
+  {"task": "cloud-custodian__cloud-custodian-11215",
+   "tested": "UPDATE_ROLLBACK_COMPLETE stays updatable (an existing assertTrue), while ROLLBACK_COMPLETE is skipped.",
+   "deletions": [
+     {"from": "## Note on UPDATE_ROLLBACK_COMPLETE", "to": "## Testing", "keep_to": true}]},
+  {"task": "cloud-custodian__cloud-custodian-11239",
+   "tested": "A volume attached without an InstanceId is treated as modifiable and returned by the filter.",
+   "deletions": [
+     {"from": "Such attachments have no instance type to check", "to": "still go through the volume-modification check."}]},
+  {"task": "cloud-custodian__cloud-custodian-11317",
+   "tested": "A ForAllValues condition is restrictive when the statement has a Null guard on the same key, and not without it.",
+   "deletions": [
+     {"from": "- `ForAllValues` conditions are only normalized when", "to": "the guard AWS recommends."},
+     {"from": "The filter docstring notes the `ForAllValues`/`Null` rule", "to": "since it can produce new matches."},
+     {"from": "- `ForAllValues` with a `Null` guard is restrictive", "to": "and a different key do not count)"},
+     {"from": "The sixth covers the guarded case, which already passed.", "to": "The sixth covers the guarded case, which already passed."}]}
+]

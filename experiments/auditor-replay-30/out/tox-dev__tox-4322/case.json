@@ -1,0 +1,393 @@
+{
+  "task_id": "tox-dev__tox-4322",
+  "repo": "tox-dev/tox",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "Expected: tox must not write state through a cache path that resolves outside the work directory.",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Permissions of the newly written state file",
+        "choices": [
+          "Create the temp file with mode 0o600 masked by the umask, i.e. a normal user-owned file, matching how the .venv redirect file is written.",
+          "Use the same mode as before: the default creation mode reduced by the user's umask."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Windows behaviour",
+        "choices": [
+          "On Windows, without O_NOFOLLOW or dir-fd support, first check is_symlink and unlink a symlinked state file, then write to a temp file and os.replace it, keeping the same visible behaviour as far as possible.",
+          "On Windows, which has no directory-relative file calls, remove a symlink at the state path before writing a regular file, as a best effort."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Fail vs. silently repair",
+        "choices": [
+          "Repair silently. The run continues normally and no error is raised, because the state file is tox's own cache."
+        ]
+      },
+      {
+        "topic": "Hard-linked state file",
+        "choices": [
+          "Use an atomic rename instead of truncating in place, so a hard-linked file shared with another path is never modified."
+        ]
+      },
+      {
+        "topic": "Leftover temporary file on write failure",
+        "choices": [
+          "Always remove the temporary file if the write or rename fails. Let the original OSError propagate as it does today."
+        ]
+      },
+      {
+        "topic": "Other files tox writes in the work directory (CACHEDIR.TAG, .gitignore, command logs)",
+        "choices": [
+          "Leave them unchanged in this fix; only the .tox-info.json state file gets the no-follow behaviour."
+        ]
+      },
+      {
+        "topic": "Reading a symlinked state file",
+        "choices": [
+          "Do not follow a symlink when reading. Treat the content as absent (empty state), which triggers the normal recreate path, instead of loading data from the link target."
+        ]
+      },
+      {
+        "topic": "State file is a directory or other non-regular file",
+        "choices": [
+          "Ignore it when reading (empty state). When writing, let the replace fail with the usual OSError instead of deleting a directory tox did not create."
+        ]
+      },
+      {
+        "topic": "State file is a symlink at write time",
+        "choices": [
+          "Do not write through it. Replace the link itself with a regular file holding the new state, written to a temp file in the env dir and renamed over the link, so the link target is never touched."
+        ]
+      },
+      {
+        "topic": "Symlink that points inside the work dir",
+        "choices": [
+          "Treat it the same as any other symlink: replace it and never follow it, even if the target is inside .tox."
+        ]
+      },
+      {
+        "topic": "Symlinked parent directories of the state file",
+        "choices": [
+          "Leave env_dir checks as they are: setup already fails on a symlinked env_dir. Do not reject a user-configured env_dir that lives outside the work dir or under symlinked ancestors."
+        ]
+      },
+      {
+        "topic": "Text encoding of the state file",
+        "choices": [
+          "Read and write the state file explicitly as UTF-8."
+        ]
+      },
+      {
+        "topic": "User-visible notice when a symlinked state file is replaced",
+        "choices": [
+          "Log a warning naming the state file path, saying it was a symlink and was replaced with a regular file."
+        ]
+      },
+      {
+        "topic": "Write failures",
+        "choices": [
+          "Let OS errors from the write propagate as they do today rather than swallowing them."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "Expected: tox must not write state through a cache path that resolves outside the work directory."
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/tox_env/test_info_cache_symlink.py": "from __future__ import annotations\n\nimport json\nfrom pathlib import Path\n\nimport pytest\n\nfrom tox.tox_env.info import Info\n\nORIGINAL = \"root's notes, must survive\\n\"\n\n\ndef make_layout(tmp_path: Path) -> tuple[Path, Path]:\n    work_dir = tmp_path / \"project\" / \".tox\"\n    env_dir = work_dir / \"a\"\n    env_dir.mkdir(parents=True)\n    outside = tmp_path / \"root-only\"\n    outside.mkdir()\n    return env_dir, outside\n\n\ndef plant_link(link: Path, target: Path) -> None:\n    try:\n        link.symlink_to(target)\n    except (OSError, NotImplementedError) as exc:\n        pytest.skip(f\"cannot create symlinks here: {exc}\")\n\n\ndef store_state(env_dir: Path) -> None:\n    value = {\"name\": \"a\", \"type\": \"VirtualEnvRunner\"}\n    try:\n        with Info(env_dir).compare(value, \"ToxEnv\"):\n            pass\n    except Exception:  # a fix may refuse the write; what matters is the file outside\n        pass\n\n\ndef test_state_is_written_to_the_info_file_in_the_env_dir(tmp_path: Path) -> None:\n    \"\"\"Storing state with no symlink in place writes it to .tox-info.json in the environment directory.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    env_dir, _outside = make_layout(tmp_path)\n    store_state(env_dir)\n    info_file = env_dir / \".tox-info.json\"\n    assert info_file.is_file()\n    assert not info_file.is_symlink()\n    content = json.loads(info_file.read_text())\n    assert content[\"ToxEnv\"] == {\"name\": \"a\", \"type\": \"VirtualEnvRunner\"}\n    with Info(env_dir).compare({\"name\": \"a\", \"type\": \"VirtualEnvRunner\"}, \"ToxEnv\") as (eq, _old):\n        assert eq is True\n\n\ndef test_state_is_not_written_through_a_symlink_to_a_file_outside(tmp_path: Path) -> None:\n    \"\"\"A .tox-info.json symlink pointing at a file outside the work directory leaves that file unchanged.\n\n    Checks the answer on: R1\n    \"\"\"\n    env_dir, outside = make_layout(tmp_path)\n    victim = outside / \"notes.txt\"\n    victim.write_text(ORIGINAL)\n    plant_link(env_dir / \".tox-info.json\", victim)\n\n    store_state(env_dir)\n\n    after = victim.read_text()\n    assert after == ORIGINAL\n    assert \"ToxEnv\" not in after\n\n\ndef test_state_is_not_written_through_a_symlink_to_a_json_file_outside(tmp_path: Path) -> None:\n    \"\"\"A .tox-info.json symlink to an outside file holding valid JSON does not get tox state written into it.\n\n    Checks the answer on: R1\n    \"\"\"\n    env_dir, outside = make_layout(tmp_path)\n    victim = outside / \"settings.json\"\n    original = json.dumps({\"keep\": \"me\"})\n    victim.write_text(original)\n    plant_link(env_dir / \".tox-info.json\", victim)\n\n    store_state(env_dir)\n\n    assert victim.read_text() == original\n\n\ndef test_state_does_not_create_the_missing_target_of_a_dangling_symlink(tmp_path: Path) -> None:\n    \"\"\"A .tox-info.json symlink to a missing file outside the work directory does not create that file.\n\n    Checks the answer on: R1\n    \"\"\"\n    env_dir, outside = make_layout(tmp_path)\n    victim = outside / \"created-by-tox.txt\"\n    plant_link(env_dir / \".tox-info.json\", victim)\n\n    store_state(env_dir)\n\n    assert not victim.exists()\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/tox_env/test_info_cache_symlink.py::test_state_is_written_to_the_info_file_in_the_env_dir",
+      "behaviour": "Storing state with no symlink in place writes it to .tox-info.json in the environment directory.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/test_info_cache_symlink.py::test_state_is_not_written_through_a_symlink_to_a_file_outside",
+      "behaviour": "A .tox-info.json symlink pointing at a file outside the work directory leaves that file unchanged.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/test_info_cache_symlink.py::test_state_is_not_written_through_a_symlink_to_a_json_file_outside",
+      "behaviour": "A .tox-info.json symlink to an outside file holding valid JSON does not get tox state written into it.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/test_info_cache_symlink.py::test_state_does_not_create_the_missing_target_of_a_dangling_symlink",
+      "behaviour": "A .tox-info.json symlink to a missing file outside the work directory does not create that file.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Passed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 10,
+    "unnoticed": 1,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "src/tox/tox_env/info.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.tox_env.info",
+        "first_line": 11,
+        "last_line": 11,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/info.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.tox_env.info",
+        "first_line": 12,
+        "last_line": 12,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/info.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.tox_env.info",
+        "first_line": 14,
+        "last_line": 14,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/info.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.tox_env.info",
+        "first_line": 15,
+        "last_line": 15,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/info.py",
+        "scope_kind": "Function",
+        "scope": "Info.__init__",
+        "first_line": 29,
+        "last_line": 29,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/info.py",
+        "scope_kind": "Function",
+        "scope": "Info.__init__",
+        "first_line": 29,
+        "last_line": 29,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/info.py",
+        "scope_kind": "Function",
+        "scope": "Info._write",
+        "first_line": 84,
+        "last_line": 86,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/info.py",
+        "scope_kind": "Function",
+        "scope": "Info._write",
+        "first_line": 87,
+        "last_line": 87,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/info.py",
+        "scope_kind": "Function",
+        "scope": "Info._write",
+        "first_line": 90,
+        "last_line": 90,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/info.py",
+        "scope_kind": "Function",
+        "scope": "Info._write",
+        "first_line": 91,
+        "last_line": 91,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/info.py",
+        "scope_kind": "Function",
+        "scope": "Info._write",
+        "first_line": 93,
+        "last_line": 93,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": [
+      "docs/changelog/4253.bugfix.rst"
+    ]
+  },
+  "spend": {
+    "calls": 8,
+    "usd": 0.6868080000000001,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 8,
+        "usd": 0.6868080000000001
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

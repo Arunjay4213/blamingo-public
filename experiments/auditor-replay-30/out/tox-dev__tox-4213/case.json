@@ -1,0 +1,511 @@
+{
+  "task_id": "tox-dev__tox-4213",
+  "repo": "tox-dev/tox",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [
+      {
+        "path": "src/tox/tox_env/python/virtual_env/api.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/cmd_builder.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/tox/session/cmd/run/common.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/tox/tox_env/runner.py",
+        "reason": "ForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "NotTried",
+        "detail": "No question was asked."
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "Expected: the package environment behaves like a run environment.",
+        "kind": "Requirement"
+      },
+      {
+        "sentence": "It fails with `could not find python interpreter matching any of the specs ...`, or skips when `skip_missing_interpreters` is true.",
+        "kind": "Requirement"
+      },
+      {
+        "sentence": "`default_base_python = [\"3.99\"]` in `[env_pkg_base]` triggers it as well, from 4.42.0 on, the release that added that key.",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [],
+    "assumptions": [
+      {
+        "topic": "Command-line flag precedence",
+        "choices": [
+          "--skip-missing-interpreters true/false on the command line overrides the config value for package environments too, as it does for run environments."
+        ]
+      },
+      {
+        "topic": "Coverage across Python environment types",
+        "choices": [
+          "Every Python-based environment exposes skip_missing_interpreters, including package environments and third-party Python environment types. A missing interpreter therefore never surfaces as a KeyError."
+        ]
+      },
+      {
+        "topic": "Default outcome when the interpreter is missing",
+        "choices": [
+          "With skip_missing_interpreters unset or false, the run environment fails with 'could not find python interpreter matching any of the specs 3.99', with no traceback, and tox exits non-zero."
+        ]
+      },
+      {
+        "topic": "Outcome reported for the run env",
+        "choices": [
+          "The run env is reported as SKIP when skipping and FAIL when failing. Overall exit-code rules for skipped and failed envs are unchanged."
+        ]
+      },
+      {
+        "topic": "Per-environment override in package sections",
+        "choices": [
+          "Accept skip_missing_interpreters in [env_pkg_base] and [env..pkg] sections as a per-environment override, the same way run environments accept it."
+        ]
+      },
+      {
+        "topic": "Several run envs sharing a missing package env",
+        "choices": [
+          "Each dependent run environment reports its own skip or failure. Run environments that do not need packaging (package = skip) are unaffected."
+        ]
+      },
+      {
+        "topic": "Skip message wording",
+        "choices": [
+          "When skipping, report '<env>: skipped because could not find python interpreter with spec(s): 3.99 for package environment .pkg', matching tox 4.35.0. The overall run is treated as skipped, not failed."
+        ]
+      },
+      {
+        "topic": "Specs listed in messages",
+        "choices": [
+          "List the package environment's resolved base_python specs, comma-separated in configured order, whether they come from base_python or default_base_python."
+        ]
+      },
+      {
+        "topic": "Visibility in tox config output",
+        "choices": [
+          "`tox config -e .pkg` lists skip_missing_interpreters for package environments, with its resolved value."
+        ]
+      },
+      {
+        "topic": "Wheel build environments",
+        "choices": [
+          "Derived wheel build package environments (e.g. .pkg-cpython314) behave identically: they fail or skip under the same rules."
+        ]
+      },
+      {
+        "topic": "Which setting governs skipping for a package environment",
+        "choices": [
+          "The package environment reads its own skip_missing_interpreters key, which defaults to the core value. It is not taken from the run environment that triggered the build."
+        ]
+      },
+      {
+        "topic": "default_base_python trigger",
+        "choices": [
+          "A missing interpreter from default_base_python in [env_pkg_base] behaves the same as one from base_python: it skips or fails per the setting."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "Expected: the package environment behaves like a run environment."
+      },
+      {
+        "name": "R2",
+        "basis": "Stated",
+        "text": "It fails with `could not find python interpreter matching any of the specs ...`, or skips when `skip_missing_interpreters` is true."
+      },
+      {
+        "name": "R3",
+        "basis": "Stated",
+        "text": "`default_base_python = [\"3.99\"]` in `[env_pkg_base]` triggers it as well, from 4.42.0 on, the release that added that key."
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/tox_env/python/test_package_env_missing_interpreter.py": "from __future__ import annotations\n\nPYPROJECT = \"\"\"[build-system]\nrequires = [\"hatchling\"]\nbuild-backend = \"hatchling.build\"\n\n[project]\nname = \"demo\"\nversion = \"0.1\"\n\"\"\"\n\nRUN_ENV = \"\"\"\n[env.a]\ncommands = [[\"python\", \"-c\", \"print(1)\"]]\n\"\"\"\n\nFAIL_MSG = \"could not find python interpreter matching any of the specs 3.99\"\nSKIP_MSG = \"could not find python interpreter with spec(s): 3.99\"\n\n\ndef make_project(tox_project, tox_toml):\n    return tox_project(\n        {\n            \"tox.toml\": tox_toml,\n            \"pyproject.toml\": PYPROJECT,\n            \"src\": {\"demo\": {\"__init__.py\": \"\"}},\n        },\n    )\n\n\ndef text_of(outcome):\n    return outcome.out + outcome.err\n\n\ndef test_run_env_with_missing_interpreter_fails_with_message(tox_project):\n    \"\"\"A run environment whose interpreter is missing fails and reports the specs it could not find.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    toml = '[env.a]\\nbase_python = [\"3.99\"]\\ncommands = [[\"python\", \"-c\", \"print(1)\"]]\\n'\n    outcome = make_project(tox_project, toml).run(\"r\", \"-e\", \"a\")\n    outcome.assert_failed()\n    assert FAIL_MSG in text_of(outcome)\n    assert \"KeyError\" not in text_of(outcome)\n\n\ndef test_run_env_with_missing_interpreter_skips_when_asked(tox_project):\n    \"\"\"A run environment whose interpreter is missing is skipped when skip_missing_interpreters is true.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    toml = 'skip_missing_interpreters = true\\n[env.a]\\nbase_python = [\"3.99\"]\\ncommands = [[\"python\", \"-c\", \"print(1)\"]]\\n'\n    outcome = make_project(tox_project, toml).run(\"r\", \"-e\", \"a\")\n    output = text_of(outcome)\n    assert \"skipped because\" in output\n    assert SKIP_MSG in output\n    assert \"KeyError\" not in output\n\n\ndef test_package_env_honours_its_own_skip_missing_interpreters_setting(tox_project):\n    \"\"\"A package environment with a missing interpreter is skipped when its own section sets skip_missing_interpreters to true, like a run environment.\n\n    Checks the answer on: R1\n    \"\"\"\n    toml = '[env_pkg_base]\\nbase_python = [\"3.99\"]\\nskip_missing_interpreters = true\\n' + RUN_ENV\n    outcome = make_project(tox_project, toml).run(\"r\", \"-e\", \"a\")\n    output = text_of(outcome)\n    assert \"KeyError\" not in output\n    assert \"skipped because\" in output\n    assert SKIP_MSG in output\n    assert \"for package environment .pkg\" in output\n\n\ndef test_package_env_missing_base_python_fails_with_message(tox_project):\n    \"\"\"A package environment whose base_python is missing makes the run fail with the could not find interpreter message.\n\n    Checks the answer on: R2\n    \"\"\"\n    toml = '[env_pkg_base]\\nbase_python = [\"3.99\"]\\n' + RUN_ENV\n    outcome = make_project(tox_project, toml).run(\"r\", \"-e\", \"a\")\n    outcome.assert_failed()\n    output = text_of(outcome)\n    assert \"KeyError\" not in output\n    assert FAIL_MSG in output\n\n\ndef test_package_env_missing_base_python_skips_with_core_setting(tox_project):\n    \"\"\"A package environment whose base_python is missing is skipped when the core skip_missing_interpreters is true.\n\n    Checks the answer on: R2\n    \"\"\"\n    toml = 'skip_missing_interpreters = true\\n[env_pkg_base]\\nbase_python = [\"3.99\"]\\n' + RUN_ENV\n    outcome = make_project(tox_project, toml).run(\"r\", \"-e\", \"a\")\n    output = text_of(outcome)\n    assert \"KeyError\" not in output\n    assert \"skipped because\" in output\n    assert SKIP_MSG in output\n    assert \"for package environment .pkg\" in output\n    assert FAIL_MSG not in output\n\n\ndef test_package_env_missing_base_python_skips_with_cli_flag(tox_project):\n    \"\"\"A package environment whose base_python is missing is skipped when skip_missing_interpreters is set true on the command line.\n\n    Checks the answer on: R2\n    \"\"\"\n    toml = '[env_pkg_base]\\nbase_python = [\"3.99\"]\\n' + RUN_ENV\n    outcome = make_project(tox_project, toml).run(\"r\", \"-e\", \"a\", \"--skip-missing-interpreters\", \"true\")\n    output = text_of(outcome)\n    assert \"KeyError\" not in output\n    assert \"skipped because\" in output\n    assert SKIP_MSG in output\n    assert \"for package environment .pkg\" in output\n\n\ndef test_package_env_missing_default_base_python_fails_with_message(tox_project):\n    \"\"\"A package environment whose default_base_python is missing makes the run fail with the could not find interpreter message.\n\n    Checks the answer on: R3\n    \"\"\"\n    toml = '[env_pkg_base]\\ndefault_base_python = [\"3.99\"]\\n' + RUN_ENV\n    outcome = make_project(tox_project, toml).run(\"r\", \"-e\", \"a\")\n    outcome.assert_failed()\n    output = text_of(outcome)\n    assert \"KeyError\" not in output\n    assert FAIL_MSG in output\n\n\ndef test_package_env_missing_default_base_python_skips_when_asked(tox_project):\n    \"\"\"A package environment whose default_base_python is missing is skipped when skip_missing_interpreters is true.\n\n    Checks the answer on: R3\n    \"\"\"\n    toml = 'skip_missing_interpreters = true\\n[env_pkg_base]\\ndefault_base_python = [\"3.99\"]\\n' + RUN_ENV\n    outcome = make_project(tox_project, toml).run(\"r\", \"-e\", \"a\")\n    output = text_of(outcome)\n    assert \"KeyError\" not in output\n    assert \"skipped because\" in output\n    assert SKIP_MSG in output\n    assert \"for package environment .pkg\" in output\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/tox_env/python/test_package_env_missing_interpreter.py::test_run_env_with_missing_interpreter_fails_with_message",
+      "behaviour": "A run environment whose interpreter is missing fails and reports the specs it could not find.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/test_package_env_missing_interpreter.py::test_run_env_with_missing_interpreter_skips_when_asked",
+      "behaviour": "A run environment whose interpreter is missing is skipped when skip_missing_interpreters is true.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/test_package_env_missing_interpreter.py::test_package_env_honours_its_own_skip_missing_interpreters_setting",
+      "behaviour": "A package environment with a missing interpreter is skipped when its own section sets skip_missing_interpreters to true, like a run environment.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/test_package_env_missing_interpreter.py::test_package_env_missing_base_python_fails_with_message",
+      "behaviour": "A package environment whose base_python is missing makes the run fail with the could not find interpreter message.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/test_package_env_missing_interpreter.py::test_package_env_missing_base_python_skips_with_core_setting",
+      "behaviour": "A package environment whose base_python is missing is skipped when the core skip_missing_interpreters is true.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/test_package_env_missing_interpreter.py::test_package_env_missing_base_python_skips_with_cli_flag",
+      "behaviour": "A package environment whose base_python is missing is skipped when skip_missing_interpreters is set true on the command line.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/test_package_env_missing_interpreter.py::test_package_env_missing_default_base_python_fails_with_message",
+      "behaviour": "A package environment whose default_base_python is missing makes the run fail with the could not find interpreter message.",
+      "answer": "R3",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/test_package_env_missing_interpreter.py::test_package_env_missing_default_base_python_skips_when_asked",
+      "behaviour": "A package environment whose default_base_python is missing is skipped when skip_missing_interpreters is true.",
+      "answer": "R3",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "Has"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Passed",
+      "engine_grade": "Passed",
+      "shape": "Has"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 12,
+    "unnoticed": 4,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "src/tox/tox_env/python/api.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.tox_env.python.api",
+        "first_line": 11,
+        "last_line": 11,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/api.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.tox_env.python.api",
+        "first_line": 17,
+        "last_line": 17,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/api.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.tox_env.python.api",
+        "first_line": 23,
+        "last_line": 23,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/api.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.tox_env.python.api",
+        "first_line": 25,
+        "last_line": 25,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/api.py",
+        "scope_kind": "Function",
+        "scope": "add_skip_missing_interpreters_to_core",
+        "first_line": 460,
+        "last_line": 466,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/api.py",
+        "scope_kind": "Function",
+        "scope": "_skip_missing_interpreters_post_process",
+        "first_line": 470,
+        "last_line": 470,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/api.py",
+        "scope_kind": "Function",
+        "scope": "_skip_missing_interpreters_post_process",
+        "first_line": 471,
+        "last_line": 471,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/api.py",
+        "scope_kind": "Function",
+        "scope": "_skip_missing_interpreters_post_process",
+        "first_line": 472,
+        "last_line": 472,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/api.py",
+        "scope_kind": "Function",
+        "scope": "add_skip_missing_interpreters_to_env._default_skip_missing",
+        "first_line": 477,
+        "last_line": 477,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/api.py",
+        "scope_kind": "Function",
+        "scope": "add_skip_missing_interpreters_to_env",
+        "first_line": 479,
+        "last_line": 485,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/package.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.tox_env.python.package",
+        "first_line": 14,
+        "last_line": 14,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/package.py",
+        "scope_kind": "Function",
+        "scope": "PythonPackageToxEnv.register_config",
+        "first_line": 65,
+        "last_line": 65,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/package.py",
+        "scope_kind": "Function",
+        "scope": "PythonPackageToxEnv.register_config",
+        "first_line": 66,
+        "last_line": 66,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/package.py",
+        "scope_kind": "Function",
+        "scope": "PythonPackageToxEnv.register_config",
+        "first_line": 67,
+        "last_line": 67,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/runner.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.tox_env.python.runner",
+        "first_line": 23,
+        "last_line": 23,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/runner.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.tox_env.python.runner",
+        "first_line": 34,
+        "last_line": 34,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": [
+      "docs/changelog/4212.bugfix.rst"
+    ]
+  },
+  "spend": {
+    "calls": 7,
+    "usd": 0.9832559999999999,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 7,
+        "usd": 0.9832559999999999
+      }
+    }
+  },
+  "shape": {
+    "proposed": [
+      {
+        "name": "tox.tox_env.python.api.add_skip_missing_interpreters_to_core",
+        "kind": "function",
+        "signature": "(core: CoreConfigSet, options: Parsed) -> None",
+        "change": "New"
+      },
+      {
+        "name": "tox.tox_env.python.api.add_skip_missing_interpreters_to_env",
+        "kind": "function",
+        "signature": "(conf: EnvConfigSet, core: CoreConfigSet, options: Parsed) -> None",
+        "change": "New"
+      },
+      {
+        "name": "tox.tox_env.python.package.PythonPackageToxEnv.register_config",
+        "kind": "method",
+        "signature": "(self) -> None",
+        "change": "New"
+      }
+    ],
+    "state": "Offered",
+    "faults": [],
+    "agreed": "Agreed"
+  }
+}

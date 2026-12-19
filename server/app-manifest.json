@@ -1,0 +1,21 @@
+{
+  "name": "Blamingo",
+  "description": "Finds what in a codebase makes AI coding agents fail, fixes it by pull request, and proves the fix on held-out tasks.",
+  "url": "PUBLIC_URL",
+  "hook_attributes": {
+    "url": "PUBLIC_URL/webhook",
+    "active": true
+  },
+  "redirect_url": "PUBLIC_URL/healthz",
+  "public": false,
+  "default_permissions": {
+    "checks": "write",
+    "contents": "write",
+    "issues": "read",
+    "metadata": "read",
+    "pull_requests": "write"
+  },
+  "default_events": [
+    "pull_request"
+  ]
+}

@@ -1,0 +1,12 @@
+diff -ruN a/moto/ecs/models.py b/moto/ecs/models.py
+--- a/moto/ecs/models.py	2026-12-07 23:51:28.275306076 +0000
++++ b/moto/ecs/models.py	2026-12-08 00:10:18.361988469 +0000
+@@ -1273,7 +1273,7 @@
+ 
+         # FARGATE/FARGATE_SPOT are managed providers that need no container instance;
+         # any user-defined capacity provider is backed by an EC2 Auto Scaling group.
+-        fargate_capacity_providers = ["FARGATE", "FARGATE_SPOT"]
++        fargate_capacity_providers = ["FARGATE"]
+         use_fargate = launch_type == "FARGATE" or (
+             capacity_provider_name in fargate_capacity_providers
+         )

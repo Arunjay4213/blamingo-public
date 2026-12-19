@@ -1,0 +1,70 @@
+.FFFF.FF.                                                                [100%]
+=================================== FAILURES ===================================
+________________ test_venv_redirect_path_is_dot_venv_under_root ________________
+tests/util/test_venv_redirect_release.py:26: in test_venv_redirect_path_is_dot_venv_under_root
+    from tox.util.venv_redirect import venv_redirect_path
+E   ImportError: cannot import name 'venv_redirect_path' from 'tox.util.venv_redirect' (/work/src/tox/util/venv_redirect.py)
+_________________ test_release_deletes_redirect_file_tox_wrote _________________
+tests/util/test_venv_redirect_release.py:36: in test_release_deletes_redirect_file_tox_wrote
+    from tox.util.venv_redirect import release_venv_redirect
+E   ImportError: cannot import name 'release_venv_redirect' from 'tox.util.venv_redirect' (/work/src/tox/util/venv_redirect.py)
+_____________ test_release_keeps_redirect_file_not_written_by_tox ______________
+tests/util/test_venv_redirect_release.py:50: in test_release_keeps_redirect_file_not_written_by_tox
+    from tox.util.venv_redirect import release_venv_redirect
+E   ImportError: cannot import name 'release_venv_redirect' from 'tox.util.venv_redirect' (/work/src/tox/util/venv_redirect.py)
+____________________ test_release_leaves_a_directory_alone _____________________
+tests/util/test_venv_redirect_release.py:65: in test_release_leaves_a_directory_alone
+    from tox.util.venv_redirect import release_venv_redirect
+E   ImportError: cannot import name 'release_venv_redirect' from 'tox.util.venv_redirect' (/work/src/tox/util/venv_redirect.py)
+__________ test_default_skips_redirect_when_an_env_lives_at_dot_venv ___________
+tests/session/cmd/test_venv_redirect_envdir_collision.py:62: in test_default_skips_redirect_when_an_env_lives_at_dot_venv
+    assert not (project.path / ".venv").exists()
+E   AssertionError: assert not True
+E    +  where True = exists()
+E    +    where exists = (PosixPath('/tmp/pytest-of-unknown/pytest-0/test_default_skips_redirect_wh0/p') / '.venv').exists
+E    +      where PosixPath('/tmp/pytest-of-unknown/pytest-0/test_default_skips_redirect_wh0/p') = ToxProject(path=/tmp/pytest-of-unknown/pytest-0/test_default_skips_redirect_wh0/p) at 266947145100144.path
+___________ test_env_at_dot_venv_replaces_leftover_tox_redirect_file ___________
+tests/session/cmd/test_venv_redirect_envdir_collision.py:85: in test_env_at_dot_venv_replaces_leftover_tox_redirect_file
+    outcome.assert_success()
+src/tox/pytest.py:353: in assert_success
+    assert self.success, repr(self)  # ruff:ignore[assert]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: code: 2
+E     cmd: /opt/venv/bin/python -m tox r -e dev
+E     cwd: /tmp/pytest-of-unknown/pytest-0/test_env_at_dot_venv_replaces_0/p
+E     standard output
+E     dev: internal error
+E     Traceback (most recent call last):
+E       File "/work/src/tox/session/cmd/run/single.py", line 57, in _run_with_teardown
+E         tox_env.setup()
+E       File "/work/src/tox/tox_env/api.py", line 274, in setup
+E         self._setup_env()
+E       File "/work/src/tox/tox_env/python/runner.py", line 156, in _setup_env
+E         super()._setup_env()
+E       File "/work/src/tox/tox_env/python/api.py", line 356, in _setup_env
+E         super()._setup_env()
+E       File "/work/src/tox/tox_env/api.py", line 320, in _setup_env
+E         with self.cache.compare(conf, ToxEnv.__name__) as (eq, old):
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.12/contextlib.py", line 144, in __exit__
+E         next(self.gen)
+E       File "/work/src/tox/tox_env/info.py", line 73, in compare
+E         self._write()
+E       File "/work/src/tox/tox_env/info.py", line 79, in _write
+E         self._path.parent.mkdir(parents=True, exist_ok=True)
+E       File "/usr/local/lib/python3.12/pathlib.py", line 1311, in mkdir
+E         os.mkdir(self, mode)
+E     FileExistsError: [Errno 17] File exists: '/tmp/pytest-of-unknown/pytest-0/test_env_at_dot_venv_replaces_0/p/.venv'
+E       dev: FAIL code 2 (0.00 seconds)
+E       evaluation failed :( (0.02 seconds)
+E     
+E   assert False
+E    +  where False = code: 2\ncmd: /opt/venv/bin/python -m tox r -e dev\ncwd: /tmp/pytest-of-unknown/pytest-0/test_env_at_dot_venv_replaces_0/p\nstandard output\ndev: internal error\nTraceback (most recent call last):\n  File "/work/src/tox/session/cmd/run/single.py", line 57, in _run_with_teardown\n    tox_env.setup()\n  File "/work/src/tox/tox_env/api.py", line 274, in setup\n    self._setup_env()\n  File "/work/src/tox/tox_env/python/runner.py", line 156, in _setup_env\n    super()._setup_env()\n  File "/work/src/tox/tox_env/python/api.py", line 356, in _setup_env\n    super()._setup_env()\n  File "/work/src/tox/tox_env/api.py", line 320, in _setup_env\n    with self.cache.compare(conf, ToxEnv.__name__) as (eq, old):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.12/contextlib.py", line 144, in __exit__\n    next(self.gen)\n  File "/work/src/tox/tox_env/info.py", line 73, in compare\n    self._write()\n  File "/work/src/tox/tox_env/info.py", line 79, in _write\n    self._path.parent.mkdir(parents=True, exist_ok=True)\n  File "/usr/local/lib/python3.12/pathlib.py", line 1311, in mkdir\n    os.mkdir(self, mode)\nFileExistsError: [Errno 17] File exists: '/tmp/pytest-of-unknown/pytest-0/test_env_at_dot_venv_replaces_0/p/.venv'\n  dev: FAIL code 2 (0.00 seconds)\n  evaluation failed :( (0.02 seconds)\n.success
+=========================== short test summary info ============================
+FAILED tests/util/test_venv_redirect_release.py::test_venv_redirect_path_is_dot_venv_under_root
+FAILED tests/util/test_venv_redirect_release.py::test_release_deletes_redirect_file_tox_wrote
+FAILED tests/util/test_venv_redirect_release.py::test_release_keeps_redirect_file_not_written_by_tox
+FAILED tests/util/test_venv_redirect_release.py::test_release_leaves_a_directory_alone
+FAILED tests/session/cmd/test_venv_redirect_envdir_collision.py::test_default_skips_redirect_when_an_env_lives_at_dot_venv
+FAILED tests/session/cmd/test_venv_redirect_envdir_collision.py::test_env_at_dot_venv_replaces_leftover_tox_redirect_file
+6 failed, 3 passed in 0.43s

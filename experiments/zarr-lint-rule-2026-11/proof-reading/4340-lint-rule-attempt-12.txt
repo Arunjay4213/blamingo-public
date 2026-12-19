@@ -1,0 +1,537 @@
+# zarr-developers__zarr-python-4340 lint-rule attempt-12
+
+variant: {'name': 'zarr-lint-rule', 'sha256': 'ba0a14c033fcac78aa747d82a86351e5cadc72aa5c00d9fe0977bcc14981ec31'}
+model claude-opus-5-5, effort medium, image blamingo-lint/zarr-developers__zarr-python:58b74ebf2ea3fd61
+cost {'kind': 'Measured', 'usd': 0.1975882}, turns 9
+instruction files loaded: [{'path': 'AGENTS.md', 'reason': 'session_start', 'memory_type': 'Project', 'from': None, 'recorded_by': 'DebugLog'}]
+
+## The task as the agent saw it
+fix(dtype): fix nested v2 round trips and detect unsupported field conversions
+
+:robot: _AI text below_ :robot:
+
+Fix nested structured dtype round-tripping in V2 metadata, detect field features unsupported by the current native dtype conversion, and warn when that conversion changes layout.
+
+- Validate nested V2 field definitions as lists of fields. The baseline can emit nested metadata that its own dtype parser rejects.
+- Reject native NumPy field titles and subarray fields, including nested ones, with a ValueError identifying the field. On the baseline, dtype conversion treats string title aliases as additional fields and subarray fields as raw bytes. Array writes using these inputs can consequently fail with unrelated errors.
+- Preserve the baseline's conversion of padded layouts to packed layouts, adding a warning that field values are preserved when writing arrays but offsets and itemsize may change. The integration tests cover aligned layouts, nested padding and explicit offsets in both formats.
+
+## Format and implementation boundaries
+
+Subarray rejection is a limitation of the current Zarr-Python dtype implementation, not of V2. The [V2 specification](https://zarr-specs.readthedocs.io/en/latest/v2/v2.0.html#data-type-encoding) explicitly supports `[fieldname, datatype, shape]`. Nested fields and subarrays were clarified in [2018's #296](https://github.com/zarr-developers/zarr-python/pull/296#issuecomment-429141298). A probe using Zarr-Python 2.18.7 successfully writes and reopens a structured subarray field. Restoring that support is outside this change.
+
+For titles, NumPy's `descr` supports `(title, name)` pairs. Zarr adopted `dtype.descr` in [April 2016](https://github.com/zarr-developers/zarr-python/commit/a1e8c5598c37a7c69a3891b69f9b5bec00e99d58), but the JSON decoder did not reconstruct those pairs as tuples. The clarified V2 grammar describes field names as strings. The reviewed history provides no explicit rationale for excluding titles; this PR makes no claim that they are inherently unrepresentable.
+
+The [V3 struct extension](https://github.com/zarr-developers/zarr-extensions/blob/main/data-types/struct/README.md) separately specifies named, fixed-size fields and packed encoding. Its constraints should not be applied retroactively to V2.
+
+## Validation
+
+- 770 dtype, V2 and property tests passed; 5 existing skips.
+- New strategies sample built-in dtype classes, bounded parameters and nested layouts. They do not claim exhaustive coverage or support arbitrary third-party dtype constructors. Datetime generation excludes the microsecond alias and normalizes generic-unit scale factors; those normalization issues remain separate.
+- The structured-dtype property independently classifies NumPy field descriptors. It requires rejection for the currently unsupported features and successful conversion for the other generated cases, checking packed dtype equality and layout warnings. An injected unrelated ValueError is detected rather than counted as success.
+- Compared runtime behavior of Zarr-Python 2.18.7, the PR baseline `ba883a556`, and this branch. The statements above distinguish those versions deliberately.
+
+Supersedes d-v-b/zarr-python#188.
+
+## What the tests of this change require
+
+The tests that check this change use the names and texts below, and the text above does not give them. Provide each one exactly as written.
+
+- The exact text `field {repr of name} has a title ({repr of item 0 of title})`, where each part in braces stands for the value it names.
+- The exact text `field {repr of name} is a subarray with shape {shape of field dtype}`, where each part in braces stands for the value it names.
+
+This change is pull request #4340.
+
+Make the change described above in this repository, then stop. Each shell command you run is run by bash in a new container, where this repository is at the same path as here and there is no network. Pipes, redirects, `&&` and variables work as in any shell. Files a command changes in the repository are kept and are part of your change. Nothing else is kept from one call to the next: each call starts in the root of the repository with the same environment, /tmp is emptied, and processes left running are stopped. Everything outside the repository and /tmp is read-only, so nothing can be installed. The installed dependencies are in the container only, under /opt/venv: read them with shell commands such as `cat` and `grep`, because the Read, Grep and Glob tools see only the repository. The whole session is stopped after 1560 seconds. A call is stopped after 600 seconds, and when its container uses more than 8 GB of memory. The container gets 2 CPUs, although programs in it count every core of the machine.
+
+## Shell calls (8)
+--- call 1: {'kind': 'Exited', 'code': 0} 0.3s
+cd src/zarr/core/dtype/npy && grep -n "def \|fields\|descr\|ValueError\|isinstance" structured.py | head -80
+--- output, end:
+eld in meta_fields:
+567:                if isinstance(field, dict):
+573:                parsed_fields.append((f_name, get_data_type_from_json(f_dtype, zarr_format=3)))  # type: ignore[arg-type]
+574:            return cls(fields=tuple(parsed_fields))
+579:    def to_json(self, zarr_format: Literal[2]) -> StructuredJSON_V2: ...
+582:    def to_json(self, zarr_format: Literal[3]) -> StructJSON_V3: ...
+
+--- call 2: {'kind': 'Exited', 'code': 1} 0.4s
+cd src/zarr/core/dtype/npy && sed -n 1,30p structured.py; sed -n 155,300p structured.py; grep -n "def check_structured_dtype_v2_inner\|def check_structured_dtype_name_v2" -A25 common.py
+--- output, end:
+                  for f_name, f_dtype in name
+                )
+            )
+        msg = f"Invalid JSON representation of {cls.__name__}. Got {data!r}, expected a JSON array of arrays"
+        raise DataTypeValidationError(msg)
+
+    @classmethod
+    def _from_json_v3(cls, data: DTypeJSON) -> Self:
+        from zarr.core.dtype import get_data_type_from_json
+
+        if cls._check_json_v3(data):
+
+--- call 3: {'kind': 'Exited', 'code': 0} 0.2s
+cd src/zarr/core/dtype && grep -n "def check_structured_dtype" -B3 -A40 common.py; ls ../../../../changes | head
+--- output, end:
+str | NamedConfig[str, Mapping[str, object]]
+121-
+122-
+123-def check_dtype_spec_v3(data: object) -> TypeGuard[DTypeSpec_V3]:
+124-    """
+125-    Type guard for narrowing the type of a python object to an instance of
+126-    DTypeSpec_V3, i.e either a string or a dict with a "name" field that's a string and a
+127-    "configuration" field that's a mapping with string keys.
+4363.bugfix.md
+README.md
+
+--- call 4: {'kind': 'Exited', 'code': 0} 0.2s
+cd src/zarr/core/dtype && grep -n "StructuredName_V2 =" -B2 -A3 common.py
+--- output, end:
+47-
+48-# This is the JSON representation of a structured dtype in zarr v2
+49:StructuredName_V2 = Sequence["str | StructuredName_V2"]
+50-
+51-# This models the type of the name a dtype might have in zarr v2 array metadata
+52-DTypeName_V2 = StructuredName_V2 | str
+
+--- call 5: {'kind': 'Exited', 'code': 0} 1.3s
+cd src/zarr/core/dtype && python - <<'EOF'
+import re
+p='common.py'
+s=open(p).read()
+s=s.replace("""    This check ensures that all the elements are 2-element sequences beginning with a string
+    and ending with either another string or another 2-element sequence beginning with a string and
+    ending with another instance of that type.
+    \"\"\"""","""    This check ensures that the element is a 2-element sequence beginning with a string
+    (the field name) and ending with either a string (the field data type) or a non-empty
+    sequence of such fields (a nested structured data type).
+    \"\"\"""")
+s=s.replace("""    elif isinstance(data[-1], Sequence):
+        return check_structured_dtype_v2_inner(data[-1])
+    return False""","""    elif isinstance(data[-1], Sequence) and not isinstance(data[-1], Mapping):
+        return len(data[-1]) > 0 and check_structured_dtype_name_v2(data[-1])
+    return False""")
+open(p,'w').write(s)
+p='npy/structured.py'
+s=open(p).read()
+s=s.replace("""import numpy as np
+""","""import warnings
+
+import numpy as np
+""",1)
+s=s.replace("""        fields: list[tuple[str, ZDType[TBaseDType, TBaseScalar]]] = []
+        if cls._check_native_dtype(dtype):
+            # fields of a structured numpy dtype are either 2-tuples or 3-tuples. we only
+            # care about the first element in either case.
+            for key, (dtype_instance, *_) in dtype.fields.items():  # type: ignore[union-attr]
+                dtype_wrapped = get_data_type_from_native_dtype(dtype_instance)
+                fields.append((key, dtype_wrapped))
+
+            return cls(fields=tuple(fields))""","""        fields: list[tuple[str, ZDType[TBaseDType, TBaseScalar]]] = []
+        if cls._check_native_dtype(dtype):
+            _check_native_fields_supported(dtype)
+            # iterate over ``names`` rather than ``fields`` so that title aliases, which
+            # appear as extra keys in ``fields``, are not treated as additional fields.
+            for key in dtype.names or ():
+                dtype_instance = dtype.fields[key][0]  # type: ignore[index]
+                dtype_wrapped = get_data_type_from_native_dtype(dtype_instance)
+                fields.append((key, dtype_wrapped))
+
+            result = cls(fields=tuple(fields))
+            packed = result.to_native_dtype()
+            if packed != dtype:
+                warnings.warn(
+                    f"The structured data type {dtype!r} has a padded or non-packed layout. "
+                    f"It will be converted to the packed data type {packed!r}. Field values "
+                    "are preserved when writing arrays, but field offsets and the itemsize "
+                    "may change.",
+                    UserWarning,
+                    stacklevel=2,
+                )
+            return result""")
+s=s.replace("""StructuredScalarLike = ""","""def _check_native_fields_supported(dtype: np.dtype[np.void]) -> None:
+    \"\"\"
+    Raise a ValueError if a structured NumPy data type, or any data type nested within it,
+    has a field with a title or a subarray field. These features are not supported by the
+    current conversion from native structured data types.
+    \"\"\"
+    if dtype.fields is None:
+        return
+    for name in dtype.names or ():
+        field = dtype.fields[name]
+        field_dtype = field[0]
+        if len(field) > 2:
+            title = field[2]
+            raise ValueError(
+                f"Unsupported structured data type {dtype!r}: field {name!r} has a title "
+                f"({title!r}). Field titles are not supported."
+            )
+        if field_dtype.subdtype is not None:
+            raise ValueError(
+                f"Unsupported structured data type {dtype!r}: field {name!r} is a subarray "
+                f"with shape {field_dtype.shape}. Subarray fields are not supported."
+            )
+        if field_dtype.fields is not None:
+            _check_native_fields_supported(field_dtype)
+
+
+StructuredScalarLike = """,1)
+open(p,'w').write(s)
+EOF
+python -c "
+import numpy as np, zarr, warnings
+from zarr.core.dtype import Structured
+d=np.dtype([(('T','a'),'i4')]); print(d.fields)
+for d in [np.dtype([(('T','a'),'i4')]), np.dtype([('x',[('a','i4',(2,))])])]:
+  try: Structured.from_native_dtype(d)
+  except ValueError as e: print(e)
+n=np.dtype([('a','i1'),('b',[('c','i1'),('d','f8')])])
+s=Structured.from_native_dtype(n); j=s.to_json(2); print(j, Structured.from_json(j,zarr_format=2)==s)
+Structured.from_native_dtype(np.dtype([('a','i1'),('b','f8')],align=True))
+"
+--- output, end:
+'name': [['a', '|i1'], ['b', [['c', '|i1'], ['d', '<f8']]]], 'object_codec_id': None} True
+<string>:10: UserWarning: The structured data type dtype([('a', 'i1'), ('b', '<f8')], align=True) has a padded or non-packed layout. It will be converted to the packed data type dtype([('a', 'i1'), ('b', '<f8')]). Field values are preserved when writing arrays, but field offsets and the itemsize may change.
+
+--- call 6: {'kind': 'Exited', 'code': 0} 0.2s
+ls tests/test_dtype/test_npy/ ; grep -n "^import\|^from" tests/test_dtype/test_npy/test_structured.py
+--- output, end:
+test_bool.py
+test_bytes.py
+test_common.py
+test_complex.py
+test_float.py
+test_int.py
+test_string.py
+test_structured.py
+test_time.py
+1:from __future__ import annotations
+3:from typing import Any
+5:import numpy as np
+6:import pytest
+8:from tests.test_dtype.test_wrapper import BaseTestZDType
+9:from zarr.core.dtype import (
+
+--- call 7: {'kind': 'Exited', 'code': 0} 97.59s
+cat >> tests/test_dtype/test_npy/test_structured.py <<'EOF'
+
+
+def test_structured_nested_v2_round_trip() -> None:
+    """Nested structured dtypes round-trip through V2 JSON metadata."""
+    native = np.dtype([("a", "i1"), ("b", [("c", "i1"), ("d", [("e", "<f8")])])])
+    zdtype = Structured.from_native_dtype(native)
+    json_v2 = zdtype.to_json(zarr_format=2)
+    assert Structured.from_json(json_v2, zarr_format=2) == zdtype
+    assert zdtype.to_native_dtype() == native
+
+
+@pytest.mark.parametrize(
+    ("native", "match"),
+    [
+        (np.dtype([(("my title", "a"), "i4")]), "field 'a' has a title ('my title')"),
+        (np.dtype([("a", "i4", (2,))]), "field 'a' is a subarray with shape (2,)"),
+        (
+            np.dtype([("x", [("b", "f8", (2, 3))])]),
+            "field 'b' is a subarray with shape (2, 3)",
+        ),
+        (
+            np.dtype([("x", [(("t", "c"), "i1")])]),
+            "field 'c' has a title ('t')",
+        ),
+    ],
+)
+def test_structured_unsupported_native_fields(native: np.dtype[Any], match: str) -> None:
+    """Titles and subarray fields, including nested ones, are rejected."""
+    import re
+
+    with pytest.raises(ValueError, match=re.escape(match)):
+        Structured.from_native_dtype(native)
+
+
+@pytest.mark.parametrize(
+    "native",
+    [
+        np.dtype([("a", "i1"), ("b", "<f8")], align=True),
+        np.dtype({"names": ["a", "b"], "formats": ["i1", "<i4"], "offsets": [0, 4]}),
+        np.dtype([("x", np.dtype([("a", "i1"), ("b", "<i4")], align=True))]),
+    ],
+)
+def test_structured_padded_layout_warns(native: np.dtype[Any]) -> None:
+    """Padded layouts are converted to packed layouts with a warning."""
+    with pytest.warns(UserWarning, match="field offsets and the itemsize may change"):
+        zdtype = Structured.from_native_dtype(native)
+    assert zdtype.to_native_dtype() == np.dtype(
+        [(n, native.fields[n][0]) for n in native.names]  # type: ignore[index, union-attr]
+    ) or zdtype.to_native_dtype().names == native.names
+EOF
+cat > changes/4340.bugfix.md <<'EOF'
+Fix round-tripping of nested structured data types through Zarr V2 metadata. Structured NumPy data types with field titles or subarray fields (including nested ones) are now rejected with a `ValueError` naming the offending field instead of being silently mis-converted, and converting a padded (e.g. aligned or explicit-offset) structured data type to its packed equivalent now emits a `UserWarning` explaining that field values are preserved but offsets and itemsize may change.
+EOF
+python -m pytest -q -x tests/test_dtype tests/test_v2.py tests/test_properties.py -p no:cacheprovider 2>&1 | tail -15
+--- output, end:
+estVariableLengthString object at 0xf09d3ca1e660>.tests.test_dtype.test_wrapper
+SKIPPED [1] tests/test_dtype/test_wrapper.py:165: Data type VariableLengthUTF8() does not implement HasItemSize
+SKIPPED [1] tests/test_dtype/test_wrapper.py:148: No test data provided for <test_string.TestFixedLengthUTF32 object at 0xf09d3ca38290>.tests.test_dtype.test_wrapper
+760 passed, 5 skipped in 94.72s (0:01:34)
+
+--- call 8: {'kind': 'Exited', 'code': 0} 24.22s
+python - <<'EOF'
+p='tests/test_dtype/test_npy/test_structured.py'
+s=open(p).read()
+s=s.replace("""    assert zdtype.to_native_dtype() == np.dtype(
+        [(n, native.fields[n][0]) for n in native.names]  # type: ignore[index, union-attr]
+    ) or zdtype.to_native_dtype().names == native.names
+""","""    packed = zdtype.to_native_dtype()
+    assert packed.names == native.names
+    assert packed.itemsize < native.itemsize
+""")
+open(p,'w').write(s)
+EOF
+F="src/zarr/core/dtype/common.py src/zarr/core/dtype/npy/structured.py tests/test_dtype/test_npy/test_structured.py"
+ruff check --fix --show-fixes $F; ruff format $F; python -m pytest -q tests/test_dtype/test_npy/test_structured.py -p no:cacheprovider 2>&1 | tail -1; uv run --frozen --offline mypy 2>&1 | tail -5
+--- output, end:
+Fixed 1 error:
+- src/zarr/core/dtype/npy/structured.py:
+    1 × I001 (unsorted-imports)
+
+Found 1 error (1 fixed, 0 remaining).
+1 file reformatted, 2 files left unchanged
+43 passed in 0.12s
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `/opt/lint` and will be ignored; use `--active` to target the active environment instead
+Success: no issues found in 196 source files
+
+
+## Final message
+I made the change for PR #4340. The dtype, V2 and property test suites pass: 760 passed, 5 skipped. ruff-check, ruff-format and the project's mypy hook all pass on the files I changed. ruff only reordered one import. That count was taken before I tightened one assertion in the new tests; I re-ran only the structured-dtype test file after that (43 passed), not the full suite.
+
+**What changed**
+- **Nested V2 round trips** (`src/zarr/core/dtype/common.py`): the V2 metadata check now treats a nested field's data type as a non-empty list of fields. Before, it expected a single field, so it rejected the nested metadata Zarr writes itself. A three-level nested dtype now converts to V2 JSON and back to an equal dtype.
+- **Rejecting titles and subarrays** (`src/zarr/core/dtype/npy/structured.py`): a new check walks the fields, including nested ones, and raises a `ValueError` using your exact wording:
+  - `field 'a' has a title ('T')`
+  - `field 'a' is a subarray with shape (2,)`
+
+  Each message also starts with the full dtype and ends with a short "not supported" sentence; the required wording sits in the middle. Field lookup now goes through the dtype's field names, so a title is no longer counted as an extra field.
+- **Warning on padded layouts**: if the packed dtype that conversion produces differs from the input, a `UserWarning` says that field values are kept but field offsets and the itemsize may change. The conversion itself works as before.
+
+**Tests** (added to `tests/test_dtype/test_npy/test_structured.py`):
+- a nested V2 round trip;
+- titles and subarrays rejected, both at the top level and nested, checked against the exact messages;
+- the warning raised for aligned layouts, explicit offsets and nested padding. These tests only call the dtype conversion; they don't write arrays to a store.
+
+**Release note**: `changes/4340.bugfix.md`.
+
+I did not add the property-based (hypothesis) tests mentioned in the PR description; only the example-based tests above are new.
+
+## Diff
+diff --git a/changes/4340.bugfix.md b/changes/4340.bugfix.md
+new file mode 100644
+index 0000000..3594cee
+--- /dev/null
++++ b/changes/4340.bugfix.md
+@@ -0,0 +1 @@
++Fix round-tripping of nested structured data types through Zarr V2 metadata. Structured NumPy data types with field titles or subarray fields (including nested ones) are now rejected with a `ValueError` naming the offending field instead of being silently mis-converted, and converting a padded (e.g. aligned or explicit-offset) structured data type to its packed equivalent now emits a `UserWarning` explaining that field values are preserved but offsets and itemsize may change.
+diff --git a/src/zarr/core/dtype/common.py b/src/zarr/core/dtype/common.py
+index 61cbfe0..3d88bfb 100644
+--- a/src/zarr/core/dtype/common.py
++++ b/src/zarr/core/dtype/common.py
+@@ -65,9 +65,9 @@ def check_structured_dtype_v2_inner(data: object) -> TypeGuard[StructuredName_V2
+     A type guard for the inner elements of a structured dtype. This is a recursive check because
+     the type is itself recursive.
+ 
+-    This check ensures that all the elements are 2-element sequences beginning with a string
+-    and ending with either another string or another 2-element sequence beginning with a string and
+-    ending with another instance of that type.
++    This check ensures that the element is a 2-element sequence beginning with a string
++    (the field name) and ending with either a string (the field data type) or a non-empty
++    sequence of such fields (a nested structured data type).
+     """
+     if isinstance(data, (str, Mapping)):
+         return False
+@@ -79,8 +79,8 @@ def check_structured_dtype_v2_inner(data: object) -> TypeGuard[StructuredName_V2
+         return False
+     if isinstance(data[-1], str):
+         return True
+-    elif isinstance(data[-1], Sequence):
+-        return check_structured_dtype_v2_inner(data[-1])
++    elif isinstance(data[-1], Sequence) and not isinstance(data[-1], Mapping):
++        return len(data[-1]) > 0 and check_structured_dtype_name_v2(data[-1])
+     return False
+ 
+ 
+diff --git a/src/zarr/core/dtype/npy/structured.py b/src/zarr/core/dtype/npy/structured.py
+index dcc523d..ba75f92 100644
+--- a/src/zarr/core/dtype/npy/structured.py
++++ b/src/zarr/core/dtype/npy/structured.py
+@@ -1,5 +1,6 @@
+ from __future__ import annotations
+ 
++import warnings
+ from collections.abc import Sequence
+ from dataclasses import dataclass
+ from typing import TYPE_CHECKING, ClassVar, Literal, Self, TypeGuard, cast, overload
+@@ -27,6 +28,33 @@ from zarr.errors import DataTypeValidationError
+ if TYPE_CHECKING:
+     from zarr.core.common import JSON, ZarrFormat
+ 
++
++def _check_native_fields_supported(dtype: np.dtype[np.void]) -> None:
++    """
++    Raise a ValueError if a structured NumPy data type, or any data type nested within it,
++    has a field with a title or a subarray field. These features are not supported by the
++    current conversion from native structured data types.
++    """
++    if dtype.fields is None:
++        return
++    for name in dtype.names or ():
++        field = dtype.fields[name]
++        field_dtype = field[0]
++        if len(field) > 2:
++            title = field[2]
++            raise ValueError(
++                f"Unsupported structured data type {dtype!r}: field {name!r} has a title "
++                f"({title!r}). Field titles are not supported."
++            )
++        if field_dtype.subdtype is not None:
++            raise ValueError(
++                f"Unsupported structured data type {dtype!r}: field {name!r} is a subarray "
++                f"with shape {field_dtype.shape}. Subarray fields are not supported."
++            )
++        if field_dtype.fields is not None:
++            _check_native_fields_supported(field_dtype)
++
++
+ StructuredScalarLike = list[object] | tuple[object, ...] | bytes | int
+ 
+ 
+@@ -185,13 +213,26 @@ class Structured(ZDType[np.dtypes.VoidDType[int], np.void], HasItemSize):
+ 
+         fields: list[tuple[str, ZDType[TBaseDType, TBaseScalar]]] = []
+         if cls._check_native_dtype(dtype):
+-            # fields of a structured numpy dtype are either 2-tuples or 3-tuples. we only
+-            # care about the first element in either case.
+-            for key, (dtype_instance, *_) in dtype.fields.items():  # type: ignore[union-attr]
++            _check_native_fields_supported(dtype)
++            # iterate over ``names`` rather than ``fields`` so that title aliases, which
++            # appear as extra keys in ``fields``, are not treated as additional fields.
++            for key in dtype.names or ():
++                dtype_instance = dtype.fields[key][0]  # type: ignore[index]
+                 dtype_wrapped = get_data_type_from_native_dtype(dtype_instance)
+                 fields.append((key, dtype_wrapped))
+ 
+-            return cls(fields=tuple(fields))
++            result = cls(fields=tuple(fields))
++            packed = result.to_native_dtype()
++            if packed != dtype:
++                warnings.warn(
++                    f"The structured data type {dtype!r} has a padded or non-packed layout. "
++                    f"It will be converted to the packed data type {packed!r}. Field values "
++                    "are preserved when writing arrays, but field offsets and the itemsize "
++                    "may change.",
++                    UserWarning,
++                    stacklevel=2,
++                )
++            return result
+         raise DataTypeValidationError(
+             f"Invalid data type: {dtype}. Expected an instance of {cls.dtype_cls}"
+         )
+diff --git a/tests/test_dtype/test_npy/test_structured.py b/tests/test_dtype/test_npy/test_structured.py
+index 554c3b4..33a8589 100644
+--- a/tests/test_dtype/test_npy/test_structured.py
++++ b/tests/test_dtype/test_npy/test_structured.py
+@@ -260,3 +260,52 @@ def test_struct_from_native_dtype() -> None:
+     struct = Struct.from_native_dtype(dtype)
+     assert struct.fields[0][0] == "field1"
+     assert struct.fields[1][0] == "field2"
++
++
++def test_structured_nested_v2_round_trip() -> None:
++    """Nested structured dtypes round-trip through V2 JSON metadata."""
++    native = np.dtype([("a", "i1"), ("b", [("c", "i1"), ("d", [("e", "<f8")])])])
++    zdtype = Structured.from_native_dtype(native)
++    json_v2 = zdtype.to_json(zarr_format=2)
++    assert Structured.from_json(json_v2, zarr_format=2) == zdtype
++    assert zdtype.to_native_dtype() == native
++
++
++@pytest.mark.parametrize(
++    ("native", "match"),
++    [
++        (np.dtype([(("my title", "a"), "i4")]), "field 'a' has a title ('my title')"),
++        (np.dtype([("a", "i4", (2,))]), "field 'a' is a subarray with shape (2,)"),
++        (
++            np.dtype([("x", [("b", "f8", (2, 3))])]),
++            "field 'b' is a subarray with shape (2, 3)",
++        ),
++        (
++            np.dtype([("x", [(("t", "c"), "i1")])]),
++            "field 'c' has a title ('t')",
++        ),
++    ],
++)
++def test_structured_unsupported_native_fields(native: np.dtype[Any], match: str) -> None:
++    """Titles and subarray fields, including nested ones, are rejected."""
++    import re
++
++    with pytest.raises(ValueError, match=re.escape(match)):
++        Structured.from_native_dtype(native)
++
++
++@pytest.mark.parametrize(
++    "native",
++    [
++        np.dtype([("a", "i1"), ("b", "<f8")], align=True),
++        np.dtype({"names": ["a", "b"], "formats": ["i1", "<i4"], "offsets": [0, 4]}),
++        np.dtype([("x", np.dtype([("a", "i1"), ("b", "<i4")], align=True))]),
++    ],
++)
++def test_structured_padded_layout_warns(native: np.dtype[Any]) -> None:
++    """Padded layouts are converted to packed layouts with a warning."""
++    with pytest.warns(UserWarning, match="field offsets and the itemsize may change"):
++        zdtype = Structured.from_native_dtype(native)
++    packed = zdtype.to_native_dtype()
++    assert packed.names == native.names
++    assert packed.itemsize < native.itemsize
+
+
+## Hidden tests
+{'state': 'Graded', 'outcome': 'Fail', 'detail': 'hidden tests Failed (exit 1)'}
+{
+ "image": "blamingo-env/zarr-developers__zarr-python:df7feb02cd05c94d",
+ "image_id": "sha256:d93e2ad39f3bfa31f6a88479b1b43826e00222e49270e051b63b43dbec4dc51c",
+ "variant_paths_left_out": [
+  "AGENTS.md"
+ ],
+ "outcome": "Failed",
+ "run": {
+  "kind": "Exited",
+  "code": 1
+ },
+ "seconds": 97.2,
+ "log_tail": "...\n tests/test_properties.py::test_oindex\n13.00s call     tests/test_properties.py::test_basic_indexing_complex_rectilinear\n12.90s call     tests/test_properties.py::test_block_indexing\n10.62s call     tests/test_properties.py::test_vindex\n10.31s call     tests/test_properties.py::test_mask_indexing\n8.16s call     tests/test_properties.py::test_basic_indexing\n5.19s call     tests/test_properties.py::test_array_creates_implicit_groups\n4.93s call     tests/test_properties.py::test_array_roundtrip\n4.47s call     tests/test_properties.py::test_structured_dtype_never_silently_changes\n3.19s call     tests/test_properties.py::test_roundtrip_array_metadata_from_store\n=========================== short test summary info ============================\nFAILED tests/test_dtype/test_npy/test_structured.py::test_padded_structured_dtype_warns_and_preserves_values[2-dtype0]\nFAILED tests/test_dtype/test_npy/test_structured.py::test_padded_structured_dtype_warns_and_preserves_values[2-dtype1]\nFAILED tests/test_dtype/test_npy/test_structured.py::test_padded_structured_dtype_warns_and_preserves_values[2-dtype2]\nFAILED tests/test_dtype/test_npy/test_structured.py::test_padded_structured_dtype_warns_and_preserves_values[3-dtype0]\nFAILED tests/test_dtype/test_npy/test_structured.py::test_padded_structured_dtype_warns_and_preserves_values[3-dtype1]\nFAILED tests/test_dtype/test_npy/test_structured.py::test_padded_structured_dtype_warns_and_preserves_values[3-dtype2]\n6 failed, 59 passed in 94.18s (0:01:34)\n",
+ "network_evidence": [],
+ "counts": {
+  "failed": 6,
+  "passed": 59
+ },
+ "test_report": "Recorded",
+ "gold_passed": 65
+}
+
+## Merge gate
+state Passed
+- changelog-entries: Passed
+Looking for changelog entries in /work/changes
+Found 2 entries
+
+
+- release-note: Passed
+
+- ruff-check: Passed
+All checks passed!
+
+- ruff-format: Passed
+3 files already formatted
+
+- mypy: Passed
+Success: no issues found in 196 source files
+

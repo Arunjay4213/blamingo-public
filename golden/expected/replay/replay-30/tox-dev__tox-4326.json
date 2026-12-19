@@ -1,0 +1,444 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 43721,
+   "prompt_sha256": "227e7e93d67990df18b50126f0165450bb3880c48e9e7a199bc4831b8affcd65",
+   "reply_sha256": "00018ee33274d6a1dd3f128e0c8f78c5f3d888a24725c2416ff97b7d8d841cb9"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 6348,
+   "prompt_sha256": "1f05902b96118fba07393125a37543fcc7d863e398867c69e7e4afc862dca65c",
+   "reply_sha256": "000a51038ef29f1f8c70414c283a059e2eea7a16d1656ab9a37b05c8d2183a8d"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 89541,
+   "prompt_sha256": "93cc9bbde5c98c0b8b8244aa44f204899c795b931dd6ad8a6af0ad290f53eb0c",
+   "reply_sha256": "b13ed519704698b8e3ab6a8061974182e48f118dc0415f5514f44ff36eef2028"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 89541,
+   "prompt_sha256": "93cc9bbde5c98c0b8b8244aa44f204899c795b931dd6ad8a6af0ad290f53eb0c",
+   "reply_sha256": "4005bf4ca3da8dbf69da5698efd87580278e7b49546549e3650b640eda697edd"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 89541,
+   "prompt_sha256": "93cc9bbde5c98c0b8b8244aa44f204899c795b931dd6ad8a6af0ad290f53eb0c",
+   "reply_sha256": "8426fa83f1c280a74afc0994a63cca7247e90bb48bc768b7d9a90530481e458d"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 7183,
+   "prompt_sha256": "90357aeff8b16dac46554c15353e012348e833f515bdfc958514c3af7fb97a05",
+   "reply_sha256": "accaaa8fa3fa70b96271323ebcc2e63a0d7110b9542b5173f014824312da8f9f"
+  },
+  {
+   "call": "stand_in",
+   "prompt_chars": 4521,
+   "prompt_sha256": "364c79ed53dad029dc92b6328050f5ee11839c52d3974a3efbc038a6680c9a2b",
+   "reply_sha256": "a2a604388d4f9e4708d71fa51130709873fdaac3c9726d721e420236290cf341"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 134239,
+   "prompt_sha256": "205f8da53b99d65cd3329e54046ea1bfd06aa048faedf268534c4f344c706ae0",
+   "reply_sha256": "709f9108c697bf50cdedfdee2e0cdc1b12703a3d79cab801452e7dac8c3e7362"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 137406,
+   "prompt_sha256": "000a6d19327127f81c3eec14f3a4bd0c52143dd5be1f9f4bb4e4def33dd40bb2",
+   "reply_sha256": "eff2e9e65b2f1b800cb2bf5ab27f908c21bb7461f9ec948d3365259e12e8ce77"
+  }
+ ],
+ "case": {
+  "edits": {
+   "state": "NoSealedSuite"
+  },
+  "repo": "tox-dev/tox",
+  "shape": {
+   "agreed": "NotProposed",
+   "faults": [],
+   "proposed": [],
+   "state": "NothingProposed"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 9,
+     "usd": 0.0
+    }
+   },
+   "calls": 9,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Stated",
+     "name": "R1",
+     "text": "Expected: An empty base_python value must not silently select the host interpreter."
+    },
+    {
+     "basis": "Answered",
+     "name": "Q1",
+     "text": "Empty default_base_python. The people of the change settled it as none of the choices on offer. In their words: \"An empty `default_base_python` retains its existing fallback behavior.\""
+    },
+    {
+     "basis": "Answered",
+     "name": "Q2",
+     "text": "Empty entries inside a TOML list (e.g. [[a wording withheld], [a wording withheld]]) or an empty TOML list/string. The people of the change settled it. In their words: \"Blank entries are ignored when a nonblank interpreter remains.\""
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "Give the same error as an empty value in the config file."
+     ],
+     "topic": "CLI override setting base_python to empty (-x/--override)"
+    },
+    {
+     "choices": [
+      "Keep the current behaviour: an empty base_python_file means unset and is not an error."
+     ],
+     "topic": "Empty base_python_file"
+    },
+    {
+     "choices": [
+      "Empty base_python is also an error for envs like 'lint'. An explicitly empty value is never treated as 'use the default'."
+     ],
+     "topic": "Environments without a Python factor in their name"
+    },
+    {
+     "choices": [
+      "Use \"base_python is empty (does it reference an unset variable?)\", matching the existing empty-path message. It is reported against the environment name."
+     ],
+     "topic": "Error message wording"
+    },
+    {
+     "choices": [
+      "Still raise the error. Ignoring conflicts does not turn an empty value into the factor-derived interpreter."
+     ],
+     "topic": "Interaction with ignore_base_python_conflict"
+    },
+    {
+     "choices": [
+      "Report it as a configuration failure, not a skipped missing interpreter. The env fails even when skipping is enabled."
+     ],
+     "topic": "Interaction with skip_missing_interpreters"
+    },
+    {
+     "choices": [
+      "Keep the existing \"cannot set both base_python and base_python_file\" error taking precedence. The empty check runs after it."
+     ],
+     "topic": "Order relative to the base_python_file conflict check"
+    },
+    {
+     "choices": [
+      "Refuse it with a configuration error. Do not silently fall back to the env-name factor or to the host interpreter."
+     ],
+     "topic": "Outcome when base_python resolves to an empty value"
+    },
+    {
+     "choices": [
+      "The affected env is reported as failed and tox exits non-zero. Other selected environments still run and report normally."
+     ],
+     "topic": "Run outcome"
+    },
+    {
+     "choices": [
+      "Treat them the same as empty and raise the same error."
+     ],
+     "topic": "Whitespace-only or separator-only values (e.g. ' ', ',', ', ,')"
+    },
+    {
+     "choices": [
+      "Show the error for the base_python key the same way other config load errors are shown. Do not crash the whole listing."
+     ],
+     "topic": "tox config display of an env with empty base_python"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [
+      {
+       "detail": "tox.toml",
+       "kind": "UnknownName",
+       "subject": "tests/tox_env/python/test_empty_base_python.py"
+      },
+      {
+       "detail": "Failed",
+       "kind": "GuardDoesNotPass",
+       "subject": "tests/tox_env/python/test_empty_base_python.py::test_empty_default_base_python_falls_back_to_host"
+      }
+     ],
+     "state": "RefusedAtTheSeal",
+     "told": ""
+    },
+    {
+     "attempt": "Rewrite",
+     "faults": [
+      {
+       "detail": "",
+       "kind": "PassesBeforeChange",
+       "subject": "tests/tox_env/python/test_empty_base_python.py::test_blank_entries_in_toml_base_python_list_are_dropped"
+      },
+      {
+       "detail": "Failed",
+       "kind": "GuardDoesNotPass",
+       "subject": "tests/tox_env/python/test_empty_base_python.py::test_empty_default_base_python_falls_back_to_host"
+      }
+     ],
+     "state": "RefusedAtTheSeal",
+     "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- names: UnknownName on tests/tox_env/python/test_empty_base_python.py: tox.toml\n- checks_something: GuardDoesNotPass on tests/tox_env/python/test_empty_base_python.py::test_empty_default_base_python_falls_back_to_host: Failed\nThe end of pytest's output for that set on the code as it is today:\n<the start, cut>\n_______ test_toml_base_python_with_nothing_left_is_refused[only-blanks] ________\n\ntox_project = <function init_fixture.<locals>._init at 0x<hex>>\nraw = '[\"\", \"\"]'\n\n    @pytest.mark.parametrize(\n        \"raw\",\n        [\n            pytest.param(\"[]\", id=\"empty-list\"),\n            pytest.param('\"\"', id=\"empty-string\"),\n            pytest.param('[\"\", \"\"]', id=\"only-blanks\"),\n        ],\n    )\n    def test_toml_base_python_with_nothing_left_is_refused(tox_project, raw):\n        \"\"\"A TOML base_python that holds no nonblank interpreter makes the run fail with a message about base_python instead of running the commands.\n    \n        Checks the answer on: Q2\n        \"\"\"\n        project = make_toml_project(tox_project, raw)\n        code, text = run_and_collect(project, \"r\", \"-e\", \"magic\")\n>       assert_refused(code, text)\n\ntests/tox_env/python/test_empty_base_python.py:138: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncode = 0\ntext = 'magic: commands[0]> python -c \\'import sys; print(\\'\"\\'\"\\'RAN-ON\\'\"\\'\"\\', sys.version_info.major, sys.version_info.minor)\\'\\nRAN-ON 3 12\\n  magic: OK (<s>=setup[<s>]+cmd[<s>] seconds)\\n  congratulations :) (<s> seconds)\\n\\n'\n\n    def assert_refused(code, text):\n>       assert code != 0, text\nE       AssertionError: magic: commands[0]> python -c 'import sys; print('\"'\"'RAN-ON'\"'\"', sys.version_info.major, sys.version_info.minor)'\nE         RAN-ON 3 12\nE           magic: OK (<s>=setup[<s>]+cmd[<s>] seconds)\nE           congratulations :) (<s> seconds)\nE         \nE         \nE       assert 0 != 0\n\ntests/tox_env/python/test_empty_base_python.py:42: AssertionError\n=========================== short test summary info ============================\nFAILED tests/tox_env/python/test_empty_base_python.py::test_empty_base_python_in_ini_does_not_run_on_host\nFAILED tests/tox_env/python/test_empty_base_python.py::test_base_python_substituted_to_empty_does_not_run_on_host\nFAILED tests/tox_env/python/test_empty_base_python.py::test_empty_default_base_python_falls_back_to_host\nFAILED tests/tox_env/python/test_empty_base_python.py::test_blank_entries_in_toml_base_python_list_are_dropped[leading-blank]\nFAILED tests/tox_env/python/test_empty_base_python.py::test_blank_entries_in_toml_base_python_list_are_dropped[middle-blank]\nFAILED tests/tox_env/python/test_empty_base_python.py::test_toml_base_python_with_nothing_left_is_refused[empty-list]\nFAILED tests/tox_env/python/test_empty_base_python.py::test_toml_base_python_with_nothing_left_is_refused[empty-string]\nFAILED tests/tox_env/python/test_empty_base_python.py::test_toml_base_python_with_nothing_left_is_refused[only-blanks]\n8 failed, 2 passed in <seconds>s\n\n"
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "Refused",
+   "files": {
+    "tests/tox_env/python/test_empty_base_python.py": "from __future__ import annotations\n\nimport json\nimport sys\n\nimport pytest\n\nINI_COMMAND = \"python -c \\\"import sys; print('RAN-ON', sys.version_info[0], sys.version_info[1])\\\"\"\nTOML_COMMAND = [\"python\", \"-c\", \"import sys; print('RAN-ON', sys.version_info[0], sys.version_info[1])\"]\nHOST_MARK = f\"RAN-ON {sys.version_info[0]} {sys.version_info[1]}\"\n\n\ndef make_ini_project(tox_project, env_lines):\n    body = \"[tox]\\nno_package = true\\n\\n[testenv:magic]\\n\" + env_lines + \"commands = \" + INI_COMMAND + \"\\n\"\n    return tox_project({\"tox.ini\": body})\n\n\ndef make_toml_project(tox_project, raw_base_python):\n    body = (\n        \"[tool.tox]\\n\"\n        \"no_package = true\\n\"\n        'env_list = [\"magic\"]\\n'\n        \"\\n\"\n        \"[tool.tox.env.magic]\\n\"\n        \"skip_install = true\\n\"\n        f\"base_python = {raw_base_python}\\n\"\n        f\"commands = [{json.dumps(TOML_COMMAND)}]\\n\"\n    )\n    return tox_project({\"pyproject.toml\": body})\n\n\ndef run_magic(project):\n    result = project.run(\"r\", \"-e\", \"magic\", raise_on_config_fail=False)\n    return result.code, f\"{result.out}\\n{result.err}\"\n\n\ndef assert_refused(code, text):\n    assert code != 0, text\n    assert \"RAN-ON\" not in text, text\n    assert \"base_python\" in text, text\n\n\ndef test_explicit_ini_base_python_runs_the_named_interpreter(tox_project):\n    \"\"\"An INI environment whose base_python names the current interpreter runs its commands on it.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    project = make_ini_project(tox_project, f\"base_python = {sys.executable}\\n\")\n    code, text = run_magic(project)\n    assert code == 0, text\n    assert HOST_MARK in text, text\n\n\ndef test_empty_base_python_in_ini_does_not_run_on_host(tox_project):\n    \"\"\"An INI environment with an empty base_python fails with a message about base_python instead of running its commands on the host interpreter.\n\n    Checks the answer on: R1\n    \"\"\"\n    project = make_ini_project(tox_project, \"base_python =\\n\")\n    code, text = run_magic(project)\n    assert_refused(code, text)\n\n\ndef test_base_python_substituted_to_empty_does_not_run_on_host(tox_project):\n    \"\"\"An INI base_python that substitutes to an empty value fails with a message about base_python instead of running on the host interpreter.\n\n    Checks the answer on: R1\n    \"\"\"\n    project = make_ini_project(tox_project, \"base_python = {env:TOX_TEST_SURELY_UNSET_BASE_PY_7E8G:}\\n\")\n    code, text = run_magic(project)\n    assert_refused(code, text)\n\n\ndef test_empty_default_base_python_falls_back_to_host(tox_project):\n    \"\"\"An empty default_base_python with no base_python set still lets the environment run its commands as before.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    project = make_ini_project(tox_project, \"default_base_python =\\n\")\n    code, text = run_magic(project)\n    assert code == 0, text\n    assert \"RAN-ON\" in text, text\n\n\ndef test_toml_base_python_list_runs_the_named_interpreter(tox_project):\n    \"\"\"A TOML base_python list naming the current interpreter runs the commands on it.\n\n    Checks the answer on: Q2\n    Guards existing behaviour.\n    \"\"\"\n    project = make_toml_project(tox_project, json.dumps([sys.executable]))\n    code, text = run_magic(project)\n    assert code == 0, text\n    assert HOST_MARK in text, text\n\n\n@pytest.mark.parametrize(\n    \"entries\",\n    [\n        pytest.param([\"\", \"{exe}\"], id=\"leading-blank\"),\n        pytest.param([\"{exe}\", \"\", \"{exe}\"], id=\"middle-blank\"),\n    ],\n)\ndef test_blank_entries_in_toml_base_python_list_are_dropped(tox_project, entries):\n    \"\"\"Blank entries in a TOML base_python list are ignored and the commands run on the nonblank interpreter.\n\n    Checks the answer on: Q2\n    \"\"\"\n    values = [sys.executable if entry == \"{exe}\" else entry for entry in entries]\n    project = make_toml_project(tox_project, json.dumps(values))\n    code, text = run_magic(project)\n    assert code == 0, text\n    assert HOST_MARK in text, text\n\n\n@pytest.mark.parametrize(\n    \"raw\",\n    [\n        pytest.param(\"[]\", id=\"empty-list\"),\n        pytest.param('\"\"', id=\"empty-string\"),\n        pytest.param('[\"\", \"\"]', id=\"only-blanks\"),\n    ],\n)\ndef test_toml_base_python_with_nothing_left_is_refused(tox_project, raw):\n    \"\"\"A TOML base_python that holds no nonblank interpreter fails with a message about base_python instead of running the commands.\n\n    Checks the answer on: Q2\n    \"\"\"\n    project = make_toml_project(tox_project, raw)\n    code, text = run_magic(project)\n    assert_refused(code, text)\n"
+   },
+   "files_left_out": [],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [
+    {
+     "asked": "Settled",
+     "choice": "An empty default_base_python is not rejected and keeps its existing fallback behavior.",
+     "choices": [
+      "Apply the same rejection when default_base_python resolves to empty and is what gets used. The message names default_base_python.",
+      "Apply the same rejection when default_base_python is set empty and ends up as the effective base_python, so the host interpreter is never chosen implicitly."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "Q1",
+     "quote": "An empty `default_base_python` retains its existing fallback behavior.",
+     "quote_from": [
+      "PullRequest"
+     ],
+     "said": "SomethingElse",
+     "topic": "Empty default_base_python"
+    },
+    {
+     "asked": "Settled",
+     "choice": "Silently drop blank entries in a list such as [\"\", \"python3.11\"] and use the remaining specs. Error only when nothing remains.",
+     "choices": [
+      "Reject an empty TOML list or string with the same error. Reject any blank entry in a list as well, rather than dropping it.",
+      "Silently drop blank entries in a list such as [\"\", \"python3.11\"] and use the remaining specs. Error only when nothing remains."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "Q2",
+     "quote": "Blank entries are ignored when a nonblank interpreter remains.",
+     "quote_from": [
+      "PullRequest"
+     ],
+     "said": "AChoice",
+     "topic": "Empty entries inside a TOML list (e.g. [\"\", \"python3.11\"]) or an empty TOML list/string"
+    }
+   ],
+   "requirement_changes": [],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "Expected: An empty base_python value must not silently select the host interpreter."
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "tox-dev__tox-4326",
+  "tests": [
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "An INI environment whose base_python names the current interpreter runs its commands on it.",
+    "role": "Guard",
+    "test": "tests/tox_env/python/test_empty_base_python.py::test_explicit_ini_base_python_runs_the_named_interpreter"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "An INI environment with an empty base_python fails with a message about base_python instead of running its commands on the host interpreter.",
+    "role": "NewBehaviour",
+    "test": "tests/tox_env/python/test_empty_base_python.py::test_empty_base_python_in_ini_does_not_run_on_host"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "An INI base_python that substitutes to an empty value fails with a message about base_python instead of running on the host interpreter.",
+    "role": "NewBehaviour",
+    "test": "tests/tox_env/python/test_empty_base_python.py::test_base_python_substituted_to_empty_does_not_run_on_host"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "An empty default_base_python with no base_python set still lets the environment run its commands as before.",
+    "role": "Guard",
+    "test": "tests/tox_env/python/test_empty_base_python.py::test_empty_default_base_python_falls_back_to_host"
+   },
+   {
+    "answer": "Q2",
+    "basis": "Answered",
+    "behaviour": "A TOML base_python list naming the current interpreter runs the commands on it.",
+    "role": "Guard",
+    "test": "tests/tox_env/python/test_empty_base_python.py::test_toml_base_python_list_runs_the_named_interpreter"
+   },
+   {
+    "answer": "Q2",
+    "basis": "Answered",
+    "behaviour": "Blank entries in a TOML base_python list are ignored and the commands run on the nonblank interpreter.",
+    "role": "NewBehaviour",
+    "test": "tests/tox_env/python/test_empty_base_python.py::test_blank_entries_in_toml_base_python_list_are_dropped"
+   },
+   {
+    "answer": "Q2",
+    "basis": "Answered",
+    "behaviour": "A TOML base_python that holds no nonblank interpreter fails with a message about base_python instead of running the commands.",
+    "role": "NewBehaviour",
+    "test": "tests/tox_env/python/test_empty_base_python.py::test_toml_base_python_with_nothing_left_is_refused"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "gold",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "NoSealedSuite"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "20d3db0edbd98d429f3efa32723c026abcb736e73066eaaa0abd6c3d4f3641fa",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 1,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "NoSealedSuite"
+     }
+    ],
+    "total": 1
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 1,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "NoSealedSuite"
+     }
+    ],
+    "total": 1
+   },
+   "by_ending": {
+    "Refused": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "NoSealedSuite": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 0,
+    "total": 0,
+    "unnoticed": 0
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 0,
+    "tests": 0
+   },
+   "spend": {
+    "calls": 9,
+    "usd": 0.0
+   }
+  }
+ }
+}

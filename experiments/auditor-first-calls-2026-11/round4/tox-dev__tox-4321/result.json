@@ -1,0 +1,265 @@
+{
+  "task_id": "tox-dev__tox-4321",
+  "ticket_source": "Issue",
+  "ticket_chars": 7337,
+  "auditable": "Yes",
+  "prepare": {
+    "state": "Done",
+    "detail": "",
+    "outside_documents": [],
+    "alternatives": [],
+    "files": [
+      "src/tox/tox_env/python/virtual_env/package/pyproject.py",
+      "src/tox/tox_env/python/package.py",
+      "src/tox/tox_env/package.py",
+      "src/tox/tox_env/python/extras.py",
+      "src/tox/tox_env/python/dependency_groups.py",
+      "src/tox/config/sets.py",
+      "src/tox/tox_env/python/virtual_env/package/cmd_builder.py",
+      "src/tox/tox_env/python/virtual_env/package/util.py",
+      "src/tox/tox_env/python/runner.py",
+      "src/tox/config/main.py"
+    ],
+    "files_not_in_the_repo": []
+  },
+  "notes": {
+    "writer_chars": 124772,
+    "reading_chars": 87171,
+    "files_left_out_for_size": [
+      "src/tox/config/main.py"
+    ]
+  },
+  "requirements": {
+    "state": "Done",
+    "detail": "",
+    "listed": [
+      {
+        "sentence": "Expected: The package root must supply both the package metadata and its dependency files.",
+        "kind": "Requirement",
+        "name": "R1"
+      }
+    ]
+  },
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": 9
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": 10
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": 8
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": "",
+    "points": 10
+  },
+  "assumptions_given_no_test": [
+    {
+      "topic": "Package root has no pyproject.toml, no [project] table, or dynamic dependencies",
+      "choice": "Fall back to building metadata from the package root via the backend. Never fall back to the pyproject.toml next to tox.ini."
+    },
+    {
+      "topic": "Package root identical in [tox] and [testenv:.pkg]",
+      "choice": "No visible change in behaviour or output; same dependencies installed as before."
+    },
+    {
+      "topic": "Relative package_root in [testenv:.pkg]",
+      "choice": "Keep resolving it relative to tox_root, as today, for both the build and the dependency lookup."
+    },
+    {
+      "topic": "Static deps when a separate wheel_build_env has its own package_root",
+      "choice": "For wheel and editable packages, take static dependencies from the environment that actually builds the wheel, using that environment's package_root."
+    },
+    {
+      "topic": "Static deps when the builder is temporarily re-rooted (sdist-wheel extraction, sdist metadata env)",
+      "choice": "Read static dependencies from whatever root the builder currently points at, so they always match the source tree being built."
+    },
+    {
+      "topic": "User-visible notice when the package env root differs from tox_root",
+      "choice": "Emit no new warning or log message; the correct dependencies are installed silently."
+    },
+    {
+      "topic": "Which root static dependency lookup reads",
+      "choice": "Read pyproject.toml from the packaging environment's own effective root (its package_root, falling back to the [tox] value). This is the same directory the build backend uses, never the core [tox] package_root when the two differ."
+    },
+    {
+      "topic": "dependency_groups and pylock lookup",
+      "choice": "Leave these on the core [tox] package_root as today. They are run-environment settings, not package metadata."
+    },
+    {
+      "topic": "package = deps-only mode",
+      "choice": "Resolve the static dependencies from the package environment's package_root instead of the core [tox] package_root, so deps-only installs the same dependencies a wheel install would."
+    }
+  ],
+  "stand_in": {
+    "state": "Done",
+    "detail": ""
+  },
+  "questions": [
+    {
+      "kind": "ReadingsDiffer",
+      "topic": "editable-legacy install path",
+      "choices": [
+        "Leave the folder installed for editable-legacy unchanged (tox_root); this fix only changes where dependencies are read from.",
+        "Install the editable-legacy package from the package env's root rather than tox_root, so the installed project matches its metadata and dependencies."
+      ],
+      "asked": "Settled",
+      "name": "Q1",
+      "said": "AChoice",
+      "choice": "Install the editable-legacy package from the package env's root rather than tox_root, so the installed project matches its metadata and dependencies.",
+      "quote": "The packaging environment now supplies the root for static dependency lookup and the editable install path.",
+      "quote_from": [
+        "PullRequest"
+      ]
+    }
+  ],
+  "tests": {
+    "answers": 2,
+    "attempts": [
+      {
+        "attempt": "first",
+        "state": "ReplyRefused",
+        "detail": "TestsRefused(reason=<Refusal.FaultFound: 'FaultFound'>, faults={}, claim_faults=(SuiteFault(kind=<SuiteFaultKind.AnswerNotNamed: 'AnswerNotNamed'>, subject='Q1', detail=''), SuiteFault(kind=<SuiteFaultKind.UnknownTopic: 'UnknownTopic'>, subject='tests/tox_env/python/virtual_env/package/test_package_root_deps_and_install_path.py::test_editable_legacy_installs_from_core_package_root', detail='editable-legacy install path'), SuiteFault(kind=<SuiteFaultKind.UnknownTopic: 'UnknownTopic'>, subject='tests/tox_env/python/virtual_env/package/test_package_root_deps_and_install_path.py::test_editable_legacy_installs_from_pkg_env_package_root', detail='editable-legacy install path'), SuiteFault(kind=<SuiteFaultKind.UnknownTopic: 'UnknownTopic'>, subject='tests/tox_env/python/virtual_env/package/test_package_root_deps_and_install_path.py::test_editable_legacy_without_package_root_installs_tox_root', detail='editable-legacy install path')))"
+      },
+      {
+        "attempt": "rewrite",
+        "state": "Done",
+        "detail": "",
+        "checks": {
+          "claims": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "checks_something": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "steady": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names_from_the_top_of_the_workspace": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names": {
+            "root": "src",
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "files_without_a_guard": [],
+          "held": true,
+          "tests_that_name_no_sentence": []
+        }
+      }
+    ],
+    "files": {
+      "tests/tox_env/python/virtual_env/package/test_package_root_deps_and_install_path.py": "from __future__ import annotations\n\nfrom pathlib import Path\n\nfrom tox.tox_env.python.package import EditableLegacyPackage\n\nSERVICE_PYPROJECT = \"\"\"\n[build-system]\nrequires = []\nbuild-backend = \"backend\"\nbackend-path = [\".\"]\n\n[project]\nname = \"service\"\nversion = \"1.0\"\ndependencies = [\"service-dep==1.0\"]\n\"\"\"\n\nWORKSPACE_PYPROJECT = \"\"\"\n[project]\nname = \"workspace-tools\"\nversion = \"9.9\"\ndependencies = [\"workspace-dep==2.0\"]\n\"\"\"\n\nBACKEND = \"\"\"\ndef get_requires_for_build_sdist(config_settings=None):\n    return []\n\n\ndef get_requires_for_build_wheel(config_settings=None):\n    return []\n\n\ndef build_sdist(sdist_directory, config_settings=None):\n    raise NotImplementedError\n\n\ndef build_wheel(wheel_directory, config_settings=None, metadata_directory=None):\n    raise NotImplementedError\n\"\"\"\n\nINI_PKG_ENV_ROOT = \"\"\"\n[tox]\nenv_list = py\n\n[testenv]\npackage = {package}\n\n[testenv:.pkg]\npackage_root = {{tox_root}}/service\nfresh_subprocess = true\n\"\"\"\n\nINI_CORE_ROOT = \"\"\"\n[tox]\nenv_list = py\npackage_root = {{tox_root}}/service\n\n[testenv]\npackage = {package}\n\n[testenv:.pkg]\nfresh_subprocess = true\n\"\"\"\n\nINI_NO_ROOT = \"\"\"\n[tox]\nenv_list = py\n\n[testenv]\npackage = {package}\n\n[testenv:.pkg]\nfresh_subprocess = true\n\"\"\"\n\n\ndef split_project(tox_project, tox_ini):\n    return tox_project(\n        {\n            \"tox.ini\": tox_ini,\n            \"pyproject.toml\": WORKSPACE_PYPROJECT,\n            \"service\": {\"pyproject.toml\": SERVICE_PYPROJECT, \"backend.py\": BACKEND},\n        }\n    )\n\n\ndef load_envs(project):\n    outcome = project.run(\"c\", \"-e\", \"py\", \"-k\", \"extras\")\n    outcome.assert_success()\n    return outcome.state.envs[\"py\"], outcome.state.envs[\".pkg\"]\n\n\ndef static_deps(tox_project, tox_ini):\n    project = split_project(tox_project, tox_ini)\n    run_env, pkg_env = load_envs(project)\n    return [str(req) for req in pkg_env.load_deps_for_env(run_env.conf)]\n\n\ndef editable_legacy_packages(project):\n    run_env, pkg_env = load_envs(project)\n    try:\n        return pkg_env.perform_packaging(run_env.conf)\n    finally:\n        pkg_env.teardown()\n\n\ndef test_pkg_env_package_root_supplies_dependencies(tox_project):\n    \"\"\"Dependencies come from the pyproject.toml in the package root set in the packaging env section.\n\n    Checks the answer on: R1\n    \"\"\"\n    deps = static_deps(tox_project, INI_PKG_ENV_ROOT.format(package=\"sdist\"))\n    assert deps == [\"service-dep==1.0\"]\n\n\ndef test_core_package_root_supplies_dependencies(tox_project):\n    \"\"\"Dependencies come from the pyproject.toml in the package root set in the tox section.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    deps = static_deps(tox_project, INI_CORE_ROOT.format(package=\"sdist\"))\n    assert deps == [\"service-dep==1.0\"]\n\n\ndef test_editable_legacy_installs_from_pkg_env_package_root(tox_project):\n    \"\"\"An editable-legacy package points at the package root set in the packaging env section, not tox_root.\n\n    Checks the answer on: Q1\n    \"\"\"\n    project = split_project(tox_project, INI_PKG_ENV_ROOT.format(package=\"editable-legacy\"))\n    packages = editable_legacy_packages(project)\n    assert len(packages) == 1\n    assert isinstance(packages[0], EditableLegacyPackage)\n    assert Path(packages[0].path).resolve() == (project.path / \"service\").resolve()\n\n\ndef test_editable_legacy_installs_from_core_package_root(tox_project):\n    \"\"\"An editable-legacy package points at the package root set in the tox section, not tox_root.\n\n    Checks the answer on: Q1\n    \"\"\"\n    project = split_project(tox_project, INI_CORE_ROOT.format(package=\"editable-legacy\"))\n    packages = editable_legacy_packages(project)\n    assert len(packages) == 1\n    assert isinstance(packages[0], EditableLegacyPackage)\n    assert Path(packages[0].path).resolve() == (project.path / \"service\").resolve()\n\n\ndef test_editable_legacy_without_package_root_installs_tox_root(tox_project):\n    \"\"\"Without any package root set, an editable-legacy package points at tox_root.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    project = tox_project(\n        {\n            \"tox.ini\": INI_NO_ROOT.format(package=\"editable-legacy\"),\n            \"pyproject.toml\": SERVICE_PYPROJECT,\n            \"backend.py\": BACKEND,\n        }\n    )\n    packages = editable_legacy_packages(project)\n    assert len(packages) == 1\n    assert isinstance(packages[0], EditableLegacyPackage)\n    assert Path(packages[0].path).resolve() == project.path.resolve()\n"
+    },
+    "tests": [
+      {
+        "test": "tests/tox_env/python/virtual_env/package/test_package_root_deps_and_install_path.py::test_pkg_env_package_root_supplies_dependencies",
+        "behaviour": "Dependencies come from the pyproject.toml in the package root set in the packaging env section.",
+        "topic": "R1",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/tox_env/python/virtual_env/package/test_package_root_deps_and_install_path.py::test_core_package_root_supplies_dependencies",
+        "behaviour": "Dependencies come from the pyproject.toml in the package root set in the tox section.",
+        "topic": "R1",
+        "role": "Guard",
+        "basis": "Stated",
+        "base": "Passed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/tox_env/python/virtual_env/package/test_package_root_deps_and_install_path.py::test_editable_legacy_installs_from_pkg_env_package_root",
+        "behaviour": "An editable-legacy package points at the package root set in the packaging env section, not tox_root.",
+        "topic": "Q1",
+        "role": "NewBehaviour",
+        "basis": "Answered",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/tox_env/python/virtual_env/package/test_package_root_deps_and_install_path.py::test_editable_legacy_installs_from_core_package_root",
+        "behaviour": "An editable-legacy package points at the package root set in the tox section, not tox_root.",
+        "topic": "Q1",
+        "role": "NewBehaviour",
+        "basis": "Answered",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/tox_env/python/virtual_env/package/test_package_root_deps_and_install_path.py::test_editable_legacy_without_package_root_installs_tox_root",
+        "behaviour": "Without any package root set, an editable-legacy package points at tox_root.",
+        "topic": "Q1",
+        "role": "Guard",
+        "basis": "Answered",
+        "base": "Passed",
+        "gold": "Passed"
+      }
+    ]
+  },
+  "seal": "SealedAfterRewrite",
+  "runs": {
+    "base": {
+      "state": "Completed",
+      "detail": "t isinstance(packages[0], EditableLegacyPackage)\n>       assert Path(packages[0].path).resolve() == (project.path / \"service\").resolve()\nE       AssertionError: assert PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p') == PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p/service')\nE        +  where PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p') = resolve()\nE        +    where resolve = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p').resolve\nE        +      where PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p') = Path(PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p'))\nE        +        where PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p') = <tox.tox_env.python.package.EditableLegacyPackage object at 0xebf27afa9ee0>.path\nE        +  and   PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p/service') = resolve()\nE        +    where resolve = (PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p') / 'service').resolve\nE        +      where PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p') = ToxProject(path=/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p) at 259426654256064.path\n\ntests/tox_env/python/virtual_env/package/test_package_root_deps_and_install_path.py:149: AssertionError\n----------------------------- Captured stdout call -----------------------------\nROOT: _optional_hooks /tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p/service> python /opt/venv/lib/python3.12/site-packages/pyproject_api/_backend.py True backend\nROOT: get_requires_for_build_sdist /tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p/service> python /opt/venv/lib/python3.12/site-packages/pyproject_api/_backend.py True backend\n=========================== short test summary info ============================\nFAILED tests/tox_env/python/virtual_env/package/test_package_root_deps_and_install_path.py::test_pkg_env_package_root_supplies_dependencies\nFAILED tests/tox_env/python/virtual_env/package/test_package_root_deps_and_install_path.py::test_editable_legacy_installs_from_pkg_env_package_root\nFAILED tests/tox_env/python/virtual_env/package/test_package_root_deps_and_install_path.py::test_editable_legacy_installs_from_core_package_root\n3 failed, 2 passed in 1.27s\n"
+    },
+    "gold": {
+      "state": "Completed",
+      "detail": ".....                                                                    [100%]\n5 passed in 1.24s\n"
+    }
+  },
+  "edits": {
+    "state": "Ran",
+    "verdict": "Passed",
+    "not_edited": [
+      "docs/changelog/4234.bugfix.rst",
+      "docs/reference/config.rst"
+    ],
+    "left_out": [],
+    "edits": [
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/pyproject.py",
+        "scope_kind": "Function",
+        "scope": "Pep517VenvPackager.perform_packaging",
+        "first_line": 281,
+        "last_line": 281,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/pyproject.py",
+        "scope_kind": "Function",
+        "scope": "Pep517VenvPackager._load_deps_from_static",
+        "first_line": 396,
+        "last_line": 396,
+        "kind": "Removed",
+        "state": "Noticed"
+      }
+    ]
+  },
+  "usd": 1.551248
+}

@@ -1,0 +1,81 @@
+{
+ "state": "Passed",
+ "task": "t20261203-1",
+ "head_commit": "5146df9738a048738d9c7afd572d1bb012d0b16b",
+ "feedback": "",
+ "failed_behaviours": [],
+ "skipped_behaviours": [],
+ "verdict": "Passed",
+ "edits_state": "Ran",
+ "edits_run": 16,
+ "edits_not_run": 0,
+ "edits_not_reached": 134,
+ "unnoticed_edits": [
+  {
+   "path": "server/src/blamingo_server/github.py",
+   "scope_kind": "Function",
+   "scope": "api_request",
+   "first_line": 238,
+   "last_line": 238,
+   "kind": "Negated"
+  },
+  {
+   "path": "server/src/blamingo_server/github.py",
+   "scope_kind": "Function",
+   "scope": "api_request",
+   "first_line": 245,
+   "last_line": 245,
+   "kind": "Negated"
+  }
+ ],
+ "attempts_used": 1,
+ "attempts_left": 4,
+ "certificate": {
+  "agent": "claude-code",
+  "answers": [],
+  "base_commit": "30dbf67a34b71d8306ae502b63c5459134bac639",
+  "change_sha256": "3fccae46c7e3f3c18ee68e988218ac6b5d495d634a537165bc99d3a84ac2591e",
+  "edits": {
+   "left_out": 5,
+   "not_edited": 4,
+   "not_reached": 134,
+   "not_run": 0,
+   "not_valid_python": 0,
+   "noticed": 14,
+   "state": "Ran",
+   "unnoticed": 2,
+   "unnoticed_edits": [
+    {
+     "first_line": 238,
+     "kind": "Negated",
+     "last_line": 238,
+     "path": "server/src/blamingo_server/github.py",
+     "scope": "api_request",
+     "scope_kind": "Function"
+    },
+    {
+     "first_line": 245,
+     "kind": "Negated",
+     "last_line": 245,
+     "path": "server/src/blamingo_server/github.py",
+     "scope": "api_request",
+     "scope_kind": "Function"
+    }
+   ]
+  },
+  "head_commit": "5146df9738a048738d9c7afd572d1bb012d0b16b",
+  "issued_at": "2026-12-08T02:08:26Z",
+  "model": "unknown",
+  "proofs": [],
+  "repo": "Arunjay4213/blamingo",
+  "signature": "A3ekKaXBHc1qdMPeV2s6xiNvL+3Vq1PJQZ1awaCVn2Occ3FKqMQPnlkPYoTc3U2J90P6EYR4TuH8o4ztjPzoDA==",
+  "suite_sha256": "7dfbf7f4ceaf83eb6d4cbec3b9de65632d2c1ecb63651575c167cb2d7b8baccd",
+  "ticket_id": "t20261203-1",
+  "verdict": "Passed",
+  "workspace_sha256": "58f54c4dbe29ff74a956400218a06075153b49870d3a1eb26b460658f28a9d23"
+ },
+ "proofs": [],
+ "proofs_state": "NoRuleToProve",
+ "proofs_spend_usd": 0.0,
+ "spend_usd": 0
+}

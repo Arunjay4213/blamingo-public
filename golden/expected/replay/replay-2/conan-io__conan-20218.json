@@ -1,0 +1,594 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 95648,
+   "prompt_sha256": "a30513e2a62b468618a6d76b388a6ca53603e85781ab8e7cf9d341749ffa3aa9",
+   "reply_sha256": "2844c22e1417e726bcbd0663e1db00985544232efbd53e7a6c6c17a726de7d80"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 2094,
+   "prompt_sha256": "f7e6755c64aaf29a7f64403db8a113bed447c70de8fc2ba848186fdfada0e861",
+   "reply_sha256": "787beb9625bd34f8e5f1adbc0f3915bd42eebfca5a83253c921f7fe5859a2634"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 91385,
+   "prompt_sha256": "c5f20548c1fc20453320304584277ae8d259fc34d252c1bdec7156a52fd47176",
+   "reply_sha256": "90ccf88923daa5d309dfbeab0695f9ba1e4bdcfcee861e51d18f14e76a6b0a00"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 91385,
+   "prompt_sha256": "c5f20548c1fc20453320304584277ae8d259fc34d252c1bdec7156a52fd47176",
+   "reply_sha256": "85a31b7d55248a128ed04666324682c18933ef4e56ff301eaa09729dd32ac16e"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 91385,
+   "prompt_sha256": "c5f20548c1fc20453320304584277ae8d259fc34d252c1bdec7156a52fd47176",
+   "reply_sha256": "afd7b00c6840c427acb6c9a11ec0e0ccf1fed70fd469917039c348c46088ce2e"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 7499,
+   "prompt_sha256": "30a8e92413dabf12ed51534b09f7af7931055d8c38b2f88b94ddfe3ce084aed9",
+   "reply_sha256": "6e7494f160c2efc8670b194275895ee885916b6c170647eae8080c6fa2b634b5"
+  },
+  {
+   "call": "stand_in",
+   "prompt_chars": 5105,
+   "prompt_sha256": "47b015be247bdd09b0103c3cf40db9f1d357bf77557e94460bf91650fb0d3d6e",
+   "reply_sha256": "30c4e02229da0b8fe8329ec1de2de2f37ffec66b25f117f4a234ce0737e36edb"
+  },
+  {
+   "call": "stand_in_requirements",
+   "prompt_chars": 4396,
+   "prompt_sha256": "ae3683c8574526cd28fff80da6777a3c0395c4711a61342187f47757f3731577",
+   "reply_sha256": "f914a61b5acd91addff7d2316d15810a6e38bce8c1ca706b9eae137fda3f6621"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 192476,
+   "prompt_sha256": "8d5745138c254061d490a46ea2097a501d69468848e6422eb5a1351f47125b84",
+   "reply_sha256": "6c85c83d31ab877a633642f9792dd9921e90b456024e925ecb2b9bfb9de3eee2"
+  }
+ ],
+ "case": {
+  "edits": {
+   "edits": [
+    {
+     "first_line": 4,
+     "kind": "Removed",
+     "last_line": 4,
+     "path": "conan/cli/commands/editable.py",
+     "scope": "conan.cli.commands.editable",
+     "scope_kind": "Module",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 8,
+     "kind": "Removed",
+     "last_line": 8,
+     "path": "conan/cli/commands/editable.py",
+     "scope": "conan.cli.commands.editable",
+     "scope_kind": "Module",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 27,
+     "kind": "Removed",
+     "last_line": 29,
+     "path": "conan/cli/commands/editable.py",
+     "scope": "editable_add",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 39,
+     "kind": "Removed",
+     "last_line": 39,
+     "path": "conan/cli/commands/editable.py",
+     "scope": "editable_add",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 40,
+     "kind": "Negated",
+     "last_line": 40,
+     "path": "conan/cli/commands/editable.py",
+     "scope": "editable_add",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 41,
+     "kind": "Negated",
+     "last_line": 41,
+     "path": "conan/cli/commands/editable.py",
+     "scope": "editable_add",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 42,
+     "kind": "Removed",
+     "last_line": 42,
+     "path": "conan/cli/commands/editable.py",
+     "scope": "editable_add",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 43,
+     "kind": "Removed",
+     "last_line": 43,
+     "path": "conan/cli/commands/editable.py",
+     "scope": "editable_add",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 44,
+     "kind": "Negated",
+     "last_line": 44,
+     "path": "conan/cli/commands/editable.py",
+     "scope": "editable_add",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 45,
+     "kind": "Removed",
+     "last_line": 45,
+     "path": "conan/cli/commands/editable.py",
+     "scope": "editable_add",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 46,
+     "kind": "Removed",
+     "last_line": 46,
+     "path": "conan/cli/commands/editable.py",
+     "scope": "editable_add",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 50,
+     "kind": "Removed",
+     "last_line": 51,
+     "path": "conan/cli/commands/editable.py",
+     "scope": "editable_add",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    }
+   ],
+   "left_out": [],
+   "not_edited": [],
+   "not_run": 0,
+   "not_valid_python": 0,
+   "noticed": 9,
+   "state": "Ran",
+   "unnoticed": 3
+  },
+  "repo": "conan-io/conan",
+  "shape": {
+   "agreed": "NotProposed",
+   "faults": [],
+   "proposed": [],
+   "state": "NothingProposed"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 9,
+     "usd": 0.0
+    }
+   },
+   "calls": 9,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Answered",
+     "name": "Q1",
+     "text": "The ticket gives this only as an example: `conan editable add mylib/0.1@me/private path/to/mylib` could be an alias for `conan editable add --name mylib --version 0.1 --user me --channel private path/to/mylib`. The people of the change settled it: Any form that says the same is acceptable. In their words: \"Changelog: Feature: Add `--ref` argument to `conan editable add <path>` as a shortcut to define name, version, etc.\""
+    },
+    {
+     "basis": "Answered",
+     "name": "Q2",
+     "text": "How the reference is given on the command line. The people of the change settled it. In their words: \"Changelog: Feature: Add `--ref` argument to `conan editable add <path>` as a shortcut to define name, version, etc.\""
+    },
+    {
+     "basis": "Answered",
+     "name": "Q3",
+     "text": "It would be nice if I can do `conan editable add <reference> <path>` to avoid typing all command line parameters. The people of the change settled this otherwise. In their words: \"Changelog: Feature: Add `--ref` argument to `conan editable add <path>` as a shortcut to define name, version, etc.\""
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "Describe it as \"Package reference name/version[@user/channel], alternative to --name/--version/--user/--channel\"."
+     ],
+     "topic": "Help text for the new argument"
+    },
+    {
+     "choices": [
+      "Fail with the existing message '<ref> is not a valid recipe reference, provide a reference in the form name/version[@user/channel]'."
+     ],
+     "topic": "Malformed reference (e.g. missing version)"
+    },
+    {
+     "choices": [
+      "No default path when a reference is given; to use the current folder, write `conan editable add mylib/0.1 .`. A single positional is always the path."
+     ],
+     "topic": "Path when only a reference is wanted"
+    },
+    {
+     "choices": [
+      "Fail with an error saying the reference argument cannot be combined with --name, --version, --user or --channel."
+     ],
+     "topic": "Reference combined with --name/--version/--user/--channel"
+    },
+    {
+     "choices": [
+      "Reject with an error saying editable references must not include a revision."
+     ],
+     "topic": "Reference including a revision or timestamp (#rrev, %ts)"
+    },
+    {
+     "choices": [
+      "Fail with the same mismatch error used today when --name or --version conflicts with the recipe."
+     ],
+     "topic": "Reference that does not match the conanfile's declared name or version"
+    },
+    {
+     "choices": [
+      "Reject with an invalid recipe reference error."
+     ],
+     "topic": "Reference that is a package reference (contains ':') or a version range"
+    },
+    {
+     "choices": [
+      "Accept it. User and channel stay as declared in the recipe, or empty."
+     ],
+     "topic": "Reference that only gives name/version"
+    },
+    {
+     "choices": [
+      "Keep the existing message \"Reference '<ref>' in editable mode\", showing the full reference including user/channel."
+     ],
+     "topic": "Success output"
+    },
+    {
+     "choices": [
+      "Apply the standard reference validation, so invalid names, versions, users or channels raise the usual errors."
+     ],
+     "topic": "Validation of the reference's characters (uppercase, invalid chars, length)"
+    },
+    {
+     "choices": [
+      "Leave it unchanged; it keeps its existing --refs option."
+     ],
+     "topic": "editable remove"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [],
+     "state": "HeldAtTheSeal",
+     "told": ""
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "Sealable",
+   "files": {
+    "test/integration/editable/test_editable_add_ref_arg.py": "import os\n\nimport pytest\n\nfrom conan.api.conan_api import ConanAPI\nfrom conan.api.model import RecipeReference\nfrom conan.cli.cli import Cli\n\n\nCONANFILE = \"\"\"from conan import ConanFile\n\n\nclass Pkg(ConanFile):\n    pass\n\"\"\"\n\n\ndef _setup(tmp_path, home_name=\"home\"):\n    home = str(tmp_path / home_name)\n    os.makedirs(home, exist_ok=True)\n    pkg_folder = tmp_path / \"mylib\"\n    pkg_folder.mkdir(exist_ok=True)\n    (pkg_folder / \"conanfile.py\").write_text(CONANFILE)\n    return home, str(pkg_folder)\n\n\ndef _run(home, *args):\n    api = ConanAPI(cache_folder=home)\n    cli = Cli(api)\n    cli.run(list(args))\n\n\ndef _editables(home):\n    api = ConanAPI(cache_folder=home)\n    return api.local.editable_list()\n\n\ndef _same_path(a, b):\n    return os.path.normcase(os.path.normpath(a)) == os.path.normcase(os.path.normpath(b))\n\n\ndef test_name_version_user_channel_flags_define_the_editable_reference(tmp_path):\n    \"\"\"Adding an editable with --name, --version, --user and --channel registers that reference at the path.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    home, folder = _setup(tmp_path)\n    _run(home, \"editable\", \"add\", folder, \"--name\", \"mylib\", \"--version\", \"0.1\",\n         \"--user\", \"me\", \"--channel\", \"private\")\n    editables = _editables(home)\n    ref = RecipeReference.loads(\"mylib/0.1@me/private\")\n    assert ref in editables\n    assert _same_path(editables[ref][\"path\"], os.path.join(folder, \"conanfile.py\"))\n\n\ndef test_ref_argument_defines_the_editable_reference(tmp_path):\n    \"\"\"Adding an editable with --ref mylib/0.1@me/private registers that full reference at the path.\n\n    Checks the answer on: Q2\n    \"\"\"\n    home, folder = _setup(tmp_path)\n    _run(home, \"editable\", \"add\", folder, \"--ref\", \"mylib/0.1@me/private\")\n    editables = _editables(home)\n    ref = RecipeReference.loads(\"mylib/0.1@me/private\")\n    assert ref in editables\n    assert [str(r) for r in editables] == [\"mylib/0.1@me/private\"]\n    found = [r for r in editables if r == ref][0]\n    assert found.name == \"mylib\"\n    assert str(found.version) == \"0.1\"\n    assert found.user == \"me\"\n    assert found.channel == \"private\"\n    assert _same_path(editables[ref][\"path\"], os.path.join(folder, \"conanfile.py\"))\n\n\ndef test_ref_argument_without_user_and_channel(tmp_path):\n    \"\"\"Adding an editable with --ref mylib/0.1 registers mylib/0.1 with no user or channel.\n\n    Checks the answer on: Q2\n    \"\"\"\n    home, folder = _setup(tmp_path)\n    _run(home, \"editable\", \"add\", folder, \"--ref\", \"mylib/0.1\")\n    editables = _editables(home)\n    assert [str(r) for r in editables] == [\"mylib/0.1\"]\n    ref = list(editables)[0]\n    assert ref.user is None\n    assert ref.channel is None\n    assert _same_path(editables[ref][\"path\"], os.path.join(folder, \"conanfile.py\"))\n\n\ndef test_ref_argument_is_equivalent_to_the_separate_flags(tmp_path):\n    \"\"\"The --ref shortcut yields the same editable entry as giving --name, --version, --user and --channel.\n\n    Checks the answer on: Q1\n    \"\"\"\n    home_flags, folder = _setup(tmp_path, \"home_flags\")\n    home_ref, _ = _setup(tmp_path, \"home_ref\")\n    _run(home_flags, \"editable\", \"add\", folder, \"--name\", \"mylib\", \"--version\", \"0.1\",\n         \"--user\", \"me\", \"--channel\", \"private\")\n    _run(home_ref, \"editable\", \"add\", folder, \"--ref\", \"mylib/0.1@me/private\")\n    by_flags = _editables(home_flags)\n    by_ref = _editables(home_ref)\n    assert [str(r) for r in by_ref] == [str(r) for r in by_flags]\n    ref = RecipeReference.loads(\"mylib/0.1@me/private\")\n    assert _same_path(by_ref[ref][\"path\"], by_flags[ref][\"path\"])\n\n\ndef test_path_is_positional_and_reference_given_with_ref_option(tmp_path):\n    \"\"\"The path stays the positional argument while the reference is given with the --ref option.\n\n    Checks the answer on: Q3\n    \"\"\"\n    home, folder = _setup(tmp_path)\n    _run(home, \"editable\", \"add\", \"--ref\", \"mylib/0.1@me/private\", folder)\n    editables = _editables(home)\n    ref = RecipeReference.loads(\"mylib/0.1@me/private\")\n    assert [str(r) for r in editables] == [\"mylib/0.1@me/private\"]\n    assert _same_path(editables[ref][\"path\"], os.path.join(folder, \"conanfile.py\"))\n\n\ndef test_positional_reference_before_path_is_not_accepted(tmp_path):\n    \"\"\"Giving the reference as a positional argument before the path is rejected and adds no editable.\n\n    Checks the answer on: Q3\n    Guards existing behaviour.\n    \"\"\"\n    home, folder = _setup(tmp_path)\n    with pytest.raises(SystemExit):\n        _run(home, \"editable\", \"add\", \"mylib/0.1@me/private\", folder)\n    assert len(_editables(home)) == 0\n"
+   },
+   "files_left_out": [],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [
+    {
+     "asked": "Settled",
+     "choice": "Any form that says the same is acceptable.",
+     "choices": [
+      "The software must give exactly this form.",
+      "Any form that says the same is acceptable."
+     ],
+     "kind": "Example",
+     "name": "Q1",
+     "quote": "Changelog: Feature: Add `--ref` argument to `conan editable add <path>` as a shortcut to define name, version, etc.",
+     "quote_from": [
+      "PullRequest"
+     ],
+     "said": "AChoice",
+     "topic": "The ticket gives this only as an example: `conan editable add mylib/0.1@me/private path/to/mylib` could be an alias for `conan editable add --name mylib --version 0.1 --user me --channel private path/to/mylib`"
+    },
+    {
+     "asked": "Settled",
+     "choice": "Add a new `--ref` option to `conan editable add` (e.g. `conan editable add path/to/mylib --ref=mylib/0.1@me/private`). `path` stays the optional first positional argument, defaulting to \".\", so existing invocations keep working and no string has to be guessed as either a path or a reference.",
+     "choices": [
+      "Add an optional positional reference before the path, so `conan editable add <reference> <path>` works. When only one positional is given it is still the path, so `conan editable add path/to/mylib` keeps working.",
+      "Add a new `--ref` option to `conan editable add` (e.g. `conan editable add path/to/mylib --ref=mylib/0.1@me/private`). `path` stays the optional first positional argument, defaulting to \".\", so existing invocations keep working and no string has to be guessed as either a path or a reference."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "Q2",
+     "quote": "Changelog: Feature: Add `--ref` argument to `conan editable add <path>` as a shortcut to define name, version, etc.",
+     "quote_from": [
+      "PullRequest"
+     ],
+     "said": "AChoice",
+     "topic": "How the reference is given on the command line"
+    }
+   ],
+   "requirement_changes": [
+    {
+     "fate": "Changed",
+     "quote": "Changelog: Feature: Add `--ref` argument to `conan editable add <path>` as a shortcut to define name, version, etc.",
+     "quote_from": [
+      "PullRequest"
+     ],
+     "sentence": "It would be nice if I can do `conan editable add <reference> <path>` to avoid typing all command line parameters."
+    }
+   ],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "It would be nice if I can do `conan editable add <reference> <path>` to avoid typing all command line parameters."
+    },
+    {
+     "kind": "Example",
+     "sentence": "`conan editable add mylib/0.1@me/private path/to/mylib` could be an alias for `conan editable add --name mylib --version 0.1 --user me --channel private path/to/mylib`"
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "RequirementChanges"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "conan-io__conan-20218",
+  "tests": [
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "Adding an editable with --name, --version, --user and --channel registers that reference at the path.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-4": "Passed",
+     "attempt-7": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "test/integration/editable/test_editable_add_ref_arg.py::test_name_version_user_channel_flags_define_the_editable_reference"
+   },
+   {
+    "answer": "Q2",
+    "basis": "Answered",
+    "behaviour": "Adding an editable with --ref mylib/0.1@me/private registers that full reference at the path.",
+    "outcomes": {
+     "attempt-1": "Failed",
+     "attempt-4": "Failed",
+     "attempt-7": "Failed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "test/integration/editable/test_editable_add_ref_arg.py::test_ref_argument_defines_the_editable_reference"
+   },
+   {
+    "answer": "Q2",
+    "basis": "Answered",
+    "behaviour": "Adding an editable with --ref mylib/0.1 registers mylib/0.1 with no user or channel.",
+    "outcomes": {
+     "attempt-1": "Failed",
+     "attempt-4": "Failed",
+     "attempt-7": "Failed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "test/integration/editable/test_editable_add_ref_arg.py::test_ref_argument_without_user_and_channel"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "The --ref shortcut yields the same editable entry as giving --name, --version, --user and --channel.",
+    "outcomes": {
+     "attempt-1": "Failed",
+     "attempt-4": "Failed",
+     "attempt-7": "Failed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "test/integration/editable/test_editable_add_ref_arg.py::test_ref_argument_is_equivalent_to_the_separate_flags"
+   },
+   {
+    "answer": "Q3",
+    "basis": "Answered",
+    "behaviour": "The path stays the positional argument while the reference is given with the --ref option.",
+    "outcomes": {
+     "attempt-1": "Failed",
+     "attempt-4": "Failed",
+     "attempt-7": "Failed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "test/integration/editable/test_editable_add_ref_arg.py::test_path_is_positional_and_reference_given_with_ref_option"
+   },
+   {
+    "answer": "Q3",
+    "basis": "Answered",
+    "behaviour": "Giving the reference as a positional argument before the path is rejected and adds no editable.",
+    "outcomes": {
+     "attempt-1": "Failed",
+     "attempt-4": "Failed",
+     "attempt-7": "Failed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "test/integration/editable/test_editable_add_ref_arg.py::test_positional_reference_before_path_is_not_accepted"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "gold",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "attempt-4",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "attempt-7",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Failed"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "004988d8d4676ce7e1453564880fffaf3fd7d4c4c953955b19d92271fb65f80a",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 3,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Failed"
+     }
+    ],
+    "total": 3
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 3,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "NoStatedTest"
+     }
+    ],
+    "total": 3
+   },
+   "by_ending": {
+    "Sealable": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "Ran": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 9,
+    "total": 12,
+    "unnoticed": 3
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 6,
+    "tests": 6
+   },
+   "spend": {
+    "calls": 9,
+    "usd": 0.0
+   }
+  }
+ }
+}

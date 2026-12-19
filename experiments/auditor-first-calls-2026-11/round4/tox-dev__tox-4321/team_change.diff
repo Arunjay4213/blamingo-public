@@ -1,0 +1,43 @@
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4321/base/docs/changelog/4234.bugfix.rst /var/tmp/auditor-pilot/tox-dev__tox-4321/gold/docs/changelog/4234.bugfix.rst
+--- /var/tmp/auditor-pilot/tox-dev__tox-4321/base/docs/changelog/4234.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4321/gold/docs/changelog/4234.bugfix.rst	2026-11-23 19:21:12.920974249 +0000
+@@ -0,0 +1,3 @@
++Read static package dependencies and the ``editable-legacy`` install path from the packaging environment's
++:ref:`package_root` instead of the core one, so a ``package_root`` set in ``[testenv:.pkg]`` no longer pairs the built
++package with the dependencies declared next to ``tox.ini``.
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4321/base/docs/reference/config.rst /var/tmp/auditor-pilot/tox-dev__tox-4321/gold/docs/reference/config.rst
+--- /var/tmp/auditor-pilot/tox-dev__tox-4321/base/docs/reference/config.rst	2026-11-23 19:21:12.482963543 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4321/gold/docs/reference/config.rst	2026-11-23 19:21:12.921831617 +0000
+@@ -688,8 +688,9 @@
+     :default: {tox_root}
+     :version_added: 1.0
+ 
+-     Indicates where the packaging root file exists (historically setup.py file or pyproject.toml now).
+-     tox also resolves :ref:`pylock` files and :ref:`dependency_groups` from this directory.
++     Directory containing build metadata, such as ``pyproject.toml`` or ``setup.py``. A packaging environment can set
++     its own value for the build source, static package dependencies, and ``editable-legacy`` installs. :ref:`pylock`
++     files and :ref:`dependency_groups` use the core ``package_root``.
+ 
+ .. conf::
+     :keys: labels
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4321/base/src/tox/tox_env/python/virtual_env/package/pyproject.py /var/tmp/auditor-pilot/tox-dev__tox-4321/gold/src/tox/tox_env/python/virtual_env/package/pyproject.py
+--- /var/tmp/auditor-pilot/tox-dev__tox-4321/base/src/tox/tox_env/python/virtual_env/package/pyproject.py	2026-11-23 19:21:12.490641483 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4321/gold/src/tox/tox_env/python/virtual_env/package/pyproject.py	2026-11-23 19:21:12.921831617 +0000
+@@ -278,7 +278,7 @@
+             config_settings = self.conf.get_optional("config_settings_get_requires_for_build_sdist", dict[str, Any])
+             sdist_requires = self._frontend.get_requires_for_build_sdist(config_settings=config_settings).requires
+             deps = [*self.requires(), *sdist_requires, *deps]
+-            package: Package = EditableLegacyPackage(self.core["tox_root"], deps)  # the folder itself is the package
++            package: Package = EditableLegacyPackage(self.root, deps)
+         elif of_type == "sdist":
+             self.setup()
+             with self._pkg_lock:
+@@ -393,7 +393,7 @@
+         return deps
+ 
+     def _load_deps_from_static(self, for_env: EnvConfigSet) -> list[Requirement] | None:
+-        return resolve_extras_static(self.core.get("package_root", Path), for_env.get("extras", set[str]))
++        return resolve_extras_static(self.root, for_env.get("extras", set[str]))
+ 
+     def _load_deps_from_built_metadata(self, for_env: EnvConfigSet) -> list[Requirement]:
+         # dependencies might depend on the python environment we're running in => if we build a wheel use that env

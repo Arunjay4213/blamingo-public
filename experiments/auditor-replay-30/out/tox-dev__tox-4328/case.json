@@ -1,0 +1,432 @@
+{
+  "task_id": "tox-dev__tox-4328",
+  "repo": "tox-dev/tox",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "Expected: Wheel metadata loading must bound the input or report a handled size error.",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "TicketOffersAChoice",
+        "topic": "The ticket offers a choice: Expected: Wheel metadata loading must bound the input or report a handled size error.",
+        "choices": [
+          "bound the metadata input size",
+          "report a handled size error"
+        ],
+        "asked": "Settled",
+        "said": "AChoice",
+        "choice": "report a handled size error",
+        "quote": "Affected wheels fail with an error naming the entry and limit.",
+        "quote_from": [
+          "PullRequest"
+        ],
+        "name": "Q1"
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Error message text",
+        "choices": [
+          "Use the existing wording: \"could not read the metadata of <wheel path>: <member> is larger than 1048576 bytes\".",
+          "Use the existing wheel error format: \"could not read the metadata of <wheel path>: <filename> exceeds the <limit> byte limit\".",
+          "Use the existing prefix: \"could not read the metadata of <wheel path>: <dist-info>/METADATA is larger than the 10 MiB limit\"."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "How size is measured",
+        "choices": [
+          "Count the actual decompressed bytes, reading at most limit+1 bytes, so a zip header that understates the size is still caught; also reject early if the declared size is already over the limit.",
+          "Count the bytes actually decompressed, stopping as soon as the cap is exceeded. Do not rely only on the size declared in the zip header, which an attacker controls."
+        ],
+        "asked": "Settled",
+        "said": "SomethingElse",
+        "choice": "Size is taken from the uncompressed size each entry declares in the zip, checked against an 8 MiB limit before reading, not by counting decompressed bytes.",
+        "quote": "tox now rejects `.dist-info` entries that declare more than 8 MiB uncompressed before reading them.",
+        "quote_from": [
+          "PullRequest"
+        ],
+        "name": "Q2"
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Size limit for wheel metadata files",
+        "choices": [
+          "Cap each .dist-info file read from a wheel at 1 MiB of decompressed data (far above any real METADATA).",
+          "Cap at 10 MiB of uncompressed text, far above any real METADATA and well below the 16 MiB reproducer."
+        ],
+        "asked": "OverTheLimit",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Configurability of the limit",
+        "choices": [
+          "Fixed internal constant; no new tox.ini option, CLI flag or environment variable."
+        ]
+      },
+      {
+        "topic": "Metadata exactly at the limit",
+        "choices": [
+          "Accept metadata whose size equals the limit; only strictly larger content is rejected."
+        ]
+      },
+      {
+        "topic": "Outcome when the limit is exceeded",
+        "choices": [
+          "Treat it like other unreadable-wheel cases: the packaging env fails with a handled tox error (no traceback) and the run env reports failure with a non-zero exit code."
+        ]
+      },
+      {
+        "topic": "Repeated metadata reads",
+        "choices": [
+          "Read and decompress METADATA at most once per wheel and reuse the parsed result for name, requirements and extras."
+        ]
+      },
+      {
+        "topic": "Scope beyond --installpkg wheels",
+        "choices": [
+          "Leave sdist and PEP 517 built-metadata paths unchanged; only the wheel metadata reader gains the bound."
+        ]
+      },
+      {
+        "topic": "Wheels with metadata at or under the limit",
+        "choices": [
+          "Behave exactly as today, with the same dependencies, extras handling and messages."
+        ]
+      },
+      {
+        "topic": "Which wheel files are bounded",
+        "choices": [
+          "Apply the same cap to every .dist-info file tox reads from the wheel (METADATA and any other file requested through read_text), not only METADATA."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "Q1",
+        "basis": "Answered",
+        "text": "The ticket offers a choice: Expected: Wheel metadata loading must bound the input or report a handled size error. The people of the change settled it: report a handled size error In their words: \"Affected wheels fail with an error naming the entry and limit.\""
+      },
+      {
+        "name": "Q2",
+        "basis": "Answered",
+        "text": "How size is measured The people of the change settled it as none of the choices on offer. In their words: \"tox now rejects `.dist-info` entries that declare more than 8 MiB uncompressed before reading them.\""
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/tox_env/python/virtual_env/package/test_wheel_metadata_size_limit.py": "from __future__ import annotations\n\nfrom typing import TYPE_CHECKING\nfrom zipfile import ZIP_DEFLATED, ZipFile\n\nimport pytest\n\nfrom tox.tox_env.errors import Fail\nfrom tox.tox_env.python.virtual_env.package.cmd_builder import WheelDistribution\n\nif TYPE_CHECKING:\n    from pathlib import Path\n\nMIB = 1024 * 1024\nLIMIT = 8 * MIB\nDIST_INFO = \"demo-1.0.dist-info\"\nBASE_METADATA = b\"Metadata-Version: 2.1\\nName: demo\\nVersion: 1.0\\n\\n\"\nBASE_WHEEL = b\"Wheel-Version: 1.0\\nRoot-Is-Purelib: true\\nTag: py3-none-any\\n\"\nLIMIT_SPELLINGS = (\"8 MiB\", \"8MiB\", \"8388608\", \"8,388,608\", \"8_388_608\")\n\n\ndef _padded(base: bytes, total: int) -> bytes:\n    return base + b\"\\n\" * (total - len(base))\n\n\ndef _make_wheel(path: Path, overrides: dict[str, bytes] | None = None) -> Path:\n    members = {\n        \"demo/data.bin\": b\"\",\n        f\"{DIST_INFO}/METADATA\": BASE_METADATA,\n        f\"{DIST_INFO}/WHEEL\": BASE_WHEEL,\n        f\"{DIST_INFO}/RECORD\": b\"\",\n    }\n    members.update(overrides or {})\n    wheel = path / \"demo-1.0-py3-none-any.whl\"\n    with ZipFile(wheel, \"w\", ZIP_DEFLATED) as zip_file:\n        for name, content in members.items():\n            zip_file.writestr(name, content)\n    return wheel\n\n\ndef test_normal_wheel_metadata_is_read(tmp_path: Path) -> None:\n    \"\"\"A wheel with a small METADATA entry has its metadata text read in full.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    wheel = _make_wheel(tmp_path)\n    assert WheelDistribution(wheel).read_text(\"METADATA\") == BASE_METADATA.decode(\"utf-8\")\n\n\ndef test_oversized_metadata_fails_with_error_naming_entry_and_limit(tmp_path: Path) -> None:\n    \"\"\"Reading a METADATA entry far above the limit fails with an error that names the entry and the limit.\n\n    Checks the answer on: Q1\n    \"\"\"\n    wheel = _make_wheel(tmp_path, {f\"{DIST_INFO}/METADATA\": _padded(BASE_METADATA, 16 * MIB)})\n    with pytest.raises(Fail) as exc_info:\n        WheelDistribution(wheel).read_text(\"METADATA\")\n    message = str(exc_info.value)\n    assert \"METADATA\" in message\n    assert any(spelling in message for spelling in LIMIT_SPELLINGS), message\n\n\ndef test_metadata_one_byte_over_limit_is_rejected(tmp_path: Path) -> None:\n    \"\"\"A METADATA entry that declares one byte more than 8 MiB uncompressed is rejected with a size error.\n\n    Checks the answer on: Q2\n    \"\"\"\n    wheel = _make_wheel(tmp_path, {f\"{DIST_INFO}/METADATA\": _padded(BASE_METADATA, LIMIT + 1)})\n    with pytest.raises(Fail) as exc_info:\n        WheelDistribution(wheel).read_text(\"METADATA\")\n    message = str(exc_info.value)\n    assert \"METADATA\" in message\n    assert any(spelling in message for spelling in LIMIT_SPELLINGS), message\n\n\ndef test_metadata_exactly_at_limit_is_read(tmp_path: Path) -> None:\n    \"\"\"A METADATA entry of exactly 8 MiB uncompressed is still read in full.\n\n    Checks the answer on: Q2\n    Guards existing behaviour.\n    \"\"\"\n    wheel = _make_wheel(tmp_path, {f\"{DIST_INFO}/METADATA\": _padded(BASE_METADATA, LIMIT)})\n    text = WheelDistribution(wheel).read_text(\"METADATA\")\n    assert text is not None\n    assert len(text) == LIMIT\n    assert text.startswith(\"Metadata-Version: 2.1\\nName: demo\\nVersion: 1.0\\n\")\n\n\ndef test_other_oversized_dist_info_entry_is_rejected(tmp_path: Path) -> None:\n    \"\"\"An oversized dist-info entry other than METADATA, such as WHEEL, is rejected with an error naming it.\n\n    Checks the answer on: Q2\n    \"\"\"\n    wheel = _make_wheel(tmp_path, {f\"{DIST_INFO}/WHEEL\": _padded(BASE_WHEEL, 9 * MIB)})\n    with pytest.raises(Fail) as exc_info:\n        WheelDistribution(wheel).read_text(\"WHEEL\")\n    message = str(exc_info.value)\n    assert \"WHEEL\" in message\n    assert any(spelling in message for spelling in LIMIT_SPELLINGS), message\n\n\ndef test_oversized_entry_outside_dist_info_does_not_block_metadata(tmp_path: Path) -> None:\n    \"\"\"A large file outside the dist-info folder does not stop the small METADATA entry from being read.\n\n    Checks the answer on: Q2\n    Guards existing behaviour.\n    \"\"\"\n    wheel = _make_wheel(tmp_path, {\"demo/data.bin\": b\"\\n\" * (9 * MIB)})\n    assert WheelDistribution(wheel).read_text(\"METADATA\") == BASE_METADATA.decode(\"utf-8\")\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/tox_env/python/virtual_env/package/test_wheel_metadata_size_limit.py::test_normal_wheel_metadata_is_read",
+      "behaviour": "A wheel with a small METADATA entry has its metadata text read in full.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/virtual_env/package/test_wheel_metadata_size_limit.py::test_oversized_metadata_fails_with_error_naming_entry_and_limit",
+      "behaviour": "Reading a METADATA entry far above the limit fails with an error that names the entry and the limit.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/virtual_env/package/test_wheel_metadata_size_limit.py::test_metadata_one_byte_over_limit_is_rejected",
+      "behaviour": "A METADATA entry that declares one byte more than 8 MiB uncompressed is rejected with a size error.",
+      "answer": "Q2",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/virtual_env/package/test_wheel_metadata_size_limit.py::test_metadata_exactly_at_limit_is_read",
+      "behaviour": "A METADATA entry of exactly 8 MiB uncompressed is still read in full.",
+      "answer": "Q2",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/virtual_env/package/test_wheel_metadata_size_limit.py::test_other_oversized_dist_info_entry_is_rejected",
+      "behaviour": "An oversized dist-info entry other than METADATA, such as WHEEL, is rejected with an error naming it.",
+      "answer": "Q2",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/virtual_env/package/test_wheel_metadata_size_limit.py::test_oversized_entry_outside_dist_info_does_not_block_metadata",
+      "behaviour": "A large file outside the dist-info folder does not stop the small METADATA entry from being read.",
+      "answer": "Q2",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "Has"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Passed",
+      "engine_grade": "Failed",
+      "shape": "Lacks",
+      "shape_missing": [
+        {
+          "name": "tox.tox_env.python.virtual_env.package.cmd_builder.WheelDistribution.metadata",
+          "difference": "Missing",
+          "detail": "tox.tox_env.python.virtual_env.package.cmd_builder.WheelDistribution.metadata is not in the change's code: the module tox.tox_env.python.virtual_env.package.cmd_builder has no WheelDistribution.metadata."
+        }
+      ],
+      "shape_failures": "NoSealedFailure"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 8,
+    "unnoticed": 2,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/cmd_builder.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.tox_env.python.virtual_env.package.cmd_builder",
+        "first_line": 6,
+        "last_line": 6,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/cmd_builder.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.tox_env.python.virtual_env.package.cmd_builder",
+        "first_line": 31,
+        "last_line": 31,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/cmd_builder.py",
+        "scope_kind": "Function",
+        "scope": "WheelDistribution.metadata",
+        "first_line": 193,
+        "last_line": 193,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/cmd_builder.py",
+        "scope_kind": "Function",
+        "scope": "WheelDistribution.read_text",
+        "first_line": 197,
+        "last_line": 197,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/cmd_builder.py",
+        "scope_kind": "Function",
+        "scope": "WheelDistribution.read_text",
+        "first_line": 200,
+        "last_line": 200,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/cmd_builder.py",
+        "scope_kind": "Function",
+        "scope": "WheelDistribution.read_text",
+        "first_line": 203,
+        "last_line": 203,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/cmd_builder.py",
+        "scope_kind": "Function",
+        "scope": "WheelDistribution.read_text",
+        "first_line": 204,
+        "last_line": 204,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/cmd_builder.py",
+        "scope_kind": "Function",
+        "scope": "WheelDistribution.read_text",
+        "first_line": 205,
+        "last_line": 207,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/cmd_builder.py",
+        "scope_kind": "Function",
+        "scope": "WheelDistribution.read_text",
+        "first_line": 208,
+        "last_line": 208,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/cmd_builder.py",
+        "scope_kind": "Function",
+        "scope": "WheelDistribution.read_text",
+        "first_line": 210,
+        "last_line": 210,
+        "kind": "Removed",
+        "state": "Noticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": [
+      "docs/changelog/4240.bugfix.rst",
+      "docs/reference/config.rst"
+    ]
+  },
+  "spend": {
+    "calls": 8,
+    "usd": 0.7900799999999999,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 8,
+        "usd": 0.7900799999999999
+      }
+    }
+  },
+  "shape": {
+    "proposed": [
+      {
+        "name": "tox.tox_env.python.virtual_env.package.cmd_builder.WheelDistribution.metadata",
+        "kind": "method",
+        "signature": "(self) -> PackageMetadata",
+        "change": "New"
+      }
+    ],
+    "state": "Offered",
+    "faults": [],
+    "agreed": "Agreed"
+  }
+}

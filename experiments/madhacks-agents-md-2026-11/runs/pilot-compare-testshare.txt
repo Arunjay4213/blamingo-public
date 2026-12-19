@@ -1,0 +1,53 @@
+compare ke-none, ke-whole-suite on 10 tasks
+outcome judged: TestShare. Per Graded attempt: of the hidden tests the human change fixes, which fail at the base commit and pass with the human change, the share it passed; a test that passed without the change is in neither count. 0 when it passed none, as when the tests did not collect, pytest wrote no report, or the diff did not apply. The pass counts below are those of Tests; the TestShare figures follow them. A Graded attempt graded before per-test results were recorded shows as NoShareResult and is in no count.
+cells (one task, one attempt number): 20; matched (Graded in every arm): 20. Only the matched counts compare the arms on equal ground.
+
+arm ke-none (variant none, model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, remote flags Off, shell ContainerShell, test command in prompt NotNamed, environment Prepared, statement PullRequestWithInterface)
+  attempts passed, matched:   0/20 (0%)   all graded: 0/20 (0%)
+  tasks, matched:             passed at least once 0/10, passed every attempt 0, attempts disagree 0
+  passed per round, matched:  0/10 0/10; spread between rounds 0
+  matched, by authorship of the task: AgentWritten 0/8 attempts passed on 4 tasks; NotStated 0/12 attempts passed on 6 tasks
+  mean per attempt, matched:  cost $0.5598, turns 12.9, test calls -, test seconds -, ended at the turn limit 0, killed at the time limit and graded 0, test calls killed at the time limit 0, tool calls denied, refused or restricted 0.000 per attempt (0 attempts with one), shell calls 10.50 (of them not exit 0: 0.35), shell seconds 55.3, shell calls killed at the time limit 0
+  mean per attempt, every attempt (20, Errored and replaced ones included): cost $0.5598, turns 12.9, test calls -, test seconds -, ended at the turn limit 0, killed at the time limit and graded 0, test calls killed at the time limit 0, tool calls denied, refused or restricted 0.000 per attempt (0 attempts with one), shell calls 10.50 (of them not exit 0: 0.35), shell seconds 55.3, shell calls killed at the time limit 0
+  Errored, every attempt:     none
+  merge gate, every Graded attempt: NotRecorded 20
+  counted attempts that are a rerun of an Errored one: matched 0, all graded 0
+
+arm ke-whole-suite (variant madhacks-whole-suite-rule, model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, remote flags Off, shell ContainerShell, test command in prompt NotNamed, environment Prepared, statement PullRequestWithInterface)
+  attempts passed, matched:   0/20 (0%)   all graded: 0/20 (0%)
+  tasks, matched:             passed at least once 0/10, passed every attempt 0, attempts disagree 0
+  passed per round, matched:  0/10 0/10; spread between rounds 0
+  matched, by authorship of the task: AgentWritten 0/8 attempts passed on 4 tasks; NotStated 0/12 attempts passed on 6 tasks
+  mean per attempt, matched:  cost $0.5689, turns 13.0, test calls -, test seconds -, ended at the turn limit 0, killed at the time limit and graded 0, test calls killed at the time limit 0, tool calls denied, refused or restricted 0.000 per attempt (0 attempts with one), shell calls 10.80 (of them not exit 0: 0.30), shell seconds 63.4, shell calls killed at the time limit 0
+  mean per attempt, every attempt (20, Errored and replaced ones included): cost $0.5689, turns 13.0, test calls -, test seconds -, ended at the turn limit 0, killed at the time limit and graded 0, test calls killed at the time limit 0, tool calls denied, refused or restricted 0.000 per attempt (0 attempts with one), shell calls 10.80 (of them not exit 0: 0.30), shell seconds 63.4, shell calls killed at the time limit 0
+  Errored, every attempt:     none
+  merge gate, every Graded attempt: NotRecorded 20
+  counted attempts that are a rerun of an Errored one: matched 0, all graded 0
+
+against ke-none, per task on matched cells:
+  ke-whole-suite: attempts passed +0, permutation test p = 1.0000; more passes in 0 tasks, fewer in 0, same in 10, sign test p = 1.00; mean cost higher in 7 tasks, lower in 3
+  The permutation test is exact and two-sided: it shuffles the arm labels of the attempts inside each task and asks how often the gap in attempts passed is at least this large. It uses every attempt.
+  The sign test is exact, paired and two-sided, over the tasks whose pass counts differ. It counts a task once whatever happened inside it, so it is the weaker of the two.
+
+TestShare, matched cells: of the hidden tests the human change fixes (they fail without it and pass with it), the share an attempt passes
+  ke-none: mean 0.3168 over 20 attempts; per round 0.2914 0.3422
+  ke-whole-suite: mean 0.3107 over 20 attempts; per round 0.2769 0.3446
+  ke-whole-suite against ke-none: difference of means -0.0060, permutation test p = 0.7836 (exact over 46656 label assignments)
+  The permutation test is two-sided and stratified by task: it shuffles the arm labels of the attempts inside each task and asks how often the difference of the mean TestShare is at least this large.
+  per task, fixed tests, then the mean TestShare of the matched attempts: ke-none, ke-whole-suite
+    Arunjay4213__MadHacks-16:   57  0.0000  0.0000
+    Arunjay4213__MadHacks-26:   43  0.1860  0.1163
+    Arunjay4213__MadHacks-47:  140  0.2750  0.2821
+    Arunjay4213__MadHacks-70:   49  0.5306  0.5714
+    Arunjay4213__MadHacks-72:    7  0.7143  0.7143
+    Arunjay4213__MadHacks-80:   23  0.4783  0.4783
+    Arunjay4213__MadHacks-87:   14  0.0714  0.0714
+    Arunjay4213__MadHacks-88:   91  0.2582  0.2198
+    Arunjay4213__MadHacks-89:    1  0.0000  0.0000
+    Arunjay4213__MadHacks-90:   13  0.6538  0.6538
+
+matched attempts passed: the arms differ by at most 0; the rounds of one arm differ by at most 0
+The gap between arms is not larger than the spread between rounds of one arm, so this run does not tell the arms apart.
+tasks with the same result in every graded attempt of every arm: 0 always passed, 10 always failed; 0 vary
+outcome pattern differs between arms in 0 tasks (one letter per attempt number: P Pass, F Fail, - not Graded):
+Caution: 10 tasks, 2 graded attempt(s) for the task with fewest. With fewer than 20 tasks or fewer than 3 attempts per task, a difference of a few tasks can be noise. Read the raw counts, not the percentages.

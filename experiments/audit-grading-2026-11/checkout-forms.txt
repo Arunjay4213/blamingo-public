@@ -1,0 +1,44 @@
+load at forms start: 4.21 4.53 6.38
+workspace: /var/tmp/a234-ws2-tox
+sealed
+image blamingo-env/tox-dev__tox:ef96574aa023df29: Ready in 9.2s, 383 MB; 6 Blamingo images; docker disk use: Images 13.76GB, Containers 16.38kB, Local Volumes 0B, Build Cache 383.2MB
+image blamingo-lint/tox-dev__tox:210637c13749e581: Ready in 2.4s, 416 MB; 7 Blamingo images; docker disk use: Images 13.79GB, Containers 16.38kB, Local Volumes 0B, Build Cache 416.4MB
+shell: /var/tmp/a234-ws2-tox.tools/bash
+$ tox --version
+  4.99.0 from /var/tmp/a234-ws2-tox/src/tox/__init__.py
+$ /opt/venv/bin/tox --version
+  4.99.0 from /var/tmp/a234-ws2-tox/src/tox/__init__.py
+$ python -m tox --version
+  4.99.0 from /var/tmp/a234-ws2-tox/src/tox/__init__.py
+$ uv run pytest --version
+  warning: Using incompatible environment (`/opt/venv`) due to `--no-sync` (The project environment's Python version does not satisfy the request: `Python >=3.15`)
+  pytest 9.2.0
+$ tox -e py -- tests/test_version.py -q 2>&1 | tail -n 2
+    py: SKIP (0.43 seconds)
+    evaluation failed :( (0.51 seconds)
+workspace: /var/tmp/a234-ws2-zarr
+sealed
+image blamingo-env/zarr-developers__zarr-python:b6ecf6570c67146f: Ready in 30.0s, 1038 MB; 8 Blamingo images; docker disk use: Images 14.57GB, Containers 16.38kB, Local Volumes 0B, Build Cache 1.19GB
+image blamingo-lint/zarr-developers__zarr-python:760a640c0a495798: Ready in 34.4s, 1814 MB; 9 Blamingo images; docker disk use: Images 15.34GB, Containers 16.38kB, Local Volumes 0B, Build Cache 1.966GB
+shell: /var/tmp/a234-ws2-zarr.tools/bash
+$ zarr --help | head -n 3
+                                                                                  
+   Usage: zarr [OPTIONS] COMMAND [ARGS]...                                        
+                                                                                  
+$ uv run python -c 'import typer' 2>&1 | tail -n 1
+  ModuleNotFoundError: No module named 'typer'
+$ uv run pytest -q -p no:cacheprovider tests/test_cli 2>&1 | tail -n 1
+  37 passed in 1.09s
+$ /opt/lint/bin/python -m pytest -q -p no:cacheprovider tests/test_cli 2>&1 | tail -n 1
+  2 skipped in 0.14s
+$ uv run --frozen mypy 2>&1 | tail -n 1
+  Success: no issues found in 212 source files
+load after forms: 2.85 3.91 5.94
+Untagged: blamingo-env/tox-dev__tox:ef96574aa023df29
+Deleted: sha256:f1070104f145c460419b5d468482733933a06b24fc33251a7bf4723d47d04eab
+Untagged: blamingo-env/zarr-developers__zarr-python:b6ecf6570c67146f
+Deleted: sha256:8335ef97fd394708fbc19eeed62150713f5a539380b0d95d4954ea93782fc0ca
+Untagged: blamingo-lint/tox-dev__tox:210637c13749e581
+Deleted: sha256:72fcb7abf9106ae858e73e71d8eb31f84c86b8e28bde9054aca3975bd0278401
+Untagged: blamingo-lint/zarr-developers__zarr-python:760a640c0a495798
+Deleted: sha256:13aae1bf1276c966f150ff2310dd873bb974b89243162df3890cbf68a71bebe0

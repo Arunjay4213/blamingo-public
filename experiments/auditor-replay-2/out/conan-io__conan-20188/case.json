@@ -1,0 +1,288 @@
+{
+  "task_id": "conan-io__conan-20188",
+  "repo": "conan-io/conan",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Refused",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "outline": "Whole",
+    "files_left_out": [],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "NotTried",
+        "detail": "No question was asked."
+      },
+      {
+        "step": "RequirementChanges",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "Wheras it makes sense the git config does not have recipe/revision to put into conan_version.json, I'd expect the conan_version.json to at least be cleared to not confuse the user and build system.",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [],
+    "assumptions": [
+      {
+        "topic": "Build or install with a lockfile that locks config_requires after a plain config install",
+        "choices": [
+          "Fail with the existing error that the lockfile's config_requires packages are not installed. Lockfiles without config_requires are unaffected."
+        ]
+      },
+      {
+        "topic": "Clearing when the install fails",
+        "choices": [
+          "Clear only after the install completes successfully. If cloning, downloading or copying raises an error, leave config_version.json unchanged."
+        ]
+      },
+      {
+        "topic": "Config packages installed via 'conan config install-pkg'",
+        "choices": [
+          "Unchanged: their internal directory install must not clear the record, and the file is written with the package refs as today."
+        ]
+      },
+      {
+        "topic": "How the record is cleared",
+        "choices": [
+          "Delete config_version.json from the Conan home rather than writing an empty list. Later reads then treat it as having no installed config packages."
+        ]
+      },
+      {
+        "topic": "No existing config_version.json",
+        "choices": [
+          "Do nothing and print no message."
+        ]
+      },
+      {
+        "topic": "Partial installs using --source-folder or --target-folder",
+        "choices": [
+          "Still clear the record. Even a partial install may change configuration the packages provided."
+        ]
+      },
+      {
+        "topic": "Source config containing its own config_version.json",
+        "choices": [
+          "Do not let a config_version.json from a git, dir or zip source populate the record. After the install the file is removed regardless."
+        ]
+      },
+      {
+        "topic": "Subsequent 'conan config install-pkg' after a plain install",
+        "choices": [
+          "Treat it as a fresh install with no previous packages. There is no order-conflict error and no --force is needed."
+        ]
+      },
+      {
+        "topic": "User notification when the record is cleared",
+        "choices": [
+          "Print a warning naming the previously recorded config packages. It says they are no longer tracked because the configuration was overwritten by 'conan config install'."
+        ]
+      },
+      {
+        "topic": "Which 'conan config install' types reset the config version record",
+        "choices": [
+          "All plain types (git, dir, file, url), not only git. Any of them can overwrite files installed from config packages."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "Q1",
+        "basis": "Answered",
+        "text": "Wheras it makes sense the git config does not have recipe/revision to put into conan_version.json, I'd expect the conan_version.json to at least be cleared to not confuse the user and build system. The people of the change settled this otherwise. In their words: \"Changelog: Feature: Warn when `conan config install` is used after `conan config install-pkg`.\""
+      }
+    ],
+    "requirement_changes": [
+      {
+        "sentence": "Wheras it makes sense the git config does not have recipe/revision to put into conan_version.json, I'd expect the conan_version.json to at least be cleared to not confuse the user and build system.",
+        "fate": "Changed",
+        "quote": "Changelog: Feature: Warn when `conan config install` is used after `conan config install-pkg`.",
+        "quote_from": [
+          "PullRequest"
+        ]
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "RefusedAtTheSeal",
+        "told": "",
+        "faults": [
+          {
+            "kind": "AssertsAnUnsaidLiteral",
+            "subject": "test/integration/test_config_install_after_install_pkg_warning.py::test_config_install_folder_after_install_pkg_warns",
+            "detail": "WARN"
+          },
+          {
+            "kind": "AssertsAnUnsaidLiteral",
+            "subject": "test/integration/test_config_install_after_install_pkg_warning.py::test_config_install_git_after_install_pkg_warns",
+            "detail": "WARN"
+          }
+        ]
+      },
+      {
+        "attempt": "Rewrite",
+        "state": "RefusedAtTheSeal",
+        "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- literals: AssertsAnUnsaidLiteral on test/integration/test_config_install_after_install_pkg_warning.py::test_config_install_folder_after_install_pkg_warns: WARN\n- literals: AssertsAnUnsaidLiteral on test/integration/test_config_install_after_install_pkg_warning.py::test_config_install_git_after_install_pkg_warns: WARN\nThe end of pytest's output for that set on the code as it is today:\n.F.F                                                                     [100%]\n=================================== FAILURES ===================================\n______________ test_config_install_folder_after_install_pkg_warns ______________\n\ntmp_path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_config_install_folder_aft1')\ncapsys = <_pytest.capture.CaptureFixture object at 0xec2a748daa50>\n\n    def test_config_install_folder_after_install_pkg_warns(tmp_path, capsys):\n        \"\"\"Running conan config install after conan config install-pkg prints a warning about install-pkg.\n    \n        Checks the answer on: Q1\n        \"\"\"\n        api, cli, home = _home_after_install_pkg(tmp_path)\n        folder = _plain_config_folder(tmp_path)\n        capsys.readouterr()\n        cli.run([\"config\", \"install\", folder, \"-t\", \"dir\"])\n        captured = capsys.readouterr()\n        output = captured.out + captured.err\n>       assert \"WARN\" in output\nE       AssertionError: assert 'WARN' in 'Copying file myprofile_b to /tmp/pytest-of-unknown/pytest-0/test_config_install_folder_aft1/home/profiles\\n'\n\ntest/integration/test_config_install_after_install_pkg_warning.py:97: AssertionError\n_______________ test_config_install_git_after_install_pkg_warns ________________\n\ntmp_path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_config_install_git_after_1')\ncapsys = <_pytest.capture.CaptureFixture object at 0xec2a74537b60>\n\n    @pytest.mark.skipif(shutil.which(\"git\") is None, reason=\"git is not available\")\n    def test_config_install_git_after_install_pkg_warns(tmp_path, capsys):\n        \"\"\"Running conan config install with type git after conan config install-pkg prints a warning about install-pkg.\n    \n        Checks the answer on: Q1\n        \"\"\"\n        api, cli, home = _home_after_install_pkg(tmp_path)\n        repo = _git_config_repo(tmp_path)\n        capsys.readouterr()\n        cli.run([\"config\", \"install\", repo, \"-t\", \"git\"])\n        captured = capsys.readouterr()\n        output = captured.out + captured.err\n>       assert \"WARN\" in output\nE       AssertionError: assert 'WARN' in 'Trying to clone repo: /tmp/pytest-of-unknown/pytest-0/test_config_install_git_after_1/gitconfb\\nRepo cloned!\\nCopying file myprofile_b to /tmp/pytest-of-unknown/pytest-0/test_config_install_git_after_1/home/profiles\\n'\n\ntest/integration/test_config_install_after_install_pkg_warning.py:128: AssertionError\n=========================== short test summary info ============================\nFAILED test/integration/test_config_install_after_install_pkg_warning.py::test_config_install_folder_after_install_pkg_warns\nFAILED test/integration/test_config_install_after_install_pkg_warning.py::test_config_install_git_after_install_pkg_warns\n2 failed, 2 passed in 1.62s\n\n",
+        "faults": [
+          {
+            "kind": "GuardDoesNotPass",
+            "subject": "test/integration/test_config_install_after_install_pkg_warning.py::test_config_install_folder_after_install_pkg_installs_files_and_keeps_config_version",
+            "detail": "Failed"
+          },
+          {
+            "kind": "GuardDoesNotPass",
+            "subject": "test/integration/test_config_install_after_install_pkg_warning.py::test_install_pkg_lists_config_package_in_config_version",
+            "detail": "Failed"
+          }
+        ]
+      }
+    ],
+    "files": {
+      "test/integration/test_config_install_after_install_pkg_warning.py": "import json\nimport os\nimport shutil\nimport subprocess\nimport textwrap\n\nimport pytest\n\nfrom conan.api.conan_api import ConanAPI\nfrom conan.cli.cli import Cli\n\n\ndef _write(path, content):\n    os.makedirs(os.path.dirname(path), exist_ok=True)\n    with open(path, \"w\") as f:\n        f.write(content)\n\n\ndef _home_after_install_pkg(tmp_path):\n    home = os.path.join(str(tmp_path), \"home\")\n    _write(os.path.join(home, \"profiles\", \"default\"), \"[settings]\\n\")\n    api = ConanAPI(cache_folder=home)\n    cli = Cli(api)\n    cli.run([\"remote\", \"remove\", \"conancenter\"])\n\n    recipe_folder = os.path.join(str(tmp_path), \"confpkg\")\n    conanfile = textwrap.dedent(\"\"\"\n        from conan import ConanFile\n        from conan.tools.files import copy\n\n        class Conf(ConanFile):\n            name = \"myconf\"\n            version = \"0.1\"\n            package_type = \"configuration\"\n            exports_sources = \"profiles/*\"\n\n            def package(self):\n                copy(self, \"*\", src=self.build_folder, dst=self.package_folder)\n        \"\"\")\n    _write(os.path.join(recipe_folder, \"conanfile.py\"), conanfile)\n    _write(os.path.join(recipe_folder, \"profiles\", \"myprofile_a\"), \"[settings]\\n\")\n    cli.run([\"create\", recipe_folder, \"--lockfile=\"])\n    cli.run([\"config\", \"install-pkg\", \"myconf/0.1\", \"--lockfile=\"])\n    return api, cli, home\n\n\ndef _plain_config_folder(tmp_path):\n    folder = os.path.join(str(tmp_path), \"confb\")\n    _write(os.path.join(folder, \"profiles\", \"myprofile_b\"), \"[settings]\\n\")\n    return folder\n\n\ndef _git_config_repo(tmp_path):\n    repo = os.path.join(str(tmp_path), \"gitconfb\")\n    _write(os.path.join(repo, \"profiles\", \"myprofile_b\"), \"[settings]\\n\")\n    subprocess.run([\"git\", \"init\", \"-q\", \".\"], cwd=repo, check=True)\n    subprocess.run([\"git\", \"add\", \".\"], cwd=repo, check=True)\n    subprocess.run([\"git\", \"-c\", \"user.name=tester\", \"-c\", \"user.email=tester@example.com\",\n                    \"commit\", \"-q\", \"-m\", \"config b\"], cwd=repo, check=True)\n    return repo\n\n\ndef _config_versions(home):\n    with open(os.path.join(home, \"config_version.json\")) as f:\n        return json.load(f)[\"config_version\"]\n\n\ndef test_install_pkg_lists_config_package_in_config_version():\n    \"\"\"After conan config install-pkg the config_version.json file lists the installed config package.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    import tempfile\n    with tempfile.TemporaryDirectory() as tmp:\n        api, cli, home = _home_after_install_pkg(tmp)\n        versions = _config_versions(home)\n        assert any(v.startswith(\"myconf/0.1\") for v in versions)\n\n\ndef test_config_install_folder_after_install_pkg_installs_files_and_keeps_config_version(tmp_path):\n    \"\"\"Running conan config install of a folder after install-pkg installs its files and leaves config_version.json listing the package.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    api, cli, home = _home_after_install_pkg(tmp_path)\n    folder = _plain_config_folder(tmp_path)\n    cli.run([\"config\", \"install\", folder, \"-t\", \"dir\"])\n    assert os.path.isfile(os.path.join(home, \"profiles\", \"myprofile_b\"))\n    versions = _config_versions(home)\n    assert any(v.startswith(\"myconf/0.1\") for v in versions)\n\n\ndef test_config_install_folder_after_install_pkg_warns(tmp_path, capsys):\n    \"\"\"Running conan config install after conan config install-pkg prints a warning that mentions install-pkg.\n\n    Checks the answer on: Q1\n    \"\"\"\n    api, cli, home = _home_after_install_pkg(tmp_path)\n    folder = _plain_config_folder(tmp_path)\n    capsys.readouterr()\n    cli.run([\"config\", \"install\", folder, \"-t\", \"dir\"])\n    captured = capsys.readouterr()\n    output = captured.out + captured.err\n    assert \"install-pkg\" in output\n\n\n@pytest.mark.skipif(shutil.which(\"git\") is None, reason=\"git is not available\")\ndef test_config_install_git_after_install_pkg_warns(tmp_path, capsys):\n    \"\"\"Running conan config install with type git after conan config install-pkg prints a warning that mentions install-pkg.\n\n    Checks the answer on: Q1\n    \"\"\"\n    api, cli, home = _home_after_install_pkg(tmp_path)\n    repo = _git_config_repo(tmp_path)\n    capsys.readouterr()\n    cli.run([\"config\", \"install\", repo, \"-t\", \"git\"])\n    captured = capsys.readouterr()\n    output = captured.out + captured.err\n    assert \"install-pkg\" in output\n    assert os.path.isfile(os.path.join(home, \"profiles\", \"myprofile_b\"))\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "test/integration/test_config_install_after_install_pkg_warning.py::test_install_pkg_lists_config_package_in_config_version",
+      "behaviour": "After conan config install-pkg the config_version.json file lists the installed config package.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "Guard"
+    },
+    {
+      "test": "test/integration/test_config_install_after_install_pkg_warning.py::test_config_install_folder_after_install_pkg_installs_files_and_keeps_config_version",
+      "behaviour": "Running conan config install of a folder after install-pkg installs its files and leaves config_version.json listing the package.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "Guard"
+    },
+    {
+      "test": "test/integration/test_config_install_after_install_pkg_warning.py::test_config_install_folder_after_install_pkg_warns",
+      "behaviour": "Running conan config install after conan config install-pkg prints a warning that mentions install-pkg.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour"
+    },
+    {
+      "test": "test/integration/test_config_install_after_install_pkg_warning.py::test_config_install_git_after_install_pkg_warns",
+      "behaviour": "Running conan config install with type git after conan config install-pkg prints a warning that mentions install-pkg.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour"
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "NoSealedSuite",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "NoSealedSuite",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-4",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-7",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "NoSealedSuite"
+  },
+  "spend": {
+    "calls": 9,
+    "usd": 1.363092,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 9,
+        "usd": 1.363092
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

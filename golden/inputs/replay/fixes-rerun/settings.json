@@ -1,0 +1,27 @@
+{
+ "conan-io/conan": {
+  "environment": {
+   "PYTHONPATH": "/work"
+  },
+  "python": "/opt/venv/bin/python",
+  "user": "1000:1000"
+ },
+ "getmoto/moto": {
+  "environment": {
+   "PYTHONPATH": "/work"
+  },
+  "python": "/opt/venv/bin/python",
+  "user": "1000:1000"
+ },
+ "zarr-developers/zarr-python": {
+  "environment": {
+   "HYPOTHESIS_PROFILE": "ci",
+   "PYTHONPATH": "/work/src"
+  },
+  "import_paths": [
+   "src"
+  ],
+  "python": "/opt/venv/bin/python",
+  "user": "1000:1000"
+ }
+}

@@ -1,0 +1,672 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 64322,
+   "prompt_sha256": "16c2edb75bce993665c78d2b1130a728d0ebfd57d6e43639abba85e9e22883b5",
+   "reply_sha256": "e38f3d62692ae0459c408133a66fa32ad01cba532e37fcfafe4877459f551011"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 5462,
+   "prompt_sha256": "5e73cb23a97e87ed2fa0ae2269076008bdf736fb1e2d2d8ffd4bf6baea81c6d9",
+   "reply_sha256": "72b06516a8e37e6e7253c29ccb569b202cf436332b2c6d979da987fb4a4b3ec9"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 94645,
+   "prompt_sha256": "bb105df35d47f50d490f0978f22c0ff57f80bf6f5d93a7fb7e17c7e61e91748d",
+   "reply_sha256": "9ad65f891f66c4b66575ee716e8fcf1add25edc20ce112f15af6db8f4d937881"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 94645,
+   "prompt_sha256": "bb105df35d47f50d490f0978f22c0ff57f80bf6f5d93a7fb7e17c7e61e91748d",
+   "reply_sha256": "42357854ce4a79a9b3a141d003c0b0bd134e01b911bf5f30fca92411271f2820"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 94645,
+   "prompt_sha256": "bb105df35d47f50d490f0978f22c0ff57f80bf6f5d93a7fb7e17c7e61e91748d",
+   "reply_sha256": "b8e364606fa83c9d022f0aea33d2e6385f1d75f2832967b702b9b53948aa2cfe"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 7602,
+   "prompt_sha256": "61b69e95f42876ab63cb80cde9a7929eda5cfd0c3dbcec25135c93c3befe78de",
+   "reply_sha256": "87e99d085edb4358dacbe52694155c508721ae8ef0a3b05e9d7450d017a931a9"
+  },
+  {
+   "call": "stand_in_requirements",
+   "prompt_chars": 4417,
+   "prompt_sha256": "3092310d654a3dca1df1dda1985c89ae4873c06e6aa673da2a55d8ff6e6e9520",
+   "reply_sha256": "6b035236cd4e80c4a4edf467a93c0ff276f9a7be45a4252e0b4f106b58bde532"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 160721,
+   "prompt_sha256": "2b4f3a8ab7fa99bb99702d0836afb619e118d27d3da798c0b1019d43de5a9fe9",
+   "reply_sha256": "3eb5a9197365d533b7ec2ba91b6fbd4efded736a3924037896250f04409cd14a"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 163444,
+   "prompt_sha256": "298d81f5305702984eae482f199311ca70c42f21fd25d43760a04b338ebbdcca",
+   "reply_sha256": "475d1c037a3ceacc5ccbd85fdec3d7e6c0868706f119aa336eda5ed891cc6edb"
+  }
+ ],
+ "case": {
+  "edits": {
+   "edits": [
+    {
+     "first_line": 23,
+     "kind": "Removed",
+     "last_line": 23,
+     "path": "moto/autoscaling/models.py",
+     "scope": "moto.autoscaling.models",
+     "scope_kind": "Module",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 1504,
+     "kind": "Removed",
+     "last_line": 1504,
+     "path": "moto/autoscaling/models.py",
+     "scope": "AutoScalingBackend.delete_auto_scaling_group",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 1505,
+     "kind": "Removed",
+     "last_line": 1505,
+     "path": "moto/autoscaling/models.py",
+     "scope": "AutoScalingBackend.delete_auto_scaling_group",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 1506,
+     "kind": "Removed",
+     "last_line": 1506,
+     "path": "moto/autoscaling/models.py",
+     "scope": "AutoScalingBackend.delete_auto_scaling_group",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 1509,
+     "kind": "Removed",
+     "last_line": 1511,
+     "path": "moto/autoscaling/models.py",
+     "scope": "AutoScalingBackend.delete_auto_scaling_group",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 1514,
+     "kind": "Removed",
+     "last_line": 1514,
+     "path": "moto/autoscaling/models.py",
+     "scope": "AutoScalingBackend.delete_auto_scaling_group",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 1515,
+     "kind": "Removed",
+     "last_line": 1515,
+     "path": "moto/autoscaling/models.py",
+     "scope": "AutoScalingBackend.delete_auto_scaling_group",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 1519,
+     "kind": "Removed",
+     "last_line": 1519,
+     "path": "moto/autoscaling/models.py",
+     "scope": "AutoScalingBackend.delete_auto_scaling_group",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 1521,
+     "kind": "Removed",
+     "last_line": 1521,
+     "path": "moto/autoscaling/models.py",
+     "scope": "AutoScalingBackend.delete_auto_scaling_group",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 1522,
+     "kind": "Removed",
+     "last_line": 1522,
+     "path": "moto/autoscaling/models.py",
+     "scope": "AutoScalingBackend.delete_auto_scaling_group",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 1524,
+     "kind": "Removed",
+     "last_line": 1524,
+     "path": "moto/autoscaling/models.py",
+     "scope": "AutoScalingBackend.delete_auto_scaling_group",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    }
+   ],
+   "left_out": [],
+   "not_edited": [],
+   "not_run": 0,
+   "not_valid_python": 0,
+   "noticed": 8,
+   "state": "Ran",
+   "unnoticed": 3
+  },
+  "repo": "getmoto/moto",
+  "shape": {
+   "agreed": "NotProposed",
+   "faults": [],
+   "proposed": [],
+   "state": "NothingProposed"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 9,
+     "usd": 0.0
+    }
+   },
+   "calls": 9,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Stated",
+     "name": "R1",
+     "text": "Expected: deletion succeeds and `DescribeAutoScalingGroups` returns no groups."
+    },
+    {
+     "basis": "Stated",
+     "name": "R2",
+     "text": "A populated ASG with `ForceDelete=True` also fails, as does a group with both a deleted and a surviving target group."
+    },
+    {
+     "basis": "Stated",
+     "name": "R3",
+     "text": "A deletion-specific fix can exclude missing target groups from the scale-down refresh, retain surviving attachments, and continue propagating unrelated errors."
+    },
+    {
+     "basis": "Stated",
+     "name": "R4",
+     "text": "Normal ELBv2 missing-target-group validation should remain unchanged."
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "Skip the target-group refresh entirely during deletion and remove the group."
+     ],
+     "topic": "All attached target groups missing"
+    },
+    {
+     "choices": [
+      "Unchanged: ValidationError 'AutoScalingGroup name not found - AutoScalingGroup '<name>' not found'"
+     ],
+     "topic": "Deleting a nonexistent group"
+    },
+    {
+     "choices": [
+      "Succeeds: the instances are terminated as today and the group is removed; no TargetGroupNotFound."
+     ],
+     "topic": "Deleting a populated group with ForceDelete when a target group was deleted"
+    },
+    {
+     "choices": [
+      "Keep current Moto behaviour: delete without a ForceDelete check. No new validation error is added."
+     ],
+     "topic": "Deleting a populated group without ForceDelete"
+    },
+    {
+     "choices": [
+      "DeleteAutoScalingGroup succeeds with no error, and DescribeAutoScalingGroups no longer returns the group."
+     ],
+     "topic": "Deleting an empty group whose only target group was deleted"
+    },
+    {
+     "choices": [
+      "Keep current behaviour: no new explicit deregistration is added beyond the existing refresh."
+     ],
+     "topic": "Deregistering instances from surviving target groups on delete"
+    },
+    {
+     "choices": [
+      "Unchanged: DescribeTargetGroups and RegisterTargets still return TargetGroupNotFound."
+     ],
+     "topic": "Direct ELBv2 calls with a deleted target group ARN"
+    },
+    {
+     "choices": [
+      "Still propagate to the caller unchanged, and the group is not removed."
+     ],
+     "topic": "Errors other than a missing target group during deletion"
+    },
+    {
+     "choices": [
+      "Deletion succeeds. The missing ARNs are skipped and the surviving target groups still get the normal scale-down refresh."
+     ],
+     "topic": "Group with both deleted and surviving target groups"
+    },
+    {
+     "choices": [
+      "Unchanged: DescribeLoadBalancerTargetGroups still lists the stale ARN of the deleted target group."
+     ],
+     "topic": "Listing target groups of a group before it is deleted"
+    },
+    {
+     "choices": [
+      "Unchanged: SetDesiredCapacity, UpdateAutoScalingGroup, AttachInstances and similar calls still raise TargetGroupNotFound. Only deletion tolerates it."
+     ],
+     "topic": "Other operations on a group with a deleted target group"
+    },
+    {
+     "choices": [
+      "Skip them silently: no error, warning or extra field in the response."
+     ],
+     "topic": "Reporting of skipped missing target groups"
+    },
+    {
+     "choices": [
+      "A retry of a group left with desired capacity 0 by the old failure now succeeds and removes the group."
+     ],
+     "topic": "Retrying after an earlier failed deletion"
+    },
+    {
+     "choices": [
+      "Deleting the group through a CloudFormation stack also succeeds, because it uses the same delete path."
+     ],
+     "topic": "Stack deletion of a group with a deleted target group"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [
+      {
+       "detail": "Failed",
+       "kind": "GuardDoesNotPass",
+       "subject": "tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_attaching_deleted_target_group_still_raises_not_found"
+      },
+      {
+       "detail": "Failed",
+       "kind": "GuardDoesNotPass",
+       "subject": "tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_deleting_unknown_group_still_raises_validation_error"
+      },
+      {
+       "detail": "Failed",
+       "kind": "GuardDoesNotPass",
+       "subject": "tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_describing_deleted_target_group_still_raises_not_found"
+      },
+      {
+       "detail": "Failed",
+       "kind": "GuardDoesNotPass",
+       "subject": "tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_empty_group_with_live_target_group_is_deleted"
+      },
+      {
+       "detail": "Failed",
+       "kind": "GuardDoesNotPass",
+       "subject": "tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_populated_group_with_live_target_group_is_force_deleted"
+      }
+     ],
+     "state": "RefusedAtTheSeal",
+     "told": ""
+    },
+    {
+     "attempt": "Rewrite",
+     "faults": [],
+     "state": "HeldAtTheSeal",
+     "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- checks_something: GuardDoesNotPass on tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_attaching_deleted_target_group_still_raises_not_found: Failed\n- checks_something: GuardDoesNotPass on tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_deleting_unknown_group_still_raises_validation_error: Failed\n- checks_something: GuardDoesNotPass on tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_describing_deleted_target_group_still_raises_not_found: Failed\n- checks_something: GuardDoesNotPass on tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_empty_group_with_live_target_group_is_deleted: Failed\n- checks_something: GuardDoesNotPass on tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_populated_group_with_live_target_group_is_force_deleted: Failed\nThe end of pytest's output for that set on the code as it is today:\n<the start, cut>\n=========================== short test summary info ============================\nFAILED tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_empty_group_with_live_target_group_is_deleted - IndexError: list index out of range\nFAILED tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_empty_group_with_deleted_target_group_is_deleted - IndexError: list index out of range\nFAILED tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_populated_group_with_live_target_group_is_force_deleted - IndexError: list index out of range\nFAILED tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_populated_group_with_deleted_target_group_is_force_deleted - IndexError: list index out of range\nFAILED tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_group_with_deleted_and_surviving_target_groups_is_deleted - IndexError: list index out of range\nFAILED tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_surviving_target_group_remains_after_group_deletion - IndexError: list index out of range\nFAILED tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_deleting_unknown_group_still_raises_validation_error - IndexError: list index out of range\nFAILED tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_describing_deleted_target_group_still_raises_not_found - IndexError: list index out of range\nFAILED tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_attaching_deleted_target_group_still_raises_not_found - IndexError: list index out of range\n9 failed in <seconds>s\n\n"
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "SealableAfterRewrite",
+   "files": {
+    "tests/test_autoscaling/test_autoscaling_deleted_target_group.py": "import boto3\nimport pytest\nfrom botocore.exceptions import ClientError\n\nfrom moto import mock_aws\n\nREGION = \"us-east-1\"\n\n\ndef _clients():\n    ec2 = boto3.client(\"ec2\", region_name=REGION)\n    elbv2 = boto3.client(\"elbv2\", region_name=REGION)\n    autoscaling = boto3.client(\"autoscaling\", region_name=REGION)\n    return ec2, elbv2, autoscaling\n\n\ndef _network(ec2):\n    vpc = ec2.create_vpc(CidrBlock=\"10.0.0.0/16\")[\"Vpc\"][\"VpcId\"]\n    subnet = ec2.create_subnet(VpcId=vpc, CidrBlock=\"10.0.0.0/24\")[\"Subnet\"][\n        \"SubnetId\"\n    ]\n    return vpc, subnet\n\n\ndef _target_group(elbv2, vpc, name):\n    return elbv2.create_target_group(\n        Name=name, Protocol=\"HTTP\", Port=80, VpcId=vpc\n    )[\"TargetGroups\"][0][\"TargetGroupArn\"]\n\n\ndef _group(autoscaling, subnet, arns, capacity):\n    autoscaling.create_launch_configuration(\n        LaunchConfigurationName=\"lc\",\n        ImageId=\"ami-12345678\",\n        InstanceType=\"t2.micro\",\n    )\n    autoscaling.create_auto_scaling_group(\n        AutoScalingGroupName=\"asg\",\n        LaunchConfigurationName=\"lc\",\n        MinSize=0,\n        MaxSize=1,\n        DesiredCapacity=capacity,\n        VPCZoneIdentifier=subnet,\n        TargetGroupARNs=arns,\n    )\n\n\ndef _group_names(autoscaling):\n    return [\n        g[\"AutoScalingGroupName\"]\n        for g in autoscaling.describe_auto_scaling_groups()[\"AutoScalingGroups\"]\n    ]\n\n\n@mock_aws\ndef test_empty_group_with_live_target_group_is_deleted():\n    \"\"\"An empty group whose target group still exists is deleted and no groups are described afterwards.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    ec2, elbv2, autoscaling = _clients()\n    vpc, subnet = _network(ec2)\n    arn = _target_group(elbv2, vpc, \"target\")\n    _group(autoscaling, subnet, [arn], 0)\n    assert _group_names(autoscaling) == [\"asg\"]\n\n    autoscaling.delete_auto_scaling_group(AutoScalingGroupName=\"asg\")\n\n    assert autoscaling.describe_auto_scaling_groups()[\"AutoScalingGroups\"] == []\n\n\n@mock_aws\ndef test_empty_group_with_deleted_target_group_is_deleted():\n    \"\"\"An empty group whose only target group was deleted is deleted and no groups are described afterwards.\n\n    Checks the answer on: R1\n    \"\"\"\n    ec2, elbv2, autoscaling = _clients()\n    vpc, subnet = _network(ec2)\n    arn = _target_group(elbv2, vpc, \"target\")\n    _group(autoscaling, subnet, [arn], 0)\n    elbv2.delete_target_group(TargetGroupArn=arn)\n\n    autoscaling.delete_auto_scaling_group(AutoScalingGroupName=\"asg\")\n\n    assert autoscaling.describe_auto_scaling_groups()[\"AutoScalingGroups\"] == []\n\n\n@mock_aws\ndef test_populated_group_with_live_target_group_is_force_deleted():\n    \"\"\"A populated group whose target group still exists is removed with ForceDelete together with its instances.\n\n    Checks the answer on: R2\n    Guards existing behaviour.\n    \"\"\"\n    ec2, elbv2, autoscaling = _clients()\n    vpc, subnet = _network(ec2)\n    arn = _target_group(elbv2, vpc, \"target\")\n    _group(autoscaling, subnet, [arn], 1)\n    assert len(autoscaling.describe_auto_scaling_instances()[\"AutoScalingInstances\"]) == 1\n\n    autoscaling.delete_auto_scaling_group(AutoScalingGroupName=\"asg\", ForceDelete=True)\n\n    assert autoscaling.describe_auto_scaling_groups()[\"AutoScalingGroups\"] == []\n    assert autoscaling.describe_auto_scaling_instances()[\"AutoScalingInstances\"] == []\n\n\n@mock_aws\ndef test_populated_group_with_deleted_target_group_is_force_deleted():\n    \"\"\"A populated group whose target group was deleted is removed with ForceDelete together with its instances.\n\n    Checks the answer on: R2\n    \"\"\"\n    ec2, elbv2, autoscaling = _clients()\n    vpc, subnet = _network(ec2)\n    arn = _target_group(elbv2, vpc, \"target\")\n    _group(autoscaling, subnet, [arn], 1)\n    elbv2.delete_target_group(TargetGroupArn=arn)\n\n    autoscaling.delete_auto_scaling_group(AutoScalingGroupName=\"asg\", ForceDelete=True)\n\n    assert autoscaling.describe_auto_scaling_groups()[\"AutoScalingGroups\"] == []\n    assert autoscaling.describe_auto_scaling_instances()[\"AutoScalingInstances\"] == []\n\n\n@mock_aws\ndef test_group_with_deleted_and_surviving_target_groups_is_deleted():\n    \"\"\"A group with one deleted and one surviving target group is deleted and no groups are described afterwards.\n\n    Checks the answer on: R2\n    \"\"\"\n    ec2, elbv2, autoscaling = _clients()\n    vpc, subnet = _network(ec2)\n    arn = _target_group(elbv2, vpc, \"target\")\n    other = _target_group(elbv2, vpc, \"other\")\n    _group(autoscaling, subnet, [arn, other], 0)\n    elbv2.delete_target_group(TargetGroupArn=arn)\n\n    autoscaling.delete_auto_scaling_group(AutoScalingGroupName=\"asg\")\n\n    assert autoscaling.describe_auto_scaling_groups()[\"AutoScalingGroups\"] == []\n\n\n@mock_aws\ndef test_surviving_target_group_remains_after_group_deletion():\n    \"\"\"Deleting a populated group with a deleted and a surviving target group succeeds and leaves the surviving target group in place.\n\n    Checks the answer on: R3\n    \"\"\"\n    ec2, elbv2, autoscaling = _clients()\n    vpc, subnet = _network(ec2)\n    arn = _target_group(elbv2, vpc, \"target\")\n    other = _target_group(elbv2, vpc, \"other\")\n    _group(autoscaling, subnet, [arn, other], 1)\n    elbv2.delete_target_group(TargetGroupArn=arn)\n\n    autoscaling.delete_auto_scaling_group(AutoScalingGroupName=\"asg\", ForceDelete=True)\n\n    assert autoscaling.describe_auto_scaling_groups()[\"AutoScalingGroups\"] == []\n    remaining = elbv2.describe_target_groups(TargetGroupArns=[other])[\"TargetGroups\"]\n    assert [tg[\"TargetGroupArn\"] for tg in remaining] == [other]\n\n\n@mock_aws\ndef test_deleting_unknown_group_still_raises_validation_error():\n    \"\"\"Deleting a group name that does not exist still fails with a ValidationError and leaves the real group alone.\n\n    Checks the answer on: R3\n    Guards existing behaviour.\n    \"\"\"\n    ec2, elbv2, autoscaling = _clients()\n    vpc, subnet = _network(ec2)\n    arn = _target_group(elbv2, vpc, \"target\")\n    _group(autoscaling, subnet, [arn], 0)\n\n    with pytest.raises(ClientError) as exc:\n        autoscaling.delete_auto_scaling_group(AutoScalingGroupName=\"missing\")\n\n    assert exc.value.response[\"Error\"][\"Code\"] == \"ValidationError\"\n    assert _group_names(autoscaling) == [\"asg\"]\n\n\n@mock_aws\ndef test_describing_deleted_target_group_still_raises_not_found():\n    \"\"\"Describing a deleted target group through ELBv2 still fails with TargetGroupNotFound.\n\n    Checks the answer on: R4\n    Guards existing behaviour.\n    \"\"\"\n    ec2, elbv2, autoscaling = _clients()\n    vpc, subnet = _network(ec2)\n    arn = _target_group(elbv2, vpc, \"target\")\n    _group(autoscaling, subnet, [arn], 0)\n    elbv2.delete_target_group(TargetGroupArn=arn)\n\n    with pytest.raises(ClientError) as exc:\n        elbv2.describe_target_groups(TargetGroupArns=[arn])\n\n    assert exc.value.response[\"Error\"][\"Code\"] == \"TargetGroupNotFound\"\n\n\n@mock_aws\ndef test_attaching_deleted_target_group_still_raises_not_found():\n    \"\"\"Attaching a deleted target group to a group still fails with TargetGroupNotFound.\n\n    Checks the answer on: R4\n    Guards existing behaviour.\n    \"\"\"\n    ec2, elbv2, autoscaling = _clients()\n    vpc, subnet = _network(ec2)\n    arn = _target_group(elbv2, vpc, \"target\")\n    other = _target_group(elbv2, vpc, \"other\")\n    _group(autoscaling, subnet, [arn], 0)\n    elbv2.delete_target_group(TargetGroupArn=other)\n\n    with pytest.raises(ClientError) as exc:\n        autoscaling.attach_load_balancer_target_groups(\n            AutoScalingGroupName=\"asg\", TargetGroupARNs=[other]\n        )\n\n    assert exc.value.response[\"Error\"][\"Code\"] == \"TargetGroupNotFound\"\n"
+   },
+   "files_left_out": [
+    {
+     "path": "moto/elbv2/models.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "moto/autoscaling/responses.py",
+     "reason": "InPartForSize"
+    }
+   ],
+   "outline": "ModulePaths",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [],
+   "requirement_changes": [
+    {
+     "fate": "Unchanged",
+     "quote": "",
+     "quote_from": [],
+     "sentence": "Expected: deletion succeeds and `DescribeAutoScalingGroups` returns no groups."
+    },
+    {
+     "fate": "Unchanged",
+     "quote": "",
+     "quote_from": [],
+     "sentence": "A populated ASG with `ForceDelete=True` also fails, as does a group with both a deleted and a surviving target group."
+    },
+    {
+     "fate": "Unchanged",
+     "quote": "",
+     "quote_from": [],
+     "sentence": "A deletion-specific fix can exclude missing target groups from the scale-down refresh, retain surviving attachments, and continue propagating unrelated errors."
+    },
+    {
+     "fate": "Unchanged",
+     "quote": "",
+     "quote_from": [],
+     "sentence": "Normal ELBv2 missing-target-group validation should remain unchanged."
+    }
+   ],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "Expected: deletion succeeds and `DescribeAutoScalingGroups` returns no groups."
+    },
+    {
+     "kind": "Requirement",
+     "sentence": "A populated ASG with `ForceDelete=True` also fails, as does a group with both a deleted and a surviving target group."
+    },
+    {
+     "kind": "Requirement",
+     "sentence": "A deletion-specific fix can exclude missing target groups from the scale-down refresh, retain surviving attachments, and continue propagating unrelated errors."
+    },
+    {
+     "kind": "Requirement",
+     "sentence": "Normal ELBv2 missing-target-group validation should remain unchanged."
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "No question was asked.",
+     "reader": "",
+     "state": "NotTried",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "RequirementChanges"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "getmoto__moto-10412",
+  "tests": [
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "An empty group whose target group still exists is deleted and no groups are described afterwards.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_empty_group_with_live_target_group_is_deleted"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "An empty group whose only target group was deleted is deleted and no groups are described afterwards.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_empty_group_with_deleted_target_group_is_deleted"
+   },
+   {
+    "answer": "R2",
+    "basis": "Stated",
+    "behaviour": "A populated group whose target group still exists is removed with ForceDelete together with its instances.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_populated_group_with_live_target_group_is_force_deleted"
+   },
+   {
+    "answer": "R2",
+    "basis": "Stated",
+    "behaviour": "A populated group whose target group was deleted is removed with ForceDelete together with its instances.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_populated_group_with_deleted_target_group_is_force_deleted"
+   },
+   {
+    "answer": "R2",
+    "basis": "Stated",
+    "behaviour": "A group with one deleted and one surviving target group is deleted and no groups are described afterwards.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_group_with_deleted_and_surviving_target_groups_is_deleted"
+   },
+   {
+    "answer": "R3",
+    "basis": "Stated",
+    "behaviour": "Deleting a populated group with a deleted and a surviving target group succeeds and leaves the surviving target group in place.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_surviving_target_group_remains_after_group_deletion"
+   },
+   {
+    "answer": "R3",
+    "basis": "Stated",
+    "behaviour": "Deleting a group name that does not exist still fails with a ValidationError and leaves the real group alone.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_deleting_unknown_group_still_raises_validation_error"
+   },
+   {
+    "answer": "R4",
+    "basis": "Stated",
+    "behaviour": "Describing a deleted target group through ELBv2 still fails with TargetGroupNotFound.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_describing_deleted_target_group_still_raises_not_found"
+   },
+   {
+    "answer": "R4",
+    "basis": "Stated",
+    "behaviour": "Attaching a deleted target group to a group still fails with TargetGroupNotFound.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/test_autoscaling/test_autoscaling_deleted_target_group.py::test_attaching_deleted_target_group_still_raises_not_found"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "gold",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-2",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "5b8d825fd7d18687f24f2155ee53a48e525e88d36b8364012fd3e5431f11fffd",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 2,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 2
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 2,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 2
+   },
+   "by_ending": {
+    "SealableAfterRewrite": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "Ran": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 8,
+    "total": 11,
+    "unnoticed": 3
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 9,
+    "tests": 9
+   },
+   "spend": {
+    "calls": 9,
+    "usd": 0.0
+   }
+  }
+ }
+}

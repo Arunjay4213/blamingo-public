@@ -1,0 +1,37 @@
+compare pilot-none, pilot-rule on 10 tasks
+outcome judged: Gate. An attempt passes when every check of the repo's merge gate that applies to the task passes; the hidden tests are not read. A Graded attempt with no gate result shows as NoGateResult and is in no count.
+cells (one task, one attempt number): 10; matched (Graded in every arm): 10. Only the matched counts compare the arms on equal ground.
+stored data: 381 task files in ~/blamingo-runs/tox-dev__tox/v1/tasks, sha256 8efd6cade5b219b6; read from attempts[].gate_check
+
+arm pilot-none (variant none, model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, provider Foundry, remote flags Off, shell ContainerShell, test command in prompt NotNamed, environment Prepared, statement PullRequestWithInterface, stop check None)
+  attempts passed, matched:   8/10 (80%)   all graded: 8/10 (80%)
+  tasks, matched:             passed at least once 8/10, passed every attempt 8, attempts disagree 0
+  passed per round, matched:  8/10
+  matched, by authorship of the task: NotStated 8/10 attempts passed on 10 tasks
+  mean per attempt, matched:  cost $0.2184, turns 12.8, test calls -, test seconds -, ended at the turn limit 1, killed at the time limit and graded 0, test calls killed at the time limit 0, tool calls denied, refused or restricted 0.000 per attempt (0 attempts with one), shell calls 10.60 (of them not exit 0: 0.10), shell seconds 89.8, shell calls killed at the time limit 0
+  mean per attempt, every attempt (10, Errored and replaced ones included): cost $0.2184, turns 12.8, test calls -, test seconds -, ended at the turn limit 1, killed at the time limit and graded 0, test calls killed at the time limit 0, tool calls denied, refused or restricted 0.000 per attempt (0 attempts with one), shell calls 10.60 (of them not exit 0: 0.10), shell seconds 89.8, shell calls killed at the time limit 0
+  Errored, every attempt:     none
+  merge gate, every Graded attempt: Failed 2, Passed 8
+  counted attempts that are a rerun of an Errored one: matched 0, all graded 0
+
+arm pilot-rule (variant tox-gap-rule, model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, provider Foundry, remote flags Off, shell ContainerShell, test command in prompt NotNamed, environment Prepared, statement PullRequestWithInterface, stop check None)
+  attempts passed, matched:   9/10 (90%)   all graded: 9/10 (90%)
+  tasks, matched:             passed at least once 9/10, passed every attempt 9, attempts disagree 0
+  passed per round, matched:  9/10
+  matched, by authorship of the task: NotStated 9/10 attempts passed on 10 tasks
+  mean per attempt, matched:  cost $0.2797, turns 14.1, test calls -, test seconds -, ended at the turn limit 1, killed at the time limit and graded 0, test calls killed at the time limit 0, tool calls denied, refused or restricted 0.000 per attempt (0 attempts with one), shell calls 12.10 (of them not exit 0: 0.50), shell seconds 70.8, shell calls killed at the time limit 0
+  mean per attempt, every attempt (10, Errored and replaced ones included): cost $0.2797, turns 14.1, test calls -, test seconds -, ended at the turn limit 1, killed at the time limit and graded 0, test calls killed at the time limit 0, tool calls denied, refused or restricted 0.000 per attempt (0 attempts with one), shell calls 12.10 (of them not exit 0: 0.50), shell seconds 70.8, shell calls killed at the time limit 0
+  Errored, every attempt:     none
+  merge gate, every Graded attempt: Failed 1, Passed 9
+  counted attempts that are a rerun of an Errored one: matched 0, all graded 0
+
+against pilot-none, per task on matched cells:
+  pilot-rule: attempts passed +1, permutation test p = 1.0000; more passes in 1 tasks, fewer in 0, same in 9, sign test p = 1.00; mean cost higher in 10 tasks, lower in 0
+  The permutation test is exact and two-sided: it shuffles the arm labels of the attempts inside each task and asks how often the gap in attempts passed is at least this large. It uses every attempt.
+  The sign test is exact, paired and two-sided, over the tasks whose pass counts differ. It counts a task once whatever happened inside it, so it is the weaker of the two.
+
+matched attempts passed: the arms differ by at most 1; the rounds of one arm differ by at most -
+tasks with the same result in every graded attempt of every arm: 8 always passed, 1 always failed; 1 vary
+outcome pattern differs between arms in 1 tasks (one letter per attempt number: P Pass, F Fail, - not Graded):
+  tox-dev__tox-4317: pilot-none F  pilot-rule P
+Caution: 10 tasks, 1 graded attempt(s) for the task with fewest. With fewer than 20 tasks or fewer than 3 attempts per task, a difference of a few tasks can be noise. Read the raw counts, not the percentages.

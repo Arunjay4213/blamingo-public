@@ -1,0 +1,202 @@
+# A repo of issue #226 (experiments/pennylane-blind-2026-11/README.md). Every key is required; see engine/README.md,
+# section Contracts. Mine window: 2026-06-01 to 2026-11-18. Measured on a Linux VM on 2026-11-19.
+base_image = "python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"
+system_packages = []
+# uv.lock is at every base of the window (since 2026-02-27) and pins the versions of every group; CI's test jobs install
+# the groups `dev` and `ci` (.github/workflows/unit-test.yml), and the interface jobs add torch and jax. The tach job
+# pins its own tach in module-validation.yml (0.28.5 until 2026-11-13, while the dev group had 0.32.2 and 0.35.1).
+# The Formatting check job's Python is format.yml's `python-version` (3.11 until 2026-06-30, then 3.12).
+dependency_files = ["pyproject.toml", "uv.lock", ".github/workflows/module-validation.yml", ".github/workflows/format.yml"]
+# Three environments:
+# 1. /opt/venv, the tests': the groups dev (pytest and its plugins, sybil), ci, doctest (torch, jax, pyzx, quimb: what
+#    the torch, jax and doc-example jobs add) and qchem (the qchem-tests job), and h5py (the data-tests job), at the
+#    versions of the base's uv.lock. Not installed: the group external-libraries (pennylane-qiskit from git), catalyst
+#    (a nightly build), and stim of doctest, which has no wheel for linux arm64 and would build from source.
+# 2. /opt/ci-format, CI's Formatting check job: `uv pip install --group dev` as the job runs it, in the Python of
+#    format.yml, with no package newer than the base commit's own time (`{base_date}`). The job resolves the group
+#    fresh when it runs, not from uv.lock, and pylint's results depend on what it can import and on the Python:
+#    - with jax installed (the tests' environment) pylint reports W0223 abstract-method on QpPrimitive at the head of
+#      2026-11-18, where CI, without jax, is green;
+#    - with uv.lock's numpy 2.2.0 (held there by the group docs) it reports E1137 on the human change of task 9458,
+#      which CI's numpy of the day passed;
+#    - on Python 3.12 it reports W4904 deprecated-class (typing.Hashable) on the same change, which CI on 3.11 passed.
+#    - with the group resolved as of the newest upload in uv.lock it reports E0110 abstract-class-instantiated on the
+#      human change of task 9674 (base of 2026-06-16, whose uv.lock's newest upload is of 2026-05-07), which CI passed
+#      with pylint 4.0.6 of its own day.
+#    The base's time is the nearest the image can know to the day CI ran on the pull request, which is later. It costs
+#    one image per base commit (308 for the 375 Candidates) where the lock's date gave one per pair of dependency files.
+# 3. /opt/ci-tach, the tach that module-validation.yml installs.
+# The tests' own black, isort, pylint (with astroid) and tach are removed; the names are linked to CI's, and a module of
+# each name in /opt/venv hands `python -m <tool>` to CI's, as the engine's MYPY_SHIM does for mypy, so every form an
+# agent runs gives what the gate gives (docs/DECISIONS.md, decisions 171, 180 and 188). Not `lint_install_command`:
+# the engine runs it without `{base_date}` and in the image's Python, and its shims hand on only ruff and mypy.
+# PennyLane finds its devices by the entry points of an installed distribution `pennylane` (devices/device_constructor.py),
+# and the engine imports it from the checkout, so the install also writes the metadata of a distribution `pennylane`
+# with the entry points of the base's pyproject.toml, and no code.
+install_command = [
+    "sh", "-c",
+    '''set -e
+uv sync --active --frozen --no-install-project --no-default-groups --group dev --group ci --group doctest --group qchem --no-install-package stim
+fmt=$(sed -n 's/.*python-version: *"*\([0-9.]*\)"*.*/\1/p' .github/workflows/format.yml | head -n 1)
+UV_PYTHON_INSTALL_DIR=/opt/uv-python uv venv --quiet --python "$fmt" /opt/ci-format
+uv pip install --quiet --python /opt/ci-format/bin/python --exclude-newer {base_date} --group dev
+printf 'python %s\nexclude-newer %s\n' "$fmt" {base_date} > /opt/ci-format/blamingo-resolution.txt
+tach=$(sed -n 's/.*pip install \(tach==[0-9.]*\).*/\1/p' .github/workflows/module-validation.yml | head -n 1)
+uv venv --quiet --python /usr/local/bin/python3 /opt/ci-tach
+uv pip install --quiet --python /opt/ci-tach/bin/python "$tach"
+uv pip uninstall --quiet --python {python} black isort pylint astroid tach
+for t in black isort pylint; do ln -s /opt/ci-format/bin/$t /opt/venv/bin/$t; done
+ln -s /opt/ci-tach/bin/tach /opt/venv/bin/tach
+{python} -c '
+import pathlib, subprocess, sysconfig, tomllib
+project = tomllib.loads(pathlib.Path("pyproject.toml").read_text())["project"]
+lock = tomllib.loads(pathlib.Path("uv.lock").read_text())
+h5py = [p["version"] for p in lock["package"] if p["name"] == "h5py"]
+if h5py:
+    subprocess.run(["uv", "pip", "install", "--quiet", "--python", "{python}", "--no-deps", "h5py==" + h5py[0]], check=True)
+groups = {"console_scripts": dict(project.get("scripts", {}))}
+for group, entries in project.get("entry-points", {}).items():
+    groups.setdefault(group, {}).update(entries)
+text = "".join("[" + g + "]\n" + "".join(k + " = " + v + "\n" for k, v in e.items()) + "\n" for g, e in groups.items())
+out = pathlib.Path(sysconfig.get_paths()["purelib"]) / "pennylane-0.99.0.dist-info"
+out.mkdir()
+(out / "METADATA").write_text("Metadata-Version: 2.1\nName: pennylane\nVersion: 0.99.0\n")
+(out / "INSTALLER").write_text("uv\n")
+(out / "entry_points.txt").write_text(text)
+site = pathlib.Path(sysconfig.get_paths()["purelib"])
+ci = {"black": ["/opt/ci-format/bin/python", "-m", "black"], "isort": ["/opt/ci-format/bin/python", "-m", "isort"],
+      "pylint": ["/opt/ci-format/bin/python", "-m", "pylint"], "tach": ["/opt/ci-tach/bin/tach"]}
+for name, target in ci.items():
+    shim = site / name
+    shim.mkdir()
+    (shim / "__init__.py").write_text("")
+    (shim / "__main__.py").write_text("import os, sys\nos.execv(%r, %r + sys.argv[1:])\n" % (target[0], target))
+' ''',
+]
+install_env = {}
+test_command = ["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "{test_files}"]
+# The whole suite does not fit an agent's call or memory: `pytest -n auto tests` at 2 CPUs and a 24 GB limit, in the
+# image of task 10501, took 8,947 s (161 failed, 60,126 passed) and reached the 24 GB limit, where the kernel killed a
+# process (2026-11-19, experiments/pennylane-blind-2026-11/runs/whole-suite-24g.txt). The rule of 1.5 times the suite
+# would give a call of 3.7 hours, so the limits are set for the hidden test files instead, which Validate's slowest
+# runs take up to about 150 s each, and the README says what an agent cannot do here.
+test_timeout_seconds = 900
+attempt_timeout_seconds = 2400
+validate_timeout_seconds = 900
+# The thread limits are CI's (unit-test.yml, step `Run PennyLane Unit Tests`). PYTEST_ADDOPTS leaves out the markers
+# `external` and `catalyst`, as every CI job this image models does (core, autograd, torch, jax, capture,
+# all_interfaces, qchem, data and the gradient jobs select their own marker and say `not catalyst`): CI runs them only
+# in the jobs that install catalyst and the group external-libraries, which this image does not have. Many such tests
+# call `qp.qjit` with no importorskip and fail without catalyst (2026-11-19: task 9003 failed BASE on
+# test_out_multiplier.py::test_qjit_compatible, task 9368 RED and GOLD on test_prod.py::test_controlled_prod_qjit).
+# `-m` applies to files named on the command line too, so a hidden test with either marker is not run, as in CI.
+env = { PYTHONPATH = "{checkout}", OMP_NUM_THREADS = "1", OPENBLAS_NUM_THREADS = "1", MKL_NUM_THREADS = "1", PYTEST_ADDOPTS = "-m 'not external and not catalyst'" }
+# 8 GB, the most three attempts at once can each use on a Linux VM; the whole suite with `-n auto` needs more than 24 GB.
+container_memory = "8g"
+container_tmp = "1g"
+container_cpus = 2
+container_pids = 512
+# pennylane/devices/tests is the device test suite of the package, which CI runs in its own job with `--device`; its
+# files are tests but are not given to pytest here.
+test_globs = ["tests/*", "pennylane/devices/tests/*"]
+runnable_test_globs = ["tests/test_*.py", "tests/*/test_*.py"]
+# pennylane/testing/ is source by this glob; a changed file of it is test support by the testing module rule.
+source_globs = ["pennylane/*"]
+test_support_globs = []
+testing_folders = []
+prompt_source = "pr_and_issue"
+public_json_sources = []
+# pennylane/labs is a separate subproject: its own CI workflow (tests-labs.yml, with --import-mode=importlib), its own
+# pytest.ini, .pylintrc and .coveragerc.
+unsupported_globs = ["pennylane/labs/*"]
+# The image is built from the base commit's uv.lock, so a fix that changes it or pyproject.toml cannot pass GOLD.
+reject_dependency_changes = true
+checkout_files = {}
+exclude = []
+base_branches = ["main"]
+# Tests of an interface or package the image does not have (catalyst, pennylane-qiskit) skip, as in CI's jobs without it.
+skipped_tests_allowed = true
+# One changelog file for every pull request, doc/releases/changelog-dev.rst (changelog-dev.md before 2026-10-23), not
+# a folder of fragments.
+release_note_folder = ""
+lint_install_command = []
+bare_system_packages = []
+offline_files = []
+offline_source_command = []
+
+# Merge gate (engine/README.md, section Merge gate; experiments/pennylane-blind-2026-11/README.md). Each check reads the
+# base commit's own workflow file, whose commands change over the window (black and isort took flags until 2026-11-13,
+# `--config ./pyproject.toml` after).
+[[gate]]
+name = "black-pylint"
+# CI's Formatting check job: black and isort with `--check` on pennylane/ and tests/, then pylint on the source files and
+# on the test files, each with its own rcfile, every step run whatever an earlier one gave (`if: always()`). The command
+# runs each of the job's lines, in CI's environment (/opt/ci-format), with the folder it names replaced by the changed
+# Python files in it, so that one run takes seconds and not the 10 minutes the whole tree takes at 2 CPUs. Per file this
+# is CI's result: black and isort judge each file alone, and pylint's rcfiles turn off its two checks across files
+# (duplicate-code, cyclic-import). What it cannot see: a pylint message a change causes in a file it does not change.
+source = ".github/workflows/format.yml, job black-pylint (Formatting check)"
+command = ["/opt/ci-format/bin/python", "-c", '''
+import fnmatch, pathlib, re, shlex, subprocess, sys, yaml
+job = yaml.safe_load(pathlib.Path(".github/workflows/format.yml").read_text())["jobs"]["black-pylint"]
+files = [f for f in sys.argv[1:] if f.endswith((".py", ".pyi")) and pathlib.Path(f).is_file()]
+failed = []
+for line in (l.strip() for s in job["steps"] for l in s.get("run", "").splitlines()):
+    if not line or line.startswith(("uv ", "pip ")):
+        continue
+    found = re.fullmatch(r"(.*)\$\(find ([^)]*?) -name \"\*\.py\"(?: ! -path \"([^\"]+)\")?\)(.*)", line)
+    if found:
+        folders, skip = found[2].split(), found[3]
+        chosen = [f for f in files if f.endswith(".py") and any(f.startswith(d.rstrip("/") + "/") for d in folders)
+                  and not (skip and fnmatch.fnmatch(f, skip))]
+        args = shlex.split(found[1]) + chosen + shlex.split(found[4])
+    else:
+        args = shlex.split(line)
+        if args[0] not in ("black", "isort") or "--check" not in args:
+            sys.exit("a line of the job this check cannot run: " + line)
+        at = args.index("--check") - 1
+        folder = args[at].removeprefix("./").rstrip("/")
+        chosen = [f for f in files if f.startswith(folder + "/")]
+        args[at:at + 1] = chosen
+    if not chosen:
+        continue
+    if args[0] in ("python", "python3"):
+        args[0] = sys.executable
+    print("+", shlex.join(args), flush=True)
+    if subprocess.run(args).returncode:
+        failed.append(args[0].rsplit("/", 1)[-1] + " " + " ".join(args[1:3]))
+if failed:
+    sys.exit("failed: " + "; ".join(failed))
+''', "{changed_files}"]
+config_paths = [".github/workflows/format.yml", "pyproject.toml", ".pylintrc", "tests/.pylintrc"]
+# The repo states these tools and their commands for an agent in this section (from 2026-08-04); its contributor guide's
+# section "Continuous Integration Checks" of doc/development/guide/pullrequests.rst says the same in 5,047 characters,
+# more than `gap` quotes.
+rule_file = "AGENTS.md"
+rule_section = "Linting and formatting"
+
+[[gate]]
+name = "tach"
+# CI's Validate module imports job: `tach check` over the whole repo (it has no per-file mode), with the tach the
+# workflow pins (/opt/ci-tach, linked as `tach`). The job's two `tach report` lines print and fail nothing.
+source = ".github/workflows/module-validation.yml, job tach, step `Run tach`"
+command = ["tach", "check"]
+config_paths = ["tach.toml", ".github/workflows/module-validation.yml"]
+base_must_pass = true
+
+[[gate]]
+name = "changelog"
+# The repo's rule that every pull request adds an entry to the changelog: the Changelog Reminder workflow comments on a
+# pull request whose changed files match none of its `changelog_regex` (doc/releases/changelog-dev.md, then .rst from
+# 2026-10-23), and fails no job. The command is that match, read from the base's workflow. A base commit changes no
+# file, so it never passes there.
+source = ".github/workflows/changelog_reminder.yml, job remind (peterjgrainger/action-changelog-reminder), `changelog_regex`"
+command = ["{python}", "-c", '''
+import pathlib, re, sys
+rule = re.search(r"changelog_regex:\s*['\"]([^'\"]+)['\"]", pathlib.Path(".github/workflows/changelog_reminder.yml").read_text())[1]
+if not any(re.search(rule, f) for f in sys.argv[1:]):
+    sys.exit("no changed file matches " + rule)
+''', "{changed_files}"]
+config_paths = [".github/workflows/changelog_reminder.yml"]
+rule_file = "doc/development/guide/pullrequests.rst"
+rule_section = "Ready for review?"

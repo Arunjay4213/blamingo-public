@@ -1,0 +1,87 @@
+getsentry/sentry-python run v3
+candidates: {'Rejected(DescriptionLeaksFix)': 3, 'Rejected(NoSourceChange)': 27, 'Rejected(NoTestChange)': 236, 'Rejected(NotRed)': 3, 'Rejected(OtherBaseBranch)': 397, 'Rejected(UnsupportedSubproject)': 284, 'Validated': 47}
+attempts: {'Graded(Fail)': 22, 'Graded(Pass)': 47}
+
+label sonnet-working (agent claude-code, model claude-sonnet-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, provider Foundry, remote flags Off, shell ContainerShell, statement PullRequestWithInterface): 69 attempts, states {'Graded(Fail)': 22, 'Graded(Pass)': 47}
+  tasks passed in any attempt: 16/23 (70%)
+  attempts passed:             47/69 (68%)   (graded attempts per task: [3])
+  passed per round:            15/23 16/23 16/23; spread between rounds 1
+  by authorship of the task:   AgentWritten 3/3 attempts passed on 1 tasks; NotStated 44/66 attempts passed on 22 tasks
+  mean per attempt, every attempt (69): cost $0.0548, turns 7.4, test calls -, test seconds -, ended at the turn limit 0, killed at the time limit and graded 0, test calls killed at the time limit 0, tool calls denied, refused or restricted 0.000 per attempt (0 attempts with one), shell calls 3.12 (of them not exit 0: 0.13), shell seconds 38.5, shell calls killed at the time limit 0
+  Errored, every attempt:      none
+  cost: $3.7822 total, $0.0548 per attempt with a measured cost
+  per area (folder of the files the human fix changed; a task in two areas counts in both):
+    sentry_sdk                   tasks 13/20 (65%)    attempts 38/60 (63%)
+    sentry_sdk/crons             tasks 1/1 (100%)     attempts 3/3 (100%)
+    sentry_sdk/integrations      tasks 2/3 (67%)      attempts 6/9 (67%)
+    sentry_sdk/profiler          tasks 0/1 (0%)       attempts 0/3 (0%)
+  failed: getsentry__sentry-python-6702 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-6702/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-6702/attempt-1/diff.patch
+  failed: getsentry__sentry-python-6702 attempt-2 (#2): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-6702/attempt-2/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-6702/attempt-2/diff.patch
+  failed: getsentry__sentry-python-6702 attempt-3 (#3): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-6702/attempt-3/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-6702/attempt-3/diff.patch
+  failed: getsentry__sentry-python-6757 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-6757/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-6757/attempt-1/diff.patch
+  failed: getsentry__sentry-python-6757 attempt-2 (#2): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-6757/attempt-2/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-6757/attempt-2/diff.patch
+  failed: getsentry__sentry-python-6757 attempt-3 (#3): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-6757/attempt-3/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-6757/attempt-3/diff.patch
+  failed: getsentry__sentry-python-6821 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-6821/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-6821/attempt-1/diff.patch
+  failed: getsentry__sentry-python-7143 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7143/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7143/attempt-1/diff.patch
+  failed: getsentry__sentry-python-7143 attempt-2 (#2): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7143/attempt-2/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7143/attempt-2/diff.patch
+  failed: getsentry__sentry-python-7143 attempt-3 (#3): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7143/attempt-3/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7143/attempt-3/diff.patch
+  failed: getsentry__sentry-python-7144 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7144/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7144/attempt-1/diff.patch
+  failed: getsentry__sentry-python-7144 attempt-2 (#2): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7144/attempt-2/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7144/attempt-2/diff.patch
+  failed: getsentry__sentry-python-7144 attempt-3 (#3): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7144/attempt-3/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7144/attempt-3/diff.patch
+  failed: getsentry__sentry-python-7274 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7274/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7274/attempt-1/diff.patch
+  failed: getsentry__sentry-python-7274 attempt-2 (#2): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7274/attempt-2/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7274/attempt-2/diff.patch
+  failed: getsentry__sentry-python-7274 attempt-3 (#3): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7274/attempt-3/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7274/attempt-3/diff.patch
+  failed: getsentry__sentry-python-7692 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7692/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7692/attempt-1/diff.patch
+  failed: getsentry__sentry-python-7692 attempt-2 (#2): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7692/attempt-2/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7692/attempt-2/diff.patch
+  failed: getsentry__sentry-python-7692 attempt-3 (#3): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7692/attempt-3/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7692/attempt-3/diff.patch
+  failed: getsentry__sentry-python-7933 attempt-1 (#1): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7933/attempt-1/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7933/attempt-1/diff.patch
+  failed: getsentry__sentry-python-7933 attempt-2 (#2): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7933/attempt-2/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7933/attempt-2/diff.patch
+  failed: getsentry__sentry-python-7933 attempt-3 (#3): hidden tests Failed (exit 1)
+      transcript: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7933/attempt-3/transcript.jsonl
+      diff: ~/blamingo-runs/getsentry__sentry-python/v3/attempts/getsentry__sentry-python-7933/attempt-3/diff.patch
+
+run-set commands:
+  2026-11-19T17:36:54+00:00 sonnet-working claude-sonnet-5-5: Completed, measured $0.2886
+  2026-11-19T18:51:53+00:00 sonnet-working claude-sonnet-5-5: Completed, measured $3.4936

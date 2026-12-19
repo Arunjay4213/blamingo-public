@@ -1,0 +1,20 @@
+FF.                                                                      [100%]
+=================================== FAILURES ===================================
+___________ test_if_table_with_extend_and_marker_in_deps_is_rejected ___________
+tests/config/loader/test_toml_marker_with_extend.py:46: in test_if_table_with_extend_and_marker_in_deps_is_rejected
+    assert config_rejects_deps(project)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/config/loader/test_toml_marker_with_extend.py:27: in config_rejects_deps
+    assert "value" not in lines
+E   AssertionError: assert 'value' not in ['demo-base', 'value', 'marker']
+__________ test_env_table_with_extend_and_marker_in_deps_is_rejected ___________
+tests/config/loader/test_toml_marker_with_extend.py:63: in test_env_table_with_extend_and_marker_in_deps_is_rejected
+    assert config_rejects_deps(project)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/config/loader/test_toml_marker_with_extend.py:27: in config_rejects_deps
+    assert "value" not in lines
+E   AssertionError: assert 'value' not in ['demo-base', 'value', 'marker']
+=========================== short test summary info ============================
+FAILED tests/config/loader/test_toml_marker_with_extend.py::test_if_table_with_extend_and_marker_in_deps_is_rejected
+FAILED tests/config/loader/test_toml_marker_with_extend.py::test_env_table_with_extend_and_marker_in_deps_is_rejected
+2 failed, 1 passed in 0.32s

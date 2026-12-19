@@ -1,0 +1,452 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 43678,
+   "prompt_sha256": "01a7bffa01508f7903d78d37dac2a7c75a45684096463116a69c0fe565aa624b",
+   "reply_sha256": "1ec3d7626453e3e333537df606fc4a19ca0c195c12abc1605294ff53f1eb77a0"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 6371,
+   "prompt_sha256": "6ca95659d353e594f6e57d25224f13bf74be1b7c1fbc0edab5a8287bdc31d3ea",
+   "reply_sha256": "3dfe40de7ba0ea3c11715264fefc1747acc51db8687e8dbc6592ed287f69c734"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 85491,
+   "prompt_sha256": "dacda1688e034f004f9fa8a3ceeea3ed355e1cb55d02906fc9390a84b8b88971",
+   "reply_sha256": "9f579915e1d02806543133a2b366b315bfb0ece68eb606429efe6ce768bee528"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 85491,
+   "prompt_sha256": "dacda1688e034f004f9fa8a3ceeea3ed355e1cb55d02906fc9390a84b8b88971",
+   "reply_sha256": "c69f7a3967b1e61d8d2ecbfbceba5a14435d2f4c9a91696255b5418b02023be6"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 85491,
+   "prompt_sha256": "dacda1688e034f004f9fa8a3ceeea3ed355e1cb55d02906fc9390a84b8b88971",
+   "reply_sha256": "2406f1660798152eca61bbd40538106d581d9dff9b19759147c1b5ad492bb4df"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 6757,
+   "prompt_sha256": "48ed58bfd85ea54a6d3e127223ef537c75721db582c6118c3af804a8456a6443",
+   "reply_sha256": "64eefabb8b757f5fbc7cdf8772e4fce92c727329d62f63e2ee18d9ee97b4c6a2"
+  },
+  {
+   "call": "stand_in",
+   "prompt_chars": 2137,
+   "prompt_sha256": "0512aac9c1fa4603a94d96f5140426c6fb21b28ca47cbf4953d791dc2d2a1ec6",
+   "reply_sha256": "a298947b85884355cc7c461bee7f2685e7f55dd33eeef408156e33ec8d891c6d"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 129722,
+   "prompt_sha256": "89db85d2e28c8f1f8284fb040641943f301fea7402b71848093bdf11b7339557",
+   "reply_sha256": "70e3e67af1f2ef7e15028e1bd36fb4e9da36184ddf70179a7693065a36dc8dbd"
+  }
+ ],
+ "case": {
+  "edits": {
+   "edits": [
+    {
+     "first_line": 33,
+     "kind": "Negated",
+     "last_line": 33,
+     "path": "src/tox/config/loader/str_convert.py",
+     "scope": "StrConvert.to_path",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 34,
+     "kind": "Removed",
+     "last_line": 34,
+     "path": "src/tox/config/loader/str_convert.py",
+     "scope": "StrConvert.to_path",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 35,
+     "kind": "Removed",
+     "last_line": 35,
+     "path": "src/tox/config/loader/str_convert.py",
+     "scope": "StrConvert.to_path",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 166,
+     "kind": "Removed",
+     "last_line": 168,
+     "path": "src/tox/config/loader/str_convert.py",
+     "scope": "src.tox.config.loader.str_convert",
+     "scope_kind": "Module",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 18,
+     "kind": "Removed",
+     "last_line": 18,
+     "path": "src/tox/config/loader/toml/__init__.py",
+     "scope": "src.tox.config.loader.toml",
+     "scope_kind": "Module",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 31,
+     "kind": "Removed",
+     "last_line": 31,
+     "path": "src/tox/config/loader/toml/__init__.py",
+     "scope": "src.tox.config.loader.toml",
+     "scope_kind": "Module",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 158,
+     "kind": "Removed",
+     "last_line": 158,
+     "path": "src/tox/config/loader/toml/__init__.py",
+     "scope": "TomlLoader.to_path",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    }
+   ],
+   "left_out": [],
+   "not_edited": [
+    "docs/changelog/4227.bugfix.rst",
+    "docs/reference/config.rst"
+   ],
+   "not_run": 0,
+   "not_valid_python": 0,
+   "noticed": 2,
+   "state": "Ran",
+   "unnoticed": 5
+  },
+  "repo": "tox-dev/tox",
+  "shape": {
+   "agreed": "NotProposed",
+   "faults": [],
+   "proposed": [],
+   "state": "NothingProposed"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 8,
+     "usd": 0.0
+    }
+   },
+   "calls": 8,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Stated",
+     "name": "R1",
+     "text": "Expected: An unset path setting must not resolve to the current directory for cleanup."
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "In string lists, drop empty tokens as today; reject an explicit empty string element in a TOML list."
+     ],
+     "topic": "Empty entries in lists of paths"
+    },
+    {
+     "choices": [
+      "Reject it with a configuration error instead of turning it into the current directory. Do not silently fall back to the setting's default either."
+     ],
+     "topic": "Empty value for a path setting"
+    },
+    {
+     "choices": [
+      "Still accept it and resolve it against tox_root as today. Only the empty value is blocked; no extra guard against clearing the project directory."
+     ],
+     "topic": "Explicit '.' or a path naming the project directory"
+    },
+    {
+     "choices": [
+      "Values like {env:SCRATCH_DIR:/some/default} keep working, because the default makes the value non-empty."
+     ],
+     "topic": "Fallback syntax"
+    },
+    {
+     "choices": [
+      "A setting typed as an optional path keeps its current behaviour: an empty value means unset (None) and is not an error."
+     ],
+     "topic": "Optional path settings"
+    },
+    {
+     "choices": [
+      "The affected environment fails before any directory is created or cleared, and tox exits non-zero. Other environments are handled as usual."
+     ],
+     "topic": "Outcome of the run"
+    },
+    {
+     "choices": [
+      "Accept non-string Path values as given. Only empty or whitespace strings are rejected."
+     ],
+     "topic": "Path objects passed directly by plugins"
+    },
+    {
+     "choices": [
+      "Leave substitution as it is, so an unset variable with no default still expands to an empty string. The error is raised when that empty result is turned into a path."
+     ],
+     "topic": "Unset {env:VAR} substitution"
+    },
+    {
+     "choices": [
+      "Apply the same rejection to ini, toml, in-memory/plugin string values, and -x/--override values."
+     ],
+     "topic": "Which config sources are covered"
+    },
+    {
+     "choices": [
+      "Every path-typed setting (env_dir, env_tmp_dir, env_log_dir, work_dir, temp_dir, plugin paths and others), not only env_tmp_dir."
+     ],
+     "topic": "Which settings are covered"
+    },
+    {
+     "choices": [
+      "Treat a value that is only whitespace the same as an empty value and reject it."
+     ],
+     "topic": "Whitespace-only value"
+    },
+    {
+     "choices": [
+      "Show the load-failure message for that key in the usual inline error form instead of printing the project directory."
+     ],
+     "topic": "tox config output for an empty path"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [],
+     "state": "HeldAtTheSeal",
+     "told": ""
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "Sealable",
+   "files": {
+    "tests/config/loader/test_unset_path_setting_not_cwd.py": "from __future__ import annotations\n\nimport os\n\nUNSET_NAME = \"TOX_TEST_UNSET_SCRATCH_DIR_9VVLCGOJ\"\nMAIN_PY = \"print('uncommitted work')\\n\"\n\n\ndef _tox_ini(key: str, value: str) -> str:\n    return (\n        \"[tox]\\n\"\n        \"no_package = true\\n\"\n        \"\\n\"\n        \"[testenv]\\n\"\n        + key\n        + \" = \"\n        + value\n        + \"\\n\"\n        + \"commands = python -c \\\"print('testing')\\\"\\n\"\n    )\n\n\ndef _make_project(tox_project, key: str, value: str, extra=None):\n    files = {\n        \"tox.ini\": _tox_ini(key, value),\n        \"src\": {\"main.py\": MAIN_PY},\n    }\n    if extra:\n        files.update(extra)\n    return tox_project(files)\n\n\ndef _assert_checkout_intact(project) -> None:\n    entries = {entry.name for entry in project.path.iterdir()}\n    assert \"tox.ini\" in entries\n    assert \"src\" in entries\n    assert (project.path / \"tox.ini\").is_file()\n    assert (project.path / \"src\" / \"main.py\").read_text() == MAIN_PY\n\n\ndef test_unset_variable_for_env_tmp_dir_leaves_project_directory_intact(tox_project):\n    \"\"\"An env_tmp_dir set from an unset environment variable does not make tox clear the project directory.\n\n    Checks the answer on: R1\n    \"\"\"\n    assert UNSET_NAME not in os.environ\n    project = _make_project(tox_project, \"env_tmp_dir\", \"{env:\" + UNSET_NAME + \"}\")\n    project.run(\"r\", \"-e\", \"py\", raise_on_config_fail=False)\n    _assert_checkout_intact(project)\n\n\ndef test_unset_variable_for_env_log_dir_leaves_project_directory_intact(tox_project):\n    \"\"\"An env_log_dir set from an unset environment variable does not make tox clear the project directory.\n\n    Checks the answer on: R1\n    \"\"\"\n    assert UNSET_NAME not in os.environ\n    project = _make_project(tox_project, \"env_log_dir\", \"{env:\" + UNSET_NAME + \"}\")\n    project.run(\"r\", \"-e\", \"py\", raise_on_config_fail=False)\n    _assert_checkout_intact(project)\n\n\ndef test_env_tmp_dir_naming_a_directory_is_cleared_and_project_kept(tox_project):\n    \"\"\"An env_tmp_dir that resolves to a real scratch directory gets emptied while the project files stay.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    assert UNSET_NAME not in os.environ\n    project = _make_project(\n        tox_project,\n        \"env_tmp_dir\",\n        \"{env:\" + UNSET_NAME + \":scratch}\",\n        extra={\"scratch\": {\"leftover.txt\": \"old\"}},\n    )\n    project.run(\"r\", \"-e\", \"py\", raise_on_config_fail=False)\n    _assert_checkout_intact(project)\n    assert (project.path / \"scratch\").is_dir()\n    assert not (project.path / \"scratch\" / \"leftover.txt\").exists()\n"
+   },
+   "files_left_out": [
+    {
+     "path": "src/tox/config/sets.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "src/tox/config/loader/replacer.py",
+     "reason": "InPartForSize"
+    }
+   ],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [
+    {
+     "asked": "NobodySettledIt",
+     "choice": "",
+     "choices": [
+      "Use the existing load-failure format, e.g. \"failed to load py.env_tmp_dir: path value cannot be empty\". It is reported without a traceback.",
+      "Use the existing wrapper format with a path-specific reason, e.g. \"failed to load py.env_tmp_dir: path value is empty\"."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "Error message wording"
+    }
+   ],
+   "requirement_changes": [],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "Expected: An unset path setting must not resolve to the current directory for cleanup."
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "tox-dev__tox-4330",
+  "tests": [
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "An env_tmp_dir set from an unset environment variable does not make tox clear the project directory.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/config/loader/test_unset_path_setting_not_cwd.py::test_unset_variable_for_env_tmp_dir_leaves_project_directory_intact"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "An env_log_dir set from an unset environment variable does not make tox clear the project directory.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/config/loader/test_unset_path_setting_not_cwd.py::test_unset_variable_for_env_log_dir_leaves_project_directory_intact"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "An env_tmp_dir that resolves to a real scratch directory gets emptied while the project files stay.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/config/loader/test_unset_path_setting_not_cwd.py::test_env_tmp_dir_naming_a_directory_is_cleared_and_project_kept"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "gold",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "42d5a4511494c3b7d61da06df94f6c91e643e8e75ba5daa36e07cb555471fc2e",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 1,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 1
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 1,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 1
+   },
+   "by_ending": {
+    "Sealable": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "Ran": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 2,
+    "total": 7,
+    "unnoticed": 5
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 3,
+    "tests": 3
+   },
+   "spend": {
+    "calls": 8,
+    "usd": 0.0
+   }
+  }
+ }
+}

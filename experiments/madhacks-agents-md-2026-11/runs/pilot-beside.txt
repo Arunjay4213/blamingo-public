@@ -1,0 +1,8 @@
+matched cells 20 on 10 tasks
+  ke-none: cost mean $0.5598 (sum $11.1968, 0 not measured); turns mean 12.95; README.md touched 11/20; killed at the time limit 0
+  ke-whole-suite: cost mean $0.5689 (sum $11.3778, 0 not measured); turns mean 13.00; README.md touched 9/20; killed at the time limit 0
+  cost: ke-whole-suite higher on 7 tasks, lower on 3; sign test p = 0.3438
+  turns: ke-whole-suite higher on 6 tasks, lower on 4; sign test p = 0.7539
+  README.md touched: ke-whole-suite minus ke-none -2 attempts, stratified permutation test p = 0.5
+  authorship AgentWritten: 8 matched cells; cost mean ke-none $0.4347, ke-whole-suite $0.4717
+  authorship NotStated: 12 matched cells; cost mean ke-none $0.6432, ke-whole-suite $0.6337

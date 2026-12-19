@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0 -- /opt/venv/bin/python
+rootdir: /work
+configfile: pyproject.toml
+plugins: forked-1.6.0, cov-7.1.0, localserver-0.10.0, asyncio-1.4.0, timeout-2.4.0, anyio-4.14.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 8 items
+
+tests/test_top_level_trace_lifecycle_ignore_spans.py::test_default_init_does_not_enable_span_streaming PASSED
+tests/test_top_level_trace_lifecycle_ignore_spans.py::test_default_init_ignores_no_spans PASSED
+tests/test_top_level_trace_lifecycle_ignore_spans.py::test_default_options_contain_trace_lifecycle_and_ignore_spans PASSED
+tests/test_top_level_trace_lifecycle_ignore_spans.py::test_trace_lifecycle_is_accepted_by_init_and_kept_in_options PASSED
+tests/test_top_level_trace_lifecycle_ignore_spans.py::test_top_level_trace_lifecycle_stream_enables_span_streaming PASSED
+tests/test_top_level_trace_lifecycle_ignore_spans.py::test_top_level_trace_lifecycle_static_does_not_enable_span_streaming PASSED
+tests/test_top_level_trace_lifecycle_ignore_spans.py::test_ignore_spans_is_accepted_by_init_and_kept_in_options PASSED
+tests/test_top_level_trace_lifecycle_ignore_spans.py::test_top_level_ignore_spans_marks_matching_span_as_ignored PASSED
+
+=============================== warnings summary ===============================
+tests/test_top_level_trace_lifecycle_ignore_spans.py::test_ignore_spans_is_accepted_by_init_and_kept_in_options
+  /work/sentry_sdk/client.py:519: UserWarning: The `ignore_spans` parameter only works in span streaming mode (`trace_lifecycle="stream"`).
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 5 durations ==============================
+0.01s call     tests/test_top_level_trace_lifecycle_ignore_spans.py::test_default_init_does_not_enable_span_streaming
+0.00s setup    tests/test_top_level_trace_lifecycle_ignore_spans.py::test_default_init_does_not_enable_span_streaming
+0.00s call     tests/test_top_level_trace_lifecycle_ignore_spans.py::test_default_init_ignores_no_spans
+0.00s call     tests/test_top_level_trace_lifecycle_ignore_spans.py::test_top_level_trace_lifecycle_stream_enables_span_streaming
+0.00s call     tests/test_top_level_trace_lifecycle_ignore_spans.py::test_trace_lifecycle_is_accepted_by_init_and_kept_in_options
+========================= 8 passed, 1 warning in 0.11s =========================

@@ -1,0 +1,380 @@
+{
+  "task_id": "tox-dev__tox-4345",
+  "repo": "tox-dev/tox",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "Expected: tox should reject a bootstrap cache parent that resolves outside the work directory before creating a lock or environment there.",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Cache parent that exists as a regular file",
+        "choices": [
+          "Leave the current behaviour unchanged: mkdir raises an OS error and the environment fails.",
+          "Report it as a Fail saying the bootstrap cache parent is not a directory, instead of an uncaught FileExistsError.",
+          "Report it as the same tox `Fail` error naming the path, instead of a raw `FileExistsError` traceback."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Error message wording",
+        "choices": [
+          "\"virtualenv bootstrap cache <cache parent path> resolves to <resolved path>, outside the work directory <work_dir>\"",
+          "\"virtualenv bootstrap cache parent <path> resolves to <resolved>, outside work directory <work_dir>; remove it and retry\""
+        ],
+        "asked": "Settled",
+        "said": "SomethingElse",
+        "choice": "The error message is the fixed text \"bootstrap cache directory must stay within work directory\", with no paths in it.",
+        "quote": "tox raises `Fail(\"bootstrap cache directory must stay within work directory\")` for a parent that already resolves outside `work_dir`, including a POSIX symlink or Windows junction.",
+        "quote_from": [
+          "PullRequest"
+        ],
+        "name": "Q1"
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Link at the cache parent whose target stays inside the work directory",
+        "choices": [
+          "Accept it. Only reject when the resolved cache parent is not within the resolved work directory.",
+          "Reject when `<work_dir>/.virtualenv-bootstrap` is a symlink or junction, or when its resolved path differs from the resolved work directory joined with `.virtualenv-bootstrap`. This includes links that point elsewhere inside the work directory."
+        ],
+        "asked": "Settled",
+        "said": "AChoice",
+        "choice": "Accept it. Only reject when the resolved cache parent is not within the resolved work directory.",
+        "quote": "The guard allows cache parents that resolve inside `work_dir`.",
+        "quote_from": [
+          "PullRequest"
+        ],
+        "name": "Q2"
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Automatic repair of the planted junction",
+        "choices": [
+          "Do not delete or replace it. Report the error and leave it for the user to remove."
+        ]
+      },
+      {
+        "topic": "Dangling junction whose target does not exist",
+        "choices": [
+          "Resolve non-strictly and reject it if the target lies outside the work directory; do not create the target."
+        ]
+      },
+      {
+        "topic": "Digest directory that is itself a link",
+        "choices": [
+          "Keep the current behaviour: unlink the stale link and then create a fresh directory, which fails if a link is re-planted."
+        ]
+      },
+      {
+        "topic": "Environments where no interpreter is found",
+        "choices": [
+          "No change: the bootstrap and its check are not run, and the environment is skipped as before."
+        ]
+      },
+      {
+        "topic": "Platforms covered by the check",
+        "choices": [
+          "Apply the containment check on all platforms, so a POSIX symlink at .virtualenv-bootstrap is rejected the same way as a Windows junction."
+        ]
+      },
+      {
+        "topic": "Reusing an existing valid bootstrap reached through a redirecting cache parent",
+        "choices": [
+          "Run the containment check before the fast-path reuse check as well, so an already-populated bootstrap outside the work directory is rejected rather than executed."
+        ]
+      },
+      {
+        "topic": "What happens when the cache parent resolves outside the work directory",
+        "choices": [
+          "Fail the environment with a tox configuration-style error (Fail). Do not create the lock file, the digest directory or the venv, and leave the junction and its target untouched."
+        ]
+      },
+      {
+        "topic": "When the check runs relative to the lock and venv creation",
+        "choices": [
+          "Check after creating or confirming the parent directory, and again inside the lock before creating the digest directory, so no lock file or environment is created when the check fails."
+        ]
+      },
+      {
+        "topic": "Work directory that is itself a link or junction",
+        "choices": [
+          "Allow it. Compare against the resolved work directory, so a relocated .tox keeps working."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "Expected: tox should reject a bootstrap cache parent that resolves outside the work directory before creating a lock or environment there."
+      },
+      {
+        "name": "Q1",
+        "basis": "Answered",
+        "text": "Error message wording The people of the change settled it as none of the choices on offer. In their words: \"tox raises `Fail(\"bootstrap cache directory must stay within work directory\")` for a parent that already resolves outside `work_dir`, including a POSIX symlink or Windows junction.\""
+      },
+      {
+        "name": "Q2",
+        "basis": "Answered",
+        "text": "Link at the cache parent whose target stays inside the work directory The people of the change settled it: Accept it. Only reject when the resolved cache parent is not within the resolved work directory. In their words: \"The guard allows cache parents that resolve inside `work_dir`.\""
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_link.py": "import hashlib\nimport os\nimport sys\nfrom pathlib import Path\n\nimport pytest\n\nfrom tox.tox_env.errors import Fail\nfrom tox.tox_env.python.virtual_env.subprocess_adapter import ensure_bootstrap\n\npytestmark = pytest.mark.skipif(sys.platform == \"win32\", reason=\"uses POSIX symlinks and a shell script interpreter\")\n\nSPEC = \"virtualenv<20.22.0\"\nMESSAGE = \"bootstrap cache directory must stay within work directory\"\n\n\ndef digest_of(spec: str) -> str:\n    return hashlib.sha256(spec.encode()).hexdigest()[:16]\n\n\ndef make_link(link: Path, target: Path | str) -> None:\n    try:\n        os.symlink(target, link, target_is_directory=True)\n    except (OSError, NotImplementedError):\n        pytest.skip(\"cannot create symlinks here\")\n\n\ndef plant_lock_dir(cache_dir: Path) -> Path:\n    lock = cache_dir / f\"{digest_of(SPEC)}.lock\"\n    lock.mkdir(parents=True)\n    return lock\n\n\ndef plant_fake_python(cache_dir: Path) -> Path:\n    bin_dir = cache_dir / digest_of(SPEC) / \"bin\"\n    bin_dir.mkdir(parents=True)\n    python = bin_dir / \"python\"\n    python.write_text(\"#!/bin/sh\\necho 20.21.0\\n\", encoding=\"utf-8\")\n    python.chmod(0o755)\n    return python\n\n\ndef test_symlinked_cache_parent_outside_work_dir_raises_fail_with_message(tmp_path: Path) -> None:\n    \"\"\"A cache parent symlinked to a directory outside the work directory makes ensure_bootstrap raise Fail with the agreed message.\n\n    Checks the answer on: Q1\n    \"\"\"\n    work_dir = tmp_path / \"work\"\n    victim = tmp_path / \"victim\"\n    work_dir.mkdir()\n    victim.mkdir()\n    make_link(work_dir / \".virtualenv-bootstrap\", victim)\n    plant_lock_dir(victim)\n\n    with pytest.raises(Fail) as excinfo:\n        ensure_bootstrap(work_dir, SPEC)\n\n    assert str(excinfo.value) == MESSAGE\n\n\ndef test_relative_symlinked_cache_parent_outside_work_dir_raises_fail_with_message(tmp_path: Path) -> None:\n    \"\"\"A cache parent given as a relative symlink that leaves the work directory is rejected with the agreed message.\n\n    Checks the answer on: Q1\n    \"\"\"\n    work_dir = tmp_path / \"work\"\n    victim = tmp_path / \"victim\"\n    work_dir.mkdir()\n    victim.mkdir()\n    make_link(work_dir / \".virtualenv-bootstrap\", Path(\"..\") / \"victim\")\n    plant_lock_dir(victim)\n\n    with pytest.raises(Fail) as excinfo:\n        ensure_bootstrap(work_dir, SPEC)\n\n    assert str(excinfo.value) == MESSAGE\n\n\ndef test_symlinked_cache_parent_outside_work_dir_leaves_target_untouched(tmp_path: Path) -> None:\n    \"\"\"When the cache parent resolves outside the work directory nothing new is written into the link target.\n\n    Checks the answer on: R1\n    \"\"\"\n    work_dir = tmp_path / \"work\"\n    victim = tmp_path / \"victim\"\n    work_dir.mkdir()\n    victim.mkdir()\n    make_link(work_dir / \".virtualenv-bootstrap\", victim)\n    lock = plant_lock_dir(victim)\n\n    with pytest.raises(Fail):\n        ensure_bootstrap(work_dir, SPEC)\n\n    assert sorted(os.listdir(victim)) == [lock.name]\n    assert list(lock.iterdir()) == []\n    assert not (victim / digest_of(SPEC)).exists()\n    assert list(victim.rglob(\"pyvenv.cfg\")) == []\n\n\ndef test_plain_cache_parent_reuses_cached_bootstrap(tmp_path: Path) -> None:\n    \"\"\"A plain cache directory inside the work directory with a matching bootstrap interpreter is reused.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    work_dir = tmp_path / \"work\"\n    work_dir.mkdir()\n    python = plant_fake_python(work_dir / \".virtualenv-bootstrap\")\n\n    result = ensure_bootstrap(work_dir, SPEC)\n\n    assert result.resolve() == python.resolve()\n\n\ndef test_symlinked_cache_parent_inside_work_dir_reuses_cached_bootstrap(tmp_path: Path) -> None:\n    \"\"\"A cache parent linked to a directory that stays inside the work directory is accepted and its bootstrap reused.\n\n    Checks the answer on: Q2\n    Guards existing behaviour.\n    \"\"\"\n    work_dir = tmp_path / \"work\"\n    real_cache = work_dir / \"real-cache\"\n    real_cache.mkdir(parents=True)\n    make_link(work_dir / \".virtualenv-bootstrap\", real_cache)\n    python = plant_fake_python(real_cache)\n\n    result = ensure_bootstrap(work_dir, SPEC)\n\n    assert result.resolve() == python.resolve()\n\n\ndef test_symlinked_cache_parent_inside_work_dir_is_not_rejected_before_locking(tmp_path: Path) -> None:\n    \"\"\"A cache parent linked inside the work directory goes on to take the lock instead of being rejected with Fail.\n\n    Checks the answer on: Q2\n    Guards existing behaviour.\n    \"\"\"\n    work_dir = tmp_path / \"work\"\n    real_cache = work_dir / \"real-cache\"\n    real_cache.mkdir(parents=True)\n    make_link(work_dir / \".virtualenv-bootstrap\", real_cache)\n    plant_lock_dir(real_cache)\n\n    with pytest.raises(OSError):\n        ensure_bootstrap(work_dir, SPEC)\n\n    assert not (real_cache / digest_of(SPEC)).exists()\n\n\ndef test_symlinked_work_dir_with_plain_cache_parent_is_accepted(tmp_path: Path) -> None:\n    \"\"\"When the work directory itself is a link, a plain cache directory inside it resolves inside the resolved work directory and is used.\n\n    Checks the answer on: Q2\n    Guards existing behaviour.\n    \"\"\"\n    real_work = tmp_path / \"real-work\"\n    real_work.mkdir()\n    work_dir = tmp_path / \"work-link\"\n    make_link(work_dir, real_work)\n    python = plant_fake_python(real_work / \".virtualenv-bootstrap\")\n\n    result = ensure_bootstrap(work_dir, SPEC)\n\n    assert result.resolve() == python.resolve()\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_link.py::test_symlinked_cache_parent_outside_work_dir_raises_fail_with_message",
+      "behaviour": "A cache parent symlinked to a directory outside the work directory makes ensure_bootstrap raise Fail with the agreed message.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "planted": "Failed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_link.py::test_relative_symlinked_cache_parent_outside_work_dir_raises_fail_with_message",
+      "behaviour": "A cache parent given as a relative symlink that leaves the work directory is rejected with the agreed message.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "planted": "Failed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_link.py::test_symlinked_cache_parent_outside_work_dir_leaves_target_untouched",
+      "behaviour": "When the cache parent resolves outside the work directory nothing new is written into the link target.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "planted": "Failed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_link.py::test_plain_cache_parent_reuses_cached_bootstrap",
+      "behaviour": "A plain cache directory inside the work directory with a matching bootstrap interpreter is reused.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "planted": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_link.py::test_symlinked_cache_parent_inside_work_dir_reuses_cached_bootstrap",
+      "behaviour": "A cache parent linked to a directory that stays inside the work directory is accepted and its bootstrap reused.",
+      "answer": "Q2",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "planted": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_link.py::test_symlinked_cache_parent_inside_work_dir_is_not_rejected_before_locking",
+      "behaviour": "A cache parent linked inside the work directory goes on to take the lock instead of being rejected with Fail.",
+      "answer": "Q2",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "planted": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_link.py::test_symlinked_work_dir_with_plain_cache_parent_is_accepted",
+      "behaviour": "When the work directory itself is a link, a plain cache directory inside it resolves inside the resolved work directory and is used.",
+      "answer": "Q2",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "planted": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Passed",
+      "engine_grade": "Passed"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "planted",
+      "verdict": "Failed",
+      "engine_grade": "Failed"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 3,
+    "unnoticed": 0,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "src/tox/tox_env/python/virtual_env/subprocess_adapter.py",
+        "scope_kind": "Function",
+        "scope": "ensure_bootstrap",
+        "first_line": 219,
+        "last_line": 219,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/subprocess_adapter.py",
+        "scope_kind": "Function",
+        "scope": "ensure_bootstrap",
+        "first_line": 220,
+        "last_line": 220,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/subprocess_adapter.py",
+        "scope_kind": "Function",
+        "scope": "ensure_bootstrap",
+        "first_line": 221,
+        "last_line": 221,
+        "kind": "Removed",
+        "state": "Noticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": [
+      "docs/changelog/+bootstrap-parent-link.bugfix.rst",
+      "docs/explanation.rst",
+      "docs/reference/config.rst"
+    ]
+  },
+  "spend": {
+    "calls": 8,
+    "usd": 0.820732,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 8,
+        "usd": 0.820732
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

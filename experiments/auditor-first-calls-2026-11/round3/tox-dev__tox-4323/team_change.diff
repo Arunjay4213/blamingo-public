@@ -1,0 +1,268 @@
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4323/base/docs/changelog/4236.bugfix.rst /var/tmp/auditor-pilot/tox-dev__tox-4323/gold/docs/changelog/4236.bugfix.rst
+--- /var/tmp/auditor-pilot/tox-dev__tox-4323/base/docs/changelog/4236.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4323/gold/docs/changelog/4236.bugfix.rst	2026-11-23 03:44:40.179967566 +0000
+@@ -0,0 +1,3 @@
++tox now expands ``${VAR}`` in requirements and constraints files using the environment running pip, including
++``pass_env`` and ``set_env``, instead of the tox process. A variable absent from that environment stays literal, so tox
++cannot put its host value in a fetched URL. To retain expansion, add it to ``pass_env`` or define it with ``set_env``.
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4323/base/docs/explanation.rst /var/tmp/auditor-pilot/tox-dev__tox-4323/gold/docs/explanation.rst
+--- /var/tmp/auditor-pilot/tox-dev__tox-4323/base/docs/explanation.rst	2026-11-23 03:44:39.729956600 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4323/gold/docs/explanation.rst	2026-11-23 03:44:40.181105641 +0000
+@@ -136,6 +136,10 @@
+ 5. **Injected variables** -- tox adds ``TOX_ENV_NAME``, ``TOX_WORK_DIR``, ``TOX_ENV_DIR``, ``VIRTUAL_ENV``,
+    ``PIP_USER=0``, and ``PYTHONIOENCODING=utf-8``. These cannot be overridden.
+ 
++tox also uses this environment when expanding ``${NAME}`` in dependency entries, requirement files, and constraint
++files. A variable absent from the composed environment stays literal; ``disallow_pass_env`` can exclude it, and
++``set_env`` can define it after that exclusion.
++
+ **PATH behavior**: because tox prepends the virtualenv ``bin/`` directory to ``PATH`` at step 3, commands like
+ ``python`` and ``pip`` resolve to the virtualenv versions. If you override ``PATH`` in ``set_env``, be aware that this
+ replaces the composed ``PATH`` entirely -- you should include ``{env_bin_dir}`` in your custom value to preserve
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4323/base/docs/reference/config.rst /var/tmp/auditor-pilot/tox-dev__tox-4323/gold/docs/reference/config.rst
+--- /var/tmp/auditor-pilot/tox-dev__tox-4323/base/docs/reference/config.rst	2026-11-23 03:44:39.731956649 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4323/gold/docs/reference/config.rst	2026-11-23 03:44:40.181105641 +0000
+@@ -2020,6 +2020,11 @@
+     still supply multiple requirements. tox also refuses a globbed requirement path containing a line break or ending
+     in a backslash.
+ 
++    tox expands ``${NAME}`` written in dependency entries and referenced requirement or constraint files from the
++    installer environment. Add a host variable to :ref:`pass_env` (unless :ref:`disallow_pass_env` excludes it), or
++    define it with :ref:`set_env`, to make it available. Otherwise the reference stays unexpanded. The same rule applies
++    to nested ``-r`` and ``-c`` files.
++
+     If you are only defining :pep:`508` requirements (aka no pip requirement files), you should use
+     :ref:`dependency_groups` instead.
+ 
+@@ -2060,6 +2065,7 @@
+     additional dependencies specified in :ref:`deps`, but will not be used when installing the package itself.
+     Each value must be a file path or URL. A substitution within one value cannot add a line break, end a line with a
+     backslash, or add a parsed pip option. tox still accepts options written on the same line in the configuration.
++    Variable references inside these files follow the :ref:`deps` expansion rules.
+     The file size and remote body deadline described under :ref:`deps` also apply.
+ 
+ .. conf::
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4323/base/src/tox/tox_env/python/pep723.py /var/tmp/auditor-pilot/tox-dev__tox-4323/gold/src/tox/tox_env/python/pep723.py
+--- /var/tmp/auditor-pilot/tox-dev__tox-4323/base/src/tox/tox_env/python/pep723.py	2026-11-23 03:44:39.738815272 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4323/gold/src/tox/tox_env/python/pep723.py	2026-11-23 03:44:40.181105641 +0000
+@@ -114,7 +114,12 @@
+                 msg = f"invalid dependency {dependency!r} in {self.conf['script']}: {exc}"
+                 raise Fail(msg) from exc
+         if dependencies:
+-            self._install(PythonDeps(dependencies, self.core.get("tox_root", Path)), type(self).__name__, "deps")
++            requirements: Final[PythonDeps] = PythonDeps(
++                dependencies,
++                self.core.get("tox_root", Path),
++                environment_provider=lambda: self.environment_variables,
++            )
++            self._install(requirements, type(self).__name__, "deps")
+ 
+     def _get_script_metadata(self) -> ScriptMetadata:
+         if self._script_metadata is None:
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4323/base/src/tox/tox_env/python/pip/pip_install.py /var/tmp/auditor-pilot/tox-dev__tox-4323/gold/src/tox/tox_env/python/pip/pip_install.py
+--- /var/tmp/auditor-pilot/tox-dev__tox-4323/base/src/tox/tox_env/python/pip/pip_install.py	2026-11-23 03:44:39.738956820 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4323/gold/src/tox/tox_env/python/pip/pip_install.py	2026-11-23 03:44:40.181105641 +0000
+@@ -99,7 +99,9 @@
+         self._env.conf.add_config(
+             keys=["constraints"],
+             of_type=PythonConstraints,
+-            factory=partial(PythonConstraints.factory, root),
++            factory=partial(
++                PythonConstraints.factory, root, environment_provider=lambda: self._env.environment_variables
++            ),
+             default=PythonConstraints("", root),
+             desc="constraints to apply to installed python dependencies",
+         )
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4323/base/src/tox/tox_env/python/pip/req/file.py /var/tmp/auditor-pilot/tox-dev__tox-4323/gold/src/tox/tox_env/python/pip/req/file.py
+--- /var/tmp/auditor-pilot/tox-dev__tox-4323/base/src/tox/tox_env/python/pip/req/file.py	2026-11-23 03:44:39.739415077 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4323/gold/src/tox/tox_env/python/pip/req/file.py	2026-11-23 03:44:40.181105641 +0000
+@@ -10,10 +10,10 @@
+ import sys
+ import urllib.parse
+ from argparse import ArgumentParser, Namespace
+-from collections.abc import Iterator
++from collections.abc import Iterator, Mapping
+ from pathlib import Path
+ from time import monotonic
+-from typing import TYPE_CHECKING, Any, Final, cast
++from typing import TYPE_CHECKING, Any, Final, Protocol, cast
+ from urllib.request import urlopen
+ 
+ from packaging.requirements import InvalidRequirement, Requirement
+@@ -27,8 +27,7 @@
+ if TYPE_CHECKING:
+     from io import BufferedIOBase
+ 
+-# Matches environment variable-style values in '${MY_VARIABLE_1}' with the variable name consisting of only uppercase
+-# letters, digits or the '_' (underscore). This follows the POSIX standard defined in IEEE Std 1003.1, 2013 Edition.
++# Restrict ``${NAME}`` to uppercase letters, digits, and ``_`` to avoid partial expansion and platform differences.
+ _ENV_VAR_RE = re.compile(
+     r"""
+     (?P<var>
+@@ -201,8 +200,14 @@
+ 
+ 
+ class RequirementsFile:
+-    def __init__(self, path: Path, constraint: bool) -> None:  # ruff:ignore[boolean-type-hint-positional-argument]
++    def __init__(
++        self,
++        path: Path,
++        constraint: bool,  # ruff:ignore[boolean-type-hint-positional-argument]
++        environment_provider: EnvironmentProvider | None = None,
++    ) -> None:
+         self._path = path
++        self._environment_provider: Final[EnvironmentProvider | None] = environment_provider
+         self._is_constraint: bool = constraint
+         self._opt = Namespace()
+         self._requirements: list[ParsedRequirement] | None = None
+@@ -528,23 +533,13 @@
+                 yield line_number, processed_line
+ 
+     def _expand_env_variables(self, lines_enum: ReqFileLines) -> ReqFileLines:
+-        """Replace all environment variables that can be retrieved via `os.getenv`.
+-
+-        The only allowed format for environment variables defined in the requirement file is `${MY_VARIABLE_1}` to
+-        ensure two things:
+-
+-        1. Strings that contain a `$` aren't accidentally (partially) expanded.
+-        2. Ensure consistency across platforms for requirement files.
+-
+-        These points are the result of a discussion on the `github pull request #3514
+-        <https://github.com/pypa/pip/pull/3514>`_. Valid characters in variable names follow the `POSIX standard
+-        <http://pubs.opengroup.org/onlinepubs/9699919799/>`_ and are limited to uppercase letter, digits and the `_`.
+-
+-        """
++        environment: Mapping[str, str] | None = None
+         for line_number, line in lines_enum:
+             expanded_line = line
+             for env_var, var_name in _ENV_VAR_RE.findall(expanded_line):
+-                value = os.getenv(var_name)
++                if environment is None:
++                    environment = os.environ if self._environment_provider is None else self._environment_provider()
++                value = environment.get(var_name)
+                 if not value:
+                     continue
+                 expanded_line = expanded_line.replace(env_var, value)
+@@ -602,6 +597,10 @@
+                 yield f"--{name.replace('_', '-')}", ",".join(sorted(getattr(opt, name)))
+ 
+ 
++class EnvironmentProvider(Protocol):
++    def __call__(self) -> Mapping[str, str]: ...
++
++
+ def protect_env_variables(text: str) -> str:
+     return text.replace("${", f"${_ENV_LITERAL_MARK}{{")
+ 
+@@ -615,6 +614,7 @@
+ 
+ 
+ __all__ = [
++    "EnvironmentProvider",
+     "ParsedRequirement",
+     "ReqFileLines",
+     "RequirementsFile",
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4323/base/src/tox/tox_env/python/pip/req_file.py /var/tmp/auditor-pilot/tox-dev__tox-4323/gold/src/tox/tox_env/python/pip/req_file.py
+--- /var/tmp/auditor-pilot/tox-dev__tox-4323/base/src/tox/tox_env/python/pip/req_file.py	2026-11-23 03:44:39.739415077 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4323/gold/src/tox/tox_env/python/pip/req_file.py	2026-11-23 03:44:40.181280622 +0000
+@@ -26,13 +26,22 @@
+     from pathlib import Path
+     from typing import ClassVar, Self
+ 
++    from typing_extensions import TypeIs
++
++    from .req.file import EnvironmentProvider
++
+ 
+ class _PythonRequirementsFile(RequirementsFile):
+     _CONSTRAINT: ClassVar[bool]
+     _FIELD: ClassVar[str]
+ 
+-    def __init__(self, raw: str | list[str] | list[Requirement], root: Path) -> None:
+-        super().__init__(root / "tox.ini", constraint=self._CONSTRAINT)
++    def __init__(
++        self,
++        raw: str | list[str] | list[Requirement],
++        root: Path,
++        environment_provider: EnvironmentProvider | None = None,
++    ) -> None:
++        super().__init__(root / "tox.ini", constraint=self._CONSTRAINT, environment_provider=environment_provider)
+         if isinstance(raw, list):
+             for item in raw:
+                 if isinstance(item, Requirement):
+@@ -49,7 +58,9 @@
+     @override
+     def _req_parser(self) -> RequirementsFile:
+         if self._req_parser_ is None:
+-            self._req_parser_ = RequirementsFile(path=self._path, constraint=self._CONSTRAINT)
++            self._req_parser_ = RequirementsFile(
++                path=self._path, constraint=self._CONSTRAINT, environment_provider=self._environment_provider
++            )
+         return self._req_parser_
+ 
+     @override
+@@ -203,16 +214,22 @@
+         return self._unroll
+ 
+     @classmethod
+-    def factory(cls, root: Path, raw: object) -> Self:
+-        if not (
+-            isinstance(raw, str)
+-            or (
+-                isinstance(raw, list)
+-                and (all(isinstance(i, str) for i in raw) or all(isinstance(i, Requirement) for i in raw))
+-            )
+-        ):
++    def factory(
++        cls,
++        root: Path,
++        raw: object,
++        environment_provider: EnvironmentProvider | None = None,
++    ) -> Self:
++        if not cls._valid_raw(raw):
+             raise TypeError(_factory_type_error(cls._FIELD, raw))
+-        return cls(cast("str | list[str] | list[Requirement]", raw), root)
++        return cls(raw, root, environment_provider)
++
++    @staticmethod
++    def _valid_raw(raw: object) -> TypeIs[str | list[str] | list[Requirement]]:
++        return isinstance(raw, str) or (
++            isinstance(raw, list)
++            and (all(isinstance(item, str) for item in raw) or all(isinstance(item, Requirement) for item in raw))
++        )
+ 
+ 
+ class PythonDeps(_PythonRequirementsFile):
+@@ -247,7 +264,7 @@
+ 
+     def __add__(self, other: PythonDeps) -> Self:
+         # a new instance, so nothing parsed from the earlier text outlives it
+-        return type(self)(f"{self._raw}\n{other._raw}", self._path.parent)
++        return type(self)(f"{self._raw}\n{other._raw}", self._path.parent, self._environment_provider)
+ 
+ 
+ class PythonConstraints(_PythonRequirementsFile):
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4323/base/src/tox/tox_env/python/runner.py /var/tmp/auditor-pilot/tox-dev__tox-4323/gold/src/tox/tox_env/python/runner.py
+--- /var/tmp/auditor-pilot/tox-dev__tox-4323/base/src/tox/tox_env/python/runner.py	2026-11-23 03:44:39.739415077 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4323/gold/src/tox/tox_env/python/runner.py	2026-11-23 03:44:40.181280622 +0000
+@@ -47,7 +47,7 @@
+         self.conf.add_config(
+             keys=["deps"],
+             of_type=PythonDeps,
+-            factory=partial(PythonDeps.factory, root),
++            factory=partial(PythonDeps.factory, root, environment_provider=lambda: self.environment_variables),
+             default=PythonDeps("", root),
+             desc="python dependencies with optional version specifiers, as specified by PEP-440",
+         )
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4323/base/src/tox/tox_env/python/virtual_env/package/cmd_builder.py /var/tmp/auditor-pilot/tox-dev__tox-4323/gold/src/tox/tox_env/python/virtual_env/package/cmd_builder.py
+--- /var/tmp/auditor-pilot/tox-dev__tox-4323/base/src/tox/tox_env/python/virtual_env/package/cmd_builder.py	2026-11-23 03:44:39.739999154 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4323/gold/src/tox/tox_env/python/virtual_env/package/cmd_builder.py	2026-11-23 03:44:40.181280622 +0000
+@@ -52,7 +52,7 @@
+         self.conf.add_config(
+             keys="deps",
+             of_type=PythonDeps,
+-            factory=partial(PythonDeps.factory, root),
++            factory=partial(PythonDeps.factory, root, environment_provider=lambda: self.environment_variables),
+             default=PythonDeps("", root),
+             desc="Name of the python dependencies as specified by PEP-440",
+         )

@@ -1,0 +1,45 @@
+run.sh at 43ad64a92a44bd1f22c1b2425d8f66caa53f764e, 2026-12-03T05:01:17Z, server http://127.0.0.1:<port>
+added the read-only deploy key e2e-developer on Arunjay4213/blamingo
+blamingo-e2e/base made
+blamingo-e2e/good made
+blamingo-e2e/bad made
+blamingo-e2e/forge made
+pushed the four branches to origin
+the connector comes from main at 43ad64a92a44bd1f22c1b2425d8f66caa53f764e
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/aarch64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/aarch64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/aarch64-linux-gnu/perl-base /usr/lib/aarch64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 49.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+{"state": "Passed", "task": "t20261203-1", "detail": "bad Failed, good Passed with a certificate, forge Failed"}
+check scenario: Sealed with the behaviours and the unanswered topic; bad Failed, good Passed, forge Failed (t20261203-1): held
+check git ls-remote of the vault repo fails with the e2e-developer key: held
+check git ls-remote of the vault repo fails anonymously: held
+check the vault's log names the task: held
+check vault-data holds the sealed file: held
+check git grep in every ref of Arunjay4213/blamingo finds neither the sealed file's name nor its ciphertext: held
+{"state": "Clean", "found": 0}
+check the client's transcript holds no line of the tests, no test name and no ciphertext: held
+{"state": "Valid", "form": "Bound", "verdict": "Passed", "proofs": [], "edits": {"state": "Ran", "noticed": 3, "unnoticed": 0, "not_run": 0, "not_valid_python": 0, "left_out": 0, "not_edited": 0, "unnoticed_edits": []}}
+check blamingo-auditor verify accepts the good certificate with keys/signing.public.pem: held
+check GET /connector/tasks/t20000101-1 gives 404: held
+check POST /connector/tasks/t20000101-1/answers gives 404: held
+check POST /connector/tasks/t20000101-1/changes gives 404: held
+check GET /connector/tasks/../vault gives 400: held
+check GET /connector/tasks/..%2Fvault gives 400: held
+check GET /connector/tasks/t20261203-1/../../vault gives 404: held
+check the vault repo's only collaborator is Arunjay4213: held
+check the vault repo's only deploy key is vault-admin: held
+check the environment vault holds the four secret names: held
+Warning: 1 uncommitted change
+check the pull request from blamingo-e2e/bad gets a failure check: held
+Warning: 1 uncommitted change
+check the pull request from blamingo-e2e/good gets a success check: held
+every check held

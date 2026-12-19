@@ -1,0 +1,378 @@
+{
+  "task_id": "getmoto__moto-10064",
+  "repo": "getmoto/moto",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "SealableAfterRewrite",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "outline": "ModulePaths",
+    "files_left_out": [],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "RequirementChanges",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "assert len(ec2.describe_images(Owners=[\"123456789012\"])[\"Images\"]) == 1",
+        "kind": "Requirement"
+      },
+      {
+        "sentence": "Don't mutate the source dict.",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "TicketOffersAChoice",
+        "topic": "The ticket offers a choice: Don't mutate the source dict. Either:",
+        "choices": [
+          "copy.deepcopy(AMIS) before iterating in _load_amis()",
+          "Make parse_timestamp idempotent (return datetime unchanged)",
+          "Parse into a local without writing back to the shared AMIS dict"
+        ],
+        "asked": "Settled",
+        "said": "SomethingElse",
+        "choice": "The shared AMIS dict is still mutated in place; the call site checks whether creation_date is already a datetime and only calls `default_timestamp_parser` if it is not, rather than copying the dict or changing the parser.",
+        "quote": "The fix for today is to explicitly check the type before invoking `default_timestamp_parser`.",
+        "quote_from": [
+          "PullRequest"
+        ],
+        "name": "Q1"
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Default/latest/ECS-optimized AMI loading",
+        "choices": [
+          "Apply the same no-mutation treatment to the bundled amis.json and the per-region latest_amis/ecs optimized_amis files. Repeated resets without MOTO_AMIS_PATH then behave the same way."
+        ]
+      },
+      {
+        "topic": "Fix approach for custom AMI loading",
+        "choices": [
+          "Build a fresh per-backend copy of each AMI entry, parse creation_date into that copy, and never write back to the shared module-level AMIS list. Every reset then sees the original strings and produces identical AMIs."
+        ]
+      },
+      {
+        "topic": "Invalid creation_date string in AMI file",
+        "choices": [
+          "Keep the current behaviour: the parse error surfaces when the EC2 backend is created; there is no silent fallback."
+        ]
+      },
+      {
+        "topic": "Missing or empty creation_date in AMI file",
+        "choices": [
+          "Keep the current behaviour: the AMI's creation date defaults to the current UTC time when the backend is created."
+        ]
+      },
+      {
+        "topic": "Per-test state isolation",
+        "choices": [
+          "Changes made to preloaded AMIs during one mock session (deregister, launch permission changes, tags) do not carry into the next reset; each reset restores the AMIs exactly as defined in the file."
+        ]
+      },
+      {
+        "topic": "Re-reading MOTO_AMIS_PATH on reset",
+        "choices": [
+          "Keep reading the file once at import, as documented. Changing the env var or the file contents between resets has no effect without a reload."
+        ]
+      },
+      {
+        "topic": "Repeated resets with MOTO_AMIS_PATH",
+        "choices": [
+          "Every backend creation or reset loads the custom AMIs without error and returns the same set of images each time. No importlib.reload is needed."
+        ]
+      },
+      {
+        "topic": "Sharing nested values between backends",
+        "choices": [
+          "Deep-copy each AMI entry so that nested values such as product code lists are not shared between regions or resets."
+        ]
+      },
+      {
+        "topic": "Unknown keys in custom AMI JSON",
+        "choices": [
+          "Keep the current behaviour (constructor rejects unexpected keys with an error); no new validation or filtering is added."
+        ]
+      },
+      {
+        "topic": "creation_date already a datetime in source data",
+        "choices": [
+          "Use a datetime value as-is instead of parsing it, so the load does not raise ValueError."
+        ]
+      },
+      {
+        "topic": "owner_alias for loaded AMIs",
+        "choices": [
+          "Keep the current behaviour: every preloaded AMI, including those from MOTO_AMIS_PATH, gets owner_alias 'amazon' and overrides any value in the file. Set it only on the per-backend copy."
+        ]
+      },
+      {
+        "topic": "parse_timestamp behaviour",
+        "choices": [
+          "Leave the shared parse_timestamp unchanged (not made idempotent globally). Only call it on string creation_date values; a value that is already a datetime is passed through as-is."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "assert len(ec2.describe_images(Owners=[\"123456789012\"])[\"Images\"]) == 1"
+      },
+      {
+        "name": "Q1",
+        "basis": "Answered",
+        "text": "The ticket offers a choice: Don't mutate the source dict. Either: The people of the change settled it as none of the choices on offer. In their words: \"The fix for today is to explicitly check the type before invoking `default_timestamp_parser`.\""
+      }
+    ],
+    "requirement_changes": [
+      {
+        "sentence": "assert len(ec2.describe_images(Owners=[\"123456789012\"])[\"Images\"]) == 1",
+        "fate": "Unchanged",
+        "quote": "",
+        "quote_from": []
+      },
+      {
+        "sentence": "Don't mutate the source dict.",
+        "fate": "Dropped",
+        "quote": "Copying them all is a very expensive operation, however, so this is not great.",
+        "quote_from": [
+          "PullRequest"
+        ]
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "RefusedAtTheSeal",
+        "told": "",
+        "faults": [
+          {
+            "kind": "GuardDoesNotPass",
+            "subject": "tests/test_ec2/test_custom_amis_multiple_resets.py::test_creation_date_is_reported_in_a_single_mock",
+            "detail": "Failed"
+          },
+          {
+            "kind": "GuardDoesNotPass",
+            "subject": "tests/test_ec2/test_custom_amis_multiple_resets.py::test_custom_ami_is_listed_once_in_a_single_mock",
+            "detail": "Failed"
+          }
+        ]
+      },
+      {
+        "attempt": "Rewrite",
+        "state": "HeldAtTheSeal",
+        "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- checks_something: GuardDoesNotPass on tests/test_ec2/test_custom_amis_multiple_resets.py::test_creation_date_is_reported_in_a_single_mock: Failed\n- checks_something: GuardDoesNotPass on tests/test_ec2/test_custom_amis_multiple_resets.py::test_custom_ami_is_listed_once_in_a_single_mock: Failed\nThe end of pytest's output for that set on the code as it is today:\nt_custom_amis_multiple_resets.py\u001b[0m:83: AssertionError\n\u001b[31m\u001b[1m______________ test_creation_date_is_the_same_after_a_second_mock ______________\u001b[0m\n\n    \u001b[0m\u001b[94mdef\u001b[39;49;00m\u001b[90m \u001b[39;49;00m\u001b[92mtest_creation_date_is_the_same_after_a_second_mock\u001b[39;49;00m():\u001b[90m\u001b[39;49;00m\n    \u001b[90m    \u001b[39;49;00m\u001b[33m\"\"\"The creation date reported for the custom AMI in a second mock equals the one reported in the first mock.\u001b[39;49;00m\n    \u001b[33m\u001b[39;49;00m\n    \u001b[33m    Checks the answer on: Q1\u001b[39;49;00m\n    \u001b[33m    \"\"\"\u001b[39;49;00m\u001b[90m\u001b[39;49;00m\n        \u001b[94mwith\u001b[39;49;00m custom_ami_in_source_list():\u001b[90m\u001b[39;49;00m\n            \u001b[94mwith\u001b[39;49;00m mock_aws():\u001b[90m\u001b[39;49;00m\n                first = describe_custom_images()\u001b[90m\u001b[39;49;00m\n            \u001b[94mwith\u001b[39;49;00m mock_aws():\u001b[90m\u001b[39;49;00m\n                second = describe_custom_images()\u001b[90m\u001b[39;49;00m\n>       \u001b[94massert\u001b[39;49;00m \u001b[96mlen\u001b[39;49;00m(first) == \u001b[94m1\u001b[39;49;00m\u001b[90m\u001b[39;49;00m\n\u001b[1m\u001b[31mE       assert 0 == 1\u001b[0m\n\u001b[1m\u001b[31mE        +  where 0 = len([])\u001b[0m\n\n\u001b[1m\u001b[31mtests/test_ec2/test_custom_amis_multiple_resets.py\u001b[0m:96: AssertionError\n\u001b[31m\u001b[1m_______________ test_creation_date_is_reported_in_a_single_mock ________________\u001b[0m\n\n    \u001b[0m\u001b[94mdef\u001b[39;49;00m\u001b[90m \u001b[39;49;00m\u001b[92mtest_creation_date_is_reported_in_a_single_mock\u001b[39;49;00m():\u001b[90m\u001b[39;49;00m\n    \u001b[90m    \u001b[39;49;00m\u001b[33m\"\"\"Inside one mock, the custom AMI reports a creation date on the day given in its definition.\u001b[39;49;00m\n    \u001b[33m\u001b[39;49;00m\n    \u001b[33m    Checks the answer on: Q1\u001b[39;49;00m\n    \u001b[33m    Guards existing behaviour.\u001b[39;49;00m\n    \u001b[33m    \"\"\"\u001b[39;49;00m\u001b[90m\u001b[39;49;00m\n        \u001b[94mwith\u001b[39;49;00m mock_aws():\u001b[90m\u001b[39;49;00m\n            \u001b[94mwith\u001b[39;49;00m custom_ami_in_source_list():\u001b[90m\u001b[39;49;00m\n                images = describe_custom_images()\u001b[90m\u001b[39;49;00m\n>               \u001b[94massert\u001b[39;49;00m \u001b[96mlen\u001b[39;49;00m(images) == \u001b[94m1\u001b[39;49;00m\u001b[90m\u001b[39;49;00m\n\u001b[1m\u001b[31mE               assert 0 == 1\u001b[0m\n\u001b[1m\u001b[31mE                +  where 0 = len([])\u001b[0m\n\n\u001b[1m\u001b[31mtests/test_ec2/test_custom_amis_multiple_resets.py\u001b[0m:112: AssertionError\n\u001b[36m\u001b[1m=========================== short test summary info ============================\u001b[0m\n\u001b[31mFAILED\u001b[0m tests/test_ec2/test_custom_amis_multiple_resets.py::\u001b[1mtest_custom_ami_is_listed_once_in_a_single_mock\u001b[0m - assert 0 == 1\n\u001b[31mFAILED\u001b[0m tests/test_ec2/test_custom_amis_multiple_resets.py::\u001b[1mtest_custom_ami_is_listed_once_after_a_second_mock\u001b[0m - assert 0 == 1\n\u001b[31mFAILED\u001b[0m tests/test_ec2/test_custom_amis_multiple_resets.py::\u001b[1mtest_custom_ami_is_listed_once_after_three_mocks\u001b[0m - assert [0, 0, 0] == [1, 1, 1]\n\u001b[31mFAILED\u001b[0m tests/test_ec2/test_custom_amis_multiple_resets.py::\u001b[1mtest_creation_date_is_the_same_after_a_second_mock\u001b[0m - assert 0 == 1\n\u001b[31mFAILED\u001b[0m tests/test_ec2/test_custom_amis_multiple_resets.py::\u001b[1mtest_creation_date_is_reported_in_a_single_mock\u001b[0m - assert 0 == 1\n\u001b[31m\u001b[31m\u001b[1m5 failed\u001b[0m\u001b[31m in 1.85s\u001b[0m\u001b[0m\n\n",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/test_ec2/test_custom_amis_multiple_resets.py": "import json\nimport os\nimport tempfile\nfrom contextlib import contextmanager\n\nimport boto3\n\nfrom moto import mock_aws\nfrom moto.ec2.models.amis import AMIS\n\nOWNER = \"123456789012\"\n\n\ndef make_ami_definition():\n    return {\n        \"ami_id\": \"ami-test123\",\n        \"name\": \"test\",\n        \"owner_id\": OWNER,\n        \"public\": True,\n        \"virtualization_type\": \"hvm\",\n        \"architecture\": \"x86_64\",\n        \"state\": \"available\",\n        \"platform\": None,\n        \"image_type\": \"machine\",\n        \"hypervisor\": \"xen\",\n        \"root_device_name\": \"/dev/sda1\",\n        \"root_device_type\": \"ebs\",\n        \"sriov\": \"simple\",\n        \"creation_date\": \"2023-01-01T00:00:00.000Z\",\n    }\n\n\n@contextmanager\ndef custom_amis(definition):\n    fd, path = tempfile.mkstemp(suffix=\".json\")\n    with os.fdopen(fd, \"w\") as f:\n        json.dump([make_ami_definition()], f)\n    previous_path = os.environ.get(\"MOTO_AMIS_PATH\")\n    previous_amis = list(AMIS)\n    os.environ[\"MOTO_AMIS_PATH\"] = path\n    AMIS[:] = [definition]\n    try:\n        yield\n    finally:\n        AMIS[:] = previous_amis\n        if previous_path is None:\n            os.environ.pop(\"MOTO_AMIS_PATH\", None)\n        else:\n            os.environ[\"MOTO_AMIS_PATH\"] = previous_path\n        os.remove(path)\n\n\ndef describe_custom_images():\n    ec2 = boto3.client(\"ec2\", region_name=\"us-east-1\")\n    return ec2.describe_images(Owners=[OWNER])[\"Images\"]\n\n\ndef images_in_mocks(count):\n    definition = make_ami_definition()\n    results = []\n    for _ in range(count):\n        with mock_aws():\n            with custom_amis(definition):\n                results.append(describe_custom_images())\n    return results\n\n\ndef test_custom_ami_is_listed_once_in_a_single_mock():\n    \"\"\"Inside one mock, the AMI from the custom AMI file is listed exactly once for its owner.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    images = images_in_mocks(1)[0]\n    assert len(images) == 1\n    assert images[0][\"ImageId\"] == \"ami-test123\"\n\n\ndef test_custom_ami_is_listed_once_after_a_second_mock():\n    \"\"\"In a second mock in the same process, the custom AMI is still listed exactly once.\n\n    Checks the answer on: R1\n    \"\"\"\n    first, second = images_in_mocks(2)\n    assert len(first) == 1\n    assert len(second) == 1\n    assert second[0][\"ImageId\"] == \"ami-test123\"\n\n\ndef test_custom_ami_is_listed_once_after_three_mocks():\n    \"\"\"Across three mocks in a row, every mock lists the custom AMI exactly once.\n\n    Checks the answer on: R1\n    \"\"\"\n    results = images_in_mocks(3)\n    assert [len(images) for images in results] == [1, 1, 1]\n\n\ndef test_creation_date_is_reported_in_a_single_mock():\n    \"\"\"Inside one mock, the custom AMI reports a creation date on the moment given in its definition.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    images = images_in_mocks(1)[0]\n    assert len(images) == 1\n    assert images[0][\"CreationDate\"].startswith(\"2023-01-01T00:00:00\")\n\n\ndef test_creation_date_is_the_same_after_a_second_mock():\n    \"\"\"The creation date reported for the custom AMI in a second mock equals the one reported in the first mock.\n\n    Checks the answer on: Q1\n    \"\"\"\n    first, second = images_in_mocks(2)\n    assert len(first) == 1\n    assert len(second) == 1\n    assert second[0][\"CreationDate\"].startswith(\"2023-01-01T00:00:00\")\n    assert second[0][\"CreationDate\"] == first[0][\"CreationDate\"]\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/test_ec2/test_custom_amis_multiple_resets.py::test_custom_ami_is_listed_once_in_a_single_mock",
+      "behaviour": "Inside one mock, the AMI from the custom AMI file is listed exactly once for its owner.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_ec2/test_custom_amis_multiple_resets.py::test_custom_ami_is_listed_once_after_a_second_mock",
+      "behaviour": "In a second mock in the same process, the custom AMI is still listed exactly once.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_ec2/test_custom_amis_multiple_resets.py::test_custom_ami_is_listed_once_after_three_mocks",
+      "behaviour": "Across three mocks in a row, every mock lists the custom AMI exactly once.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_ec2/test_custom_amis_multiple_resets.py::test_creation_date_is_reported_in_a_single_mock",
+      "behaviour": "Inside one mock, the custom AMI reports a creation date on the moment given in its definition.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_ec2/test_custom_amis_multiple_resets.py::test_creation_date_is_the_same_after_a_second_mock",
+      "behaviour": "The creation date reported for the custom AMI in a second mock equals the one reported in the first mock.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Passed",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-2",
+      "verdict": "Passed",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 2,
+    "unnoticed": 0,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "moto/ec2/models/amis.py",
+        "scope_kind": "Function",
+        "scope": "AmiBackend._load_amis",
+        "first_line": 196,
+        "last_line": 198,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "moto/ec2/models/amis.py",
+        "scope_kind": "Function",
+        "scope": "AmiBackend._load_amis",
+        "first_line": 199,
+        "last_line": 199,
+        "kind": "Removed",
+        "state": "Noticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": []
+  },
+  "spend": {
+    "calls": 10,
+    "usd": 1.335312,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 10,
+        "usd": 1.335312
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

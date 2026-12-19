@@ -1,0 +1,419 @@
+{
+  "task_id": "getsentry__sentry-python-6790",
+  "merged_at": "2026-07-09T13:47:26Z",
+  "authorship": "NotStated",
+  "ticket_source": "Issue",
+  "ticket_chars": 57,
+  "other_items": 4,
+  "repo_notes_chars": 70145,
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Name and location of the flag",
+          "choice": "An experimental option set through init: _experiments={\"data_collection\": True}"
+        },
+        {
+          "topic": "Default value",
+          "choice": "Off (False). Existing behaviour is unchanged unless the user opts in."
+        },
+        {
+          "topic": "Behaviour when the flag is off",
+          "choice": "The SDK ignores the new data collection logic and keeps using send_default_pii and the existing per-integration options exactly as today."
+        },
+        {
+          "topic": "Behaviour when the flag is on",
+          "choice": "The new data collection rules from sentry_sdk/data_collection.py decide what request, user and gen-AI data is attached, instead of send_default_pii."
+        },
+        {
+          "topic": "Interaction with send_default_pii when the flag is on",
+          "choice": "An explicit data collection configuration wins. Without one, the defaults are derived from send_default_pii, so turning the flag on alone does not suddenly collect more PII."
+        },
+        {
+          "topic": "Non-boolean flag values",
+          "choice": "Treat the value by truthiness. No error is raised and init is not blocked."
+        },
+        {
+          "topic": "Data collection settings given while the flag is off",
+          "choice": "Ignore them silently at runtime and emit a debug-level log saying they need the flag to take effect."
+        },
+        {
+          "topic": "Environment variable override",
+          "choice": "No environment variable. The flag can only be set through init options."
+        },
+        {
+          "topic": "Debug logging",
+          "choice": "When debug=True, log once at init that experimental data collection is enabled."
+        },
+        {
+          "topic": "Changing the flag after init",
+          "choice": "The value is read from client options, so it only changes on re-init. There is no runtime toggle."
+        }
+      ]
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Flag name and location",
+          "choice": "Add a boolean experimental flag `_experiments={\"enable_data_collection\": True}` passed to sentry_sdk.init(), not a new top-level option."
+        },
+        {
+          "topic": "Default value",
+          "choice": "Off (False) by default, so existing users see no behaviour change."
+        },
+        {
+          "topic": "Behaviour when flag is off",
+          "choice": "The SDK ignores the new data collection logic entirely and keeps using `send_default_pii` exactly as today."
+        },
+        {
+          "topic": "Behaviour when flag is on",
+          "choice": "Decisions about what request, user, header, cookie and body data to attach go through the new data_collection rules instead of the `send_default_pii` checks."
+        },
+        {
+          "topic": "Flag on with send_default_pii also set",
+          "choice": "Use `send_default_pii` as the starting defaults for the data collection rules, so existing PII opt-ins keep working; explicit data_collection settings override it."
+        },
+        {
+          "topic": "data_collection settings given while flag is off",
+          "choice": "Ignore them and log a debug-level warning that they have no effect unless the experimental flag is enabled."
+        },
+        {
+          "topic": "Non-boolean flag value",
+          "choice": "Treat any truthy value as enabled and anything else as disabled; never raise."
+        },
+        {
+          "topic": "Environment variable toggle",
+          "choice": "Do not add an environment variable; the flag can only be set through init options."
+        },
+        {
+          "topic": "Changing the flag after init",
+          "choice": "Read the flag from the client options when data is collected, so it follows the currently bound client; re-initialising applies the new value."
+        },
+        {
+          "topic": "should_send_default_pii() result when flag is on",
+          "choice": "Keep its current return value based on `send_default_pii`, so public API callers see no change."
+        },
+        {
+          "topic": "Errors in the new logic",
+          "choice": "Swallow internal errors in data collection and fall back to not attaching the data, rather than crashing the user's app."
+        }
+      ]
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Where the flag lives",
+          "choice": "An experimental option inside `_experiments` passed to `sentry_sdk.init`, not a new top-level init option"
+        },
+        {
+          "topic": "Flag name",
+          "choice": "`_experiments={\"data_collection\": True}`"
+        },
+        {
+          "topic": "Default value",
+          "choice": "Off (False); with the flag absent or off, the SDK behaves exactly as it does today"
+        },
+        {
+          "topic": "Behaviour when flag is off",
+          "choice": "The new data collection logic is skipped entirely. What gets collected is still controlled only by the existing `send_default_pii` and the related options."
+        },
+        {
+          "topic": "Behaviour when flag is on",
+          "choice": "Collection decisions come from the new data collection logic; `send_default_pii` serves as its fallback default when no data collection settings are given"
+        },
+        {
+          "topic": "Data collection settings supplied while the flag is off",
+          "choice": "Ignore them, and log a debug message saying they have no effect unless the experiment flag is enabled"
+        },
+        {
+          "topic": "Non-boolean flag value",
+          "choice": "Treat truthy values as enabled and falsy values as disabled; do not raise an error"
+        },
+        {
+          "topic": "Environment variable to enable the flag",
+          "choice": "No environment variable; the flag can only be set through `init` options"
+        },
+        {
+          "topic": "Changing the flag at runtime",
+          "choice": "The flag is read once when the client is created; toggling it requires calling `init` again"
+        },
+        {
+          "topic": "Effect on clients without a DSN or on NonRecordingClient",
+          "choice": "The flag reads as off and nothing is collected under the new behaviour"
+        },
+        {
+          "topic": "Visibility in debug output",
+          "choice": "When debug is on, log once at init that the experimental data collection behaviour is enabled"
+        }
+      ]
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": ""
+  },
+  "stand_in": {
+    "state": "Done",
+    "detail": ""
+  },
+  "points": [
+    {
+      "topic": "Behaviour when the flag is off",
+      "choices": [
+        "The SDK ignores the new data collection logic and keeps using send_default_pii and the existing per-integration options exactly as today."
+      ],
+      "readers_by_choice": {
+        "The SDK ignores the new data collection logic and keeps using send_default_pii and the existing per-integration options exactly as today.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "The SDK ignores the new data collection logic and keeps using send_default_pii and the existing per-integration options exactly as today.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Behaviour when the flag is on",
+      "choices": [
+        "The new data collection rules from sentry_sdk/data_collection.py decide what request, user and gen-AI data is attached, instead of send_default_pii."
+      ],
+      "readers_by_choice": {
+        "The new data collection rules from sentry_sdk/data_collection.py decide what request, user and gen-AI data is attached, instead of send_default_pii.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "The new data collection rules from sentry_sdk/data_collection.py decide what request, user and gen-AI data is attached, instead of send_default_pii.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Changing the flag after init",
+      "choices": [
+        "The value is read from client options, so it only changes on re-init. There is no runtime toggle."
+      ],
+      "readers_by_choice": {
+        "The value is read from client options, so it only changes on re-init. There is no runtime toggle.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "The value is read from client options, so it only changes on re-init. There is no runtime toggle.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Data collection settings given while the flag is off",
+      "choices": [
+        "Ignore them silently at runtime and emit a debug-level log saying they need the flag to take effect."
+      ],
+      "readers_by_choice": {
+        "Ignore them silently at runtime and emit a debug-level log saying they need the flag to take effect.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Ignore them silently at runtime and emit a debug-level log saying they need the flag to take effect.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Debug logging",
+      "choices": [
+        "When debug=True, log once at init that experimental data collection is enabled."
+      ],
+      "readers_by_choice": {
+        "When debug=True, log once at init that experimental data collection is enabled.": [
+          "reader-1",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-2"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "When debug=True, log once at init that experimental data collection is enabled.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Default value",
+      "choices": [
+        "Off (False). Existing behaviour is unchanged unless the user opts in."
+      ],
+      "readers_by_choice": {
+        "Off (False). Existing behaviour is unchanged unless the user opts in.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Off (False). Existing behaviour is unchanged unless the user opts in.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Effect on clients without a DSN or on NonRecordingClient",
+      "choices": [
+        "The flag reads as off and nothing is collected under the new behaviour"
+      ],
+      "readers_by_choice": {
+        "The flag reads as off and nothing is collected under the new behaviour": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-2"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "The flag reads as off and nothing is collected under the new behaviour",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Environment variable override",
+      "choices": [
+        "No environment variable. The flag can only be set through init options."
+      ],
+      "readers_by_choice": {
+        "No environment variable. The flag can only be set through init options.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "No environment variable. The flag can only be set through init options.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Errors in the new logic",
+      "choices": [
+        "Swallow internal errors in data collection and fall back to not attaching the data, rather than crashing the user's app."
+      ],
+      "readers_by_choice": {
+        "Swallow internal errors in data collection and fall back to not attaching the data, rather than crashing the user's app.": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-3"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Swallow internal errors in data collection and fall back to not attaching the data, rather than crashing the user's app.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Interaction with send_default_pii when the flag is on",
+      "choices": [
+        "An explicit data collection configuration wins. Without one, the defaults are derived from send_default_pii, so turning the flag on alone does not suddenly collect more PII."
+      ],
+      "readers_by_choice": {
+        "An explicit data collection configuration wins. Without one, the defaults are derived from send_default_pii, so turning the flag on alone does not suddenly collect more PII.": [
+          "reader-1",
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-3"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "An explicit data collection configuration wins. Without one, the defaults are derived from send_default_pii, so turning the flag on alone does not suddenly collect more PII.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Name and location of the flag",
+      "choices": [
+        "An experimental option set through init: _experiments={\"data_collection\": True}",
+        "Add a boolean experimental flag `_experiments={\"enable_data_collection\": True}` passed to sentry_sdk.init(), not a new top-level option."
+      ],
+      "readers_by_choice": {
+        "An experimental option set through init: _experiments={\"data_collection\": True}": [
+          "reader-1",
+          "reader-3"
+        ],
+        "Add a boolean experimental flag `_experiments={\"enable_data_collection\": True}` passed to sentry_sdk.init(), not a new top-level option.": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Disagreed",
+      "ask": "Asked",
+      "choice": "An experimental option set through init: _experiments={\"data_collection\": True}",
+      "basis": "Answered"
+    },
+    {
+      "topic": "Non-boolean flag values",
+      "choices": [
+        "Treat the value by truthiness. No error is raised and init is not blocked."
+      ],
+      "readers_by_choice": {
+        "Treat the value by truthiness. No error is raised and init is not blocked.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Treat the value by truthiness. No error is raised and init is not blocked.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "should_send_default_pii() result when flag is on",
+      "choices": [
+        "Keep its current return value based on `send_default_pii`, so public API callers see no change."
+      ],
+      "readers_by_choice": {
+        "Keep its current return value based on `send_default_pii`, so public API callers see no change.": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-3"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Keep its current return value based on `send_default_pii`, so public API callers see no change.",
+      "basis": "Assumed"
+    }
+  ],
+  "tests": {
+    "state": "NotTried",
+    "detail": "tests were not asked for in this run",
+    "files": {},
+    "behaviours": {}
+  },
+  "usd": 0.47425599999999996
+}

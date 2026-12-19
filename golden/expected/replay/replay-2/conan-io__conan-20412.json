@@ -1,0 +1,768 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 102589,
+   "prompt_sha256": "f502fb619d5f287488676ebfc13f5c14abc85b30e3ff2a8fbc7ea734183ca6e7",
+   "reply_sha256": "15814bf3c7ac3fa709f316ce15b24dd791bc58209b968ee6dd32a55d311eafdd"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 8218,
+   "prompt_sha256": "9c7b756ab0f96e05a3d34ee3081e76a5c3914c5d0915a8dd604355b801565d78",
+   "reply_sha256": "6b07f428979e8c624dd05e7620f609e645af39877c359b07204e329158ffc10a"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 92729,
+   "prompt_sha256": "830e1e6880d7a33e621fbdadb8d969ea9f5dcafe8897f986ff8c332ae9416e1d",
+   "reply_sha256": "80f60f2240288a10e6efcab8003754f47fa301c5d47f1b910961c2e740caca2c"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 92729,
+   "prompt_sha256": "830e1e6880d7a33e621fbdadb8d969ea9f5dcafe8897f986ff8c332ae9416e1d",
+   "reply_sha256": "defa2e029ddc1a4b005cedcf59989e8ad9239dc48c150bf0af64871e85ae2b64"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 92729,
+   "prompt_sha256": "830e1e6880d7a33e621fbdadb8d969ea9f5dcafe8897f986ff8c332ae9416e1d",
+   "reply_sha256": "48eecae08a7796815e81c363472960b5ee7320913b7ab496efe9a5790c881776"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 9068,
+   "prompt_sha256": "dc0e59e1ea1d9c5993c331296af73bbf6346011e87e57ee8b66a2f07e5592175",
+   "reply_sha256": "bbb375d53f8598585f373ffd0dcde073956c2b2b9cacb0128409d9c35b30bb40"
+  },
+  {
+   "call": "stand_in",
+   "prompt_chars": 3163,
+   "prompt_sha256": "c17bf2eb0608aab0e6c258b53f915d1f060edc85742ece1a96264ed19cac7fcf",
+   "reply_sha256": "a298947b85884355cc7c461bee7f2685e7f55dd33eeef408156e33ec8d891c6d"
+  },
+  {
+   "call": "stand_in_requirements",
+   "prompt_chars": 3186,
+   "prompt_sha256": "56c4c85524bd9f4361e5ee3a2f52138b12920f18f9fc085b997999560c1ecfb2",
+   "reply_sha256": "c122c47ec6c45483b1141b6d6f3af2a68b1bb98e3455237d874ad36e51b952c5"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 195591,
+   "prompt_sha256": "a747ee2f64a1b497e506a9cd3c8258a0422d8b6d25589486650caad0440afde3",
+   "reply_sha256": "765645175475bfce1b28a47c54f331ef3cb3b08b43824242e901d1997e97529e"
+  }
+ ],
+ "case": {
+  "edits": {
+   "edits": [
+    {
+     "first_line": 76,
+     "kind": "Negated",
+     "last_line": 76,
+     "path": "conan/api/model/remote.py",
+     "scope": "_is_package_allowed",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 77,
+     "kind": "Removed",
+     "last_line": 77,
+     "path": "conan/api/model/remote.py",
+     "scope": "_is_package_allowed",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 78,
+     "kind": "Removed",
+     "last_line": 78,
+     "path": "conan/api/model/remote.py",
+     "scope": "_is_package_allowed",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 79,
+     "kind": "Removed",
+     "last_line": 79,
+     "path": "conan/api/model/remote.py",
+     "scope": "_is_package_allowed",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 80,
+     "kind": "Negated",
+     "last_line": 80,
+     "path": "conan/api/model/remote.py",
+     "scope": "_is_package_allowed",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 81,
+     "kind": "Removed",
+     "last_line": 81,
+     "path": "conan/api/model/remote.py",
+     "scope": "_is_package_allowed",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 82,
+     "kind": "Removed",
+     "last_line": 82,
+     "path": "conan/api/model/remote.py",
+     "scope": "_is_package_allowed",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 5,
+     "kind": "Removed",
+     "last_line": 5,
+     "path": "conan/internal/graph/proxy.py",
+     "scope": "conan.internal.graph.proxy",
+     "scope_kind": "Module",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 131,
+     "kind": "Negated",
+     "last_line": 131,
+     "path": "conan/internal/graph/proxy.py",
+     "scope": "ConanProxy._find_newest_recipe_in_remotes",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 6,
+     "kind": "Removed",
+     "last_line": 6,
+     "path": "conan/internal/graph/range_resolver.py",
+     "scope": "conan.internal.graph.range_resolver",
+     "scope_kind": "Module",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 80,
+     "kind": "Negated",
+     "last_line": 80,
+     "path": "conan/internal/graph/range_resolver.py",
+     "scope": "RangeResolver._search_remote_recipes",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    }
+   ],
+   "left_out": [],
+   "not_edited": [],
+   "not_run": 0,
+   "not_valid_python": 0,
+   "noticed": 11,
+   "state": "Ran",
+   "unnoticed": 0
+  },
+  "repo": "conan-io/conan",
+  "shape": {
+   "agreed": "NotProposed",
+   "faults": [],
+   "proposed": [],
+   "state": "NothingProposed"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 9,
+     "usd": 0.0
+    }
+   },
+   "calls": 9,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Stated",
+     "name": "R1",
+     "text": "Treat negated patterns in `--allowed-packages` as exclusions that always win, the way `--build` already does."
+    },
+    {
+     "basis": "Stated",
+     "name": "R2",
+     "text": "no negated pattern matches it and"
+    },
+    {
+     "basis": "Stated",
+     "name": "R3",
+     "text": "when there are positive patterns, at least one of them matches."
+    },
+    {
+     "basis": "Stated",
+     "name": "R4",
+     "text": "`--allowed-packages` with only positive patterns: unchanged."
+    },
+    {
+     "basis": "Stated",
+     "name": "R5",
+     "text": "A single negated pattern: unchanged."
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "Treat it as an exclusion that matches nothing, so it has no effect, rather than raising an error."
+     ],
+     "topic": "Bare '!' or '~' with nothing after it"
+    },
+    {
+     "choices": [
+      "Case-sensitive, as today."
+     ],
+     "topic": "Case sensitivity of pattern matching"
+    },
+    {
+     "choices": [
+      "A reference is allowed from a remote only if no exclusion pattern matches it and, when at least one positive pattern exists, at least one positive pattern matches it."
+     ],
+     "topic": "Combination rule"
+    },
+    {
+     "choices": [
+      "Not split; the value is one literal pattern. Users repeat the flag to give several patterns."
+     ],
+     "topic": "Comma-separated patterns in a single --allowed-packages value"
+    },
+    {
+     "choices": [
+      "Show the patterns exactly as typed, including '!' prefixes, in both the text and JSON output."
+     ],
+     "topic": "Display in conan remote list"
+    },
+    {
+     "choices": [
+      "Keep the existing 'could not be resolved' / 'Unable to find ... in remotes' errors unchanged."
+     ],
+     "topic": "Error when every remote filters a package out"
+    },
+    {
+     "choices": [
+      "Keep the existing debug message 'Excluding remote <name> because recipe is filtered out' for a recipe that is excluded and for one that is not included."
+     ],
+     "topic": "Message when a remote is skipped"
+    },
+    {
+     "choices": [
+      "Treat both '!' and '~' at the start of an allowed-packages pattern as an exclusion, the same as --build and RecipeReference.matches."
+     ],
+     "topic": "Negation prefixes recognised"
+    },
+    {
+     "choices": [
+      "Unchanged: every package is allowed from the remote."
+     ],
+     "topic": "No allowed_packages set or empty list"
+    },
+    {
+     "choices": [
+      "Every reference not matched by any exclusion is allowed, so several '!' patterns exclude several packages."
+     ],
+     "topic": "Only exclusion patterns given"
+    },
+    {
+     "choices": [
+      "Commands that do not filter by allowed_packages today, such as list, download and upload, are left unchanged."
+     ],
+     "topic": "Other commands using remotes"
+    },
+    {
+     "choices": [
+      "After the prefix is stripped, use the same matching rules as positive patterns: fnmatch on the reference, a trailing '@' to mean no user/channel, '&' never matching."
+     ],
+     "topic": "Pattern syntax inside exclusions"
+    },
+    {
+     "choices": [
+      "Behaviour is unchanged from Conan 2.33.0."
+     ],
+     "topic": "Positive-only and single-negation lists"
+    },
+    {
+     "choices": [
+      "The exclusion wins, e.g. 'qt/*' plus '!qt/*' rejects qt from that remote."
+     ],
+     "topic": "Same pattern both included and excluded"
+    },
+    {
+     "choices": [
+      "Unchanged: it never matches a remote package, so '!&' excludes nothing and '&' alone allows nothing."
+     ],
+     "topic": "The '&' consumer pattern in allowed_packages"
+    },
+    {
+     "choices": [
+      "No new errors or warnings for mixed, contradictory or duplicate patterns; they are stored as typed."
+     ],
+     "topic": "Validation when adding or updating a remote"
+    },
+    {
+     "choices": [
+      "Apply the same filter in both version-range resolution and exact/latest-revision lookup in remotes. For ranges, keep matching against the 'name/*' search reference as done today."
+     ],
+     "topic": "Version ranges vs exact references"
+    },
+    {
+     "choices": [
+      "Check exclusions against each candidate version found in the remote, so '!pkga/1.*' drops only pkga 1.x from range results. The existing name-level check for positive patterns stays unchanged."
+     ],
+     "topic": "Version-specific exclusions during version-range resolution"
+    },
+    {
+     "choices": [
+      "Keep the existing update semantics; only the evaluation of the stored list changes."
+     ],
+     "topic": "conan remote update --allowed-packages"
+    },
+    {
+     "choices": [
+      "python_requires follow the same allow/exclude rules, since they resolve through the same lookup."
+     ],
+     "topic": "python_requires"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [],
+     "state": "HeldAtTheSeal",
+     "told": ""
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "Sealable",
+   "files": {
+    "test/integration/remote/test_allowed_packages_exclusions.py": "import os\n\nfrom conan.api.conan_api import ConanAPI\nfrom conan.api.model.refs import RecipeReference\nfrom conan.api.model.remote import Remote, LOCAL_RECIPES_INDEX\nfrom conan.errors import ConanException\n\n\ndef make_recipe(root, name, version):\n    folder = os.path.join(root, \"recipes\", name)\n    os.makedirs(os.path.join(folder, \"all\"), exist_ok=True)\n    with open(os.path.join(folder, \"config.yml\"), \"w\") as f:\n        f.write('versions:\\n  \"%s\":\\n    folder: all\\n' % version)\n    with open(os.path.join(folder, \"all\", \"conanfile.py\"), \"w\") as f:\n        f.write('from conan import ConanFile\\n\\n\\nclass Pkg(ConanFile):\\n'\n                '    name = \"%s\"\\n' % name)\n\n\ndef make_api(tmp_path, allowed_packages):\n    ours = str(tmp_path / \"ours\")\n    public = str(tmp_path / \"public\")\n    make_recipe(ours, \"pkga\", \"1.0\")\n    make_recipe(ours, \"pkgb\", \"1.0\")\n    make_recipe(public, \"pkga\", \"2.0\")\n    make_recipe(public, \"pkgb\", \"2.0\")\n    make_recipe(public, \"zlib\", \"2.0\")\n    api = ConanAPI(cache_folder=str(tmp_path / \"home\"))\n    api.remotes.add(Remote(\"ours\", ours, remote_type=LOCAL_RECIPES_INDEX))\n    api.remotes.add(Remote(\"public\", public, remote_type=LOCAL_RECIPES_INDEX,\n                           allowed_packages=list(allowed_packages)))\n    remotes = [api.remotes.get(\"ours\"), api.remotes.get(\"public\")]\n    return api, remotes\n\n\ndef resolve(tmp_path, allowed_packages, requirement):\n    \"\"\"Returns (resolved reference string or None, error message or None)\"\"\"\n    api, remotes = make_api(tmp_path, allowed_packages)\n    profile_host = api.profiles.get_profile([])\n    profile_build = api.profiles.get_profile([])\n    try:\n        graph = api.graph.load_graph_requires([RecipeReference.loads(requirement)], None,\n                                              profile_host, profile_build, None, remotes,\n                                              [\"*\"])\n    except ConanException as e:\n        return None, str(e)\n    if graph.error:\n        return None, str(graph.error)\n    return str(graph.nodes[1].ref), None\n\n\ndef test_negated_pattern_wins_over_a_matching_positive_pattern(tmp_path):\n    \"\"\"A package matching both a positive and a negated pattern is not taken from that remote.\n\n    Checks the answer on: R1\n    \"\"\"\n    ref, error = resolve(tmp_path, [\"pkg*\", \"!pkgb*\"], \"pkgb/[*]\")\n    assert error is None\n    assert ref == \"pkgb/1.0\"\n\n\ndef test_several_negated_patterns_exclude_the_first_package(tmp_path):\n    \"\"\"With two negated patterns, the package of the first one is not taken from that remote.\n\n    Checks the answer on: R1\n    \"\"\"\n    ref, error = resolve(tmp_path, [\"!pkga/*\", \"!pkgb/*\"], \"pkga/[*]\")\n    assert error is None\n    assert ref == \"pkga/1.0\"\n\n\ndef test_several_negated_patterns_exclude_the_second_package(tmp_path):\n    \"\"\"With two negated patterns, the package of the second one is not taken from that remote.\n\n    Checks the answer on: R2\n    \"\"\"\n    ref, error = resolve(tmp_path, [\"!pkga/*\", \"!pkgb/*\"], \"pkgb/[*]\")\n    assert error is None\n    assert ref == \"pkgb/1.0\"\n\n\ndef test_several_negated_patterns_exclude_an_exact_reference(tmp_path):\n    \"\"\"An exact reference matched by one of several negated patterns is not found in that remote.\n\n    Checks the answer on: R2\n    \"\"\"\n    ref, error = resolve(tmp_path, [\"!pkga/*\", \"!pkgb/*\"], \"pkga/2.0\")\n    assert ref is None\n    assert error is not None\n    assert \"Unable to find\" in error\n    assert \"pkga/2.0\" in error\n\n\ndef test_several_negated_patterns_allow_a_package_none_of_them_matches(tmp_path):\n    \"\"\"A package matched by no negated pattern is still taken from the remote.\n\n    Checks the answer on: R2\n    Guards existing behaviour.\n    \"\"\"\n    ref, error = resolve(tmp_path, [\"!pkga/*\", \"!pkgb/*\"], \"zlib/[*]\")\n    assert error is None\n    assert ref == \"zlib/2.0\"\n\n\ndef test_mixed_patterns_reject_a_package_no_positive_pattern_matches(tmp_path):\n    \"\"\"With positive and negated patterns, a package matching no positive pattern is rejected.\n\n    Checks the answer on: R3\n    \"\"\"\n    ref, error = resolve(tmp_path, [\"pkg*\", \"!pkgb*\"], \"zlib/[*]\")\n    assert ref is None\n    assert error is not None\n    assert \"could not be resolved\" in error\n    assert \"zlib\" in error\n\n\ndef test_mixed_patterns_allow_a_package_matching_a_positive_pattern(tmp_path):\n    \"\"\"With positive and negated patterns, a package matching a positive pattern only is allowed.\n\n    Checks the answer on: R3\n    Guards existing behaviour.\n    \"\"\"\n    ref, error = resolve(tmp_path, [\"pkg*\", \"!pkgb*\"], \"pkga/[*]\")\n    assert error is None\n    assert ref == \"pkga/2.0\"\n\n\ndef test_only_positive_patterns_reject_a_non_matching_package(tmp_path):\n    \"\"\"With only a positive pattern, a package it does not match is not resolved from the remote.\n\n    Checks the answer on: R4\n    Guards existing behaviour.\n    \"\"\"\n    ref, error = resolve(tmp_path, [\"pkg*\"], \"zlib/[*]\")\n    assert ref is None\n    assert error is not None\n    assert \"could not be resolved\" in error\n\n\ndef test_only_positive_patterns_allow_a_matching_package(tmp_path):\n    \"\"\"With only a positive pattern, a package it matches is taken from the remote.\n\n    Checks the answer on: R4\n    Guards existing behaviour.\n    \"\"\"\n    ref, error = resolve(tmp_path, [\"pkg*\"], \"pkgb/[*]\")\n    assert error is None\n    assert ref == \"pkgb/2.0\"\n\n\ndef test_several_positive_patterns_allow_any_matching_package(tmp_path):\n    \"\"\"With several positive patterns, a package matching none of them is not taken from the remote.\n\n    Checks the answer on: R4\n    Guards existing behaviour.\n    \"\"\"\n    ref, error = resolve(tmp_path, [\"pkga/*\", \"zlib/*\"], \"pkgb/[*]\")\n    assert error is None\n    assert ref == \"pkgb/1.0\"\n\n\ndef test_single_negated_pattern_excludes_the_package(tmp_path):\n    \"\"\"A single negated pattern keeps its package from being taken from the remote.\n\n    Checks the answer on: R5\n    Guards existing behaviour.\n    \"\"\"\n    ref, error = resolve(tmp_path, [\"!pkga/*\"], \"pkga/[*]\")\n    assert error is None\n    assert ref == \"pkga/1.0\"\n\n\ndef test_single_negated_pattern_excludes_an_exact_reference(tmp_path):\n    \"\"\"A single negated pattern makes an exact reference only in that remote not found.\n\n    Checks the answer on: R5\n    Guards existing behaviour.\n    \"\"\"\n    ref, error = resolve(tmp_path, [\"!pkga/*\"], \"pkga/2.0\")\n    assert ref is None\n    assert error is not None\n    assert \"Unable to find\" in error\n\n\ndef test_single_negated_pattern_allows_other_packages(tmp_path):\n    \"\"\"A single negated pattern still allows other packages from the remote.\n\n    Checks the answer on: R5\n    Guards existing behaviour.\n    \"\"\"\n    ref, error = resolve(tmp_path, [\"!pkga/*\"], \"zlib/[*]\")\n    assert error is None\n    assert ref == \"zlib/2.0\"\n"
+   },
+   "files_left_out": [
+    {
+     "path": "conan/api/subapi/remotes.py",
+     "reason": "InPartForSize"
+    }
+   ],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [
+    {
+     "asked": "NobodySettledIt",
+     "choice": "",
+     "choices": [
+      "Mention in the help of 'remote add' and 'remote update' that a pattern starting with '!' excludes matching packages and that exclusions always win.",
+      "Update the help for 'remote add' and 'remote update' to say that a pattern prefixed with '!' or '~' excludes matching packages and that exclusions take precedence."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "Help text of --allowed-packages"
+    }
+   ],
+   "requirement_changes": [
+    {
+     "fate": "Unchanged",
+     "quote": "",
+     "quote_from": [],
+     "sentence": "Treat negated patterns in `--allowed-packages` as exclusions that always win, the way `--build` already does."
+    },
+    {
+     "fate": "Unchanged",
+     "quote": "",
+     "quote_from": [],
+     "sentence": "no negated pattern matches it and"
+    },
+    {
+     "fate": "Unchanged",
+     "quote": "",
+     "quote_from": [],
+     "sentence": "when there are positive patterns, at least one of them matches."
+    },
+    {
+     "fate": "Unchanged",
+     "quote": "",
+     "quote_from": [],
+     "sentence": "`--allowed-packages` with only positive patterns: unchanged."
+    },
+    {
+     "fate": "Unchanged",
+     "quote": "",
+     "quote_from": [],
+     "sentence": "A single negated pattern: unchanged."
+    }
+   ],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "Treat negated patterns in `--allowed-packages` as exclusions that always win, the way `--build` already does."
+    },
+    {
+     "kind": "Requirement",
+     "sentence": "no negated pattern matches it and"
+    },
+    {
+     "kind": "Requirement",
+     "sentence": "when there are positive patterns, at least one of them matches."
+    },
+    {
+     "kind": "Requirement",
+     "sentence": "`--allowed-packages` with only positive patterns: unchanged."
+    },
+    {
+     "kind": "Requirement",
+     "sentence": "A single negated pattern: unchanged."
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "RequirementChanges"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "conan-io__conan-20412",
+  "tests": [
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "A package matching both a positive and a negated pattern is not taken from that remote.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-4": "Passed",
+     "attempt-7": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "test/integration/remote/test_allowed_packages_exclusions.py::test_negated_pattern_wins_over_a_matching_positive_pattern"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "With two negated patterns, the package of the first one is not taken from that remote.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-4": "Passed",
+     "attempt-7": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "test/integration/remote/test_allowed_packages_exclusions.py::test_several_negated_patterns_exclude_the_first_package"
+   },
+   {
+    "answer": "R2",
+    "basis": "Stated",
+    "behaviour": "With two negated patterns, the package of the second one is not taken from that remote.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-4": "Passed",
+     "attempt-7": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "test/integration/remote/test_allowed_packages_exclusions.py::test_several_negated_patterns_exclude_the_second_package"
+   },
+   {
+    "answer": "R2",
+    "basis": "Stated",
+    "behaviour": "An exact reference matched by one of several negated patterns is not found in that remote.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-4": "Passed",
+     "attempt-7": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "test/integration/remote/test_allowed_packages_exclusions.py::test_several_negated_patterns_exclude_an_exact_reference"
+   },
+   {
+    "answer": "R2",
+    "basis": "Stated",
+    "behaviour": "A package matched by no negated pattern is still taken from the remote.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-4": "Passed",
+     "attempt-7": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "test/integration/remote/test_allowed_packages_exclusions.py::test_several_negated_patterns_allow_a_package_none_of_them_matches"
+   },
+   {
+    "answer": "R3",
+    "basis": "Stated",
+    "behaviour": "With positive and negated patterns, a package matching no positive pattern is rejected.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-4": "Passed",
+     "attempt-7": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "test/integration/remote/test_allowed_packages_exclusions.py::test_mixed_patterns_reject_a_package_no_positive_pattern_matches"
+   },
+   {
+    "answer": "R3",
+    "basis": "Stated",
+    "behaviour": "With positive and negated patterns, a package matching a positive pattern only is allowed.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-4": "Passed",
+     "attempt-7": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "test/integration/remote/test_allowed_packages_exclusions.py::test_mixed_patterns_allow_a_package_matching_a_positive_pattern"
+   },
+   {
+    "answer": "R4",
+    "basis": "Stated",
+    "behaviour": "With only a positive pattern, a package it does not match is not resolved from the remote.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-4": "Passed",
+     "attempt-7": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "test/integration/remote/test_allowed_packages_exclusions.py::test_only_positive_patterns_reject_a_non_matching_package"
+   },
+   {
+    "answer": "R4",
+    "basis": "Stated",
+    "behaviour": "With only a positive pattern, a package it matches is taken from the remote.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-4": "Passed",
+     "attempt-7": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "test/integration/remote/test_allowed_packages_exclusions.py::test_only_positive_patterns_allow_a_matching_package"
+   },
+   {
+    "answer": "R4",
+    "basis": "Stated",
+    "behaviour": "With several positive patterns, a package matching none of them is not taken from the remote.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-4": "Passed",
+     "attempt-7": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "test/integration/remote/test_allowed_packages_exclusions.py::test_several_positive_patterns_allow_any_matching_package"
+   },
+   {
+    "answer": "R5",
+    "basis": "Stated",
+    "behaviour": "A single negated pattern keeps its package from being taken from the remote.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-4": "Passed",
+     "attempt-7": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "test/integration/remote/test_allowed_packages_exclusions.py::test_single_negated_pattern_excludes_the_package"
+   },
+   {
+    "answer": "R5",
+    "basis": "Stated",
+    "behaviour": "A single negated pattern makes an exact reference only in that remote not found.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-4": "Passed",
+     "attempt-7": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "test/integration/remote/test_allowed_packages_exclusions.py::test_single_negated_pattern_excludes_an_exact_reference"
+   },
+   {
+    "answer": "R5",
+    "basis": "Stated",
+    "behaviour": "A single negated pattern still allows other packages from the remote.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-4": "Passed",
+     "attempt-7": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "test/integration/remote/test_allowed_packages_exclusions.py::test_single_negated_pattern_allows_other_packages"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "gold",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-4",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-7",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "390c8ff709854d9b60998b9dd615af9fcfe7446a6a31ac8d34aa3ad1eeba88be",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 3,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 3
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 3,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 3
+   },
+   "by_ending": {
+    "Sealable": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "Ran": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 11,
+    "total": 11,
+    "unnoticed": 0
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 13,
+    "tests": 13
+   },
+   "spend": {
+    "calls": 9,
+    "usd": 0.0
+   }
+  }
+ }
+}

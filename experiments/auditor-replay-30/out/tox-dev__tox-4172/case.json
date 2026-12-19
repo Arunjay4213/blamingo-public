@@ -1,0 +1,437 @@
+{
+  "task_id": "tox-dev__tox-4172",
+  "repo": "tox-dev/tox",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "NotTried",
+        "detail": "No question was asked."
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "Expected: both environments succeed because the referenced command retains its ignore-exit prefix.",
+        "kind": "Requirement"
+      },
+      {
+        "sentence": "The analogous `!` reference also loses inversion.",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [],
+    "assumptions": [
+      {
+        "topic": "Both prefixes at once",
+        "choices": [
+          "No new support for combining \"-\" and \"!\". Only the single flag the Command already holds is restored, as today."
+        ]
+      },
+      {
+        "topic": "Chained references",
+        "choices": [
+          "Prefixes survive multi-hop references (A refs B, which refs C) unchanged."
+        ]
+      },
+      {
+        "topic": "Commands without a prefix",
+        "choices": [
+          "Unchanged: they are referenced with exactly their arguments and nothing is added."
+        ]
+      },
+      {
+        "topic": "Prefix followed by a literal dash or bang argument",
+        "choices": [
+          "Only one prefix element is re-added, matching the flag. For example, [\"!\", \"-\", \"x\"] round-trips unchanged, and no extra flags are inferred from the remaining arguments."
+        ]
+      },
+      {
+        "topic": "Prefix form in the rebuilt command",
+        "choices": [
+          "The prefix is always a separate \"-\" or \"!\" element. It is never merged into the first argument (for example \"-python\"), because TOML only recognises the standalone element as a prefix."
+        ]
+      },
+      {
+        "topic": "Reference to a single command value (not a list)",
+        "choices": [
+          "The \"-\" or \"!\" prefix is also restored as the leading element when the referenced key holds one command rather than a list of commands."
+        ]
+      },
+      {
+        "topic": "Referenced commands list with prefixed entries",
+        "choices": [
+          "Each referenced command keeps its own prefix. An ignored command comes back with \"-\" as its first element and an inverted one with \"!\", so the referencing environment runs it with the same ignore or invert behaviour as the original."
+        ]
+      },
+      {
+        "topic": "Referenced commands spliced in with extend = true",
+        "choices": [
+          "Spliced-in commands keep their prefixes, so an ignored or inverted command stays ignored or inverted after being merged into a larger commands list."
+        ]
+      },
+      {
+        "topic": "References using of = [...]",
+        "choices": [
+          "No change: raw-path references already keep the prefixes as written."
+        ]
+      },
+      {
+        "topic": "Referencing commands into a non-command key",
+        "choices": [
+          "The prefix element is always included in the returned value, because the reference returns the raw TOML shape of the command. So a non-command key that references commands would see \"-\" or \"!\" as a literal entry."
+        ]
+      },
+      {
+        "topic": "Retry behaviour of referenced ignored commands",
+        "choices": [
+          "A referenced command marked ignore behaves like the original: it is not retried under commands_retry and its failure is logged as handled success."
+        ]
+      },
+      {
+        "topic": "Single prefixed command extended into another command's arguments",
+        "choices": [
+          "The prefix is still restored, matching what the raw TOML would give. A \"-\" or \"!\" landing in the middle of another command's arguments is treated as a literal argument, the same as writing it inline."
+        ]
+      },
+      {
+        "topic": "String substitution like {[env.original]commands}",
+        "choices": [
+          "Left as it is today. This fix covers only the native TOML ref table path named in the ticket."
+        ]
+      },
+      {
+        "topic": "What tox config shows for the referencing environment",
+        "choices": [
+          "The referencing environment's commands show the same \"-\" or \"!\" prefix as the original environment's."
+        ]
+      },
+      {
+        "topic": "Which keys are covered",
+        "choices": [
+          "Any command-typed key reached by an env/key ref gets the fix, including commands_pre, commands_post and plugin-defined command keys, not only commands."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "Expected: both environments succeed because the referenced command retains its ignore-exit prefix."
+      },
+      {
+        "name": "R2",
+        "basis": "Stated",
+        "text": "The analogous `!` reference also loses inversion."
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/config/loader/test_toml_ref_exit_prefix.py": "from __future__ import annotations\n\nfrom textwrap import dedent\nfrom typing import TYPE_CHECKING\n\nif TYPE_CHECKING:\n    from tox.pytest import ToxProjectCreator\n\n\ndef _toml(original: str, referenced: str) -> str:\n    return dedent(\n        f\"\"\"\n        [env_run_base]\n        package = \"skip\"\n\n        [env.original]\n        commands = {original}\n\n        [env.referenced]\n        commands = {referenced}\n        \"\"\"\n    )\n\n\n_REF = '{ replace = \"ref\", env = \"original\", key = \"commands\" }'\n_IGNORE_FAIL = '[[\"-\", \"python\", \"-c\", \"raise SystemExit(1)\"]]'\n_INVERT_OK = '[[\"!\", \"python\", \"-c\", \"raise SystemExit(0)\"]]'\n_INVERT_FAIL = '[[\"!\", \"python\", \"-c\", \"raise SystemExit(1)\"]]'\n\n\ndef test_original_ignore_prefix_is_a_flag_today(tox_project: ToxProjectCreator) -> None:\n    \"\"\"An environment defining a command with the ignore prefix gets a command flagged to ignore its exit code.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    project = tox_project({\"tox.toml\": _toml(_IGNORE_FAIL, _REF)})\n    outcome = project.run(\"c\", \"-e\", \"original\")\n    commands = outcome.env_conf(\"original\")[\"commands\"]\n    assert len(commands) == 1\n    assert commands[0].ignore_exit_code is True\n    assert commands[0].invert_exit_code is False\n    assert commands[0].args == [\"python\", \"-c\", \"raise SystemExit(1)\"]\n\n\ndef test_referenced_command_keeps_its_arguments(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A referenced command carries the same arguments as the original, without the prefix among them.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    project = tox_project({\"tox.toml\": _toml(_IGNORE_FAIL, _REF)})\n    outcome = project.run(\"c\", \"-e\", \"referenced\")\n    commands = outcome.env_conf(\"referenced\")[\"commands\"]\n    assert len(commands) == 1\n    assert commands[0].args == [\"python\", \"-c\", \"raise SystemExit(1)\"]\n\n\ndef test_referenced_command_keeps_ignore_prefix(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A command referenced from another environment keeps its ignore-exit-code flag.\n\n    Checks the answer on: R1\n    \"\"\"\n    project = tox_project({\"tox.toml\": _toml(_IGNORE_FAIL, _REF)})\n    outcome = project.run(\"c\", \"-e\", \"original,referenced\")\n    referenced = outcome.env_conf(\"referenced\")[\"commands\"]\n    assert len(referenced) == 1\n    assert referenced[0].ignore_exit_code is True\n    assert referenced[0].invert_exit_code is False\n    assert referenced[0].args == [\"python\", \"-c\", \"raise SystemExit(1)\"]\n    assert referenced == outcome.env_conf(\"original\")[\"commands\"]\n\n\ndef test_referenced_mixed_commands_keep_each_prefix(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Each referenced command keeps its own prefix, and a command without a prefix stays without one.\n\n    Checks the answer on: R1\n    \"\"\"\n    original = (\n        '[[\"-\", \"python\", \"-c\", \"raise SystemExit(1)\"], '\n        '[\"python\", \"-c\", \"print(1)\"], '\n        '[\"!\", \"python\", \"-c\", \"raise SystemExit(2)\"]]'\n    )\n    project = tox_project({\"tox.toml\": _toml(original, _REF)})\n    outcome = project.run(\"c\", \"-e\", \"referenced\")\n    referenced = outcome.env_conf(\"referenced\")[\"commands\"]\n    assert [(c.ignore_exit_code, c.invert_exit_code) for c in referenced] == [\n        (True, False),\n        (False, False),\n        (False, True),\n    ]\n    assert [c.args for c in referenced] == [\n        [\"python\", \"-c\", \"raise SystemExit(1)\"],\n        [\"python\", \"-c\", \"print(1)\"],\n        [\"python\", \"-c\", \"raise SystemExit(2)\"],\n    ]\n\n\ndef test_referenced_command_extended_into_list_keeps_ignore_prefix(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A command spread into a list by an extending reference keeps its ignore-exit-code flag.\n\n    Checks the answer on: R1\n    \"\"\"\n    referenced = (\n        '[{ replace = \"ref\", env = \"original\", key = \"commands\", extend = true }, '\n        '[\"python\", \"-c\", \"print(2)\"]]'\n    )\n    project = tox_project({\"tox.toml\": _toml(_IGNORE_FAIL, referenced)})\n    outcome = project.run(\"c\", \"-e\", \"referenced\")\n    commands = outcome.env_conf(\"referenced\")[\"commands\"]\n    assert len(commands) == 2\n    assert commands[0].ignore_exit_code is True\n    assert commands[0].args == [\"python\", \"-c\", \"raise SystemExit(1)\"]\n    assert commands[1].ignore_exit_code is False\n    assert commands[1].args == [\"python\", \"-c\", \"print(2)\"]\n\n\ndef test_original_with_ignore_prefix_runs_green(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Running the environment that defines an ignored failing command succeeds.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    project = tox_project({\"tox.toml\": _toml(_IGNORE_FAIL, _REF)})\n    outcome = project.run(\"r\", \"-e\", \"original\")\n    assert outcome.code == 0\n    assert \"original\" in outcome.out\n\n\ndef test_both_environments_succeed_with_referenced_ignore_prefix(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Running the original and the referencing environment both succeed because the ignore prefix is kept.\n\n    Checks the answer on: R1\n    \"\"\"\n    project = tox_project({\"tox.toml\": _toml(_IGNORE_FAIL, _REF)})\n    outcome = project.run(\"r\", \"-e\", \"original,referenced\")\n    assert outcome.code == 0\n    assert \"referenced\" in outcome.out\n\n\ndef test_original_invert_prefix_is_a_flag_today(tox_project: ToxProjectCreator) -> None:\n    \"\"\"An environment defining a command with the invert prefix gets a command flagged to invert its exit code.\n\n    Checks the answer on: R2\n    Guards existing behaviour.\n    \"\"\"\n    project = tox_project({\"tox.toml\": _toml(_INVERT_OK, _REF)})\n    outcome = project.run(\"c\", \"-e\", \"original\")\n    commands = outcome.env_conf(\"original\")[\"commands\"]\n    assert len(commands) == 1\n    assert commands[0].invert_exit_code is True\n    assert commands[0].ignore_exit_code is False\n    assert commands[0].args == [\"python\", \"-c\", \"raise SystemExit(0)\"]\n\n\ndef test_referenced_command_keeps_invert_prefix(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A command referenced from another environment keeps its invert-exit-code flag.\n\n    Checks the answer on: R2\n    \"\"\"\n    project = tox_project({\"tox.toml\": _toml(_INVERT_OK, _REF)})\n    outcome = project.run(\"c\", \"-e\", \"original,referenced\")\n    referenced = outcome.env_conf(\"referenced\")[\"commands\"]\n    assert len(referenced) == 1\n    assert referenced[0].invert_exit_code is True\n    assert referenced[0].ignore_exit_code is False\n    assert referenced[0].args == [\"python\", \"-c\", \"raise SystemExit(0)\"]\n    assert referenced == outcome.env_conf(\"original\")[\"commands\"]\n\n\ndef test_referenced_inverted_success_is_not_green(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A referenced inverted command that exits zero makes the referencing environment fail.\n\n    Checks the answer on: R2\n    \"\"\"\n    project = tox_project({\"tox.toml\": _toml(_INVERT_OK, _REF)})\n    outcome = project.run(\"r\", \"-e\", \"referenced\")\n    assert outcome.code != 0\n    assert \"referenced\" in outcome.out\n\n\ndef test_referenced_inverted_failure_is_green(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A referenced inverted command that exits nonzero lets the referencing environment succeed.\n\n    Checks the answer on: R2\n    \"\"\"\n    project = tox_project({\"tox.toml\": _toml(_INVERT_FAIL, _REF)})\n    outcome = project.run(\"r\", \"-e\", \"original,referenced\")\n    assert outcome.code == 0\n    assert \"referenced\" in outcome.out\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/config/loader/test_toml_ref_exit_prefix.py::test_original_ignore_prefix_is_a_flag_today",
+      "behaviour": "An environment defining a command with the ignore prefix gets a command flagged to ignore its exit code.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/loader/test_toml_ref_exit_prefix.py::test_referenced_command_keeps_its_arguments",
+      "behaviour": "A referenced command carries the same arguments as the original, without the prefix among them.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/loader/test_toml_ref_exit_prefix.py::test_referenced_command_keeps_ignore_prefix",
+      "behaviour": "A command referenced from another environment keeps its ignore-exit-code flag.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/loader/test_toml_ref_exit_prefix.py::test_referenced_mixed_commands_keep_each_prefix",
+      "behaviour": "Each referenced command keeps its own prefix, and a command without a prefix stays without one.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/loader/test_toml_ref_exit_prefix.py::test_referenced_command_extended_into_list_keeps_ignore_prefix",
+      "behaviour": "A command spread into a list by an extending reference keeps its ignore-exit-code flag.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/loader/test_toml_ref_exit_prefix.py::test_original_with_ignore_prefix_runs_green",
+      "behaviour": "Running the environment that defines an ignored failing command succeeds.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/loader/test_toml_ref_exit_prefix.py::test_both_environments_succeed_with_referenced_ignore_prefix",
+      "behaviour": "Running the original and the referencing environment both succeed because the ignore prefix is kept.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/loader/test_toml_ref_exit_prefix.py::test_original_invert_prefix_is_a_flag_today",
+      "behaviour": "An environment defining a command with the invert prefix gets a command flagged to invert its exit code.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/loader/test_toml_ref_exit_prefix.py::test_referenced_command_keeps_invert_prefix",
+      "behaviour": "A command referenced from another environment keeps its invert-exit-code flag.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/loader/test_toml_ref_exit_prefix.py::test_referenced_inverted_success_is_not_green",
+      "behaviour": "A referenced inverted command that exits zero makes the referencing environment fail.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/loader/test_toml_ref_exit_prefix.py::test_referenced_inverted_failure_is_green",
+      "behaviour": "A referenced inverted command that exits nonzero lets the referencing environment succeed.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "Has"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Passed",
+      "engine_grade": "Failed",
+      "shape": "Has"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 4,
+    "unnoticed": 2,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "src/tox/config/loader/toml/_replace.py",
+        "scope_kind": "Function",
+        "scope": "Unroll._replace_ref",
+        "first_line": 146,
+        "last_line": 146,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/toml/_replace.py",
+        "scope_kind": "Function",
+        "scope": "Unroll._replace_ref",
+        "first_line": 148,
+        "last_line": 148,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/types.py",
+        "scope_kind": "Function",
+        "scope": "Command.__repr__",
+        "first_line": 42,
+        "last_line": 42,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/types.py",
+        "scope_kind": "Function",
+        "scope": "Command.raw_args",
+        "first_line": 46,
+        "last_line": 46,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/types.py",
+        "scope_kind": "Function",
+        "scope": "Command.raw_args",
+        "first_line": 46,
+        "last_line": 46,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/types.py",
+        "scope_kind": "Function",
+        "scope": "Command.raw_args",
+        "first_line": 46,
+        "last_line": 46,
+        "kind": "Negated",
+        "state": "Noticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": [
+      "docs/changelog/4169.bugfix.rst"
+    ]
+  },
+  "spend": {
+    "calls": 7,
+    "usd": 0.90466,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 7,
+        "usd": 0.90466
+      }
+    }
+  },
+  "shape": {
+    "proposed": [
+      {
+        "name": "tox.config.types.Command.raw_args",
+        "kind": "method",
+        "signature": "(self) -> list[str]",
+        "change": "New"
+      }
+    ],
+    "state": "Offered",
+    "faults": [],
+    "agreed": "Agreed"
+  }
+}

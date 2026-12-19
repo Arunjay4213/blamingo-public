@@ -1,0 +1,554 @@
+# zarr-developers__zarr-python-4265 stop-pilot-hook attempt-27
+
+variant {'name': 'none'}; stop check RepoChecks; summary {'cap': 3, 'fired': 3, 'sent_back': 2, 'last': 'Passed'}
+model claude-opus-5-5, effort medium, image blamingo-lint/zarr-developers__zarr-python:929a28646afed3a6
+cost {'kind': 'Measured', 'usd': 0.32259459999999995}, turns 20, finish Exited, limits {'max_turns': 30, 'max_budget_usd': 1.0, 'timeout_seconds': 1560}
+instruction files loaded: []
+full transcript: ~/blamingo-runs/zarr-developers__zarr-python/v1/attempts/zarr-developers__zarr-python-4265/attempt-27/transcript.jsonl
+
+## The task as the agent saw it
+fix: accept universal-pathlib UPath as a StoreLike value
+
+## Summary
+
+closes #4244 
+
+Get `UPath` working again as a `StoreLike` value. This broke because we only handled `UPath` instances implicitly via isinstance checks against a parent class, and a recent release of `UPath` changed the inheritance structure of those objects.
+
+claude wrote this, source PR is here: https://github.com/d-v-b/zarr-python/pull/280
+
+## The issue this pull request closes (#4244): Universal-pathlib support for zarr.open
+
+### Describe the new feature you'd like
+
+In the past I'd use code as follows:
+
+```sh
+import xarray as xr
+from upath import UPath
+
+s3_path = UPath("s3://my-bucket/my-key.zarr/")
+ds = xr.open_dataarray(s3_path, engine="zarr", chunks={})
+```
+
+This recently stopped working (I think because upath.S3Path no longer implements `__fspath__`, not entirely sure though).
+
+Right now xarray just passes the upath directly to `zarr.open()`. Personally I think it would make sense that the `zarr.open` supports a UPath as a parameter, seeing that universal-pathlib is already an optional dependency.
+
+This change is pull request #4265.
+
+Make the change described above in this repository, then stop. Each shell command you run is run by bash in a new container, where this repository is at the same path as here and there is no network. Pipes, redirects, `&&` and variables work as in any shell. Files a command changes in the repository are kept and are part of your change. Nothing else is kept from one call to the next: each call starts in the root of the repository with the same environment, /tmp is emptied, and processes left running are stopped. Everything outside the repository and /tmp is read-only, so nothing can be installed. The installed dependencies are in the container only, under /opt/venv: read them with shell commands such as `cat` and `grep`, because the Read, Grep and Glob tools see only the repository. The whole session is stopped after 1560 seconds. A call is stopped after 600 seconds, and when its container uses more than 8 GB of memory. The container gets 2 CPUs, although programs in it count every core of the machine.
+
+## Shell calls and hook firings, in time order (15 calls, 3 firings)
+--- call at 2026-11-18T12:38:36+00:00: {'kind': 'Exited', 'code': 0} 0.6s
+cat src/zarr/storage/_utils.py | head -20; /opt/venv/bin/python -c "import upath,inspect; print(upath.__version__); from upath import UPath; p=UPath('memory://x/y'); print(type(p).__mro__, p.path, p.fs, p.storage_options)"; grep -n "StoreLike" src/zarr/storage/_common.py | head
+--- output, end:
+Path | FSMap | Path | str | dict[str, Buffer]
+308:    store_like: StoreLike | None,
+314:    Convert a `StoreLike` object into a Store object.
+316:    `StoreLike` objects are converted to `Store` as follows:
+327:    store_like : StoreLike | None
+328:        The `StoreLike` object to convert to a `Store` object. See the
+330:        for a description of all valid StoreLike values.
+346:        If the StoreLike object is not one of the supported types, or if storage_options is provided but not used.
+409:    store_like: StoreLike | None,
+416:    Convert a `StoreLike` object into a StorePath object.
+
+--- call at 2026-11-18T12:38:40+00:00: {'kind': 'Exited', 'code': 0} 0.5s
+/opt/venv/bin/python -c "
+from upath import UPath; from pathlib import Path
+for s in ['/tmp/a','file:///tmp/a','memory://x']:
+  p=UPath(s); print(type(p), isinstance(p,Path), repr(p.protocol), p.path)"; sed -n 140,185p src/zarr/storage/_fsspec.py; grep -rn "UPath\|upath" tests docs/user-guide/storage.md | head -20
+--- output, end:
+:
+tests/test_store/test_core.py:272:    upath = pytest.importorskip("upath")
+tests/test_store/test_core.py:273:    assert normalize_path(upath.UPath("foo/bar", protocol="memory")) == "memory:/foo/bar"
+tests/test_store/test_fsspec.py:237:        reason="Prior bug in from_upath",
+tests/test_store/test_fsspec.py:239:    def test_from_upath(self, endpoint_url: str) -> None:
+tests/test_store/test_fsspec.py:240:        upath = pytest.importorskip("upath")
+tests/test_store/test_fsspec.py:241:        path = upath.UPath(
+tests/test_store/test_fsspec.py:247:        result = FsspecStore.from_upath(path)
+
+--- call at 2026-11-18T12:38:43+00:00: {'kind': 'Exited', 'code': 0} 0.2s
+sed -n 185,260p src/zarr/storage/_fsspec.py
+--- output, end:
+    # before fsspec==2024.3.1
+            from fsspec.core import url_to_fs
+
+        opts = storage_options or {}
+        opts = {"asynchronous": True, **opts}
+
+        fs, path = url_to_fs(url, **opts)
+        if not fs.async_impl:
+            fs = _make_async(fs)
+
+        return cls(fs=fs, path=path, read_only=read_only, allowed_exceptions=allowed_exceptions)
+
+    def with_read_only(self, read_only: bool = False) -> FsspecStore:
+        # docstring inherited
+        return type(self)(
+            fs=self.fs,
+            path=self.path,
+            allowed_exceptions=self.allowed_exceptions,
+
+--- call at 2026-11-18T12:38:55+00:00: {'kind': 'Exited', 'code': 0} 0.3s
+python3 - <<'EOF'
+p='src/zarr/storage/_common.py'
+s=open(p).read()
+s=s.replace("from zarr.storage._utils import _join_paths, normalize_path, parse_store_url",
+"from zarr.storage._utils import UPath, _join_paths, normalize_path, parse_store_url")
+s=s.replace("""    - `FSMap` = `FsspecStore` object.
+""","""    - `FSMap` = `FsspecStore` object.
+    - `upath.UPath` = `LocalStore` for local paths, `FsspecStore` otherwise.
+""",1)
+s=s.replace("""        return await LocalStore.open(root=store_like, mode=mode, read_only=_read_only)
+""","""        return await LocalStore.open(root=store_like, mode=mode, read_only=_read_only)
+
+    elif isinstance(store_like, UPath):
+        # universal-pathlib paths. Recent versions of UPath no longer subclass
+        # pathlib.Path (except for purely local paths, handled above), so these
+        # need explicit handling.
+        if store_like.protocol in ("", "file", "local"):
+            return await make_store(Path(store_like.path), mode=mode)
+        return FsspecStore.from_upath(store_like, read_only=_read_only)
+""")
+open(p,'w').write(s)
+p='src/zarr/storage/_fsspec.py'
+s=open(p).read()
+old="""        return cls(
+            fs=upath.fs,
+            path=upath.path.rstrip("/"),
+            read_only=read_only,
+            allowed_exceptions=allowed_exceptions,
+        )
+"""
+new="""        fs = upath.fs
+        if not fs.async_impl:
+            fs = _make_async(fs)
+        elif not fs.asynchronous:
+            # re-create the filesystem in asynchronous mode
+            fs = type(fs)(**{**dict(upath.storage_options), "asynchronous": True})
+        return cls(
+            fs=fs,
+            path=upath.path.rstrip("/"),
+            read_only=read_only,
+            allowed_exceptions=allowed_exceptions,
+        )
+"""
+assert old in s
+s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+grep -n "_make_async" src/zarr/storage/_fsspec.py | head -3; sed -n 225,260p tests/test_store/test_fsspec.py
+--- output, end:
+
+        )
+        result = FsspecStore.from_upath(path)
+        assert result.fs.endpoint_url == endpoint_url
+        assert result.fs.asynchronous
+        assert result.path == f"{test_bucket_name}/foo/bar"
+
+    def test_init_warns_if_fs_asynchronous_is_false(self, endpoint_url: str) -> None:
+        try:
+            from fsspec import url_to_fs
+        except ImportError:
+            # before fsspec==2024.3.1
+            from fsspec.core import url_to_fs
+        fs, path = url_to_fs(
+            f"s3://{test_bucket_name}", endpoint_url=endpoint_url, anon=False, asynchronous=False
+        )
+
+--- call at 2026-11-18T12:39:02+00:00: {'kind': 'Exited', 'code': 0} 0.3s
+cat >> tests/test_store/test_core.py <<'EOF'
+
+
+async def test_make_store_upath_memory() -> None:
+    """Non-local UPath objects are accepted as StoreLike values (GH-4244)."""
+    upath = pytest.importorskip("upath")
+    pytest.importorskip("fsspec")
+    from zarr.storage import FsspecStore
+
+    path = upath.UPath("memory://test-make-store-upath/data.zarr")
+    store = await make_store(path, mode="w")
+    assert isinstance(store, FsspecStore)
+    assert store.path == "/test-make-store-upath/data.zarr"
+
+    arr = zarr.create_array(path, shape=(4,), dtype="i4", overwrite=True)
+    arr[:] = [1, 2, 3, 4]
+    np.testing.assert_array_equal(zarr.open_array(path, mode="r")[:], [1, 2, 3, 4])
+
+
+@pytest.mark.parametrize("prefix", ["", "file://"])
+async def test_make_store_upath_local(tmp_path: Path, prefix: str) -> None:
+    """Local UPath objects are converted to a LocalStore."""
+    upath = pytest.importorskip("upath")
+    path = upath.UPath(f"{prefix}{tmp_path}")
+    store = await make_store(path, mode="w")
+    assert isinstance(store, LocalStore)
+    assert Path(store.root) == tmp_path
+EOF
+head -40 tests/test_store/test_core.py | grep -n "^import\|^from"
+--- output, end:
+1:import tempfile
+2:from collections.abc import Awaitable, Callable, Generator
+3:from pathlib import Path
+4:from typing import Any, Literal
+6:import pytest
+8:import zarr
+9:from zarr import Group
+10:from zarr.core.buffer import cpu
+11:from zarr.core.common import ZARR_JSON, AccessModeLiteral, ZarrFormat
+12:from zarr.storage import FsspecStore, LocalStore, MemoryStore, StoreLike, StorePath, ZipStore
+13:from zarr.storage._common import (
+19:from zarr.storage._utils import (
+
+--- call at 2026-11-18T12:39:09+00:00: {'kind': 'Exited', 'code': 0} 4.51s
+sed -i 's/^import pytest$/import numpy as np\nimport pytest/' tests/test_store/test_core.py; sed -i '/^    from zarr.storage import FsspecStore$/d' tests/test_store/test_core.py; grep -n "make_store\b\|make_store," tests/test_store/test_core.py | head -3; /opt/venv/bin/python -m pytest -q -x tests/test_store/test_core.py tests/test_store/test_fsspec.py -p no:cacheprovider 2>&1 | tail -8
+--- output, end:
+380:    store = await make_store(path, mode="w")
+394:    store = await make_store(path, mode="w")
+0.01s call     tests/test_store/test_core.py::test_contains_group[2-True-foo]
+0.01s call     tests/test_store/test_core.py::test_contains_array[2-True-foo]
+
+(6 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED tests/test_store/test_core.py::test_make_store_upath_memory - NameErro...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 83 passed in 1.62s
+
+--- call at 2026-11-18T12:39:10+00:00: {'kind': 'Exited', 'code': 0} 0.3s
+sed -n 13,20p tests/test_store/test_core.py
+--- output, end:
+from zarr.storage import FsspecStore, LocalStore, MemoryStore, StoreLike, StorePath, ZipStore
+from zarr.storage._common import (
+    _contains_node_v3,
+    contains_array,
+    contains_group,
+    make_store_path,
+)
+from zarr.storage._utils import (
+
+--- call at 2026-11-18T12:40:09+00:00: {'kind': 'Exited', 'code': 0} 56.36s
+sed -i '17a\    make_store,' tests/test_store/test_core.py; /opt/venv/bin/python -m pytest -q tests/test_store/ tests/test_api.py -p no:cacheprovider 2>&1 | grep -E "passed|failed|FAILED|Error" | tail -8
+--- output, end:
+1287 passed, 218 skipped in 53.06s
+
+--- call at 2026-11-18T12:40:11+00:00: {'kind': 'Exited', 'code': 0} 0.3s
+ls changes | head; cd /tmp; /opt/venv/bin/python -m mypy --version 2>&1; cd -; /opt/venv/bin/python -m mypy src/zarr/storage/_common.py src/zarr/storage/_fsspec.py 2>&1 | tail -5
+--- output, end:
+3285.feature.md
+4149.doc.md
+4189.bugfix.md
+4193.doc.md
+4213.misc.md
+4227.bugfix.md
+4239.bugfix.md
+4247.doc.md
+4257.bugfix.md
+4260.bugfix.md
+/opt/venv/bin/python: No module named mypy
+/var/tmp/blamingo-work/58b82d65e05f/zarr-python
+/opt/venv/bin/python: No module named mypy
+
+--- call at 2026-11-18T12:40:14+00:00: {'kind': 'Exited', 'code': 0} 0.3s
+cat changes/4260.bugfix.md; echo 'Accept `upath.UPath` objects as `StoreLike` values again (e.g. in `zarr.open`). Recent releases of universal-pathlib no longer subclass `pathlib.Path`, so remote `UPath` objects are now explicitly converted to an `FsspecStore`, and local ones to a `LocalStore`.' > changes/4265.bugfix.md
+--- output, end:
+The `cast_value` codec now requires `cast-value-rs>=0.4.2`. Earlier versions of that backend silently corrupted data when handed an array that was not row-major — the layout the `transpose` codec produces — so a `cast_value` codec next to a `transpose` codec would either write transposed values with no error or fail with `ValueError: Input array must be contiguous`. The minimum version is enforced at runtime as well as in the package metadata, so an environment that already has an older `cast-value-rs` installed now raises `ImportError` when the codec is used, instead of corrupting data.
+
+=== HOOK FIRING 1 at 2026-11-18T12:40:22+00:00: SentBack (24.8 s); stop_hook_active False; checks changelog-entries Passed, release-note Passed, ruff-check Passed, ruff-format Passed, mypy Failed
+what the agent was told:
+The repository's own checks fail on your change, so the change is not done. Fix what they report, then stop again.
+
+Check `mypy` (.pre-commit-config.yaml, local hook mypy (`uv run --frozen mypy`)), exit 1:
+errors in src/zarr/storage/_common.py
+src/zarr/storage/_common.py:27: error: Module "zarr.storage._utils" does not
+explicitly export attribute "UPath"  [attr-defined]
+    from zarr.storage._utils import UPath, _join_paths, normalize_path, pa...
+    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...
+Found 1 error in 1 file (checked 195 source files)
+--- call at 2026-11-18T12:40:54+00:00: {'kind': 'Exited', 'code': 0} 3.7s
+sed -i 's/^    from upath.core import UPath$/    from upath.core import UPath as UPath/' src/zarr/storage/_utils.py && sed -n 8,13p src/zarr/storage/_utils.py && /opt/venv/bin/python -m pytest -q tests/test_store/test_core.py -p no:cacheprovider 2>&1 | grep -E "passed|failed"
+--- output, end:
+if importlib.util.find_spec("upath"):
+    from upath.core import UPath as UPath
+else:
+
+    class UPath:  # type: ignore[no-redef]
+        pass
+86 passed in 0.88s
+
+=== HOOK FIRING 2 at 2026-11-18T12:40:56+00:00: SentBack (25.4 s); stop_hook_active True; checks changelog-entries Passed, release-note Passed, ruff-check Failed, ruff-format Passed, mypy Passed
+what the agent was told:
+The repository's own checks fail on your change, so the change is not done. Fix what they report, then stop again.
+
+Check `ruff-check` (.pre-commit-config.yaml, hook ruff-check of astral-sh/ruff-pre-commit), exit 1:
+PLC0414 Import alias does not rename original package
+  --> src/zarr/storage/_utils.py:9:28
+   |
+ 8 | if importlib.util.find_spec("upath"):
+ 9 |     from upath.core import UPath as UPath
+   |                            ^^^^^^^^^^^^^^
+10 | else:
+   |
+help: Remove import alias
+
+Found 1 error.
+No fixes available (1 hidden fix can be enabled with the `--unsafe-fixes` option).
+--- call at 2026-11-18T12:41:30+00:00: {'kind': 'Exited', 'code': 0} 0.3s
+sed -i 's/^    from upath.core import UPath as UPath$/    from upath.core import UPath/' src/zarr/storage/_utils.py
+python3 - <<'EOF'
+p='src/zarr/storage/_utils.py'
+s=open(p).read()
+anchor="import sys\nfrom typing import TYPE_CHECKING, NamedTuple\n"
+assert anchor in s
+p2='src/zarr/storage/_common.py'
+c=open(p2).read()
+c=c.replace("from zarr.storage._utils import UPath, _join_paths, normalize_path, parse_store_url",
+"from zarr.storage._utils import _join_paths, _is_upath, normalize_path, parse_store_url")
+c=c.replace("elif isinstance(store_like, UPath):","elif _is_upath(store_like):")
+c=c.replace("        if store_like.protocol in", "        if store_like.protocol in")
+open(p2,'w').write(c)
+EOF
+grep -n "^def normalize_path" src/zarr/storage/_utils.py
+--- output, end:
+105:def normalize_path(path: str | bytes | Path | None) -> str:
+
+--- call at 2026-11-18T12:42:28+00:00: {'kind': 'Exited', 'code': 0} 52.75s
+python3 - <<'EOF'
+p='src/zarr/storage/_utils.py'
+s=open(p).read()
+s=s.replace("def normalize_path(path:", '''def _is_upath(obj: object) -> TypeGuard[Any]:
+    """Return True if ``obj`` is a ``upath.UPath`` instance (False if upath is not installed)."""
+    return isinstance(obj, UPath)
+
+
+def normalize_path(path:''',1)
+s=s.replace("from typing import TYPE_CHECKING, NamedTuple\n","from typing import TYPE_CHECKING, Any, NamedTuple, TypeGuard\n")
+open(p,'w').write(s)
+EOF
+grep -n "^from typing\|Any" src/zarr/storage/_utils.py | head; /opt/venv/bin/ruff --version 2>&1; /opt/venv/bin/python -m pytest -q tests/test_store/ -p no:cacheprovider 2>&1 | grep -E "passed|failed"
+--- output, end:
+17:from typing import TYPE_CHECKING, Any, NamedTuple, TypeGuard
+105:def _is_upath(obj: object) -> TypeGuard[Any]:
+ruff 0.16.0
+934 passed, 209 skipped in 49.61s
+
+--- call at 2026-11-18T12:42:31+00:00: {'kind': 'Exited', 'code': 1} 0.4s
+/opt/venv/bin/ruff check src tests && /opt/venv/bin/ruff format --check src tests
+--- output, end:
+| from zarr.storage._utils import _join_paths, _is_upath, normalize_path, parse_store_url
+   | |_______________________________________________________________________________________^
+28 |
+29 |   _has_fsspec = importlib.util.find_spec("fsspec")
+   |
+help: Organize imports
+   |
+26 | from zarr.storage._memory import ManagedMemoryStore, MemoryStore
+   - from zarr.storage._utils import _join_paths, _is_upath, normalize_path, parse_store_url
+27 + from zarr.storage._utils import _is_upath, _join_paths, normalize_path, parse_store_url
+28 |
+   |
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.
+
+--- call at 2026-11-18T12:42:33+00:00: {'kind': 'Exited', 'code': 0} 0.4s
+/opt/venv/bin/ruff check --fix src tests && /opt/venv/bin/ruff format --check src tests
+--- output, end:
+Found 1 error (1 fixed, 0 remaining).
+193 files already formatted
+
+=== HOOK FIRING 3 at 2026-11-18T12:42:37+00:00: Passed (24.9 s); stop_hook_active True; checks changelog-entries Passed, release-note Passed, ruff-check Passed, ruff-format Passed, mypy Passed
+(nothing sent to the agent)
+
+
+## Final message
+I fixed the ruff error. ruff check and ruff format --check now pass, and the store tests pass (934 passed, 209 skipped). I couldn't run mypy because it isn't installed in this environment.
+
+My previous fix for mypy (`import UPath as UPath`) was exactly what this ruff rule rejects. So I changed the approach instead of exporting `UPath` from `_utils.py`:
+
+- **`src/zarr/storage/_utils.py`:** the import is back to its original form. A new helper, `_is_upath(obj)`, returns whether the object is a `UPath`, and returns `False` when universal-pathlib isn't installed.
+- **`src/zarr/storage/_common.py`:** `make_store` calls `_is_upath(store_like)` instead of importing `UPath`, so the mypy re-export error shouldn't come back. ruff also re-sorted that import line.
+
+The helper's return type is `TypeGuard[Any]`, so mypy shouldn't object to reading `.protocol` and `.path` on the path even if universal-pathlib isn't installed where mypy runs. Without mypy here, that is unconfirmed.
+
+## Diff
+diff --git a/changes/4265.bugfix.md b/changes/4265.bugfix.md
+new file mode 100644
+index 0000000..e82d4fd
+--- /dev/null
++++ b/changes/4265.bugfix.md
+@@ -0,0 +1 @@
++Accept `upath.UPath` objects as `StoreLike` values again (e.g. in `zarr.open`). Recent releases of universal-pathlib no longer subclass `pathlib.Path`, so remote `UPath` objects are now explicitly converted to an `FsspecStore`, and local ones to a `LocalStore`.
+diff --git a/src/zarr/storage/_common.py b/src/zarr/storage/_common.py
+index 64dc486..1a0f30b 100644
+--- a/src/zarr/storage/_common.py
++++ b/src/zarr/storage/_common.py
+@@ -24,7 +24,7 @@ from zarr.core.common import (
+ from zarr.errors import ContainsArrayAndGroupError, ContainsArrayError, ContainsGroupError
+ from zarr.storage._local import LocalStore
+ from zarr.storage._memory import ManagedMemoryStore, MemoryStore
+-from zarr.storage._utils import _join_paths, normalize_path, parse_store_url
++from zarr.storage._utils import _is_upath, _join_paths, normalize_path, parse_store_url
+ 
+ _has_fsspec = importlib.util.find_spec("fsspec")
+ if _has_fsspec:
+@@ -321,6 +321,7 @@ async def make_store(
+     - `dict[str, Buffer]` = `MemoryStore` object.
+     - `None` = `MemoryStore` object.
+     - `FSMap` = `FsspecStore` object.
++    - `upath.UPath` = `LocalStore` for local paths, `FsspecStore` otherwise.
+ 
+     Parameters
+     ----------
+@@ -385,6 +386,14 @@ async def make_store(
+         # Create a new LocalStore
+         return await LocalStore.open(root=store_like, mode=mode, read_only=_read_only)
+ 
++    elif _is_upath(store_like):
++        # universal-pathlib paths. Recent versions of UPath no longer subclass
++        # pathlib.Path (except for purely local paths, handled above), so these
++        # need explicit handling.
++        if store_like.protocol in ("", "file", "local"):
++            return await make_store(Path(store_like.path), mode=mode)
++        return FsspecStore.from_upath(store_like, read_only=_read_only)
++
+     elif isinstance(store_like, str) and parsed is not None:
+         if parsed.scheme == "memory" and not _has_fsspec:
+             # Create or get a ManagedMemoryStore
+diff --git a/src/zarr/storage/_fsspec.py b/src/zarr/storage/_fsspec.py
+index b109f80..b6cf229 100644
+--- a/src/zarr/storage/_fsspec.py
++++ b/src/zarr/storage/_fsspec.py
+@@ -171,8 +171,14 @@ class FsspecStore(Store):
+         -------
+         FsspecStore
+         """
++        fs = upath.fs
++        if not fs.async_impl:
++            fs = _make_async(fs)
++        elif not fs.asynchronous:
++            # re-create the filesystem in asynchronous mode
++            fs = type(fs)(**{**dict(upath.storage_options), "asynchronous": True})
+         return cls(
+-            fs=upath.fs,
++            fs=fs,
+             path=upath.path.rstrip("/"),
+             read_only=read_only,
+             allowed_exceptions=allowed_exceptions,
+diff --git a/src/zarr/storage/_utils.py b/src/zarr/storage/_utils.py
+index b100f86..e2180db 100644
+--- a/src/zarr/storage/_utils.py
++++ b/src/zarr/storage/_utils.py
+@@ -14,7 +14,7 @@ else:
+ 
+ 
+ import sys
+-from typing import TYPE_CHECKING, NamedTuple
++from typing import TYPE_CHECKING, Any, NamedTuple, TypeGuard
+ 
+ from zarr.abc.store import OffsetByteRequest, RangeByteRequest, SuffixByteRequest
+ 
+@@ -102,6 +102,11 @@ def parse_store_url(url: str) -> ParsedStoreUrl:
+     return ParsedStoreUrl(scheme=parsed.scheme, name=name, path=path, raw=url)
+ 
+ 
++def _is_upath(obj: object) -> TypeGuard[Any]:
++    """Return True if ``obj`` is a ``upath.UPath`` instance (False if upath is not installed)."""
++    return isinstance(obj, UPath)
++
++
+ def normalize_path(path: str | bytes | Path | None) -> str:
+     if path is None:
+         result = ""
+diff --git a/tests/test_store/test_core.py b/tests/test_store/test_core.py
+index 4138eeb..6c43b0c 100644
+--- a/tests/test_store/test_core.py
++++ b/tests/test_store/test_core.py
+@@ -3,6 +3,7 @@ from collections.abc import Awaitable, Callable, Generator
+ from pathlib import Path
+ from typing import Any, Literal
+ 
++import numpy as np
+ import pytest
+ 
+ import zarr
+@@ -14,6 +15,7 @@ from zarr.storage._common import (
+     _contains_node_v3,
+     contains_array,
+     contains_group,
++    make_store,
+     make_store_path,
+ )
+ from zarr.storage._utils import (
+@@ -368,3 +370,28 @@ def test_different_open_mode(tmp_path: Path) -> None:
+         match="Store is not read-only but mode is 'r'. Unable to create a read-only copy of the store. Please use a read-only store or a storage class that implements .with_read_only().",
+     ):
+         zarr.open_array(store=zip_store, path="a", zarr_format=2, mode="r")
++
++
++async def test_make_store_upath_memory() -> None:
++    """Non-local UPath objects are accepted as StoreLike values (GH-4244)."""
++    upath = pytest.importorskip("upath")
++    pytest.importorskip("fsspec")
++
++    path = upath.UPath("memory://test-make-store-upath/data.zarr")
++    store = await make_store(path, mode="w")
++    assert isinstance(store, FsspecStore)
++    assert store.path == "/test-make-store-upath/data.zarr"
++
++    arr = zarr.create_array(path, shape=(4,), dtype="i4", overwrite=True)
++    arr[:] = [1, 2, 3, 4]
++    np.testing.assert_array_equal(zarr.open_array(path, mode="r")[:], [1, 2, 3, 4])
++
++
++@pytest.mark.parametrize("prefix", ["", "file://"])
++async def test_make_store_upath_local(tmp_path: Path, prefix: str) -> None:
++    """Local UPath objects are converted to a LocalStore."""
++    upath = pytest.importorskip("upath")
++    path = upath.UPath(f"{prefix}{tmp_path}")
++    store = await make_store(path, mode="w")
++    assert isinstance(store, LocalStore)
++    assert Path(store.root) == tmp_path
+
+
+## Hidden tests
+{'state': 'Graded', 'outcome': 'Pass', 'detail': 'hidden tests pass'}
+{
+ "image": "blamingo-env/zarr-developers__zarr-python:c3743ef222a8d61a",
+ "image_id": "sha256:eae6b89d9e80afe65b5f8adf064e046ec20ecc25f929aa20a0c49496aea6ca19",
+ "variant_paths_left_out": [],
+ "outcome": "Passed",
+ "run": {
+  "kind": "Exited",
+  "code": 0
+ },
+ "seconds": 48.85,
+ "log_tail": "...\nsss.......................s................              [100%]\n============================= slowest 10 durations =============================\n0.89s call     tests/test_store/test_fsspec.py::TestFsspecStoreS3::test_is_empty\n0.89s call     tests/test_store/test_fsspec.py::TestFsspecStoreS3::test_set_many\n0.88s setup    tests/test_store/test_fsspec.py::TestFsspecStoreS3::test_exists\n0.85s call     tests/test_store/test_fsspec.py::TestFsspecStoreS3::test_getsize[-foo/0/0]\n0.84s setup    tests/test_store/test_fsspec.py::test_make_async[True]\n0.84s setup    tests/test_store/test_fsspec.py::TestFsspecStoreS3::test_open_group_from_upath\n0.83s setup    tests/test_store/test_fsspec.py::TestFsspecStoreS3::test_set[\\x01\\x02\\x03\\x04-foo/c/0.0]\n0.83s setup    tests/test_store/test_fsspec.py::TestFsspecStoreS3::test_get_sync_byte_range_parity[range-past-eof]\n0.82s call     tests/test_store/test_fsspec.py::TestFsspecStoreS3::test_set[-c/0]\n0.82s setup    tests/test_store/test_fsspec.py::TestFsspecStoreS3::test_sync_async_set_get_parity[set_async_get_sync]\n=========================== short test summary info ============================\nSKIPPED [7] src/zarr/testing/store.py:47: store does not implement SupportsGetSync\nSKIPPED [4] src/zarr/testing/store.py:54: store does not implement SupportsSetSync\nSKIPPED [2] src/zarr/testing/store.py:61: store does not implement SupportsDeleteSync\nSKIPPED [1] tests/test_store/test_fsspec.py:476: No AsyncFileSystemWrapper\n189 passed, 14 skipped in 45.38s\n",
+ "network_evidence": [],
+ "counts": {
+  "passed": 189,
+  "skipped": 14
+ },
+ "test_report": "Recorded",
+ "gold_passed": "NotStored"
+}
+
+## Merge gate after the session
+state Passed
+- changelog-entries: Passed
+Looking for changelog entries in /work/changes
+Found 12 entries
+
+
+- release-note: Passed
+
+- ruff-check: Passed
+All checks passed!
+
+- ruff-format: Passed
+4 files already formatted
+
+- mypy: Passed
+Success: no issues found in 195 source files
+

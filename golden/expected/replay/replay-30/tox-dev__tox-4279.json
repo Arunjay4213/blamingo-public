@@ -1,0 +1,537 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 41231,
+   "prompt_sha256": "4b3cc294cd3c3f09f7c5a520770b05bd473b8ffdddaf465f46c0906e7bfaf4d8",
+   "reply_sha256": "1b4844f29053085e1d7ae517a0ee28c6429a1b428feeec683d5e741a70c361fa"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 5518,
+   "prompt_sha256": "2619f23e1db571323fbfc89d4f87df5e099e6609db2b6f7ec9169189650f7310",
+   "reply_sha256": "a9ebac7bde218370c0e4763fcf3db7c0c85093589a8ceada6e108fd1b4129bfe"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 94942,
+   "prompt_sha256": "275bd4845aa31d531882b80d7a90bc9cbef9552eb9545db4433da37c784c0d53",
+   "reply_sha256": "9f738d7a7c721ffa5d574420cae4cb0782d0fc35c444d31223497e91ebf59cf9"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 94942,
+   "prompt_sha256": "275bd4845aa31d531882b80d7a90bc9cbef9552eb9545db4433da37c784c0d53",
+   "reply_sha256": "6ccb3a81306cf4a3693e78b222c18a02a820b7e54e17c09abdc82cfb9fbace84"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 94942,
+   "prompt_sha256": "275bd4845aa31d531882b80d7a90bc9cbef9552eb9545db4433da37c784c0d53",
+   "reply_sha256": "63ca64800eaeb65fed71884561865fac0dd7b2f5f8609b69015de1fb42deccfb"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 5481,
+   "prompt_sha256": "17cb32ca4d3fd2af0655366ce1dd3e40fefad669ffe9ca6e6e190b62ba63b12b",
+   "reply_sha256": "3c28d88979791a5290d5fe5d64ac92c29165f33aebba8830b401b9c2bffa6ba2"
+  },
+  {
+   "call": "stand_in",
+   "prompt_chars": 1975,
+   "prompt_sha256": "f67f2ee12a5f3e95815b8b6b67599ffb8f4f3a6ab52649a5b6c3b726617b5ec0",
+   "reply_sha256": "9e1b8e138d5185019f6c1134165850850ba7fd16202fc32d6aa173dfd0f76f94"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 137548,
+   "prompt_sha256": "cc05b32e467357df1413954bebec9f140e35aa06964dd46be5e732d052772925",
+   "reply_sha256": "93dcac2d079aa139772033b32d23ff30891580adb103e5d5e52b56d763346aaa"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 137852,
+   "prompt_sha256": "eeff87a93fa0d8941adf7a9e921926268db9fb85186516627efbf13d6cccfff4",
+   "reply_sha256": "bb4e5bead04b8fd8fc001b8613b00ac001e5b7b482a3aedfe2722864bb5bec08"
+  }
+ ],
+ "case": {
+  "edits": {
+   "edits": [
+    {
+     "first_line": 352,
+     "kind": "Negated",
+     "last_line": 352,
+     "path": "src/tox/config/set_env.py",
+     "scope": "SetEnv._extract_key_value",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 353,
+     "kind": "Removed",
+     "last_line": 353,
+     "path": "src/tox/config/set_env.py",
+     "scope": "SetEnv._extract_key_value",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 354,
+     "kind": "Removed",
+     "last_line": 354,
+     "path": "src/tox/config/set_env.py",
+     "scope": "SetEnv._extract_key_value",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 430,
+     "kind": "Removed",
+     "last_line": 436,
+     "path": "src/tox/config/set_env.py",
+     "scope": "src.tox.config.set_env",
+     "scope_kind": "Module",
+     "state": "Unnoticed"
+    }
+   ],
+   "left_out": [],
+   "not_edited": [
+    "docs/changelog/4231.bugfix.rst",
+    "docs/reference/config.rst"
+   ],
+   "not_run": 0,
+   "not_valid_python": 0,
+   "noticed": 3,
+   "state": "Ran",
+   "unnoticed": 1
+  },
+  "repo": "tox-dev/tox",
+  "shape": {
+   "agreed": "NotProposed",
+   "faults": [],
+   "proposed": [],
+   "state": "NothingProposed"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 9,
+     "usd": 0.0
+    }
+   },
+   "calls": 9,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Stated",
+     "name": "R1",
+     "text": "Expected: An invalid set_env file must produce a handled input error."
+    },
+    {
+     "basis": "Stated",
+     "name": "R2",
+     "text": "# check: a malformed env-file line should end as \"failed with invalid line ... in set_env\" (exit 1),"
+    },
+    {
+     "basis": "Stated",
+     "name": "R3",
+     "text": "# not as tox's own \"internal error\" with Popen's traceback (exit 2)"
+    },
+    {
+     "basis": "Answered",
+     "name": "Q1",
+     "text": "Error message wording. The people of the change settled it as none of the choices on offer. In their words: \"tox now rejects the assignment while reading the file and omits its text from the error.\""
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "Report only the first offending line and stop parsing there, matching current invalid-line behaviour."
+     ],
+     "topic": "Multiple bad lines in one file"
+    },
+    {
+     "choices": [
+      "Treat these the same way: the environment fails with a handled error naming the variable. Popen's ValueError is not left to surface as an internal error."
+     ],
+     "topic": "NUL from inline set_env values (tox.toml/tox.ini) or substitutions"
+    },
+    {
+     "choices": [
+      "Reject a NUL anywhere in the line, whether in the key or the value."
+     ],
+     "topic": "NUL in the key versus the value"
+    },
+    {
+     "choices": [
+      "Keep ignoring lines that start with # even if they contain a NUL, as with any other comment."
+     ],
+     "topic": "NUL inside a comment line"
+    },
+    {
+     "choices": [
+      "Other selected environments still run. The overall tox exit code is non-zero because this environment failed."
+     ],
+     "topic": "Other environments in the same run"
+    },
+    {
+     "choices": [
+      "Log \"<env>: failed with invalid line ... in set_env\" without a traceback. Mark the environment as FAIL with code 1 instead of an internal error with code 2."
+     ],
+     "topic": "Reported outcome and exit code"
+    },
+    {
+     "choices": [
+      "Fail the whole environment and run no commands. Do not silently skip or strip the offending line."
+     ],
+     "topic": "Scope of the failure"
+    },
+    {
+     "choices": [
+      "Reject it when the set_env file is read, as an invalid-line failure. Do not let it reach the subprocess launch."
+     ],
+     "topic": "Where a NUL in an env file is rejected"
+    },
+    {
+     "choices": [
+      "When set_env is shown and the file contains a NUL, report the same invalid-line message for that key instead of a traceback."
+     ],
+     "topic": "tox config output"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [
+      {
+       "detail": "",
+       "kind": "AnswerNotNamed",
+       "subject": "Q1"
+      },
+      {
+       "detail": "Error message wording",
+       "kind": "UnknownTopic",
+       "subject": "tests/config/test_set_env_file_nul.py::test_nul_assignment_rejected_on_read_and_text_left_out_of_error"
+      }
+     ],
+     "state": "RefusedByTheWriter",
+     "told": ""
+    },
+    {
+     "attempt": "Rewrite",
+     "faults": [],
+     "state": "HeldAtTheSeal",
+     "told": "\n\nAn earlier set of tests you wrote for this ticket was refused before it was run, for these faults. Write the tests again without them.\n- AnswerNotNamed on Q1\n- UnknownTopic on tests/config/test_set_env_file_nul.py::test_nul_assignment_rejected_on_read_and_text_left_out_of_error: Error message wording\n"
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "SealableAfterRewrite",
+   "files": {
+    "tests/config/test_set_env_file_nul.py": "from __future__ import annotations\n\nfrom typing import TYPE_CHECKING\n\nimport pytest\n\nfrom tox.config.set_env import SetEnv\nfrom tox.tox_env.errors import Fail\n\nif TYPE_CHECKING:\n    from pathlib import Path\n\n    from tox.pytest import ToxProjectCreator, ToxRunOutcome\n\nTOX_TOML = (\n    \"[env.test]\\n\"\n    'package = \"skip\"\\n'\n    'set_env = { file = \".env\" }\\n'\n    \"commands = [[\\\"python\\\", \\\"-c\\\", \\\"print('cmd' + '-ran')\\\"]]\\n\"\n)\n\nSECRET = \"s3cr3t-token\"\n\n\ndef run_project(tox_project: ToxProjectCreator, content: bytes) -> ToxRunOutcome:\n    project = tox_project({\"tox.toml\": TOX_TOML, \".env\": \"PLACEHOLDER=1\\n\"})\n    (project.path / \".env\").write_bytes(content)\n    return project.run(\"r\", \"-e\", \"test\")\n\n\ndef load_all(tmp_path: Path, content: bytes) -> dict[str, str]:\n    (tmp_path / \".env\").write_bytes(content)\n    set_env = SetEnv(\"file|.env\", \"test\", \"test\", tmp_path)\n    return {key: set_env.load(key) for key in set_env}\n\n\ndef test_well_formed_env_file_is_loaded(tmp_path: Path) -> None:\n    \"\"\"A set_env file without a NUL byte yields its assignment as written.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    result = load_all(tmp_path, f\"LOG_LEVEL={SECRET}\\n\".encode())\n    assert result.get(\"LOG_LEVEL\") == SECRET\n\n\ndef test_well_formed_env_file_lets_the_command_run(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A run whose set_env file has no NUL byte runs its command and succeeds.\n\n    Checks the answer on: R2\n    Guards existing behaviour.\n    \"\"\"\n    outcome = run_project(tox_project, b\"LOG_LEVEL=info\\n\")\n    assert outcome.code == 0, outcome.out\n    assert \"cmd-ran\" in outcome.out\n\n\ndef test_nul_in_env_file_value_is_a_handled_failure(tmp_path: Path) -> None:\n    \"\"\"Reading a set_env file whose value holds a NUL byte raises tox's handled Fail error naming an invalid line.\n\n    Checks the answer on: R1\n    \"\"\"\n    with pytest.raises(Fail) as exc_info:\n        load_all(tmp_path, f\"LOG_LEVEL={SECRET}\\x00\\n\".encode())\n    message = str(exc_info.value)\n    assert \"invalid line\" in message\n    assert \"in set_env\" in message\n\n\ndef test_nul_rejected_while_reading_and_text_left_out(tmp_path: Path) -> None:\n    \"\"\"The assignment with a NUL byte is rejected while the file is read and the error does not show its text.\n\n    Checks the answer on: Q1\n    \"\"\"\n    (tmp_path / \".env\").write_bytes(f\"LOG_LEVEL={SECRET}\\x00\\n\".encode())\n    set_env = SetEnv(\"file|.env\", \"test\", \"test\", tmp_path)\n    with pytest.raises(Fail) as exc_info:\n        list(set_env)\n    message = str(exc_info.value)\n    assert SECRET not in message\n    assert \"\\x00\" not in message\n    assert \"\\\\x00\" not in message\n    assert \"LOG_LEVEL\" not in message\n\n\ndef test_run_with_nul_reports_failed_with_invalid_line(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A run whose set_env file has a NUL in a value ends with exit code 1 and a failed with invalid line in set_env report.\n\n    Checks the answer on: R2\n    \"\"\"\n    outcome = run_project(tox_project, f\"LOG_LEVEL={SECRET}\\x00\\n\".encode())\n    assert outcome.code == 1, outcome.out\n    assert \"failed with invalid line\" in outcome.out\n    assert \"in set_env\" in outcome.out\n    assert \"cmd-ran\" not in outcome.out\n\n\ndef test_run_with_nul_is_not_an_internal_error(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A run whose set_env file has a NUL in a value does not end as an internal error with a traceback and exit code 2.\n\n    Checks the answer on: R3\n    \"\"\"\n    outcome = run_project(tox_project, f\"LOG_LEVEL={SECRET}\\x00\\n\".encode())\n    assert outcome.code != 2, outcome.out\n    assert \"internal error\" not in outcome.out\n    assert \"Traceback\" not in outcome.out\n    assert \"embedded null byte\" not in outcome.out\n    assert \"failed with invalid line\" in outcome.out\n\n\ndef test_run_with_nul_does_not_print_the_assignment(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A run whose set_env file has a NUL in a value fails while reading the file without showing the assignment text.\n\n    Checks the answer on: Q1\n    \"\"\"\n    outcome = run_project(tox_project, f\"LOG_LEVEL={SECRET}\\x00\\n\".encode())\n    assert outcome.code == 1, outcome.out\n    assert \"failed with invalid line\" in outcome.out\n    assert SECRET not in outcome.out\n"
+   },
+   "files_left_out": [
+    {
+     "path": "src/tox/config/loader/str_convert.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "src/tox/config/loader/toml/__init__.py",
+     "reason": "ForSize"
+    }
+   ],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [
+    {
+     "asked": "Settled",
+     "choice": "The error leaves out the offending line's text entirely instead of showing it, escaped or otherwise.",
+     "choices": [
+      "Use the existing format: \"invalid line '<line repr>' in set_env\". The NUL is shown escaped as \\x00 via repr, and no new wording or file path is added.",
+      "Reuse the existing form \"invalid line {line!r} in set_env\" so the NUL appears escaped (\\x00), and append \": contains a NUL character\"."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "Q1",
+     "quote": "tox now rejects the assignment while reading the file and omits its text from the error.",
+     "quote_from": [
+      "PullRequest"
+     ],
+     "said": "SomethingElse",
+     "topic": "Error message wording"
+    }
+   ],
+   "requirement_changes": [],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "Expected: An invalid set_env file must produce a handled input error."
+    },
+    {
+     "kind": "Requirement",
+     "sentence": "# check: a malformed env-file line should end as \"failed with invalid line ... in set_env\" (exit 1),"
+    },
+    {
+     "kind": "Requirement",
+     "sentence": "# not as tox's own \"internal error\" with Popen's traceback (exit 2)"
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Answers"
+    },
+    {
+     "detail": "An earlier set of tests you wrote for this ticket was refused before it was run, for these faults. Write the tests again without them.\n- AnswerNotNamed on Q1\n- UnknownTopic on tests/config/test_set_env_file_nul.py::test_nul_assignment_rejected_on_read_and_text_left_out_of_error: Error message wording",
+     "reader": "",
+     "state": "ReplyRefused",
+     "step": "Writing"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "tox-dev__tox-4279",
+  "tests": [
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "A set_env file without a NUL byte yields its assignment as written.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/config/test_set_env_file_nul.py::test_well_formed_env_file_is_loaded"
+   },
+   {
+    "answer": "R2",
+    "basis": "Stated",
+    "behaviour": "A run whose set_env file has no NUL byte runs its command and succeeds.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/config/test_set_env_file_nul.py::test_well_formed_env_file_lets_the_command_run"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "Reading a set_env file whose value holds a NUL byte raises tox's handled Fail error naming an invalid line.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/config/test_set_env_file_nul.py::test_nul_in_env_file_value_is_a_handled_failure"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "The assignment with a NUL byte is rejected while the file is read and the error does not show its text.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/config/test_set_env_file_nul.py::test_nul_rejected_while_reading_and_text_left_out"
+   },
+   {
+    "answer": "R2",
+    "basis": "Stated",
+    "behaviour": "A run whose set_env file has a NUL in a value ends with exit code 1 and a failed with invalid line in set_env report.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/config/test_set_env_file_nul.py::test_run_with_nul_reports_failed_with_invalid_line"
+   },
+   {
+    "answer": "R3",
+    "basis": "Stated",
+    "behaviour": "A run whose set_env file has a NUL in a value does not end as an internal error with a traceback and exit code 2.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/config/test_set_env_file_nul.py::test_run_with_nul_is_not_an_internal_error"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "A run whose set_env file has a NUL in a value fails while reading the file without showing the assignment text.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/config/test_set_env_file_nul.py::test_run_with_nul_does_not_print_the_assignment"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "gold",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-2",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-3",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "f40fb545fcdda796f8f93ab93fde438b99141592087db25001534b80a42ce912",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 3,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 3
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 3,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 3
+   },
+   "by_ending": {
+    "SealableAfterRewrite": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "Ran": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 3,
+    "total": 4,
+    "unnoticed": 1
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 7,
+    "tests": 7
+   },
+   "spend": {
+    "calls": 9,
+    "usd": 0.0
+   }
+  }
+ }
+}

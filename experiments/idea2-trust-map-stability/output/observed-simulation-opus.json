@@ -1,0 +1,71 @@
+{
+  "grid": {
+    "observed": {
+      "rows": [
+        {
+          "datasets_without_correlation": 0,
+          "mean_of_medians": 0.3634321836072633,
+          "n_per_half": 5,
+          "share_datasets_median_at_least_pass": 0.415
+        },
+        {
+          "datasets_without_correlation": 0,
+          "mean_of_medians": 0.5663570206268671,
+          "n_per_half": 10,
+          "share_datasets_median_at_least_pass": 0.705
+        },
+        {
+          "datasets_without_correlation": 0,
+          "mean_of_medians": 0.6558596032305617,
+          "n_per_half": 15,
+          "share_datasets_median_at_least_pass": 0.82
+        },
+        {
+          "datasets_without_correlation": 0,
+          "mean_of_medians": 0.7207640596568143,
+          "n_per_half": 20,
+          "share_datasets_median_at_least_pass": 0.93
+        },
+        {
+          "datasets_without_correlation": 0,
+          "mean_of_medians": 0.7983025295033174,
+          "n_per_half": 30,
+          "share_datasets_median_at_least_pass": 0.955
+        },
+        {
+          "datasets_without_correlation": 0,
+          "mean_of_medians": 0.8473951905862839,
+          "n_per_half": 40,
+          "share_datasets_median_at_least_pass": 0.995
+        },
+        {
+          "datasets_without_correlation": 0,
+          "mean_of_medians": 0.892183774681749,
+          "n_per_half": 60,
+          "share_datasets_median_at_least_pass": 1.0
+        },
+        {
+          "datasets_without_correlation": 0,
+          "mean_of_medians": 0.8915045795006908,
+          "n_per_half": 80,
+          "share_datasets_median_at_least_pass": 1.0
+        }
+      ],
+      "smallest_n_per_half_mean_median_at_least_pass": 10,
+      "true_rates": [
+        0.7894736842105263,
+        0.4,
+        0.8,
+        0.625,
+        0.6666666666666666
+      ]
+    }
+  },
+  "true_rates": {
+    "cloud-custodian/cloud-custodian:c7n/resources": 0.7894736842105263,
+    "cloud-custodian/cloud-custodian:tools/c7n_gcp": 0.4,
+    "zarr-developers/zarr-python:zarr/api": 0.8,
+    "zarr-developers/zarr-python:zarr/core": 0.625,
+    "zarr-developers/zarr-python:zarr/storage": 0.6666666666666666
+  }
+}

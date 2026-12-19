@@ -1,0 +1,200 @@
+{
+  "at": "2026-11-19T08:03:34+00:00",
+  "seed": 20261119,
+  "sample": 10,
+  "validated_tasks": 169,
+  "folders": [
+    "tests"
+  ],
+  "pytest_args": [
+    "-n",
+    "2"
+  ],
+  "bases": [
+    {
+      "task": "tox-dev__tox-4319",
+      "base_commit": "e51036dd9a935475159225b14efc877bde798661",
+      "outcome": "Passed",
+      "run": {
+        "kind": "Exited",
+        "code": 0
+      },
+      "seconds": 107.0,
+      "counts": {
+        "passed": 9637,
+        "skipped": 37
+      },
+      "test_report": "Recorded",
+      "not_passed": []
+    },
+    {
+      "task": "tox-dev__tox-4328",
+      "base_commit": "e51036dd9a935475159225b14efc877bde798661",
+      "outcome": "Passed",
+      "run": {
+        "kind": "Exited",
+        "code": 0
+      },
+      "seconds": 106.73,
+      "counts": {
+        "passed": 9637,
+        "skipped": 37
+      },
+      "test_report": "Recorded",
+      "not_passed": []
+    },
+    {
+      "task": "tox-dev__tox-4402",
+      "base_commit": "e1f41591f478c260f71c1f504245cfc75296d48d",
+      "outcome": "Passed",
+      "run": {
+        "kind": "Exited",
+        "code": 0
+      },
+      "seconds": 103.13,
+      "counts": {
+        "passed": 4175,
+        "skipped": 81
+      },
+      "test_report": "Recorded",
+      "not_passed": []
+    },
+    {
+      "task": "tox-dev__tox-4161",
+      "base_commit": "682bfa330ff2386022f8cf703cb59767865c01e6",
+      "outcome": "Passed",
+      "run": {
+        "kind": "Exited",
+        "code": 0
+      },
+      "seconds": 76.26,
+      "counts": {
+        "passed": 8598,
+        "skipped": 31
+      },
+      "test_report": "Recorded",
+      "not_passed": []
+    },
+    {
+      "task": "tox-dev__tox-3992",
+      "base_commit": "122bdb60a37cde6c17082630c48bef2561e64aaf",
+      "outcome": "Failed",
+      "run": {
+        "kind": "Exited",
+        "code": 1
+      },
+      "seconds": 93.85,
+      "counts": {
+        "failed": 3,
+        "passed": 7942,
+        "skipped": 27
+      },
+      "test_report": "Recorded",
+      "not_passed": [
+        "tests.tox_env.python.virtual_env.package.test_package_cmd_builder::test_build_wheel_external",
+        "tests.tox_env.python.virtual_env.package.test_package_cmd_builder::test_build_wheel_external_runs_once",
+        "tests.tox_env.python.virtual_env.package.test_package_cmd_builder::test_run_installpkg_targz"
+      ]
+    },
+    {
+      "task": "tox-dev__tox-4185",
+      "base_commit": "60bfe7b320ad5357fe86be7496b37ebea6997864",
+      "outcome": "Passed",
+      "run": {
+        "kind": "Exited",
+        "code": 0
+      },
+      "seconds": 77.64,
+      "counts": {
+        "passed": 8667,
+        "skipped": 31
+      },
+      "test_report": "Recorded",
+      "not_passed": []
+    },
+    {
+      "task": "tox-dev__tox-4366",
+      "base_commit": "07746dd85fcc68220a6e93c0a56f0b3a6782881f",
+      "outcome": "Passed",
+      "run": {
+        "kind": "Exited",
+        "code": 0
+      },
+      "seconds": 111.14,
+      "counts": {
+        "passed": 9861,
+        "skipped": 59
+      },
+      "test_report": "Recorded",
+      "not_passed": []
+    },
+    {
+      "task": "tox-dev__tox-4303",
+      "base_commit": "c0dff2838acf39133dae68525e61477f47a0151f",
+      "outcome": "Passed",
+      "run": {
+        "kind": "Exited",
+        "code": 0
+      },
+      "seconds": 99.12,
+      "counts": {
+        "passed": 9077,
+        "skipped": 36
+      },
+      "test_report": "Recorded",
+      "not_passed": []
+    },
+    {
+      "task": "tox-dev__tox-4276",
+      "base_commit": "d1963d076c78ed4c03c6f8c6e8fbaf9163e21f48",
+      "outcome": "Passed",
+      "run": {
+        "kind": "Exited",
+        "code": 0
+      },
+      "seconds": 77.73,
+      "counts": {
+        "passed": 8712,
+        "skipped": 31
+      },
+      "test_report": "Recorded",
+      "not_passed": []
+    },
+    {
+      "task": "tox-dev__tox-4020",
+      "base_commit": "463619341be9df8555c982a1bee7713c3d650c4c",
+      "outcome": "Failed",
+      "run": {
+        "kind": "Exited",
+        "code": 1
+      },
+      "seconds": 92.54,
+      "counts": {
+        "failed": 3,
+        "passed": 7982,
+        "skipped": 29
+      },
+      "test_report": "Recorded",
+      "not_passed": [
+        "tests.tox_env.python.virtual_env.package.test_package_cmd_builder::test_build_wheel_external",
+        "tests.tox_env.python.virtual_env.package.test_package_cmd_builder::test_build_wheel_external_runs_once",
+        "tests.tox_env.python.virtual_env.package.test_package_cmd_builder::test_run_installpkg_targz"
+      ]
+    }
+  ],
+  "bases_clean": 8,
+  "tests_not_passed": [
+    {
+      "test": "tests.tox_env.python.virtual_env.package.test_package_cmd_builder::test_build_wheel_external",
+      "bases": 2
+    },
+    {
+      "test": "tests.tox_env.python.virtual_env.package.test_package_cmd_builder::test_build_wheel_external_runs_once",
+      "bases": 2
+    },
+    {
+      "test": "tests.tox_env.python.virtual_env.package.test_package_cmd_builder::test_run_installpkg_targz",
+      "bases": 2
+    }
+  ]
+}

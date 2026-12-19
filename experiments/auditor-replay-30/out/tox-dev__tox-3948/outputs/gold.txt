@@ -1,0 +1,9 @@
+..F...                                                                   [100%]
+=================================== FAILURES ===================================
+________________ test_warning_logged_when_user_constraints_set _________________
+tests/tox_env/python/pip/test_pip_constraints_option_conflict.py:108: in test_warning_logged_when_user_constraints_set
+    assert lines
+E   assert []
+=========================== short test summary info ============================
+FAILED tests/tox_env/python/pip/test_pip_constraints_option_conflict.py::test_warning_logged_when_user_constraints_set
+1 failed, 5 passed in 1.52s

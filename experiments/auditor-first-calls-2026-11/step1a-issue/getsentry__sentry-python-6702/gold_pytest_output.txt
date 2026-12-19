@@ -1,0 +1,239 @@
+.F..F.FFFF.FFFF.FFFF.F..F...FF.FFF                                       [100%]
+=================================== FAILURES ===================================
+____________ test_client_accepts_snake_case_data_collection_keyword ____________
+tests/test_data_collection.py:128: in test_client_accepts_snake_case_data_collection_keyword
+    assert dc["gen_ai_inputs"] is True
+           ^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'gen_ai_inputs'
+________________________ test_none_means_not_configured ________________________
+tests/test_data_collection.py:164: in test_none_means_not_configured
+    assert dc is None or dc == baseline
+E   AssertionError: assert ({'provided_by_user': False, 'user_info': True, 'cookies': {'mode': 'denylist', 'terms': []}, 'http_headers': {'request': {'mode': 'denylist', 'terms': []}}, ...} is None or {'provided_by...s': []}}, ...} == {'provided_by...ylist'}}, ...}
+E     
+E     Omitting 7 identical items, use -vv to show
+E     Differing items:
+E     {'query_params': {'mode': 'denylist', 'terms': []}} != {'query_params': {'mode': 'denylist'}}
+E     {'http_headers': {'request': {'mode': 'denylist', 'terms': []}}} != {'http_headers': {'request': {'mode': 'denylist'}}}
+E     {'cookies': {'mode': 'denylist', 'terms': []}} != {'cookies': {'mode': 'denylist'}}
+E     {'provided_by_user': False} != {'provided_by_user': True}
+E     Use -v to get more diff)
+__________________ test_resolved_dict_has_all_sub_option_keys __________________
+tests/test_data_collection.py:183: in test_resolved_dict_has_all_sub_option_keys
+    assert SUB_OPTION_KEYS <= set(dc.keys())
+E   AssertionError: assert {'cookies', '...headers', ...} <= {'cookies', '..._bodies', ...}
+E     
+E     Extra items in the left set:
+E     'gen_ai_outputs'
+E     'gen_ai_inputs'
+_________________ test_each_scalar_sub_option_key_is_honoured __________________
+tests/test_data_collection.py:200: in test_each_scalar_sub_option_key_is_honoured
+    dc = resolve(send_default_pii=False, data_collection=dict(given))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_data_collection.py:51: in resolve
+    client = make_client(**options)
+             ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_data_collection.py:47: in make_client
+    return sentry_sdk.Client(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:352: in _get_options
+    rv["data_collection"] = _resolve_data_collection(rv)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:256: in _resolve_data_collection
+    return _resolve_explicit(
+sentry_sdk/data_collection.py:147: in _resolve_explicit
+    list(http_bodies) if http_bodies is not None else list(_ALL_HTTP_BODY_TYPES)
+    ^^^^^^^^^^^^^^^^^
+E   TypeError: 'bool' object is not iterable
+__________________________ test_defaults_without_pii ___________________________
+tests/test_data_collection.py:211: in test_defaults_without_pii
+    assert dc["user_info"] is False
+E   assert True is False
+___________________ test_cookies_mode_depends_on_pii_default ___________________
+tests/test_data_collection.py:229: in test_cookies_mode_depends_on_pii_default
+    assert off["cookies"]["mode"] != on["cookies"]["mode"]
+E   AssertionError: assert 'denylist' != 'denylist'
+____________________________ test_defaults_with_pii ____________________________
+tests/test_data_collection.py:259: in test_defaults_with_pii
+    assert dc["gen_ai_inputs"] is True
+           ^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'gen_ai_inputs'
+________________ test_partial_dict_is_filled_from_pii_defaults _________________
+tests/test_data_collection.py:277: in test_partial_dict_is_filled_from_pii_defaults
+    assert dc["query_params"] is False
+E   AssertionError: assert {'mode': 'denylist'} is False
+_________________ test_explicit_keys_win_over_send_default_pii _________________
+tests/test_data_collection.py:293: in test_explicit_keys_win_over_send_default_pii
+    assert dc["gen_ai_inputs"] is False
+           ^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'gen_ai_inputs'
+_____________ test_resolved_dict_is_a_copy_and_user_dict_untouched _____________
+tests/test_data_collection.py:316: in test_resolved_dict_is_a_copy_and_user_dict_untouched
+    assert SUB_OPTION_KEYS <= set(dc.keys())
+E   AssertionError: assert {'cookies', '...headers', ...} <= {'cookies', '..._bodies', ...}
+E     
+E     Extra items in the left set:
+E     'gen_ai_outputs'
+E     'gen_ai_inputs'
+________________ test_invalid_value_types_fall_back_to_defaults ________________
+tests/test_data_collection.py:342: in test_invalid_value_types_fall_back_to_defaults
+    dc = resolve(
+tests/test_data_collection.py:51: in resolve
+    client = make_client(**options)
+             ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_data_collection.py:47: in make_client
+    return sentry_sdk.Client(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:352: in _get_options
+    rv["data_collection"] = _resolve_data_collection(rv)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:256: in _resolve_data_collection
+    return _resolve_explicit(
+sentry_sdk/data_collection.py:156: in _resolve_explicit
+    "query_params": _kvcb_from_value(d.get("query_params") or {}),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:168: in _kvcb_from_value
+    mode = val.get("mode", "denylist")
+           ^^^^^^^
+E   AttributeError: 'bool' object has no attribute 'get'
+_________________ test_non_dict_data_collection_does_not_raise _________________
+tests/test_data_collection.py:361: in test_non_dict_data_collection_does_not_raise
+    client = make_client(send_default_pii=False, data_collection="everything")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_data_collection.py:47: in make_client
+    return sentry_sdk.Client(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:352: in _get_options
+    rv["data_collection"] = _resolve_data_collection(rv)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:244: in _resolve_data_collection
+    raise TypeError(
+E   TypeError: `data_collection` must be a dict, got 'str'.
+___________________ test_headers_and_cookies_take_mode_dicts ___________________
+tests/test_data_collection.py:390: in test_headers_and_cookies_take_mode_dicts
+    assert dc["http_headers"]["mode"] == disabled_mode["mode"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'mode'
+_________________ test_headers_and_cookies_reject_bare_values __________________
+tests/test_data_collection.py:400: in test_headers_and_cookies_reject_bare_values
+    dc = resolve(
+tests/test_data_collection.py:51: in resolve
+    client = make_client(**options)
+             ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_data_collection.py:47: in make_client
+    return sentry_sdk.Client(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:352: in _get_options
+    rv["data_collection"] = _resolve_data_collection(rv)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:256: in _resolve_data_collection
+    return _resolve_explicit(
+sentry_sdk/data_collection.py:153: in _resolve_explicit
+    "cookies": _kvcb_from_value(d.get("cookies") or {}),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:168: in _kvcb_from_value
+    mode = val.get("mode", "denylist")
+           ^^^^^^^
+E   AttributeError: 'str' object has no attribute 'get'
+_________________ test_frame_context_lines_rejects_bad_values __________________
+tests/test_data_collection.py:425: in test_frame_context_lines_rejects_bad_values
+    assert dc["frame_context_lines"] == default, bad
+E   AssertionError: -1
+E   assert -1 == 5
+______________ test_data_collection_is_not_read_from_environment _______________
+tests/test_data_collection.py:480: in test_data_collection_is_not_read_from_environment
+    assert explicit["user_info"] is False
+E   assert True is False
+___________ test_explicit_stack_frame_variables_adds_vars_to_events ____________
+tests/test_data_collection.py:539: in test_explicit_stack_frame_variables_adds_vars_to_events
+    assert "marker_local" in _last_frame(events[0]).get("vars", {})
+E   AssertionError: assert 'marker_local' in {}
+E    +  where {} = <built-in method get of dict object at 0xecaf76ad5480>('vars', {})
+E    +    where <built-in method get of dict object at 0xecaf76ad5480> = {'filename': 'tests/test_data_collection.py', 'abs_path': '/work/tests/test_data_collection.py', 'function': '_raise_and_capture', 'module': 'tests.test_data_collection', ...}.get
+E    +      where {'filename': 'tests/test_data_collection.py', 'abs_path': '/work/tests/test_data_collection.py', 'function': '_raise_and_capture', 'module': 'tests.test_data_collection', ...} = _last_frame({'level': 'error', 'exception': {'values': [{'mechanism': {'type': 'generic', 'handled': True}, 'module': None, 'type'...alue': 'boom', ...}]}, 'event_id': '2b2b6ec7817b4b10874d0b1add343625', 'timestamp': '2026-11-22T23:26:46.152920Z', ...})
+_______ test_explicit_stack_frame_variables_off_removes_vars_from_events _______
+tests/test_data_collection.py:554: in test_explicit_stack_frame_variables_off_removes_vars_from_events
+    assert "marker_local" not in _last_frame(events[0]).get("vars", {})
+E   assert 'marker_local' not in {'marker_local': "'local-marker-value'"}
+E    +  where {'marker_local': "'local-marker-value'"} = <built-in method get of dict object at 0xecaf76fc7100>('vars', {})
+E    +    where <built-in method get of dict object at 0xecaf76fc7100> = {'filename': 'tests/test_data_collection.py', 'abs_path': '/work/tests/test_data_collection.py', 'function': '_raise_and_capture', 'module': 'tests.test_data_collection', ...}.get
+E    +      where {'filename': 'tests/test_data_collection.py', 'abs_path': '/work/tests/test_data_collection.py', 'function': '_raise_and_capture', 'module': 'tests.test_data_collection', ...} = _last_frame({'level': 'error', 'exception': {'values': [{'mechanism': {'type': 'generic', 'handled': True}, 'module': None, 'type'...alue': 'boom', ...}]}, 'event_id': 'fecbc89405b9485abddc5489d87dc573', 'timestamp': '2026-11-22T23:26:46.164639Z', ...})
+____________ test_max_request_body_size_kept_alongside_http_bodies _____________
+tests/test_data_collection.py:575: in test_max_request_body_size_kept_alongside_http_bodies
+    client = make_client(max_request_body_size="small", data_collection={"http_bodies": True})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_data_collection.py:47: in make_client
+    return sentry_sdk.Client(**options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:352: in _get_options
+    rv["data_collection"] = _resolve_data_collection(rv)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:256: in _resolve_data_collection
+    return _resolve_explicit(
+sentry_sdk/data_collection.py:147: in _resolve_explicit
+    list(http_bodies) if http_bodies is not None else list(_ALL_HTTP_BODY_TYPES)
+    ^^^^^^^^^^^^^^^^^
+E   TypeError: 'bool' object is not iterable
+___________ test_sensitive_headers_filtered_while_headers_collected ____________
+tests/test_data_collection.py:618: in test_sensitive_headers_filtered_while_headers_collected
+    assert "secret-token-123" not in repr(event)
+E   assert 'secret-token-123' not in "{'level': '... 's']]}}}}}}"
+E     
+E     'secret-token-123' is contained here:
+E     ?           ^^^^^
+E       = "Bearer secret-token-123"', '    environ["HTTP_COOKIE"] = "sessionid=secretsession456"'], 'vars': {'environ': {'SERVER_NAME': "'127.0.0.1'", 'SERVER_PROTOCOL': "'HTTP/1.0'", 'HTTP_HOST': "'127.0.0.1'", 'REQUEST_METHOD': "'GET'", 'SCRIPT_NAME': "''", 'PATH_INFO': "'/'", 'wsgi.version': ['1', '0'], 'wsgi.run_once': '0', 'wsgi.multithread': '0', 'wsgi.multiprocess': '0'}, 'start_response': "functools.partial(<function _sentry_start_response at 0xecaf76e11b10>, <function _run_failing_wsgi_request.<locals>.start_response at 0xe...
+E     
+E     ...Full output truncated (2 lines hidden), use '-vv' to show
+___________ test_sensitive_headers_filtered_without_data_collection ____________
+tests/test_data_collection.py:634: in test_sensitive_headers_filtered_without_data_collection
+    assert "secret-token-123" not in repr(event)
+E   assert 'secret-token-123' not in "{'level': '... 's']]}}}}}}"
+E     
+E     'secret-token-123' is contained here:
+E     ?           ^^^^^
+E       = "Bearer secret-token-123"', '    environ["HTTP_COOKIE"] = "sessionid=secretsession456"'], 'vars': {'environ': {'SERVER_NAME': "'127.0.0.1'", 'SERVER_PROTOCOL': "'HTTP/1.0'", 'HTTP_HOST': "'127.0.0.1'", 'REQUEST_METHOD': "'GET'", 'SCRIPT_NAME': "''", 'PATH_INFO': "'/'", 'wsgi.version': ['1', '0'], 'wsgi.run_once': '0', 'wsgi.multithread': '0', 'wsgi.multiprocess': '0'}, 'start_response': "functools.partial(<function _sentry_start_response at 0xecaf76e11b10>, <function _run_failing_wsgi_request.<locals>.start_response at 0xe...
+E     
+E     ...Full output truncated (2 lines hidden), use '-vv' to show
+=============================== warnings summary ===============================
+tests/test_data_collection.py: 29 warnings
+  /work/sentry_sdk/client.py:352: DeprecationWarning: `send_default_pii` is deprecated and ignored when `data_collection` is set.
+    rv["data_collection"] = _resolve_data_collection(rv)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_data_collection.py::test_client_accepts_snake_case_data_collection_keyword
+FAILED tests/test_data_collection.py::test_none_means_not_configured - Assert...
+FAILED tests/test_data_collection.py::test_resolved_dict_has_all_sub_option_keys
+FAILED tests/test_data_collection.py::test_each_scalar_sub_option_key_is_honoured
+FAILED tests/test_data_collection.py::test_defaults_without_pii - assert True...
+FAILED tests/test_data_collection.py::test_cookies_mode_depends_on_pii_default
+FAILED tests/test_data_collection.py::test_defaults_with_pii - KeyError: 'gen...
+FAILED tests/test_data_collection.py::test_partial_dict_is_filled_from_pii_defaults
+FAILED tests/test_data_collection.py::test_explicit_keys_win_over_send_default_pii
+FAILED tests/test_data_collection.py::test_resolved_dict_is_a_copy_and_user_dict_untouched
+FAILED tests/test_data_collection.py::test_invalid_value_types_fall_back_to_defaults
+FAILED tests/test_data_collection.py::test_non_dict_data_collection_does_not_raise
+FAILED tests/test_data_collection.py::test_headers_and_cookies_take_mode_dicts
+FAILED tests/test_data_collection.py::test_headers_and_cookies_reject_bare_values
+FAILED tests/test_data_collection.py::test_frame_context_lines_rejects_bad_values
+FAILED tests/test_data_collection.py::test_data_collection_is_not_read_from_environment
+FAILED tests/test_data_collection.py::test_explicit_stack_frame_variables_adds_vars_to_events
+FAILED tests/test_data_collection.py::test_explicit_stack_frame_variables_off_removes_vars_from_events
+FAILED tests/test_data_collection.py::test_max_request_body_size_kept_alongside_http_bodies
+FAILED tests/test_data_collection.py::test_sensitive_headers_filtered_while_headers_collected
+FAILED tests/test_data_collection.py::test_sensitive_headers_filtered_without_data_collection
+21 failed, 13 passed, 29 warnings in 0.55s

@@ -1,0 +1,137 @@
+.FF..FFFF                                                                [100%]
+=================================== FAILURES ===================================
+________ test_quoted_value_ending_in_literal_backslash_keeps_its_quotes ________
+/opt/venv/lib/python3.12/site-packages/packaging/markers.py:412: in __init__
+    self._markers = _normalize_extra_values(_parse_marker(marker))
+                                            ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/packaging/_parser.py:310: in parse_marker
+    return _parse_full_marker(Tokenizer(source, rules=DEFAULT_RULES))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/packaging/_parser.py:314: in _parse_full_marker
+    retval = _parse_marker(tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/packaging/_parser.py:323: in _parse_marker
+    expression = [_parse_marker_atom(tokenizer)]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/packaging/_parser.py:348: in _parse_marker_atom
+    marker = _parse_marker_item(tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/packaging/_parser.py:358: in _parse_marker_item
+    marker_var_left = _parse_marker_var(tokenizer)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/packaging/_parser.py:384: in _parse_marker_var
+    tokenizer.raise_syntax_error(
+/opt/venv/lib/python3.12/site-packages/packaging/_tokenizer.py:173: in raise_syntax_error
+    raise ParserSyntaxError(
+E   packaging._tokenizer.ParserSyntaxError: Expected a marker variable or quoted string
+E       C:\bin\\"
+E       ^
+
+The above exception was the direct cause of the following exception:
+src/tox/config/set_env.py:137: in _define
+    self._markers[key] = Marker(marker)
+                         ^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/packaging/markers.py:430: in __init__
+    raise InvalidMarker(str(e)) from e
+E   packaging.markers.InvalidMarker: Expected a marker variable or quoted string
+E       C:\bin\\"
+E       ^
+
+The above exception was the direct cause of the following exception:
+tests/config/test_set_env_trailing_backslash.py:28: in test_quoted_value_ending_in_literal_backslash_keeps_its_quotes
+    set_env = _make(r'WINPATH="C:\tools;C:\bin\\"', tmp_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/config/test_set_env_trailing_backslash.py:9: in _make
+    return SetEnv(raw, "set_env", "py", root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/set_env.py:92: in __init__
+    self._parse_str(raw, substituted=substituted)
+src/tox/config/set_env.py:110: in _parse_str
+    self._define(key, value, marker, keys_after_file)
+src/tox/config/set_env.py:142: in _define
+    raise ValueError(msg) from exception
+E   ValueError: invalid marker for set_env key 'WINPATH': Expected a marker variable or quoted string
+E       C:\bin\\"
+E       ^
+E   escape a literal ';' in the value as '\;'
+____ test_split_value_marker_keeps_quoted_value_ending_in_literal_backslash ____
+tests/config/test_set_env_trailing_backslash.py:38: in test_split_value_marker_keeps_quoted_value_ending_in_literal_backslash
+    from tox.config.set_env_line import split_value_marker
+E   ModuleNotFoundError: No module named 'tox.config.set_env_line'
+______ test_semicolon_after_double_backslash_separates_a_matching_marker _______
+tests/config/test_set_env_trailing_backslash.py:73: in test_semicolon_after_double_backslash_separates_a_matching_marker
+    assert set_env.load("A") == r"C:\bin\\"
+E   assert 'C:\\bin\\; python_version >= "3"' == 'C:\\bin\\\\'
+E     
+E     - C:\bin\\
+E     + C:\bin\; python_version >= "3"
+_______ test_semicolon_after_double_backslash_separates_a_failing_marker _______
+tests/config/test_set_env_trailing_backslash.py:82: in test_semicolon_after_double_backslash_separates_a_failing_marker
+    assert "B" not in set_env
+E   AssertionError: assert 'B' not in <tox.config.set_env.SetEnv object at 0xe6d399d61c70>
+____ test_single_quoted_value_ending_in_literal_backslash_keeps_its_quotes _____
+/opt/venv/lib/python3.12/site-packages/packaging/markers.py:412: in __init__
+    self._markers = _normalize_extra_values(_parse_marker(marker))
+                                            ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/packaging/_parser.py:310: in parse_marker
+    return _parse_full_marker(Tokenizer(source, rules=DEFAULT_RULES))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/packaging/_parser.py:314: in _parse_full_marker
+    retval = _parse_marker(tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/packaging/_parser.py:323: in _parse_marker
+    expression = [_parse_marker_atom(tokenizer)]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/packaging/_parser.py:348: in _parse_marker_atom
+    marker = _parse_marker_item(tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/packaging/_parser.py:358: in _parse_marker_item
+    marker_var_left = _parse_marker_var(tokenizer)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/packaging/_parser.py:384: in _parse_marker_var
+    tokenizer.raise_syntax_error(
+/opt/venv/lib/python3.12/site-packages/packaging/_tokenizer.py:173: in raise_syntax_error
+    raise ParserSyntaxError(
+E   packaging._tokenizer.ParserSyntaxError: Expected a marker variable or quoted string
+E       b\\'
+E       ^
+
+The above exception was the direct cause of the following exception:
+src/tox/config/set_env.py:137: in _define
+    self._markers[key] = Marker(marker)
+                         ^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/packaging/markers.py:430: in __init__
+    raise InvalidMarker(str(e)) from e
+E   packaging.markers.InvalidMarker: Expected a marker variable or quoted string
+E       b\\'
+E       ^
+
+The above exception was the direct cause of the following exception:
+tests/config/test_set_env_trailing_backslash.py:91: in test_single_quoted_value_ending_in_literal_backslash_keeps_its_quotes
+    set_env = _make(r"K='a;b\\'", tmp_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/config/test_set_env_trailing_backslash.py:9: in _make
+    return SetEnv(raw, "set_env", "py", root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/set_env.py:92: in __init__
+    self._parse_str(raw, substituted=substituted)
+src/tox/config/set_env.py:110: in _parse_str
+    self._define(key, value, marker, keys_after_file)
+src/tox/config/set_env.py:142: in _define
+    raise ValueError(msg) from exception
+E   ValueError: invalid marker for set_env key 'K': Expected a marker variable or quoted string
+E       b\\'
+E       ^
+E   escape a literal ';' in the value as '\;'
+____________ test_split_value_marker_splits_after_double_backslash _____________
+tests/config/test_set_env_trailing_backslash.py:101: in test_split_value_marker_splits_after_double_backslash
+    from tox.config.set_env_line import split_value_marker
+E   ModuleNotFoundError: No module named 'tox.config.set_env_line'
+=========================== short test summary info ============================
+FAILED tests/config/test_set_env_trailing_backslash.py::test_quoted_value_ending_in_literal_backslash_keeps_its_quotes
+FAILED tests/config/test_set_env_trailing_backslash.py::test_split_value_marker_keeps_quoted_value_ending_in_literal_backslash
+FAILED tests/config/test_set_env_trailing_backslash.py::test_semicolon_after_double_backslash_separates_a_matching_marker
+FAILED tests/config/test_set_env_trailing_backslash.py::test_semicolon_after_double_backslash_separates_a_failing_marker
+FAILED tests/config/test_set_env_trailing_backslash.py::test_single_quoted_value_ending_in_literal_backslash_keeps_its_quotes
+FAILED tests/config/test_set_env_trailing_backslash.py::test_split_value_marker_splits_after_double_backslash
+6 failed, 3 passed in 0.27s

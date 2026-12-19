@@ -1,0 +1,26 @@
+.FF                                                                      [100%]
+=================================== FAILURES ===================================
+________ test_malformed_commands_error_does_not_print_substituted_value ________
+tests/config/loader/toml/test_toml_type_error_hides_substituted_value.py:54: in test_malformed_commands_error_does_not_print_substituted_value
+    assert SECRET not in output
+E   assert 's3cr3tQ7f2a9cZ41b8' not in "deploy-as-in-ini: failed to load deploy-as-in-ini.commands: 'python deploy.py --token=s3cr3tQ7f2a9cZ41b8' is not list\n  deploy-as-in-ini: FAIL code 1 (0.01 seconds)\n  evaluation failed :( (0.05 seconds)\n"
+E     
+E     's3cr3tQ7f2a9cZ41b8' is contained here:
+E       deploy-as-in-ini: failed to load deploy-as-in-ini.commands: 'python deploy.py --token=s3cr3tQ7f2a9cZ41b8' is not list
+E     ?                                                                                       ++++++++++++++++++
+E         deploy-as-in-ini: FAIL code 1 (0.01 seconds)
+E         evaluation failed :( (0.05 seconds)
+___ test_commands_given_as_one_string_error_does_not_print_substituted_value ___
+tests/config/loader/toml/test_toml_type_error_hides_substituted_value.py:68: in test_commands_given_as_one_string_error_does_not_print_substituted_value
+    assert SECRET not in output
+E   assert 's3cr3tQ7f2a9cZ41b8' not in "deploy-as-in-ini: failed to load deploy-as-in-ini.commands: 'python deploy.py --token=s3cr3tQ7f2a9cZ41b8' is not list\n  deploy-as-in-ini: FAIL code 1 (0.01 seconds)\n  evaluation failed :( (0.05 seconds)\n"
+E     
+E     's3cr3tQ7f2a9cZ41b8' is contained here:
+E       deploy-as-in-ini: failed to load deploy-as-in-ini.commands: 'python deploy.py --token=s3cr3tQ7f2a9cZ41b8' is not list
+E     ?                                                                                       ++++++++++++++++++
+E         deploy-as-in-ini: FAIL code 1 (0.01 seconds)
+E         evaluation failed :( (0.05 seconds)
+=========================== short test summary info ============================
+FAILED tests/config/loader/toml/test_toml_type_error_hides_substituted_value.py::test_malformed_commands_error_does_not_print_substituted_value
+FAILED tests/config/loader/toml/test_toml_type_error_hides_substituted_value.py::test_commands_given_as_one_string_error_does_not_print_substituted_value
+2 failed, 1 passed in 0.36s

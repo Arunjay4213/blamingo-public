@@ -1,0 +1,181 @@
+375 tasks, 308 distinct base commits
+
+== image key files (pyproject.toml, uv.lock, module-validation.yml): 28 distinct text(s)
+-- 57 tasks:
+007543698823
+-- 53 tasks:
+4cc17340d2a1
+-- 48 tasks:
+a18cbd0b7e24
+-- 31 tasks:
+6d9905e71823
+-- 30 tasks:
+ddcb3749d26d
+-- 25 tasks:
+61a4aef6f130
+-- 24 tasks:
+522ea559d1b5
+-- 17 tasks:
+a4021e7bb92d
+-- 14 tasks:
+38e91567859a
+-- 14 tasks:
+2901caf6da48
+-- 8 tasks:
+b12a52ce2f29
+-- 8 tasks:
+9a4e7d6799d5
+-- 7 tasks:
+174386f10a47
+-- 6 tasks:
+f3118ddbfa67
+-- 6 tasks:
+d698cd2b3633
+-- 4 tasks:
+376a7fbeb1a5
+-- 4 tasks:
+5633de69cee0
+-- 3 tasks:
+b79ce633abe4
+-- 3 tasks:
+48e863e9783c
+-- 3 tasks:
+585bc57802d7
+-- 3 tasks:
+9b8a879655a5
+-- 1 tasks:
+55502f7dc1d1
+-- 1 tasks:
+1705efa35da1
+-- 1 tasks:
+c84600bc1279
+-- 1 tasks:
+38b82ccf9e16
+-- 1 tasks:
+c2e95411e005
+-- 1 tasks:
+02d4eb52a97f
+-- 1 tasks:
+c73d5daf7721
+
+== format.yml, the run lines of job black-pylint: 4 distinct text(s)
+-- 298 tasks:
+black-pylint:
+run: uv pip install --group dev
+black -t py312 -t py313 -t py314 -l 100 pennylane/ --check
+black -t py312 -t py313 -t py314 -l 100 tests/ --check
+isort --py 312 --profile black -l 100 -o autoray -p ./pennylane --skip __init__.py --filter-files ./pennylane --check
+isort --py 312 --profile black -l 100 -o autoray -p ./pennylane --skip __init__.py --filter-files ./tests --check
+run: python -m pylint --rcfile .pylintrc $(find pennylane -name "*.py")
+run: python -m pylint --rcfile tests/.pylintrc $(find tests -name "*.py")
+-- 68 tasks:
+black-pylint:
+run: uv pip install --group dev
+black -t py311 -t py312 -t py313 -l 100 pennylane/ --check
+black -t py311 -t py312 -t py313 -l 100 tests/ --check
+isort --py 312 --profile black -l 100 -o autoray -p ./pennylane --skip __init__.py --filter-files ./pennylane --check
+isort --py 312 --profile black -l 100 -o autoray -p ./pennylane --skip __init__.py --filter-files ./tests --check
+run: python -m pylint --rcfile .pylintrc $(find pennylane -name "*.py")
+run: python -m pylint --rcfile tests/.pylintrc $(find tests -name "*.py")
+-- 7 tasks:
+black-pylint:
+run: uv pip install --group dev
+black --config ./pyproject.toml pennylane/ --check
+black --config ./pyproject.toml tests/ --check
+isort --settings-path ./pyproject.toml ./pennylane --check
+isort --settings-path ./pyproject.toml ./tests --check
+run: python -m pylint -rn -sn --rcfile=.pylintrc $(find pennylane -name "*.py" ! -path "pennylane/labs/tests/*")
+run: python -m pylint -rn -sn --rcfile=tests/.pylintrc $(find tests pennylane/labs/tests -name "*.py")
+-- 2 tasks:
+black-pylint:
+run: uv pip install --group dev
+black -t py312 -t py313 -t py314 -l 100 pennylane/ --check
+black -t py312 -t py313 -t py314 -l 100 tests/ --check
+isort --py 312 --profile black -l 100 -o autoray -p ./pennylane --skip __init__.py --filter-files ./pennylane --check
+isort --py 312 --profile black -l 100 -o autoray -p ./pennylane --skip __init__.py --filter-files ./tests --check
+run: python -m pylint -rn -sn --rcfile=.pylintrc $(find pennylane -name "*.py" ! -path "pennylane/labs/tests/*")
+run: python -m pylint -rn -sn --rcfile=tests/.pylintrc $(find tests pennylane/labs/tests -name "*.py")
+
+== format.yml, step names: 1 distinct text(s)
+-- 375 tasks:
+- name: Set up Python
+- name: Checkout repository
+- name: Install uv
+- name: Install Python dependencies
+- name: Run Black
+- name: Run isort
+- name: Run Pylint (source files)
+- name: Run Pylint (test files)
+
+== pyproject.toml group dev, lint tools: 4 distinct text(s)
+-- 233 tasks:
+tach==0.32.2 pylint~=4.0.0 isort~=7.0.0 black==26.3.1
+-- 133 tasks:
+tach==0.35.1 pylint~=4.0.0 isort~=7.0.0 black==26.3.1
+-- 8 tasks:
+tach==0.35.1 pylint~=4.1.3 isort~=7.0.0 black==26.3.1
+-- 1 tasks:
+tach==0.35.1 pylint~=4.1.3 isort~=7.0.0 black==26.10.1
+
+== uv.lock pins of the lint tools: 4 distinct text(s)
+-- 247 tasks:
+black==26.3.1 isort==7.0.0 pylint==4.0.4 astroid==4.0.3 tach==0.32.2
+-- 120 tasks:
+black==26.3.1 isort==7.0.0 pylint==4.0.4 astroid==4.0.3 tach==0.35.1
+-- 7 tasks:
+black==26.3.1 isort==7.0.0 pylint==4.1.3 astroid==4.3.4 tach==0.35.1
+-- 1 tasks:
+black==26.10.1 isort==7.0.0 pylint==4.1.3 astroid==4.3.4 tach==0.35.1
+
+== module-validation.yml tach lines: 2 distinct text(s)
+-- 368 tasks:
+tach:
+run: pip install tach==0.28.5
+- name: Run tach
+tach report pennylane/labs
+tach report pennylane/ftqc
+tach check
+-- 7 tasks:
+tach:
+run: pip install tach==0.35.1
+- name: Run tach
+tach report pennylane/labs
+tach report pennylane/ftqc
+tach check
+
+== changelog_reminder.yml changelog_regex: 2 distinct text(s)
+-- 323 tasks:
+changelog_regex: 'doc/releases/changelog-dev.md'
+-- 52 tasks:
+changelog_regex: 'doc/releases/changelog-dev.rst'
+
+== .pylintrc fail-on and disable: 2 distinct text(s)
+-- 366 tasks:
+disable=line-too-long,
+-- 9 tasks:
+fail-on=useless-suppression
+disable=line-too-long,
+
+== tests/.pylintrc fail-on: 2 distinct text(s)
+-- 366 tasks:
+<none>
+-- 9 tasks:
+fail-on=useless-suppression
+
+== AGENTS.md section Linting and formatting: 2 distinct text(s)
+-- 231 tasks:
+present
+-- 144 tasks:
+absent
+
+== AGENTS.md section Changelog: 3 distinct text(s)
+-- 179 tasks:
+Add bullet to `doc/releases/changelog-dev.md` under proper section, ending with PR link on next line `  [(#XXXX)](...)`.
+-- 144 tasks:
+<none>
+-- 52 tasks:
+Add bullet to `doc/releases/changelog-dev.rst` under proper section, ending with an RST PR link on the next line: ``  `(#XXXX) <https://github.com/PennyLaneAI/pennylane/pull/XXXX>`__``.
+
+== pullrequests.rst changelog rule: 1 distinct text(s)
+-- 375 tasks:
+* **Write a changelog entry for all Pull Requests.** The changelog entry should include a link back

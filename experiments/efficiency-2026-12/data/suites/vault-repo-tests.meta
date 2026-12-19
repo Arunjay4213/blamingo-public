@@ -1,0 +1,7 @@
+suite=vault-repo-tests dir=vault-repo
+commit=46cfcc7442d5091562644a1e1e26ab42034d0acc
+host=linux-vm cores=8 mem_gb=30
+load=7.41 5.96 4.25 at=2026-12-08T18:08:14Z
+command=python3 -m unittest discover -s tests -t . --durations 20
+after_host=linux-vm cores=8 mem_gb=30
+after_load=9.75 7.19 5.01 at=2026-12-08T18:11:18Z

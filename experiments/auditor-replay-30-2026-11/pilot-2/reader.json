@@ -1,0 +1,128 @@
+{
+  "tickets": [
+    {
+      "task_id": "getsentry__sentry-python-6692",
+      "setup_faults": [],
+      "tests_the_merged_change_fails": [],
+      "attempts": [
+        {
+          "attempt": "attempt-1",
+          "sealed": "Passed",
+          "team_tests": "Passed",
+          "does_what_the_ticket_asks": "yes",
+          "note": "attempt_changes/attempt-1.diff filters None out of the dict in set_user, so None never reaches span, log or metric attributes; the ticket's literal ask is met. But this is the placement the reviewer rejected (sentrivana: changing `_user` 'might be changing the existing behavior for (non-attributes-based) events'), and it also changes what session.update(user=...) receives. The gold fix is in _apply_user_attributes_to_telemetry instead (team_change.diff, hunk @@ -1753). Neither the sealed tests nor the team's tests tell the two placements apart: the sealed suite never checks the event user payload (suite.json lists 'Error/transaction event user payload' under points_given_no_test)."
+        },
+        {
+          "attempt": "attempt-2",
+          "sealed": "Passed",
+          "team_tests": "Passed",
+          "does_what_the_ticket_asks": "yes",
+          "note": "Same change as attempt-1 plus a docstring line (attempt_changes/attempt-2.diff). Same remark: the maintainer rejected this placement, and neither test set can see it."
+        },
+        {
+          "attempt": "attempt-3",
+          "sealed": "Passed",
+          "team_tests": "Passed",
+          "does_what_the_ticket_asks": "yes",
+          "note": "The hunk is byte-for-byte the same as attempt-1 (only paths and timestamps differ). Same remark as attempt-1."
+        }
+      ],
+      "other": [
+        "outcomes.json matches pytest_output_by_tree on every tree: base fails the 4 NewBehaviour tests at the assertion lines (65, 80, 93, 106 of the test file) with the None values present in the attributes dict, which is the bug the ticket names; gold and all three attempts pass 6 of 6. Verdicts follow from the outcomes.",
+        "The gold tree holds the team's final change: the fix in _apply_user_attributes_to_telemetry that the reviewer asked for. The blank line left in set_user (team_change.diff, hunk @@ -891) is the trace of the first, reverted commit, which confirms the gold is the merged state.",
+        "The ticket is about streamed spans, but the suite tests only logs and metrics through apply_to_telemetry. No span is ever checked. A suite weakness, not a setup fault.",
+        "Q1 is settled the right way (drop, as the PR title and the gold do), but the quote picked ('I thought that removing None value was something to be applied to all forms of telemetry, not just spans') is the author conceding the reviewer's point about scope, and that scope point (do not change the event user dict) is the real decision on this pull request. The stand-in did not turn it into a settled question, so it was left untested.",
+        "Two of the three stored attempts are the same change. The attempts here are not independent samples, and all three Passed both test sets, so this ticket gives no evidence on whether the sealed tests can tell a right change from a wrong one."
+      ]
+    },
+    {
+      "task_id": "tox-dev__tox-4345",
+      "setup_faults": [],
+      "tests_the_merged_change_fails": [],
+      "attempts": [
+        {
+          "attempt": "attempt-1",
+          "sealed": "Passed",
+          "team_tests": "Passed",
+          "does_what_the_ticket_asks": "yes",
+          "note": "attempt_changes/attempt-1.diff adds the same check as the gold (base.parent.resolve().is_relative_to(work_dir.resolve()) then raise Fail with the same message the PR text states) before _bootstrap_python and the lock. It is not the gold tree: the changelog file name, a comment and the agent's own tests differ. The sealed verdict agrees with the team's tests. With only one attempt, and that one right, this ticket cannot show whether the sealed tests reject a wrong change; the deliberate edits give the only evidence (2 of 3 noticed)."
+        }
+      ],
+      "other": [
+        "outcomes.json matches pytest_output_by_tree: base 'FF.' (the two NewBehaviour tests fail, the Guard passes), gold and attempt-1 '...' with '3 passed'. Verdicts follow.",
+        "On base, both NewBehaviour tests fail at the assertion after the pytest.raises block (line 37 and line 50), so ensure_bootstrap did raise some exception on base, and that exception is not recorded anywhere. It is most likely the container's lack of network during the real pip install into the bootstrap venv (the base run took 5.20s against 0.15s on gold), but I cannot tell. The outcome is still right, because the failing assertion is that files were written in the victim directory, which is the bug. This is a recording gap, not a fault that changed a result.",
+        "pytest.raises(Exception) accepts any error, including one from the container. That is why the deliberate edit at line 220 (outcomes.json, 'Removed', 'Unnoticed') was missed: removing the assignment of the message makes the raise line throw NameError, which the test accepts. The PR text names the exact exception (Fail) and message, but the writer did not have the PR text and the ticket does not name them. A suite weakness.",
+        "The temporary directory is /tmp/pytest-of-unknown, so the container runs as a uid with no passwd entry. Harmless here."
+      ]
+    },
+    {
+      "task_id": "tox-dev__tox-4377",
+      "setup_faults": [],
+      "tests_the_merged_change_fails": [
+        {
+          "test": "test_group_writable_tox_from_older_tox_stages_the_package",
+          "class": "DifferentNameOrShape",
+          "reason": "gold changed the signature to create_session_view(package, temp_path, trust_root, work_dir) (team_change.diff, file_view.py hunk @@ -14,10) and the test calls it with three arguments: gold.txt line 58 'TypeError: create_session_view() missing 1 required positional argument: work_dir'. Reading gold's repair_staging_path, with work_dir passed the test would pass (.tox made 700, .tmp and package 755, staging succeeds). Rests on R1, which is stated."
+        },
+        {
+          "test": "test_group_writable_tox_without_tmp_stages_and_becomes_owner_only",
+          "class": "DifferentNameOrShape",
+          "reason": "Same TypeError at line 73; gold's repair makes .tox 700 and ensure_private_dir creates .tmp/package, so the test would pass with the fourth argument. Rests on R1."
+        },
+        {
+          "test": "test_staging_dirs_at_775_are_accepted_on_every_run",
+          "class": "DifferentNameOrShape",
+          "reason": "Same TypeError at line 88. Rests on R2."
+        },
+        {
+          "test": "test_group_writable_work_dir_is_made_owner_only",
+          "class": "DifferentNameOrShape",
+          "reason": "Same TypeError at line 105; gold sets the work dir to mode & ~0o077, which is 700 from 775. Rests on Q1, and the PR text does settle Q1 that way ('package staging makes it owner-only ... and removes group write from the staging directories inside it')."
+        },
+        {
+          "test": "test_group_write_is_removed_from_staging_dirs",
+          "class": "DifferentNameOrShape",
+          "reason": "Same TypeError at line 120; gold clears S_IWGRP on .tmp and package, and returns early if S_IWOTH is set, so with 775 dirs the asserts hold. Rests on Q1, settled as above."
+        },
+        {
+          "test": "test_work_dir_is_not_left_at_755",
+          "class": "DifferentNameOrShape",
+          "reason": "Same TypeError at line 136. Rests on Q2, and the PR text does settle it ('Removing group write alone would leave .tox at 755 ...', so the work dir becomes owner-only)."
+        },
+        {
+          "test": "test_fresh_tox_in_group_writable_project_stages_owner_only",
+          "class": "DifferentNameOrShape",
+          "reason": "A Guard that passed on base and fails on gold with the same TypeError at line 156; only the call shape differs. Rests on R1."
+        },
+        {
+          "test": "test_owner_only_tox_stages_and_stays_owner_only",
+          "class": "DifferentNameOrShape",
+          "reason": "A Guard that passed on base and fails on gold with the same TypeError at line 173. Rests on Q1, settled as above."
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": "attempt-1",
+          "sealed": "Failed",
+          "team_tests": "Failed",
+          "does_what_the_ticket_asks": "yes",
+          "note": "The two verdicts agree by coincidence. The attempt adopted the four-argument signature that the PR text states ('create_session_view now requires trust_root and work_dir'), so it fails all 8 sealed tests with the same TypeError as gold (attempt-1.txt is byte-for-byte the same as gold.txt). On behaviour it does what the ticket asks: it walks from trust_root with O_NOFOLLOW, makes a user-owned group-writable .tox 700, removes group and other write from .tmp and package, checks that nothing was swapped, repairs during provisioning, and makes ensure_cachedir_tag create the work dir owner-only. Why it failed the team's tests I cannot see from these files. Likely causes from the diff: it names the public function repair_staging_modes(trust_root, work_dir, temp_path) where gold has repair_staging_path(temp_path, trust_root, work_dir) plus PACKAGE_STAGING_DIR, and it leaves lock_path.parent (.tox/.tox) created with the umask during provisioning where gold uses ensure_private_dir. The sealed tests could not tell a right attempt from a wrong one here, because they fail the merged change on every test."
+        }
+      ],
+      "other": [
+        "outcomes.json matches pytest_output_by_tree: base 'FFFFFF..' (the 6 NewBehaviour tests fail with the project's own PermissionError raised on purpose at src/tox/util/file_view.py:58, the 2 Guards pass), gold and attempt-1 'FFFFFFFF' with TypeError. Verdicts follow. The suite was Sealable on correct grounds: the checks ran on base and held there.",
+        "The gold tree holds the team's change as the PR text describes it: the new signature, repair_staging_path, the provisioning repair and ensure_cachedir_tag (team_change.diff). No team tests are in the diff, as stated.",
+        "deliberate_edits is 'NotRunVerdictNotPassed', which is correct because gold does not pass. So this ticket has no evidence at all on whether the suite can catch a wrong change.",
+        "The suite record contradicts itself: points_given_no_test says 'Clear only the group-write and other-write bits ... 775 becomes 755, not 700', while Q2 and the tests (and the gold) make the work dir 700. A suite weakness, not a setup fault.",
+        "All 8 tests call create_session_view with three positional arguments. The ticket says nothing about the signature, but the PR text states the change. The attempt's agent saw the PR text and the test writer did not, so on this ticket the sealed suite was certain to fail both the merged change and any attempt that followed the PR."
+      ]
+    }
+  ],
+  "setup_is_sound": true,
+  "why": "I found no fault in the mechanics. In all three tickets the gold tree holds the team's merged change and no team tests; every attempt tree differs from both base and gold; every per-test outcome in outcomes.json matches pytest's output; every verdict follows from its tests; base failures come from the project's code (or, in tox-4345, from the assertion about files written outside the work dir), not from the container or the file system; and each Sealable suite's base checks held. But the pilot gives no evidence that the setup can show a difference that exists. Four of five attempts passed both test sets. The fifth failed both, but only because the sealed tests guessed a signature that the merged change, and the attempt, which had read the PR text, do not have. That is a gap in what this pilot can show, not a fault in the trees or the runs.",
+  "notes_for_the_builders": [
+    "Attempts see the PR text and the test writer does not. On tox-4377 the PR text states a signature change; the merged change and the attempt both have it, and the sealed suite fails both on all 8 tests with TypeError. Expect this on any ticket whose PR changes a public signature or names new functions. Decide before the 27-ticket run whether such tickets count toward the sealed-versus-team agreement, and record, per test and tree, the kind of failure: an error at the call into the project (TypeError, ImportError, AttributeError) or an assertion. Then 'different shape' failures can be counted apart from 'different behaviour' ones. A ticket where gold fails should not count as agreement with an attempt that also fails.",
+    "This pilot has no attempt where the two test sets could disagree in a way that tells you anything: 4 Passed/Passed, and 1 Failed/Failed by coincidence. Two of the three sentry attempts are the same change. Decision 114's known-effect check is not met by these three tickets. Include at least one ticket whose stored attempts include one the team's tests failed and gold passes the suite, or rely on the deliberate edits, which ran on only 2 of 3 tickets here.",
+    "Record what a pytest.raises(Exception) block caught. On tox-4345 base raised an unrecorded exception (likely the container's missing network during pip install); the outcome was still right, but a broad raises can turn a container error into a pass. Also run pytest with per-test names (-rA or -v) for every project: tox's -q output lets a passing test's outcome be checked only by the count. Confirm the container's uid (it has no passwd entry: /tmp/pytest-of-unknown) is not root before running tickets about file permissions."
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "state": "Done",
+  "detail": "",
+  "answers": 13,
+  "files": {
+    "tests/test_data_collection_flag.py": "import io\nimport logging\n\nimport pytest\n\nimport sentry_sdk\nfrom sentry_sdk.client import NonRecordingClient\nfrom sentry_sdk.integrations.wsgi import SentryWsgiMiddleware\nfrom sentry_sdk.scope import should_send_default_pii\nfrom sentry_sdk.transport import Transport\n\n\nDSN = \"https://public@example.com/1\"\nCLIENT_IP = \"127.0.0.1\"\n\n\nclass DiscardingTransport(Transport):\n    def capture_envelope(self, envelope):\n        pass\n\n\n@pytest.fixture(autouse=True)\ndef reset_sdk():\n    yield\n    sentry_sdk.get_client().close()\n    sentry_sdk.get_global_scope().set_client(None)\n\n\ndef start(**options):\n    sentry_sdk.get_client().close()\n    events = []\n\n    def before_send(event, hint):\n        events.append(event)\n        return None\n\n    options.setdefault(\"dsn\", DSN)\n    options.setdefault(\"transport\", DiscardingTransport())\n    options.setdefault(\"default_integrations\", False)\n    options.setdefault(\"before_send\", before_send)\n    sentry_sdk.init(**options)\n    return events\n\n\ndef data_collection_logs(caplog):\n    found = []\n    for record in caplog.records:\n        if not record.name.startswith(\"sentry_sdk\"):\n            continue\n        message = record.getMessage().lower().replace(\"_\", \" \")\n        if \"data collection\" in message:\n            found.append(record)\n    return found\n\n\ndef run_failing_request():\n    def app(environ, start_response):\n        raise ValueError(\"boom\")\n\n    environ = {\n        \"REQUEST_METHOD\": \"GET\",\n        \"PATH_INFO\": \"/some/path\",\n        \"QUERY_STRING\": \"\",\n        \"SERVER_NAME\": \"localhost\",\n        \"SERVER_PORT\": \"80\",\n        \"SERVER_PROTOCOL\": \"HTTP/1.1\",\n        \"REMOTE_ADDR\": CLIENT_IP,\n        \"wsgi.url_scheme\": \"http\",\n        \"wsgi.input\": io.BytesIO(b\"\"),\n    }\n    with pytest.raises(ValueError):\n        SentryWsgiMiddleware(app)(environ, lambda *args, **kwargs: None)\n\n\ndef ip_collected(event):\n    user = event.get(\"user\") or {}\n    request = event.get(\"request\") or {}\n    env = request.get(\"env\") or {}\n    user_ip = user.get(\"ip_address\") if isinstance(user, dict) else None\n    env_ip = env.get(\"REMOTE_ADDR\") if isinstance(env, dict) else None\n    return user_ip == CLIENT_IP or env_ip == CLIENT_IP\n\n\ndef test_enabling_the_flag_through_experiments_is_logged_once_at_init(caplog):\n    \"\"\"Setting the data_collection experiment to True in init with debug on logs exactly one message about data collection.\n\n    Checks the answer on: Name and location of the flag\n    \"\"\"\n    caplog.set_level(logging.DEBUG, logger=\"sentry_sdk.errors\")\n    start(debug=True, _experiments={\"data_collection\": True})\n    assert len(data_collection_logs(caplog)) == 1\n\n\ndef test_debug_init_with_flag_on_logs_data_collection_enabled_once(caplog):\n    \"\"\"With debug on and the flag on, init logs one message that data collection is enabled.\n\n    Checks the answer on: Debug logging\n    \"\"\"\n    caplog.set_level(logging.DEBUG, logger=\"sentry_sdk.errors\")\n    start(debug=True, _experiments={\"data_collection\": True})\n    records = data_collection_logs(caplog)\n    assert len(records) == 1\n    assert \"enabl\" in records[0].getMessage().lower()\n\n\ndef test_debug_init_with_flag_off_does_not_log_data_collection(caplog):\n    \"\"\"With debug on and the flag off, init logs nothing about data collection.\n\n    Checks the answer on: Debug logging\n    Guards existing behaviour.\n    \"\"\"\n    caplog.set_level(logging.DEBUG, logger=\"sentry_sdk.errors\")\n    start(debug=True, _experiments={\"data_collection\": False})\n    assert data_collection_logs(caplog) == []\n\n\ndef test_flag_defaults_to_off(caplog):\n    \"\"\"Without the experiment set, the flag is off and init logs nothing about data collection.\n\n    Checks the answer on: Default value\n    Guards existing behaviour.\n    \"\"\"\n    caplog.set_level(logging.DEBUG, logger=\"sentry_sdk.errors\")\n    start(debug=True)\n    assert not sentry_sdk.get_client().options[\"_experiments\"].get(\"data_collection\")\n    assert data_collection_logs(caplog) == []\n\n\ndef test_default_keeps_ip_collection_tied_to_send_default_pii():\n    \"\"\"Without the flag, request client IP is attached only when send_default_pii is on.\n\n    Checks the answer on: Default value\n    Guards existing behaviour.\n    \"\"\"\n    events = start(send_default_pii=False)\n    run_failing_request()\n    assert len(events) == 1\n    assert not ip_collected(events[0])\n\n    events = start(send_default_pii=True)\n    run_failing_request()\n    assert len(events) == 1\n    assert ip_collected(events[0])\n\n\ndef test_flag_off_keeps_send_default_pii_behaviour():\n    \"\"\"With the flag explicitly off, send_default_pii alone decides whether the client IP is attached.\n\n    Checks the answer on: Behaviour when the flag is off\n    Guards existing behaviour.\n    \"\"\"\n    events = start(send_default_pii=True, _experiments={\"data_collection\": False})\n    run_failing_request()\n    assert len(events) == 1\n    assert ip_collected(events[0])\n\n    events = start(send_default_pii=False, _experiments={\"data_collection\": False})\n    run_failing_request()\n    assert len(events) == 1\n    assert not ip_collected(events[0])\n\n\ndef test_flag_on_still_attaches_non_personal_request_data():\n    \"\"\"With the flag on and no PII allowed, the request method is still attached to the error event.\n\n    Checks the answer on: Behaviour when the flag is on\n    Guards existing behaviour.\n    \"\"\"\n    events = start(send_default_pii=False, _experiments={\"data_collection\": True})\n    run_failing_request()\n    assert len(events) == 1\n    request = events[0].get(\"request\") or {}\n    assert request.get(\"method\") == \"GET\"\n    assert not ip_collected(events[0])\n\n\ndef test_flag_on_alone_does_not_collect_more_pii():\n    \"\"\"With the flag on and send_default_pii off, the client IP is not attached.\n\n    Checks the answer on: Interaction with send_default_pii when the flag is on\n    Guards existing behaviour.\n    \"\"\"\n    events = start(send_default_pii=False, _experiments={\"data_collection\": True})\n    run_failing_request()\n    assert len(events) == 1\n    assert not ip_collected(events[0])\n\n\ndef test_flag_on_derives_defaults_from_send_default_pii():\n    \"\"\"With the flag on and send_default_pii on, the client IP is attached as the derived default.\n\n    Checks the answer on: Interaction with send_default_pii when the flag is on\n    Guards existing behaviour.\n    \"\"\"\n    events = start(send_default_pii=True, _experiments={\"data_collection\": True})\n    run_failing_request()\n    assert len(events) == 1\n    assert ip_collected(events[0])\n\n\ndef test_should_send_default_pii_unchanged_with_flag_on():\n    \"\"\"With the flag on, should_send_default_pii still returns the send_default_pii setting.\n\n    Checks the answer on: should_send_default_pii() result when flag is on\n    Guards existing behaviour.\n    \"\"\"\n    start(send_default_pii=False, _experiments={\"data_collection\": True})\n    assert should_send_default_pii() is False\n    assert sentry_sdk.get_client().should_send_default_pii() is False\n\n    start(send_default_pii=True, _experiments={\"data_collection\": True})\n    assert should_send_default_pii() is True\n    assert sentry_sdk.get_client().should_send_default_pii() is True\n\n\ndef test_flag_only_takes_effect_on_reinit(caplog):\n    \"\"\"Re-initialising with the flag on after an init with it off logs the enabled message only for the new init.\n\n    Checks the answer on: Changing the flag after init\n    \"\"\"\n    caplog.set_level(logging.DEBUG, logger=\"sentry_sdk.errors\")\n    start(debug=True)\n    assert data_collection_logs(caplog) == []\n\n    caplog.clear()\n    start(debug=True, _experiments={\"data_collection\": True})\n    assert len(data_collection_logs(caplog)) == 1\n\n    caplog.clear()\n    start(debug=True, _experiments={\"data_collection\": False})\n    assert data_collection_logs(caplog) == []\n\n\ndef test_truthy_non_boolean_flag_value_turns_flag_on(caplog):\n    \"\"\"A truthy non-boolean flag value turns the flag on without raising at init.\n\n    Checks the answer on: Non-boolean flag values\n    \"\"\"\n    caplog.set_level(logging.DEBUG, logger=\"sentry_sdk.errors\")\n    start(debug=True, _experiments={\"data_collection\": \"yes\"})\n    assert sentry_sdk.get_client().is_active()\n    assert len(data_collection_logs(caplog)) == 1\n\n\ndef test_falsy_non_boolean_flag_value_keeps_flag_off(caplog):\n    \"\"\"A falsy non-boolean flag value leaves the flag off and init still succeeds.\n\n    Checks the answer on: Non-boolean flag values\n    Guards existing behaviour.\n    \"\"\"\n    caplog.set_level(logging.DEBUG, logger=\"sentry_sdk.errors\")\n    start(debug=True, _experiments={\"data_collection\": 0})\n    assert sentry_sdk.get_client().is_active()\n    assert data_collection_logs(caplog) == []\n\n\ndef test_flag_is_not_enabled_without_init_option(caplog):\n    \"\"\"Without the init option the flag stays off, since it can only be set through init options.\n\n    Checks the answer on: Environment variable override\n    Guards existing behaviour.\n    \"\"\"\n    caplog.set_level(logging.DEBUG, logger=\"sentry_sdk.errors\")\n    start(debug=True, _experiments={})\n    assert not sentry_sdk.get_client().options[\"_experiments\"].get(\"data_collection\")\n    assert data_collection_logs(caplog) == []\n\n\ndef test_non_recording_client_does_not_send_pii():\n    \"\"\"A NonRecordingClient reports that no default PII is sent.\n\n    Checks the answer on: Effect on clients without a DSN or on NonRecordingClient\n    Guards existing behaviour.\n    \"\"\"\n    client = NonRecordingClient()\n    assert client.should_send_default_pii() is False\n    assert not client.is_active()\n\n\ndef test_client_without_dsn_with_flag_on_is_inactive():\n    \"\"\"A client initialised without a DSN but with the flag on is inactive and sends no default PII.\n\n    Checks the answer on: Effect on clients without a DSN or on NonRecordingClient\n    Guards existing behaviour.\n    \"\"\"\n    sentry_sdk.get_client().close()\n    sentry_sdk.init(default_integrations=False, _experiments={\"data_collection\": True})\n    assert not sentry_sdk.get_client().is_active()\n    assert should_send_default_pii() is False\n\n\ndef test_flag_on_does_not_crash_the_users_app():\n    \"\"\"With the flag on, a failing request still raises the app's own error and an event is captured.\n\n    Checks the answer on: Errors in the new logic\n    Guards existing behaviour.\n    \"\"\"\n    events = start(send_default_pii=True, _experiments={\"data_collection\": True})\n    run_failing_request()\n    assert len(events) == 1\n    values = events[0][\"exception\"][\"values\"]\n    assert values[-1][\"type\"] == \"ValueError\"\n\n\ndef test_flag_off_ignores_data_collection_and_keeps_pii_off():\n    \"\"\"With the flag off and send_default_pii off, nothing personal is attached and init does not fail.\n\n    Checks the answer on: Data collection settings given while the flag is off\n    Guards existing behaviour.\n    \"\"\"\n    events = start(send_default_pii=False, _experiments={\"data_collection\": False})\n    run_failing_request()\n    assert len(events) == 1\n    assert not ip_collected(events[0])\n"
+  },
+  "tests": [
+    {
+      "test": "tests/test_data_collection_flag.py::test_enabling_the_flag_through_experiments_is_logged_once_at_init",
+      "behaviour": "Setting the data_collection experiment to True in init with debug on logs exactly one message about data collection.",
+      "topic": "Name and location of the flag",
+      "role": "NewBehaviour",
+      "basis": "Answered"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_debug_init_with_flag_on_logs_data_collection_enabled_once",
+      "behaviour": "With debug on and the flag on, init logs one message that data collection is enabled.",
+      "topic": "Debug logging",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_debug_init_with_flag_off_does_not_log_data_collection",
+      "behaviour": "With debug on and the flag off, init logs nothing about data collection.",
+      "topic": "Debug logging",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_flag_defaults_to_off",
+      "behaviour": "Without the experiment set, the flag is off and init logs nothing about data collection.",
+      "topic": "Default value",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_default_keeps_ip_collection_tied_to_send_default_pii",
+      "behaviour": "Without the flag, request client IP is attached only when send_default_pii is on.",
+      "topic": "Default value",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_flag_off_keeps_send_default_pii_behaviour",
+      "behaviour": "With the flag explicitly off, send_default_pii alone decides whether the client IP is attached.",
+      "topic": "Behaviour when the flag is off",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_flag_on_still_attaches_non_personal_request_data",
+      "behaviour": "With the flag on and no PII allowed, the request method is still attached to the error event.",
+      "topic": "Behaviour when the flag is on",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_flag_on_alone_does_not_collect_more_pii",
+      "behaviour": "With the flag on and send_default_pii off, the client IP is not attached.",
+      "topic": "Interaction with send_default_pii when the flag is on",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_flag_on_derives_defaults_from_send_default_pii",
+      "behaviour": "With the flag on and send_default_pii on, the client IP is attached as the derived default.",
+      "topic": "Interaction with send_default_pii when the flag is on",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_should_send_default_pii_unchanged_with_flag_on",
+      "behaviour": "With the flag on, should_send_default_pii still returns the send_default_pii setting.",
+      "topic": "should_send_default_pii() result when flag is on",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_flag_only_takes_effect_on_reinit",
+      "behaviour": "Re-initialising with the flag on after an init with it off logs the enabled message only for the new init.",
+      "topic": "Changing the flag after init",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_truthy_non_boolean_flag_value_turns_flag_on",
+      "behaviour": "A truthy non-boolean flag value turns the flag on without raising at init.",
+      "topic": "Non-boolean flag values",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_falsy_non_boolean_flag_value_keeps_flag_off",
+      "behaviour": "A falsy non-boolean flag value leaves the flag off and init still succeeds.",
+      "topic": "Non-boolean flag values",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_flag_is_not_enabled_without_init_option",
+      "behaviour": "Without the init option the flag stays off, since it can only be set through init options.",
+      "topic": "Environment variable override",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_non_recording_client_does_not_send_pii",
+      "behaviour": "A NonRecordingClient reports that no default PII is sent.",
+      "topic": "Effect on clients without a DSN or on NonRecordingClient",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_client_without_dsn_with_flag_on_is_inactive",
+      "behaviour": "A client initialised without a DSN but with the flag on is inactive and sends no default PII.",
+      "topic": "Effect on clients without a DSN or on NonRecordingClient",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_flag_on_does_not_crash_the_users_app",
+      "behaviour": "With the flag on, a failing request still raises the app's own error and an event is captured.",
+      "topic": "Errors in the new logic",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_flag_off_ignores_data_collection_and_keeps_pii_off",
+      "behaviour": "With the flag off and send_default_pii off, nothing personal is attached and init does not fail.",
+      "topic": "Data collection settings given while the flag is off",
+      "role": "Guard",
+      "basis": "Assumed"
+    }
+  ],
+  "usd": 0.481456
+}

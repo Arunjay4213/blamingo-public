@@ -1,0 +1,65 @@
+..FFF.F.FFF                                                              [100%]
+=================================== FAILURES ===================================
+_________________ test_referenced_command_keeps_ignore_prefix __________________
+tests/config/loader/test_toml_ref_exit_prefix.py:68: in test_referenced_command_keeps_ignore_prefix
+    assert referenced[0].ignore_exit_code is True
+E   AssertionError: assert False is True
+E    +  where False = Command(args=['python', '-c', 'raise SystemExit(1)']).ignore_exit_code
+_______________ test_referenced_mixed_commands_keep_each_prefix ________________
+tests/config/loader/test_toml_ref_exit_prefix.py:87: in test_referenced_mixed_commands_keep_each_prefix
+    assert [(c.ignore_exit_code, c.invert_exit_code) for c in referenced] == [
+E   assert [(False, False), (False, False), (False, False)] == [(True, False), (False, False), (False, True)]
+E     
+E     At index 0 diff: (False, False) != (True, False)
+E     
+E     Full diff:
+E       [
+E           (
+E     -         True,
+E     +         False,
+E               False,
+E           ),
+E           (
+E               False,
+E               False,
+E           ),
+E           (
+E               False,
+E     -         True,
+E     +         False,
+E           ),
+E       ]
+________ test_referenced_command_extended_into_list_keeps_ignore_prefix ________
+tests/config/loader/test_toml_ref_exit_prefix.py:112: in test_referenced_command_extended_into_list_keeps_ignore_prefix
+    assert commands[0].ignore_exit_code is True
+E   AssertionError: assert False is True
+E    +  where False = Command(args=['python', '-c', 'raise SystemExit(1)']).ignore_exit_code
+_________ test_both_environments_succeed_with_referenced_ignore_prefix _________
+tests/config/loader/test_toml_ref_exit_prefix.py:137: in test_both_environments_succeed_with_referenced_ignore_prefix
+    assert outcome.code == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = code: 1\ncmd: /opt/venv/bin/python -m tox r -e original,referenced\ncwd: /tmp/pytest-of-unknown/pytest-0/test_both_environments_succeed0/p\nstandard output\noriginal: commands[0]> python -c 'raise SystemExit(1)'\noriginal: exit 1 (0.01 seconds) /tmp/pytest-of-unknown/pytest-0/test_both_environments_succeed0/p> python -c 'raise SystemExit(1)' pid=36\noriginal: command failed but is marked ignore outcome so handling it as success\noriginal: OK \u2714 in 0.03 seconds\nreferenced: commands[0]> python -c 'raise SystemExit(1)'\nreferenced: exit 1 (0.02 seconds) /tmp/pytest-of-unknown/pytest-0/test_both_environments_succeed0/p> python -c 'raise SystemExit(1)' pid=45\n  original: OK (0.03=setup[0.01]+cmd[0.01] seconds)\n  referenced: FAIL code 1 (0.03=setup[0.01]+cmd[0.02] seconds)\n  evaluation failed :( (0.08 seconds)\n.code
+_________________ test_referenced_command_keeps_invert_prefix __________________
+tests/config/loader/test_toml_ref_exit_prefix.py:165: in test_referenced_command_keeps_invert_prefix
+    assert referenced[0].invert_exit_code is True
+E   AssertionError: assert False is True
+E    +  where False = Command(args=['python', '-c', 'raise SystemExit(0)']).invert_exit_code
+________________ test_referenced_inverted_success_is_not_green _________________
+tests/config/loader/test_toml_ref_exit_prefix.py:178: in test_referenced_inverted_success_is_not_green
+    assert outcome.code != 0
+E   AssertionError: assert 0 != 0
+E    +  where 0 = code: 0\ncmd: /opt/venv/bin/python -m tox r -e referenced\ncwd: /tmp/pytest-of-unknown/pytest-0/test_referenced_inverted_succe0/p\nstandard output\nreferenced: commands[0]> python -c 'raise SystemExit(0)'\n  referenced: OK (0.03=setup[0.01]+cmd[0.02] seconds)\n  congratulations :) (0.05 seconds)\n.code
+__________________ test_referenced_inverted_failure_is_green ___________________
+tests/config/loader/test_toml_ref_exit_prefix.py:189: in test_referenced_inverted_failure_is_green
+    assert outcome.code == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = code: 1\ncmd: /opt/venv/bin/python -m tox r -e original,referenced\ncwd: /tmp/pytest-of-unknown/pytest-0/test_referenced_inverted_failu0/p\nstandard output\noriginal: commands[0]> python -c 'raise SystemExit(1)'\noriginal: OK \u2714 in 0.03 seconds\nreferenced: commands[0]> python -c 'raise SystemExit(1)'\nreferenced: exit 1 (0.02 seconds) /tmp/pytest-of-unknown/pytest-0/test_referenced_inverted_failu0/p> python -c 'raise SystemExit(1)' pid=78\n  original: OK (0.03=setup[0.01]+cmd[0.02] seconds)\n  referenced: FAIL code 1 (0.03=setup[0.01]+cmd[0.02] seconds)\n  evaluation failed :( (0.08 seconds)\n.code
+=========================== short test summary info ============================
+FAILED tests/config/loader/test_toml_ref_exit_prefix.py::test_referenced_command_keeps_ignore_prefix
+FAILED tests/config/loader/test_toml_ref_exit_prefix.py::test_referenced_mixed_commands_keep_each_prefix
+FAILED tests/config/loader/test_toml_ref_exit_prefix.py::test_referenced_command_extended_into_list_keeps_ignore_prefix
+FAILED tests/config/loader/test_toml_ref_exit_prefix.py::test_both_environments_succeed_with_referenced_ignore_prefix
+FAILED tests/config/loader/test_toml_ref_exit_prefix.py::test_referenced_command_keeps_invert_prefix
+FAILED tests/config/loader/test_toml_ref_exit_prefix.py::test_referenced_inverted_success_is_not_green
+FAILED tests/config/loader/test_toml_ref_exit_prefix.py::test_referenced_inverted_failure_is_green
+7 failed, 4 passed in 0.70s

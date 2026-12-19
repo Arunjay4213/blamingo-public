@@ -1,0 +1,76 @@
+..FFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_____________ test_second_factor_value_named_legacy_stays_a_factor _____________
+tests/config/cli/test_parser_multi_value_flag_keeps_values.py:52: in test_second_factor_value_named_legacy_stays_a_factor
+    assert parsed.factors == [["py", "legacy"]]
+E   AssertionError: assert [['py']] == [['py', 'legacy']]
+E     
+E     At index 0 diff: ['py'] != ['py', 'legacy']
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E           [
+E               'py',
+E     -         'legacy',
+E           ],
+E       ]
+________ test_second_factor_value_named_run_is_not_taken_as_the_command ________
+tests/config/cli/test_parser_multi_value_flag_keeps_values.py:63: in test_second_factor_value_named_run_is_not_taken_as_the_command
+    assert parsed.factors == [["py", "run"]]
+E   AssertionError: assert [['py']] == [['py', 'run']]
+E     
+E     At index 0 diff: ['py'] != ['py', 'run']
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E           [
+E               'py',
+E     -         'run',
+E           ],
+E       ]
+____________ test_third_factor_value_named_a_command_stays_a_factor ____________
+tests/config/cli/test_parser_multi_value_flag_keeps_values.py:74: in test_third_factor_value_named_a_command_stays_a_factor
+    assert parsed.factors == [["py", "x", "p"]]
+E   AssertionError: assert [['py', 'x']] == [['py', 'x', 'p']]
+E     
+E     At index 0 diff: ['py', 'x'] != ['py', 'x', 'p']
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E           [
+E               'py',
+E               'x',
+E     -         'p',
+E           ],
+E       ]
+____________ test_second_label_value_named_a_command_stays_a_label _____________
+tests/config/cli/test_parser_multi_value_flag_keeps_values.py:85: in test_second_label_value_named_a_command_stays_a_label
+    assert parsed.labels == ["lint", "run"]
+E   AssertionError: assert ['lint'] == ['lint', 'run']
+E     
+E     Right contains one more item: 'run'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E           'lint',
+E     -     'run',
+E       ]
+___________ test_second_discover_value_named_a_command_stays_a_path ____________
+tests/config/cli/test_parser_multi_value_flag_keeps_values.py:96: in test_second_discover_value_named_a_command_stays_a_path
+    assert parsed.discover == ["/usr/bin/python3", "run-parallel"]
+E   AssertionError: assert ['/usr/bin/python3'] == ['/usr/bin/python3', 'run-parallel']
+E     
+E     Right contains one more item: 'run-parallel'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E           '/usr/bin/python3',
+E     -     'run-parallel',
+E       ]
+=========================== short test summary info ============================
+FAILED tests/config/cli/test_parser_multi_value_flag_keeps_values.py::test_second_factor_value_named_legacy_stays_a_factor
+FAILED tests/config/cli/test_parser_multi_value_flag_keeps_values.py::test_second_factor_value_named_run_is_not_taken_as_the_command
+FAILED tests/config/cli/test_parser_multi_value_flag_keeps_values.py::test_third_factor_value_named_a_command_stays_a_factor
+FAILED tests/config/cli/test_parser_multi_value_flag_keeps_values.py::test_second_label_value_named_a_command_stays_a_label
+FAILED tests/config/cli/test_parser_multi_value_flag_keeps_values.py::test_second_discover_value_named_a_command_stays_a_path
+5 failed, 2 passed in 0.23s

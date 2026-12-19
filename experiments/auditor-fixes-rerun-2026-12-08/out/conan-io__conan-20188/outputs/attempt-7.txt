@@ -1,0 +1,35 @@
+..FFF                                                                    [100%]
+=================================== FAILURES ===================================
+__________ test_git_install_after_install_pkg_warns_and_does_not_fail __________
+test/integration/configuration/test_config_install_after_install_pkg_warning.py:119: in test_git_install_after_install_pkg_warns_and_does_not_fail
+    assert _warning_lines(err), err
+E   AssertionError: Removing previous config-versions file: /tmp/pytest-of-unknown/pytest-0/test_git_install_after_install1/home/config_version.json
+E     Trying to clone repo: /tmp/pytest-of-unknown/pytest-0/test_git_install_after_install1/cfgrepo
+E     Repo cloned!
+E     Copying file profile_b to /tmp/pytest-of-unknown/pytest-0/test_git_install_after_install1/home/profiles
+E     
+E   assert []
+E    +  where [] = _warning_lines('Removing previous config-versions file: /tmp/pytest-of-unknown/pytest-0/test_git_install_after_install1/home/config_v...epo cloned!\nCopying file profile_b to /tmp/pytest-of-unknown/pytest-0/test_git_install_after_install1/home/profiles\n')
+_____________ test_git_install_after_install_pkg_prints_a_warning ______________
+test/integration/configuration/test_config_install_after_install_pkg_warning.py:130: in test_git_install_after_install_pkg_prints_a_warning
+    assert _warning_lines(err), err
+E   AssertionError: Removing previous config-versions file: /tmp/pytest-of-unknown/pytest-0/test_git_install_after_install2/home/config_version.json
+E     Trying to clone repo: /tmp/pytest-of-unknown/pytest-0/test_git_install_after_install2/cfgrepo
+E     Repo cloned!
+E     Copying file profile_b to /tmp/pytest-of-unknown/pytest-0/test_git_install_after_install2/home/profiles
+E     
+E   assert []
+E    +  where [] = _warning_lines('Removing previous config-versions file: /tmp/pytest-of-unknown/pytest-0/test_git_install_after_install2/home/config_v...epo cloned!\nCopying file profile_b to /tmp/pytest-of-unknown/pytest-0/test_git_install_after_install2/home/profiles\n')
+____________ test_folder_install_after_install_pkg_prints_a_warning ____________
+test/integration/configuration/test_config_install_after_install_pkg_warning.py:142: in test_folder_install_after_install_pkg_prints_a_warning
+    assert _warning_lines(err), err
+E   AssertionError: Removing previous config-versions file: /tmp/pytest-of-unknown/pytest-0/test_folder_install_after_inst0/home/config_version.json
+E     Copying file profile_b to /tmp/pytest-of-unknown/pytest-0/test_folder_install_after_inst0/home/profiles
+E     
+E   assert []
+E    +  where [] = _warning_lines('Removing previous config-versions file: /tmp/pytest-of-unknown/pytest-0/test_folder_install_after_inst0/home/config_version.json\nCopying file profile_b to /tmp/pytest-of-unknown/pytest-0/test_folder_install_after_inst0/home/profiles\n')
+=========================== short test summary info ============================
+FAILED test/integration/configuration/test_config_install_after_install_pkg_warning.py::test_git_install_after_install_pkg_warns_and_does_not_fail
+FAILED test/integration/configuration/test_config_install_after_install_pkg_warning.py::test_git_install_after_install_pkg_prints_a_warning
+FAILED test/integration/configuration/test_config_install_after_install_pkg_warning.py::test_folder_install_after_install_pkg_prints_a_warning
+3 failed, 2 passed in 1.02s

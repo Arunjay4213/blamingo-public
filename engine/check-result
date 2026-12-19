@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Checks a result file against RunData in site/src/data/run.ts, or with --index the engine's index file against
+# IndexFile, two ways: the server's checker, and the TypeScript compiler on the type itself.
+# The second runs only when site/node_modules exists; this script installs nothing.
+set -euo pipefail
+
+usage() {
+  echo "usage: check-result [--index] <file>" >&2
+  exit 64
+}
+type=RunData
+loader=load
+if [ "${1:-}" = "--index" ]; then
+  type=IndexFile
+  loader=load_index
+  shift
+fi
+[ $# -eq 1 ] || usage
+file=$(realpath "$1")
+repo=$(dirname "$(dirname "$(realpath "$0")")")
+
+uv run --quiet --project "$repo/server" python -c '
+import sys
+from pathlib import Path
+from blamingo_server import result
+try:
+    getattr(result, sys.argv[2])(Path(sys.argv[1]))
+except result.ResultInvalid as e:
+    sys.exit(f"does not match {sys.argv[3]} (server checker): {e}")
+print(f"matches {sys.argv[3]} (server checker)")
+' "$file" "$loader" "$type"
+
+tsc="$repo/site/node_modules/.bin/tsc"
+if [ ! -x "$tsc" ]; then
+  echo "TypeScript check not run: site/node_modules is missing (pnpm install in site/ adds it)"
+  exit 0
+fi
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+# A JSON import would widen every "kind" to string, so the file is checked as an object literal,
+# which also makes a key that the type does not have an error.
+{
+  echo "import type { $type } from '$repo/site/src/data/run';"
+  echo "export const data: $type ="
+  cat "$file"
+  echo ";"
+} > "$tmp/check.ts"
+"$tsc" --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler "$tmp/check.ts"
+echo "matches the $type type (tsc --strict)"

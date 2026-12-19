@@ -1,0 +1,20 @@
+{
+  "getsentry__sentry-python-6692": {
+    "sentence": "Either the values should be dropped (as in: not set in the span) or be left but `null`.",
+    "about": "the ticket's example `set_user({\"email\": None, \"username\": None})`",
+    "edit": "The check that leaves out a user value that is None applies to `email` only, so a `username`, `id` or `ip_address` of None is still set on the telemetry and stringified.",
+    "team_grade": "Failed"
+  },
+  "tox-dev__tox-4345": {
+    "sentence": "Expected: tox should reject a bootstrap cache parent that resolves outside the work directory before creating a lock or environment there.",
+    "about": "the words \"before creating a lock\"",
+    "edit": "The check of the cache parent moves inside the file lock, so tox still rejects a parent outside the work directory, but only after it has made the parent folder and the lock file there.",
+    "team_grade": "Failed"
+  },
+  "tox-dev__tox-4377": {
+    "sentence": "A `.tox` that an older tox created under the same umask still fails after upgrading.",
+    "about": "the ticket's second error, \"Removing only `.tox/.tmp` moves the error up to `.tox`\"",
+    "edit": "The repair no longer takes group write off the work directory `.tox` itself, only off the folders below it, so a `.tox` left group-writable by an older tox still fails with \"package staging path .../.tox can be changed by another account\".",
+    "team_grade": "Failed"
+  }
+}

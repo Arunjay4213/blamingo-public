@@ -1,0 +1,113 @@
+{
+  "cases": [
+    "/home/ubuntu/blamingo-runs/tox-dev__tox/v1/cases.json",
+    "/home/ubuntu/blamingo-runs/getsentry__sentry-python/v3/cases.json"
+  ],
+  "seed": 20261122,
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "validated_tasks": 71,
+  "tasks": [
+    {
+      "task_id": "tox-dev__tox-4360",
+      "ticket": "Issue",
+      "readings": [
+        "Done",
+        "Done",
+        "Done"
+      ],
+      "grouping": "Done",
+      "points": {
+        "RaisedBySome": 7,
+        "Agreed": 5,
+        "Disagreed": 3
+      },
+      "asked": 3,
+      "stand_in": "Done",
+      "answered": 0,
+      "tests": "NotTried",
+      "usd": 0.3713
+    },
+    {
+      "task_id": "tox-dev__tox-4180",
+      "ticket": "Issue",
+      "readings": [
+        "Done",
+        "Done",
+        "Done"
+      ],
+      "grouping": "Done",
+      "points": {
+        "RaisedBySome": 7,
+        "Agreed": 8,
+        "Disagreed": 1
+      },
+      "asked": 1,
+      "stand_in": "Done",
+      "answered": 0,
+      "tests": "NotTried",
+      "usd": 0.3207
+    },
+    {
+      "task_id": "tox-dev__tox-4320",
+      "ticket": "Issue",
+      "readings": [
+        "Done",
+        "Done",
+        "Done"
+      ],
+      "grouping": "Done",
+      "points": {
+        "RaisedBySome": 6,
+        "Agreed": 7,
+        "Disagreed": 1
+      },
+      "asked": 1,
+      "stand_in": "Done",
+      "answered": 0,
+      "tests": "NotTried",
+      "usd": 0.3652
+    },
+    {
+      "task_id": "getsentry__sentry-python-6702",
+      "ticket": "Issue",
+      "readings": [
+        "Done",
+        "Done",
+        "Done"
+      ],
+      "grouping": "Done",
+      "points": {
+        "RaisedBySome": 7,
+        "Disagreed": 6,
+        "Agreed": 7
+      },
+      "asked": 3,
+      "stand_in": "Done",
+      "answered": 0,
+      "tests": "NotTried",
+      "usd": 0.5875
+    },
+    {
+      "task_id": "getsentry__sentry-python-6790",
+      "ticket": "Issue",
+      "readings": [
+        "Done",
+        "Done",
+        "Done"
+      ],
+      "grouping": "Done",
+      "points": {
+        "Agreed": 7,
+        "RaisedBySome": 5,
+        "Disagreed": 1
+      },
+      "asked": 1,
+      "stand_in": "Done",
+      "answered": 1,
+      "tests": "NotTried",
+      "usd": 0.4743
+    }
+  ],
+  "usd": 2.119
+}

@@ -1,0 +1,148 @@
+.FFFFF..F                                                                [100%]
+=================================== FAILURES ===================================
+__ test_symlinked_cache_parent_outside_work_dir_is_rejected_before_any_write ___
+tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py:59: in test_symlinked_cache_parent_outside_work_dir_is_rejected_before_any_write
+    ensure_bootstrap(work_dir, SPEC)
+src/tox/tox_env/python/virtual_env/subprocess_adapter.py:232: in ensure_bootstrap
+    venv.create(str(base), with_pip=True)
+/usr/local/lib/python3.12/venv/__init__.py:528: in create
+    builder.create(env_dir)
+/usr/local/lib/python3.12/venv/__init__.py:77: in create
+    self._setup_pip(context)
+/usr/local/lib/python3.12/venv/__init__.py:387: in _setup_pip
+    self._call_new_python(context, '-m', 'ensurepip', '--upgrade',
+/usr/local/lib/python3.12/venv/__init__.py:383: in _call_new_python
+    subprocess.check_output(args, **kwargs)
+/usr/local/lib/python3.12/subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+/usr/local/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.12/subprocess.py:1955: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   PermissionError: [Errno 13] Permission denied: '/tmp/pytest-of-unknown/pytest-0/test_symlinked_cache_parent_ou0/work/.virtualenv-bootstrap/228218fcf87eeefc/bin/python3.12'
+_______ test_symlinked_cache_parent_outside_work_dir_fails_with_message ________
+tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py:71: in test_symlinked_cache_parent_outside_work_dir_fails_with_message
+    ensure_bootstrap(work_dir, SPEC)
+src/tox/tox_env/python/virtual_env/subprocess_adapter.py:232: in ensure_bootstrap
+    venv.create(str(base), with_pip=True)
+/usr/local/lib/python3.12/venv/__init__.py:528: in create
+    builder.create(env_dir)
+/usr/local/lib/python3.12/venv/__init__.py:77: in create
+    self._setup_pip(context)
+/usr/local/lib/python3.12/venv/__init__.py:387: in _setup_pip
+    self._call_new_python(context, '-m', 'ensurepip', '--upgrade',
+/usr/local/lib/python3.12/venv/__init__.py:383: in _call_new_python
+    subprocess.check_output(args, **kwargs)
+/usr/local/lib/python3.12/subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+/usr/local/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.12/subprocess.py:1955: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   PermissionError: [Errno 13] Permission denied: '/tmp/pytest-of-unknown/pytest-0/test_symlinked_cache_parent_ou1/work/.virtualenv-bootstrap/228218fcf87eeefc/bin/python3.12'
+_______ test_relative_symlink_cache_parent_outside_work_dir_is_rejected ________
+tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py:84: in test_relative_symlink_cache_parent_outside_work_dir_is_rejected
+    ensure_bootstrap(work_dir, SPEC)
+src/tox/tox_env/python/virtual_env/subprocess_adapter.py:232: in ensure_bootstrap
+    venv.create(str(base), with_pip=True)
+/usr/local/lib/python3.12/venv/__init__.py:528: in create
+    builder.create(env_dir)
+/usr/local/lib/python3.12/venv/__init__.py:77: in create
+    self._setup_pip(context)
+/usr/local/lib/python3.12/venv/__init__.py:387: in _setup_pip
+    self._call_new_python(context, '-m', 'ensurepip', '--upgrade',
+/usr/local/lib/python3.12/venv/__init__.py:383: in _call_new_python
+    subprocess.check_output(args, **kwargs)
+/usr/local/lib/python3.12/subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+/usr/local/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.12/subprocess.py:1955: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   PermissionError: [Errno 13] Permission denied: '/tmp/pytest-of-unknown/pytest-0/test_relative_symlink_cache_pa0/work/.virtualenv-bootstrap/228218fcf87eeefc/bin/python3.12'
+___________ test_chained_link_resolving_outside_work_dir_is_rejected ___________
+tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py:99: in test_chained_link_resolving_outside_work_dir_is_rejected
+    ensure_bootstrap(work_dir, SPEC)
+src/tox/tox_env/python/virtual_env/subprocess_adapter.py:232: in ensure_bootstrap
+    venv.create(str(base), with_pip=True)
+/usr/local/lib/python3.12/venv/__init__.py:528: in create
+    builder.create(env_dir)
+/usr/local/lib/python3.12/venv/__init__.py:77: in create
+    self._setup_pip(context)
+/usr/local/lib/python3.12/venv/__init__.py:387: in _setup_pip
+    self._call_new_python(context, '-m', 'ensurepip', '--upgrade',
+/usr/local/lib/python3.12/venv/__init__.py:383: in _call_new_python
+    subprocess.check_output(args, **kwargs)
+/usr/local/lib/python3.12/subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+/usr/local/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.12/subprocess.py:1955: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   PermissionError: [Errno 13] Permission denied: '/tmp/pytest-of-unknown/pytest-0/test_chained_link_resolving_ou0/work/.virtualenv-bootstrap/228218fcf87eeefc/bin/python3.12'
+______________ test_sibling_with_work_dir_name_prefix_is_rejected ______________
+tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py:114: in test_sibling_with_work_dir_name_prefix_is_rejected
+    ensure_bootstrap(work_dir, SPEC)
+src/tox/tox_env/python/virtual_env/subprocess_adapter.py:232: in ensure_bootstrap
+    venv.create(str(base), with_pip=True)
+/usr/local/lib/python3.12/venv/__init__.py:528: in create
+    builder.create(env_dir)
+/usr/local/lib/python3.12/venv/__init__.py:77: in create
+    self._setup_pip(context)
+/usr/local/lib/python3.12/venv/__init__.py:387: in _setup_pip
+    self._call_new_python(context, '-m', 'ensurepip', '--upgrade',
+/usr/local/lib/python3.12/venv/__init__.py:383: in _call_new_python
+    subprocess.check_output(args, **kwargs)
+/usr/local/lib/python3.12/subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+/usr/local/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.12/subprocess.py:1955: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   PermissionError: [Errno 13] Permission denied: '/tmp/pytest-of-unknown/pytest-0/test_sibling_with_work_dir_nam0/work/.virtualenv-bootstrap/228218fcf87eeefc/bin/python3.12'
+____________ test_check_reflects_cache_parent_as_it_is_at_call_time ____________
+tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py:157: in test_check_reflects_cache_parent_as_it_is_at_call_time
+    ensure_bootstrap(work_dir, SPEC)
+src/tox/tox_env/python/virtual_env/subprocess_adapter.py:232: in ensure_bootstrap
+    venv.create(str(base), with_pip=True)
+/usr/local/lib/python3.12/venv/__init__.py:528: in create
+    builder.create(env_dir)
+/usr/local/lib/python3.12/venv/__init__.py:77: in create
+    self._setup_pip(context)
+/usr/local/lib/python3.12/venv/__init__.py:387: in _setup_pip
+    self._call_new_python(context, '-m', 'ensurepip', '--upgrade',
+/usr/local/lib/python3.12/venv/__init__.py:383: in _call_new_python
+    subprocess.check_output(args, **kwargs)
+/usr/local/lib/python3.12/subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+/usr/local/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.12/subprocess.py:1955: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   PermissionError: [Errno 13] Permission denied: '/tmp/pytest-of-unknown/pytest-0/test_check_reflects_cache_pare0/work/.virtualenv-bootstrap/228218fcf87eeefc/bin/python3.12'
+=========================== short test summary info ============================
+FAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_symlinked_cache_parent_outside_work_dir_is_rejected_before_any_write
+FAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_symlinked_cache_parent_outside_work_dir_fails_with_message
+FAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_relative_symlink_cache_parent_outside_work_dir_is_rejected
+FAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_chained_link_resolving_outside_work_dir_is_rejected
+FAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_sibling_with_work_dir_name_prefix_is_rejected
+FAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_check_reflects_cache_parent_as_it_is_at_call_time
+6 failed, 3 passed in 0.47s

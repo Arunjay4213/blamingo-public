@@ -1,0 +1,59 @@
+variants: note-none-2 ['{"name": "none"}']; note-rule-2 ['{"name": "zarr-note-rule-2", "sha256": "9fbee194baf0f3a30ac55fdb36b08a6a0f4bffb7a1a63225048eebcb98b8b5aa"}']
+
+=== outcome Gate (JUDGED, the planned outcome); rule accept-rule-3, at least 20 tasks
+verdict: Inconclusive (TooFewTasks)
+The data cannot carry a verdict: 10 tasks have a matched cell; at least 20 are needed.
+note-none-2 ran with model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, remote flags NotRecorded, statement PullRequestWithInterface
+note-rule-2 ran with model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, remote flags NotRecorded, statement PullRequestWithInterface
+conditions:
+  Holds         SameSettings: both arms ran with one model, effort setting, claude code version, auth, remote flags, shell, test command in prompt, environment, statement kind; recorded for neither arm, so not compared: remote flags
+  Fails         EnoughTasks: 10 tasks have a matched cell; at least 20 are needed
+  Holds         EnoughRounds: 3 round(s) have matched cells; at least 2 are needed, so that a task's result is more than one attempt
+  Holds         EnoughMatchedCells: 30 of 30 cells are Graded in both arms; at least 90% are needed
+  Holds         CostMeasured: mean cost per matched attempt: baseline $0.2285, fix $0.2345
+  NotEvaluated  PassRateHigher: the fix arm passed +4 matched attempts against the baseline; exact two-sided permutation test stratified by task p = 0.0800; needed: a gap above 0 and p <= 0.05
+  NotEvaluated  CostNotHigher: mean cost per matched attempt changed by +2.6%; the mean cost was higher in 5 tasks and lower in 5, sign test over tasks p = 1.0000; the condition fails only when the mean rose by more than 5%, more tasks cost more than less, and p <= 0.05
+failed: EnoughTasks
+reported, not judged: sign test over tasks p = 0.5000 (2 tasks up, 0 down); largest spread between rounds of one arm 1
+reported, not judged: matched attempts that are a rerun of an Errored one, and Errored attempts by reason: note-none-2 0, none; note-rule-2 0, none
+
+=== outcome Tests (reported, not judged); rule accept-rule-3, at least 20 tasks
+verdict: Inconclusive (TooFewTasks)
+The data cannot carry a verdict: 10 tasks have a matched cell; at least 20 are needed.
+note-none-2 ran with model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, remote flags NotRecorded, statement PullRequestWithInterface
+note-rule-2 ran with model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, remote flags NotRecorded, statement PullRequestWithInterface
+conditions:
+  Holds         SameSettings: both arms ran with one model, effort setting, claude code version, auth, remote flags, shell, test command in prompt, environment, statement kind; recorded for neither arm, so not compared: remote flags
+  Fails         EnoughTasks: 10 tasks have a matched cell; at least 20 are needed
+  Holds         EnoughRounds: 3 round(s) have matched cells; at least 2 are needed, so that a task's result is more than one attempt
+  Holds         EnoughMatchedCells: 30 of 30 cells are Graded in both arms; at least 90% are needed
+  Holds         CostMeasured: mean cost per matched attempt: baseline $0.2285, fix $0.2345
+  NotEvaluated  PassRateHigher: the fix arm passed -1 matched attempts against the baseline; exact two-sided permutation test stratified by task p = 1.0000; needed: a gap above 0 and p <= 0.05
+  NotEvaluated  CostNotHigher: mean cost per matched attempt changed by +2.6%; the mean cost was higher in 5 tasks and lower in 5, sign test over tasks p = 1.0000; the condition fails only when the mean rose by more than 5%, more tasks cost more than less, and p <= 0.05
+failed: EnoughTasks
+reported, not judged: sign test over tasks p = 1.0000 (0 tasks up, 1 down); largest spread between rounds of one arm 1
+reported, not judged: matched attempts that are a rerun of an Errored one, and Errored attempts by reason: note-none-2 0, none; note-rule-2 0, none
+
+=== outcome TestsAndGate (reported, not judged); rule accept-rule-3, at least 20 tasks
+verdict: Inconclusive (TooFewTasks)
+The data cannot carry a verdict: 10 tasks have a matched cell; at least 20 are needed.
+note-none-2 ran with model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, remote flags NotRecorded, statement PullRequestWithInterface
+note-rule-2 ran with model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, remote flags NotRecorded, statement PullRequestWithInterface
+conditions:
+  Holds         SameSettings: both arms ran with one model, effort setting, claude code version, auth, remote flags, shell, test command in prompt, environment, statement kind; recorded for neither arm, so not compared: remote flags
+  Fails         EnoughTasks: 10 tasks have a matched cell; at least 20 are needed
+  Holds         EnoughRounds: 3 round(s) have matched cells; at least 2 are needed, so that a task's result is more than one attempt
+  Holds         EnoughMatchedCells: 30 of 30 cells are Graded in both arms; at least 90% are needed
+  Holds         CostMeasured: mean cost per matched attempt: baseline $0.2285, fix $0.2345
+  NotEvaluated  PassRateHigher: the fix arm passed +1 matched attempts against the baseline; exact two-sided permutation test stratified by task p = 1.0000; needed: a gap above 0 and p <= 0.05
+  NotEvaluated  CostNotHigher: mean cost per matched attempt changed by +2.6%; the mean cost was higher in 5 tasks and lower in 5, sign test over tasks p = 1.0000; the condition fails only when the mean rose by more than 5%, more tasks cost more than less, and p <= 0.05
+failed: EnoughTasks
+reported, not judged: sign test over tasks p = 1.0000 (1 tasks up, 1 down); largest spread between rounds of one arm 2
+reported, not judged: matched attempts that are a rerun of an Errored one, and Errored attempts by reason: note-none-2 0, none; note-rule-2 0, none
+
+split, Gate, reported, not judged: authorship AgentWritten: 7 tasks; note-none-2 19/21, note-rule-2 21/21, gap +2, permutation p 0.4000
+
+split, Gate, reported, not judged: authorship NotStated: 3 tasks; note-none-2 7/9, note-rule-2 9/9, gap +2, permutation p 0.4000
+
+  note-none-2: a new test function in 27 of 30 Graded attempts
+  note-rule-2: a new test function in 25 of 30 Graded attempts

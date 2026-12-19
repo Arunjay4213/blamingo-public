@@ -1,0 +1,16 @@
+..FF.                                                                    [100%]
+=================================== FAILURES ===================================
+_______________ test_cache_file_makes_following_download_a_noop ________________
+test/unittests/client/rest/test_download_cache_populated_on_upload.py:131: in test_cache_file_makes_following_download_a_noop
+    DownloadCache(cache_folder).cache_file(url, src)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DownloadCache' object has no attribute 'cache_file'
+_________ test_cache_file_stores_copy_at_cached_path_and_keeps_source __________
+test/unittests/client/rest/test_download_cache_populated_on_upload.py:155: in test_cache_file_stores_copy_at_cached_path_and_keeps_source
+    cache.cache_file(url, src)
+    ^^^^^^^^^^^^^^^^
+E   AttributeError: 'DownloadCache' object has no attribute 'cache_file'
+=========================== short test summary info ============================
+FAILED test/unittests/client/rest/test_download_cache_populated_on_upload.py::test_cache_file_makes_following_download_a_noop
+FAILED test/unittests/client/rest/test_download_cache_populated_on_upload.py::test_cache_file_stores_copy_at_cached_path_and_keeps_source
+2 failed, 3 passed in 0.30s

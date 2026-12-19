@@ -1,0 +1,494 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 40021,
+   "prompt_sha256": "f39b17f7f8dd22357f75d7087d25ff69c663de41a19bb6e923255cb31714a32e",
+   "reply_sha256": "6c52daaea51a5835a8bccd8d6b174d26a369b7791ff5ce59288c023d13f12ba5"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 2526,
+   "prompt_sha256": "c15147ca0ecabfbca5bf63b40f5b437a7b1f3ab62dec925329f7002a3b7167cc",
+   "reply_sha256": "1e51464300367d9c001029e6d96785edd6257f89ebca5a422fe6254806916364"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 91126,
+   "prompt_sha256": "e5f34076a143fb1ceefadb36a9a44a54530a4650f9d8fe4adc256affa9ea52f8",
+   "reply_sha256": "dda52dc5501720ed1470d94e6cd5a29d16a2ac8156b870457c752e3f29e80888"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 91126,
+   "prompt_sha256": "e5f34076a143fb1ceefadb36a9a44a54530a4650f9d8fe4adc256affa9ea52f8",
+   "reply_sha256": "dfdc94921f78ce7c9e718eb34cdcfff75d1b1780429910d7e3b95402dedf5961"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 91126,
+   "prompt_sha256": "e5f34076a143fb1ceefadb36a9a44a54530a4650f9d8fe4adc256affa9ea52f8",
+   "reply_sha256": "7e03e76ec5671029d6b3826790f53b3e3c09bbb76c9b2c1481da5ab7d7b31537"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 8354,
+   "prompt_sha256": "1f69ea0f22ce846c3835fd25522265b19ea30c6c6f00715b0686aff5eea63dda",
+   "reply_sha256": "13cbe1e89e848a7af5b12e11a28f3efd348e3f5c49d6fdd43417dd51e6a38496"
+  },
+  {
+   "call": "stand_in",
+   "prompt_chars": 3703,
+   "prompt_sha256": "c6f65a9a68f0b5844197ae63dc7dc5d76409e4377fe6c8f1180f079061e6725e",
+   "reply_sha256": "edbe4e5c45b317ca2a39522b86bf091ffa4df2d449147b60ee4bf9b2224cbb9f"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 136760,
+   "prompt_sha256": "c96b610ef7d0adeeb5a8cf6d98b8d86b263182a84789da58a4f6ed95395b63d1",
+   "reply_sha256": "1cdfae447701a44f60bd5376822fe2225a52965228cca2eafbc8160d9a0b9234"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 139588,
+   "prompt_sha256": "51291f371ea44482a1e4c7432fbb861a9c15ecfa214f10c590f9b2aee2108048",
+   "reply_sha256": "5af1d3a825c9b11c631bc94ac3320199fd42a497c45b1cd57dbf0c3b29d401e5"
+  }
+ ],
+ "case": {
+  "edits": {
+   "state": "NoSealedSuite"
+  },
+  "repo": "tox-dev/tox",
+  "shape": {
+   "agreed": "NotProposed",
+   "faults": [],
+   "proposed": [],
+   "state": "NothingProposed"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 9,
+     "usd": 0.0
+    }
+   },
+   "calls": 9,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Stated",
+     "name": "R1",
+     "text": "tox should mask URL userinfo in diagnostics and command display while passing the original URL to the installer."
+    },
+    {
+     "basis": "Answered",
+     "name": "Q1",
+     "text": "Mask format when the URL has a username and password. The people of the change settled it. In their words: \"Missing-requirement errors, provisioning warnings, and echoed commands now replace URL userinfo with asterisks.\""
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "Keep the original, unmasked requirement strings, because the file is machine input used to provision"
+     ],
+     "topic": "Contents of the `--no-provision REQ_JSON` file"
+    },
+    {
+     "choices": [
+      "Mask them the same way as requirement URLs"
+     ],
+     "topic": "Credentials in pip options such as `-i`, `--extra-index-url` and `-f` in displayed commands"
+    },
+    {
+     "choices": [
+      "Render it as `user:****@host` so the output does not reveal whether a password is set"
+     ],
+     "topic": "Empty password (`user:@host`)"
+    },
+    {
+     "choices": [
+      "Leave the URL unchanged; there is nothing to hide"
+     ],
+     "topic": "Empty userinfo (`https://@host`)"
+    },
+    {
+     "choices": [
+      "Leave the cache content and comparison as they are today, so masking causes no new spurious reinstall or recreate"
+     ],
+     "topic": "Install cache stored on disk"
+    },
+    {
+     "choices": [
+      "Always use exactly four asterisks, not one per character, so the secret's length is not revealed"
+     ],
+     "topic": "Length of the mask"
+    },
+    {
+     "choices": [
+      "Fall back to masking everything between `://` and the last `@` before the first `/`, rather than printing the URL unmasked"
+     ],
+     "topic": "Malformed or unparseable URLs"
+    },
+    {
+     "choices": [
+      "Replace the whole username with `****`, e.g. `https://****@host/...`, because a lone username is often a token"
+     ],
+     "topic": "Mask format when the URL has only a username (token-style userinfo)"
+    },
+    {
+     "choices": [
+      "Do not filter subprocess stdout/stderr; masking applies only to tox's own messages and command display"
+     ],
+     "topic": "Output produced by pip or the child process itself"
+    },
+    {
+     "choices": [
+      "Mask URL userinfo in these messages too"
+     ],
+     "topic": "Recreate and diagnostic messages listing dependencies (e.g. 'dependencies removed: ...')"
+    },
+    {
+     "choices": [
+      "Keep the `(installed-version)` suffix and requirement formatting the same, changing only the userinfo part"
+     ],
+     "topic": "Requirement version shown in the missing list"
+    },
+    {
+     "choices": [
+      "Keep scheme, host, port, path, query and `#` fragment (hashes, subdirectory, egg) exactly as written"
+     ],
+     "topic": "Rest of the URL in masked output"
+    },
+    {
+     "choices": [
+      "Mask URL userinfo in every displayed install or run command, for all environments, not just the provision environment"
+     ],
+     "topic": "Scope of command-line masking beyond provisioning"
+    },
+    {
+     "choices": [
+      "Mask userinfo in any `scheme://` URL, including VCS forms such as `git+https://user:pw@host/repo@rev`"
+     ],
+     "topic": "URL schemes covered"
+    },
+    {
+     "choices": [
+      "Also mask URLs inside a token, such as `name @ https://...`, `--index-url=https://...`, `-ihttps://...` and `-r https://...`"
+     ],
+     "topic": "URLs embedded inside a larger argument"
+    },
+    {
+     "choices": [
+      "Treat the last `@` in the authority as the end of the userinfo and mask everything before it"
+     ],
+     "topic": "Userinfo containing an unencoded `@`"
+    },
+    {
+     "choices": [
+      "Pass the original URL with credentials unchanged; mask only what is displayed"
+     ],
+     "topic": "Value passed to the installer and the provisioned tox"
+    },
+    {
+     "choices": [
+      "Mask the `--no-provision` error, the 'will run in automatically provisioned tox' warning, and the displayed provision and `install_deps` command lines, including their exit/log lines"
+     ],
+     "topic": "Where masking applies in provisioning"
+    },
+    {
+     "choices": [
+      "Leave it unchanged; this change covers only provisioning diagnostics and command display."
+     ],
+     "topic": "`tox config` display of `requires`"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [
+      {
+       "detail": "https://****@example.invalid/demo_pkg-1.0-py3-none-any.whl",
+       "kind": "AssertsAnUnsaidLiteral",
+       "subject": "tests/test_mask_url_userinfo.py::test_displayed_command_masks_userinfo_in_bare_url"
+      },
+      {
+       "detail": "https://****@example.invalid/demo_pkg-1.0-py3-none-any.whl",
+       "kind": "AssertsAnUnsaidLiteral",
+       "subject": "tests/test_mask_url_userinfo.py::test_displayed_command_masks_userinfo_in_requirement"
+      },
+      {
+       "detail": "https://****@example.invalid/demo_pkg-1.0-py3-none-any.whl",
+       "kind": "AssertsAnUnsaidLiteral",
+       "subject": "tests/test_mask_url_userinfo.py::test_no_provision_error_masks_whole_userinfo"
+      }
+     ],
+     "state": "RefusedAtTheSeal",
+     "told": ""
+    },
+    {
+     "attempt": "Rewrite",
+     "faults": [
+      {
+       "detail": "https://****@example.invalid/demo_pkg-1.0-py3-none-any.whl",
+       "kind": "AssertsAnUnsaidLiteral",
+       "subject": "tests/test_mask_url_userinfo.py::test_displayed_command_masks_userinfo_in_bare_url"
+      },
+      {
+       "detail": "https://****@example.invalid/demo_pkg-1.0-py3-none-any.whl",
+       "kind": "AssertsAnUnsaidLiteral",
+       "subject": "tests/test_mask_url_userinfo.py::test_displayed_command_masks_userinfo_in_requirement"
+      },
+      {
+       "detail": "https://****@example.invalid/demo_pkg-1.0-py3-none-any.whl",
+       "kind": "AssertsAnUnsaidLiteral",
+       "subject": "tests/test_mask_url_userinfo.py::test_no_provision_error_masks_whole_userinfo"
+      }
+     ],
+     "state": "RefusedAtTheSeal",
+     "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- literals: AssertsAnUnsaidLiteral on tests/test_mask_url_userinfo.py::test_displayed_command_masks_userinfo_in_bare_url: https://****@example.invalid/demo_pkg-1.0-py3-none-any.whl\n- literals: AssertsAnUnsaidLiteral on tests/test_mask_url_userinfo.py::test_displayed_command_masks_userinfo_in_requirement: https://****@example.invalid/demo_pkg-1.0-py3-none-any.whl\n- literals: AssertsAnUnsaidLiteral on tests/test_mask_url_userinfo.py::test_no_provision_error_masks_whole_userinfo: https://****@example.invalid/demo_pkg-1.0-py3-none-any.whl\nThe end of pytest's output for that set on the code as it is today:\n<the start, cut>\n_____________ test_displayed_command_masks_userinfo_in_requirement _____________\n\ntmp_path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_displayed_command_masks_u0')\n\n    def test_displayed_command_masks_userinfo_in_requirement(tmp_path: Path) -> None:\n        \"\"\"The redacted display of an install command shows a credentialed requirement URL with its userinfo as four asterisks.\n    \n        Checks the answer on: Q1\n        \"\"\"\n        request = _request(tmp_path, REQ)\n        shown = request.shell_cmd_redacted\n>       assert MASKED_URL in shown\nE       assert 'https://****@example.invalid/demo_pkg-1.0-py3-none-any.whl' in \"python -m pip install 'demo-pkg @ https://user:example-password@example.invalid/demo_pkg-1.0-py3-none-any.whl'\"\n\ntests/test_mask_url_userinfo.py:74: AssertionError\n______________ test_displayed_command_masks_userinfo_in_bare_url _______________\n\ntmp_path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_displayed_command_masks_u1')\n\n    def test_displayed_command_masks_userinfo_in_bare_url(tmp_path: Path) -> None:\n        \"\"\"The redacted display of an install command masks the userinfo of a bare credentialed URL argument.\n    \n        Checks the answer on: R1\n        \"\"\"\n        request = _request(tmp_path, URL)\n        shown = request.shell_cmd_redacted\n>       assert MASKED_URL in shown\nE       AssertionError: assert 'https://****@example.invalid/demo_pkg-1.0-py3-none-any.whl' in 'python -m pip install https://user:example-password@example.invalid/demo_pkg-1.0-py3-none-any.whl'\n\ntests/test_mask_url_userinfo.py:86: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_mask_url_userinfo.py::test_no_provision_error_masks_whole_userinfo\nFAILED tests/test_mask_url_userinfo.py::test_no_provision_error_hides_secret\nFAILED tests/test_mask_url_userinfo.py::test_displayed_command_masks_userinfo_in_requirement\nFAILED tests/test_mask_url_userinfo.py::test_displayed_command_masks_userinfo_in_bare_url\n4 failed, 3 passed in <seconds>s\n\n"
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "Refused",
+   "files": {
+    "tests/test_mask_url_userinfo.py": "from __future__ import annotations\n\nfrom pathlib import Path\n\nfrom tox.execute.request import ExecuteRequest, StdinSource\nfrom tox.pytest import ToxProjectCreator\n\nURL = \"https://user:example-password@example.invalid/demo_pkg-1.0-py3-none-any.whl\"\nMASKED_URL = \"https://****@example.invalid/demo_pkg-1.0-py3-none-any.whl\"\nREQ = f\"demo-pkg @ {URL}\"\nINI = f\"[tox]\\nrequires = {REQ}\\n\"\n\n\ndef make_request(cwd: Path, arg: str) -> ExecuteRequest:\n    return ExecuteRequest(\n        cmd=[\"python\", \"-m\", \"pip\", \"install\", arg],\n        cwd=cwd,\n        env={},\n        stdin=StdinSource.OFF,\n        run_id=\"install_deps\",\n    )\n\n\ndef test_no_provision_error_still_names_requirement(tox_project: ToxProjectCreator) -> None:\n    \"\"\"With provisioning disabled the missing-requirement error still names the requirement host and file.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    outcome = tox_project({\"tox.ini\": INI}).run(\"l\", \"--no-provision\")\n    outcome.assert_failed()\n    assert \"provisioning explicitly disabled\" in outcome.out\n    assert \"example.invalid/demo_pkg-1.0-py3-none-any.whl\" in outcome.out\n\n\ndef test_no_provision_error_hides_secret(tox_project: ToxProjectCreator) -> None:\n    \"\"\"The missing-requirement error with provisioning disabled does not show the URL password.\n\n    Checks the answer on: R1\n    \"\"\"\n    outcome = tox_project({\"tox.ini\": INI}).run(\"l\", \"--no-provision\")\n    outcome.assert_failed()\n    assert \"example.invalid/demo_pkg-1.0-py3-none-any.whl\" in outcome.out\n    assert \"example-password\" not in outcome.out\n\n\ndef test_no_provision_error_masks_whole_userinfo(tox_project: ToxProjectCreator) -> None:\n    \"\"\"The missing-requirement error replaces the whole userinfo with four asterisks, hiding the username too.\n\n    Checks the answer on: Q1\n    \"\"\"\n    outcome = tox_project({\"tox.ini\": INI}).run(\"l\", \"--no-provision\")\n    outcome.assert_failed()\n    assert f\"demo-pkg @ {MASKED_URL}\" in outcome.out\n    assert \"user:\" not in outcome.out\n    assert \"example-password\" not in outcome.out\n\n\ndef test_installer_gets_original_url(tmp_path: Path) -> None:\n    \"\"\"The command handed to the installer keeps the credentialed URL unchanged.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    request = make_request(tmp_path, REQ)\n    assert request.cmd[-1] == REQ\n\n\ndef test_displayed_command_hides_secret(tmp_path: Path) -> None:\n    \"\"\"The redacted display of an install command does not show the password of a credentialed URL.\n\n    Checks the answer on: R1\n    \"\"\"\n    request = make_request(tmp_path, URL)\n    shown = request.shell_cmd_redacted\n    assert \"example.invalid/demo_pkg-1.0-py3-none-any.whl\" in shown\n    assert \"example-password\" not in shown\n    assert request.cmd[-1] == URL\n\n\ndef test_displayed_command_masks_userinfo_in_requirement(tmp_path: Path) -> None:\n    \"\"\"The redacted display of an install command shows a credentialed requirement URL with its userinfo as four asterisks.\n\n    Checks the answer on: Q1\n    \"\"\"\n    request = make_request(tmp_path, REQ)\n    shown = request.shell_cmd_redacted\n    assert MASKED_URL in shown\n    assert \"user:\" not in shown\n    assert \"example-password\" not in shown\n\n\ndef test_displayed_command_masks_userinfo_in_bare_url(tmp_path: Path) -> None:\n    \"\"\"The redacted display of an install command masks the whole userinfo of a bare credentialed URL argument.\n\n    Checks the answer on: Q1\n    \"\"\"\n    request = make_request(tmp_path, URL)\n    shown = request.shell_cmd_redacted\n    assert MASKED_URL in shown\n    assert \"user:\" not in shown\n"
+   },
+   "files_left_out": [
+    {
+     "path": "src/tox/tox_env/api.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "src/tox/report.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "src/tox/config/sets.py",
+     "reason": "InPartForSize"
+    }
+   ],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [
+    {
+     "asked": "Settled",
+     "choice": "Replace the whole userinfo (username and password) with a fixed `****`, e.g. `https://****@example.invalid/demo_pkg-1.0-py3-none-any.whl`, so neither the username nor the secret length is shown",
+     "choices": [
+      "Keep the username and replace the password with a fixed `****`, e.g. `https://user:****@example.invalid/...`",
+      "Replace the whole userinfo (username and password) with a fixed `****`, e.g. `https://****@example.invalid/demo_pkg-1.0-py3-none-any.whl`, so neither the username nor the secret length is shown"
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "Q1",
+     "quote": "Missing-requirement errors, provisioning warnings, and echoed commands now replace URL userinfo with asterisks.",
+     "quote_from": [
+      "PullRequest"
+     ],
+     "said": "AChoice",
+     "topic": "Mask format when the URL has a username and password"
+    }
+   ],
+   "requirement_changes": [],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "tox should mask URL userinfo in diagnostics and command display while passing the original URL to the installer."
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "tox-dev__tox-4334",
+  "tests": [
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "With provisioning disabled the missing-requirement error still names the requirement host and file.",
+    "role": "Guard",
+    "test": "tests/test_mask_url_userinfo.py::test_no_provision_error_still_names_requirement"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "The missing-requirement error with provisioning disabled does not show the URL password.",
+    "role": "NewBehaviour",
+    "test": "tests/test_mask_url_userinfo.py::test_no_provision_error_hides_secret"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "The missing-requirement error replaces the whole userinfo with four asterisks, hiding the username too.",
+    "role": "NewBehaviour",
+    "test": "tests/test_mask_url_userinfo.py::test_no_provision_error_masks_whole_userinfo"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "The command handed to the installer keeps the credentialed URL unchanged.",
+    "role": "Guard",
+    "test": "tests/test_mask_url_userinfo.py::test_installer_gets_original_url"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "The redacted display of an install command does not show the password of a credentialed URL.",
+    "role": "NewBehaviour",
+    "test": "tests/test_mask_url_userinfo.py::test_displayed_command_hides_secret"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "The redacted display of an install command shows a credentialed requirement URL with its userinfo as four asterisks.",
+    "role": "NewBehaviour",
+    "test": "tests/test_mask_url_userinfo.py::test_displayed_command_masks_userinfo_in_requirement"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "The redacted display of an install command masks the whole userinfo of a bare credentialed URL argument.",
+    "role": "NewBehaviour",
+    "test": "tests/test_mask_url_userinfo.py::test_displayed_command_masks_userinfo_in_bare_url"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "gold",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "NoSealedSuite"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "893501555902e38f223e09c8e6211f50720943004a3faad588561c74806e6f9b",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 1,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "NoSealedSuite"
+     }
+    ],
+    "total": 1
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 1,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "NoSealedSuite"
+     }
+    ],
+    "total": 1
+   },
+   "by_ending": {
+    "Refused": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "NoSealedSuite": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 0,
+    "total": 0,
+    "unnoticed": 0
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 0,
+    "tests": 0
+   },
+   "spend": {
+    "calls": 9,
+    "usd": 0.0
+   }
+  }
+ }
+}

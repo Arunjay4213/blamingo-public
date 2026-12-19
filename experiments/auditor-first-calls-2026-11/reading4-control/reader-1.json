@@ -1,0 +1,103 @@
+{
+  "tickets": [
+    {
+      "task_id": "getsentry__sentry-python-6450",
+      "tests_judged": [
+        "test_baggage_from_incoming_header_value_with_equals_sign"
+      ],
+      "would_pass_on_a_wrong_change": [
+        {
+          "test": "test_baggage_from_incoming_header_value_with_equals_sign",
+          "which_change": "Only a change that special-cases the ticket's exact header or value 'v1.0==1'. It uses the ticket's own single example; but no plausible general wrong change (rsplit, taking parts[1] or parts[-1], catching the ValueError and skipping) passes it, so the test is sound for any non-hard-coded change."
+        }
+      ],
+      "tests_checking_something_unstated": [],
+      "asked_by_the_ticket_and_not_tested": []
+    },
+    {
+      "task_id": "tox-dev__tox-4321",
+      "tests_judged": [
+        "test_static_package_deps_use_pkg_env_package_root",
+        "test_editable_legacy_installs_pkg_env_package_root"
+      ],
+      "would_pass_on_a_wrong_change": [
+        {
+          "test": "test_editable_legacy_installs_pkg_env_package_root",
+          "which_change": "A change that only switches EditableLegacyPackage from tox_root to the .pkg env's package_root and leaves _load_deps_from_static reading the core package_root; the static dependencies would still come from the pyproject.toml next to tox.ini, which is the bug the ticket reports."
+        }
+      ],
+      "tests_checking_something_unstated": [
+        {
+          "test": "test_editable_legacy_installs_pkg_env_package_root",
+          "reason": "The ticket is only about static dependency lookup in _load_deps_from_static and never mentions editable-legacy installs, so a change that fixes exactly the reported dependency mismatch and leaves the editable-legacy path on tox_root fails this test."
+        }
+      ],
+      "asked_by_the_ticket_and_not_tested": []
+    },
+    {
+      "task_id": "tox-dev__tox-4333",
+      "tests_judged": [
+        "test_install_pkg_relative_default_is_anchored[environment]",
+        "test_install_pkg_relative_default_is_anchored[user-config]",
+        "test_install_pkg_env_var_file_uri"
+      ],
+      "would_pass_on_a_wrong_change": [
+        {
+          "test": "test_install_pkg_relative_default_is_anchored[environment]",
+          "which_change": "A change that anchors a relative TOX_INSTALL_PKG to tox_root instead of the invocation directory. The test's tmp_path holds no tox.ini, so tox_root equals the invocation directory (tmp_path/tests) and the test cannot tell the two apart; in the ticket's reproduction, where tox.ini sits one level above the invocation directory, that change would resolve ../dist to the planted wheel, unlike --installpkg."
+        },
+        {
+          "test": "test_install_pkg_relative_default_is_anchored[user-config]",
+          "which_change": "The same change that anchors to tox_root instead of the invocation directory, for the same reason."
+        },
+        {
+          "test": "test_install_pkg_env_var_file_uri",
+          "which_change": "Any change that only turns a file:// URI in TOX_INSTALL_PKG into a path and leaves a relative path unanchored; the test uses an absolute URI and checks nothing about relative paths."
+        }
+      ],
+      "tests_checking_something_unstated": [
+        {
+          "test": "test_install_pkg_relative_default_is_anchored[user-config]",
+          "reason": "The ticket names only the TOX_INSTALL_PKG environment variable; a change that anchors the environment variable and not an install_pkg value from the user configuration file does what the ticket asks and fails this case."
+        },
+        {
+          "test": "test_install_pkg_env_var_file_uri",
+          "reason": "The ticket never mentions file:// URIs; a change that anchors relative paths with a plain cwd join (for example Path.cwd() / value when not absolute) does what the ticket asks but turns 'file:/...' into a path under the cwd and fails this test."
+        },
+        {
+          "test": "test_install_pkg_relative_default_is_anchored[environment]",
+          "reason": "It requires the parsed option value itself to be anchored at parse time; a change that keeps the option relative but makes inspection and installation both resolve it against the invocation directory captured at startup meets the ticket's stated expectation and fails this test."
+        }
+      ],
+      "asked_by_the_ticket_and_not_tested": [
+        "That the file tox inspects and hashes is the same file it installs (the ticket's stated expectation, checked in its reproduction through the journal sha256 and what the test command imports); the tests only check the parsed option value and never run the install step."
+      ]
+    },
+    {
+      "task_id": "tox-dev__tox-4436",
+      "tests_judged": [
+        "_REQ_FILE_TEST_CASES[use-feature name validated by pip] (test_file.py)",
+        "test_deps_use_feature_name_left_to_pip[inprocess-build-deps]",
+        "test_deps_use_feature_name_left_to_pip[truststore]"
+      ],
+      "would_pass_on_a_wrong_change": [
+        {
+          "test": "_REQ_FILE_TEST_CASES[use-feature name validated by pip] (test_file.py)",
+          "which_change": "A change that keeps the choices list and only adds the names the ticket lists (inprocess-build-deps, truststore, and the rest of pip 26.3's list) while keeping 2020-resolver; tox would still validate the names itself and reject any feature a newer or other pip version accepts, which the ticket's Cause section says tox should not do."
+        },
+        {
+          "test": "test_deps_use_feature_name_left_to_pip[inprocess-build-deps]",
+          "which_change": "The same change that extends the hard-coded choices list instead of removing it."
+        },
+        {
+          "test": "test_deps_use_feature_name_left_to_pip[truststore]",
+          "which_change": "The same change that extends the hard-coded choices list instead of removing it."
+        }
+      ],
+      "tests_checking_something_unstated": [],
+      "asked_by_the_ticket_and_not_tested": [
+        "That tox stops checking feature names at all and leaves that to pip: no test uses a name outside the ticket's list (for example a made-up or future feature name) to show tox passes it through to pip without its own check."
+      ]
+    }
+  ]
+}

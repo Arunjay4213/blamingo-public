@@ -1,0 +1,18 @@
+..FF                                                                     [100%]
+=================================== FAILURES ===================================
+_____ test_check_dtype_spec_no_object_codec_v2_accepts_big_endian_u1_spec ______
+tests/test_open_big_endian_u1.py:60: in test_check_dtype_spec_no_object_codec_v2_accepts_big_endian_u1_spec
+    from zarr.core.dtype.common import check_dtype_spec_no_object_codec_v2
+E   ImportError: cannot import name 'check_dtype_spec_no_object_codec_v2' from 'zarr.core.dtype.common' (/work/src/zarr/core/dtype/common.py)
+___ test_check_dtype_spec_no_object_codec_v2_rejects_spec_with_object_codec ____
+tests/test_open_big_endian_u1.py:70: in test_check_dtype_spec_no_object_codec_v2_rejects_spec_with_object_codec
+    from zarr.core.dtype.common import check_dtype_spec_no_object_codec_v2
+E   ImportError: cannot import name 'check_dtype_spec_no_object_codec_v2' from 'zarr.core.dtype.common' (/work/src/zarr/core/dtype/common.py)
+============================= slowest 10 durations =============================
+0.02s call     tests/test_open_big_endian_u1.py::test_v2_array_with_big_endian_u1_dtype_opens_and_reads_values
+
+(9 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED tests/test_open_big_endian_u1.py::test_check_dtype_spec_no_object_codec_v2_accepts_big_endian_u1_spec
+FAILED tests/test_open_big_endian_u1.py::test_check_dtype_spec_no_object_codec_v2_rejects_spec_with_object_codec
+2 failed, 2 passed in 0.08s

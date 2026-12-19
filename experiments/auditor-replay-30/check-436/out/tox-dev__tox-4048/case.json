@@ -1,0 +1,384 @@
+{
+  "task_id": "tox-dev__tox-4048",
+  "repo": "tox-dev/tox",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "RequirementChanges",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "I would expect it to pass the values as separate arguments",
+        "kind": "Requirement",
+        "case_named": "ACase",
+        "case": "tox -- tests src"
+      },
+      {
+        "sentence": "`testenv: commands[0]> pytest -- 'tests' 'src'`",
+        "kind": "Requirement",
+        "case_named": "ACase",
+        "case": "tox -- tests src"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Standalone \"{posargs}\" string as a whole list element",
+        "choices": [
+          "When a command list element is exactly the string \"{posargs}\" or \"[]\", spread the CLI args into separate arguments, the same as the dict form with extend.",
+          "Unchanged: it is substituted inside that one string, so multiple posargs end up in a single shell-quoted argument; users who want separate args use the dict form with extend."
+        ],
+        "asked": "Settled",
+        "said": "AChoice",
+        "choice": "When a command list element is exactly the string \"{posargs}\" or \"[]\", spread the CLI args into separate arguments, the same as the dict form with extend.",
+        "quote": "The rule is that a list entry consisting of nothing but a posargs reference expands to one entry per argument.",
+        "quote_from": [
+          "PullRequestComment"
+        ],
+        "name": "Q1"
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Default given as a plain string instead of a list",
+        "choices": [
+          "Used as a single argument, not split character by character or on whitespace."
+        ]
+      },
+      {
+        "topic": "Default value in string form ({posargs:tests src})",
+        "choices": [
+          "When no posargs are given, split the default text shell-style (shlex) into separate arguments."
+        ]
+      },
+      {
+        "topic": "Displayed command line",
+        "choices": [
+          "The log line shows each argument separately quoted where needed, for example `pylint -- tests src`, not `'tests src'`."
+        ]
+      },
+      {
+        "topic": "Explicit empty posargs (`tox --` with nothing after)",
+        "choices": [
+          "Contribute no arguments and do not fall back to the default, matching the existing ini behaviour."
+        ]
+      },
+      {
+        "topic": "Multiple CLI posargs with extend = true",
+        "choices": [
+          "Each CLI argument after -- becomes its own command argument, in order. `tox -- tests src` runs `pylint -- tests src`."
+        ]
+      },
+      {
+        "topic": "No posargs and empty or no default",
+        "choices": [
+          "The placeholder contributes no arguments. No empty-string argument is passed to the command."
+        ]
+      },
+      {
+        "topic": "No posargs given",
+        "choices": [
+          "The default list is used, and each default entry becomes its own argument."
+        ]
+      },
+      {
+        "topic": "Scope beyond commands",
+        "choices": [
+          "Apply whole-element spreading only to command argument lists. Other string settings keep the joined-string posargs behaviour."
+        ]
+      },
+      {
+        "topic": "Single posarg containing whitespace",
+        "choices": [
+          "An argument the shell already passed as one token (for example `tox -- \"tests src\"`) stays one argument. tox never re-splits a token on spaces."
+        ]
+      },
+      {
+        "topic": "args_are_paths rewriting",
+        "choices": [
+          "Apply the relative-path rewrite to each posarg separately, then spread the rewritten args."
+        ]
+      },
+      {
+        "topic": "posargs dict without extend = true",
+        "choices": [
+          "Keep the current behaviour and do not spread silently. The result stays a nested value, and loading fails with the existing type error naming the env and key."
+        ]
+      },
+      {
+        "topic": "posargs with marker",
+        "choices": [
+          "Spread the args the same way when the dict carries a marker. The marker still applies to the whole group of spread arguments."
+        ]
+      },
+      {
+        "topic": "{posargs} embedded inside a larger string",
+        "choices": [
+          "Keep substituting the shell-quoted, space-joined text into that one argument, because it cannot be split safely."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "I would expect it to pass the values as separate arguments"
+      },
+      {
+        "name": "R2",
+        "basis": "Stated",
+        "text": "`testenv: commands[0]> pytest -- 'tests' 'src'`"
+      },
+      {
+        "name": "Q1",
+        "basis": "Answered",
+        "text": "Standalone [a wording withheld] string as a whole list element The people of the change settled it. In their words: \"The rule is that a list entry consisting of nothing but a posargs reference expands to one entry per argument.\""
+      }
+    ],
+    "requirement_changes": [
+      {
+        "sentence": "I would expect it to pass the values as separate arguments",
+        "fate": "Unchanged",
+        "quote": "",
+        "quote_from": []
+      },
+      {
+        "sentence": "`testenv: commands[0]> pytest -- 'tests' 'src'`",
+        "fate": "Unchanged",
+        "quote": "",
+        "quote_from": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/config/loader/test_toml_posargs_cli_split.py": "from __future__ import annotations\n\nfrom typing import TYPE_CHECKING\n\nfrom tox.execute.request import shell_cmd\n\nif TYPE_CHECKING:\n    from tox.pytest import ToxProjectCreator\n\n\ndef _commands_args(tox_project: ToxProjectCreator, toml: str, *pos_args: str) -> tuple[list[list[str]], str]:\n    project = tox_project({\"tox.toml\": toml})\n    outcome = project.run(\"c\", \"-e\", \"py\", \"-k\", \"commands\", \"--\", *pos_args)\n    outcome.assert_success()\n    commands = outcome.env_conf(\"py\")[\"commands\"]\n    return [list(cmd.args) for cmd in commands], outcome.out\n\n\n_STR_POSARGS = '[env_run_base]\\ncommands = [[\"pytest\", \"--\", \"{posargs}\"]]\\n'\n_DICT_POSARGS = (\n    '[env_run_base]\\ncommands = [[\"pytest\", \"--\", { replace = \"posargs\", default = [\"tests\"], extend = true }]]\\n'\n)\n\n\ndef test_cli_posargs_in_toml_command_become_separate_arguments(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Positional arguments given on the command line reach a toml command as separate arguments.\n\n    Checks the answer on: R1\n    \"\"\"\n    commands, _ = _commands_args(tox_project, _STR_POSARGS, \"tests\", \"src\")\n    assert commands == [[\"pytest\", \"--\", \"tests\", \"src\"]]\n\n\ndef test_extend_posargs_dict_passes_cli_values_as_separate_arguments(tox_project: ToxProjectCreator) -> None:\n    \"\"\"The posargs replace table with extend passes the command line values as separate arguments.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    commands, _ = _commands_args(tox_project, _DICT_POSARGS, \"tests\", \"src\")\n    assert commands == [[\"pytest\", \"--\", \"tests\", \"src\"]]\n\n\ndef test_shown_command_lists_each_posarg_on_its_own(tox_project: ToxProjectCreator) -> None:\n    \"\"\"The command shown for the environment is pytest -- tests src with tests and src as two arguments.\n\n    Checks the answer on: R2\n    \"\"\"\n    project = tox_project({\"tox.toml\": _STR_POSARGS})\n    outcome = project.run(\"c\", \"-e\", \"py\", \"-k\", \"commands\", \"--\", \"tests\", \"src\")\n    outcome.assert_success()\n    commands = outcome.env_conf(\"py\")[\"commands\"]\n    assert len(commands) == 1\n    assert commands[0].shell == shell_cmd([\"pytest\", \"--\", \"tests\", \"src\"])\n    assert \"'tests src'\" not in outcome.out\n\n\ndef test_shown_command_for_extend_dict_lists_each_posarg(tox_project: ToxProjectCreator) -> None:\n    \"\"\"The command shown for the extend posargs table is pytest -- tests src with two separate arguments.\n\n    Checks the answer on: R2\n    Guards existing behaviour.\n    \"\"\"\n    project = tox_project({\"tox.toml\": _DICT_POSARGS})\n    outcome = project.run(\"c\", \"-e\", \"py\", \"-k\", \"commands\", \"--\", \"tests\", \"src\")\n    outcome.assert_success()\n    commands = outcome.env_conf(\"py\")[\"commands\"]\n    assert commands[0].shell == shell_cmd([\"pytest\", \"--\", \"tests\", \"src\"])\n\n\ndef test_standalone_posargs_entry_expands_to_one_entry_per_argument(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A list entry that is only a posargs reference expands to one entry for each command line argument.\n\n    Checks the answer on: Q1\n    \"\"\"\n    toml = '[env_run_base]\\ncommands = [[\"python\", \"-m\", \"pytest\", \"{posargs}\", \"-v\"]]\\n'\n    commands, _ = _commands_args(tox_project, toml, \"a\", \"b\", \"c\")\n    assert commands == [[\"python\", \"-m\", \"pytest\", \"a\", \"b\", \"c\", \"-v\"]]\n\n\ndef test_standalone_posargs_entry_with_single_argument_stays_one_entry(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A list entry that is only a posargs reference becomes one entry when one argument is given.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    commands, _ = _commands_args(tox_project, _STR_POSARGS, \"tests\")\n    assert commands == [[\"pytest\", \"--\", \"tests\"]]\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/config/loader/test_toml_posargs_cli_split.py::test_cli_posargs_in_toml_command_become_separate_arguments",
+      "behaviour": "Positional arguments given on the command line reach a toml command as separate arguments.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "Failed"
+      }
+    },
+    {
+      "test": "tests/config/loader/test_toml_posargs_cli_split.py::test_extend_posargs_dict_passes_cli_values_as_separate_arguments",
+      "behaviour": "The posargs replace table with extend passes the command line values as separate arguments.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/loader/test_toml_posargs_cli_split.py::test_shown_command_lists_each_posarg_on_its_own",
+      "behaviour": "The command shown for the environment is pytest -- tests src with tests and src as two arguments.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "Failed"
+      }
+    },
+    {
+      "test": "tests/config/loader/test_toml_posargs_cli_split.py::test_shown_command_for_extend_dict_lists_each_posarg",
+      "behaviour": "The command shown for the extend posargs table is pytest -- tests src with two separate arguments.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/loader/test_toml_posargs_cli_split.py::test_standalone_posargs_entry_expands_to_one_entry_per_argument",
+      "behaviour": "A list entry that is only a posargs reference expands to one entry for each command line argument.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "Failed"
+      }
+    },
+    {
+      "test": "tests/config/loader/test_toml_posargs_cli_split.py::test_standalone_posargs_entry_with_single_argument_stays_one_entry",
+      "behaviour": "A list entry that is only a posargs reference becomes one entry when one argument is given.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "Has"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Failed",
+      "engine_grade": "Passed",
+      "shape": "Lacks",
+      "shape_missing": [
+        {
+          "name": "tox.config.loader.api.Loader.substitute",
+          "difference": "Missing",
+          "detail": "tox.config.loader.api.Loader.substitute is not in the change's code: the module tox.config.loader.api has no Loader.substitute."
+        },
+        {
+          "name": "tox.config.loader.ini.IniLoader.substitute",
+          "difference": "Missing",
+          "detail": "tox.config.loader.ini.IniLoader.substitute is not in the change's code: the module tox.config.loader.ini has no IniLoader.substitute."
+        },
+        {
+          "name": "tox.config.loader.toml.TomlLoader.substitute",
+          "difference": "Missing",
+          "detail": "tox.config.loader.toml.TomlLoader.substitute is not in the change's code: the module tox.config.loader.toml has no TomlLoader.substitute."
+        }
+      ],
+      "shape_failures": "FailedElsewhere"
+    }
+  ],
+  "edits": {
+    "state": "NotRunVerdictNotPassed",
+    "noticed": 0,
+    "unnoticed": 0,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [],
+    "left_out": [],
+    "not_edited": []
+  },
+  "spend": {
+    "calls": 11,
+    "usd": 0.7912440000000001,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 11,
+        "usd": 0.7912440000000001
+      }
+    }
+  },
+  "shape": {
+    "proposed": [
+      {
+        "name": "tox.config.loader.api.Loader.substitute",
+        "kind": "method",
+        "signature": "(self, value: str, conf: Config, args: ConfigLoadArgs) -> str",
+        "change": "New"
+      },
+      {
+        "name": "tox.config.loader.ini.IniLoader.substitute",
+        "kind": "method",
+        "signature": "(self, value: str, conf: Config, args: ConfigLoadArgs) -> str",
+        "change": "New"
+      },
+      {
+        "name": "tox.config.loader.toml.TomlLoader.substitute",
+        "kind": "method",
+        "signature": "(self, value: str, conf: Config, args: ConfigLoadArgs) -> str",
+        "change": "New"
+      }
+    ],
+    "state": "Offered",
+    "faults": [],
+    "agreed": "Agreed"
+  }
+}

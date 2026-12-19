@@ -1,0 +1,137 @@
+# One of the five repos of issue #226, step 2 (experiments/sentry-python-blind-2026-11/README.md). Every key is required;
+# see engine/README.md, section Contracts. Mine window: 2026-06-01 to 2026-11-18. Measured on a Linux VM on 2026-11-19.
+# CI's Lint Sources job and `.python-version` use Python 3.14.
+base_image = "python:3.14-slim@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f"
+system_packages = []
+dependency_files = ["pyproject.toml", "uv.lock"]
+# Two environments, as CI has them: the tests' here, and CI's Lint Sources job's in `lint_install_command` below.
+# /opt/venv is tox's `common` env for Python 3.14, the one CI job that runs the whole `tests` folder in one environment:
+# the `test` group and the `common:` deps of tox.ini's [testenv] as they are from 2026-06-30 (#6693) to the window's
+# end, resolved as of the base commit's own date (`{base_date}`, decision 186), as this list has no lock file. tox.ini
+# is not read, because toxgen rewrites it every week and every rewrite would be an image of its own. sentry_sdk is
+# imported from the checkout; urllib3 and certifi are its own dependencies. tox installs the SDK (`-e .`), and
+# tests/integrations/modules/test_modules.py::test_basic asserts that a distribution `sentry-sdk` is installed (it
+# failed without one at task 8324's base), so the install writes the metadata of a distribution `sentry-sdk` 2.99.0, a
+# stand-in version, and no code.
+install_command = [
+    "sh", "-c",
+    "uv pip install --quiet --python {python} --exclude-newer {base_date} 'pytest>=6.0.0,<9.2.0' pytest-cov pytest-forked pytest-localserver pytest-timeout pytest-asyncio jsonschema executing pysocks socksio 'httpcore[asyncio,http2]' brotli werkzeug coverage==7.11.0 'urllib3>=1.26.11' certifi && d=$({python} -c 'import sysconfig; print(sysconfig.get_paths()[\"purelib\"])')/sentry_sdk-2.99.0.dist-info && mkdir -p $d && printf 'Metadata-Version: 2.1\\nName: sentry-sdk\\nVersion: 2.99.0\\n' > $d/METADATA && printf 'uv\\n' > $d/INSTALLER",
+]
+install_env = {}
+# tox's command: `python -m pytest -W error::pytest.PytestUnraisableExceptionWarning`, with pyproject.toml's addopts.
+test_command = ["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "-W", "error::pytest.PytestUnraisableExceptionWarning", "{test_files}"]
+# The whole suite, as tox's common env runs it, at 2 CPUs (`suite`, 10 seeded bases, in a machine slot at a 1-minute
+# load of 4 to 8, 2026-11-19): 357 to 467 s, 0 failed at every base; in task 8215's image 411 s, a peak of 0.33 GiB and
+# 1,032 processes and threads. From the slowest: 1.5 x 467 s rounded up to a minute, and 900 s plus three runs.
+test_timeout_seconds = 720
+attempt_timeout_seconds = 2340
+validate_timeout_seconds = 300
+# PYTEST_ADDOPTS is tox's `common` setting, and a --deselect of the tests that need a default release: the SDK takes it
+# from `git rev-parse HEAD`, and no checkout or workspace of the engine is a git repository in its container (CI's is).
+# At task 8324's base these 8 were the only failures of the whole suite but the modules test above; pytest matches a
+# --deselect as a prefix, so it also leaves out test_utils.py::test_default_release_empty_string. A hidden test that
+# needs a default release in another test fails GOLD, and its task is not Validated.
+env = { PYTHONPATH = "{checkout}", PYTEST_ADDOPTS = "--ignore=tests/test_shadowed_module.py --deselect tests/test_utils.py::test_default_release --deselect tests/integrations/logging/test_logging.py::test_logger_with_all_attributes --deselect tests/integrations/wsgi/test_wsgi.py::test_session_mode_defaults_to_request_mode_in_wsgi_handler --deselect tests/integrations/wsgi/test_wsgi.py::test_auto_session_tracking_with_aggregates --deselect tests/tracing/test_decorator.py::test_span_templates_ai_dicts[True] --deselect tests/tracing/test_decorator.py::test_span_templates_ai_objects[True]" }
+# The whole suite peaks at 0.34 GiB and 1,041 processes and threads (threads its tests leave running count), which
+# made `os.fork` fail at the limit of 512; mypy sentry_sdk peaks at 1.6 GiB.
+container_memory = "4g"
+container_tmp = "1g"
+container_cpus = 2
+container_pids = 2048
+test_globs = ["tests/*"]
+runnable_test_globs = ["tests/test_*.py", "tests/*/test_*.py"]
+source_globs = ["sentry_sdk/*"]
+test_support_globs = []
+testing_folders = []
+prompt_source = "pr_and_issue"
+public_json_sources = []
+# Tests that do not run in tox's common env: CI runs each in a tox env of its own, with its library, and some with a
+# service container. In the whole suite at task 8324's base each of these integration folders was skipped whole (its
+# library is not installed, and gcp's runs only on GCP), as were tests/test_gevent.py and
+# tests/test_ai_integration_deactivation.py; tests/test_shadowed_module.py is left out of common by tox. The folders are
+# those at the newest base and those any Candidate's hidden tests were in. The integration folders that run in common:
+# argv, asyncio, cloud_resource_context, excepthook, logging, modules, rust_tracing, serverless, socket, stdlib,
+# sys_exit, threading, unraisablehook, wsgi.
+unsupported_globs = [
+    "tests/test_gevent.py", "tests/test_ai_integration_deactivation.py", "tests/test_shadowed_module.py",
+    "tests/integrations/aiohttp/*", "tests/integrations/aiomysql/*", "tests/integrations/anthropic/*",
+    "tests/integrations/ariadne/*", "tests/integrations/arq/*", "tests/integrations/asgi/*", "tests/integrations/asyncpg/*",
+    "tests/integrations/aws_lambda/*", "tests/integrations/beam/*", "tests/integrations/boto3/*",
+    "tests/integrations/bottle/*", "tests/integrations/celery/*", "tests/integrations/chalice/*",
+    "tests/integrations/clickhouse_driver/*", "tests/integrations/cohere/*", "tests/integrations/django/*",
+    "tests/integrations/dramatiq/*", "tests/integrations/falcon/*", "tests/integrations/fastapi/*",
+    "tests/integrations/fastmcp/*", "tests/integrations/flask/*", "tests/integrations/gcp/*",
+    "tests/integrations/google_genai/*", "tests/integrations/gql/*", "tests/integrations/graphene/*",
+    "tests/integrations/grpc/*", "tests/integrations/httpx/*", "tests/integrations/httpx2/*", "tests/integrations/huey/*",
+    "tests/integrations/huggingface_hub/*", "tests/integrations/langchain/*", "tests/integrations/langgraph/*",
+    "tests/integrations/launchdarkly/*", "tests/integrations/litellm/*", "tests/integrations/litestar/*",
+    "tests/integrations/loguru/*", "tests/integrations/mcp/*", "tests/integrations/mistral/*",
+    "tests/integrations/openai/*", "tests/integrations/openai_agents/*", "tests/integrations/openfeature/*",
+    "tests/integrations/opentelemetry/*", "tests/integrations/otlp/*", "tests/integrations/pure_eval/*",
+    "tests/integrations/pydantic_ai/*", "tests/integrations/pymongo/*", "tests/integrations/pyramid/*",
+    "tests/integrations/pyreqwest/*", "tests/integrations/quart/*", "tests/integrations/ray/*",
+    "tests/integrations/redis/*", "tests/integrations/redis_py_cluster_legacy/*", "tests/integrations/requests/*",
+    "tests/integrations/rq/*", "tests/integrations/sanic/*", "tests/integrations/spark/*",
+    "tests/integrations/sqlalchemy/*", "tests/integrations/starlette/*", "tests/integrations/starlite/*",
+    "tests/integrations/statsig/*", "tests/integrations/strawberry/*", "tests/integrations/tornado/*",
+    "tests/integrations/trytond/*", "tests/integrations/typer/*", "tests/integrations/typesafe/*",
+    "tests/integrations/unleash/*",
+]
+# The image is built from the base's uv.lock and a fixed list, so a change to either gets its own image.
+reject_dependency_changes = false
+checkout_files = {}
+# 6445's base (2026-05-29) is from before the repo moved to uv: it has no uv.lock, its CI linted with an unpinned
+# requirements-linting.txt, so no CI lint image can be built there, the gate cannot run, and an agent has no image.
+exclude = [{ pr = 6445, reason = "the base has no uv.lock, so its CI lint environment cannot be built (experiments/sentry-python-blind-2026-11/README.md)" }]
+base_branches = ["master"]
+skipped_tests_allowed = true
+# Release notes are written from pull request titles at release time (craft); no file per pull request.
+release_note_folder = ""
+# CI's Lint Sources job: `uv sync` of the base's uv.lock with the dev and typing groups, into /opt/lint, so ruff, mypy
+# and its stubs (and typos at the bases that have it) are the versions the base pins. The CI lint image hands every name
+# of ruff and mypy to it (`ruff`, `python -m ruff`, `uv run ruff`, `mypy`, `python -m mypy`, `uv run --group typing mypy`),
+# and the gate's checks and the agent's shell run in that image.
+lint_install_command = ["uv", "sync", "--quiet", "--frozen", "--no-install-project", "--python", "/usr/local/bin/python3", "--group", "dev", "--group", "typing"]
+bare_system_packages = []
+offline_files = []
+offline_source_command = []
+
+# Merge gate (engine/README.md, section Merge gate; experiments/sentry-python-blind-2026-11/README.md): the steps of CI's
+# job Lint Sources that a diff is graded on, each over the whole tree as CI runs it, with the tools of the base's uv.lock
+# in /opt/lint. The repo's .pre-commit-config.yaml has only local hooks (`uv run ruff ...`), which the engine's hook checks
+# do not read, so they are command checks. Not checks: `Typos`, a step only from 2026-11-16 (1 of 50 Candidate bases);
+# the jobs Build Package and Build SDK API Doc (a package build and a Sphinx build); Validate PR, which reads the pull
+# request's text and issue; the Changelog Preview, which craft writes from pull request titles; the test matrix.
+[[gate]]
+name = "ruff-check"
+source = ".github/workflows/ci.yml, job Lint Sources (`lint`), step `Ruff check`: `uv run ruff check tests sentry_sdk`"
+command = ["/opt/lint/bin/ruff", "check", "tests", "sentry_sdk"]
+config_paths = ["pyproject.toml"]
+base_must_pass = true
+rule_file = "CONTRIBUTING.md"
+rule_section = "Linting / Formatting"
+
+[[gate]]
+name = "ruff-format"
+source = ".github/workflows/ci.yml, job Lint Sources (`lint`), step `Ruff format`: `uv run ruff format --check tests sentry_sdk`"
+command = ["/opt/lint/bin/ruff", "format", "--check", "tests", "sentry_sdk"]
+config_paths = ["pyproject.toml"]
+base_must_pass = true
+rule_file = "CONTRIBUTING.md"
+rule_section = "Linting / Formatting"
+
+[[gate]]
+name = "raise-from-none"
+source = ".github/workflows/ci.yml, job Lint Sources (`lint`), step `Find raise from None`: `uv run python scripts/find_raise_from_none.py`"
+command = ["{python}", "scripts/find_raise_from_none.py"]
+config_paths = ["scripts/find_raise_from_none.py"]
+base_must_pass = true
+
+[[gate]]
+name = "mypy"
+source = ".github/workflows/ci.yml, job Lint Sources (`lint`), step `Mypy`: `uv run --group typing mypy sentry_sdk`"
+command = ["/opt/lint/bin/mypy", "sentry_sdk"]
+config_paths = ["pyproject.toml"]
+base_must_pass = true
+rule_file = "CONTRIBUTING.md"
+rule_section = "Typing"

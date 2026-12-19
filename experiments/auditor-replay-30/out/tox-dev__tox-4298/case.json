@@ -1,0 +1,353 @@
+{
+  "task_id": "tox-dev__tox-4298",
+  "repo": "tox-dev/tox",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "Expected: An invalid set_env line must produce an error without printing its content.",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Multi-line quoted value hint",
+        "choices": [
+          "Do not add a hint that quoted multi-line values are unsupported; the message just states the expected KEY=VALUE form.",
+          "Still reject them; parsing quoted multi-line dotenv values is out of scope. Add a short hint that each value must be on a single line."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Content of the malformed-line error",
+        "choices": [
+          "Never print any part of the rejected line: no prefix, no partial text, no masked asterisks of matching length, and no length hint."
+        ]
+      },
+      {
+        "topic": "Failure severity and exit code",
+        "choices": [
+          "Unchanged: the environment still fails with the 'failed with …' prefix and exit code 1."
+        ]
+      },
+      {
+        "topic": "First error only",
+        "choices": [
+          "Stop at the first malformed line, as today, rather than listing every bad line number."
+        ]
+      },
+      {
+        "topic": "How the bad line is located for the user",
+        "choices": [
+          "Name the environment file by its resolved path and give the line number, e.g. \"<path>:3: invalid line in set_env file (expected KEY=VALUE)\"."
+        ]
+      },
+      {
+        "topic": "How the file is identified in the error",
+        "choices": [
+          "Use the resolved file path, made absolute against tox_root, in the same form as the existing \"does not exist for set_env\" error."
+        ]
+      },
+      {
+        "topic": "Inline set_env lines in tox config",
+        "choices": [
+          "Out of scope: invalid lines written directly in tox.ini/toml set_env keep their current message, which includes the line."
+        ]
+      },
+      {
+        "topic": "Line numbering",
+        "choices": [
+          "Line numbers are 1-based and count physical lines in the file, including blank and comment lines, so they match what an editor shows."
+        ]
+      },
+      {
+        "topic": "Lines accepted as valid",
+        "choices": [
+          "No change: any line containing '=' is still accepted, including one with an empty key or a stray leading quote."
+        ]
+      },
+      {
+        "topic": "NUL-byte lines",
+        "choices": [
+          "Lines containing a NUL byte get the same message format, with file path and line number, still without the content."
+        ]
+      },
+      {
+        "topic": "Verbose or debug output",
+        "choices": [
+          "Do not reveal the line content at any verbosity level or in the .tox log files either."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "Expected: An invalid set_env line must produce an error without printing its content."
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/config/test_set_env_file_invalid_line_redacted.py": "from __future__ import annotations\n\nfrom typing import TYPE_CHECKING\n\nimport pytest\n\nfrom tox.config.set_env import SetEnv\nfrom tox.tox_env.errors import Fail\n\nif TYPE_CHECKING:\n    from pathlib import Path\n\nSECRET = \"MC4CAQAwBQYDK2VwBCIEIIADr5ZLaCSDAmo69B49bEMs6v5eSe4MFQR9Z+VV7bYO\"\n\n\ndef _set_env_for(tmp_path: Path, content: str) -> SetEnv:\n    (tmp_path / \".env\").write_text(content, encoding=\"utf-8\")\n    return SetEnv(\"file|.env\", \"testenv:py\", \"py\", tmp_path)\n\n\ndef test_well_formed_env_file_value_is_loaded(tmp_path: Path) -> None:\n    \"\"\"A well formed set_env file line is read and its value is available.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    set_env = _set_env_for(tmp_path, f\"RELEASE_CHANNEL=stable\\nSIGNING_PRIVATE_KEY={SECRET}\\n\")\n    assert \"SIGNING_PRIVATE_KEY\" in set_env\n    assert set_env.load(\"SIGNING_PRIVATE_KEY\") == SECRET\n    assert set_env.load(\"RELEASE_CHANNEL\") == \"stable\"\n\n\ndef test_invalid_env_file_line_still_fails(tmp_path: Path) -> None:\n    \"\"\"A set_env file line without an equals sign makes loading fail with an error.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    set_env = _set_env_for(tmp_path, f\"RELEASE_CHANNEL=stable\\n{SECRET}\\n\")\n    with pytest.raises(Fail):\n        list(set_env)\n\n\ndef test_invalid_pem_block_line_is_not_in_error(tmp_path: Path) -> None:\n    \"\"\"A quoted multi-line value in a set_env file fails without the rejected line appearing in the error.\n\n    Checks the answer on: R1\n    \"\"\"\n    content = (\n        \"# the same key as a quoted PEM block\\n\"\n        \"RELEASE_CHANNEL=stable\\n\"\n        'SIGNING_PRIVATE_KEY=\"-----BEGIN PRIVATE KEY-----\\n'\n        f\"{SECRET}\\n\"\n        '-----END PRIVATE KEY-----\"\\n'\n    )\n    set_env = _set_env_for(tmp_path, content)\n    with pytest.raises(Fail) as exc_info:\n        list(set_env)\n    message = str(exc_info.value)\n    assert SECRET not in message\n    assert SECRET[:16] not in message\n    assert SECRET[-16:] not in message\n    assert \"set_env\" in message\n    for arg in exc_info.value.args:\n        assert SECRET not in str(arg)\n\n\n@pytest.mark.parametrize(\n    \"bad_line\",\n    [\n        pytest.param(SECRET, id=\"bare-value\"),\n        pytest.param(f\"export {SECRET}\", id=\"export-without-equals\"),\n        pytest.param(f\"API_TOKEN {SECRET}\", id=\"key-space-value\"),\n    ],\n)\ndef test_invalid_env_file_line_content_is_not_in_error(tmp_path: Path, bad_line: str) -> None:\n    \"\"\"Any malformed set_env file line produces an error whose text does not contain the line content.\n\n    Checks the answer on: R1\n    \"\"\"\n    set_env = _set_env_for(tmp_path, f\"RELEASE_CHANNEL=stable\\n{bad_line}\\n\")\n    with pytest.raises(Fail) as exc_info:\n        list(set_env)\n    message = str(exc_info.value)\n    assert bad_line not in message\n    assert SECRET not in message\n    assert repr(bad_line) not in message\n\n\ndef test_invalid_env_file_line_not_in_error_on_load(tmp_path: Path) -> None:\n    \"\"\"Loading a key from a set_env file with a malformed line fails without the line content in the error.\n\n    Checks the answer on: R1\n    \"\"\"\n    set_env = _set_env_for(tmp_path, f\"RELEASE_CHANNEL=stable\\n{SECRET}\\n\")\n    with pytest.raises(Fail) as exc_info:\n        set_env.load(\"RELEASE_CHANNEL\")\n    assert SECRET not in str(exc_info.value)\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/config/test_set_env_file_invalid_line_redacted.py::test_well_formed_env_file_value_is_loaded",
+      "behaviour": "A well formed set_env file line is read and its value is available.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/test_set_env_file_invalid_line_redacted.py::test_invalid_env_file_line_still_fails",
+      "behaviour": "A set_env file line without an equals sign makes loading fail with an error.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/test_set_env_file_invalid_line_redacted.py::test_invalid_pem_block_line_is_not_in_error",
+      "behaviour": "A quoted multi-line value in a set_env file fails without the rejected line appearing in the error.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/test_set_env_file_invalid_line_redacted.py::test_invalid_env_file_line_content_is_not_in_error",
+      "behaviour": "Any malformed set_env file line produces an error whose text does not contain the line content.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/test_set_env_file_invalid_line_redacted.py::test_invalid_env_file_line_not_in_error_on_load",
+      "behaviour": "Loading a key from a set_env file with a malformed line fails without the line content in the error.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Passed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 7,
+    "unnoticed": 1,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._stream_env_file",
+        "first_line": 344,
+        "last_line": 344,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._stream_env_file",
+        "first_line": 345,
+        "last_line": 345,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._stream_env_file",
+        "first_line": 347,
+        "last_line": 347,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._extract_key_value",
+        "first_line": 353,
+        "last_line": 353,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._extract_key_value",
+        "first_line": 355,
+        "last_line": 355,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._extract_key_value",
+        "first_line": 356,
+        "last_line": 356,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._extract_key_value",
+        "first_line": 357,
+        "last_line": 357,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._extract_key_value",
+        "first_line": 359,
+        "last_line": 359,
+        "kind": "Removed",
+        "state": "Noticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": [
+      "docs/changelog/4250.bugfix.rst",
+      "docs/reference/config.rst"
+    ]
+  },
+  "spend": {
+    "calls": 8,
+    "usd": 0.7912959999999999,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 8,
+        "usd": 0.7912959999999999
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

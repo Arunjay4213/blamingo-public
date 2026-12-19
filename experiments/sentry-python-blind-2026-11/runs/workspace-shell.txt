@@ -1,0 +1,85 @@
+start 2026-11-19T12:31:15Z load 7.62 6.72 6.18 free 97G
+workspace: /var/tmp/sentry226-ws8215
+sealed
+image blamingo-env/getsentry__sentry-python:b3593fbcf0603fc3: Ready in 29.7s, 806 MB; 7 Blamingo images; docker disk use: Images 18.47GB, Containers 20.48kB, Local Volumes 0B, Build Cache 807MB
+shell: /var/tmp/sentry226-ws8215.tools/bash
+run a line in the container: /var/tmp/sentry226-ws8215.tools/bash --line '<line>'
+=== /opt/ci/bin/ruff check tests sentry_sdk
+All checks passed!
+=== /opt/ci/bin/ruff format --check tests sentry_sdk
+509 files already formatted
+=== python scripts/find_raise_from_none.py; echo exit=$?
+exit=0
+=== /opt/ci/bin/mypy sentry_sdk
+Success: no issues found in 203 source files
+=== ruff --version; mypy --version
+ruff 0.17.3
+mypy 2.4.1 (compiled: yes)
+=== python -m pytest -q -p no:cacheprovider tests/test_basics.py 2>&1 | tail -2
+0.19s call     tests/test_basics.py::test_staticmethod_instance_tracing[True]
+====================== 125 passed, 18 warnings in 10.70s =======================
+=== ruff --version
+ruff 0.17.3
+=== python -m ruff --version
+/opt/venv/bin/python: No module named ruff
+=== /opt/venv/bin/python -m ruff --version
+/opt/venv/bin/python: No module named ruff
+=== uv run ruff --version
+ruff 0.17.3
+=== mypy --version
+mypy 2.4.1 (compiled: yes)
+=== python -m mypy --version
+/opt/venv/bin/python: No module named mypy
+=== /opt/venv/bin/python -m mypy --version
+/opt/venv/bin/python: No module named mypy
+=== uv run mypy --version
+mypy 2.4.1 (compiled: yes)
+=== uv run --group typing mypy --version
+mypy 2.4.1 (compiled: yes)
+=== black --version
+bash: line 1: black: command not found
+=== python -m black --version
+/opt/venv/bin/python: No module named black
+=== typos --version
+bash: line 1: typos: command not found
+=== uv run typos --version
+error: Failed to spawn: typos
+  cause: No such file or directory (os error 2)
+=== pre-commit --version
+bash: line 1: pre-commit: command not found
+=== uv run pre-commit run --all-files ruff-check
+An error has occurred: FatalError: git failed. Is it installed, and are you in a Git repository directory?
+Check the log at /tmp/.cache/pre-commit/pre-commit.log
+=== tox --version
+bash: line 1: tox: command not found
+=== uv run tox --version
+4.34.1 from /opt/ci/lib/python3.14/site-packages/tox/__init__.py
+registered plugins:
+    tox-uv-1.29.0 at /opt/ci/lib/python3.14/site-packages/tox_uv/plugin.py with uv==0.13.7
+=== uv run tox -e py3.14-common -- tests/test_basics.py -k test_auto_enabling
+  py3.14-common: FAIL code 2 (6.98 seconds)
+  evaluation failed :( (8.53 seconds)
+[39m
+=== TESTPATH=tests/test_basics.py uv run tox -e py3.14-common
+  py3.14-common: FAIL code 2 (9.42 seconds)
+  evaluation failed :( (10.98 seconds)
+[39m
+=== make --version
+bash: line 1: make: command not found
+=== uv run ruff check tests sentry_sdk; echo exit=$?
+All checks passed!
+exit=0
+=== uv run ruff format --check tests sentry_sdk; echo exit=$?
+509 files already formatted
+exit=0
+=== uv run python scripts/find_raise_from_none.py; echo exit=$?
+exit=0
+=== python scripts/find_raise_from_none.py; echo exit=$?
+exit=0
+=== uv run python -m pytest --version
+/opt/ci/bin/python: No module named pytest
+=== uv run pytest --version
+pytest 9.1.1
+=== python -m pytest --version
+pytest 9.1.1
+end 2026-11-19T12:33:55Z load 6.52 6.69 6.26 free 96G

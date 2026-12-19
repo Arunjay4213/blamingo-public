@@ -1,0 +1,553 @@
+FFFFFFFFFFF..FF.FF                                                       [100%]
+=================================== FAILURES ===================================
+_____ test_extend_with_marker_installs_configured_packages_not_table_keys ______
+tests/config/loader/test_toml_marker_extend.py:68: in test_extend_with_marker_installs_configured_packages_not_table_keys
+    _outcome, entries = show_deps(tox_project, toml)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/config/loader/test_toml_marker_extend.py:47: in show_deps
+    outcome = project.run("c", "-e", "py", "-k", "deps")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:281: in run
+    tox_run(args)
+src/tox/run.py:23: in run
+    result = main(sys.argv[1:] if args is None else args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/run.py:49: in main
+    return handler(state)
+           ^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/__init__.py:65: in show_config
+    return show_config_ini(state)
+           ^^^^^^^^^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/ini.py:46: in show_config_ini
+    _emit_env(state.envs[name])
+src/tox/session/cmd/show_config/ini.py:42: in _emit_env
+    if _emit_conf(emit, tox_env.conf, keys, is_colored=is_colored):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/ini.py:69: in _emit_conf
+    value = conf[key]
+            ^^^^^^^^^
+src/tox/config/sets.py:197: in __getitem__
+    return self.load(item)
+           ^^^^^^^^^^^^^^^
+src/tox/config/sets.py:209: in load
+    return config_definition.__call__(self._conf, self.loaders, ConfigLoadArgs(chain, self.name, self.env_name))  # ruff:ignore[unnecessary-dunder-call]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/of_type.py:131: in __call__
+    value = loader.load(primary_key, self.of_type, self.factory, conf, args, all_keys=alias_keys)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/api.py:193: in load
+    converted = self.build(alias, of_type, factory, conf, raw, args)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/__init__.py:97: in build
+    exploded = unroll(raw, skip_str=True) if delay_replace else unroll(raw)
+                                                                ^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:99: in __call__
+    return self._replace_list(value, depth, skip_str=skip_str)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:125: in _replace_list
+    raise MatchError(msg)
+E   tox.config.loader.replacer.MatchError: a replace with extend=true cannot have a marker
+----------------------------- Captured stdout call -----------------------------
+[testenv:py]
+________________ test_marker_is_attached_to_every_extended_item ________________
+tests/config/loader/test_toml_marker_extend.py:80: in test_marker_is_attached_to_every_extended_item
+    _outcome, entries = show_deps(tox_project, toml)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/config/loader/test_toml_marker_extend.py:47: in show_deps
+    outcome = project.run("c", "-e", "py", "-k", "deps")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:281: in run
+    tox_run(args)
+src/tox/run.py:23: in run
+    result = main(sys.argv[1:] if args is None else args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/run.py:49: in main
+    return handler(state)
+           ^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/__init__.py:65: in show_config
+    return show_config_ini(state)
+           ^^^^^^^^^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/ini.py:46: in show_config_ini
+    _emit_env(state.envs[name])
+src/tox/session/cmd/show_config/ini.py:42: in _emit_env
+    if _emit_conf(emit, tox_env.conf, keys, is_colored=is_colored):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/ini.py:69: in _emit_conf
+    value = conf[key]
+            ^^^^^^^^^
+src/tox/config/sets.py:197: in __getitem__
+    return self.load(item)
+           ^^^^^^^^^^^^^^^
+src/tox/config/sets.py:209: in load
+    return config_definition.__call__(self._conf, self.loaders, ConfigLoadArgs(chain, self.name, self.env_name))  # ruff:ignore[unnecessary-dunder-call]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/of_type.py:131: in __call__
+    value = loader.load(primary_key, self.of_type, self.factory, conf, args, all_keys=alias_keys)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/api.py:193: in load
+    converted = self.build(alias, of_type, factory, conf, raw, args)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/__init__.py:97: in build
+    exploded = unroll(raw, skip_str=True) if delay_replace else unroll(raw)
+                                                                ^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:99: in __call__
+    return self._replace_list(value, depth, skip_str=skip_str)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:125: in _replace_list
+    raise MatchError(msg)
+E   tox.config.loader.replacer.MatchError: a replace with extend=true cannot have a marker
+----------------------------- Captured stdout call -----------------------------
+[testenv:py]
+____________ test_resulting_requirement_text_joins_item_and_marker _____________
+tests/config/loader/test_toml_marker_extend.py:96: in test_resulting_requirement_text_joins_item_and_marker
+    _outcome, entries = show_deps(tox_project, toml)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/config/loader/test_toml_marker_extend.py:47: in show_deps
+    outcome = project.run("c", "-e", "py", "-k", "deps")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:281: in run
+    tox_run(args)
+src/tox/run.py:23: in run
+    result = main(sys.argv[1:] if args is None else args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/run.py:49: in main
+    return handler(state)
+           ^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/__init__.py:65: in show_config
+    return show_config_ini(state)
+           ^^^^^^^^^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/ini.py:46: in show_config_ini
+    _emit_env(state.envs[name])
+src/tox/session/cmd/show_config/ini.py:42: in _emit_env
+    if _emit_conf(emit, tox_env.conf, keys, is_colored=is_colored):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/ini.py:69: in _emit_conf
+    value = conf[key]
+            ^^^^^^^^^
+src/tox/config/sets.py:197: in __getitem__
+    return self.load(item)
+           ^^^^^^^^^^^^^^^
+src/tox/config/sets.py:209: in load
+    return config_definition.__call__(self._conf, self.loaders, ConfigLoadArgs(chain, self.name, self.env_name))  # ruff:ignore[unnecessary-dunder-call]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/of_type.py:131: in __call__
+    value = loader.load(primary_key, self.of_type, self.factory, conf, args, all_keys=alias_keys)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/api.py:193: in load
+    converted = self.build(alias, of_type, factory, conf, raw, args)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/__init__.py:97: in build
+    exploded = unroll(raw, skip_str=True) if delay_replace else unroll(raw)
+                                                                ^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:99: in __call__
+    return self._replace_list(value, depth, skip_str=skip_str)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:125: in _replace_list
+    raise MatchError(msg)
+E   tox.config.loader.replacer.MatchError: a replace with extend=true cannot have a marker
+----------------------------- Captured stdout call -----------------------------
+[testenv:py]
+___________________ test_config_output_shows_marked_entries ____________________
+tests/config/loader/test_toml_marker_extend.py:106: in test_config_output_shows_marked_entries
+    outcome, _entries = show_deps(tox_project, toml)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/config/loader/test_toml_marker_extend.py:47: in show_deps
+    outcome = project.run("c", "-e", "py", "-k", "deps")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:281: in run
+    tox_run(args)
+src/tox/run.py:23: in run
+    result = main(sys.argv[1:] if args is None else args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/run.py:49: in main
+    return handler(state)
+           ^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/__init__.py:65: in show_config
+    return show_config_ini(state)
+           ^^^^^^^^^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/ini.py:46: in show_config_ini
+    _emit_env(state.envs[name])
+src/tox/session/cmd/show_config/ini.py:42: in _emit_env
+    if _emit_conf(emit, tox_env.conf, keys, is_colored=is_colored):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/ini.py:69: in _emit_conf
+    value = conf[key]
+            ^^^^^^^^^
+src/tox/config/sets.py:197: in __getitem__
+    return self.load(item)
+           ^^^^^^^^^^^^^^^
+src/tox/config/sets.py:209: in load
+    return config_definition.__call__(self._conf, self.loaders, ConfigLoadArgs(chain, self.name, self.env_name))  # ruff:ignore[unnecessary-dunder-call]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/of_type.py:131: in __call__
+    value = loader.load(primary_key, self.of_type, self.factory, conf, args, all_keys=alias_keys)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/api.py:193: in load
+    converted = self.build(alias, of_type, factory, conf, raw, args)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/__init__.py:97: in build
+    exploded = unroll(raw, skip_str=True) if delay_replace else unroll(raw)
+                                                                ^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:99: in __call__
+    return self._replace_list(value, depth, skip_str=skip_str)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:125: in _replace_list
+    raise MatchError(msg)
+E   tox.config.loader.replacer.MatchError: a replace with extend=true cannot have a marker
+----------------------------- Captured stdout call -----------------------------
+[testenv:py]
+_______________ test_marked_result_without_extend_stays_one_item _______________
+tests/config/loader/test_toml_marker_extend.py:118: in test_marked_result_without_extend_stays_one_item
+    outcome, entries = show_deps(tox_project, toml)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/config/loader/test_toml_marker_extend.py:48: in show_deps
+    outcome.assert_success()
+src/tox/pytest.py:353: in assert_success
+    assert self.success, repr(self)  # ruff:ignore[assert]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: code: -2
+E     cmd: /opt/venv/bin/python -m tox c -e py -k deps
+E     cwd: /tmp/pytest-of-unknown/pytest-0/test_marked_result_without_ext0/p
+E     standard output
+E     [testenv:py]
+E     ROOT: HandledError| failed to load py.deps: deps expected str, list[str], or list[Requirement], got list with invalid items: [1] dict
+E     
+E   assert False
+E    +  where False = code: -2\ncmd: /opt/venv/bin/python -m tox c -e py -k deps\ncwd: /tmp/pytest-of-unknown/pytest-0/test_marked_result_without_ext0/p\nstandard output\n[testenv:py]\nROOT: HandledError| failed to load py.deps: deps expected str, list[str], or list[Requirement], got list with invalid items: [1] dict\n.success
+______________________ test_false_condition_adds_nothing _______________________
+tests/config/loader/test_toml_marker_extend.py:135: in test_false_condition_adds_nothing
+    outcome, entries = show_deps(tox_project, toml)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/config/loader/test_toml_marker_extend.py:47: in show_deps
+    outcome = project.run("c", "-e", "py", "-k", "deps")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:281: in run
+    tox_run(args)
+src/tox/run.py:23: in run
+    result = main(sys.argv[1:] if args is None else args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/run.py:49: in main
+    return handler(state)
+           ^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/__init__.py:65: in show_config
+    return show_config_ini(state)
+           ^^^^^^^^^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/ini.py:46: in show_config_ini
+    _emit_env(state.envs[name])
+src/tox/session/cmd/show_config/ini.py:42: in _emit_env
+    if _emit_conf(emit, tox_env.conf, keys, is_colored=is_colored):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/ini.py:69: in _emit_conf
+    value = conf[key]
+            ^^^^^^^^^
+src/tox/config/sets.py:197: in __getitem__
+    return self.load(item)
+           ^^^^^^^^^^^^^^^
+src/tox/config/sets.py:209: in load
+    return config_definition.__call__(self._conf, self.loaders, ConfigLoadArgs(chain, self.name, self.env_name))  # ruff:ignore[unnecessary-dunder-call]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/of_type.py:131: in __call__
+    value = loader.load(primary_key, self.of_type, self.factory, conf, args, all_keys=alias_keys)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/api.py:193: in load
+    converted = self.build(alias, of_type, factory, conf, raw, args)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/__init__.py:97: in build
+    exploded = unroll(raw, skip_str=True) if delay_replace else unroll(raw)
+                                                                ^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:99: in __call__
+    return self._replace_list(value, depth, skip_str=skip_str)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:125: in _replace_list
+    raise MatchError(msg)
+E   tox.config.loader.replacer.MatchError: a replace with extend=true cannot have a marker
+----------------------------- Captured stdout call -----------------------------
+[testenv:py]
+__________________ test_empty_marker_extends_items_unchanged ___________________
+tests/config/loader/test_toml_marker_extend.py:151: in test_empty_marker_extends_items_unchanged
+    _outcome, entries = show_deps(tox_project, toml)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/config/loader/test_toml_marker_extend.py:47: in show_deps
+    outcome = project.run("c", "-e", "py", "-k", "deps")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:281: in run
+    tox_run(args)
+src/tox/run.py:23: in run
+    result = main(sys.argv[1:] if args is None else args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/run.py:49: in main
+    return handler(state)
+           ^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/__init__.py:65: in show_config
+    return show_config_ini(state)
+           ^^^^^^^^^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/ini.py:46: in show_config_ini
+    _emit_env(state.envs[name])
+src/tox/session/cmd/show_config/ini.py:42: in _emit_env
+    if _emit_conf(emit, tox_env.conf, keys, is_colored=is_colored):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/ini.py:69: in _emit_conf
+    value = conf[key]
+            ^^^^^^^^^
+src/tox/config/sets.py:197: in __getitem__
+    return self.load(item)
+           ^^^^^^^^^^^^^^^
+src/tox/config/sets.py:209: in load
+    return config_definition.__call__(self._conf, self.loaders, ConfigLoadArgs(chain, self.name, self.env_name))  # ruff:ignore[unnecessary-dunder-call]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/of_type.py:131: in __call__
+    value = loader.load(primary_key, self.of_type, self.factory, conf, args, all_keys=alias_keys)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/api.py:193: in load
+    converted = self.build(alias, of_type, factory, conf, raw, args)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/__init__.py:97: in build
+    exploded = unroll(raw, skip_str=True) if delay_replace else unroll(raw)
+                                                                ^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:99: in __call__
+    return self._replace_list(value, depth, skip_str=skip_str)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:125: in _replace_list
+    raise MatchError(msg)
+E   tox.config.loader.replacer.MatchError: a replace with extend=true cannot have a marker
+----------------------------- Captured stdout call -----------------------------
+[testenv:py]
+______________ test_single_string_result_is_appended_with_marker _______________
+tests/config/loader/test_toml_marker_extend.py:161: in test_single_string_result_is_appended_with_marker
+    _outcome, entries = show_deps(tox_project, toml)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/config/loader/test_toml_marker_extend.py:47: in show_deps
+    outcome = project.run("c", "-e", "py", "-k", "deps")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:281: in run
+    tox_run(args)
+src/tox/run.py:23: in run
+    result = main(sys.argv[1:] if args is None else args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/run.py:49: in main
+    return handler(state)
+           ^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/__init__.py:65: in show_config
+    return show_config_ini(state)
+           ^^^^^^^^^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/ini.py:46: in show_config_ini
+    _emit_env(state.envs[name])
+src/tox/session/cmd/show_config/ini.py:42: in _emit_env
+    if _emit_conf(emit, tox_env.conf, keys, is_colored=is_colored):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/ini.py:69: in _emit_conf
+    value = conf[key]
+            ^^^^^^^^^
+src/tox/config/sets.py:197: in __getitem__
+    return self.load(item)
+           ^^^^^^^^^^^^^^^
+src/tox/config/sets.py:209: in load
+    return config_definition.__call__(self._conf, self.loaders, ConfigLoadArgs(chain, self.name, self.env_name))  # ruff:ignore[unnecessary-dunder-call]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/of_type.py:131: in __call__
+    value = loader.load(primary_key, self.of_type, self.factory, conf, args, all_keys=alias_keys)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/api.py:193: in load
+    converted = self.build(alias, of_type, factory, conf, raw, args)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/__init__.py:97: in build
+    exploded = unroll(raw, skip_str=True) if delay_replace else unroll(raw)
+                                                                ^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:99: in __call__
+    return self._replace_list(value, depth, skip_str=skip_str)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:125: in _replace_list
+    raise MatchError(msg)
+E   tox.config.loader.replacer.MatchError: a replace with extend=true cannot have a marker
+----------------------------- Captured stdout call -----------------------------
+[testenv:py]
+_______________________ test_existing_marker_is_combined _______________________
+tests/config/loader/test_toml_marker_extend.py:171: in test_existing_marker_is_combined
+    _outcome, entries = show_deps(tox_project, toml)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/config/loader/test_toml_marker_extend.py:47: in show_deps
+    outcome = project.run("c", "-e", "py", "-k", "deps")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:281: in run
+    tox_run(args)
+src/tox/run.py:23: in run
+    result = main(sys.argv[1:] if args is None else args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/run.py:49: in main
+    return handler(state)
+           ^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/__init__.py:65: in show_config
+    return show_config_ini(state)
+           ^^^^^^^^^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/ini.py:46: in show_config_ini
+    _emit_env(state.envs[name])
+src/tox/session/cmd/show_config/ini.py:42: in _emit_env
+    if _emit_conf(emit, tox_env.conf, keys, is_colored=is_colored):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/ini.py:69: in _emit_conf
+    value = conf[key]
+            ^^^^^^^^^
+src/tox/config/sets.py:197: in __getitem__
+    return self.load(item)
+           ^^^^^^^^^^^^^^^
+src/tox/config/sets.py:209: in load
+    return config_definition.__call__(self._conf, self.loaders, ConfigLoadArgs(chain, self.name, self.env_name))  # ruff:ignore[unnecessary-dunder-call]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/of_type.py:131: in __call__
+    value = loader.load(primary_key, self.of_type, self.factory, conf, args, all_keys=alias_keys)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/api.py:193: in load
+    converted = self.build(alias, of_type, factory, conf, raw, args)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/__init__.py:97: in build
+    exploded = unroll(raw, skip_str=True) if delay_replace else unroll(raw)
+                                                                ^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:99: in __call__
+    return self._replace_list(value, depth, skip_str=skip_str)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:125: in _replace_list
+    raise MatchError(msg)
+E   tox.config.loader.replacer.MatchError: a replace with extend=true cannot have a marker
+----------------------------- Captured stdout call -----------------------------
+[testenv:py]
+____________________ test_marker_for_other_platform_is_kept ____________________
+tests/config/loader/test_toml_marker_extend.py:181: in test_marker_for_other_platform_is_kept
+    _outcome, entries = show_deps(tox_project, toml)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/config/loader/test_toml_marker_extend.py:47: in show_deps
+    outcome = project.run("c", "-e", "py", "-k", "deps")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:281: in run
+    tox_run(args)
+src/tox/run.py:23: in run
+    result = main(sys.argv[1:] if args is None else args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/run.py:49: in main
+    return handler(state)
+           ^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/__init__.py:65: in show_config
+    return show_config_ini(state)
+           ^^^^^^^^^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/ini.py:46: in show_config_ini
+    _emit_env(state.envs[name])
+src/tox/session/cmd/show_config/ini.py:42: in _emit_env
+    if _emit_conf(emit, tox_env.conf, keys, is_colored=is_colored):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/ini.py:69: in _emit_conf
+    value = conf[key]
+            ^^^^^^^^^
+src/tox/config/sets.py:197: in __getitem__
+    return self.load(item)
+           ^^^^^^^^^^^^^^^
+src/tox/config/sets.py:209: in load
+    return config_definition.__call__(self._conf, self.loaders, ConfigLoadArgs(chain, self.name, self.env_name))  # ruff:ignore[unnecessary-dunder-call]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/of_type.py:131: in __call__
+    value = loader.load(primary_key, self.of_type, self.factory, conf, args, all_keys=alias_keys)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/api.py:193: in load
+    converted = self.build(alias, of_type, factory, conf, raw, args)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/__init__.py:97: in build
+    exploded = unroll(raw, skip_str=True) if delay_replace else unroll(raw)
+                                                                ^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:99: in __call__
+    return self._replace_list(value, depth, skip_str=skip_str)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:125: in _replace_list
+    raise MatchError(msg)
+E   tox.config.loader.replacer.MatchError: a replace with extend=true cannot have a marker
+----------------------------- Captured stdout call -----------------------------
+[testenv:py]
+___________________ test_ref_replace_with_extend_and_marker ____________________
+tests/config/loader/test_toml_marker_extend.py:199: in test_ref_replace_with_extend_and_marker
+    _outcome, entries = show_deps(tox_project, toml)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/config/loader/test_toml_marker_extend.py:47: in show_deps
+    outcome = project.run("c", "-e", "py", "-k", "deps")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:281: in run
+    tox_run(args)
+src/tox/run.py:23: in run
+    result = main(sys.argv[1:] if args is None else args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/run.py:49: in main
+    return handler(state)
+           ^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/__init__.py:65: in show_config
+    return show_config_ini(state)
+           ^^^^^^^^^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/ini.py:46: in show_config_ini
+    _emit_env(state.envs[name])
+src/tox/session/cmd/show_config/ini.py:42: in _emit_env
+    if _emit_conf(emit, tox_env.conf, keys, is_colored=is_colored):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/session/cmd/show_config/ini.py:69: in _emit_conf
+    value = conf[key]
+            ^^^^^^^^^
+src/tox/config/sets.py:197: in __getitem__
+    return self.load(item)
+           ^^^^^^^^^^^^^^^
+src/tox/config/sets.py:209: in load
+    return config_definition.__call__(self._conf, self.loaders, ConfigLoadArgs(chain, self.name, self.env_name))  # ruff:ignore[unnecessary-dunder-call]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/of_type.py:131: in __call__
+    value = loader.load(primary_key, self.of_type, self.factory, conf, args, all_keys=alias_keys)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/api.py:193: in load
+    converted = self.build(alias, of_type, factory, conf, raw, args)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/__init__.py:97: in build
+    exploded = unroll(raw, skip_str=True) if delay_replace else unroll(raw)
+                                                                ^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:99: in __call__
+    return self._replace_list(value, depth, skip_str=skip_str)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:125: in _replace_list
+    raise MatchError(msg)
+E   tox.config.loader.replacer.MatchError: a replace with extend=true cannot have a marker
+----------------------------- Captured stdout call -----------------------------
+[testenv:py]
+_____________ test_option_lines_are_rejected[-r requirements.txt] ______________
+tests/config/loader/test_toml_marker_extend.py:227: in test_option_lines_are_rejected
+    assert item.split()[1] in text
+E   AssertionError: assert 'requirements.txt' in 'MatchError: a replace with extend=true cannot have a marker'
+----------------------------- Captured stdout call -----------------------------
+[testenv:py]
+______________ test_option_lines_are_rejected[-c constraints.txt] ______________
+tests/config/loader/test_toml_marker_extend.py:227: in test_option_lines_are_rejected
+    assert item.split()[1] in text
+E   AssertionError: assert 'constraints.txt' in 'MatchError: a replace with extend=true cannot have a marker'
+----------------------------- Captured stdout call -----------------------------
+[testenv:py]
+_______________ test_invalid_marker_fails_naming_key_and_marker ________________
+tests/config/loader/test_toml_marker_extend.py:247: in test_invalid_marker_fails_naming_key_and_marker
+    assert "deps" in text
+E   AssertionError: assert 'deps' in 'MatchError: a replace with extend=true cannot have a marker'
+----------------------------- Captured stdout call -----------------------------
+[testenv:py]
+_____________________ test_marker_on_commands_is_rejected ______________________
+tests/config/loader/test_toml_marker_extend.py:264: in test_marker_on_commands_is_rejected
+    assert "requirement" in text.lower()
+E   AssertionError: assert 'requirement' in 'matcherror: a replace with extend=true cannot have a marker'
+E    +  where 'matcherror: a replace with extend=true cannot have a marker' = <built-in method lower of str object at 0xe5d59a2f7c90>()
+E    +    where <built-in method lower of str object at 0xe5d59a2f7c90> = 'MatchError: a replace with extend=true cannot have a marker'.lower
+----------------------------- Captured stdout call -----------------------------
+[testenv:py]
+=========================== short test summary info ============================
+FAILED tests/config/loader/test_toml_marker_extend.py::test_extend_with_marker_installs_configured_packages_not_table_keys
+FAILED tests/config/loader/test_toml_marker_extend.py::test_marker_is_attached_to_every_extended_item
+FAILED tests/config/loader/test_toml_marker_extend.py::test_resulting_requirement_text_joins_item_and_marker
+FAILED tests/config/loader/test_toml_marker_extend.py::test_config_output_shows_marked_entries
+FAILED tests/config/loader/test_toml_marker_extend.py::test_marked_result_without_extend_stays_one_item
+FAILED tests/config/loader/test_toml_marker_extend.py::test_false_condition_adds_nothing
+FAILED tests/config/loader/test_toml_marker_extend.py::test_empty_marker_extends_items_unchanged
+FAILED tests/config/loader/test_toml_marker_extend.py::test_single_string_result_is_appended_with_marker
+FAILED tests/config/loader/test_toml_marker_extend.py::test_existing_marker_is_combined
+FAILED tests/config/loader/test_toml_marker_extend.py::test_marker_for_other_platform_is_kept
+FAILED tests/config/loader/test_toml_marker_extend.py::test_ref_replace_with_extend_and_marker
+FAILED tests/config/loader/test_toml_marker_extend.py::test_option_lines_are_rejected[-r requirements.txt]
+FAILED tests/config/loader/test_toml_marker_extend.py::test_option_lines_are_rejected[-c constraints.txt]
+FAILED tests/config/loader/test_toml_marker_extend.py::test_invalid_marker_fails_naming_key_and_marker
+FAILED tests/config/loader/test_toml_marker_extend.py::test_marker_on_commands_is_rejected
+15 failed, 3 passed in 1.38s

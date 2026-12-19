@@ -1,0 +1,65 @@
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4317/base/docs/changelog/4218.bugfix.rst /var/tmp/auditor-replay-30/tox-dev__tox-4317/gold/docs/changelog/4218.bugfix.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4317/base/docs/changelog/4218.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4317/gold/docs/changelog/4218.bugfix.rst	2026-11-24 19:16:47.097475489 +0000
+@@ -0,0 +1,3 @@
++With ``args_are_paths`` enabled, a positional argument naming an existing file whose rewritten path relative to
++``change_dir`` starts with ``-`` (for example ``tests/--config=evil.cfg``) is now prefixed with ``./`` so the command
++still receives a path instead of an option.
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4317/base/docs/reference/config.rst /var/tmp/auditor-replay-30/tox-dev__tox-4317/gold/docs/reference/config.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4317/base/docs/reference/config.rst	2026-11-24 19:16:46.667465045 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4317/gold/docs/reference/config.rst	2026-11-24 19:16:47.098500247 +0000
+@@ -1582,11 +1582,13 @@
+     :version_added: 0.5
+ 
+     When true, tox rewrites a relative positional argument that names an existing file or directory to keep it pointing
+-    at the same entry after the command changes to :ref:`change_dir`. For ``tox exec`` or a command whose program comes
+-    from ``{posargs}``, tox leaves a bare first value such as ``python`` for ``PATH`` lookup. It also leaves a bare
+-    executable first positional value unchanged because wrappers such as ``env {posargs}`` may run it as a program. This
+-    also applies when the command uses that value as data. Pass ``./python`` when you mean a file in the start
+-    directory. An empty positional argument stays empty.
++    at the same entry after the command changes to :ref:`change_dir`. If the rewrite makes an argument start with ``-``
++    when it did not before, tox prefixes ``./`` (``.\\`` on Windows) so the command receives a path operand.
++
++    For ``tox exec`` or a command whose program comes from ``{posargs}``, tox leaves a bare first value such as
++    ``python`` for ``PATH`` lookup. It also leaves a bare executable first positional value unchanged because wrappers
++    such as ``env {posargs}`` may run it as a program. This also applies when the command uses that value as data. Pass
++    ``./python`` when you mean a file in the start directory. An empty positional argument stays empty.
+     If a wrapper runs a later positional value as a program, set ``args_are_paths = false``.
+ 
+ .. conf::
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4317/base/src/tox/config/main.py /var/tmp/auditor-replay-30/tox-dev__tox-4317/gold/src/tox/config/main.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4317/base/src/tox/config/main.py	2026-11-24 19:16:46.670931991 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4317/gold/src/tox/config/main.py	2026-11-24 19:16:47.098500247 +0000
+@@ -87,19 +87,24 @@
+                     args.append(arg)
+                     continue
+                 if is_existing_path and not path_arg.is_absolute():
+-                    # we use os.path to unroll .. in path without resolve
+-                    path_arg_str = os.path.abspath(str(path_arg))  # ruff:ignore[os-path-abspath]
+-                    try:
+-                        relative = os.path.relpath(path_arg_str, to_path_str)
+-                    except ValueError:  # on Windows, relpath fails across drives (e.g. subst mounts)
+-                        args.append(path_arg_str)
+-                    else:
+-                        args.append(relative)
++                    args.append(self._rewrite_relative_path(arg, to_path_str))
+                 else:
+                     args.append(arg)
+             return tuple(args)
+         return self._pos_args
+ 
++    @staticmethod
++    def _rewrite_relative_path(arg: str, to_path_str: str) -> str:
++        # Preserve symlink spelling when normalizing parent segments.
++        path_arg_str: Final[str] = os.path.abspath(arg)  # ruff:ignore[os-path-abspath]
++        try:
++            relative: Final[str] = os.path.relpath(path_arg_str, to_path_str)
++        except ValueError:  # on Windows, relpath fails across drives (e.g. subst mounts)
++            return path_arg_str
++        if relative.startswith("-") and not arg.startswith("-"):
++            return f"{os.curdir}{os.sep}{relative}"
++        return relative
++
+     @property
+     def work_dir(self) -> Path:
+         """:returns: working directory for this project"""

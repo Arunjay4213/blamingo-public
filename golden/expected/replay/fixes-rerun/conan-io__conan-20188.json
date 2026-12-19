@@ -1,0 +1,462 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 96270,
+   "prompt_sha256": "5cffdb50e66732ce70cbf7663d56679241a8841317a9a87033f14382d0e5fbee",
+   "reply_sha256": "63fd344650a1b02733e2081e1f793cbbe659e5c8156c0435934ca5d8a8331cbf"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 2598,
+   "prompt_sha256": "4fb4a9e8d10470b8d655c8dc6ddaffe5f58592f1478b185e4f35c693191e2c9b",
+   "reply_sha256": "e3e2be839ec3e2ecc06a227f229ddcded2a8d9475e40939ae6dee4de6ccd1414"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 65411,
+   "prompt_sha256": "63600c7ced9d4a7c38b2f9eea485e69f51e993db8d6dc1b8eb9208ed7f5f7e8b",
+   "reply_sha256": "40ae2dbbe7d2983b268b0221c777e4f2fd5ed1b05699500d7949a0c742b8b1f8"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 65411,
+   "prompt_sha256": "63600c7ced9d4a7c38b2f9eea485e69f51e993db8d6dc1b8eb9208ed7f5f7e8b",
+   "reply_sha256": "8940b51012a5c9be2c22c9c2142779a512f672bc8f1be14c8902eeab46ecb1b9"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 65411,
+   "prompt_sha256": "63600c7ced9d4a7c38b2f9eea485e69f51e993db8d6dc1b8eb9208ed7f5f7e8b",
+   "reply_sha256": "108faae39aed4dd84b2262c4a6da10f9105a946936541ffd7d8ddfbc895eb729"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 6700,
+   "prompt_sha256": "3ca65ea2d111b7fd6912913fc13ef366be972417c2c06375fc06eebe87b3278a",
+   "reply_sha256": "41d413dc45fc438720642b074ae98c4791cc330e2f04f9cdd3cb4d643c7ab65c"
+  },
+  {
+   "call": "stand_in",
+   "prompt_chars": 5922,
+   "prompt_sha256": "965bc1117ba726eb973fa12bf5b997bf489cefd54fb63a1f9450a5eefa3cb281",
+   "reply_sha256": "7ab48ab1b8074c5a9ba77087b01cf5ab5a9bf46862c5570dd0632fa714cf13e2"
+  },
+  {
+   "call": "stand_in_requirements",
+   "prompt_chars": 5845,
+   "prompt_sha256": "5eef288ba9baaf5d73830092d69bfc2ccc109d9c21bfa52fc83d691d92e0d648",
+   "reply_sha256": "83b86d9855c3f97a5ef5610bb77fb321c6aa01778606abc4224a66978bce0144"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 166451,
+   "prompt_sha256": "0071af8c366db4c85f1d7e66d78d0e4b4ed1c36fc6a09d4d2ecfd966e29b6bbd",
+   "reply_sha256": "63be23392af22b2ac2924363ee025fe6aa035a593528274480af842171363b8e"
+  }
+ ],
+ "case": {
+  "edits": {
+   "edits": [
+    {
+     "first_line": 61,
+     "kind": "Removed",
+     "last_line": 61,
+     "path": "conan/api/subapi/config.py",
+     "scope": "ConfigAPI.install",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 62,
+     "kind": "Negated",
+     "last_line": 62,
+     "path": "conan/api/subapi/config.py",
+     "scope": "ConfigAPI.install",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 63,
+     "kind": "Removed",
+     "last_line": 69,
+     "path": "conan/api/subapi/config.py",
+     "scope": "ConfigAPI.install",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    }
+   ],
+   "left_out": [],
+   "not_edited": [],
+   "not_run": 0,
+   "not_valid_python": 0,
+   "noticed": 3,
+   "state": "Ran",
+   "unnoticed": 0
+  },
+  "repo": "conan-io/conan",
+  "shape": {
+   "agreed": "NotProposed",
+   "faults": [],
+   "proposed": [],
+   "state": "NothingProposed"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 9,
+     "usd": 0.0
+    }
+   },
+   "calls": 9,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Answered",
+     "name": "Q1",
+     "text": "Failed install. The people of the change settled it as none of the choices on offer. In their words: \"I think mentioning something in the docs and a warning would be more than enough to ensure it doesn't pass unnoticed and leave to the user how he want's to handle this case.\""
+    },
+    {
+     "basis": "Answered",
+     "name": "Q2",
+     "text": "Wheras it makes sense the git config does not have recipe/revision to put into conan_version.json, I'd expect the conan_version.json to at least be cleared to not confuse the user and build system. The people of the change settled this otherwise. In their words: \"Changelog: Feature: Warn when `conan config install` is used after `conan config install-pkg`.\""
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "Fail with the existing error that the lockfile's config_requires packages are not installed. The user must rerun `conan config install-pkg`."
+     ],
+     "topic": "Building with a lockfile that locks config_requires after a plain install"
+    },
+    {
+     "choices": [
+      "Delete `config_version.json` from the Conan home rather than writing an empty list. Later reads then treat it as no configuration packages installed."
+     ],
+     "topic": "How the record is reset"
+    },
+    {
+     "choices": [
+      "Treat it as a fresh install with no previously installed packages. There is no order-conflict error, and it records only the newly installed packages."
+     ],
+     "topic": "Next install-pkg after a plain install"
+    },
+    {
+     "choices": [
+      "If `config_version.json` does not exist, do nothing and print no extra message."
+     ],
+     "topic": "No existing record"
+    },
+    {
+     "choices": [
+      "Still reset the record, because the installed files may override what the packages provided."
+     ],
+     "topic": "Partial installs with --source-folder / --target-folder"
+    },
+    {
+     "choices": [
+      "Never keep a `config_version.json` copied from a git, dir, file or url source. The record is removed after copying, so the source cannot fake package versions."
+     ],
+     "topic": "Source containing its own config_version.json"
+    },
+    {
+     "choices": [
+      "Print a warning naming the previously installed configuration packages that are no longer tracked because a non-package configuration was installed over them."
+     ],
+     "topic": "User-visible notice when the record is reset"
+    },
+    {
+     "choices": [
+      "Every plain `conan config install` resets it: git, dir, file and url. Only `config install-pkg` writes package entries."
+     ],
+     "topic": "Which install types reset the config version record"
+    },
+    {
+     "choices": [
+      "Unchanged: installing from packages still records the installed packages in config_version.json and is not cleared by its own internal file copying."
+     ],
+     "topic": "conan config install-pkg behaviour"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [],
+     "state": "HeldAtTheSeal",
+     "told": ""
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "Sealable",
+   "files": {
+    "test/integration/configuration/test_config_install_after_install_pkg_warning.py": "import json\nimport os\nimport shutil\nimport subprocess\n\nimport pytest\n\nfrom conan.api.conan_api import ConanAPI\nfrom conan.cli.cli import Cli\n\n\nCONF_RECIPE = '''import os\nfrom conan import ConanFile\nfrom conan.tools.files import save\n\n\nclass MyConf(ConanFile):\n    name = \"myconf\"\n    version = \"0.1\"\n    package_type = \"configuration\"\n\n    def package(self):\n        save(self, os.path.join(self.package_folder, \"profiles\", \"profile_a\"),\n             \"[settings]\\\\nos=Linux\\\\n\")\n'''\n\n\ndef _run(home, args):\n    api = ConanAPI(cache_folder=home)\n    cli = Cli(api)\n    cli.run(args)\n\n\ndef _write(path, content):\n    os.makedirs(os.path.dirname(path), exist_ok=True)\n    with open(path, \"w\") as f:\n        f.write(content)\n\n\ndef _git(folder, *args):\n    subprocess.run([\"git\", \"-c\", \"user.name=tester\", \"-c\", \"user.email=tester@example.com\",\n                    \"-c\", \"commit.gpgsign=false\"] + list(args),\n                   cwd=folder, check=True, capture_output=True)\n\n\ndef _warning_lines(text):\n    return [line for line in text.splitlines() if line.strip().startswith(\"WARN\")]\n\n\n@pytest.fixture\ndef home_after_install_pkg(tmp_path, capsys):\n    home = str(tmp_path / \"home\")\n    os.makedirs(home)\n    _write(os.path.join(home, \"profiles\", \"default\"), \"[settings]\\nos=Linux\\n\")\n    recipe_folder = str(tmp_path / \"recipe\")\n    _write(os.path.join(recipe_folder, \"conanfile.py\"), CONF_RECIPE)\n    _run(home, [\"remote\", \"remove\", \"conancenter\"])\n    _run(home, [\"create\", recipe_folder])\n    _run(home, [\"config\", \"install-pkg\", \"myconf/0.1\", \"--lockfile=\"])\n    capsys.readouterr()\n    return home\n\n\n@pytest.fixture\ndef git_config_repo(tmp_path):\n    if shutil.which(\"git\") is None:\n        pytest.skip(\"git is not available\")\n    repo = str(tmp_path / \"cfgrepo\")\n    _write(os.path.join(repo, \"profiles\", \"profile_b\"), \"[settings]\\nos=Windows\\n\")\n    _git(repo, \"init\")\n    _git(repo, \"add\", \".\")\n    _git(repo, \"commit\", \"-m\", \"config b\")\n    return repo\n\n\n@pytest.fixture\ndef dir_config_folder(tmp_path):\n    folder = str(tmp_path / \"cfgdir\")\n    _write(os.path.join(folder, \"profiles\", \"profile_b\"), \"[settings]\\nos=Windows\\n\")\n    return folder\n\n\ndef test_install_pkg_records_the_configuration_package(home_after_install_pkg):\n    \"\"\"After conan config install-pkg the config_version.json in the Conan home lists the installed package.\n\n    Checks the answer on: Q2\n    Guards existing behaviour.\n    \"\"\"\n    path = os.path.join(home_after_install_pkg, \"config_version.json\")\n    with open(path) as f:\n        data = json.load(f)\n    assert any(r.startswith(\"myconf/0.1\") for r in data[\"config_version\"])\n    assert os.path.isfile(os.path.join(home_after_install_pkg, \"profiles\", \"profile_a\"))\n\n\ndef test_git_install_after_install_pkg_still_installs_the_files(home_after_install_pkg,\n                                                                git_config_repo):\n    \"\"\"A conan config install -t git after conan config install-pkg still installs the git configuration files.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    _run(home_after_install_pkg, [\"config\", \"install\", \"-t\", \"git\", git_config_repo])\n    profile_b = os.path.join(home_after_install_pkg, \"profiles\", \"profile_b\")\n    assert os.path.isfile(profile_b)\n    with open(profile_b) as f:\n        assert \"os=Windows\" in f.read()\n\n\ndef test_git_install_after_install_pkg_warns_and_does_not_fail(home_after_install_pkg,\n                                                               git_config_repo, capsys):\n    \"\"\"A conan config install -t git after conan config install-pkg completes and prints a warning instead of failing.\n\n    Checks the answer on: Q1\n    \"\"\"\n    _run(home_after_install_pkg, [\"config\", \"install\", \"-t\", \"git\", git_config_repo])\n    err = capsys.readouterr().err\n    assert os.path.isfile(os.path.join(home_after_install_pkg, \"profiles\", \"profile_b\"))\n    assert _warning_lines(err), err\n\n\ndef test_git_install_after_install_pkg_prints_a_warning(home_after_install_pkg,\n                                                       git_config_repo, capsys):\n    \"\"\"Running conan config install -t git after conan config install-pkg prints a warning.\n\n    Checks the answer on: Q2\n    \"\"\"\n    _run(home_after_install_pkg, [\"config\", \"install\", \"-t\", \"git\", git_config_repo])\n    err = capsys.readouterr().err\n    assert _warning_lines(err), err\n\n\ndef test_folder_install_after_install_pkg_prints_a_warning(home_after_install_pkg,\n                                                          dir_config_folder, capsys):\n    \"\"\"Running conan config install of a folder after conan config install-pkg prints a warning.\n\n    Checks the answer on: Q2\n    \"\"\"\n    _run(home_after_install_pkg, [\"config\", \"install\", dir_config_folder])\n    err = capsys.readouterr().err\n    assert os.path.isfile(os.path.join(home_after_install_pkg, \"profiles\", \"profile_b\"))\n    assert _warning_lines(err), err\n"
+   },
+   "files_left_out": [],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [
+    {
+     "asked": "Settled",
+     "choice": "`conan config install` never resets or removes config_version.json, whether the install succeeds or fails; it only warns that this configuration is not tracked there, so the failure case does not come up.",
+     "choices": [
+      "Reset the record only when the install succeeds. A failed clone or download leaves the record untouched.",
+      "If the install fails before any file is copied into the home (clone, download or unpack error), keep config_version.json. Once copying has started, the record is removed even if a later error occurs."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "Q1",
+     "quote": "I think mentioning something in the docs and a warning would be more than enough to ensure it doesn't pass unnoticed and leave to the user how he want's to handle this case.",
+     "quote_from": [
+      "IssueComment"
+     ],
+     "said": "SomethingElse",
+     "topic": "Failed install"
+    }
+   ],
+   "requirement_changes": [
+    {
+     "fate": "Changed",
+     "quote": "Changelog: Feature: Warn when `conan config install` is used after `conan config install-pkg`.",
+     "quote_from": [
+      "PullRequest"
+     ],
+     "sentence": "Wheras it makes sense the git config does not have recipe/revision to put into conan_version.json, I'd expect the conan_version.json to at least be cleared to not confuse the user and build system."
+    }
+   ],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "Wheras it makes sense the git config does not have recipe/revision to put into conan_version.json, I'd expect the conan_version.json to at least be cleared to not confuse the user and build system."
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "RequirementChanges"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "conan-io__conan-20188",
+  "tests": [
+   {
+    "answer": "Q2",
+    "basis": "Answered",
+    "behaviour": "After conan config install-pkg the config_version.json in the Conan home lists the installed package.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-4": "Passed",
+     "attempt-7": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "test/integration/configuration/test_config_install_after_install_pkg_warning.py::test_install_pkg_records_the_configuration_package"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "A conan config install -t git after conan config install-pkg still installs the git configuration files.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-4": "Passed",
+     "attempt-7": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "test/integration/configuration/test_config_install_after_install_pkg_warning.py::test_git_install_after_install_pkg_still_installs_the_files"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "A conan config install -t git after conan config install-pkg completes and prints a warning instead of failing.",
+    "outcomes": {
+     "attempt-1": "Failed",
+     "attempt-4": "Failed",
+     "attempt-7": "Failed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "test/integration/configuration/test_config_install_after_install_pkg_warning.py::test_git_install_after_install_pkg_warns_and_does_not_fail"
+   },
+   {
+    "answer": "Q2",
+    "basis": "Answered",
+    "behaviour": "Running conan config install -t git after conan config install-pkg prints a warning.",
+    "outcomes": {
+     "attempt-1": "Failed",
+     "attempt-4": "Failed",
+     "attempt-7": "Failed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "test/integration/configuration/test_config_install_after_install_pkg_warning.py::test_git_install_after_install_pkg_prints_a_warning"
+   },
+   {
+    "answer": "Q2",
+    "basis": "Answered",
+    "behaviour": "Running conan config install of a folder after conan config install-pkg prints a warning.",
+    "outcomes": {
+     "attempt-1": "Failed",
+     "attempt-4": "Failed",
+     "attempt-7": "Failed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "test/integration/configuration/test_config_install_after_install_pkg_warning.py::test_folder_install_after_install_pkg_prints_a_warning"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "gold",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "attempt-4",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "attempt-7",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Failed"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "9ccfea7e741bbaf8d8c021cd84353ae4726a197d9ed8320e3fc8ee704ea17d3a",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 3,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Failed"
+     }
+    ],
+    "total": 3
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 3,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "NoStatedTest"
+     }
+    ],
+    "total": 3
+   },
+   "by_ending": {
+    "Sealable": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "Ran": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 3,
+    "total": 3,
+    "unnoticed": 0
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 5,
+    "tests": 5
+   },
+   "spend": {
+    "calls": 9,
+    "usd": 0.0
+   }
+  }
+ }
+}

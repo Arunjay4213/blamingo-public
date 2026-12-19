@@ -1,0 +1,25 @@
+{"step": "prepare.sh judge", "seconds": 1.54, "exit": 0}
+{"step": "build_image.sh plan judge", "seconds": 0.05, "exit": 0}
+{"step": "build_image.sh build judge", "seconds": 1.02, "exit": 0}
+{"phase": "sealed tests on the change", "seconds": 102.91, "verdict": "Passed", "tests": 15}
+{"phase": "planned edits", "count": 150, "by_path": {"connector/src/blamingo_connector/relay.py": 17, "connector/src/blamingo_connector/server.py": 32, "connector/tests/fake_blamingo.py": 13, "server/src/blamingo_server/github.py": 16, "server/src/blamingo_server/relay.py": 1, "vault-repo/e2e/client.py": 31, "vault-repo/tests/scenario_on_fake.py": 40}, "left_out": ["connector/tests/test_tools.py", "server/tests/test_rate_limit.py", "server/tests/test_relay.py", "server/tests/test_task_states.py", "vault-repo/tests/test_e2e_parts.py"], "not_edited": ["connector/README.md", "server/README.md", "vault-repo/README.md", "vault-repo/e2e/run.sh"]}
+{"phase": "one edit", "seconds": 125.28, "path": "server/src/blamingo_server/github.py", "state": "Failed"}
+{"phase": "one edit", "seconds": 125.3, "path": "server/src/blamingo_server/github.py", "state": "Failed"}
+{"phase": "one edit", "seconds": 133.85, "path": "server/src/blamingo_server/github.py", "state": "Failed"}
+{"phase": "one edit", "seconds": 153.7, "path": "server/src/blamingo_server/github.py", "state": "Failed"}
+{"phase": "one edit", "seconds": 144.78, "path": "server/src/blamingo_server/github.py", "state": "Failed"}
+{"phase": "one edit", "seconds": 152.24, "path": "server/src/blamingo_server/github.py", "state": "Failed"}
+{"phase": "one edit", "seconds": 156.91, "path": "server/src/blamingo_server/github.py", "state": "Failed"}
+{"phase": "one edit", "seconds": 146.15, "path": "server/src/blamingo_server/github.py", "state": "Failed"}
+{"phase": "one edit", "seconds": 43.58, "path": "server/src/blamingo_server/github.py", "state": "Failed"}
+{"phase": "one edit", "seconds": 20.44, "path": "server/src/blamingo_server/github.py", "state": "Failed"}
+{"phase": "one edit", "seconds": 78.33, "path": "server/src/blamingo_server/github.py", "state": "Failed"}
+{"phase": "one edit", "seconds": 105.18, "path": "server/src/blamingo_server/github.py", "state": "Passed"}
+{"phase": "one edit", "seconds": 105.57, "path": "server/src/blamingo_server/github.py", "state": "Passed"}
+{"phase": "one edit", "seconds": 83.49, "path": "server/src/blamingo_server/github.py", "state": "Failed"}
+{"phase": "one edit", "seconds": 47.73, "path": "server/src/blamingo_server/github.py", "state": "Failed"}
+{"phase": "one edit", "seconds": 136.41, "path": "server/src/blamingo_server/github.py", "state": "Failed"}
+{"phase": "all edits", "seconds": 485.62, "edits_state": "Ran", "edits": 150}
+{"phase": "proofs", "seconds": 0.0, "proofs_state": "NoRuleToProve"}
+{"phase": "judge_job", "seconds": 589.75, "state": "Passed"}
+{"step": "judge.sh", "seconds": 593.21, "exit": 0}

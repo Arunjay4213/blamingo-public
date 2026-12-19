@@ -1,0 +1,17 @@
+[ruff --version] -> ruff 0.17.3 
+[python -m ruff --version] -> /opt/venv/bin/python: No module named ruff 
+[/opt/venv/bin/python -m ruff --version] -> /opt/venv/bin/python: No module named ruff 
+[ruff check --no-fix xarray/core/dataarray.py] -> All checks passed! 
+[ruff format --check xarray/core/dataarray.py] -> 1 file already formatted 
+[mypy --version] -> mypy 2.4.1 (compiled: yes) 
+[python -m mypy --version] -> mypy 2.4.1 (compiled: yes) 
+[/opt/venv/bin/python -m mypy --version] -> mypy 2.4.1 (compiled: yes) 
+[black --version] -> bash: line 1: black: command not found 
+[python -m black --version] -> /opt/venv/bin/python: No module named black 
+[/opt/venv/bin/python -m black --version] -> /opt/venv/bin/python: No module named black 
+[pre-commit --version] -> pre-commit 4.7.0 
+[pre-commit run --all-files] -> An error has occurred: FatalError: git failed. Is it installed, and are you in a Git repository directory? Check the log at /tmp/.cache/pre-commit/pre-commit.log 
+[pixi --version] -> bash: line 1: pixi: command not found 
+[pixi exec pre-commit run --all-files] -> bash: line 1: pixi: command not found 
+[pixi run -e test-py314-with-typing -- python -m mypy] -> bash: line 1: pixi: command not found 
+[uv run mypy --version] ->   cause: client error (Connect)   cause: dns error   cause: failed to lookup address information: Temporary failure in name resolution 

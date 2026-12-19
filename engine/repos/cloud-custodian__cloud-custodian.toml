@@ -1,0 +1,122 @@
+# Fourth target: the root package (c7n/, the AWS provider) and the two provider packages with the most pull requests,
+# tools/c7n_gcp and tools/c7n_azure. Every key is required; see engine/README.md, section Contracts.
+# Measured on a Linux VM on 2026-11-16. Mine window: 2026-06-01 to 2026-11-16.
+base_image = "python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"
+# A member's dependency, netifaces, has no wheel for arm64 and is built at install.
+system_packages = ["gcc", "libc6-dev"]
+# --frozen installs uv.lock exactly as committed, so an old base commit gets the versions it was tested with.
+# uv reads the pyproject.toml of each package it is asked for, and of no other workspace member.
+dependency_files = [
+    "pyproject.toml", "uv.lock",
+    "tools/c7n_awscc/pyproject.toml", "tools/c7n_azure/pyproject.toml", "tools/c7n_gcp/pyproject.toml",
+    "tools/c7n_kube/pyproject.toml", "tools/c7n_left/pyproject.toml", "tools/c7n_mailer/pyproject.toml",
+    "tools/c7n_oci/pyproject.toml", "tools/c7n_openstack/pyproject.toml", "tools/c7n_org/pyproject.toml",
+    "tools/c7n_policystream/pyproject.toml", "tools/c7n_sphinxext/pyproject.toml",
+    "tools/c7n_tencentcloud/pyproject.toml",
+]
+# What `make install` installs: the dependencies of every workspace member, the dev, addons and lint groups, and the
+# gcp and azure extras. The root's tests use packages only another member brings: tests/test_asg.py imports `mock`
+# (c7n_policystream's) and tests/test_mu.py `setuptools`; with the three packages alone the first did not collect
+# (2026-11-17, task 11301). The lint group is `ruff` and `black`, which `make lint` and `make format` run: without it
+# 36 of 76 stored attempts called a `ruff` that was not there. --no-install-workspace, because the source of the
+# members is not in the image.
+install_command = [
+    "uv", "sync", "--active", "--frozen", "--no-install-workspace", "--no-default-groups", "--all-packages",
+    "--group", "dev", "--group", "addons", "--group", "lint", "--extra", "gcp", "--extra", "azure",
+]
+# No installer setting: every package comes from PyPI, or from the address its lock file names.
+install_env = {}
+# pytest-sugar is in the dev group and replaces pytest's summary line, which the engine reads.
+test_command = ["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "-p", "no:sugar", "{test_files}"]
+test_timeout_seconds = 600
+# `pytest -n auto tests`, with every member's dependencies and what PYTEST_ADDOPTS leaves out, takes 354 s at 2 CPUs
+# (2026-11-17, task 11301).
+attempt_timeout_seconds = 1980
+validate_timeout_seconds = 300
+# The three packages are imported from the checkout. The fake credentials the tests need come from the repo's own
+# test.env, which the pytest-env plugin loads.
+# PYTEST_ADDOPTS leaves out three things that need what no container of this image has (2026-11-17, task 11301):
+# tests/test_doc_examples.py loads every provider, and c7n_awscc's resource index is downloaded when the package is
+# built, which the image cannot do without its source; `custodian version --debug` lists the packages of the installed
+# c7n distribution, and c7n is imported from the checkout, not installed; and the cassette of
+# test_default_bucket_region_is_public is not in the repo, so VCR records it from the network.
+env = { PYTHONPATH = "{checkout}:{checkout}/tools/c7n_gcp:{checkout}/tools/c7n_azure", PYTEST_ADDOPTS = "--ignore=tests/test_doc_examples.py --deselect tests/test_cli.py::VersionTest::test_debug_version --deselect tests/test_aws.py::test_default_bucket_region_is_public" }
+# `make test` is `pytest -n auto tests tools`, and a container shows the machine's 8 cores, so it starts 8 workers.
+# Measured on a Linux VM on 2026-11-17 for `pytest -n auto tests` with 2 CPUs: a peak of 6.9 GiB, done in 341 s. With the
+# 2 GB this config had, 9 such calls of stored attempts were stopped for memory. 8 GB is also the most that three
+# attempts at once can each use on a 32 GB machine.
+container_memory = "8g"
+container_tmp = "512m"
+container_cpus = 2
+container_pids = 256
+# Hidden tests replay recorded cloud responses. The recordings (tests/data/, tools/c7n_gcp/tests/data/,
+# tools/c7n_azure/tests_azure/cassettes/) are test paths, so they travel in the test patch.
+test_globs = ["tests/*", "tools/c7n_gcp/tests/*", "tools/c7n_azure/tests_azure/*"]
+# Most azure resource tests are one folder down, in tests_azure/tests_resources/.
+runnable_test_globs = [
+    "tests/test_*.py", "tests/*/test_*.py",
+    "tools/c7n_gcp/tests/test_*.py", "tools/c7n_gcp/tests/*/test_*.py",
+    "tools/c7n_azure/tests_azure/test_*.py", "tools/c7n_azure/tests_azure/*/test_*.py",
+]
+source_globs = ["c7n/*", "tools/c7n_gcp/c7n_gcp/*", "tools/c7n_azure/c7n_azure/*"]
+# test.env holds the fake credentials and resource names the tests read from the environment. The pytest-env plugin
+# loads it by a setting in pyproject.toml, so no test file names it and the general rule cannot find it.
+test_support_globs = ["test.env"]
+testing_folders = []
+prompt_source = "pr_and_issue"
+public_json_sources = []
+# Every other folder under tools/ is a workspace member with its own dependencies and tests, or a script folder.
+# The image cannot run them.
+unsupported_globs = [
+    "tools/c7n_awscc/*", "tools/c7n_guardian/*", "tools/c7n_kube/*", "tools/c7n_left/*", "tools/c7n_logexporter/*",
+    "tools/c7n_mailer/*", "tools/c7n_oci/*", "tools/c7n_openstack/*", "tools/c7n_org/*", "tools/c7n_policystream/*",
+    "tools/c7n_salactus/*", "tools/c7n_sentry/*", "tools/c7n_sphinxext/*", "tools/c7n_tencentcloud/*",
+    "tools/c7n_terraform/*", "tools/c7n_trailcreator/*", "tools/c7n_traildb/*", "tools/cask/*", "tools/dev/*",
+    "tools/ops/*", "tools/sandbox/*", "tools/utils/*",
+]
+# The image is built from the base commit's uv.lock, so a fix that changes it or a pyproject.toml cannot pass GOLD.
+reject_dependency_changes = true
+checkout_files = {}
+exclude = []
+base_branches = ["main"]
+skipped_tests_allowed = true
+release_note_folder = ""
+lint_install_command = []
+# Bare environment. `make install` is the documented setup: `uv sync --all-packages --locked` with groups and extras.
+bare_system_packages = ["make"]
+# uv reads the pyproject.toml of every workspace member it is asked to sync.
+offline_files = ["tools/*/pyproject.toml"]
+# uv installs a locked package from the address in uv.lock, so offline it can only come from uv's cache: the sync
+# fills the cache with every package of the lock, for every member, group and extra. hatchling and editables are
+# what an editable install of a member needs to build.
+offline_source_command = [
+    "sh", "-c",
+    "uv sync --quiet --frozen --all-packages --all-groups --all-extras --no-install-workspace && /usr/local/bin/python3 -m pip wheel --quiet --disable-pip-version-check --no-cache-dir --wheel-dir {wheelhouse} hatchling editables setuptools wheel",
+]
+
+# Merge gate (engine/README.md, section Merge gate). The repo has no pre-commit config; its CI job Lint runs `make lint`
+# with the lint group of uv.lock (`uv sync --only-group lint --no-install-workspace`), which the prepared image holds
+# at the same locked versions, so both checks are command checks there. Each runs over the whole tree, as `make lint`
+# does, so a base commit that fails one drops it for the task (BaseFails). ruff and black read their settings from
+# pyproject.toml and the Makefile names what black checks, so a change's edits to those are left out. The ruff line,
+# the Lint job and the ruff settings are the same at all 95 Validated base commits
+# (experiments/custodian-gap-2026-11/bases.py). The third line of `make lint`, `terraform fmt -check
+# -recursive .`, needs terraform, which the image does not have (experiments/custodian-gap-2026-11/README.md).
+[[gate]]
+name = "ruff"
+source = ".github/workflows/ci.yml, job Lint, step `Lint Check`: `make lint`, line `uv run --no-project ruff check c7n tests tools`"
+command = ["{python}", "-m", "ruff", "check", "--no-cache", "c7n", "tests", "tools"]
+config_paths = ["pyproject.toml"]
+base_must_pass = true
+
+[[gate]]
+name = "black"
+# The base's own Makefile says what black checks, in one of two forms: `black --check $(FMT_SET)` (51 of the 165
+# Validated tasks, 10475 to 10942) or `black --check .` with an `include` in [tool.black]. Both name the same five
+# folders, tools/c7n_left, c7n_mailer, c7n_oci, c7n_kube and c7n_awscc, which no task of this config may change
+# (unsupported_globs), so a change passes unless it edits one of them. `.` alone, at a base of the first form, checks
+# every file and fails 844 of them.
+source = ".github/workflows/ci.yml, job Lint, step `Lint Check`: `make lint`, line `uv run --no-project black --check $(FMT_SET)` or `... black --check .`"
+command = ["sh", "-c", "exec {python} -m black --check $(sed -n 's/^FMT_SET := //p' Makefile | grep . || echo .)"]
+config_paths = ["pyproject.toml", "Makefile"]
+base_must_pass = true

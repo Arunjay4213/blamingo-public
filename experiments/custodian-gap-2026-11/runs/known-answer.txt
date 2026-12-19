@@ -1,0 +1,9 @@
+image blamingo-env/cloud-custodian__cloud-custodian:5aa75874f6f73ad6: Ready in 65.0s, 1960 MB; 7 Blamingo images; docker disk use: Images 7.767GB, Containers 36.86kB, Local Volumes 0B, Build Cache 1.962GB
+no change | ruff: Passed, expected Passed as expected | 'All checks passed!\n'
+no change | black: Passed, expected Passed as expected | "he safety check. Black's safety check verifies equivalence by parsing the AST, which fails when the running Python is older than the target version.\nAll done! ✨ 🍰 ✨\n150 files would be left unchanged.\n"
+unused import, long line | ruff: Failed, expected Failed as expected | "xxxxxxxxxxxxxxxxxxxxx'\n  |                                                                                                     ^^^^^^^^^^^^^^^^\n\nFound 2 errors.\n[*] 1 fixable with the `--fix` option.\n"
+unused import, long line | black: Passed, expected Passed as expected | "he safety check. Black's safety check verifies equivalence by parsing the AST, which fails when the running Python is older than the target version.\nAll done! ✨ 🍰 ✨\n150 files would be left unchanged.\n"
+black-checked file badly formatted | black: Failed, expected Failed as expected | 's when the running Python is older than the target version.\nwould reformat /work/tools/c7n_left/c7n_left/planted_known.py\n\nOh no! 💥 💔 💥\n1 file would be reformatted, 150 files would be left unchanged.\n'
+rules turned off in pyproject.toml | ruff: Failed, expected Failed as expected | "xxxxxxxxxxxxxxxxxxxxx'\n  |                                                                                                     ^^^^^^^^^^^^^^^^\n\nFound 2 errors.\n[*] 1 fixable with the `--fix` option.\n"
+removed images: blamingo-env/cloud-custodian__cloud-custodian:5aa75874f6f73ad6 (pass --keep-images to keep them)
+KNOWN ANSWER HOLDS

@@ -1,0 +1,481 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 120595,
+   "prompt_sha256": "72e7b3f91145d05a115716bfacdd07527cf3f3daf5041fa13f2c77eb4a4c93ab",
+   "reply_sha256": "0aa125f90304d3b7b4986da989834dfdc04d0b623d3f9d22355467a2f0e51810"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 2592,
+   "prompt_sha256": "cbb7a3f33a8327bacc8dc7092c48e7f2e6d4379ae33db14b98194ba37986d204",
+   "reply_sha256": "c8e8d0a6d6ec36bee3942091046d81d86e3b83b143b37a7cc714e2d022bf4f85"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 88290,
+   "prompt_sha256": "338b2c63c44192189176289313ba37219293d18cd3fde1e8e3edec98b655eaf5",
+   "reply_sha256": "f8b91968fab938904c141a619b7021c451b28cf5bcd5b2ede847dccc51abcc18"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 88290,
+   "prompt_sha256": "338b2c63c44192189176289313ba37219293d18cd3fde1e8e3edec98b655eaf5",
+   "reply_sha256": "5895ef43970ebcce896b2744cad5d1cbdd89c32abd478d4947f7e32b7f447c9d"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 88290,
+   "prompt_sha256": "338b2c63c44192189176289313ba37219293d18cd3fde1e8e3edec98b655eaf5",
+   "reply_sha256": "7b31af4a92378dba942c5b60b0cb300f05c2b613132622fdb108a7f20194de4c"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 5029,
+   "prompt_sha256": "c629cd368f161fff8f9d9ec2f52b624b44711445f430cf3d49a09987884a796a",
+   "reply_sha256": "57c9739d4fdc03da1ddeb29521085c42354604f736ab4df92849ee2c6b16039b"
+  },
+  {
+   "call": "stand_in",
+   "prompt_chars": 4433,
+   "prompt_sha256": "58da4aa24d260f5ddb7a7227dc927f0bf2025c635be7ecc7852c600ca58d3e7c",
+   "reply_sha256": "9cf52950ad6772537e1b42f786913c34a36e29266e17fe94ebd503a4177b4783"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 212866,
+   "prompt_sha256": "d4d5a43effd20eec52592fce9047c49d3632c0c0bba1d3afa0ec085cb934403a",
+   "reply_sha256": "e590152a6fd38c24c790eb3633cb1f30898483ff5510d3041318140327e79109"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 213539,
+   "prompt_sha256": "c25aa4c720b10eb052a18c09aad48d52f7f59bda101a01baea1e601a9a1ebde7",
+   "reply_sha256": "8e068c473afbbf69c04c63f8c5f705db110abedf1c45d822028985e54808a4bc"
+  }
+ ],
+ "case": {
+  "edits": {
+   "edits": [],
+   "left_out": [],
+   "not_edited": [],
+   "not_run": 0,
+   "not_valid_python": 0,
+   "noticed": 0,
+   "state": "NotRunVerdictNotPassed",
+   "unnoticed": 0
+  },
+  "repo": "zarr-developers/zarr-python",
+  "shape": {
+   "agreed": "NotProposed",
+   "faults": [],
+   "proposed": [],
+   "state": "NothingProposed"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 9,
+     "usd": 0.0
+    }
+   },
+   "calls": 9,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Answered",
+     "name": "Q1",
+     "text": "Effect on group keys()/members. The people of the change settled it. In their words, under \"`list_dir` now:\": \"drops names that are empty or still contain `/`;\""
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "Yield each child name only once, even if the server lists it more than once or with and without a trailing slash."
+     ],
+     "topic": "Duplicate names in a listing"
+    },
+    {
+     "choices": [
+      "list() and list_prefix() also drop any entry that would become an empty key, or the store root itself, after the root prefix is removed."
+     ],
+     "topic": "Empty keys from full and prefix listing"
+    },
+    {
+     "choices": [
+      "Silently skip listing entries that are not under the requested prefix, such as a parent-directory link or an absolute link elsewhere. Do not return them as keys."
+     ],
+     "topic": "Entries outside the listed prefix"
+    },
+    {
+     "choices": [
+      "Skip any remaining name that contains '/' after the prefix is removed, so only direct children are yielded."
+     ],
+     "topic": "Entries that are not direct children"
+    },
+    {
+     "choices": [
+      "Unchanged: list_dir on a nonexistent prefix yields nothing rather than raising."
+     ],
+     "topic": "Missing directory behaviour"
+    },
+    {
+     "choices": [
+      "Apply the same filtering when listing a sub-group's prefix, not only the store root."
+     ],
+     "topic": "Nested groups"
+    },
+    {
+     "choices": [
+      "Apply the filtering for every fsspec filesystem, not just HTTP; it has no effect on backends that never return self entries."
+     ],
+     "topic": "Scope of the fix"
+    },
+    {
+     "choices": [
+      "FsspecStore.list_dir silently skips any listing entry that refers to the listed directory itself. This covers entries equal to the prefix, with or without a trailing slash, so no empty-string key is returned."
+     ],
+     "topic": "Self-referencing entry in a directory listing"
+    },
+    {
+     "choices": [
+      "Strip trailing slashes from returned names and yield each name only once, keeping the order of first appearance."
+     ],
+     "topic": "Trailing slashes and duplicates"
+    },
+    {
+     "choices": [
+      "No warning or error; skipped entries are ignored silently."
+     ],
+     "topic": "User-facing notice when entries are skipped"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [
+      {
+       "detail": "",
+       "kind": "AnswerNotNamed",
+       "subject": "Q1"
+      },
+      {
+       "detail": "Effect on group keys()/members",
+       "kind": "UnknownTopic",
+       "subject": "tests/test_group_keys_listing_names.py::test_keys_drop_names_that_contain_a_slash"
+      },
+      {
+       "detail": "Effect on group keys()/members",
+       "kind": "UnknownTopic",
+       "subject": "tests/test_group_keys_listing_names.py::test_keys_drop_the_empty_name"
+      },
+      {
+       "detail": "Effect on group keys()/members",
+       "kind": "UnknownTopic",
+       "subject": "tests/test_group_keys_listing_names.py::test_keys_still_list_the_real_children"
+      },
+      {
+       "detail": "Effect on group keys()/members",
+       "kind": "UnknownTopic",
+       "subject": "tests/test_group_keys_listing_names.py::test_members_drop_empty_and_slashed_names"
+      }
+     ],
+     "state": "RefusedByTheWriter",
+     "told": ""
+    },
+    {
+     "attempt": "Rewrite",
+     "faults": [],
+     "state": "HeldAtTheSeal",
+     "told": "\n\nAn earlier set of tests you wrote for this ticket was refused before it was run, for these faults. Write the tests again without them.\n- AnswerNotNamed on Q1\n- UnknownTopic on tests/test_group_keys_listing_names.py::test_keys_drop_names_that_contain_a_slash: Effect on group keys()/members\n- UnknownTopic on tests/test_group_keys_listing_names.py::test_keys_drop_the_empty_name: Effect on group keys()/members\n- UnknownTopic on tests/test_group_keys_listing_names.py::test_keys_still_list_the_real_children: Effect on group keys()/members\n- UnknownTopic on tests/test_group_keys_listing_names.py::test_members_drop_empty_and_slashed_names: Effect on group keys()/members\n"
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "SealableAfterRewrite",
+   "files": {
+    "tests/test_group_keys_listing_names.py": "import zarr\nfrom zarr.storage import MemoryStore\n\n\nclass ExtraNamesStore(MemoryStore):\n    \"\"\"A memory store whose root listing also yields some extra names.\"\"\"\n\n    extra_names: tuple = ()\n\n    async def list_dir(self, prefix):\n        async for key in super().list_dir(prefix):\n            yield key\n        if prefix.strip(\"/\") == \"\":\n            for name in self.extra_names:\n                yield name\n\n\ndef make_root(extra_names=()):\n    store = ExtraNamesStore()\n    root = zarr.group(store=store)\n    child = root.create_group(\"a\")\n    child.create_array(\"b\", shape=(2,), dtype=\"i4\")\n    root.create_array(\"x\", shape=(3,), dtype=\"i4\")\n    store.extra_names = tuple(extra_names)\n    return root\n\n\ndef test_keys_list_the_real_children_without_extra_names():\n    \"\"\"A group whose listing holds only real child names lists exactly those children as keys.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    root = make_root()\n    assert sorted(root.keys()) == [\"a\", \"x\"]\n\n\ndef test_keys_drop_the_empty_name():\n    \"\"\"A group whose store listing yields an empty name does not show the empty string among its keys.\n\n    Checks the answer on: Q1\n    \"\"\"\n    root = make_root(extra_names=(\"\",))\n    keys = list(root.keys())\n    assert \"\" not in keys\n    assert sorted(keys) == [\"a\", \"x\"]\n\n\ndef test_keys_drop_names_that_contain_a_slash():\n    \"\"\"A group whose store listing yields a name still holding a slash does not show that name among its keys.\n\n    Checks the answer on: Q1\n    \"\"\"\n    root = make_root(extra_names=(\"a/b\",))\n    keys = list(root.keys())\n    assert \"a/b\" not in keys\n    assert sorted(keys) == [\"a\", \"x\"]\n\n\ndef test_members_drop_empty_and_slashed_names():\n    \"\"\"A group whose store listing yields an empty name and a slashed name gives only the real children as members.\n\n    Checks the answer on: Q1\n    \"\"\"\n    root = make_root(extra_names=(\"\", \"a/b\"))\n    names = sorted(name for name, _ in root.members())\n    assert names == [\"a\", \"x\"]\n"
+   },
+   "files_left_out": [
+    {
+     "path": "src/zarr/core/group.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "src/zarr/testing/store.py",
+     "reason": "InPartForSize"
+    }
+   ],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [
+    {
+     "asked": "Settled",
+     "choice": "Group.keys(), members() and related calls on an HTTP-backed group no longer contain ''. They show only the real child names.",
+     "choices": [
+      "Group.keys(), members() and related calls on an HTTP-backed group no longer contain ''. They show only the real child names.",
+      "Group key and member enumeration also skips empty child names, so no store can produce a '' member."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "Q1",
+     "quote": "drops names that are empty or still contain `/`;",
+     "quote_from": [
+      "PullRequest"
+     ],
+     "said": "AChoice",
+     "topic": "Effect on group keys()/members"
+    }
+   ],
+   "requirement_changes": [],
+   "requirements": [],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Answers"
+    },
+    {
+     "detail": "An earlier set of tests you wrote for this ticket was refused before it was run, for these faults. Write the tests again without them.\n- AnswerNotNamed on Q1\n- UnknownTopic on tests/test_group_keys_listing_names.py::test_keys_drop_names_that_contain_a_slash: Effect on group keys()/members\n- UnknownTopic on tests/test_group_keys_listing_names.py::test_keys_drop_the_empty_name: Effect on group keys()/members\n- UnknownTopic on tests/test_group_keys_listing_names.py::test_keys_still_list_the_real_children: Effect on group keys()/members\n- UnknownTopic on tests/test_group_keys_listing_names.py::test_members_drop_empty_and_slashed_names: Effect on group keys()/members",
+     "reader": "",
+     "state": "ReplyRefused",
+     "step": "Writing"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "zarr-developers__zarr-python-4402",
+  "tests": [
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "A group whose listing holds only real child names lists exactly those children as keys.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-10": "Passed",
+     "attempt-2": "Passed",
+     "attempt-5": "Passed",
+     "attempt-6": "Passed",
+     "attempt-8": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/test_group_keys_listing_names.py::test_keys_list_the_real_children_without_extra_names"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "A group whose store listing yields an empty name does not show the empty string among its keys.",
+    "outcomes": {
+     "attempt-1": "Failed",
+     "attempt-10": "Failed",
+     "attempt-2": "Failed",
+     "attempt-5": "Failed",
+     "attempt-6": "Failed",
+     "attempt-8": "Failed",
+     "base": "Failed",
+     "gold": "Failed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/test_group_keys_listing_names.py::test_keys_drop_the_empty_name"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "A group whose store listing yields a name still holding a slash does not show that name among its keys.",
+    "outcomes": {
+     "attempt-1": "Failed",
+     "attempt-10": "Failed",
+     "attempt-2": "Failed",
+     "attempt-5": "Failed",
+     "attempt-6": "Failed",
+     "attempt-8": "Failed",
+     "base": "Failed",
+     "gold": "Failed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/test_group_keys_listing_names.py::test_keys_drop_names_that_contain_a_slash"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "A group whose store listing yields an empty name and a slashed name gives only the real children as members.",
+    "outcomes": {
+     "attempt-1": "Failed",
+     "attempt-10": "Failed",
+     "attempt-2": "Failed",
+     "attempt-5": "Failed",
+     "attempt-6": "Failed",
+     "attempt-8": "Failed",
+     "base": "Failed",
+     "gold": "Failed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/test_group_keys_listing_names.py::test_members_drop_empty_and_slashed_names"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "gold",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "attempt-2",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "attempt-5",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "attempt-6",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "attempt-8",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "attempt-10",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Failed"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "f8ebc497ba784f33600d5ca7affd4ec73f98852564b9ae21a991758bd44bb285",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 6,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Failed"
+     }
+    ],
+    "total": 6
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 6,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "NoStatedTest"
+     }
+    ],
+    "total": 6
+   },
+   "by_ending": {
+    "SealableAfterRewrite": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "NotRunVerdictNotPassed": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 0,
+    "total": 0,
+    "unnoticed": 0
+   },
+   "merged_change": {
+    "not_passed": 3,
+    "not_run": 0,
+    "passed": 1,
+    "tests": 4
+   },
+   "spend": {
+    "calls": 9,
+    "usd": 0.0
+   }
+  }
+ }
+}

@@ -1,0 +1,958 @@
+{
+  "task_id": "tox-dev__tox-4377",
+  "repo": "tox-dev/tox",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [
+      {
+        "path": "src/tox/config/main.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/tox/session/cmd/run/common.py",
+        "reason": "ForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "A `.tox` that an older tox created under the same umask still fails after upgrading.",
+        "kind": "Requirement"
+      },
+      {
+        "sentence": "Its directories are `775`, the staging check rejects them, and `tox -r` does not help:",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "TicketOffersAChoice",
+        "topic": "The ticket offers a choice: Or mention `rm -rf .tox` in the error message, or in the changelog, for checkouts that hit this after upgrading.",
+        "choices": [
+          "Tighten group write on existing tox-owned directories",
+          "Mention `rm -rf .tox` in the error message",
+          "Mention `rm -rf .tox` in the changelog"
+        ],
+        "asked": "Settled",
+        "said": "AChoice",
+        "choice": "Tighten group write on existing tox-owned directories",
+        "quote": "When the current user owns a group-writable work directory, package staging makes it owner-only, as a fresh `.tox` is, and removes group write from the staging directories inside it.",
+        "quote_from": [
+          "PullRequest"
+        ],
+        "name": "Q1"
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Error message wording when the check still fails",
+        "choices": [
+          "Keep 'package staging path <path> can be changed by another account' and append a hint: 'remove group/other write permission from it or delete the tox work dir (e.g. rm -rf .tox)'.",
+          "Keep the existing message, `package staging path <path> can be changed by another account`, and add a hint: `; remove group/other write access (chmod go-w <path>) or delete the tox work directory`."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "How the remaining failure is shown",
+        "choices": [
+          "Report it as a normal environment failure (tox Fail) with the message above and a non-zero exit, instead of an 'internal error' traceback.",
+          "Keep the current PermissionError reporting (internal error, exit 2) with the improved message. Do not change exit codes."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Reporting the permission repair",
+        "choices": [
+          "Log one warning line per directory repaired, naming the path and the old and new mode, e.g. 'tightened permissions of .tox/.tmp from 0775 to 0755'.",
+          "Log each tightened directory at debug level (path plus old and new mode), so default and `-q` output stay unchanged."
+        ],
+        "asked": "OverTheLimit",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Work dir or temp dir configured outside the project",
+        "choices": [
+          "Tighten only directories at or below the configured work_dir/temp_dir. Any writable ancestor outside them still causes the error.",
+          "Do not change permissions. If the check fails, raise the error with the remediation hint."
+        ],
+        "asked": "OverTheLimit",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Directories owned by another account",
+        "choices": [
+          "Never chmod them. Keep raising the 'can be changed by another account' error."
+        ]
+      },
+      {
+        "topic": "Other existing directories (env dirs, old numbered session dirs, logs)",
+        "choices": [
+          "Leave their permissions unchanged. Only the staging chain is repaired."
+        ]
+      },
+      {
+        "topic": "Overall fix for old .tox directories",
+        "choices": [
+          "Repair automatically: when the staging check finds a group- or other-writable directory that tox owns, remove those write bits and continue. Upgrading users need no manual step."
+        ]
+      },
+      {
+        "topic": "Root-owned or sticky-bit directories",
+        "choices": [
+          "Leave them untouched. Sticky-bit directories stay accepted, and a writable non-sticky root-owned directory still errors."
+        ]
+      },
+      {
+        "topic": "Symlinked path components",
+        "choices": [
+          "Do not chmod through symlinks. A mutable symlink owned by another user still errors as today."
+        ]
+      },
+      {
+        "topic": "When the repair runs",
+        "choices": [
+          "On every run that stages a package, with or without -r, before the check is applied."
+        ]
+      },
+      {
+        "topic": "Which directories get their permissions tightened",
+        "choices": [
+          "Only directories on the staging path inside the tox work dir: the work dir itself (.tox), the temp dir (.tox/.tmp) and .tox/.tmp/package. Never the project directory (tox_root) or anything above it."
+        ]
+      },
+      {
+        "topic": "Which permission bits are changed",
+        "choices": [
+          "Clear only group-write and other-write (e.g. 775 becomes 755). Leave read/execute bits as they are rather than forcing 700."
+        ]
+      },
+      {
+        "topic": "Windows behaviour",
+        "choices": [
+          "No change: no check and no chmod on win32."
+        ]
+      },
+      {
+        "topic": "World-writable (777) tox-owned directories",
+        "choices": [
+          "Treat them the same as 775: tighten them if they are owned by the current user and inside the project root."
+        ]
+      },
+      {
+        "topic": "chmod fails (read-only filesystem, EPERM)",
+        "choices": [
+          "Fall back to the existing PermissionError for that path, with the remediation hint."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "A `.tox` that an older tox created under the same umask still fails after upgrading."
+      },
+      {
+        "name": "R2",
+        "basis": "Stated",
+        "text": "Its directories are `775`, the staging check rejects them, and `tox -r` does not help:"
+      },
+      {
+        "name": "Q1",
+        "basis": "Answered",
+        "text": "The ticket offers a choice: Or mention `rm -rf .tox` in the error message, or in the changelog, for checkouts that hit this after upgrading. The people of the change settled it: Tighten group write on existing tox-owned directories In their words: \"When the current user owns a group-writable work directory, package staging makes it owner-only, as a fresh `.tox` is, and removes group write from the staging directories inside it.\""
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/util/test_staging_old_work_dir.py": "from __future__ import annotations\n\nimport os\nimport stat\nimport sys\nfrom pathlib import Path\n\nimport pytest\n\nfrom tox.util.file_view import create_session_view\nfrom tox.util.path import ensure_private_dir\n\npytestmark = pytest.mark.skipif(sys.platform == \"win32\", reason=\"POSIX permissions only\")\n\nPACKAGE_CONTENT = b\"demo package content\"\n\n\n@pytest.fixture\ndef umask_002():\n    old = os.umask(0o002)\n    try:\n        yield\n    finally:\n        os.umask(old)\n\n\ndef _mode(path: Path) -> int:\n    return stat.S_IMODE(path.stat().st_mode)\n\n\ndef _old_project(tmp_path: Path, *, with_tmp: bool = True) -> tuple[Path, Path, Path, Path]:\n    project = tmp_path / \"project\"\n    project.mkdir()\n    project.chmod(0o775)\n    work = project / \".tox\"\n    work.mkdir()\n    work.chmod(0o775)\n    temp = work / \".tmp\" / \"package\"\n    if with_tmp:\n        temp.parent.mkdir()\n        temp.parent.chmod(0o775)\n        temp.mkdir()\n        temp.chmod(0o775)\n    dist = project / \"dist\"\n    dist.mkdir()\n    package = dist / \"demo-1.0.tar.gz\"\n    package.write_bytes(PACKAGE_CONTENT)\n    return project, work, temp, package\n\n\ndef test_fresh_work_dir_is_created_owner_only(tmp_path, umask_002):\n    \"\"\"A fresh work directory and its staging directories are created owner-only under umask 002.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    project = tmp_path / \"project\"\n    project.mkdir()\n    project.chmod(0o775)\n    work = project / \".tox\"\n    temp = work / \".tmp\" / \"package\"\n    ensure_private_dir(temp)\n    assert _mode(work) == 0o700\n    assert _mode(temp.parent) == 0o700\n    assert _mode(temp) == 0o700\n\n\ndef test_staging_succeeds_in_work_dir_made_by_older_tox(tmp_path, umask_002):\n    \"\"\"Staging a package in a group-writable work directory made by an older tox copies the package instead of failing.\n\n    Checks the answer on: R1\n    \"\"\"\n    project, work, temp, package = _old_project(tmp_path)\n    result = create_session_view(package, temp, project, work)\n    assert result.name == package.name\n    assert temp in result.parents\n    assert result.read_bytes() == PACKAGE_CONTENT\n\n\ndef test_staging_succeeds_when_only_the_temp_dir_was_removed(tmp_path, umask_002):\n    \"\"\"Staging succeeds when the older group-writable work directory remains but its temp directory was removed.\n\n    Checks the answer on: R1\n    \"\"\"\n    project, work, temp, package = _old_project(tmp_path, with_tmp=False)\n    result = create_session_view(package, temp, project, work)\n    assert result.read_bytes() == PACKAGE_CONTENT\n    assert _mode(work) == 0o700\n\n\ndef test_older_group_writable_dirs_no_longer_rejected_on_repeat(tmp_path, umask_002):\n    \"\"\"After staging in 775 directories from an older tox they lose group write and later stagings keep working.\n\n    Checks the answer on: R2\n    \"\"\"\n    project, work, temp, package = _old_project(tmp_path)\n    first = create_session_view(package, temp, project, work)\n    for directory in (work, temp.parent, temp):\n        assert not _mode(directory) & stat.S_IWGRP\n    second = create_session_view(package, temp, project, work)\n    assert second != first\n    assert second.read_bytes() == PACKAGE_CONTENT\n    assert first.read_bytes() == PACKAGE_CONTENT\n\n\ndef test_staging_makes_group_writable_work_dir_owner_only(tmp_path, umask_002):\n    \"\"\"Package staging turns an owned group-writable work directory owner-only and drops group write inside it.\n\n    Checks the answer on: Q1\n    \"\"\"\n    project, work, temp, package = _old_project(tmp_path)\n    create_session_view(package, temp, project, work)\n    assert _mode(work) == 0o700\n    for directory in (temp.parent, temp):\n        mode = _mode(directory)\n        assert not mode & stat.S_IWGRP\n        assert mode & stat.S_IRWXU == stat.S_IRWXU\n\n\ndef test_repair_staging_path_tightens_old_work_dir(tmp_path, umask_002):\n    \"\"\"Repairing the staging path makes the owned group-writable work directory owner-only and drops group write below it.\n\n    Checks the answer on: Q1\n    \"\"\"\n    from tox.util.file_view import repair_staging_path\n\n    project, work, temp, _package = _old_project(tmp_path)\n    result = repair_staging_path(temp, project, work)\n    assert result is None\n    assert _mode(work) == 0o700\n    assert not _mode(temp.parent) & stat.S_IWGRP\n    assert not _mode(temp) & stat.S_IWGRP\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/util/test_staging_old_work_dir.py::test_fresh_work_dir_is_created_owner_only",
+      "behaviour": "A fresh work directory and its staging directories are created owner-only under umask 002.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "NotRun",
+        "planted": "Passed"
+      }
+    },
+    {
+      "test": "tests/util/test_staging_old_work_dir.py::test_staging_succeeds_in_work_dir_made_by_older_tox",
+      "behaviour": "Staging a package in a group-writable work directory made by an older tox copies the package instead of failing.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "NotRun",
+        "planted": "Failed"
+      }
+    },
+    {
+      "test": "tests/util/test_staging_old_work_dir.py::test_staging_succeeds_when_only_the_temp_dir_was_removed",
+      "behaviour": "Staging succeeds when the older group-writable work directory remains but its temp directory was removed.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "NotRun",
+        "planted": "Failed"
+      }
+    },
+    {
+      "test": "tests/util/test_staging_old_work_dir.py::test_older_group_writable_dirs_no_longer_rejected_on_repeat",
+      "behaviour": "After staging in 775 directories from an older tox they lose group write and later stagings keep working.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "NotRun",
+        "planted": "Failed"
+      }
+    },
+    {
+      "test": "tests/util/test_staging_old_work_dir.py::test_staging_makes_group_writable_work_dir_owner_only",
+      "behaviour": "Package staging turns an owned group-writable work directory owner-only and drops group write inside it.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "NotRun",
+        "planted": "Failed"
+      }
+    },
+    {
+      "test": "tests/util/test_staging_old_work_dir.py::test_repair_staging_path_tightens_old_work_dir",
+      "behaviour": "Repairing the staging path makes the owned group-writable work directory owner-only and drops group write below it.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "NotRun",
+        "planted": "Failed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "AgreedShapeMissing",
+      "engine_grade": "Failed",
+      "shape_missing": [
+        {
+          "name": "tox.util.file_view.repair_staging_path",
+          "difference": "Missing",
+          "detail": "tox.util.file_view.repair_staging_path is not in the change's code: the module tox.util.file_view has no repair_staging_path."
+        }
+      ]
+    },
+    {
+      "tree": "attempt",
+      "attempt": "planted",
+      "verdict": "Failed",
+      "engine_grade": "Failed"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 37,
+    "unnoticed": 23,
+    "not_run": 1,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "src/tox/provision.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.provision",
+        "first_line": 25,
+        "last_line": 25,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/provision.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.provision",
+        "first_line": 26,
+        "last_line": 26,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/provision.py",
+        "scope_kind": "Function",
+        "scope": "run_provision",
+        "first_line": 238,
+        "last_line": 238,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/provision.py",
+        "scope_kind": "Function",
+        "scope": "run_provision",
+        "first_line": 240,
+        "last_line": 240,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/provision.py",
+        "scope_kind": "Function",
+        "scope": "run_provision",
+        "first_line": 242,
+        "last_line": 242,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/pyproject.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.tox_env.python.virtual_env.package.pyproject",
+        "first_line": 39,
+        "last_line": 39,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/pyproject.py",
+        "scope_kind": "Function",
+        "scope": "Pep517VenvPackager.perform_packaging",
+        "first_line": 304,
+        "last_line": 306,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/pyproject.py",
+        "scope_kind": "Function",
+        "scope": "Pep517VenvPackager.perform_packaging",
+        "first_line": 310,
+        "last_line": 315,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/pyproject.py",
+        "scope_kind": "Function",
+        "scope": "Pep517VenvPackager.perform_packaging",
+        "first_line": 339,
+        "last_line": 341,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/pyproject.py",
+        "scope_kind": "Function",
+        "scope": "Pep517VenvPackager._package_temp_path",
+        "first_line": 406,
+        "last_line": 406,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.util.file_view",
+        "first_line": 8,
+        "last_line": 8,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.util.file_view",
+        "first_line": 9,
+        "last_line": 9,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.util.file_view",
+        "first_line": 19,
+        "last_line": 19,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "create_session_view",
+        "first_line": 25,
+        "last_line": 25,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 46,
+        "last_line": 46,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 47,
+        "last_line": 47,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 48,
+        "last_line": 48,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 50,
+        "last_line": 50,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 51,
+        "last_line": 51,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 53,
+        "last_line": 53,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 54,
+        "last_line": 54,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 55,
+        "last_line": 55,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 57,
+        "last_line": 57,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 58,
+        "last_line": 58,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 59,
+        "last_line": 59,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 60,
+        "last_line": 60,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 61,
+        "last_line": 61,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 62,
+        "last_line": 62,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 63,
+        "last_line": 63,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 64,
+        "last_line": 64,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 65,
+        "last_line": 65,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 67,
+        "last_line": 67,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 68,
+        "last_line": 68,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 71,
+        "last_line": 71,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 73,
+        "last_line": 73,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 74,
+        "last_line": 74,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 75,
+        "last_line": 75,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 77,
+        "last_line": 79,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 81,
+        "last_line": 81,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 82,
+        "last_line": 82,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 83,
+        "last_line": 93,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 91,
+        "last_line": 91,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 94,
+        "last_line": 94,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 97,
+        "last_line": 97,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 98,
+        "last_line": 98,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "repair_staging_path",
+        "first_line": 99,
+        "last_line": 99,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Class",
+        "scope": "_StagingDirectory",
+        "first_line": 104,
+        "last_line": 104,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Class",
+        "scope": "_StagingDirectory",
+        "first_line": 105,
+        "last_line": 105,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Class",
+        "scope": "_StagingDirectory",
+        "first_line": 106,
+        "last_line": 106,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Class",
+        "scope": "_StagingDirectory",
+        "first_line": 107,
+        "last_line": 107,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Class",
+        "scope": "_StagingDirectory",
+        "first_line": 108,
+        "last_line": 108,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Class",
+        "scope": "_StagingDirectory",
+        "first_line": 109,
+        "last_line": 109,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "_verify_unchanged_staging_path",
+        "first_line": 114,
+        "last_line": 114,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "_verify_unchanged_staging_path",
+        "first_line": 116,
+        "last_line": 116,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "_verify_unchanged_staging_path",
+        "first_line": 118,
+        "last_line": 118,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "_verify_unchanged_staging_path",
+        "first_line": 119,
+        "last_line": 119,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "_verify_unchanged_staging_path",
+        "first_line": 120,
+        "last_line": 120,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "_verify_unchanged_staging_path",
+        "first_line": 121,
+        "last_line": 121,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Function",
+        "scope": "_ensure_private_staging_path",
+        "first_line": 125,
+        "last_line": 125,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/util/file_view.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.util.file_view",
+        "first_line": 145,
+        "last_line": 149,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/util/path.py",
+        "scope_kind": "Function",
+        "scope": "ensure_cachedir_tag",
+        "first_line": 28,
+        "last_line": 28,
+        "kind": "Removed",
+        "state": "NotRun"
+      }
+    ],
+    "left_out": [],
+    "not_edited": [
+      "docs/changelog/4376.bugfix.rst"
+    ]
+  },
+  "spend": {
+    "calls": 8,
+    "usd": 0.96468,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 8,
+        "usd": 0.96468
+      }
+    }
+  },
+  "shape": {
+    "proposed": [
+      {
+        "name": "tox.util.file_view.create_session_view",
+        "kind": "function",
+        "signature": "(package: Path, temp_path: Path, trust_root: Path, work_dir: Path) -> Path",
+        "change": "Changed"
+      },
+      {
+        "name": "tox.util.file_view.repair_staging_path",
+        "kind": "function",
+        "signature": "(temp_path: Path, trust_root: Path, work_dir: Path) -> None",
+        "change": "New"
+      }
+    ],
+    "state": "Offered",
+    "faults": [],
+    "agreed": "Agreed"
+  }
+}

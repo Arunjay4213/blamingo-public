@@ -1,0 +1,78 @@
+{
+  "state": "Done",
+  "detail": "",
+  "points": [
+    {
+      "topic": "Allow/deny lists for headers and cookies",
+      "choices": [
+        "Each accepts either a bool or a list of names. Lists act as allowlists and are matched case-insensitively.",
+        "Accept either a bool or a list of names to collect. Matching is case-insensitive for header names and exact for cookie names.",
+        "Accept a boolean only for now; per-name allow/deny lists are deferred."
+      ],
+      "readers_by_choice": {
+        "Each accepts either a bool or a list of names. Lists act as allowlists and are matched case-insensitively.": [
+          "reader-1"
+        ],
+        "Accept either a bool or a list of names to collect. Matching is case-insensitive for header names and exact for cookie names.": [
+          "reader-2"
+        ],
+        "Accept a boolean only for now; per-name allow/deny lists are deferred.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Disagreed",
+      "ask": "Asked",
+      "said": "SomethingElse",
+      "quote": "so if someone provides \"off\", it should be provided as `{ mode: \"off\" }`",
+      "choice": "Key-value options such as headers and cookies take dict inputs with a `mode` key (plus deny/allow lists), not bare strings or plain bool/list values.",
+      "basis": "Answered"
+    },
+    {
+      "topic": "Partially specified dict",
+      "choices": [
+        "Fill any missing keys with the defaults the spec derives from the current `send_default_pii` value.",
+        "Missing keys fall back to their spec default. They do not fall back to `send_default_pii`."
+      ],
+      "readers_by_choice": {
+        "Fill any missing keys with the defaults the spec derives from the current `send_default_pii` value.": [
+          "reader-1",
+          "reader-3"
+        ],
+        "Missing keys fall back to their spec default. They do not fall back to `send_default_pii`.": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Disagreed",
+      "ask": "Asked",
+      "said": "Nothing",
+      "quote": "",
+      "choice": "Fill any missing keys with the defaults the spec derives from the current `send_default_pii` value.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Sub-option key names",
+      "choices": [
+        "Use snake_case versions of the spec's fields: user_info, cookies, http_headers, http_bodies, query_params, gen_ai_inputs, gen_ai_outputs, stack_frame_variables, frame_context_lines.",
+        "Snake_case versions of the spec fields: `user_info`, `cookies`, `http_headers` (with `request`/`response`), `query_params`, `http_bodies`, `gen_ai_inputs`, `gen_ai_outputs`, `stack_frame_variables`."
+      ],
+      "readers_by_choice": {
+        "Use snake_case versions of the spec's fields: user_info, cookies, http_headers, http_bodies, query_params, gen_ai_inputs, gen_ai_outputs, stack_frame_variables, frame_context_lines.": [
+          "reader-1",
+          "reader-3"
+        ],
+        "Snake_case versions of the spec fields: `user_info`, `cookies`, `http_headers` (with `request`/`response`), `query_params`, `http_bodies`, `gen_ai_inputs`, `gen_ai_outputs`, `stack_frame_variables`.": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Disagreed",
+      "ask": "Asked",
+      "said": "Nothing",
+      "quote": "",
+      "choice": "Use snake_case versions of the spec's fields: user_info, cookies, http_headers, http_bodies, query_params, gen_ai_inputs, gen_ai_outputs, stack_frame_variables, frame_context_lines.",
+      "basis": "Assumed"
+    }
+  ]
+}

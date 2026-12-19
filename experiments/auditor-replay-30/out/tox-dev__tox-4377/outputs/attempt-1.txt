@@ -1,0 +1,9 @@
+......F.                                                                 [100%]
+=================================== FAILURES ===================================
+_________ test_repair_makes_work_dir_owner_only_and_drops_group_write __________
+tests/util/test_file_view_old_work_dir_umask.py:156: in test_repair_makes_work_dir_owner_only_and_drops_group_write
+    from tox.util.file_view import repair_staging_path
+E   ImportError: cannot import name 'repair_staging_path' from 'tox.util.file_view' (/work/src/tox/util/file_view.py)
+=========================== short test summary info ============================
+FAILED tests/util/test_file_view_old_work_dir_umask.py::test_repair_makes_work_dir_owner_only_and_drops_group_write
+1 failed, 7 passed in 0.22s

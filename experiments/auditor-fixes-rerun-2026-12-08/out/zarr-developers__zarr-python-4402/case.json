@@ -1,0 +1,444 @@
+{
+  "task_id": "zarr-developers__zarr-python-4402",
+  "repo": "zarr-developers/zarr-python",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "SealableAfterRewrite",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "outline": "Whole",
+    "files_left_out": [
+      {
+        "path": "src/zarr/core/group.py",
+        "reason": "InPartForSize"
+      },
+      {
+        "path": "src/zarr/testing/store.py",
+        "reason": "InPartForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "RequirementChanges",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "Zarr over https returns an empty string in `keys()`",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Group-level defence",
+        "choices": [
+          "Rely on the store fix only; group members()/keys() keep their current behaviour for stores that already list correctly.",
+          "Group key/member iteration ignores an empty child name rather than reporting it or raising an error."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Duplicate child entries",
+        "choices": [
+          "Report each child name once, even if the listing has both 'foo' and 'foo/'."
+        ]
+      },
+      {
+        "topic": "Empty-string keys in general",
+        "choices": [
+          "Never yield an empty string from FsspecStore.list_dir, whatever the backend."
+        ]
+      },
+      {
+        "topic": "Entries outside the listed prefix",
+        "choices": [
+          "Drop entries that are not under the listed prefix, such as parent-directory links or absolute links elsewhere on the server, rather than returning odd relative names."
+        ]
+      },
+      {
+        "topic": "Listing at the store root (empty prefix)",
+        "choices": [
+          "Apply the same filtering when listing the root, without producing a double slash or an empty name."
+        ]
+      },
+      {
+        "topic": "Missing directory",
+        "choices": [
+          "Keep the current behaviour: list_dir on a missing prefix yields nothing and raises no error."
+        ]
+      },
+      {
+        "topic": "Nested entries in list_dir output",
+        "choices": [
+          "Only yield direct children; skip any entry that still contains '/' after making it relative."
+        ]
+      },
+      {
+        "topic": "Root path appearing in list/list_prefix",
+        "choices": [
+          "Also drop the store root, which would become an empty key, from list() and list_prefix() results."
+        ]
+      },
+      {
+        "topic": "Self-referencing entry in directory listing",
+        "choices": [
+          "When the listed directory includes itself (e.g. an HTTP index page that links to its own URL), leave it out of list_dir results, so group keys() never contains ''."
+        ]
+      },
+      {
+        "topic": "Trailing slashes on child entries",
+        "choices": [
+          "Strip trailing '/' from child names, so a subdirectory link 'foo/' is reported as 'foo'."
+        ]
+      },
+      {
+        "topic": "User notification when entries are skipped",
+        "choices": [
+          "No warning or error; the skipped entries are simply not reported."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "Zarr over https returns an empty string in `keys()`"
+      }
+    ],
+    "requirement_changes": [
+      {
+        "sentence": "Zarr over https returns an empty string in `keys()`",
+        "fate": "Unchanged",
+        "quote": "",
+        "quote_from": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "RefusedAtTheSeal",
+        "told": "",
+        "faults": [
+          {
+            "kind": "CannotFollow",
+            "subject": "tests/test_store/test_fsspec_http_keys.py",
+            "detail": "pytest.importorskip('aiohttp')"
+          },
+          {
+            "kind": "CannotFollow",
+            "subject": "tests/test_store/test_fsspec_http_keys.py",
+            "detail": "pytest.importorskip('fsspec')"
+          }
+        ]
+      },
+      {
+        "attempt": "Rewrite",
+        "state": "HeldAtTheSeal",
+        "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- names: CannotFollow on tests/test_store/test_fsspec_http_keys.py: pytest.importorskip('aiohttp')\n- names: CannotFollow on tests/test_store/test_fsspec_http_keys.py: pytest.importorskip('fsspec')\nThe end of pytest's output for that set on the code as it is today:\n_exactly_the_members[2] ________________\n\nhttp_group_url = 'http://127.0.0.1:45321/data.zarr'\n\n    def test_keys_over_http_are_exactly_the_members(http_group_url):\n        \"\"\"A group opened over http lists only the names of its arrays and groups as keys.\n    \n        Checks the answer on: R1\n        \"\"\"\n        z = zarr.open(http_group_url, mode=\"r\")\n>       assert sorted(z.keys()) == [\"a\", \"b\", \"g\"]\nE       AssertionError: assert ['', 'a', 'b', 'g'] == ['a', 'b', 'g']\nE         \nE         At index 0 diff: '' != 'a'\nE         Left contains one more item: 'g'\nE         Use -v to get more diff\n\ntests/test_store/test_fsspec_http_keys.py:87: AssertionError\n________________ test_keys_over_http_are_exactly_the_members[3] ________________\n\nhttp_group_url = 'http://127.0.0.1:41329/data.zarr'\n\n    def test_keys_over_http_are_exactly_the_members(http_group_url):\n        \"\"\"A group opened over http lists only the names of its arrays and groups as keys.\n    \n        Checks the answer on: R1\n        \"\"\"\n        z = zarr.open(http_group_url, mode=\"r\")\n>       assert sorted(z.keys()) == [\"a\", \"b\", \"g\"]\nE       AssertionError: assert ['', 'a', 'b', 'g'] == ['a', 'b', 'g']\nE         \nE         At index 0 diff: '' != 'a'\nE         Left contains one more item: 'g'\nE         Use -v to get more diff\n\ntests/test_store/test_fsspec_http_keys.py:87: AssertionError\n============================= slowest 10 durations =============================\n0.50s teardown tests/test_store/test_fsspec_http_keys.py::test_array_data_reads_over_http[3]\n0.50s teardown tests/test_store/test_fsspec_http_keys.py::test_array_data_reads_over_http[2]\n0.50s teardown tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_include_every_member[3]\n0.49s teardown tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_include_every_member[2]\n0.49s teardown tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[3]\n0.49s teardown tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_are_exactly_the_members[3]\n0.49s teardown tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_are_exactly_the_members[2]\n0.45s teardown tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[2]\n0.05s call     tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_are_exactly_the_members[2]\n0.04s call     tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[2]\n=========================== short test summary info ============================\nFAILED tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[2]\nFAILED tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[3]\nFAILED tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_are_exactly_the_members[2]\nFAILED tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_are_exactly_the_members[3]\n4 failed, 4 passed in 4.64s\n\n",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/test_store/test_fsspec_http_keys.py": "import functools\nimport http.server\nimport io\nimport os\nimport threading\nimport urllib.parse\n\nimport numpy as np\nimport pytest\n\nimport zarr\n\n\nclass SelfLinkingListingHandler(http.server.SimpleHTTPRequestHandler):\n    \"\"\"Serve files, and directory listings that link to the directory itself.\"\"\"\n\n    def list_directory(self, path):\n        url_path = urllib.parse.urlsplit(self.path).path\n        if not url_path.endswith(\"/\"):\n            url_path += \"/\"\n        links = [f'<a href=\"{url_path}\">{url_path}</a>']\n        for name in sorted(os.listdir(path)):\n            suffix = \"/\" if os.path.isdir(os.path.join(path, name)) else \"\"\n            links.append(f'<a href=\"{url_path}{name}{suffix}\">{name}{suffix}</a>')\n        body = (\"<html><body>\" + \"<br>\\n\".join(links) + \"</body></html>\").encode()\n        self.send_response(200)\n        self.send_header(\"Content-Type\", \"text/html; charset=utf-8\")\n        self.send_header(\"Content-Length\", str(len(body)))\n        self.end_headers()\n        return io.BytesIO(body)\n\n    def log_message(self, *args):\n        pass\n\n\n@pytest.fixture(params=[2, 3])\ndef http_group_url(request, tmp_path):\n    root = zarr.open_group(\n        str(tmp_path / \"data.zarr\"), mode=\"w\", zarr_format=request.param\n    )\n    a = root.create_array(\"a\", shape=(4,), dtype=\"i4\", chunks=(2,))\n    a[:] = np.arange(4, dtype=\"i4\")\n    b = root.create_array(\"b\", shape=(3,), dtype=\"f8\", chunks=(3,))\n    b[:] = np.array([1.0, 2.0, 3.0])\n    root.create_group(\"g\")\n\n    handler = functools.partial(SelfLinkingListingHandler, directory=str(tmp_path))\n    server = http.server.ThreadingHTTPServer((\"127.0.0.1\", 0), handler)\n    thread = threading.Thread(target=server.serve_forever, daemon=True)\n    thread.start()\n    host, port = server.server_address[:2]\n    try:\n        yield f\"http://{host}:{port}/data.zarr\"\n    finally:\n        server.shutdown()\n        server.server_close()\n        thread.join(timeout=5)\n\n\ndef test_keys_over_http_do_not_contain_the_empty_string(http_group_url):\n    \"\"\"A group opened over http whose directory listing links to itself has no empty string among its keys.\n\n    Checks the answer on: R1\n    \"\"\"\n    z = zarr.open(http_group_url, mode=\"r\")\n    keys = list(z.keys())\n    assert \"\" not in keys\n    assert {\"a\", \"b\", \"g\"} <= set(keys)\n\n\ndef test_keys_over_http_include_every_member(http_group_url):\n    \"\"\"A group opened over http lists the names of all its arrays and groups among its keys.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    z = zarr.open(http_group_url, mode=\"r\")\n    keys = list(z.keys())\n    assert \"a\" in keys\n    assert \"b\" in keys\n    assert \"g\" in keys\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string",
+      "behaviour": "A group opened over http whose directory listing links to itself has no empty string among its keys.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-5": "Passed",
+        "attempt-6": "Passed",
+        "attempt-8": "Passed",
+        "attempt-10": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_include_every_member",
+      "behaviour": "A group opened over http lists the names of all its arrays and groups among its keys.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-5": "Passed",
+        "attempt-6": "Passed",
+        "attempt-8": "Passed",
+        "attempt-10": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Passed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-2",
+      "verdict": "Passed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-5",
+      "verdict": "Passed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-6",
+      "verdict": "Passed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-8",
+      "verdict": "Passed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-10",
+      "verdict": "Passed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 7,
+    "unnoticed": 5,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "src/zarr/storage/_fsspec.py",
+        "scope_kind": "Module",
+        "scope": "src.zarr.storage._fsspec",
+        "first_line": 3,
+        "last_line": 3,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/zarr/storage/_fsspec.py",
+        "scope_kind": "Function",
+        "scope": "FsspecStore.list_dir",
+        "first_line": 435,
+        "last_line": 435,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/zarr/storage/_fsspec.py",
+        "scope_kind": "Function",
+        "scope": "FsspecStore.list_dir",
+        "first_line": 437,
+        "last_line": 437,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/zarr/storage/_fsspec.py",
+        "scope_kind": "Function",
+        "scope": "FsspecStore.list_dir",
+        "first_line": 438,
+        "last_line": 438,
+        "kind": "Negated",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/zarr/storage/_fsspec.py",
+        "scope_kind": "Function",
+        "scope": "FsspecStore.list_dir",
+        "first_line": 442,
+        "last_line": 442,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/zarr/storage/_fsspec.py",
+        "scope_kind": "Function",
+        "scope": "FsspecStore.list_dir",
+        "first_line": 443,
+        "last_line": 443,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/zarr/storage/_fsspec.py",
+        "scope_kind": "Function",
+        "scope": "FsspecStore.list_dir",
+        "first_line": 444,
+        "last_line": 444,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/zarr/storage/_fsspec.py",
+        "scope_kind": "Function",
+        "scope": "FsspecStore.list_dir",
+        "first_line": 447,
+        "last_line": 447,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/zarr/storage/_fsspec.py",
+        "scope_kind": "Function",
+        "scope": "FsspecStore.list_dir",
+        "first_line": 448,
+        "last_line": 448,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/zarr/storage/_fsspec.py",
+        "scope_kind": "Function",
+        "scope": "FsspecStore.list_dir",
+        "first_line": 449,
+        "last_line": 449,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/zarr/storage/_fsspec.py",
+        "scope_kind": "Function",
+        "scope": "FsspecStore.list_dir",
+        "first_line": 450,
+        "last_line": 450,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/zarr/storage/_fsspec.py",
+        "scope_kind": "Function",
+        "scope": "FsspecStore.list_dir",
+        "first_line": 451,
+        "last_line": 451,
+        "kind": "Removed",
+        "state": "Noticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": [
+      "changes/4402.bugfix.md"
+    ]
+  },
+  "spend": {
+    "calls": 10,
+    "usd": 1.758312,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 10,
+        "usd": 1.758312
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

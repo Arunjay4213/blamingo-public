@@ -1,0 +1,49 @@
+Data set haiku: label baseline, 156 tasks with attempts, 5 with no Pass or Fail
+  cloud-custodian/cloud-custodian:c7n/resources             9/17  Not ready for agents yet
+  zarr-developers/zarr-python:zarr/core                     8/16  Not ready for agents yet
+  conan-io/conan:conan/tools                                8/14  Not ready for agents yet
+  conan-io/conan:conan/api                                  7/12  Not ready for agents yet
+  conan-io/conan:conan/internal                             3/12  Not ready for agents yet
+  zarr-developers/zarr-python:zarr/storage                  5/8   Not ready for agents yet
+  conan-io/conan:conan/cli                                  3/7   Not ready for agents yet
+  cloud-custodian/cloud-custodian:tools/c7n_gcp             2/5   Not ready for agents yet
+  zarr-developers/zarr-python:zarr/api                      2/5   Not ready for agents yet
+  cloud-custodian/cloud-custodian:c7n                       3/4   Not measured, so not ready
+  cloud-custodian/cloud-custodian:c7n/filters               2/4   Not measured, so not ready
+  cloud-custodian/cloud-custodian:tools/c7n_azure           1/4   Not measured, so not ready
+  zarr-developers/zarr-python:zarr/codecs                   2/4   Not measured, so not ready
+  getmoto/moto:moto/cloudformation                          3/3   Not measured, so not ready
+  getmoto/moto:moto/dynamodb                                0/3   Not measured, so not ready
+  getmoto/moto:moto/core                                    1/2   Not measured, so not ready
+  getmoto/moto:moto/ec2                                     1/2   Not measured, so not ready
+  getmoto/moto:moto/ecr                                     2/2   Not measured, so not ready
+  getmoto/moto:moto/servicediscovery                        2/2   Not measured, so not ready
+  getmoto/moto:moto/sqs                                     2/2   Not measured, so not ready
+  getmoto/moto:moto/transfer                                1/2   Not measured, so not ready
+  conan-io/conan:conan/cps                                  0/1   Not measured, so not ready
+  getmoto/moto:moto/appconfig                               1/1   Not measured, so not ready
+  getmoto/moto:moto/athena                                  0/1   Not measured, so not ready
+  getmoto/moto:moto/autoscaling                             0/1   Not measured, so not ready
+  getmoto/moto:moto/cloudwatch                              1/1   Not measured, so not ready
+  getmoto/moto:moto/codebuild                               1/1   Not measured, so not ready
+  getmoto/moto:moto/codedeploy                              1/1   Not measured, so not ready
+  getmoto/moto:moto/cognitoidp                              1/1   Not measured, so not ready
+  getmoto/moto:moto/dms                                     0/1   Not measured, so not ready
+  getmoto/moto:moto/emrserverless                           1/1   Not measured, so not ready
+  getmoto/moto:moto/events                                  1/1   Not measured, so not ready
+  getmoto/moto:moto/fsx                                     0/1   Not measured, so not ready
+  getmoto/moto:moto/glue                                    1/1   Not measured, so not ready
+  getmoto/moto:moto/guardduty                               0/1   Not measured, so not ready
+  getmoto/moto:moto/pipes                                   0/1   Not measured, so not ready
+  getmoto/moto:moto/s3                                      0/1   Not measured, so not ready
+  getmoto/moto:moto/s3control                               1/1   Not measured, so not ready
+  getmoto/moto:moto/s3tables                                1/1   Not measured, so not ready
+  getmoto/moto:moto/stepfunctions                           0/1   Not measured, so not ready
+  getmoto/moto:moto/swf                                     0/1   Not measured, so not ready
+  zarr-developers/zarr-python:zarr                          0/1   Not measured, so not ready
+  qualifying areas (>= 10 tasks): ['cloud-custodian/cloud-custodian:c7n/resources', 'conan-io/conan:conan/api', 'conan-io/conan:conan/internal', 'conan-io/conan:conan/tools', 'zarr-developers/zarr-python:zarr/core']
+  median Spearman 0.051298917604257706, undefined in 0 of 2000 splits
+  label agreement pooled 0.7773, by area {'cloud-custodian/cloud-custodian:c7n/resources': 0.8465, 'conan-io/conan:conan/api': 0.759, 'conan-io/conan:conan/internal': 1.0, 'conan-io/conan:conan/tools': 0.417, 'zarr-developers/zarr-python:zarr/core': 0.864}
+  label agreement, exact hypergeometric on the same counts: {'cloud-custodian/cloud-custodian:c7n/resources': 0.846565199506376, 'conan-io/conan:conan/api': 0.7575757575757576, 'conan-io/conan:conan/internal': 1.0, 'conan-io/conan:conan/tools': 0.40792540792540793, 'zarr-developers/zarr-python:zarr/core': 0.8680652680652681}
+  time split (descriptive): {'areas': {'cloud-custodian/cloud-custodian:c7n/resources': {'earlier': '4/8', 'later': '5/9', 'earlier_label': 'Not ready for agents yet', 'later_label': 'Not ready for agents yet'}, 'conan-io/conan:conan/api': {'earlier': '3/6', 'later': '4/6', 'earlier_label': 'Not ready for agents yet', 'later_label': 'Not ready for agents yet'}, 'conan-io/conan:conan/internal': {'earlier': '2/6', 'later': '1/6', 'earlier_label': 'Not ready for agents yet', 'later_label': 'Not ready for agents yet'}, 'conan-io/conan:conan/tools': {'earlier': '5/7', 'later': '3/7', 'earlier_label': 'A human approves each change', 'later_label': 'Not ready for agents yet'}, 'zarr-developers/zarr-python:zarr/core': {'earlier': '5/8', 'later': '3/8', 'earlier_label': 'Not ready for agents yet', 'later_label': 'Not ready for agents yet'}}, 'spearman': 0.15389675281277312, 'labels_same': 4}
+  VERDICT haiku: {'correlation_part': 'fail', 'label_part': 'pass', 'verdict': 'does not work'}

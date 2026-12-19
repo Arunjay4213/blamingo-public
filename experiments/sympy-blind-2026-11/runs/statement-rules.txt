@@ -1,0 +1,39 @@
+30041:
+  [pull_request] Fixes check errors seen with mypy 2.2.0.
+  [pull_request] Previously mypy checks in CI failed with
+  [pull_request] This is because mypy cannot infer the types correctly in these places. This PR adds overloads so that `Unequality.__new__` and `Add.__new__` are better understood by type checkers.
+30523:
+  [pull_request] `python -m pytest sympy/core/tests sympy/parsing/tests/test_latex.py -q`: 1990 passed, 73 skipped, 2 deselected, 24 xfailed. Both `python bin/test quality` and `ruff check sympy` passed.
+30534:
+  [pull_request] `python -m pytest -q -m 'not slow' sympy/simplify/tests/test_simplify.py`: 65 passed, 2 deselected, 3 xfailed. `python bin/test quality` and `ruff check sympy` passed. The original large-number reprod
+30646:
+  [pull_request] - Quality checks passed (`python bin/test quality`).
+30777:
+  [pull_request] PS C:\Users\Admin\Documents\GitHub\sympy> python bin/test polys -k 15731
+30929:
+  [pull_request] `sympy/core/tests` and `sympy/polys/tests`: 2969 passed, 81 skipped, 29 xfailed. `ruff check` on the four touched files passes.
+30952:
+  [pull_request] The new regressions failed before the revision. All 49 iterable tests, repository quality checks, `ruff check sympy`, and `python bin/mailmap_check.py` passed. The commit author's email and aliases ar
+30954:
+  [pull_request] Regression failed before the fix. Validation: vector suite (121 passed, 2 xfailed), vector argument tests (7 passed), code-quality tests (6 passed), Ruff, and `bin/mailmap_check.py` passed.
+30955:
+  [pull_request] The regression failed before the fix. Tests cover fresh and cached conversion, a proper subgroup, the trivial subgroup, and the whole group. Validation: `test_fp_groups.py` (8 passed, 1 slow test dese
+30977:
+  [pull_request] - Code-quality tests: 6 passed.
+  [pull_request] - Ruff and local author checks passed.
+31072:
+  [pull_request] - Code-quality tests: 6 passed, 1 deselected.
+  [pull_request] - Ruff across `sympy`, diff checks, and the post-commit mailmap check passed.
+31134:
+  [pull_request] - Code-quality tests: 6 passed, 1 deselected.
+  [pull_request] - Ruff across `sympy`, final diff checks, and the post-commit `python bin/mailmap_check.py` passed.
+31140:
+  [pull_request] Local Python 3.14 verification passed: the full non-slow suite (13,446 passed), source doctests (4,731 passed) and documentation examples, code quality, Ruff, invalid-escape compilation, slotscheck, S
+31166:
+  [pull_request] The regression fails before the fix. Local LaTeX tests: 181 passed, 2 xfailed. Printing suite: 943 passed, 157 skipped, 9 xfailed. Quality, Ruff, author validation, and both LaTeX doctests passed. Ful
+31172:
+  [pull_request] The regression fails before the fix. Local printing suite: 945 passed, 157 skipped, 9 xfailed. Quality, Ruff, mypy (1557 files), author validation, whitespace checks, and the JavaScript-printer doctes
+31195:
+  [pull_request] - **SymPy code quality:** 6 passed
+  [pull_request] - **Ruff:** Passed
+sympy/sympy: 16 of 100 Validated statements name a gated rule or a Code Quality step; lines by part: {'pull_request': 22}

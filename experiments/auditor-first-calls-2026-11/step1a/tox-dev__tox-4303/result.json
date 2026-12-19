@@ -1,0 +1,469 @@
+{
+  "task_id": "tox-dev__tox-4303",
+  "merged_at": "2026-10-30T17:54:06Z",
+  "authorship": "NotStated",
+  "ticket_source": "PullRequestText",
+  "ticket_chars": 714,
+  "other_items": 0,
+  "repo_notes_chars": 37123,
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Mask text",
+          "choice": "Replace the secret value with the same mask string that command logs already use. The flag name and '=' stay visible, e.g. --token=***."
+        },
+        {
+          "topic": "Which flag names count as secret",
+          "choice": "Use the same secret-name list and matching as command-log redaction (names containing password, token, secret, key, auth and similar), matched case-insensitively."
+        },
+        {
+          "topic": "Flag prefix forms covered",
+          "choice": "Only the double-dash --name=value form is masked. Single-dash -n=value and space-separated --name value are left unchanged."
+        },
+        {
+          "topic": "Where a secret value ends",
+          "choice": "Mask from after '=' up to the next whitespace. If the masked value contains a ';', keep masking through the end of the whole value rather than stopping at the semicolon."
+        },
+        {
+          "topic": "Secret flags after a semicolon",
+          "choice": "A secret flag that starts right after ';' (with or without spaces) is detected and masked just like one at the start of the value."
+        },
+        {
+          "topic": "Empty secret value",
+          "choice": "Leave --token= with an empty value unchanged, since there is nothing to hide."
+        },
+        {
+          "topic": "Help values covered",
+          "choice": "Redact every default shown in tox -h, whatever its source (TOX_ environment variable or user config file). Redact the complete rendered string, not each list element separately."
+        },
+        {
+          "topic": "Non-string help defaults",
+          "choice": "Turn the default into its normal displayed string first, then redact it, so list and override defaults are masked the same way."
+        },
+        {
+          "topic": "Warning content when redaction changed the value",
+          "choice": "Show the environment variable name and the redacted value, and give only the exception's short class name (e.g. ValueError) with no message."
+        },
+        {
+          "topic": "Warning content when nothing was redacted",
+          "choice": "Keep the existing warning unchanged, including the full exception text."
+        },
+        {
+          "topic": "Effect on parsed values",
+          "choice": "Redaction only changes what is displayed. The real unmasked values are still used for configuration and execution."
+        }
+      ]
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Replacement text for a masked secret",
+          "choice": "Use the same mask string the command-log redactor already prints (e.g. `***`), so help, warnings and logs look identical"
+        },
+        {
+          "topic": "Which flag names count as secret",
+          "choice": "Exactly the set the existing command-log redactor treats as secret, with the same case handling and partial-name matching; no new names added"
+        },
+        {
+          "topic": "What is kept visible around a masked flag",
+          "choice": "Keep the `--name=` prefix and replace only the value part after `=`"
+        },
+        {
+          "topic": "Where a secret flag is recognised inside a value",
+          "choice": "At the start of the value, after whitespace, and after `;`; not after commas or other punctuation"
+        },
+        {
+          "topic": "Extent of a masked secret containing `;`",
+          "choice": "Mask from after `=` through the end of the complete value, hiding any later text including subsequent flags"
+        },
+        {
+          "topic": "Secret flag with empty value (`--token=`)",
+          "choice": "Leave unchanged, since there is nothing to hide"
+        },
+        {
+          "topic": "Single-dash and space-separated forms",
+          "choice": "Not masked: only the `--name=value` form is redacted, and `--name value` and `-n=value` are shown as-is"
+        },
+        {
+          "topic": "Help defaults sourced from the user config file rather than TOX_ env vars",
+          "choice": "Redact them too: every default shown in `tox -h` goes through the redactor whatever its source"
+        },
+        {
+          "topic": "List or multi-value defaults in help",
+          "choice": "Redact each element as a complete value before joining them for display"
+        },
+        {
+          "topic": "Non-string defaults (bool, int, None) in help",
+          "choice": "Display unchanged"
+        },
+        {
+          "topic": "Effect on the actual parsed value",
+          "choice": "Redaction affects display only; the option still receives the real unmasked value"
+        },
+        {
+          "topic": "Warning text when redaction changed the value",
+          "choice": "Show the env var name, the redacted value, the target type and only the exception class name (e.g. `ValueError`), with no exception message"
+        },
+        {
+          "topic": "Warning text when redaction did not change the value",
+          "choice": "Keep the current message, including the full exception text"
+        },
+        {
+          "topic": "Warning level and fallback behaviour",
+          "choice": "Unchanged: still a warning, and the option still falls back as before after the failed conversion"
+        }
+      ]
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Which flag names count as secret",
+          "choice": "Reuse the same secret-name rule that command logs already use, so help, warnings and logs mask exactly the same flags."
+        },
+        {
+          "topic": "Mask placeholder text",
+          "choice": "Replace the value with the same placeholder command logs use (e.g. `--token=***`), keeping the flag name and `=` visible."
+        },
+        {
+          "topic": "Matching of flag names by case",
+          "choice": "Match secret flag names case-insensitively, the same as the existing log redactor."
+        },
+        {
+          "topic": "Which help values are masked",
+          "choice": "Mask every default shown in `tox -h`, whether it came from a TOX_ environment variable or from the ini/config file."
+        },
+        {
+          "topic": "List-valued options in help",
+          "choice": "Mask each element of a list default (such as multiple overrides) on its own, keeping the list shape."
+        },
+        {
+          "topic": "Multiple secret flags in one value",
+          "choice": "Mask every secret flag in the value, not only the first."
+        },
+        {
+          "topic": "Where an inline flag must start to be recognised",
+          "choice": "Only treat `--name=` as a flag at the start of the value, after whitespace, or after `;`; leave text glued to other characters (e.g. `foo--token=x`) unchanged."
+        },
+        {
+          "topic": "Semicolon inside a secret value",
+          "choice": "Once a secret starts, mask everything through the end of the value, including any later `;` and text after it."
+        },
+        {
+          "topic": "Single-dash and space-separated forms",
+          "choice": "Leave `-x=value` and `--name value` forms unmasked, as the ticket states for the space-separated form."
+        },
+        {
+          "topic": "Empty secret value",
+          "choice": "Leave `--token=` with nothing after it as is, since there is nothing to hide."
+        },
+        {
+          "topic": "Warning text when the value was masked",
+          "choice": "Show the env var name, the masked value and only the exception class name (e.g. `ValueError`), with no exception message."
+        },
+        {
+          "topic": "Warning text when nothing was masked",
+          "choice": "Keep the current warning unchanged, including the full exception message."
+        },
+        {
+          "topic": "Non-secret flags in the same value",
+          "choice": "Show non-secret flags and other text in help and warnings unchanged."
+        }
+      ]
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": ""
+  },
+  "stand_in": {
+    "state": "Done",
+    "detail": ""
+  },
+  "agreed": [
+    {
+      "topic": "Empty secret value",
+      "choices": [
+        "Leave --token= with an empty value unchanged, since there is nothing to hide."
+      ],
+      "readers_by_choice": {
+        "Leave --token= with an empty value unchanged, since there is nothing to hide.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Flag prefix forms covered",
+      "choices": [
+        "Only the double-dash --name=value form is masked. Single-dash -n=value and space-separated --name value are left unchanged."
+      ],
+      "readers_by_choice": {
+        "Only the double-dash --name=value form is masked. Single-dash -n=value and space-separated --name value are left unchanged.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Help values covered",
+      "choices": [
+        "Redact every default shown in tox -h, whatever its source (TOX_ environment variable or user config file). Redact the complete rendered string, not each list element separately."
+      ],
+      "readers_by_choice": {
+        "Redact every default shown in tox -h, whatever its source (TOX_ environment variable or user config file). Redact the complete rendered string, not each list element separately.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Mask text",
+      "choices": [
+        "Replace the secret value with the same mask string that command logs already use. The flag name and '=' stay visible, e.g. --token=***."
+      ],
+      "readers_by_choice": {
+        "Replace the secret value with the same mask string that command logs already use. The flag name and '=' stay visible, e.g. --token=***.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Secret flags after a semicolon",
+      "choices": [
+        "A secret flag that starts right after ';' (with or without spaces) is detected and masked just like one at the start of the value."
+      ],
+      "readers_by_choice": {
+        "A secret flag that starts right after ';' (with or without spaces) is detected and masked just like one at the start of the value.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Warning content when nothing was redacted",
+      "choices": [
+        "Keep the existing warning unchanged, including the full exception text."
+      ],
+      "readers_by_choice": {
+        "Keep the existing warning unchanged, including the full exception text.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Which flag names count as secret",
+      "choices": [
+        "Use the same secret-name list and matching as command-log redaction (names containing password, token, secret, key, auth and similar), matched case-insensitively."
+      ],
+      "readers_by_choice": {
+        "Use the same secret-name list and matching as command-log redaction (names containing password, token, secret, key, auth and similar), matched case-insensitively.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    }
+  ],
+  "questions": [
+    {
+      "topic": "Effect on parsed values",
+      "choices": [
+        "Redaction only changes what is displayed. The real unmasked values are still used for configuration and execution."
+      ],
+      "readers_by_choice": {
+        "Redaction only changes what is displayed. The real unmasked values are still used for configuration and execution.": [
+          "reader-1",
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "Multiple secret flags in one value",
+      "choices": [
+        "Mask every secret flag in the value, not only the first."
+      ],
+      "readers_by_choice": {
+        "Mask every secret flag in the value, not only the first.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-2"
+      ]
+    },
+    {
+      "topic": "Non-secret flags in the same value",
+      "choices": [
+        "Show non-secret flags and other text in help and warnings unchanged."
+      ],
+      "readers_by_choice": {
+        "Show non-secret flags and other text in help and warnings unchanged.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-2"
+      ]
+    },
+    {
+      "topic": "Non-string defaults (bool, int, None) in help",
+      "choices": [
+        "Display unchanged"
+      ],
+      "readers_by_choice": {
+        "Display unchanged": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "Non-string help defaults",
+      "choices": [
+        "Turn the default into its normal displayed string first, then redact it, so list and override defaults are masked the same way.",
+        "Redact each element as a complete value before joining them for display"
+      ],
+      "readers_by_choice": {
+        "Turn the default into its normal displayed string first, then redact it, so list and override defaults are masked the same way.": [
+          "reader-1"
+        ],
+        "Redact each element as a complete value before joining them for display": [
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Warning content when redaction changed the value",
+      "choices": [
+        "Show the environment variable name and the redacted value, and give only the exception's short class name (e.g. ValueError) with no message.",
+        "Show the env var name, the redacted value, the target type and only the exception class name (e.g. `ValueError`), with no exception message"
+      ],
+      "readers_by_choice": {
+        "Show the environment variable name and the redacted value, and give only the exception's short class name (e.g. ValueError) with no message.": [
+          "reader-1",
+          "reader-3"
+        ],
+        "Show the env var name, the redacted value, the target type and only the exception class name (e.g. `ValueError`), with no exception message": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Warning level and fallback behaviour",
+      "choices": [
+        "Unchanged: still a warning, and the option still falls back as before after the failed conversion"
+      ],
+      "readers_by_choice": {
+        "Unchanged: still a warning, and the option still falls back as before after the failed conversion": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "Where a secret value ends",
+      "choices": [
+        "Mask from after '=' up to the next whitespace. If the masked value contains a ';', keep masking through the end of the whole value rather than stopping at the semicolon.",
+        "Mask from after `=` through the end of the complete value, hiding any later text including subsequent flags"
+      ],
+      "readers_by_choice": {
+        "Mask from after '=' up to the next whitespace. If the masked value contains a ';', keep masking through the end of the whole value rather than stopping at the semicolon.": [
+          "reader-1"
+        ],
+        "Mask from after `=` through the end of the complete value, hiding any later text including subsequent flags": [
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    }
+  ],
+  "answers": [
+    {
+      "topic": "Effect on parsed values",
+      "choice": "Redaction only changes what is displayed. The real unmasked values are still used for configuration and execution.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Multiple secret flags in one value",
+      "choice": "Mask every secret flag in the value, not only the first.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Non-secret flags in the same value",
+      "choice": "Show non-secret flags and other text in help and warnings unchanged.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Non-string defaults (bool, int, None) in help",
+      "choice": "Display unchanged",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Non-string help defaults",
+      "choice": "Redact each element as a complete value before joining them for display",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Warning content when redaction changed the value",
+      "choice": "Show the environment variable name and the redacted value, and give only the exception's short class name (e.g. ValueError) with no message.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Warning level and fallback behaviour",
+      "choice": "Unchanged: still a warning, and the option still falls back as before after the failed conversion",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Where a secret value ends",
+      "choice": "Mask from after `=` through the end of the complete value, hiding any later text including subsequent flags",
+      "basis": "Assumed"
+    }
+  ],
+  "tests": {
+    "state": "NotTried",
+    "detail": "tests were not asked for in this run",
+    "files": {},
+    "behaviours": {}
+  },
+  "usd": 0.347584
+}

@@ -1,0 +1,526 @@
+{
+  "task_id": "conan-io__conan-20163",
+  "repo": "conan-io/conan",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "outline": "Whole",
+    "files_left_out": [
+      {
+        "path": "conan/api/subapi/upload.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "conan/internal/rest/client_routes.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "conan/internal/model/conf.py",
+        "reason": "ForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "NotTried",
+        "detail": "No question was asked."
+      },
+      {
+        "step": "RequirementChanges",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "Ideally, the compressed package would be forked straight into the `download_cache` (when configured), so that a following download of the new package is reduced to a noop.",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [],
+    "assumptions": [
+      {
+        "topic": "Cache entry identity",
+        "choices": [
+          "Keyed by the same remote file URL that a download of that revision would request, so entries are per remote."
+        ]
+      },
+      {
+        "topic": "Concurrent access and partial copies",
+        "choices": [
+          "Use the same per-entry lock and dirty marker as downloads, so a concurrent download never sees a half-written file."
+        ]
+      },
+      {
+        "topic": "Deduplicated uploads",
+        "choices": [
+          "Files the server reports as already present via checksum deploy still populate the cache."
+        ]
+      },
+      {
+        "topic": "Dry-run uploads",
+        "choices": [
+          "Nothing is written to the download cache when no actual upload happens."
+        ]
+      },
+      {
+        "topic": "Errors writing to the cache",
+        "choices": [
+          "Emit a warning and continue; the upload itself does not fail because of a cache write problem."
+        ]
+      },
+      {
+        "topic": "Existing cache entry for same file",
+        "choices": [
+          "Overwrite it with the freshly uploaded file, protected by the same per-entry lock and dirty-marker mechanism used by downloads."
+        ]
+      },
+      {
+        "topic": "Failed uploads",
+        "choices": [
+          "A file is put into the cache only after its upload succeeds; files that failed to upload are not cached."
+        ]
+      },
+      {
+        "topic": "Metadata files",
+        "choices": [
+          "Not stored in the download cache, matching download behaviour where metadata is never cached."
+        ]
+      },
+      {
+        "topic": "Relative download_cache path",
+        "choices": [
+          "Raise the existing 'core.download:download_cache must be an absolute path' error before any upload starts."
+        ]
+      },
+      {
+        "topic": "Skipped uploads",
+        "choices": [
+          "Recipes and packages skipped because they already exist on the remote do not populate the cache."
+        ]
+      },
+      {
+        "topic": "User-visible output",
+        "choices": [
+          "No new info-level messages; only a verbose/debug line noting the file was stored in the download cache."
+        ]
+      },
+      {
+        "topic": "When the feature is active",
+        "choices": [
+          "Automatically whenever core.download:download_cache is configured; no new configuration option is added."
+        ]
+      },
+      {
+        "topic": "Which artifacts populate the cache",
+        "choices": [
+          "Both recipe and package uploads. Every uploaded non-metadata file (conanfile.py, conanmanifest.txt, conaninfo.txt and the compressed export/sources/package archives) is stored, so a later download needs no network transfer."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "Ideally, the compressed package would be forked straight into the `download_cache` (when configured), so that a following download of the new package is reduced to a noop."
+      }
+    ],
+    "requirement_changes": [
+      {
+        "sentence": "Ideally, the compressed package would be forked straight into the `download_cache` (when configured), so that a following download of the new package is reduced to a noop.",
+        "fate": "Unchanged",
+        "quote": "",
+        "quote_from": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "test/unittests/client/rest/test_download_cache_populated_on_upload.py": "import os\n\nfrom conan.api.model import PkgReference, RecipeReference\nfrom conan.internal.model.conf import ConfDefinition\nfrom conan.internal.rest.caching_file_downloader import ConanInternalCacheDownloader\nfrom conan.internal.rest.download_cache import DownloadCache\nfrom conan.internal.rest.rest_client_v2 import RestV2Methods\n\n\nclass FakeResponse:\n    def __init__(self, status_code=201, content=b\"\"):\n        self.status_code = status_code\n        self.ok = status_code < 400\n        self.content = content\n        self.text = content.decode()\n        self.headers = {}\n        self.charset = None\n\n    def raise_for_status(self):\n        pass\n\n\nclass RecordingUploadRequester:\n    def __init__(self):\n        self.puts = []\n\n    def put(self, url, data=None, **kwargs):\n        content = data.read() if hasattr(data, \"read\") else data\n        self.puts.append((url, content))\n        return FakeResponse(201)\n\n\nclass NoNetworkRequester:\n    def __init__(self):\n        self.calls = []\n\n    def get(self, url, **kwargs):\n        self.calls.append((\"get\", url))\n        raise AssertionError(\"network access not expected: %s\" % url)\n\n    def head(self, url, **kwargs):\n        self.calls.append((\"head\", url))\n        raise AssertionError(\"network access not expected: %s\" % url)\n\n    def put(self, url, **kwargs):\n        self.calls.append((\"put\", url))\n        raise AssertionError(\"network access not expected: %s\" % url)\n\n\ndef make_conf(download_cache_folder):\n    conf = ConfDefinition()\n    conf.loads(\"core.download:download_cache=%s\" % download_cache_folder)\n    return conf\n\n\ndef make_package_files(folder):\n    os.makedirs(folder, exist_ok=True)\n    files = {}\n    contents = {\"conan_package.tgz\": b\"compressed-package-bytes-1234567890\",\n                \"conaninfo.txt\": b\"[settings]\\n\",\n                \"conanmanifest.txt\": b\"123\\nconaninfo.txt: abc\\n\"}\n    for name, content in contents.items():\n        path = os.path.join(folder, name)\n        with open(path, \"wb\") as f:\n            f.write(content)\n        files[name] = path\n    return files, contents\n\n\ndef make_pref():\n    ref = RecipeReference.loads(\"pkg/1.0#rrev1\")\n    return PkgReference(ref, \"pkgid1\", \"prev1\")\n\n\ndef read_bytes(path):\n    with open(path, \"rb\") as f:\n        return f.read()\n\n\ndef test_download_with_cache_entry_copies_file_without_network(tmp_path):\n    \"\"\"A download of a url already present in the download cache copies the cached file without touching the network.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    cache_folder = str(tmp_path / \"dlcache\")\n    url = \"http://fake.remote/v2/conans/pkg/1.0/_/_/revisions/rrev1/files/conan_export.tgz\"\n    cached, _ = DownloadCache(cache_folder).cached_path(url)\n    os.makedirs(os.path.dirname(cached), exist_ok=True)\n    with open(cached, \"wb\") as f:\n        f.write(b\"already-cached\")\n\n    requester = NoNetworkRequester()\n    downloader = ConanInternalCacheDownloader(requester, make_conf(cache_folder))\n    dest = str(tmp_path / \"dest\" / \"conan_export.tgz\")\n    downloader.download(url, dest, auth=None, verify_ssl=True, retry=0, retry_wait=0)\n\n    assert read_bytes(dest) == b\"already-cached\"\n    assert requester.calls == []\n\n\ndef test_upload_package_sends_all_files_to_remote(tmp_path):\n    \"\"\"Uploading a package with a download cache configured still sends every package file to the remote.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    cache_folder = str(tmp_path / \"dlcache\")\n    files, contents = make_package_files(str(tmp_path / \"download_pkg\"))\n    requester = RecordingUploadRequester()\n    api = RestV2Methods(\"http://fake.remote/v2\", None, requester, make_conf(cache_folder), True)\n\n    api.upload_package(make_pref(), files)\n\n    uploaded = {url.rsplit(\"/\", 1)[-1]: content for url, content in requester.puts}\n    assert uploaded == contents\n\n\ndef test_cache_file_makes_following_download_a_noop(tmp_path):\n    \"\"\"A file forked into the download cache for a url is served by a later download of that url with no network access.\n\n    Checks the answer on: R1\n    \"\"\"\n    cache_folder = str(tmp_path / \"dlcache\")\n    src = str(tmp_path / \"src\" / \"conan_package.tgz\")\n    os.makedirs(os.path.dirname(src))\n    with open(src, \"wb\") as f:\n        f.write(b\"fresh-package-content\")\n    url = \"http://fake.remote/v2/conans/pkg/1.0/_/_/revisions/rrev1/packages/pid/revisions/prev1/files/conan_package.tgz\"\n\n    DownloadCache(cache_folder).cache_file(url, src)\n\n    requester = NoNetworkRequester()\n    downloader = ConanInternalCacheDownloader(requester, make_conf(cache_folder))\n    dest = str(tmp_path / \"dest\" / \"conan_package.tgz\")\n    downloader.download(url, dest, auth=None, verify_ssl=True, retry=0, retry_wait=0)\n\n    assert read_bytes(dest) == b\"fresh-package-content\"\n    assert requester.calls == []\n\n\ndef test_cache_file_stores_copy_at_cached_path_and_keeps_source(tmp_path):\n    \"\"\"Forking a file into the download cache stores its content at the cached path of the url and leaves the source file in place.\n\n    Checks the answer on: R1\n    \"\"\"\n    cache_folder = str(tmp_path / \"dlcache\")\n    src = str(tmp_path / \"src\" / \"conan_package.tgz\")\n    os.makedirs(os.path.dirname(src))\n    with open(src, \"wb\") as f:\n        f.write(b\"some-bytes\")\n    url = \"http://fake.remote/v2/some/file/conan_package.tgz\"\n\n    cache = DownloadCache(cache_folder)\n    cache.cache_file(url, src)\n\n    cached, _ = cache.cached_path(url)\n    assert read_bytes(cached) == b\"some-bytes\"\n    assert read_bytes(src) == b\"some-bytes\"\n\n\ndef test_uploaded_compressed_package_is_served_from_download_cache(tmp_path):\n    \"\"\"After uploading a package with a download cache configured, downloading its compressed package from the same url needs no network access.\n\n    Checks the answer on: R1\n    \"\"\"\n    cache_folder = str(tmp_path / \"dlcache\")\n    files, contents = make_package_files(str(tmp_path / \"download_pkg\"))\n    requester = RecordingUploadRequester()\n    conf = make_conf(cache_folder)\n    api = RestV2Methods(\"http://fake.remote/v2\", None, requester, conf, True)\n\n    api.upload_package(make_pref(), files)\n\n    tgz_urls = [url for url, _ in requester.puts if url.endswith(\"conan_package.tgz\")]\n    assert len(tgz_urls) == 1\n    tgz_url = tgz_urls[0]\n\n    no_net = NoNetworkRequester()\n    downloader = ConanInternalCacheDownloader(no_net, conf)\n    dest = str(tmp_path / \"consumer\" / \"conan_package.tgz\")\n    downloader.download(tgz_url, dest, auth=None, verify_ssl=True, retry=0, retry_wait=0)\n\n    assert read_bytes(dest) == contents[\"conan_package.tgz\"]\n    assert no_net.calls == []\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "test/unittests/client/rest/test_download_cache_populated_on_upload.py::test_download_with_cache_entry_copies_file_without_network",
+      "behaviour": "A download of a url already present in the download cache copies the cached file without touching the network.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-4": "Passed",
+        "attempt-7": "Passed"
+      }
+    },
+    {
+      "test": "test/unittests/client/rest/test_download_cache_populated_on_upload.py::test_upload_package_sends_all_files_to_remote",
+      "behaviour": "Uploading a package with a download cache configured still sends every package file to the remote.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-4": "Passed",
+        "attempt-7": "Passed"
+      }
+    },
+    {
+      "test": "test/unittests/client/rest/test_download_cache_populated_on_upload.py::test_cache_file_makes_following_download_a_noop",
+      "behaviour": "A file forked into the download cache for a url is served by a later download of that url with no network access.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Failed",
+        "attempt-4": "Failed",
+        "attempt-7": "Failed"
+      }
+    },
+    {
+      "test": "test/unittests/client/rest/test_download_cache_populated_on_upload.py::test_cache_file_stores_copy_at_cached_path_and_keeps_source",
+      "behaviour": "Forking a file into the download cache stores its content at the cached path of the url and leaves the source file in place.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Failed",
+        "attempt-4": "Failed",
+        "attempt-7": "Failed"
+      }
+    },
+    {
+      "test": "test/unittests/client/rest/test_download_cache_populated_on_upload.py::test_uploaded_compressed_package_is_served_from_download_cache",
+      "behaviour": "After uploading a package with a download cache configured, downloading its compressed package from the same url needs no network access.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-4": "Passed",
+        "attempt-7": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "Has"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Failed",
+      "engine_grade": "Failed",
+      "shape": "Lacks",
+      "shape_missing": [
+        {
+          "name": "conan.internal.rest.download_cache.DownloadCache.cache_file",
+          "difference": "Missing",
+          "detail": "conan.internal.rest.download_cache.DownloadCache.cache_file is not in the change's code: the module conan.internal.rest.download_cache has no DownloadCache.cache_file."
+        }
+      ],
+      "shape_failures": "FailedOnlyAtTheShape"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-4",
+      "verdict": "Failed",
+      "engine_grade": "Failed",
+      "shape": "Lacks",
+      "shape_missing": [
+        {
+          "name": "conan.internal.rest.download_cache.DownloadCache.cache_file",
+          "difference": "Missing",
+          "detail": "conan.internal.rest.download_cache.DownloadCache.cache_file is not in the change's code: the module conan.internal.rest.download_cache has no DownloadCache.cache_file."
+        }
+      ],
+      "shape_failures": "FailedOnlyAtTheShape"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-7",
+      "verdict": "Failed",
+      "engine_grade": "Failed",
+      "shape": "Lacks",
+      "shape_missing": [
+        {
+          "name": "conan.internal.rest.download_cache.DownloadCache.cache_file",
+          "difference": "Missing",
+          "detail": "conan.internal.rest.download_cache.DownloadCache.cache_file is not in the change's code: the module conan.internal.rest.download_cache has no DownloadCache.cache_file."
+        }
+      ],
+      "shape_failures": "FailedOnlyAtTheShape"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 15,
+    "unnoticed": 3,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "conan/internal/model/conf.py",
+        "scope_kind": "Module",
+        "scope": "conan.internal.model.conf",
+        "first_line": 32,
+        "last_line": 179,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/download_cache.py",
+        "scope_kind": "Module",
+        "scope": "conan.internal.rest.download_cache",
+        "first_line": 4,
+        "last_line": 4,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/download_cache.py",
+        "scope_kind": "Module",
+        "scope": "conan.internal.rest.download_cache",
+        "first_line": 12,
+        "last_line": 12,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/download_cache.py",
+        "scope_kind": "Function",
+        "scope": "DownloadCache.cache_file",
+        "first_line": 39,
+        "last_line": 39,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/download_cache.py",
+        "scope_kind": "Function",
+        "scope": "DownloadCache.cache_file",
+        "first_line": 41,
+        "last_line": 41,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "conan/internal/rest/download_cache.py",
+        "scope_kind": "Function",
+        "scope": "DownloadCache.cache_file",
+        "first_line": 42,
+        "last_line": 42,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/download_cache.py",
+        "scope_kind": "Function",
+        "scope": "DownloadCache.cache_file",
+        "first_line": 44,
+        "last_line": 44,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/rest_client_v2.py",
+        "scope_kind": "Module",
+        "scope": "conan.internal.rest.rest_client_v2",
+        "first_line": 12,
+        "last_line": 12,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/rest_client_v2.py",
+        "scope_kind": "Module",
+        "scope": "conan.internal.rest.rest_client_v2",
+        "first_line": 16,
+        "last_line": 16,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/rest_client_v2.py",
+        "scope_kind": "Function",
+        "scope": "RestV2Methods._upload_files",
+        "first_line": 290,
+        "last_line": 290,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/rest_client_v2.py",
+        "scope_kind": "Function",
+        "scope": "RestV2Methods._upload_files",
+        "first_line": 308,
+        "last_line": 308,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/rest_client_v2.py",
+        "scope_kind": "Function",
+        "scope": "RestV2Methods._upload_files",
+        "first_line": 309,
+        "last_line": 309,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/rest_client_v2.py",
+        "scope_kind": "Function",
+        "scope": "RestV2Methods._get_download_cache",
+        "first_line": 316,
+        "last_line": 316,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/rest_client_v2.py",
+        "scope_kind": "Function",
+        "scope": "RestV2Methods._get_download_cache",
+        "first_line": 317,
+        "last_line": 317,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/rest_client_v2.py",
+        "scope_kind": "Function",
+        "scope": "RestV2Methods._get_download_cache",
+        "first_line": 318,
+        "last_line": 318,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "conan/internal/rest/rest_client_v2.py",
+        "scope_kind": "Function",
+        "scope": "RestV2Methods._get_download_cache",
+        "first_line": 319,
+        "last_line": 319,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/rest_client_v2.py",
+        "scope_kind": "Function",
+        "scope": "RestV2Methods._get_download_cache",
+        "first_line": 320,
+        "last_line": 320,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "conan/internal/rest/rest_client_v2.py",
+        "scope_kind": "Function",
+        "scope": "RestV2Methods._get_download_cache",
+        "first_line": 321,
+        "last_line": 321,
+        "kind": "Removed",
+        "state": "Noticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": []
+  },
+  "spend": {
+    "calls": 8,
+    "usd": 1.084708,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 8,
+        "usd": 1.084708
+      }
+    }
+  },
+  "shape": {
+    "proposed": [
+      {
+        "name": "conan.internal.rest.download_cache.DownloadCache.cache_file",
+        "kind": "method",
+        "signature": "(self, url, src_path)",
+        "change": "New"
+      }
+    ],
+    "state": "Offered",
+    "faults": [],
+    "agreed": "Agreed"
+  }
+}

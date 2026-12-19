@@ -1,0 +1,331 @@
+[32m.[0m[31mF[0m[31mF[0m[32m.[0m[31mF[0m[31m                                                                    [100%][0m
+=================================== FAILURES ===================================
+[31m[1m______________ test_custom_ami_is_listed_once_after_a_second_mock ______________[0m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/utils.py[0m:973: in _parse_timestamp_with_tzinfo
+    [0m[94mreturn[39;49;00m dateutil.parser.parse(value, tzinfos={[33m'[39;49;00m[33mGMT[39;49;00m[33m'[39;49;00m: tzutc()})[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/dateutil/parser/_parser.py[0m:1368: in parse
+    [0m[94mreturn[39;49;00m DEFAULTPARSER.parse(timestr, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/dateutil/parser/_parser.py[0m:640: in parse
+    [0mres, skipped_tokens = [96mself[39;49;00m._parse(timestr, **kwargs)[90m[39;49;00m
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/dateutil/parser/_parser.py[0m:719: in _parse
+    [0ml = _timelex.split(timestr)         [90m# Splits the timestr into tokens[39;49;00m[90m[39;49;00m
+        ^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/dateutil/parser/_parser.py[0m:201: in split
+    [0m[94mreturn[39;49;00m [96mlist[39;49;00m([96mcls[39;49;00m(s))[90m[39;49;00m
+                ^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/dateutil/parser/_parser.py[0m:69: in __init__
+    [0m[94mraise[39;49;00m [96mTypeError[39;49;00m([33m'[39;49;00m[33mParser must be a string or character stream, not [39;49;00m[33m'[39;49;00m[90m[39;49;00m
+[1m[31mE   TypeError: Parser must be a string or character stream, not datetime[0m
+
+[33mDuring handling of the above exception, another exception occurred:[0m
+[1m[31mtests/test_ec2/test_custom_amis_multiple_resets.py[0m:84: in test_custom_ami_is_listed_once_after_a_second_mock
+    [0mfirst, second = images_in_mocks([94m2[39;49;00m)[90m[39;49;00m
+                    ^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mtests/test_ec2/test_custom_amis_multiple_resets.py[0m:64: in images_in_mocks
+    [0mresults.append(describe_custom_images())[90m[39;49;00m
+                   ^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mtests/test_ec2/test_custom_amis_multiple_resets.py[0m:55: in describe_custom_images
+    [0m[94mreturn[39;49;00m ec2.describe_images(Owners=[OWNER])[[33m"[39;49;00m[33mImages[39;49;00m[33m"[39;49;00m][90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:606: in _api_call
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._make_api_call(operation_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/context.py[0m:123: in wrapper
+    [0m[94mreturn[39;49;00m func(*args, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:1076: in _make_api_call
+    [0mhttp, parsed_response = [96mself[39;49;00m._make_request([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:1100: in _make_request
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._endpoint.make_request(operation_model, request_dict)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:119: in make_request
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._send_request(request_dict, operation_model)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:200: in _send_request
+    [0m[94mwhile[39;49;00m [96mself[39;49;00m._needs_retry([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:360: in _needs_retry
+    [0mresponses = [96mself[39;49;00m._event_emitter.emit([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:412: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emitter.emit(aliased_event_name, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:256: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emit(event_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:239: in _emit
+    [0mresponse = handler(**kwargs)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:207: in __call__
+    [0m[94mif[39;49;00m [96mself[39;49;00m._checker(**checker_kwargs):[90m[39;49;00m
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:284: in __call__
+    [0mshould_retry = [96mself[39;49;00m._should_retry([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:307: in _should_retry
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._checker([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:363: in __call__
+    [0mchecker_response = checker([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:247: in __call__
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._check_caught_exception([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:416: in _check_caught_exception
+    [0m[94mraise[39;49;00m caught_exception[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:276: in _do_get_response
+    [0mresponses = [96mself[39;49;00m._event_emitter.emit(event_name, request=request)[90m[39;49;00m
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:412: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emitter.emit(aliased_event_name, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:256: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emit(event_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:239: in _emit
+    [0mresponse = handler(**kwargs)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/botocore_stubber.py[0m:38: in __call__
+    [0mresponse = [96mself[39;49;00m.process_request(request)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/botocore_stubber.py[0m:72: in process_request
+    [0mbackend = backend_dict[DEFAULT_ACCOUNT_ID][[33m"[39;49;00m[33mus-east-1[39;49;00m[33m"[39;49;00m][90m[39;49;00m
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/base_backend.py[0m:286: in __getitem__
+    [0mregion_name, [96mself[39;49;00m.backend(region_name, account_id=[96mself[39;49;00m.account_id)[90m[39;49;00m
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/ec2/models/__init__.py[0m:148: in __init__
+    [0mbackend.[92m__init__[39;49;00m([96mself[39;49;00m)  [90m# type: ignore[39;49;00m[90m[39;49;00m
+    ^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/ec2/models/amis.py[0m:185: in __init__
+    [0m[96mself[39;49;00m._load_amis()[90m[39;49;00m
+[1m[31mmoto/ec2/models/amis.py[0m:196: in _load_amis
+    [0mami[[33m"[39;49;00m[33mcreation_date[39;49;00m[33m"[39;49;00m] = parse_timestamp(ami[[33m"[39;49;00m[33mcreation_date[39;49;00m[33m"[39;49;00m])[90m[39;49;00m
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/parse.py[0m:36: in default_timestamp_parser
+    [0mparsed = botocore_parse_timestamp(value)[90m[39;49;00m
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/utils.py[0m:993: in parse_timestamp
+    [0m[94mreturn[39;49;00m _parse_timestamp_with_tzinfo(value, tzinfo)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/utils.py[0m:975: in _parse_timestamp_with_tzinfo
+    [0m[94mraise[39;49;00m [96mValueError[39;49;00m([33mf[39;49;00m[33m'[39;49;00m[33mInvalid timestamp [39;49;00m[33m"[39;49;00m[33m{[39;49;00mvalue[33m}[39;49;00m[33m"[39;49;00m[33m: [39;49;00m[33m{[39;49;00me[33m}[39;49;00m[33m'[39;49;00m)[90m[39;49;00m
+[1m[31mE   ValueError: Invalid timestamp "2023-01-01 00:00:00": Parser must be a string or character stream, not datetime[0m
+[31m[1m_______________ test_custom_ami_is_listed_once_after_three_mocks _______________[0m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/utils.py[0m:973: in _parse_timestamp_with_tzinfo
+    [0m[94mreturn[39;49;00m dateutil.parser.parse(value, tzinfos={[33m'[39;49;00m[33mGMT[39;49;00m[33m'[39;49;00m: tzutc()})[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/dateutil/parser/_parser.py[0m:1368: in parse
+    [0m[94mreturn[39;49;00m DEFAULTPARSER.parse(timestr, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/dateutil/parser/_parser.py[0m:640: in parse
+    [0mres, skipped_tokens = [96mself[39;49;00m._parse(timestr, **kwargs)[90m[39;49;00m
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/dateutil/parser/_parser.py[0m:719: in _parse
+    [0ml = _timelex.split(timestr)         [90m# Splits the timestr into tokens[39;49;00m[90m[39;49;00m
+        ^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/dateutil/parser/_parser.py[0m:201: in split
+    [0m[94mreturn[39;49;00m [96mlist[39;49;00m([96mcls[39;49;00m(s))[90m[39;49;00m
+                ^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/dateutil/parser/_parser.py[0m:69: in __init__
+    [0m[94mraise[39;49;00m [96mTypeError[39;49;00m([33m'[39;49;00m[33mParser must be a string or character stream, not [39;49;00m[33m'[39;49;00m[90m[39;49;00m
+[1m[31mE   TypeError: Parser must be a string or character stream, not datetime[0m
+
+[33mDuring handling of the above exception, another exception occurred:[0m
+[1m[31mtests/test_ec2/test_custom_amis_multiple_resets.py[0m:95: in test_custom_ami_is_listed_once_after_three_mocks
+    [0mresults = images_in_mocks([94m3[39;49;00m)[90m[39;49;00m
+              ^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mtests/test_ec2/test_custom_amis_multiple_resets.py[0m:64: in images_in_mocks
+    [0mresults.append(describe_custom_images())[90m[39;49;00m
+                   ^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mtests/test_ec2/test_custom_amis_multiple_resets.py[0m:55: in describe_custom_images
+    [0m[94mreturn[39;49;00m ec2.describe_images(Owners=[OWNER])[[33m"[39;49;00m[33mImages[39;49;00m[33m"[39;49;00m][90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:606: in _api_call
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._make_api_call(operation_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/context.py[0m:123: in wrapper
+    [0m[94mreturn[39;49;00m func(*args, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:1076: in _make_api_call
+    [0mhttp, parsed_response = [96mself[39;49;00m._make_request([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:1100: in _make_request
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._endpoint.make_request(operation_model, request_dict)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:119: in make_request
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._send_request(request_dict, operation_model)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:200: in _send_request
+    [0m[94mwhile[39;49;00m [96mself[39;49;00m._needs_retry([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:360: in _needs_retry
+    [0mresponses = [96mself[39;49;00m._event_emitter.emit([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:412: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emitter.emit(aliased_event_name, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:256: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emit(event_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:239: in _emit
+    [0mresponse = handler(**kwargs)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:207: in __call__
+    [0m[94mif[39;49;00m [96mself[39;49;00m._checker(**checker_kwargs):[90m[39;49;00m
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:284: in __call__
+    [0mshould_retry = [96mself[39;49;00m._should_retry([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:307: in _should_retry
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._checker([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:363: in __call__
+    [0mchecker_response = checker([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:247: in __call__
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._check_caught_exception([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:416: in _check_caught_exception
+    [0m[94mraise[39;49;00m caught_exception[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:276: in _do_get_response
+    [0mresponses = [96mself[39;49;00m._event_emitter.emit(event_name, request=request)[90m[39;49;00m
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:412: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emitter.emit(aliased_event_name, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:256: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emit(event_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:239: in _emit
+    [0mresponse = handler(**kwargs)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/botocore_stubber.py[0m:38: in __call__
+    [0mresponse = [96mself[39;49;00m.process_request(request)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/botocore_stubber.py[0m:72: in process_request
+    [0mbackend = backend_dict[DEFAULT_ACCOUNT_ID][[33m"[39;49;00m[33mus-east-1[39;49;00m[33m"[39;49;00m][90m[39;49;00m
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/base_backend.py[0m:286: in __getitem__
+    [0mregion_name, [96mself[39;49;00m.backend(region_name, account_id=[96mself[39;49;00m.account_id)[90m[39;49;00m
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/ec2/models/__init__.py[0m:148: in __init__
+    [0mbackend.[92m__init__[39;49;00m([96mself[39;49;00m)  [90m# type: ignore[39;49;00m[90m[39;49;00m
+    ^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/ec2/models/amis.py[0m:185: in __init__
+    [0m[96mself[39;49;00m._load_amis()[90m[39;49;00m
+[1m[31mmoto/ec2/models/amis.py[0m:196: in _load_amis
+    [0mami[[33m"[39;49;00m[33mcreation_date[39;49;00m[33m"[39;49;00m] = parse_timestamp(ami[[33m"[39;49;00m[33mcreation_date[39;49;00m[33m"[39;49;00m])[90m[39;49;00m
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/parse.py[0m:36: in default_timestamp_parser
+    [0mparsed = botocore_parse_timestamp(value)[90m[39;49;00m
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/utils.py[0m:993: in parse_timestamp
+    [0m[94mreturn[39;49;00m _parse_timestamp_with_tzinfo(value, tzinfo)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/utils.py[0m:975: in _parse_timestamp_with_tzinfo
+    [0m[94mraise[39;49;00m [96mValueError[39;49;00m([33mf[39;49;00m[33m'[39;49;00m[33mInvalid timestamp [39;49;00m[33m"[39;49;00m[33m{[39;49;00mvalue[33m}[39;49;00m[33m"[39;49;00m[33m: [39;49;00m[33m{[39;49;00me[33m}[39;49;00m[33m'[39;49;00m)[90m[39;49;00m
+[1m[31mE   ValueError: Invalid timestamp "2023-01-01 00:00:00": Parser must be a string or character stream, not datetime[0m
+[31m[1m______________ test_creation_date_is_the_same_after_a_second_mock ______________[0m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/utils.py[0m:973: in _parse_timestamp_with_tzinfo
+    [0m[94mreturn[39;49;00m dateutil.parser.parse(value, tzinfos={[33m'[39;49;00m[33mGMT[39;49;00m[33m'[39;49;00m: tzutc()})[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/dateutil/parser/_parser.py[0m:1368: in parse
+    [0m[94mreturn[39;49;00m DEFAULTPARSER.parse(timestr, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/dateutil/parser/_parser.py[0m:640: in parse
+    [0mres, skipped_tokens = [96mself[39;49;00m._parse(timestr, **kwargs)[90m[39;49;00m
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/dateutil/parser/_parser.py[0m:719: in _parse
+    [0ml = _timelex.split(timestr)         [90m# Splits the timestr into tokens[39;49;00m[90m[39;49;00m
+        ^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/dateutil/parser/_parser.py[0m:201: in split
+    [0m[94mreturn[39;49;00m [96mlist[39;49;00m([96mcls[39;49;00m(s))[90m[39;49;00m
+                ^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/dateutil/parser/_parser.py[0m:69: in __init__
+    [0m[94mraise[39;49;00m [96mTypeError[39;49;00m([33m'[39;49;00m[33mParser must be a string or character stream, not [39;49;00m[33m'[39;49;00m[90m[39;49;00m
+[1m[31mE   TypeError: Parser must be a string or character stream, not datetime[0m
+
+[33mDuring handling of the above exception, another exception occurred:[0m
+[1m[31mtests/test_ec2/test_custom_amis_multiple_resets.py[0m:115: in test_creation_date_is_the_same_after_a_second_mock
+    [0mfirst, second = images_in_mocks([94m2[39;49;00m)[90m[39;49;00m
+                    ^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mtests/test_ec2/test_custom_amis_multiple_resets.py[0m:64: in images_in_mocks
+    [0mresults.append(describe_custom_images())[90m[39;49;00m
+                   ^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mtests/test_ec2/test_custom_amis_multiple_resets.py[0m:55: in describe_custom_images
+    [0m[94mreturn[39;49;00m ec2.describe_images(Owners=[OWNER])[[33m"[39;49;00m[33mImages[39;49;00m[33m"[39;49;00m][90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:606: in _api_call
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._make_api_call(operation_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/context.py[0m:123: in wrapper
+    [0m[94mreturn[39;49;00m func(*args, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:1076: in _make_api_call
+    [0mhttp, parsed_response = [96mself[39;49;00m._make_request([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:1100: in _make_request
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._endpoint.make_request(operation_model, request_dict)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:119: in make_request
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._send_request(request_dict, operation_model)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:200: in _send_request
+    [0m[94mwhile[39;49;00m [96mself[39;49;00m._needs_retry([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:360: in _needs_retry
+    [0mresponses = [96mself[39;49;00m._event_emitter.emit([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:412: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emitter.emit(aliased_event_name, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:256: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emit(event_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:239: in _emit
+    [0mresponse = handler(**kwargs)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:207: in __call__
+    [0m[94mif[39;49;00m [96mself[39;49;00m._checker(**checker_kwargs):[90m[39;49;00m
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:284: in __call__
+    [0mshould_retry = [96mself[39;49;00m._should_retry([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:307: in _should_retry
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._checker([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:363: in __call__
+    [0mchecker_response = checker([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:247: in __call__
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._check_caught_exception([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:416: in _check_caught_exception
+    [0m[94mraise[39;49;00m caught_exception[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:276: in _do_get_response
+    [0mresponses = [96mself[39;49;00m._event_emitter.emit(event_name, request=request)[90m[39;49;00m
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:412: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emitter.emit(aliased_event_name, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:256: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emit(event_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:239: in _emit
+    [0mresponse = handler(**kwargs)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/botocore_stubber.py[0m:38: in __call__
+    [0mresponse = [96mself[39;49;00m.process_request(request)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/botocore_stubber.py[0m:72: in process_request
+    [0mbackend = backend_dict[DEFAULT_ACCOUNT_ID][[33m"[39;49;00m[33mus-east-1[39;49;00m[33m"[39;49;00m][90m[39;49;00m
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/base_backend.py[0m:286: in __getitem__
+    [0mregion_name, [96mself[39;49;00m.backend(region_name, account_id=[96mself[39;49;00m.account_id)[90m[39;49;00m
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/ec2/models/__init__.py[0m:148: in __init__
+    [0mbackend.[92m__init__[39;49;00m([96mself[39;49;00m)  [90m# type: ignore[39;49;00m[90m[39;49;00m
+    ^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/ec2/models/amis.py[0m:185: in __init__
+    [0m[96mself[39;49;00m._load_amis()[90m[39;49;00m
+[1m[31mmoto/ec2/models/amis.py[0m:196: in _load_amis
+    [0mami[[33m"[39;49;00m[33mcreation_date[39;49;00m[33m"[39;49;00m] = parse_timestamp(ami[[33m"[39;49;00m[33mcreation_date[39;49;00m[33m"[39;49;00m])[90m[39;49;00m
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/parse.py[0m:36: in default_timestamp_parser
+    [0mparsed = botocore_parse_timestamp(value)[90m[39;49;00m
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/utils.py[0m:993: in parse_timestamp
+    [0m[94mreturn[39;49;00m _parse_timestamp_with_tzinfo(value, tzinfo)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/utils.py[0m:975: in _parse_timestamp_with_tzinfo
+    [0m[94mraise[39;49;00m [96mValueError[39;49;00m([33mf[39;49;00m[33m'[39;49;00m[33mInvalid timestamp [39;49;00m[33m"[39;49;00m[33m{[39;49;00mvalue[33m}[39;49;00m[33m"[39;49;00m[33m: [39;49;00m[33m{[39;49;00me[33m}[39;49;00m[33m'[39;49;00m)[90m[39;49;00m
+[1m[31mE   ValueError: Invalid timestamp "2023-01-01 00:00:00": Parser must be a string or character stream, not datetime[0m
+[36m[1m=========================== short test summary info ============================[0m
+[31mFAILED[0m tests/test_ec2/test_custom_amis_multiple_resets.py::[1mtest_custom_ami_is_listed_once_after_a_second_mock[0m - ValueError: Invalid timestamp "2023-01-01 00:00:00": Parser must be a strin...
+[31mFAILED[0m tests/test_ec2/test_custom_amis_multiple_resets.py::[1mtest_custom_ami_is_listed_once_after_three_mocks[0m - ValueError: Invalid timestamp "2023-01-01 00:00:00": Parser must be a strin...
+[31mFAILED[0m tests/test_ec2/test_custom_amis_multiple_resets.py::[1mtest_creation_date_is_the_same_after_a_second_mock[0m - ValueError: Invalid timestamp "2023-01-01 00:00:00": Parser must be a strin...
+[31m[31m[1m3 failed[0m, [32m2 passed[0m[31m in 2.21s[0m[0m

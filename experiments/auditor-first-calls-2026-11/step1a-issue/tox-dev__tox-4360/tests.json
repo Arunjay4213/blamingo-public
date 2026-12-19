@@ -1,0 +1,123 @@
+{
+  "state": "Done",
+  "detail": "",
+  "answers": 15,
+  "files": {
+    "tests/util/test_file_view_staging_permissions.py": "import logging\nimport os\nimport stat\nimport sys\nfrom pathlib import Path\n\nimport pytest\n\nfrom tox.util.file_view import create_session_view\n\nPOSIX_ONLY = pytest.mark.skipif(sys.platform == \"win32\", reason=\"needs POSIX ownership and modes\")\nREJECTED = r\"package staging path .* can be changed by another account\"\n\n\n@pytest.fixture\ndef set_umask():\n    original = os.umask(0o022)\n    os.umask(original)\n\n    def apply(value):\n        os.umask(value)\n\n    try:\n        yield apply\n    finally:\n        os.umask(original)\n\n\ndef make_layout(base, tox_mode=0o700):\n    project = base / \"project\"\n    project.mkdir()\n    project.chmod(0o700)\n    work = project / \".tox\"\n    work.mkdir()\n    work.chmod(tox_mode)\n    dist = base / \"dist\"\n    dist.mkdir()\n    package = dist / \"demo-1.0.tar.gz\"\n    package.write_bytes(b\"payload\")\n    package.chmod(0o644)\n    return project, work, package\n\n\ndef mode_of(path):\n    return stat.S_IMODE(os.stat(path).st_mode)\n\n\ndef check_staged(result, staging, package):\n    result = Path(result)\n    assert result.is_file()\n    assert result.read_bytes() == package.read_bytes()\n    assert Path(staging) in result.parents\n\n\n@POSIX_ONLY\n@pytest.mark.parametrize(\"umask_value\", [0o002, 0o000, 0o022])\ndef test_created_staging_dirs_are_owner_only_for_any_umask(tmp_path, set_umask, umask_value):\n    \"\"\"Staging a package creates the missing .tox/.tmp and .tox/.tmp/package directories owner-only and succeeds whatever the umask.\n\n    Checks the answer on: Permissions of staging directories tox creates\n    \"\"\"\n    project, work, package = make_layout(tmp_path)\n    staging = work / \".tmp\" / \"package\"\n    set_umask(umask_value)\n    result = create_session_view(package, staging, project)\n    check_staged(result, staging, package)\n    assert mode_of(work / \".tmp\") == 0o700\n    assert mode_of(staging) == 0o700\n\n\n@POSIX_ONLY\ndef test_umask_002_no_longer_breaks_package_staging(tmp_path, set_umask):\n    \"\"\"With a umask of 002 a package is staged into .tox/.tmp/package instead of being rejected.\n\n    Checks the ticket.\n    \"\"\"\n    project, work, package = make_layout(tmp_path)\n    staging = work / \".tmp\" / \"package\"\n    set_umask(0o002)\n    result = create_session_view(package, staging, project)\n    check_staged(result, staging, package)\n\n\n@POSIX_ONLY\ndef test_only_missing_dirs_are_tightened_existing_work_dir_untouched(tmp_path, set_umask):\n    \"\"\"Only the staging directories that are missing are created owner-only, an existing work directory keeps its mode.\n\n    Checks the answer on: Which directories get tightened\n    \"\"\"\n    project, work, package = make_layout(tmp_path, tox_mode=0o755)\n    staging = work / \".tmp\" / \"package\"\n    set_umask(0o002)\n    result = create_session_view(package, staging, project)\n    check_staged(result, staging, package)\n    assert mode_of(work) == 0o755\n    assert mode_of(work / \".tmp\") == 0o700\n    assert mode_of(staging) == 0o700\n\n\n@POSIX_ONLY\ndef test_group_writable_project_and_parents_are_trusted(tmp_path, set_umask):\n    \"\"\"Group or world writable directories at or above the tox root are trusted and left unchanged.\n\n    Checks the answer on: Directories at or above the tox root\n    \"\"\"\n    parent = tmp_path / \"parent\"\n    parent.mkdir()\n    project, work, package = make_layout(parent)\n    project.chmod(0o775)\n    parent.chmod(0o777)\n    staging = work / \".tmp\" / \"package\"\n    set_umask(0o002)\n    try:\n        result = create_session_view(package, staging, project)\n        check_staged(result, staging, package)\n        assert mode_of(project) == 0o775\n        assert mode_of(parent) == 0o777\n    finally:\n        parent.chmod(0o700)\n\n\n@POSIX_ONLY\ndef test_work_dir_outside_project_does_not_check_its_parents(tmp_path, set_umask):\n    \"\"\"A staging path outside the tox root only has its staging directories checked and tightened, not the parents.\n\n    Checks the answer on: Custom work_dir outside the project root\n    \"\"\"\n    project, _, package = make_layout(tmp_path)\n    shared = tmp_path / \"shared\"\n    shared.mkdir()\n    work = shared / \"work\"\n    work.mkdir()\n    work.chmod(0o700)\n    shared.chmod(0o777)\n    staging = work / \".tmp\" / \"package\"\n    set_umask(0o002)\n    try:\n        result = create_session_view(package, staging, project)\n        check_staged(result, staging, package)\n        assert mode_of(work / \".tmp\") == 0o700\n        assert mode_of(staging) == 0o700\n        assert mode_of(shared) == 0o777\n    finally:\n        shared.chmod(0o700)\n\n\n@POSIX_ONLY\ndef test_staged_package_file_keeps_readable_mode(tmp_path, set_umask):\n    \"\"\"The staged package file is not made owner-only, it stays readable by group and others.\n\n    Checks the answer on: Permissions of staged package files\n    \"\"\"\n    project, work, package = make_layout(tmp_path)\n    staging = work / \".tmp\" / \"package\"\n    set_umask(0o002)\n    result = create_session_view(package, staging, project)\n    check_staged(result, staging, package)\n    assert mode_of(result) & 0o044 == 0o044\n\n\n@POSIX_ONLY\ndef test_tightening_prints_no_warning(tmp_path, set_umask, caplog, capsys):\n    \"\"\"Creating the staging directories owner-only happens without any warning being logged or printed.\n\n    Checks the answer on: Notification when tightening permissions\n    \"\"\"\n    project, work, package = make_layout(tmp_path)\n    staging = work / \".tmp\" / \"package\"\n    caplog.set_level(logging.DEBUG)\n    set_umask(0o002)\n    result = create_session_view(package, staging, project)\n    check_staged(result, staging, package)\n    assert [r for r in caplog.records if r.levelno >= logging.WARNING] == []\n    assert capsys.readouterr().err == \"\"\n\n\n@POSIX_ONLY\ndef test_other_tox_content_still_follows_umask(tmp_path, set_umask):\n    \"\"\"After staging, the process umask is unchanged so other directories made in .tox still follow it.\n\n    Checks the answer on: Other .tox contents\n    \"\"\"\n    project, work, package = make_layout(tmp_path)\n    staging = work / \".tmp\" / \"package\"\n    set_umask(0o002)\n    result = create_session_view(package, staging, project)\n    check_staged(result, staging, package)\n    current = os.umask(0o002)\n    assert current == 0o002\n    env_dir = work / \"py311\"\n    env_dir.mkdir()\n    assert mode_of(env_dir) == 0o775\n\n\n@POSIX_ONLY\ndef test_existing_group_writable_staging_dir_is_left_as_is(tmp_path, set_umask):\n    \"\"\"An existing group writable staging directory from an earlier run is not tightened and is rejected.\n\n    Checks the answer on: Existing group/world-writable staging dirs left by earlier runs\n    Guards existing behaviour.\n    \"\"\"\n    project, work, package = make_layout(tmp_path)\n    tmp_dir = work / \".tmp\"\n    tmp_dir.mkdir()\n    tmp_dir.chmod(0o700)\n    staging = tmp_dir / \"package\"\n    staging.mkdir()\n    staging.chmod(0o775)\n    set_umask(0o022)\n    with pytest.raises(Exception, match=REJECTED):\n        create_session_view(package, staging, project)\n    assert mode_of(staging) == 0o775\n\n\n@POSIX_ONLY\ndef test_untightenable_staging_dir_stops_with_same_error(tmp_path, set_umask):\n    \"\"\"When a staging directory cannot be made private, the same staging path error is raised and nothing is staged.\n\n    Checks the answer on: chmod not permitted\n    Guards existing behaviour.\n    \"\"\"\n    project, work, package = make_layout(tmp_path)\n    tmp_dir = work / \".tmp\"\n    tmp_dir.mkdir()\n    tmp_dir.chmod(0o700)\n    staging = tmp_dir / \"package\"\n    staging.mkdir()\n    staging.chmod(0o777)\n    set_umask(0o022)\n    try:\n        with pytest.raises(Exception, match=REJECTED):\n            create_session_view(package, staging, project)\n        assert list(staging.iterdir()) == []\n    finally:\n        staging.chmod(0o700)\n\n\n@POSIX_ONLY\ndef test_rejection_names_offending_dir_owner_and_mode(tmp_path, set_umask):\n    \"\"\"The rejection message keeps its wording and adds the offending directory with its owner, mode and a hint.\n\n    Checks the answer on: Error message\n    \"\"\"\n    project, work, package = make_layout(tmp_path)\n    tmp_dir = work / \".tmp\"\n    tmp_dir.mkdir()\n    tmp_dir.chmod(0o700)\n    staging = tmp_dir / \"package\"\n    staging.mkdir()\n    staging.chmod(0o775)\n    set_umask(0o022)\n    with pytest.raises(Exception, match=REJECTED) as excinfo:\n        create_session_view(package, staging, project)\n    message = str(excinfo.value)\n    assert f\"package staging path {staging}\" in message or f\"package staging path {staging.resolve()}\" in message\n    rest = message\n    for text in sorted({str(staging), str(staging.resolve())}, key=len, reverse=True):\n        rest = rest.replace(text, \"\")\n    assert \"775\" in rest or \"rwxrwxr-x\" in rest\n    uid = os.geteuid()\n    owner_names = {str(uid)}\n    try:\n        import pwd\n\n        owner_names.add(pwd.getpwuid(uid).pw_name)\n    except (ImportError, KeyError):\n        pass\n    assert any(name in rest for name in owner_names)\n    lowered = rest.lower()\n    assert any(word in lowered for word in (\"remove\", \"delete\", \"chmod\", \"chown\", \"permission\", \"fix\"))\n\n\n@POSIX_ONLY\n@pytest.mark.skipif(sys.platform == \"win32\" or os.geteuid() != 0, reason=\"needs root to make a directory owned by another account\")\ndef test_staging_dir_owned_by_other_account_is_rejected(tmp_path, set_umask):\n    \"\"\"A staging directory owned by another account is rejected and its ownership and mode are not changed.\n\n    Checks the answer on: Directory owned by another account\n    Guards existing behaviour.\n    \"\"\"\n    project, work, package = make_layout(tmp_path)\n    tmp_dir = work / \".tmp\"\n    tmp_dir.mkdir()\n    tmp_dir.chmod(0o700)\n    staging = tmp_dir / \"package\"\n    staging.mkdir()\n    staging.chmod(0o700)\n    os.chown(staging, 65534, 65534)\n    set_umask(0o022)\n    with pytest.raises(Exception, match=REJECTED):\n        create_session_view(package, staging, project)\n    info = os.stat(staging)\n    assert info.st_uid == 65534\n    assert stat.S_IMODE(info.st_mode) == 0o700\n\n\n@POSIX_ONLY\ndef test_sticky_world_writable_dir_is_accepted(tmp_path, set_umask):\n    \"\"\"A world writable directory with the sticky bit set on the way to the staging path is accepted and left unchanged.\n\n    Checks the answer on: Sticky world-writable ancestors such as /tmp\n    Guards existing behaviour.\n    \"\"\"\n    project, work, package = make_layout(tmp_path)\n    work.chmod(0o1777)\n    staging = work / \".tmp\" / \"package\"\n    set_umask(0o022)\n    try:\n        result = create_session_view(package, staging, project)\n        check_staged(result, staging, package)\n        assert mode_of(work) == 0o1777\n    finally:\n        work.chmod(0o700)\n\n\n@POSIX_ONLY\ndef test_symlinked_staging_path_is_rejected(tmp_path, set_umask):\n    \"\"\"A staging path that is a symlink is rejected and nothing is staged through it.\n\n    Checks the answer on: Symlinked staging path\n    Guards existing behaviour.\n    \"\"\"\n    project, work, package = make_layout(tmp_path)\n    tmp_dir = work / \".tmp\"\n    tmp_dir.mkdir()\n    tmp_dir.chmod(0o700)\n    real = tmp_path / \"real\"\n    real.mkdir()\n    real.chmod(0o700)\n    staging = tmp_dir / \"package\"\n    staging.symlink_to(real, target_is_directory=True)\n    set_umask(0o022)\n    with pytest.raises(Exception):\n        create_session_view(package, staging, project)\n    assert list(real.iterdir()) == []\n\n\n@pytest.mark.skipif(sys.platform != \"win32\", reason=\"Windows only\")\ndef test_windows_staging_skips_ownership_checks(tmp_path):\n    \"\"\"On Windows a package is staged without any ownership or mode check.\n\n    Checks the answer on: Windows / no POSIX ownership\n    Guards existing behaviour.\n    \"\"\"\n    project = tmp_path / \"project\"\n    project.mkdir()\n    dist = tmp_path / \"dist\"\n    dist.mkdir()\n    package = dist / \"demo-1.0.tar.gz\"\n    package.write_bytes(b\"payload\")\n    staging = project / \".tox\" / \".tmp\" / \"package\"\n    result = create_session_view(package, staging, project)\n    check_staged(result, staging, package)\n\n\nBACKEND = '''\nimport io\nimport pathlib\nimport tarfile\n\n\ndef build_sdist(sdist_directory, config_settings=None):\n    name = \"demo-1.0\"\n    path = pathlib.Path(sdist_directory) / (name + \".tar.gz\")\n    data = b\"Metadata-Version: 2.1\\\\nName: demo\\\\nVersion: 1.0\\\\n\"\n    with tarfile.open(path, \"w:gz\") as tar:\n        info = tarfile.TarInfo(name + \"/PKG-INFO\")\n        info.size = len(data)\n        tar.addfile(info, io.BytesIO(data))\n    return path.name\n\n\ndef build_wheel(wheel_directory, config_settings=None, metadata_directory=None):\n    raise RuntimeError(\"wheel not supported\")\n'''\n\nPYPROJECT = '''\n[build-system]\nrequires = []\nbuild-backend = \"backend\"\nbackend-path = [\".\"]\n\n[project]\nname = \"demo\"\nversion = \"1.0\"\n'''\n\nTOX_INI = '''\n[testenv]\npackage = sdist\ncommands = python -c 'print(1)'\n'''\n\n\n@POSIX_ONLY\ndef test_rejected_staging_dir_is_a_clean_env_failure(tox_project):\n    \"\"\"A rejected staging directory fails the environment with the path in the output and no internal error traceback.\n\n    Checks the answer on: How the remaining rejection is reported\n    \"\"\"\n    project = tox_project({\"tox.ini\": TOX_INI, \"pyproject.toml\": PYPROJECT, \"backend.py\": BACKEND})\n    work = project.path / \".tox\"\n    work.mkdir(exist_ok=True)\n    work.chmod(0o700)\n    tmp_dir = work / \".tmp\"\n    tmp_dir.mkdir(exist_ok=True)\n    tmp_dir.chmod(0o700)\n    staging = tmp_dir / \"package\"\n    staging.mkdir(exist_ok=True)\n    staging.chmod(0o777)\n    try:\n        outcome = project.run(\"r\", \"-e\", \"py\")\n    finally:\n        staging.chmod(0o700)\n    output = outcome.out + outcome.err\n    assert outcome.code != 0\n    assert \"internal error\" not in output\n    assert \"can be changed by another account\" in output\n    assert str(staging) in output\n"
+  },
+  "tests": [
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_created_staging_dirs_are_owner_only_for_any_umask",
+      "behaviour": "Staging a package creates the missing .tox/.tmp and .tox/.tmp/package directories owner-only and succeeds whatever the umask.",
+      "topic": "Permissions of staging directories tox creates",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_umask_002_no_longer_breaks_package_staging",
+      "behaviour": "With a umask of 002 a package is staged into .tox/.tmp/package instead of being rejected.",
+      "topic": "",
+      "role": "NewBehaviour",
+      "basis": "Stated"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_only_missing_dirs_are_tightened_existing_work_dir_untouched",
+      "behaviour": "Only the staging directories that are missing are created owner-only, an existing work directory keeps its mode.",
+      "topic": "Which directories get tightened",
+      "role": "NewBehaviour",
+      "basis": "Answered"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_group_writable_project_and_parents_are_trusted",
+      "behaviour": "Group or world writable directories at or above the tox root are trusted and left unchanged.",
+      "topic": "Directories at or above the tox root",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_work_dir_outside_project_does_not_check_its_parents",
+      "behaviour": "A staging path outside the tox root only has its staging directories checked and tightened, not the parents.",
+      "topic": "Custom work_dir outside the project root",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_staged_package_file_keeps_readable_mode",
+      "behaviour": "The staged package file is not made owner-only, it stays readable by group and others.",
+      "topic": "Permissions of staged package files",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_tightening_prints_no_warning",
+      "behaviour": "Creating the staging directories owner-only happens without any warning being logged or printed.",
+      "topic": "Notification when tightening permissions",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_other_tox_content_still_follows_umask",
+      "behaviour": "After staging, the process umask is unchanged so other directories made in .tox still follow it.",
+      "topic": "Other .tox contents",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_existing_group_writable_staging_dir_is_left_as_is",
+      "behaviour": "An existing group writable staging directory from an earlier run is not tightened and is rejected.",
+      "topic": "Existing group/world-writable staging dirs left by earlier runs",
+      "role": "Guard",
+      "basis": "Answered"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_untightenable_staging_dir_stops_with_same_error",
+      "behaviour": "When a staging directory cannot be made private, the same staging path error is raised and nothing is staged.",
+      "topic": "chmod not permitted",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_rejection_names_offending_dir_owner_and_mode",
+      "behaviour": "The rejection message keeps its wording and adds the offending directory with its owner, mode and a hint.",
+      "topic": "Error message",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_staging_dir_owned_by_other_account_is_rejected",
+      "behaviour": "A staging directory owned by another account is rejected and its ownership and mode are not changed.",
+      "topic": "Directory owned by another account",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_sticky_world_writable_dir_is_accepted",
+      "behaviour": "A world writable directory with the sticky bit set on the way to the staging path is accepted and left unchanged.",
+      "topic": "Sticky world-writable ancestors such as /tmp",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_symlinked_staging_path_is_rejected",
+      "behaviour": "A staging path that is a symlink is rejected and nothing is staged through it.",
+      "topic": "Symlinked staging path",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_windows_staging_skips_ownership_checks",
+      "behaviour": "On Windows a package is staged without any ownership or mode check.",
+      "topic": "Windows / no POSIX ownership",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_rejected_staging_dir_is_a_clean_env_failure",
+      "behaviour": "A rejected staging directory fails the environment with the path in the output and no internal error traceback.",
+      "topic": "How the remaining rejection is reported",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    }
+  ],
+  "usd": 0.572976
+}

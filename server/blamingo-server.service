@@ -1,0 +1,19 @@
+[Unit]
+Description=Blamingo server: GitHub webhooks and engine jobs
+After=network-online.target
+
+[Service]
+# The clone this unit runs from. See server/REGISTER.md, step 4.
+Environment=BLAMINGO_CLONE=%h/blamingo-live
+# The engine starts git, gh, docker and the agent, so they must be on the path.
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=%h/.config/blamingo/server.env
+ExecStart=%h/.local/bin/uv run --project ${BLAMINGO_CLONE}/server blamingo-server serve
+Restart=on-failure
+RestartSec=5
+# SIGTERM goes to the server only. It stops its engine command itself and waits up to 60 seconds for it.
+KillMode=mixed
+TimeoutStopSec=90
+
+[Install]
+WantedBy=default.target

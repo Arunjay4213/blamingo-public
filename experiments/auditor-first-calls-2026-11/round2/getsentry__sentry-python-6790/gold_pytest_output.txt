@@ -1,0 +1,43 @@
+.F.FF..                                                                  [100%]
+=================================== FAILURES ===================================
+___________ test_data_collection_experiment_key_is_an_optional_bool ____________
+tests/test_data_collection_experiment_flag.py:51: in test_data_collection_experiment_key_is_an_optional_bool
+    assert ast.dump(fields["data_collection"]) == ast.dump(expected)
+E   AssertionError: assert 'Subscript(va..., ctx=Load())' == 'Subscript(va..., ctx=Load())'
+E     
+E     Skipping 54 identical leading characters in diff, use -v to show
+E     - =Name(id='bool', ctx=Load()), ctx=Load())
+E     ?           ^^
+E     + =Name(id='DataCollectionUserOptions', ctx=Load()), ctx=Load())
+E     ?           ^^^^^  ++++++++++++++++++
+___________ test_client_keeps_data_collection_experiment_value[True] ___________
+tests/test_data_collection_experiment_flag.py:71: in test_client_keeps_data_collection_experiment_value
+    client = sentry_sdk.Client(_experiments={"data_collection": flag_value})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:352: in _get_options
+    rv["data_collection"] = _resolve_data_collection(rv)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:239: in _resolve_data_collection
+    raise TypeError(
+E   TypeError: `data_collection` must be a dict, got 'bool'.
+__________ test_client_keeps_data_collection_experiment_value[False] ___________
+tests/test_data_collection_experiment_flag.py:71: in test_client_keeps_data_collection_experiment_value
+    client = sentry_sdk.Client(_experiments={"data_collection": flag_value})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:352: in _get_options
+    rv["data_collection"] = _resolve_data_collection(rv)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/data_collection.py:239: in _resolve_data_collection
+    raise TypeError(
+E   TypeError: `data_collection` must be a dict, got 'bool'.
+=========================== short test summary info ============================
+FAILED tests/test_data_collection_experiment_flag.py::test_data_collection_experiment_key_is_an_optional_bool
+FAILED tests/test_data_collection_experiment_flag.py::test_client_keeps_data_collection_experiment_value[True]
+FAILED tests/test_data_collection_experiment_flag.py::test_client_keeps_data_collection_experiment_value[False]
+3 failed, 4 passed in 0.46s

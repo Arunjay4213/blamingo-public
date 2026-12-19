@@ -1,0 +1,161 @@
+{
+  "task_id": "tox-dev__tox-4320",
+  "image": "blamingo-env/tox-dev__tox:863479a391334616",
+  "written": "Done",
+  "trees": {
+    "base": {
+      "state": "Completed",
+      "detail": "s configuration saying markers are only for requirement lists.\n    \n        Checks the answer on: Marker on extend in keys that are not dependency lists (commands, env_list, set_env and similar)\n        \"\"\"\n        table = if_table('[[\"python\", \"-c\", \"print(2)\"]]', marker=LINUX)\n        toml = (\n            \"[env_run_base]\\n\"\n            'package = \"skip\"\\n'\n            f'commands = [[\"python\", \"-c\", \"print(1)\"], {table}]\\n'\n        )\n        text = failure_text(tox_project, toml, \"commands\")\n>       assert \"marker\" in text.lower()\nE       assert 'marker' in \"[testenv:py]\\nroot: handlederror| failed to load py.commands: 'value' is not list\\n\"\nE        +  where \"[testenv:py]\\nroot: handlederror| failed to load py.commands: 'value' is not list\\n\" = <built-in method lower of str object at 0xe2e3d6d572b0>()\nE        +    where <built-in method lower of str object at 0xe2e3d6d572b0> = \"[testenv:py]\\nROOT: HandledError| failed to load py.commands: 'value' is not list\\n\".lower\n\ntests/config/loader/test_toml_marker_extend.py:263: AssertionError\n=========================== short test summary info ============================\nFAILED tests/config/loader/test_toml_marker_extend.py::test_extend_with_marker_installs_configured_packages_not_table_keys\nFAILED tests/config/loader/test_toml_marker_extend.py::test_marker_is_attached_to_every_extended_item\nFAILED tests/config/loader/test_toml_marker_extend.py::test_resulting_requirement_text_joins_item_and_marker\nFAILED tests/config/loader/test_toml_marker_extend.py::test_config_output_shows_marked_entries\nFAILED tests/config/loader/test_toml_marker_extend.py::test_marked_result_without_extend_stays_one_item\nFAILED tests/config/loader/test_toml_marker_extend.py::test_false_condition_adds_nothing\nFAILED tests/config/loader/test_toml_marker_extend.py::test_empty_marker_extends_items_unchanged\nFAILED tests/config/loader/test_toml_marker_extend.py::test_single_string_result_is_appended_with_marker\nFAILED tests/config/loader/test_toml_marker_extend.py::test_existing_marker_is_combined\nFAILED tests/config/loader/test_toml_marker_extend.py::test_marker_for_other_platform_is_kept\nFAILED tests/config/loader/test_toml_marker_extend.py::test_ref_replace_with_extend_and_marker\nFAILED tests/config/loader/test_toml_marker_extend.py::test_nested_extended_items_raise_match_error[[[\"nested-a\", \"nested-b\"]]]\nFAILED tests/config/loader/test_toml_marker_extend.py::test_nested_extended_items_raise_match_error[[{ name = \"nested\" }]]\nFAILED tests/config/loader/test_toml_marker_extend.py::test_option_lines_are_rejected[-r requirements.txt]\nFAILED tests/config/loader/test_toml_marker_extend.py::test_option_lines_are_rejected[-c constraints.txt]\nFAILED tests/config/loader/test_toml_marker_extend.py::test_non_string_item_is_rejected\nFAILED tests/config/loader/test_toml_marker_extend.py::test_invalid_marker_fails_naming_key_and_marker\nFAILED tests/config/loader/test_toml_marker_extend.py::test_marker_on_commands_is_rejected\n18 failed in 1.03s\n"
+    },
+    "gold": {
+      "state": "Completed",
+      "detail": "d ______________________\n\ntox_project = <function init_fixture.<locals>._init at 0xe977aef209a0>\n\n    def test_marker_on_commands_is_rejected(tox_project: ToxProjectCreator) -> None:\n        \"\"\"A marker on an extending table in commands fails configuration saying markers are only for requirement lists.\n    \n        Checks the answer on: Marker on extend in keys that are not dependency lists (commands, env_list, set_env and similar)\n        \"\"\"\n        table = if_table('[[\"python\", \"-c\", \"print(2)\"]]', marker=LINUX)\n        toml = (\n            \"[env_run_base]\\n\"\n            'package = \"skip\"\\n'\n            f'commands = [[\"python\", \"-c\", \"print(1)\"], {table}]\\n'\n        )\n        text = failure_text(tox_project, toml, \"commands\")\n        assert \"marker\" in text.lower()\n>       assert \"requirement\" in text.lower()\nE       AssertionError: assert 'requirement' in 'matcherror: a replace with extend=true cannot have a marker'\nE        +  where 'matcherror: a replace with extend=true cannot have a marker' = <built-in method lower of str object at 0xe977aef8c570>()\nE        +    where <built-in method lower of str object at 0xe977aef8c570> = 'MatchError: a replace with extend=true cannot have a marker'.lower\n\ntests/config/loader/test_toml_marker_extend.py:264: AssertionError\n----------------------------- Captured stdout call -----------------------------\n[testenv:py]\n=========================== short test summary info ============================\nFAILED tests/config/loader/test_toml_marker_extend.py::test_extend_with_marker_installs_configured_packages_not_table_keys\nFAILED tests/config/loader/test_toml_marker_extend.py::test_marker_is_attached_to_every_extended_item\nFAILED tests/config/loader/test_toml_marker_extend.py::test_resulting_requirement_text_joins_item_and_marker\nFAILED tests/config/loader/test_toml_marker_extend.py::test_config_output_shows_marked_entries\nFAILED tests/config/loader/test_toml_marker_extend.py::test_marked_result_without_extend_stays_one_item\nFAILED tests/config/loader/test_toml_marker_extend.py::test_false_condition_adds_nothing\nFAILED tests/config/loader/test_toml_marker_extend.py::test_empty_marker_extends_items_unchanged\nFAILED tests/config/loader/test_toml_marker_extend.py::test_single_string_result_is_appended_with_marker\nFAILED tests/config/loader/test_toml_marker_extend.py::test_existing_marker_is_combined\nFAILED tests/config/loader/test_toml_marker_extend.py::test_marker_for_other_platform_is_kept\nFAILED tests/config/loader/test_toml_marker_extend.py::test_ref_replace_with_extend_and_marker\nFAILED tests/config/loader/test_toml_marker_extend.py::test_option_lines_are_rejected[-r requirements.txt]\nFAILED tests/config/loader/test_toml_marker_extend.py::test_option_lines_are_rejected[-c constraints.txt]\nFAILED tests/config/loader/test_toml_marker_extend.py::test_invalid_marker_fails_naming_key_and_marker\nFAILED tests/config/loader/test_toml_marker_extend.py::test_marker_on_commands_is_rejected\n15 failed, 3 passed in 1.39s\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_extend_with_marker_installs_configured_packages_not_table_keys",
+      "behaviour": "An if table with extend and marker puts the configured package under the marker into deps instead of value and marker.",
+      "topic": "",
+      "role": "NewBehaviour",
+      "basis": "Stated",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_marker_is_attached_to_every_extended_item",
+      "behaviour": "Every item an extending replace table adds to deps carries the marker and the table keys never appear.",
+      "topic": "Overall behaviour for extend plus marker",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_resulting_requirement_text_joins_item_and_marker",
+      "behaviour": "An extended item becomes the item text followed by a semicolon, a space and the marker.",
+      "topic": "Resulting requirement text",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_config_output_shows_marked_entries",
+      "behaviour": "The tox config output lists each extended entry as a package and marker string.",
+      "topic": "Display in tox config output",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_marked_result_without_extend_stays_one_item",
+      "behaviour": "A marked if table without extend still yields its single package with the marker.",
+      "topic": "Behaviour without extend",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_false_condition_adds_nothing",
+      "behaviour": "A marked extending table whose condition is false adds nothing and raises no error or warning.",
+      "topic": "Condition false or empty result",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_empty_marker_extends_items_unchanged",
+      "behaviour": "An empty marker string is treated as no marker, so items are extended as they are.",
+      "topic": "Empty marker string",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_single_string_result_is_appended_with_marker",
+      "behaviour": "A replace result that is one string is appended as one item with the marker applied.",
+      "topic": "Replace result is a single string rather than a list",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_existing_marker_is_combined",
+      "behaviour": "An item that already has a marker gets both markers joined with and in parentheses.",
+      "topic": "Item that already has a marker",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_marker_for_other_platform_is_kept",
+      "behaviour": "A marker that does not match this platform is kept on the requirement rather than dropped by tox.",
+      "topic": "Marker does not match the current platform",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_ref_replace_with_extend_and_marker",
+      "behaviour": "A ref replace table with extend and marker applies the marker to each referenced item.",
+      "topic": "Other replace types (ref, env) combined with extend and marker",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_nested_extended_items_raise_match_error",
+      "behaviour": "An extending table with a marker whose items are nested lists or tables is rejected with a MatchError.",
+      "topic": "Extended items that are nested tables or lists rather than strings",
+      "role": "NewBehaviour",
+      "basis": "Answered",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_option_lines_are_rejected",
+      "behaviour": "An option line extended under a marker fails configuration with an error about the marker and that item.",
+      "topic": "Extended items that are not plain requirements (option lines such as -r or -c, or non-string items)",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_non_string_item_is_rejected",
+      "behaviour": "A non-string item extended under a marker fails configuration with an error about the marker.",
+      "topic": "Extended items that are not plain requirements (option lines such as -r or -c, or non-string items)",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_invalid_marker_fails_naming_key_and_marker",
+      "behaviour": "An invalid marker fails configuration with an error naming the key and showing the marker.",
+      "topic": "Invalid marker syntax",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_marker_on_commands_is_rejected",
+      "behaviour": "A marker on an extending table in commands fails configuration saying markers are only for requirement lists.",
+      "topic": "Marker on extend in keys that are not dependency lists (commands, env_list, set_env and similar)",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    }
+  ]
+}

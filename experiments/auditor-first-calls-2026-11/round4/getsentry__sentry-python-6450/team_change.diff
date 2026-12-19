@@ -1,0 +1,12 @@
+diff -ruN /var/tmp/auditor-pilot/getsentry__sentry-python-6450/base/sentry_sdk/tracing_utils.py /var/tmp/auditor-pilot/getsentry__sentry-python-6450/gold/sentry_sdk/tracing_utils.py
+--- /var/tmp/auditor-pilot/getsentry__sentry-python-6450/base/sentry_sdk/tracing_utils.py	2026-11-23 19:21:14.798020131 +0000
++++ /var/tmp/auditor-pilot/getsentry__sentry-python-6450/gold/sentry_sdk/tracing_utils.py	2026-11-23 19:21:15.471335742 +0000
+@@ -719,7 +719,7 @@
+ 
+                 with capture_internal_exceptions():
+                     item = item.strip()
+-                    key, val = item.split("=")
++                    key, val = item.split("=", 1)
+                     if Baggage.SENTRY_PREFIX_REGEX.match(key):
+                         baggage_key = unquote(key.split("-")[1])
+                         sentry_items[baggage_key] = unquote(val)

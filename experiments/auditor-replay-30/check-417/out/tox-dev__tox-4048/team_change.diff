@@ -1,0 +1,155 @@
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4048/base/docs/changelog/4047.bugfix.rst /var/tmp/auditor-replay-30/tox-dev__tox-4048/gold/docs/changelog/4047.bugfix.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4048/base/docs/changelog/4047.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4048/gold/docs/changelog/4047.bugfix.rst	2026-11-24 19:16:38.152258244 +0000
+@@ -0,0 +1,2 @@
++Values passed via ``--override``/``-x`` or ``TOX_OVERRIDE`` now resolve substitutions such as ``{posargs}``,
++``{env:VAR}`` and ``{env_name}``, instead of reaching the environment as literal text - by :user:`gaborbernat`.
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4048/base/docs/explanation.rst /var/tmp/auditor-replay-30/tox-dev__tox-4048/gold/docs/explanation.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4048/base/docs/explanation.rst	2026-11-24 19:16:37.760248723 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4048/gold/docs/explanation.rst	2026-11-24 19:16:38.153641972 +0000
+@@ -341,6 +341,18 @@
+ 
+ For the configuration reference, see :ref:`env-base-templates`. For practical recipes, see :ref:`howto_env_base_matrix`.
+ 
++Overrides and substitution
++==========================
++
++An override arrives as one command line string, whatever the configuration file format, so tox converts it with the ini
++string rules rather than the TOML ones. That is why ``-x env_run_base.commands=pytest tests`` works in a TOML project
++even though the file itself spells commands as a list of lists.
++
++The value still goes through the substitution pass belonging to the loader it overrides, which is what lets
++``{posargs}`` and ``{env:VAR}`` resolve inside it. Skipping that pass would make an override the one place in tox where
++a ``{...}`` reference means nothing, and a command overridden for a single run would stop forwarding the arguments given
++to it with no sign that it had.
++
+ .. _work-dir-placement:
+ 
+ Work directory placement
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4048/base/docs/how-to/usage.rst /var/tmp/auditor-replay-30/tox-dev__tox-4048/gold/docs/how-to/usage.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4048/base/docs/how-to/usage.rst	2026-11-24 19:16:37.761799749 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4048/gold/docs/how-to/usage.rst	2026-11-24 19:16:38.153641972 +0000
+@@ -191,6 +191,13 @@
+     # Force editable install for a specific environment
+     tox run -e 3.13 -x "testenv:3.13.package=editable"
+ 
++An override value takes substitutions, so it can reach the same values the configuration file can:
++
++.. code-block:: bash
++
++    # Swap the test command for one run, keeping the positional arguments working
++    tox run -e 3.13 -x 'env_run_base.commands=pytest {posargs:tests}' -- -k slow
++
+ .. _howto_out_of_tree_envs:
+ 
+ ********************************************
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4048/base/docs/reference/config.rst /var/tmp/auditor-replay-30/tox-dev__tox-4048/gold/docs/reference/config.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4048/base/docs/reference/config.rst	2026-11-24 19:16:37.762672720 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4048/gold/docs/reference/config.rst	2026-11-24 19:16:38.153641972 +0000
+@@ -2264,6 +2264,21 @@
+ 
+        tox -x testenv.deps=pytest-xdist -x testenv.deps+=pytest-cov
+ 
++Substitutions inside an override
++================================
++
++.. versionadded:: 4.61
++
++An override value goes through the same substitution pass as a value written in the configuration file, so
++``{posargs}``, ``{env:VAR}``, ``{env_name}`` and the rest resolve there too:
++
++.. code-block:: bash
++
++    $ tox -x env_run_base.commands='pytest {posargs:tests}' -e py -- -k slow
++
++This runs ``pytest -k slow``. Overrides carry a command line string whatever the configuration file format, so the ini
++spelling of a substitution applies in a TOML project as well.
++
+ Overrides propagate through references
+ ======================================
+ 
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4048/base/docs/tutorial/getting-started.rst /var/tmp/auditor-replay-30/tox-dev__tox-4048/gold/docs/tutorial/getting-started.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4048/base/docs/tutorial/getting-started.rst	2026-11-24 19:16:37.762672720 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4048/gold/docs/tutorial/getting-started.rst	2026-11-24 19:16:38.153641972 +0000
+@@ -244,7 +244,8 @@
+     tox run -e lint -- src/mymodule.py
+ 
+ The ``{ replace = "posargs" }`` in TOML (or ``{posargs}`` in INI) is a placeholder that gets replaced by whatever you
+-pass after ``--``.
++pass after ``--``. The same placeholder works in a ``-x`` override, so you can swap a command for one run without losing
++the arguments you pass it.
+ 
+ **************************
+  Understanding the output
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4048/base/src/tox/config/loader/api.py /var/tmp/auditor-replay-30/tox-dev__tox-4048/gold/src/tox/config/loader/api.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4048/base/src/tox/config/loader/api.py	2026-11-24 19:16:37.764037670 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4048/gold/src/tox/config/loader/api.py	2026-11-24 19:16:38.153641972 +0000
+@@ -1,5 +1,6 @@
+ from __future__ import annotations
+ 
++import inspect
+ from abc import abstractmethod
+ from argparse import ArgumentTypeError
+ from collections.abc import Iterable, Mapping
+@@ -179,8 +180,15 @@
+             if not overrides:
+                 raise KeyError(key)
+ 
++        delay_replace = inspect.isclass(of_type) and issubclass(of_type, SetEnv)
+         for override in overrides:
+-            converted_override = _STR_CONVERT.to(override.value, of_type, factory)
++            # an override arrives as a raw CLI string, so it has not been through the loader's substitution pass yet
++            raw_override = (
++                override.value
++                if delay_replace or conf is None  # set_env expands later, the CLI config file never does
++                else self.substitute(override.value, conf, args)
++            )
++            converted_override = _STR_CONVERT.to(raw_override, of_type, factory)
+             if override.append and converted is not None:
+                 if isinstance(converted, list) and isinstance(converted_override, list):
+                     converted += converted_override
+@@ -219,6 +227,18 @@
+         """
+         return self.to(raw, of_type, factory)
+ 
++    def substitute(self, value: str, conf: Config, args: ConfigLoadArgs) -> str:
++        """Apply this loader's replacements to a raw string.
++
++        :param value: the raw string
++        :param conf: the global config
++        :param args: env args
++
++        :returns: the string with every substitution this loader understands resolved
++
++        """
++        raise NotImplementedError
++
+ 
+ def apply_overrides_to_raw(overrides: Iterable[Override], key: str, value: T) -> T:
+     """Fold the overrides targeting ``key`` onto a raw (pre-conversion) value.
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4048/base/src/tox/config/loader/ini/__init__.py /var/tmp/auditor-replay-30/tox-dev__tox-4048/gold/src/tox/config/loader/ini/__init__.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4048/base/src/tox/config/loader/ini/__init__.py	2026-11-24 19:16:37.764037670 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4048/gold/src/tox/config/loader/ini/__init__.py	2026-11-24 19:16:38.153641972 +0000
+@@ -112,6 +112,9 @@
+             cast("SetEnv", converted).use_replacer(replacer, args)  # delay_replace means of_type is SetEnv
+         return converted
+ 
++    def substitute(self, value: str, conf: Config, args: ConfigLoadArgs) -> str:
++        return replace(conf, ReplaceReferenceIni(conf, self), value, args)
++
+     def found_keys(self) -> set[str]:
+         return set(self._section_proxy.keys())
+ 
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4048/base/src/tox/config/loader/toml/__init__.py /var/tmp/auditor-replay-30/tox-dev__tox-4048/gold/src/tox/config/loader/toml/__init__.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4048/base/src/tox/config/loader/toml/__init__.py	2026-11-24 19:16:37.764278231 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4048/gold/src/tox/config/loader/toml/__init__.py	2026-11-24 19:16:38.153641972 +0000
+@@ -92,6 +92,9 @@
+             cast("SetEnv", result).use_replacer(_toml_replacer, args=args)  # delay_replace means of_type is SetEnv
+         return result
+ 
++    def substitute(self, value: str, conf: Config, args: ConfigLoadArgs) -> str:
++        return replace(conf, TomlReplaceLoader(conf, self), value, args)
++
+     def found_keys(self) -> set[str]:
+         return set(self.content.keys()) - self._unused_exclude
+ 

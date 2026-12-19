@@ -1,0 +1,23 @@
+diff -ruN a/src/tox/tox_env/python/virtual_env/subprocess_adapter.py b/src/tox/tox_env/python/virtual_env/subprocess_adapter.py
+--- a/src/tox/tox_env/python/virtual_env/subprocess_adapter.py	2026-12-03 02:40:58.845623926 +0000
++++ b/src/tox/tox_env/python/virtual_env/subprocess_adapter.py	2026-12-03 02:41:08.536093617 +0000
+@@ -216,9 +216,6 @@
+     """Create or reuse a cached bootstrap venv with the specified virtualenv version."""
+     _version_specifier(virtualenv_spec)
+     base = _bootstrap_path(work_dir, virtualenv_spec)
+-    if not base.parent.resolve().is_relative_to(work_dir.resolve()):
+-        cache_parent_error: Final[str] = "bootstrap cache directory must stay within work directory"
+-        raise Fail(cache_parent_error)
+     python = _bootstrap_python(base)
+     if _has_correct_virtualenv(python, virtualenv_spec):
+         return python
+@@ -226,6 +223,9 @@
+     lock_path = base.parent / f"{base.name}.lock"
+     lock_path.parent.mkdir(parents=True, exist_ok=True)
+     with FileLock(lock_path):
++        if not base.parent.resolve().is_relative_to(work_dir.resolve()):
++            cache_parent_error: Final[str] = "bootstrap cache directory must stay within work directory"
++            raise Fail(cache_parent_error)
+         if _has_correct_virtualenv(python, virtualenv_spec):
+             return python
+         logging.info("bootstrapping %s into %s", virtualenv_spec, base)

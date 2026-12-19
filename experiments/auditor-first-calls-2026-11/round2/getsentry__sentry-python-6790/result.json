@@ -1,0 +1,278 @@
+{
+  "task_id": "getsentry__sentry-python-6790",
+  "ticket_source": "Issue",
+  "ticket_chars": 57,
+  "auditable": "Yes",
+  "prepare": {
+    "state": "Done",
+    "detail": "",
+    "outside_documents": [],
+    "alternatives": [],
+    "files": [
+      "sentry_sdk/data_collection.py",
+      "sentry_sdk/consts.py",
+      "sentry_sdk/client.py",
+      "sentry_sdk/_types.py",
+      "sentry_sdk/scope.py",
+      "sentry_sdk/utils.py",
+      "sentry_sdk/tracing_utils.py",
+      "sentry_sdk/integrations/_wsgi_common.py",
+      "sentry_sdk/api.py"
+    ],
+    "files_not_in_the_repo": []
+  },
+  "notes": {
+    "chars": 159935,
+    "files_left_out_for_size": [
+      "sentry_sdk/client.py",
+      "sentry_sdk/scope.py",
+      "sentry_sdk/utils.py",
+      "sentry_sdk/tracing_utils.py",
+      "sentry_sdk/integrations/_wsgi_common.py",
+      "sentry_sdk/api.py"
+    ]
+  },
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": 10
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": 9
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": 10
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": ""
+  },
+  "stand_in": {
+    "state": "Done",
+    "detail": ""
+  },
+  "support": {
+    "state": "Done",
+    "detail": ""
+  },
+  "points": [
+    {
+      "topic": "Environment variable for the flag",
+      "kind": "RaisedBySome",
+      "choices": [
+        "None; the flag can only be set through `_experiments` in `init`"
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Flag default",
+      "kind": "Agreed",
+      "choices": [
+        "Off (unset/None treated as False), so existing behaviour is unchanged unless the user opts in"
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Flag name and location",
+      "kind": "Disagreed",
+      "choices": [
+        "A new `_experiments` key named `data_collection`, typed Optional[bool]",
+        "An experimental option `_experiments={\"enable_data_collection\": True}`, documented as unstable like the other experiments."
+      ],
+      "sealed": true,
+      "basis": "Answered",
+      "choice": "A new `_experiments` key named `data_collection`, typed Optional[bool]",
+      "quote": "Move `data_collection` from the top-level config into the `_experiments` property in order to prevent accidental use by agents/users while the feature is still being built.",
+      "said": "AChoice"
+    },
+    {
+      "topic": "Flag off but data_collection option passed",
+      "kind": "Agreed",
+      "choices": [
+        "Ignore `data_collection` and derive behaviour from `send_default_pii`, exactly as if `data_collection` were unset"
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Flag on behaviour",
+      "kind": "Agreed",
+      "choices": [
+        "Use the existing resolution precedence unchanged: `data_collection` wins when set; otherwise map from `send_default_pii`"
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Flag value interpretation",
+      "kind": "Agreed",
+      "choices": [
+        "Enabled only when the value is truthy; any falsy value, including False, None or a missing key, counts as off"
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Notice when data_collection is ignored",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Emit a debug-level log message saying `data_collection` is ignored unless the experimental flag is enabled; no warning or exception"
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Validation errors while flag is off",
+      "kind": "Agreed",
+      "choices": [
+        "Skip validation: an invalid `data_collection` (non-dict or bad mode) raises no TypeError/ValueError when the flag is off"
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "When the flag is read",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Read once when the client is initialised. Later changes to the options have no effect until a new `init`."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "provided_by_user when flag off",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Resolved config reports `provided_by_user` False, even if the user passed `data_collection`"
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "send_default_pii deprecation warning while flag is off",
+      "kind": "Agreed",
+      "choices": [
+        "Do not emit the DeprecationWarning; only emit it when the flag is on and both options are set"
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    }
+  ],
+  "tests": {
+    "state": "Done",
+    "detail": "",
+    "answers": 1,
+    "files": {
+      "tests/test_data_collection_experiment_flag.py": "import ast\nimport inspect\n\nimport pytest\n\nimport sentry_sdk\nimport sentry_sdk.consts as consts\n\n\ndef experiments_typed_dict_fields():\n    tree = ast.parse(inspect.getsource(consts))\n    for node in ast.walk(tree):\n        if not isinstance(node, ast.Assign):\n            continue\n        if len(node.targets) != 1:\n            continue\n        target = node.targets[0]\n        if not (isinstance(target, ast.Name) and target.id == \"Experiments\"):\n            continue\n        value = node.value\n        if not isinstance(value, ast.Call) or len(value.args) < 2:\n            continue\n        fields = value.args[1]\n        if not isinstance(fields, ast.Dict):\n            continue\n        result = {}\n        for key, annotation in zip(fields.keys, fields.values):\n            if isinstance(key, ast.Constant) and isinstance(key.value, str):\n                result[key.value] = annotation\n        return result\n    raise AssertionError(\"Experiments TypedDict not found in sentry_sdk.consts\")\n\n\ndef test_experiments_declare_a_data_collection_key():\n    \"\"\"The experiments options declare a key named data_collection.\n\n    Checks the answer on: Flag name and location\n    \"\"\"\n    fields = experiments_typed_dict_fields()\n    assert \"data_collection\" in fields\n\n\ndef test_data_collection_experiment_key_is_an_optional_bool():\n    \"\"\"The data_collection experiments key is typed as an optional boolean.\n\n    Checks the answer on: Flag name and location\n    \"\"\"\n    fields = experiments_typed_dict_fields()\n    assert \"data_collection\" in fields\n    expected = ast.parse(\"Optional[bool]\", mode=\"eval\").body\n    assert ast.dump(fields[\"data_collection\"]) == ast.dump(expected)\n\n\ndef test_data_collection_key_sits_beside_existing_experiment_keys():\n    \"\"\"The data_collection key is declared in the same experiments options as the other experiment flags.\n\n    Checks the ticket.\n    \"\"\"\n    fields = experiments_typed_dict_fields()\n    assert \"enable_logs\" in fields\n    assert \"data_collection\" in fields\n\n\n@pytest.mark.parametrize(\"flag_value\", [True, False, None])\ndef test_client_keeps_data_collection_experiment_value(flag_value):\n    \"\"\"A client created with the data_collection experiment keeps the given value in its experiments options.\n\n    Checks the answer on: Flag name and location\n    Guards existing behaviour.\n    \"\"\"\n    client = sentry_sdk.Client(_experiments={\"data_collection\": flag_value})\n    try:\n        assert client.options[\"_experiments\"][\"data_collection\"] is flag_value\n    finally:\n        client.close()\n\n\ndef test_client_without_experiment_has_no_data_collection_flag_set():\n    \"\"\"A client created without experiments has the data_collection flag unset.\n\n    Checks the answer on: Flag name and location\n    Guards existing behaviour.\n    \"\"\"\n    client = sentry_sdk.Client()\n    try:\n        assert client.options[\"_experiments\"].get(\"data_collection\") is None\n    finally:\n        client.close()\n"
+    },
+    "tests": [
+      {
+        "test": "tests/test_data_collection_experiment_flag.py::test_experiments_declare_a_data_collection_key",
+        "behaviour": "The experiments options declare a key named data_collection.",
+        "topic": "Flag name and location",
+        "role": "NewBehaviour",
+        "basis": "Answered",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/test_data_collection_experiment_flag.py::test_data_collection_experiment_key_is_an_optional_bool",
+        "behaviour": "The data_collection experiments key is typed as an optional boolean.",
+        "topic": "Flag name and location",
+        "role": "NewBehaviour",
+        "basis": "Answered",
+        "base": "Failed",
+        "gold": "Failed"
+      },
+      {
+        "test": "tests/test_data_collection_experiment_flag.py::test_data_collection_key_sits_beside_existing_experiment_keys",
+        "behaviour": "The data_collection key is declared in the same experiments options as the other experiment flags.",
+        "topic": "",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/test_data_collection_experiment_flag.py::test_client_keeps_data_collection_experiment_value",
+        "behaviour": "A client created with the data_collection experiment keeps the given value in its experiments options.",
+        "topic": "Flag name and location",
+        "role": "Guard",
+        "basis": "Answered",
+        "base": "Passed",
+        "gold": "Failed"
+      },
+      {
+        "test": "tests/test_data_collection_experiment_flag.py::test_client_without_experiment_has_no_data_collection_flag_set",
+        "behaviour": "A client created without experiments has the data_collection flag unset.",
+        "topic": "Flag name and location",
+        "role": "Guard",
+        "basis": "Answered",
+        "base": "Passed",
+        "gold": "Passed"
+      }
+    ]
+  },
+  "seal": {
+    "state": "FaultsFound",
+    "claims": {
+      "state": "Held",
+      "reason": "",
+      "faults": []
+    },
+    "names": {
+      "state": "Faults",
+      "reason": "",
+      "faults": [
+        {
+          "kind": "CannotFollow",
+          "subject": "tests/test_data_collection_experiment_flag.py",
+          "detail": "consts"
+        }
+      ]
+    },
+    "checks_something": {
+      "state": "Held",
+      "reason": "",
+      "faults": []
+    },
+    "steady": {
+      "state": "Held",
+      "reason": "",
+      "faults": []
+    },
+    "names_from_the_import_root": {
+      "root": ".",
+      "state": "Faults",
+      "faults": [
+        {
+          "kind": "CannotFollow",
+          "subject": "tests/test_data_collection_experiment_flag.py",
+          "detail": "consts"
+        }
+      ]
+    }
+  },
+  "runs": {
+    "base": {
+      "state": "Completed",
+      "detail": "d()), slice=Name(id='bool', ctx=Load()), ctx=Load()), 'continuous_profiling_mode': Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='ContinuousProfilerMode', ctx=Load()), ctx=Load()), 'otel_powered_performance': Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='bool', ctx=Load()), ctx=Load()), 'transport_zlib_compression_level': Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='int', ctx=Load()), ctx=Load()), 'transport_compression_level': Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='int', ctx=Load()), ctx=Load()), 'transport_compression_algo': Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='CompressionAlgo', ctx=Load()), ctx=Load()), 'transport_num_pools': Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='int', ctx=Load()), ctx=Load()), 'transport_http2': Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='bool', ctx=Load()), ctx=Load()), 'transport_async': Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='bool', ctx=Load()), ctx=Load()), 'enable_logs': Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='bool', ctx=Load()), ctx=Load()), 'before_send_log': Subscript(value=Name(id='Optional', ctx=Load()), slice=Subscript(value=Name(id='Callable', ctx=Load(...)), slice=Tuple(elts=[List(...), Subscript(...)], ctx=Load(...)), ctx=Load()), ctx=Load()), 'enable_metrics': Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='bool', ctx=Load()), ctx=Load()), 'before_send_metric': Subscript(value=Name(id='Optional', ctx=Load()), slice=Subscript(value=Name(id='Callable', ctx=Load(...)), slice=Tuple(elts=[List(...), Subscript(...)], ctx=Load(...)), ctx=Load()), ctx=Load()), 'trace_lifecycle': Subscript(value=Name(id='Optional', ctx=Load()), slice=Subscript(value=Name(id='Literal', ctx=Load(...)), slice=Tuple(elts=[Constant(...), Constant(...)], ctx=Load(...)), ctx=Load()), ctx=Load()), 'ignore_spans': Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='IgnoreSpansConfig', ctx=Load()), ctx=Load()), 'before_send_span': Subscript(value=Name(id='Optional', ctx=Load()), slice=Subscript(value=Name(id='Callable', ctx=Load(...)), slice=Tuple(elts=[List(...), Subscript(...)], ctx=Load(...)), ctx=Load()), ctx=Load()), 'suppress_asgi_chained_exceptions': Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='bool', ctx=Load()), ctx=Load())}\n========================= 3 failed, 4 passed in 0.86s ==========================\n"
+    },
+    "gold": {
+      "state": "Completed",
+      "detail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsentry_sdk/client.py:510: in __init__\n    super(_Client, self).__init__(options=get_options(*args, **kwargs))\n                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsentry_sdk/client.py:352: in _get_options\n    rv[\"data_collection\"] = _resolve_data_collection(rv)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsentry_sdk/data_collection.py:239: in _resolve_data_collection\n    raise TypeError(\nE   TypeError: `data_collection` must be a dict, got 'bool'.\n----------------- generated xml file: /blamingo-out/junit.xml ------------------\n============================= slowest 5 durations ==============================\n0.27s call     tests/test_data_collection_experiment_flag.py::test_client_keeps_data_collection_experiment_value[None]\n0.15s call     tests/test_data_collection_experiment_flag.py::test_client_without_experiment_has_no_data_collection_flag_set\n0.01s call     tests/test_data_collection_experiment_flag.py::test_data_collection_experiment_key_is_an_optional_bool\n0.00s call     tests/test_data_collection_experiment_flag.py::test_experiments_declare_a_data_collection_key\n0.00s call     tests/test_data_collection_experiment_flag.py::test_data_collection_key_sits_beside_existing_experiment_keys\n=========================== short test summary info ============================\nFAILED tests/test_data_collection_experiment_flag.py::test_data_collection_experiment_key_is_an_optional_bool - assert \"Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='DataCollectionUserOptions', ctx=Load()), ctx=Load())\" == \"Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='bool', ctx=Load()), ctx=Load())\"\n  \n  - Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='bool', ctx=Load()), ctx=Load())\n  ?                                                                 ^^\n  + Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='DataCollectionUserOptions', ctx=Load()), ctx=Load())\n  ?                                                                 ^^^^^  ++++++++++++++++++\nFAILED tests/test_data_collection_experiment_flag.py::test_client_keeps_data_collection_experiment_value[True] - TypeError: `data_collection` must be a dict, got 'bool'.\nFAILED tests/test_data_collection_experiment_flag.py::test_client_keeps_data_collection_experiment_value[False] - TypeError: `data_collection` must be a dict, got 'bool'.\n========================= 3 failed, 4 passed in 0.71s ==========================\n"
+    }
+  },
+  "usd": 1.392704
+}

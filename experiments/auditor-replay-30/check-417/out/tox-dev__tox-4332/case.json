@@ -1,0 +1,326 @@
+{
+  "task_id": "tox-dev__tox-4332",
+  "repo": "tox-dev/tox",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "RequirementChanges",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "Expected: Package metadata cleanup must not empty a symlink target.",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "meta_dir exists as a regular file",
+        "choices": [
+          "Remove the file and create a directory, matching how tox already resets its other work directories, instead of failing with a raw FileExistsError.",
+          "Keep the current behaviour, which is a failure because a non-directory occupies the path. It is not silently deleted.",
+          "Fail the package env with the message '<meta_dir> is a file where package metadata should live; delete it' instead of a raw FileExistsError traceback."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Dangling symlink at meta_dir",
+        "choices": [
+          "Same as any other symlink: remove the link and create a real directory."
+        ]
+      },
+      {
+        "topic": "Existing real meta_dir directory with contents",
+        "choices": [
+          "Leave it and its contents unchanged; behaviour is the same as today."
+        ]
+      },
+      {
+        "topic": "Metadata reuse for wheel build when meta_dir was a symlink",
+        "choices": [
+          "Never pass a symlink target to the backend as metadata_directory. After the link is replaced, the directory is empty, so the wheel is built without pre-supplied metadata."
+        ]
+      },
+      {
+        "topic": "Missing parent directories of a configured meta_dir",
+        "choices": [
+          "Create the missing parent directories instead of erroring."
+        ]
+      },
+      {
+        "topic": "Notice shown when the symlink is replaced",
+        "choices": [
+          "Log a warning naming the meta_dir path and the target it pointed to, saying the link was removed and replaced with a directory."
+        ]
+      },
+      {
+        "topic": "Symlink swapped in after the check (race)",
+        "choices": [
+          "Check at each access of meta_dir as a best effort. There is no stronger guarantee beyond the existing descriptor-based no-follow cleanup in tox."
+        ]
+      },
+      {
+        "topic": "Symlinked parent directory of meta_dir",
+        "choices": [
+          "Only the final meta_dir component is checked. A symlinked env_dir is already refused with the existing 'is a symlink where this environment should live; delete it' error."
+        ]
+      },
+      {
+        "topic": "Symlinks among the entries inside meta_dir",
+        "choices": [
+          "When metadata preparation clears meta_dir, remove such entries as links and never follow them into their targets."
+        ]
+      },
+      {
+        "topic": "User-configured meta_dir outside .tox that is a symlink",
+        "choices": [
+          "Apply the same rule as for the default location: replace the link with a real directory, and the target's contents are left intact."
+        ]
+      },
+      {
+        "topic": "Which environments get the protection",
+        "choices": [
+          "All PEP 517 packaging environments, including the cmd-builder's sdist metadata environment, since they share the same meta_dir handling."
+        ]
+      },
+      {
+        "topic": "Windows junction at meta_dir",
+        "choices": [
+          "Where the platform can detect a junction, treat it like a symlink: remove the junction and create a real directory, leaving the junction's target alone."
+        ]
+      },
+      {
+        "topic": "meta_dir is a symlink",
+        "choices": [
+          "Remove the link itself, never touching its target, and create a real empty directory in its place. Packaging then continues normally instead of failing."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "Expected: Package metadata cleanup must not empty a symlink target."
+      }
+    ],
+    "requirement_changes": [
+      {
+        "sentence": "Expected: Package metadata cleanup must not empty a symlink target.",
+        "fate": "Unchanged",
+        "quote": "",
+        "quote_from": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/tox_env/python/virtual_env/package/test_pyproject_meta_dir_symlink.py": "from __future__ import annotations\n\nimport sys\nfrom pathlib import Path\n\nimport pytest\n\nDEMO_PKG_INLINE = Path(__file__).parents[4] / \"demo_pkg_inline\"\n\nTOX_INI = '[testenv]\\ncommands = python -c \"print(\\'tests ran\\')\"\\n'\n\npytestmark = pytest.mark.skipif(sys.platform == \"win32\", reason=\"needs POSIX symlinks\")\n\n\ndef _make_project(tox_project):\n    files = {\n        \"tox.ini\": TOX_INI,\n        \"build.py\": (DEMO_PKG_INLINE / \"build.py\").read_text(encoding=\"utf-8\"),\n        \"pyproject.toml\": (DEMO_PKG_INLINE / \"pyproject.toml\").read_text(encoding=\"utf-8\"),\n    }\n    return tox_project(files)\n\n\ndef _make_outside_data(base: Path) -> Path:\n    data = base / \"root-data\"\n    (data / \"backups\").mkdir(parents=True)\n    (data / \"notes.txt\").write_text(\"keep\\n\", encoding=\"utf-8\")\n    (data / \"backups\" / \"db.sql\").write_text(\"keep\\n\", encoding=\"utf-8\")\n    return data\n\n\ndef test_tox_run_without_symlink_fills_meta_dir_and_leaves_other_data_alone(tox_project, tmp_path):\n    \"\"\"A plain tox run with a real metadata directory succeeds, puts the package metadata there and leaves an unrelated directory as it was.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    project = _make_project(tox_project)\n    data = _make_outside_data(tmp_path)\n\n    result = project.run(\"r\", \"-e\", \"py\")\n\n    result.assert_success()\n    meta_dir = project.path / \".tox\" / \".pkg\" / \".meta\"\n    assert meta_dir.is_dir()\n    assert not meta_dir.is_symlink()\n    assert list(meta_dir.glob(\"*.dist-info\"))\n    assert (data / \"notes.txt\").read_text(encoding=\"utf-8\") == \"keep\\n\"\n    assert (data / \"backups\" / \"db.sql\").read_text(encoding=\"utf-8\") == \"keep\\n\"\n\n\ndef test_symlinked_meta_dir_does_not_empty_its_target(tox_project, tmp_path):\n    \"\"\"When the package metadata directory is a symlink to another directory, a tox run leaves the files in that directory in place.\n\n    Checks the answer on: R1\n    \"\"\"\n    project = _make_project(tox_project)\n    data = _make_outside_data(tmp_path)\n    pkg_dir = project.path / \".tox\" / \".pkg\"\n    pkg_dir.mkdir(parents=True)\n    try:\n        (pkg_dir / \".meta\").symlink_to(data, target_is_directory=True)\n    except OSError:  # pragma: no cover\n        pytest.skip(\"cannot create symlinks here\")\n\n    project.run(\"r\", \"-e\", \"py\")\n\n    assert (data / \"notes.txt\").is_file()\n    assert (data / \"notes.txt\").read_text(encoding=\"utf-8\") == \"keep\\n\"\n    assert (data / \"backups\").is_dir()\n    assert (data / \"backups\" / \"db.sql\").read_text(encoding=\"utf-8\") == \"keep\\n\"\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/tox_env/python/virtual_env/package/test_pyproject_meta_dir_symlink.py::test_tox_run_without_symlink_fills_meta_dir_and_leaves_other_data_alone",
+      "behaviour": "A plain tox run with a real metadata directory succeeds, puts the package metadata there and leaves an unrelated directory as it was.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "NotRun"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/virtual_env/package/test_pyproject_meta_dir_symlink.py::test_symlinked_meta_dir_does_not_empty_its_target",
+      "behaviour": "When the package metadata directory is a symlink to another directory, a tox run leaves the files in that directory in place.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "NotRun"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "CouldNotRun",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 3,
+    "unnoticed": 3,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/pyproject.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.tox_env.python.virtual_env.package.pyproject",
+        "first_line": 5,
+        "last_line": 5,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/pyproject.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.tox_env.python.virtual_env.package.pyproject",
+        "first_line": 6,
+        "last_line": 6,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/pyproject.py",
+        "scope_kind": "Function",
+        "scope": "Pep517VenvPackager.meta_folder",
+        "first_line": 204,
+        "last_line": 206,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/pyproject.py",
+        "scope_kind": "Function",
+        "scope": "Pep517VenvPackager.meta_folder",
+        "first_line": 207,
+        "last_line": 207,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/pyproject.py",
+        "scope_kind": "Function",
+        "scope": "Pep517VenvPackager.meta_folder",
+        "first_line": 208,
+        "last_line": 208,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/pyproject.py",
+        "scope_kind": "Function",
+        "scope": "Pep517VenvPackager._is_windows_junction",
+        "first_line": 215,
+        "last_line": 219,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": [
+      "docs/changelog/4225.bugfix.rst",
+      "docs/reference/config.rst"
+    ]
+  },
+  "spend": {
+    "calls": 9,
+    "usd": 0.952716,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 9,
+        "usd": 0.952716
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

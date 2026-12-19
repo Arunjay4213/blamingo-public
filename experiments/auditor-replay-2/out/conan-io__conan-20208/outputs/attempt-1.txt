@@ -1,0 +1,82 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_______ test_path_to_folder_with_only_conanconfig_yml_upgrades_lockfile ________
+tests/test_lock_upgrade_config_path.py:86: in test_path_to_folder_with_only_conanconfig_yml_upgrades_lockfile
+    _upgrade(home, str(project), lock, out)
+tests/test_lock_upgrade_config_path.py:48: in _upgrade
+    _run(home, ["lock", "upgrade-config", path, "--update-config-requires", "myconf/*",
+tests/test_lock_upgrade_config_path.py:30: in _run
+    Cli(api).run(args)
+conan/cli/cli.py:194: in run
+    command.run(self._conan_api, args[0][1:])
+conan/cli/command.py:213: in run
+    sub.run(conan_api, parser, *args)
+conan/cli/command.py:231: in run
+    info = self._method(conan_api, parent_parser, self._parser, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+conan/cli/commands/lock.py:252: in lock_upgrade_config
+    path = conan_api.local.get_conanfile_path(args.path, cwd, py=None) if args.path else None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+conan/api/subapi/local.py:48: in get_conanfile_path
+    raise ConanException("Conanfile not found at %s" % path)
+E   conan.errors.ConanException: Conanfile not found at /tmp/pytest-of-unknown/pytest-0/test_path_to_folder_with_only_0/project/conanfile.txt
+----------------------------- Captured stderr call -----------------------------
+
+======== Exporting recipe to the cache ========
+myconf/0.2 export
+Exporting package recipe: /tmp/pytest-of-unknown/pytest-0/test_path_to_folder_with_only_0/recipe/conanfile.py
+Copied 1 '.py' file: conanfile.py
+Exported to cache folder: /tmp/pytest-of-unknown/pytest-0/test_path_to_folder_with_only_0/home/p/mycon2f02d10fc73ab/e
+Exported: myconf/0.2#f9bf793e3aece375de8f6271ec2f726f (2026-12-08 10:14:03 UTC)
+
+======== Input profiles ========
+Profile host:
+[settings]
+arch=x86_64
+os=Linux
+
+Profile build:
+[settings]
+arch=x86_64
+os=Linux
+
+
+======== Computing dependency graph ========
+Graph root
+    cli
+Requirements
+    myconf/0.2#f9bf793e3aece375de8f6271ec2f726f - Cache
+
+======== Computing necessary packages ========
+myconf/0.2: Forced build from source
+Requirements
+    myconf/0.2#f9bf793e3aece375de8f6271ec2f726f:da39a3ee5e6b4b0d3255bfef95601890afd80709 - Build
+
+======== Installing packages ========
+
+-------- Installing package myconf/0.2 (1 of 1) --------
+myconf/0.2: Building from source
+myconf/0.2: Package myconf/0.2:da39a3ee5e6b4b0d3255bfef95601890afd80709
+>>> Source step
+myconf/0.2: Copying sources to build folder
+myconf/0.2: Building your package in /tmp/pytest-of-unknown/pytest-0/test_path_to_folder_with_only_0/home/p/b/mycon994bbb2b80cc8/b
+>>> Generate step
+Generating files for myconf/0.2
+Generators folder: /tmp/pytest-of-unknown/pytest-0/test_path_to_folder_with_only_0/home/p/b/mycon994bbb2b80cc8/b
+Generating aggregated env files
+Generated aggregated env files: ['conanbuild.sh', 'conanrun.sh']
+>>> Build step
+Building myconf/0.2
+myconf/0.2: Package 'da39a3ee5e6b4b0d3255bfef95601890afd80709' built
+myconf/0.2: Build folder /tmp/pytest-of-unknown/pytest-0/test_path_to_folder_with_only_0/home/p/b/mycon994bbb2b80cc8/b
+>>> Package step
+Generating the package myconf/0.2:da39a3ee5e6b4b0d3255bfef95601890afd80709
+Packaging in folder /tmp/pytest-of-unknown/pytest-0/test_path_to_folder_with_only_0/home/p/b/mycon994bbb2b80cc8/p
+package(): WARN: No files in this package!
+Created package revision 0ba8627bd47edc3a501e8f0eb9a79e5e
+Package 'da39a3ee5e6b4b0d3255bfef95601890afd80709' created
+Full package reference: myconf/0.2#f9bf793e3aece375de8f6271ec2f726f:da39a3ee5e6b4b0d3255bfef95601890afd80709#0ba8627bd47edc3a501e8f0eb9a79e5e
+Package folder /tmp/pytest-of-unknown/pytest-0/test_path_to_folder_with_only_0/home/p/b/mycon994bbb2b80cc8/p
+=========================== short test summary info ============================
+FAILED tests/test_lock_upgrade_config_path.py::test_path_to_folder_with_only_conanconfig_yml_upgrades_lockfile
+1 failed, 1 passed in 0.92s

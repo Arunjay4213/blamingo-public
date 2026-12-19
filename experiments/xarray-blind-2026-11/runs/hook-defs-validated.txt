@@ -1,0 +1,29 @@
+91 tasks in state Validated
+17 tasks (11087 to 11832): ruff 0.16.10; ruff hook ids ruff-check,ruff-check,ruff-format
+  ruff-check: ['/opt/venv/bin/ruff', 'check', '--force-exclude', '--no-fix', '--show-fixes', '<files>'] ['/opt/venv/bin/ruff', 'check', '--force-exclude', '--no-fix', '--preview', '--select', 'D420,DOC102,DOC202,DOC402', '<files>']
+  ruff-format: ['/opt/venv/bin/ruff', 'format', '--force-exclude', '--check', '<files>']
+  mirrors-mypy rev v2.4.0; pixi.toml mypy ==2.4.0; pyproject.toml dev mypy==2.4.0
+31 tasks (11164 to 11748): ruff 0.16.10; ruff hook ids ruff-check,ruff-format
+  ruff-check: ['/opt/venv/bin/ruff', 'check', '--force-exclude', '--no-fix', '--show-fixes', '<files>']
+  ruff-format: ['/opt/venv/bin/ruff', 'format', '--force-exclude', '--check', '<files>']
+  mirrors-mypy rev v2.4.0; pixi.toml mypy ==2.4.0; pyproject.toml dev mypy==2.4.0
+15 tasks (7173 to 11658): ruff 0.16.6; ruff hook ids ruff-check,ruff-format
+  ruff-check: ['/opt/venv/bin/ruff', 'check', '--force-exclude', '--no-fix', '--show-fixes', '<files>']
+  ruff-format: ['/opt/venv/bin/ruff', 'format', '--force-exclude', '--check', '<files>']
+  mirrors-mypy rev v2.3.1; pixi.toml mypy ==2.3.1; pyproject.toml dev mypy==2.3.1
+12 tasks (11239 to 11532): ruff 0.15.20; ruff hook ids ruff-check,ruff-format
+  ruff-check: ['/opt/venv/bin/ruff', 'check', '--force-exclude', '--no-fix', '--show-fixes', '<files>']
+  ruff-format: ['/opt/venv/bin/ruff', 'format', '--force-exclude', '--check', '<files>']
+  mirrors-mypy rev v2.1.0; pixi.toml mypy ==1.19.1; pyproject.toml dev mypy==1.19.1
+5 tasks (11270 to 11401): ruff 0.15.15; ruff hook ids ruff-check,ruff-format
+  ruff-check: ['/opt/venv/bin/ruff', 'check', '--force-exclude', '--no-fix', '--show-fixes', '<files>']
+  ruff-format: ['/opt/venv/bin/ruff', 'format', '--force-exclude', '--check', '<files>']
+  mirrors-mypy rev v2.1.0; pixi.toml mypy ==1.19.1; pyproject.toml dev mypy==1.19.1
+10 tasks (11484 to 11908): ruff 0.17.3; ruff hook ids ruff-check,ruff-check,ruff-format
+  ruff-check: ['/opt/venv/bin/ruff', 'check', '--force-exclude', '--no-fix', '--show-fixes', '<files>'] ['/opt/venv/bin/ruff', 'check', '--force-exclude', '--no-fix', '--preview', '--select', 'D420,DOC102,DOC202,DOC402', '<files>']
+  ruff-format: ['/opt/venv/bin/ruff', 'format', '--force-exclude', '--check', '<files>']
+  mirrors-mypy rev v2.4.1; pixi.toml mypy ==2.4.1; pyproject.toml dev mypy==2.4.1
+1 tasks (11757 to 11757): ruff 0.16.10; ruff hook ids ruff-check,ruff-check,ruff-format
+  ruff-check: ['/opt/venv/bin/ruff', 'check', '--force-exclude', '--no-fix', '--show-fixes', '<files>'] ['/opt/venv/bin/ruff', 'check', '--force-exclude', '--no-fix', '--preview', '--select', 'D420', '<files>']
+  ruff-format: ['/opt/venv/bin/ruff', 'format', '--force-exclude', '--check', '<files>']
+  mirrors-mypy rev v2.4.0; pixi.toml mypy ==2.4.0; pyproject.toml dev mypy==2.4.0

@@ -1,0 +1,47 @@
+workspace: /var/tmp/a234-ws-zarr
+sealed
+image blamingo-env/zarr-developers__zarr-python:b6ecf6570c67146f: Ready in 41.9s, 1038 MB; 7 Blamingo images; docker disk use: Images 5.576GB, Containers 24.58kB, Local Volumes 0B, Build Cache 13.08GB
+image blamingo-lint/zarr-developers__zarr-python:4338b153df3b7f10: Ready in 49.3s, 1814 MB; 8 Blamingo images; docker disk use: Images 6.351GB, Containers 24.58kB, Local Volumes 0B, Build Cache 13.85GB
+shell: /var/tmp/a234-ws-zarr.tools/bash
+run a line in the container: /var/tmp/a234-ws-zarr.tools/bash --line '<line>'
+$ ruff --version
+  ruff 0.17.3
+$ python -m ruff --version
+  ruff 0.17.3
+$ /opt/venv/bin/python -m ruff --version
+  ruff 0.17.3
+$ uv run ruff --version
+  warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `/opt/lint` and will be ignored; use `--active` to target the active environment instead
+  ruff 0.17.3
+$ ruff check src | tail -n 1
+  All checks passed!
+$ mypy --version
+  mypy 2.4.1 (compiled: yes)
+$ python -m mypy --version
+  mypy 2.4.1 (compiled: yes)
+$ /opt/venv/bin/python -m mypy --version
+  mypy 2.4.1 (compiled: yes)
+$ uv run mypy --version
+  warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `/opt/lint` and will be ignored; use `--active` to target the active environment instead
+  mypy 2.4.1 (compiled: yes)
+$ uv run --frozen mypy --version
+  warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `/opt/lint` and will be ignored; use `--active` to target the active environment instead
+  mypy 2.4.1 (compiled: yes)
+$ uv run python -m mypy --version
+  warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `/opt/lint` and will be ignored; use `--active` to target the active environment instead
+  mypy 2.4.1 (compiled: yes)
+$ just --version
+  just 1.58.0
+$ just typecheck 2>&1 | tail -n 1
+  Success: no issues found in 212 source files
+$ uv run --frozen mypy 2>&1 | tail -n 1
+  Success: no issues found in 212 source files
+$ /opt/venv/bin/python -m mypy 2>&1 | tail -n 1
+  Success: no issues found in 212 source files
+$ python -m mypy 2>&1 | tail -n 1
+  Success: no issues found in 212 source files
+$ tox -e fix 2>&1 | tail -n 3
+  bash: line 1: tox: command not found
+$ python -m tox -e fix 2>&1 | tail -n 3
+  /opt/venv/bin/python: No module named tox
+images used: blamingo-lint/zarr-developers__zarr-python:4338b153df3b7f10

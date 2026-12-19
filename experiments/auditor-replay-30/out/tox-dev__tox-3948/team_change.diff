@@ -1,0 +1,101 @@
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-3948/base/docs/changelog/3945.bugfix.rst /var/tmp/auditor-replay-30/tox-dev__tox-3948/gold/docs/changelog/3945.bugfix.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-3948/base/docs/changelog/3945.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-3948/gold/docs/changelog/3945.bugfix.rst	2026-11-24 19:16:37.253236410 +0000
+@@ -0,0 +1,4 @@
++When the ``constraints`` configuration option is set, ``constrain_package_deps`` and ``use_frozen_constraints`` are now
++ignored. Previously, both the user-provided constraints file and the auto-generated constraints file were passed to pip
++during ``install_package_deps``, which could cause resolver conflicts when the same package appeared in both files - by
++:user:`gaborbernat`. (:issue:`3945`)
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-3948/base/docs/how-to/usage.rst /var/tmp/auditor-replay-30/tox-dev__tox-3948/gold/docs/how-to/usage.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-3948/base/docs/how-to/usage.rst	2026-11-24 19:16:36.864518871 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-3948/gold/docs/how-to/usage.rst	2026-11-24 19:16:37.254136438 +0000
+@@ -765,6 +765,13 @@
+ 
+ .. note::
+ 
++    When :ref:`constraints` is set, ``constrain_package_deps`` and ``use_frozen_constraints`` have no effect. The
++    :ref:`constraints` option already applies to both ``install_deps`` and ``install_package_deps`` phases, so the
++    auto-generated constraints file is not created. If you need to pin specific dependency versions during package
++    installation, add them to your constraints file directly.
++
++.. note::
++
+     Constraint files are a subset of requirement files. You can pass a constraint file wherever a requirement file is
+     accepted.
+ 
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-3948/base/docs/onboarding.rst /var/tmp/auditor-replay-30/tox-dev__tox-3948/gold/docs/onboarding.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-3948/base/docs/onboarding.rst	2026-11-24 19:16:36.865226987 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-3948/gold/docs/onboarding.rst	2026-11-24 19:16:37.254136438 +0000
+@@ -746,7 +746,8 @@
+ has the following features:
+ 
+ - **Incremental installs** compare new vs cached requirements and only install changes.
+-- It supports ``pip_pre``, constraints, and ``use_frozen_constraints``.
++- It supports ``pip_pre``, constraints, and ``use_frozen_constraints``. When the ``constraints`` option is set, it takes
++  precedence over ``constrain_package_deps``/``use_frozen_constraints``.
+ - The ``{packages}`` placeholder in ``install_command`` is replaced with actual arguments.
+ - See :ref:`exec-execution` for how installation commands are executed.
+ 
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-3948/base/docs/reference/config.rst /var/tmp/auditor-replay-30/tox-dev__tox-3948/gold/docs/reference/config.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-3948/base/docs/reference/config.rst	2026-11-24 19:16:36.866227011 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-3948/gold/docs/reference/config.rst	2026-11-24 19:16:37.254136438 +0000
+@@ -2068,6 +2068,9 @@
+     package dependencies during ``install_package_deps`` stage. When this value is set to false, any conflicting package
+     dependencies will override explicit dependencies and constraints passed to :ref:`deps`.
+ 
++    This option has no effect when :ref:`constraints` is set, as the constraints option already applies to package
++    dependency installation.
++
+ .. conf::
+     :keys: use_frozen_constraints
+     :default: false
+@@ -2076,7 +2079,7 @@
+     When ``use_frozen_constraints`` is true, then tox will use the ``list_dependencies_command`` to enumerate package
+     versions in order to create ``{env_dir}{/}constraints.txt``. Otherwise the package specifications explicitly listed
+     under ``deps`` (or in requirements / constraints files referenced in ``deps``) will be used as the constraints. If
+-    ``constrain_package_deps`` is false, then this setting has no effect.
++    ``constrain_package_deps`` is false or :ref:`constraints` is set, then this setting has no effect.
+ 
+ ********************
+  User configuration
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-3948/base/src/tox/tox_env/python/pip/pip_install.py /var/tmp/auditor-replay-30/tox-dev__tox-3948/gold/src/tox/tox_env/python/pip/pip_install.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-3948/base/src/tox/tox_env/python/pip/pip_install.py	2026-11-24 19:16:36.872694336 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-3948/gold/src/tox/tox_env/python/pip/pip_install.py	2026-11-24 19:16:37.254236434 +0000
+@@ -200,7 +200,7 @@
+                 if args:  # pragma: no branch
+                     args.extend(self.constraints.as_root_args)
+                     self._execute_installer(args, of_type)
+-                    if self.constrain_package_deps and not self.use_frozen_constraints:
++                    if self.constrain_package_deps and not self.use_frozen_constraints and not self._has_constraints:
+                         combined_constraints = new_requirements + [c.removeprefix("-c ") for c in new_constraints]
+                         self.constraints_file().write_text("\n".join(combined_constraints))
+ 
+@@ -288,8 +288,12 @@
+         forced: dict[str, Requirement] = {r.name: r for r in getattr(self._env.options, "force_dep", [])}
+         return [str(forced.get(dep.name, dep)) for dep in deps]
+ 
++    @property
++    def _has_constraints(self) -> bool:
++        return bool(self.constraints.lines())
++
+     def _execute_installer(self, deps: Sequence[Any], of_type: str) -> None:
+-        if of_type == "package_deps" and self.constrain_package_deps:
++        if of_type == "package_deps" and self.constrain_package_deps and not self._has_constraints:
+             constraints_file = self.constraints_file()
+             if constraints_file.exists():
+                 deps = [*deps, f"-c{constraints_file}"]
+@@ -298,8 +302,12 @@
+         outcome = self._env.execute(cmd, stdin=StdinSource.OFF, run_id=f"install_{of_type}")
+         outcome.assert_success()
+ 
+-        if of_type == "deps" and self.constrain_package_deps and self.use_frozen_constraints:
+-            # freeze installed deps for use as constraints
++        if (
++            of_type == "deps"
++            and self.constrain_package_deps
++            and self.use_frozen_constraints
++            and not self._has_constraints
++        ):
+             self.constraints_file().write_text("\n".join(self.installed()))
+ 
+     def build_install_cmd(self, args: Sequence[str]) -> list[str]:

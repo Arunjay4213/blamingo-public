@@ -1,0 +1,503 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 60620,
+   "prompt_sha256": "a1191e8f9341dd1555427eb3add63ab76be6a52d37382c00fb52427b63e6b860",
+   "reply_sha256": "9b954bb06dc72daa06215e6f7d2cbf0dfff355ff02b0fdc850dba3f2d468a128"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 2196,
+   "prompt_sha256": "a8b581304e15b779f65bc47642eca41a1678f4e9d59aa56ba8c5c34f96793125",
+   "reply_sha256": "acecf5c93250f4b140eae0530ccb9d6c8c07dfaf5b201a79bdf83767d5fd4ec2"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 91525,
+   "prompt_sha256": "f296d4ca4fa6f17dce88964e7f3aff2e74fd9946fa7a40b915d76f9442f1ccaa",
+   "reply_sha256": "adcda96b7a1d16f852a3750a015118e4d2fe4a52b427ca0520433e3dca50dccd"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 91525,
+   "prompt_sha256": "f296d4ca4fa6f17dce88964e7f3aff2e74fd9946fa7a40b915d76f9442f1ccaa",
+   "reply_sha256": "8961305c029e18efe0beba0a517c1f2e407b454d5aaaa4b918fba37a9e93a9e8"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 91525,
+   "prompt_sha256": "f296d4ca4fa6f17dce88964e7f3aff2e74fd9946fa7a40b915d76f9442f1ccaa",
+   "reply_sha256": "4fe225ca8c4a8482ce1b378232ec4694ae9184d3f1b3c9f37e220063fdafdfb7"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 8391,
+   "prompt_sha256": "8809b1e0d4376c62e996d2da80b39480b5c899c23e182e5953beca0f029ecfbe",
+   "reply_sha256": "b7bd2b69b654fee1e66e114c795ffc7d55da691d785a3ec79cad0d4439f5bf68"
+  },
+  {
+   "call": "stand_in",
+   "prompt_chars": 4771,
+   "prompt_sha256": "2ccd6d5957865135d4b50d142d4022b1bb74e7201bd3de4f6795a9e0e28a8148",
+   "reply_sha256": "a58237744f989aea37652c7848ee82319688efba045621d68dff72bd46ac3dab"
+  },
+  {
+   "call": "stand_in_requirements",
+   "prompt_chars": 3627,
+   "prompt_sha256": "4eeb0edf2635c4766f97bf8e012d1774a444106b2b41cee7c07b805db2c27d66",
+   "reply_sha256": "5b507d62d81944e496f3cfbecf577967ab71c6afc0a1848373fa139f0de6174e"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 157740,
+   "prompt_sha256": "f151c6178517dbbeaa0bb2491f969826355dbd84298161fb2f687f8685c46919",
+   "reply_sha256": "18f90e0132caafe3fc656893817175829211224dd58543d50b952e82c3f3a9ab"
+  }
+ ],
+ "case": {
+  "edits": {
+   "edits": [],
+   "left_out": [],
+   "not_edited": [],
+   "not_run": 0,
+   "not_valid_python": 0,
+   "noticed": 0,
+   "state": "NotRunVerdictNotPassed",
+   "unnoticed": 0
+  },
+  "repo": "getmoto/moto",
+  "shape": {
+   "agreed": "NotProposed",
+   "faults": [
+    {
+     "detail": "The signature of moto.ecs.models.EC2ContainerServiceBackend.run_task is longer than 300 characters.",
+     "fault": "SignatureTooLong",
+     "name": "moto.ecs.models.EC2ContainerServiceBackend.run_task"
+    },
+    {
+     "detail": "The signature of moto.ecs.models.Task is longer than 300 characters.",
+     "fault": "SignatureTooLong",
+     "name": "moto.ecs.models.Task"
+    }
+   ],
+   "proposed": [
+    {
+     "change": "Changed",
+     "kind": "method",
+     "name": "moto.ecs.models.EC2ContainerServiceBackend.run_task",
+     "signature": "(self, cluster_str: str, task_definition_str: str, count: int, overrides: dict[str, Any] | None, started_by: str, tags: list[dict[str, str]] | None, launch_type: str | None, networking_configuration: dict[str, Any] | None=None, group: str | None=None, platform_version: str | None=None, capacity_provider_strategy: list[dict[str, Any]] | None=None) -> list[Task]"
+    },
+    {
+     "change": "Changed",
+     "kind": "class",
+     "name": "moto.ecs.models.Task",
+     "signature": "(self, cluster: Cluster, task_definition: TaskDefinition, container_instance_arn: str | None, resource_requirements: dict[str, str] | None, backend: 'EC2ContainerServiceBackend', group: str, launch_type: str='', overrides: dict[str, Any] | None=None, started_by: str='', tags: list[dict[str, str]] | None=None, networking_configuration: dict[str, Any] | None=None, platform_version: str | None=None, capacity_provider_name: str | None=None)"
+    }
+   ],
+   "state": "HasFaults"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 9,
+     "usd": 0.0
+    }
+   },
+   "calls": 9,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Stated",
+     "name": "R1",
+     "text": "This is supposed to use autoscaling to create instances for the tasks, but I'm getting `Exception: No instances found in cluster test-cluster` when I do this."
+    },
+    {
+     "basis": "Answered",
+     "name": "Q1",
+     "text": "Placement when the cluster already has container instances. The people of the change settled it. In their words, under \"`models.py`:\": \"Route `FARGATE`/`FARGATE_SPOT` providers to Fargate placement and user-defined (ASG-backed) providers to EC2 container instances.\""
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "RunTask reads the capacityProviderStrategy parameter and uses it to decide where tasks are placed, instead of silently ignoring it."
+     ],
+     "topic": "Accepting capacityProviderStrategy in RunTask"
+    },
+    {
+     "choices": [
+      "Reject with InvalidParameterException: 'Specifying both a launch type and capacity provider strategy is not supported. Remove one and try again.'"
+     ],
+     "topic": "Both launchType and capacityProviderStrategy supplied"
+    },
+    {
+     "choices": [
+      "First give each provider its 'base' number of tasks in list order. Spread the remaining tasks in proportion to 'weight', using only providers with weight greater than 0."
+     ],
+     "topic": "Choosing between several providers in the strategy"
+    },
+    {
+     "choices": [
+      "Do not launch EC2 instances or change the ASG's desired capacity. Only the ECS tasks are created."
+     ],
+     "topic": "Effect on the Auto Scaling group"
+    },
+    {
+     "choices": [
+      "Treat it as if the strategy were not provided."
+     ],
+     "topic": "Empty capacityProviderStrategy list"
+    },
+    {
+     "choices": [
+      "Keep returning an empty failures list when tasks are created through a strategy."
+     ],
+     "topic": "Failures list in the RunTask response"
+    },
+    {
+     "choices": [
+      "Use the cluster's defaultCapacityProviderStrategy if it has one. Otherwise keep the current behaviour: EC2 launch type, which requires instances."
+     ],
+     "topic": "Neither launchType nor capacityProviderStrategy supplied"
+    },
+    {
+     "choices": [
+      "Do not raise 'No instances found in cluster'. Create the requested number of tasks anyway, with no container instance attached. Do not launch EC2 instances or scale the Auto Scaling group."
+     ],
+     "topic": "Running tasks with a capacity provider strategy when the cluster has no container instances"
+    },
+    {
+     "choices": [
+      "Use the same lastStatus and desiredStatus as other RunTask tasks (RUNNING). Do not simulate the PROVISIONING state."
+     ],
+     "topic": "Task status for capacity-provider tasks"
+    },
+    {
+     "choices": [
+      "Set capacityProviderName on each task in the RunTask and DescribeTasks output to the capacity provider chosen for it."
+     ],
+     "topic": "capacityProviderName on returned tasks"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [],
+     "state": "HeldAtTheSeal",
+     "told": ""
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "Sealable",
+   "files": {
+    "tests/test_ecs/test_ecs_run_task_capacity_provider_strategy.py": "import json\n\nimport boto3\n\nfrom moto import mock_aws\nfrom moto.ec2 import utils as ec2_utils\n\nREGION = \"us-east-1\"\nAMI_ID = \"ami-12c6146b\"\nCLUSTER = \"test-cluster\"\nPROVIDER = \"my-asg-provider\"\n\n\ndef _create_asg_provider():\n    asg = boto3.client(\"autoscaling\", region_name=REGION)\n    ecs = boto3.client(\"ecs\", region_name=REGION)\n    asg.create_launch_configuration(\n        LaunchConfigurationName=\"test-lc\",\n        ImageId=AMI_ID,\n        InstanceType=\"t2.medium\",\n    )\n    asg.create_auto_scaling_group(\n        AutoScalingGroupName=\"test-asg\",\n        LaunchConfigurationName=\"test-lc\",\n        MinSize=0,\n        MaxSize=2,\n        DesiredCapacity=1,\n        AvailabilityZones=[\"us-east-1a\"],\n    )\n    asg_arn = asg.describe_auto_scaling_groups(AutoScalingGroupNames=[\"test-asg\"])[\n        \"AutoScalingGroups\"\n    ][0][\"AutoScalingGroupARN\"]\n    ecs.create_capacity_provider(\n        name=PROVIDER,\n        autoScalingGroupProvider={\n            \"autoScalingGroupArn\": asg_arn,\n            \"managedScaling\": {\n                \"status\": \"ENABLED\",\n                \"targetCapacity\": 100,\n                \"minimumScalingStepSize\": 1,\n                \"maximumScalingStepSize\": 2,\n            },\n            \"managedTerminationProtection\": \"DISABLED\",\n        },\n    )\n    return asg_arn\n\n\ndef _create_cluster_and_task_definition():\n    ecs = boto3.client(\"ecs\", region_name=REGION)\n    ecs.create_cluster(\n        clusterName=CLUSTER,\n        capacityProviders=[PROVIDER, \"FARGATE\", \"FARGATE_SPOT\"],\n        defaultCapacityProviderStrategy=[{\"capacityProvider\": PROVIDER, \"weight\": 1}],\n    )\n    ecs.register_task_definition(\n        family=\"test_ecs_task\",\n        containerDefinitions=[\n            {\n                \"name\": \"hello_world\",\n                \"image\": \"docker/hello-world:latest\",\n                \"cpu\": 256,\n                \"memory\": 400,\n                \"essential\": True,\n            }\n        ],\n    )\n\n\ndef _register_container_instance():\n    ec2 = boto3.resource(\"ec2\", region_name=REGION)\n    ecs = boto3.client(\"ecs\", region_name=REGION)\n    instance = ec2.create_instances(ImageId=AMI_ID, MinCount=1, MaxCount=1)[0]\n    document = json.dumps(ec2_utils.generate_instance_identity_document(instance))\n    resp = ecs.register_container_instance(\n        cluster=CLUSTER, instanceIdentityDocument=document\n    )\n    return resp[\"containerInstance\"][\"containerInstanceArn\"]\n\n\n@mock_aws\ndef test_setup_asg_and_capacity_provider_are_known():\n    \"\"\"The capacity provider used by these tests is backed by the auto scaling group that runs one instance.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    asg_arn = _create_asg_provider()\n    _create_cluster_and_task_definition()\n    ecs = boto3.client(\"ecs\", region_name=REGION)\n    asg = boto3.client(\"autoscaling\", region_name=REGION)\n    providers = ecs.describe_capacity_providers(capacityProviders=[PROVIDER])[\n        \"capacityProviders\"\n    ]\n    assert len(providers) == 1\n    assert providers[0][\"autoScalingGroupProvider\"][\"autoScalingGroupArn\"] == asg_arn\n    group = asg.describe_auto_scaling_groups(AutoScalingGroupNames=[\"test-asg\"])[\n        \"AutoScalingGroups\"\n    ][0]\n    assert len(group[\"Instances\"]) == 1\n\n\n@mock_aws\ndef test_run_task_with_asg_provider_and_no_container_instances_places_task():\n    \"\"\"Running a task with an auto scaling group backed capacity provider strategy and no launch type in a cluster without container instances places the task on a container instance of the cluster.\n\n    Checks the answer on: R1\n    \"\"\"\n    _create_asg_provider()\n    _create_cluster_and_task_definition()\n    ecs = boto3.client(\"ecs\", region_name=REGION)\n    assert ecs.list_container_instances(cluster=CLUSTER)[\"containerInstanceArns\"] == []\n\n    resp = ecs.run_task(\n        cluster=CLUSTER,\n        taskDefinition=\"test_ecs_task\",\n        count=1,\n        capacityProviderStrategy=[{\"capacityProvider\": PROVIDER, \"weight\": 1}],\n    )\n\n    tasks = resp[\"tasks\"]\n    assert len(tasks) == 1\n    instance_arn = tasks[0].get(\"containerInstanceArn\")\n    assert instance_arn\n    listed = ecs.list_container_instances(cluster=CLUSTER)[\"containerInstanceArns\"]\n    assert instance_arn in listed\n\n\n@mock_aws\ndef test_run_task_with_asg_provider_uses_existing_container_instance():\n    \"\"\"Running a task with an auto scaling group backed provider in a cluster that has a container instance places the task on that EC2 container instance.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    _create_asg_provider()\n    _create_cluster_and_task_definition()\n    instance_arn = _register_container_instance()\n    ecs = boto3.client(\"ecs\", region_name=REGION)\n\n    resp = ecs.run_task(\n        cluster=CLUSTER,\n        taskDefinition=\"test_ecs_task\",\n        count=1,\n        capacityProviderStrategy=[{\"capacityProvider\": PROVIDER, \"weight\": 1}],\n    )\n\n    tasks = resp[\"tasks\"]\n    assert len(tasks) == 1\n    assert tasks[0][\"containerInstanceArn\"] == instance_arn\n\n\n@mock_aws\ndef test_run_task_with_fargate_provider_uses_fargate_placement():\n    \"\"\"Running a task with the FARGATE capacity provider in a cluster that has a container instance places it on Fargate, not on the container instance.\n\n    Checks the answer on: Q1\n    \"\"\"\n    _create_asg_provider()\n    _create_cluster_and_task_definition()\n    _register_container_instance()\n    ecs = boto3.client(\"ecs\", region_name=REGION)\n\n    resp = ecs.run_task(\n        cluster=CLUSTER,\n        taskDefinition=\"test_ecs_task\",\n        count=1,\n        capacityProviderStrategy=[{\"capacityProvider\": \"FARGATE\", \"weight\": 1}],\n    )\n\n    tasks = resp[\"tasks\"]\n    assert len(tasks) == 1\n    assert tasks[0].get(\"launchType\") == \"FARGATE\"\n    assert not tasks[0].get(\"containerInstanceArn\")\n\n\n@mock_aws\ndef test_run_task_with_fargate_spot_provider_uses_fargate_placement():\n    \"\"\"Running a task with the FARGATE_SPOT capacity provider in a cluster that has a container instance places it on Fargate, not on the container instance.\n\n    Checks the answer on: Q1\n    \"\"\"\n    _create_asg_provider()\n    _create_cluster_and_task_definition()\n    _register_container_instance()\n    ecs = boto3.client(\"ecs\", region_name=REGION)\n\n    resp = ecs.run_task(\n        cluster=CLUSTER,\n        taskDefinition=\"test_ecs_task\",\n        count=1,\n        capacityProviderStrategy=[{\"capacityProvider\": \"FARGATE_SPOT\", \"weight\": 1}],\n    )\n\n    tasks = resp[\"tasks\"]\n    assert len(tasks) == 1\n    assert tasks[0].get(\"launchType\") == \"FARGATE\"\n    assert not tasks[0].get(\"containerInstanceArn\")\n"
+   },
+   "files_left_out": [
+    {
+     "path": "moto/ecs/models.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "moto/autoscaling/models.py",
+     "reason": "InPartForSize"
+    }
+   ],
+   "outline": "ModulePaths",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [
+    {
+     "asked": "Settled",
+     "choice": "Tasks are placed on the cluster's registered container instances, the same way as the existing EC2 path.",
+     "choices": [
+      "Place tasks on the existing registered instances as RunTask does today, ignoring resource limits only if no instance fits. In that case fall back to creating the tasks with no container instance attached.",
+      "Tasks are placed on the cluster's registered container instances, the same way as the existing EC2 path."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "Q1",
+     "quote": "Route `FARGATE`/`FARGATE_SPOT` providers to Fargate placement and user-defined (ASG-backed) providers to EC2 container instances.",
+     "quote_from": [
+      "PullRequest"
+     ],
+     "said": "AChoice",
+     "topic": "Placement when the cluster already has container instances"
+    },
+    {
+     "asked": "NobodySettledIt",
+     "choice": "",
+     "choices": [
+      "Reject with InvalidParameterException: 'The specified capacity provider strategy cannot contain a capacity provider that is not associated with the cluster. Associate the capacity provider with the cluster or specify a valid capacity provider and try again.'",
+      "Reject with InvalidParameterException: 'The specified capacity provider strategy cannot contain a capacity provider that is not associated with the cluster. Associate the capacity provider with the cluster or specify a valid capacity provider and try again.' FARGATE and FARGATE_SPOT are always allowed."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "Strategy names a provider that does not exist or is not attached to the cluster"
+    },
+    {
+     "asked": "NobodySettledIt",
+     "choice": "",
+     "choices": [
+      "Report FARGATE for the FARGATE and FARGATE_SPOT providers, and EC2 for Auto Scaling group providers.",
+      "Omit launchType from the task, matching AWS, unless the chosen provider is FARGATE or FARGATE_SPOT, in which case report FARGATE."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "launchType reported on tasks started through a capacity provider"
+    },
+    {
+     "asked": "OverTheLimit",
+     "choice": "",
+     "choices": [
+      "Reject with InvalidParameterException saying at least one capacity provider must have a weight greater than zero.",
+      "Assign all tasks to the first provider in the list instead of raising an error."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "All providers in the strategy have weight 0"
+    },
+    {
+     "asked": "OverTheLimit",
+     "choice": "",
+     "choices": [
+      "Reject values outside weight 0–1000 and base 0–100000 with InvalidParameterException. Reject a base set on more than one provider with InvalidParameterException.",
+      "No extra range validation: accept the values as given, defaulting weight to 0 and base to 0."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "Range checks on weight and base values"
+    }
+   ],
+   "requirement_changes": [
+    {
+     "fate": "Unchanged",
+     "quote": "",
+     "quote_from": [],
+     "sentence": "This is supposed to use autoscaling to create instances for the tasks, but I'm getting `Exception: No instances found in cluster test-cluster` when I do this."
+    }
+   ],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "This is supposed to use autoscaling to create instances for the tasks, but I'm getting `Exception: No instances found in cluster test-cluster` when I do this."
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "RequirementChanges"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "getmoto__moto-10070",
+  "tests": [
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "The capacity provider used by these tests is backed by the auto scaling group that runs one instance.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/test_ecs/test_ecs_run_task_capacity_provider_strategy.py::test_setup_asg_and_capacity_provider_are_known"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "Running a task with an auto scaling group backed capacity provider strategy and no launch type in a cluster without container instances places the task on a container instance of the cluster.",
+    "outcomes": {
+     "attempt-1": "Failed",
+     "base": "Failed",
+     "gold": "Failed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/test_ecs/test_ecs_run_task_capacity_provider_strategy.py::test_run_task_with_asg_provider_and_no_container_instances_places_task"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "Running a task with an auto scaling group backed provider in a cluster that has a container instance places the task on that EC2 container instance.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/test_ecs/test_ecs_run_task_capacity_provider_strategy.py::test_run_task_with_asg_provider_uses_existing_container_instance"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "Running a task with the FARGATE capacity provider in a cluster that has a container instance places it on Fargate, not on the container instance.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Failed",
+     "gold": "Failed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/test_ecs/test_ecs_run_task_capacity_provider_strategy.py::test_run_task_with_fargate_provider_uses_fargate_placement"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "Running a task with the FARGATE_SPOT capacity provider in a cluster that has a container instance places it on Fargate, not on the container instance.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Failed",
+     "gold": "Failed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/test_ecs/test_ecs_run_task_capacity_provider_strategy.py::test_run_task_with_fargate_spot_provider_uses_fargate_placement"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "gold",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Failed"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "44c893f9a10c0ce2cd3dfb361fad1381becec80649c699832a993b3b8318a239",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 1,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Failed"
+     }
+    ],
+    "total": 1
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 1,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Failed"
+     }
+    ],
+    "total": 1
+   },
+   "by_ending": {
+    "Sealable": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "NotRunVerdictNotPassed": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 0,
+    "total": 0,
+    "unnoticed": 0
+   },
+   "merged_change": {
+    "not_passed": 3,
+    "not_run": 0,
+    "passed": 2,
+    "tests": 5
+   },
+   "spend": {
+    "calls": 9,
+    "usd": 0.0
+   }
+  }
+ }
+}

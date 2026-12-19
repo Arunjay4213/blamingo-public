@@ -1,0 +1,12 @@
+~/blamingo-runs/cloud-custodian__cloud-custodian/v1: 226 task files, sha256 of their bytes 0b65962e75795ad0
+label opus-working: 36 working tasks, 71 Graded attempts; gate records {'72523f083a239748': 36}
+ruff: human change passes 36/36, base commit 36/36, dropped none
+  attempts pass 68/71; tasks where an attempt fails 3 (11039 11050 11148); where no attempt passes 0
+  findings in failed outputs (attempts with each): {'too-many-blank-lines': 3, 'blank-lines-top-level': 1}
+  by hidden tests: {('Fail', 'Failed'): 1, ('Fail', 'Passed'): 21, ('Pass', 'Failed'): 2, ('Pass', 'Passed'): 47}
+  (outcome, the agent called a lint tool): {('Failed', True): 3, ('Passed', False): 12, ('Passed', True): 56}
+black: human change passes 36/36, base commit 36/36, dropped none
+  attempts pass 71/71; tasks where an attempt fails 0 (); where no attempt passes 0
+  by hidden tests: {('Fail', 'Passed'): 22, ('Pass', 'Passed'): 49}
+  (outcome, the agent called a lint tool): {('Passed', False): 12, ('Passed', True): 59}
+gate, every check that applies: {'Passed': 68, 'Failed': 3} of 71

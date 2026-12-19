@@ -1,0 +1,41 @@
+# Candidate of issue #216 (a blind run of the whole loop), mined only: 116 Candidates of 1390 merged pull requests in
+# the window 2026-05-18 to 2026-11-18. Never validated: the image, the limits and the test command are not checked, and
+# the config has no gate. Every key is required; see engine/README.md, section Contracts.
+base_image = "python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"
+system_packages = []
+# requirements/test.txt is pip-compile's pinned and flattened output of test.in (base.in and test-common.in), with no
+# include of another file, so a base commit gets the versions it was tested with.
+dependency_files = ["requirements/test.txt"]
+install_command = ["uv", "pip", "install", "--quiet", "--python", "{python}", "-r", "requirements/test.txt"]
+install_env = {}
+test_command = ["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "{test_files}"]
+# Not measured.
+test_timeout_seconds = 600
+attempt_timeout_seconds = 1500
+validate_timeout_seconds = 300
+# The C extensions are not built: AIOHTTP_NO_EXTENSIONS selects the Python implementations, as CI's no-extensions jobs do.
+env = { PYTHONPATH = "{checkout}", AIOHTTP_NO_EXTENSIONS = "1" }
+container_memory = "4g"
+container_tmp = "512m"
+container_cpus = 2
+container_pids = 512
+test_globs = ["tests/*"]
+runnable_test_globs = ["tests/test_*.py", "tests/*/test_*.py"]
+source_globs = ["aiohttp/*"]
+test_support_globs = []
+testing_folders = []
+prompt_source = "pr_and_issue"
+public_json_sources = []
+# vendor/llhttp is a git submodule, and fuzzers/ runs under atheris, neither of which the image has.
+unsupported_globs = ["vendor/*", "fuzzers/*"]
+reject_dependency_changes = true
+checkout_files = {}
+exclude = []
+base_branches = ["master"]
+skipped_tests_allowed = true
+# towncrier fragments, one per pull request (CHANGES/README.rst).
+release_note_folder = "CHANGES/"
+lint_install_command = []
+bare_system_packages = []
+offline_files = []
+offline_source_command = []

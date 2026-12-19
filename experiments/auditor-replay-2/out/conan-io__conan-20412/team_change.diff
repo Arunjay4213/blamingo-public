@@ -1,0 +1,66 @@
+diff -ruN /var/tmp/auditor-replay-2/conan-io__conan-20412/base/conan/api/model/remote.py /var/tmp/auditor-replay-2/conan-io__conan-20412/gold/conan/api/model/remote.py
+--- /var/tmp/auditor-replay-2/conan-io__conan-20412/base/conan/api/model/remote.py	2026-12-07 23:51:37.661053511 +0000
++++ /var/tmp/auditor-replay-2/conan-io__conan-20412/gold/conan/api/model/remote.py	2026-12-07 23:51:38.669476776 +0000
+@@ -63,3 +63,20 @@
+         such as uploading packages, so this method is not usually needed when only interacting
+         with the Conan API"""
+         self._caching = {}
++
++
++def _is_package_allowed(remote, reference):
++    """ Returns True if the package reference is allowed to be used from this remote,
++    based on the allowed_packages patterns.
++
++    Patterns starting with ``!`` (or ``~``) are exclusions that always win. A reference
++    is allowed if no exclusion matches it and, when there are non-negated patterns, at
++    least one of them matches. If no patterns are defined, all packages are allowed.
++    """
++    if not remote.allowed_packages:
++        return True
++    excluded = [p[1:] for p in remote.allowed_packages if p.startswith(("!", "~"))]
++    included = [p for p in remote.allowed_packages if not p.startswith(("!", "~"))]
++    if any(reference.matches(p, is_consumer=False) for p in excluded):
++        return False
++    return not included or any(reference.matches(p, is_consumer=False) for p in included)
+diff -ruN /var/tmp/auditor-replay-2/conan-io__conan-20412/base/conan/internal/graph/proxy.py /var/tmp/auditor-replay-2/conan-io__conan-20412/gold/conan/internal/graph/proxy.py
+--- /var/tmp/auditor-replay-2/conan-io__conan-20412/base/conan/internal/graph/proxy.py	2026-12-07 23:51:37.669743654 +0000
++++ /var/tmp/auditor-replay-2/conan-io__conan-20412/gold/conan/internal/graph/proxy.py	2026-12-07 23:51:38.669476776 +0000
+@@ -2,6 +2,7 @@
+ from fnmatch import fnmatch
+ 
+ from conan.api.output import ConanOutput
++from conan.api.model.remote import _is_package_allowed
+ from conan.internal.cache.conan_reference_layout import BasicLayout
+ from conan.internal.graph.graph import (RECIPE_DOWNLOADED, RECIPE_INCACHE, RECIPE_NEWER,
+                                         RECIPE_NOT_IN_REMOTE, RECIPE_UPDATED, RECIPE_EDITABLE,
+@@ -127,8 +128,7 @@
+         results = []
+         need_update = should_update_reference(reference, update) or check_update
+         for remote in remotes:
+-            if remote.allowed_packages and not any(reference.matches(f, is_consumer=False)
+-                                                   for f in remote.allowed_packages):
++            if not _is_package_allowed(remote, reference):
+                 output.debug(f"Excluding remote {remote.name} because recipe is filtered out")
+                 continue
+             output.info(f"Checking remote: {remote.name}")
+diff -ruN /var/tmp/auditor-replay-2/conan-io__conan-20412/base/conan/internal/graph/range_resolver.py /var/tmp/auditor-replay-2/conan-io__conan-20412/gold/conan/internal/graph/range_resolver.py
+--- /var/tmp/auditor-replay-2/conan-io__conan-20412/base/conan/internal/graph/range_resolver.py	2026-12-07 23:51:37.669868325 +0000
++++ /var/tmp/auditor-replay-2/conan-io__conan-20412/gold/conan/internal/graph/range_resolver.py	2026-12-07 23:51:38.669535497 +0000
+@@ -3,6 +3,7 @@
+ from conan.errors import ConanException
+ from conan.api.model import RecipeReference
+ from conan.internal.model.version_range import VersionRange
++from conan.api.model.remote import _is_package_allowed
+ 
+ 
+ class RangeResolver:
+@@ -76,8 +77,7 @@
+             return self._resolve_version(version_range, local_found, self._resolve_prereleases)
+ 
+     def _search_remote_recipes(self, remote, search_ref):
+-        if remote.allowed_packages and not any(search_ref.matches(f, is_consumer=False)
+-                                               for f in remote.allowed_packages):
++        if not _is_package_allowed(remote, search_ref):
+             return []
+         pattern = str(search_ref)
+         pattern_cached = self._cached_remote_found.setdefault(pattern, {})

@@ -1,0 +1,36 @@
+diff --git a/AGENTS.md b/AGENTS.md
+new file mode 100644
+index 0000000..96ce7f0
+--- /dev/null
++++ b/AGENTS.md
+@@ -0,0 +1,30 @@
++# AGENTS.md
++
++## Before you stop
++
++Do each of these for every change; this repository's own checks fail a pull request that skips one:
++
++- Follow `changes/README.md` for every change, as the `release-note` check requires; it says:
++
++  > Writing a changelog entry
++  > -------------------------
++  >
++  > Please put a new file in this directory named `xxxx.<type>.md`, where
++  >
++  > - `xxxx` is the pull request number associated with this entry
++  > - `<type>` is one of:
++  >   - feature
++  >   - bugfix
++  >   - doc
++  >   - removal
++  >   - misc
++  >
++  > Inside the file, please write a short description of what you have changed, and how it impacts users of `zarr-python`.
++
++- Run `ruff check --force-exclude --no-fix --show-fixes` on the `.py`, `.pyi` and `.ipynb` files you changed, as the `ruff-check` hook of `.pre-commit-config.yaml` does, and fix what it reports until it passes.
++- Run `ruff format --force-exclude --check` on the `.py`, `.pyi` and `.ipynb` files you changed, as the `ruff-format` hook of `.pre-commit-config.yaml` does, and fix what it reports until it passes.
++- Run `uv run --frozen mypy`, the `mypy` hook of `.pre-commit-config.yaml`, which checks every file its own configuration names whatever you changed, and fix what it reports until it passes.
++
++Nearly every merged pull request here also does these, which no check enforces:
++
++- Add a test function (`def test_...`) in a file under `tests/` that checks the change.

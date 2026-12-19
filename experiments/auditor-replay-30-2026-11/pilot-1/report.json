@@ -1,0 +1,1228 @@
+{
+  "state": "Replayed",
+  "cases": [
+    {
+      "task_id": "getsentry__sentry-python-6692",
+      "repo": "getsentry/sentry-python",
+      "ticket_source": "Issue",
+      "state": "SuiteWritten",
+      "suite": {
+        "ending": "Sealable",
+        "auditable": "Yes",
+        "outside_documents": [],
+        "files_left_out": [
+          {
+            "path": "sentry_sdk/utils.py",
+            "reason": "ForSize"
+          },
+          {
+            "path": "sentry_sdk/traces.py",
+            "reason": "ForSize"
+          },
+          {
+            "path": "sentry_sdk/api.py",
+            "reason": "ForSize"
+          },
+          {
+            "path": "sentry_sdk/_span_batcher.py",
+            "reason": "ForSize"
+          },
+          {
+            "path": "sentry_sdk/client.py",
+            "reason": "ForSize"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Prepare",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Requirements",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-1",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-2",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-3",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Grouping",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Answers",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Writing",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          }
+        ],
+        "requirements": [
+          {
+            "sentence": "Either the values should be dropped (as in: not set in the span) or be left but `null`.",
+            "kind": "Requirement"
+          }
+        ],
+        "questions": [
+          {
+            "kind": "TicketOffersAChoice",
+            "topic": "The ticket offers a choice: Either the values should be dropped (as in: not set in the span) or be left but `null`.",
+            "choices": [
+              "drop None values, not set on span",
+              "keep attribute with null value"
+            ],
+            "asked": "Settled",
+            "said": "AChoice",
+            "choice": "drop None values, not set on span",
+            "quote": "Now any key with a None value is filtered out before the dict is stored on the scope, so only meaningful user attributes are captured in events.",
+            "quote_from": [
+              "PullRequest"
+            ],
+            "name": "Q1"
+          },
+          {
+            "kind": "ReadingsDiffer",
+            "topic": "Generic None attribute values set via set_attribute",
+            "choices": [
+              "Out of scope. Behaviour for attributes set directly by the user is unchanged; only the user-derived attributes skip None.",
+              "Do not stringify None to 'None' when serializing. Skip the attribute so it is not sent."
+            ],
+            "asked": "NobodySettledIt",
+            "said": "Nothing",
+            "choice": "",
+            "quote": "",
+            "quote_from": [],
+            "name": ""
+          }
+        ],
+        "assumptions": [
+          {
+            "topic": "Attribute already set by the user under a user.* key",
+            "choices": [
+              "Unchanged: an existing attribute is never overwritten by scope user data, whether that data is None or not."
+            ]
+          },
+          {
+            "topic": "Error/transaction events with None user values",
+            "choices": [
+              "Leave event payloads unchanged: the user dict is attached as-is, and None stays JSON null there."
+            ]
+          },
+          {
+            "topic": "Falsy but non-None values (empty string, 0, False)",
+            "choices": [
+              "Keep them and send them as today. Only None is treated as absent."
+            ]
+          },
+          {
+            "topic": "Feedback when a None user value is skipped",
+            "choices": [
+              "Skip silently, with no warning or debug log."
+            ]
+          },
+          {
+            "topic": "Non-primitive user values such as dicts or objects",
+            "choices": [
+              "Unchanged: they are still serialized the way they are today."
+            ]
+          },
+          {
+            "topic": "Other user fields in the same dict",
+            "choices": [
+              "Fields that have real values are still added as user.id, user.name, user.email and user.ip_address as before. Only the None-valued ones are omitted."
+            ]
+          },
+          {
+            "topic": "Sessions receiving a user with None fields",
+            "choices": [
+              "Unchanged: the session is updated with the user dict as given."
+            ]
+          },
+          {
+            "topic": "User field set to None on spans, logs and metrics",
+            "choices": [
+              "Drop it: no user.* attribute is added for that key. It is not sent as null and not sent as the string \"None\"."
+            ]
+          },
+          {
+            "topic": "Which telemetry types get the fix",
+            "choices": [
+              "All telemetry that receives user attributes (streamed spans, logs and metrics) skips None-valued user fields in the same way."
+            ]
+          },
+          {
+            "topic": "set_user(None) or empty dict",
+            "choices": [
+              "Unchanged: no user attributes are added."
+            ]
+          }
+        ],
+        "answers": [
+          {
+            "name": "Q1",
+            "basis": "Answered",
+            "text": "The ticket offers a choice: Either the values should be dropped (as in: not set in the span) or be left but `null`. The people of the change settled it: drop None values, not set on span In their words: \"Now any key with a None value is filtered out before the dict is stored on the scope, so only meaningful user attributes are captured in events.\""
+          }
+        ],
+        "attempts": [
+          {
+            "attempt": "First",
+            "state": "HeldAtTheSeal",
+            "told": "",
+            "faults": []
+          }
+        ],
+        "files": {
+          "tests/test_set_user_drops_none_values.py": "import sentry_sdk\nfrom sentry_sdk import Client\nfrom sentry_sdk.scope import Scope, new_scope\n\n\ndef _make_log():\n    return {\n        \"severity_text\": \"info\",\n        \"severity_number\": 9,\n        \"body\": \"hello\",\n        \"attributes\": {},\n        \"time_unix_nano\": 0,\n        \"trace_id\": None,\n        \"span_id\": None,\n    }\n\n\ndef _apply_user_to_log(user):\n    client = Client(send_default_pii=True)\n    try:\n        with new_scope() as scope:\n            scope.set_client(client)\n            scope.set_user(user)\n            log = _make_log()\n            scope.apply_to_telemetry(log)\n            return log[\"attributes\"]\n    finally:\n        client.close()\n\n\ndef test_event_user_keeps_all_values_when_none_are_none():\n    \"\"\"A user dict without None values is applied to an event unchanged.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    scope = Scope()\n    scope.set_user({\"email\": \"a@example.com\", \"username\": \"bob\"})\n    event = scope.apply_to_event({}, {})\n    assert event[\"user\"] == {\"email\": \"a@example.com\", \"username\": \"bob\"}\n\n\ndef test_event_user_drops_keys_whose_value_is_none():\n    \"\"\"Keys of the user dict whose value is None are left out of the event user.\n\n    Checks the answer on: Q1\n    \"\"\"\n    scope = Scope()\n    scope.set_user({\"email\": None, \"username\": \"bob\", \"id\": None})\n    event = scope.apply_to_event({}, {})\n    assert event[\"user\"] == {\"username\": \"bob\"}\n\n\ndef test_event_user_has_no_values_when_all_values_are_none():\n    \"\"\"A user dict whose values are all None puts no user attributes on the event.\n\n    Checks the answer on: Q1\n    \"\"\"\n    scope = Scope()\n    scope.set_user({\"email\": None, \"username\": None})\n    event = scope.apply_to_event({}, {})\n    assert not event.get(\"user\")\n\n\ndef test_top_level_set_user_drops_none_values_from_event_user():\n    \"\"\"The top level set_user leaves keys with None values out of the event user.\n\n    Checks the answer on: Q1\n    \"\"\"\n    with sentry_sdk.isolation_scope() as scope:\n        sentry_sdk.set_user({\"email\": None, \"username\": \"alice\"})\n        event = scope.apply_to_event({}, {})\n    assert event[\"user\"] == {\"username\": \"alice\"}\n\n\ndef test_telemetry_gets_user_attributes_that_are_set():\n    \"\"\"User values that are not None are put on telemetry as user attributes.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    attributes = _apply_user_to_log({\"email\": \"a@example.com\", \"username\": \"bob\"})\n    assert attributes[\"user.email\"] == \"a@example.com\"\n    assert attributes[\"user.name\"] == \"bob\"\n\n\ndef test_telemetry_does_not_get_user_attributes_that_are_none():\n    \"\"\"User values that are None are not set as attributes on telemetry.\n\n    Checks the answer on: Q1\n    \"\"\"\n    attributes = _apply_user_to_log(\n        {\"email\": None, \"username\": None, \"id\": \"42\", \"ip_address\": None}\n    )\n    assert \"user.email\" not in attributes\n    assert \"user.name\" not in attributes\n    assert \"user.ip_address\" not in attributes\n    assert attributes[\"user.id\"] == \"42\"\n"
+        }
+      },
+      "tests": [
+        {
+          "test": "tests/test_set_user_drops_none_values.py::test_event_user_keeps_all_values_when_none_are_none",
+          "behaviour": "A user dict without None values is applied to an event unchanged.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "Guard",
+          "outcomes": {
+            "base": "Passed",
+            "gold": "Passed",
+            "attempt-1": "Passed",
+            "attempt-2": "Passed",
+            "attempt-3": "Passed"
+          }
+        },
+        {
+          "test": "tests/test_set_user_drops_none_values.py::test_event_user_drops_keys_whose_value_is_none",
+          "behaviour": "Keys of the user dict whose value is None are left out of the event user.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Failed",
+            "attempt-1": "Passed",
+            "attempt-2": "Passed",
+            "attempt-3": "Passed"
+          }
+        },
+        {
+          "test": "tests/test_set_user_drops_none_values.py::test_event_user_has_no_values_when_all_values_are_none",
+          "behaviour": "A user dict whose values are all None puts no user attributes on the event.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Failed",
+            "attempt-1": "Passed",
+            "attempt-2": "Passed",
+            "attempt-3": "Passed"
+          }
+        },
+        {
+          "test": "tests/test_set_user_drops_none_values.py::test_top_level_set_user_drops_none_values_from_event_user",
+          "behaviour": "The top level set_user leaves keys with None values out of the event user.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Failed",
+            "attempt-1": "Passed",
+            "attempt-2": "Passed",
+            "attempt-3": "Passed"
+          }
+        },
+        {
+          "test": "tests/test_set_user_drops_none_values.py::test_telemetry_gets_user_attributes_that_are_set",
+          "behaviour": "User values that are not None are put on telemetry as user attributes.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "Guard",
+          "outcomes": {
+            "base": "Passed",
+            "gold": "Passed",
+            "attempt-1": "Passed",
+            "attempt-2": "Passed",
+            "attempt-3": "Passed"
+          }
+        },
+        {
+          "test": "tests/test_set_user_drops_none_values.py::test_telemetry_does_not_get_user_attributes_that_are_none",
+          "behaviour": "User values that are None are not set as attributes on telemetry.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Passed",
+            "attempt-2": "Passed",
+            "attempt-3": "Passed"
+          }
+        }
+      ],
+      "trees": [
+        {
+          "tree": "base",
+          "attempt": "",
+          "verdict": "Failed"
+        },
+        {
+          "tree": "gold",
+          "attempt": "",
+          "verdict": "Failed"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-1",
+          "verdict": "Passed",
+          "engine_grade": "Passed"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-2",
+          "verdict": "Passed",
+          "engine_grade": "Passed"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-3",
+          "verdict": "Passed",
+          "engine_grade": "Passed"
+        }
+      ],
+      "edits": {
+        "state": "NotRunVerdictNotPassed",
+        "noticed": 0,
+        "unnoticed": 0,
+        "not_run": 0,
+        "not_valid_python": 0,
+        "edits": [],
+        "left_out": [],
+        "not_edited": []
+      },
+      "spend": {
+        "calls": 8,
+        "usd": 0.976996,
+        "by_origin": {
+          "EarlierRun": {
+            "calls": 0,
+            "usd": 0.0
+          },
+          "ThisRun": {
+            "calls": 8,
+            "usd": 0.976996
+          }
+        }
+      },
+      "origin": "RunNow"
+    },
+    {
+      "task_id": "tox-dev__tox-4345",
+      "repo": "tox-dev/tox",
+      "ticket_source": "Issue",
+      "state": "SuiteWritten",
+      "suite": {
+        "ending": "SealableAfterRewrite",
+        "auditable": "Yes",
+        "outside_documents": [],
+        "files_left_out": [],
+        "steps": [
+          {
+            "step": "Prepare",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Requirements",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-1",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-2",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-3",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Grouping",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Answers",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Writing",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Writing",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          }
+        ],
+        "requirements": [
+          {
+            "sentence": "Expected: tox should reject a bootstrap cache parent that resolves outside the work directory before creating a lock or environment there.",
+            "kind": "Requirement"
+          }
+        ],
+        "questions": [
+          {
+            "kind": "ReadingsDiffer",
+            "topic": "Error message wording",
+            "choices": [
+              "\"virtualenv bootstrap cache <parent> resolves to <target>, outside the work directory <work_dir>\"",
+              "\"virtualenv bootstrap cache directory <parent> resolves to <resolved>, outside the work directory <work_dir>\""
+            ],
+            "asked": "Settled",
+            "said": "SomethingElse",
+            "choice": "The error message is the fixed text \"bootstrap cache directory must stay within work directory\", with no paths interpolated.",
+            "quote": "tox raises `Fail(\"bootstrap cache directory must stay within work directory\")` for a parent that already resolves outside `work_dir`, including a POSIX symlink or Windows junction.",
+            "quote_from": [
+              "PullRequest"
+            ],
+            "name": "Q1"
+          },
+          {
+            "kind": "ReadingsDiffer",
+            "topic": "What counts as an unsafe cache parent",
+            "choices": [
+              "Reject `.virtualenv-bootstrap` when its fully resolved path is not inside the resolved work directory. A link or junction whose target stays inside the work directory is still accepted.",
+              "Compare the fully resolved cache parent with the resolved work directory joined with .virtualenv-bootstrap. A work directory that is itself a link (for example a symlinked .tox) stays allowed."
+            ],
+            "asked": "Settled",
+            "said": "AChoice",
+            "choice": "Reject `.virtualenv-bootstrap` when its fully resolved path is not inside the resolved work directory. A link or junction whose target stays inside the work directory is still accepted.",
+            "quote": "The guard allows cache parents that resolve inside `work_dir`.",
+            "quote_from": [
+              "PullRequest"
+            ],
+            "name": "Q2"
+          },
+          {
+            "kind": "ReadingsDiffer",
+            "topic": "Check again after taking the lock",
+            "choices": [
+              "Validate once after creating the parent directory and before taking the lock. Validate again while holding the lock, before creating the environment.",
+              "Do a single resolve-and-compare check with no handle pinning, since the ticket describes no race."
+            ],
+            "asked": "Settled",
+            "said": "AChoice",
+            "choice": "Do a single resolve-and-compare check with no handle pinning, since the ticket describes no race.",
+            "quote": "The path check does not cover a parent replaced after it runs.",
+            "quote_from": [
+              "PullRequest"
+            ],
+            "name": "Q3"
+          },
+          {
+            "kind": "ReadingsDiffer",
+            "topic": "Digest directory that is a link",
+            "choices": [
+              "Keep the existing behaviour: unlink the stale link without following it, then create a fresh directory.",
+              "Check the cache parent, the digest directory and the lock file path. Each must resolve inside the work directory before any write happens."
+            ],
+            "asked": "OverTheLimit",
+            "said": "Nothing",
+            "choice": "",
+            "quote": "",
+            "quote_from": [],
+            "name": ""
+          }
+        ],
+        "assumptions": [
+          {
+            "topic": "Cache parent exists as a regular file",
+            "choices": [
+              "Fail with a `Fail` error saying the bootstrap cache path is not a directory, rather than surfacing a raw OSError."
+            ]
+          },
+          {
+            "topic": "Cache parent missing",
+            "choices": [
+              "Create it as a normal directory, as today. Re-check after creation in case it was swapped in meanwhile."
+            ]
+          },
+          {
+            "topic": "Cleanup of the offending junction",
+            "choices": [
+              "Leave it and its target untouched. Only report the error and let the user remove it."
+            ]
+          },
+          {
+            "topic": "Dangling junction or link at the cache parent",
+            "choices": [
+              "Treat it as resolving outside the work directory and fail with the same error, creating nothing."
+            ]
+          },
+          {
+            "topic": "Error raised on rejection",
+            "choices": [
+              "Raise tox's `Fail` error, so the affected environment fails with a clear report instead of a traceback. Other environments still run."
+            ]
+          },
+          {
+            "topic": "Platform scope",
+            "choices": [
+              "Apply the same check on every platform, so a symlinked cache parent on POSIX is rejected the same way as a Windows junction."
+            ]
+          },
+          {
+            "topic": "When the check runs",
+            "choices": [
+              "Before anything else in the bootstrap, including the fast path that reuses an existing cached bootstrap python. A redirected cache is never used, and no lock or environment is created through it."
+            ]
+          },
+          {
+            "topic": "Work directory that is itself a link or junction",
+            "choices": [
+              "Allowed. The check compares against the resolved work directory, so a linked work dir whose own cache parent is a plain directory keeps working."
+            ]
+          }
+        ],
+        "answers": [
+          {
+            "name": "R1",
+            "basis": "Stated",
+            "text": "Expected: tox should reject a bootstrap cache parent that resolves outside the work directory before creating a lock or environment there."
+          },
+          {
+            "name": "Q1",
+            "basis": "Answered",
+            "text": "Error message wording The people of the change settled it as none of the choices on offer. In their words: \"tox raises `Fail(\"bootstrap cache directory must stay within work directory\")` for a parent that already resolves outside `work_dir`, including a POSIX symlink or Windows junction.\""
+          },
+          {
+            "name": "Q2",
+            "basis": "Answered",
+            "text": "What counts as an unsafe cache parent The people of the change settled it: Reject `.virtualenv-bootstrap` when its fully resolved path is not inside the resolved work directory. A link or junction whose target stays inside the work directory is still accepted. In their words: \"The guard allows cache parents that resolve inside `work_dir`.\""
+          },
+          {
+            "name": "Q3",
+            "basis": "Answered",
+            "text": "Check again after taking the lock The people of the change settled it: Do a single resolve-and-compare check with no handle pinning, since the ticket describes no race. In their words: \"The path check does not cover a parent replaced after it runs.\""
+          }
+        ],
+        "attempts": [
+          {
+            "attempt": "First",
+            "state": "RefusedAtTheSeal",
+            "told": "",
+            "faults": [
+              {
+                "kind": "GuardDoesNotPass",
+                "subject": "tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_symlinked_cache_parent_inside_work_dir_is_accepted",
+                "detail": "Failed"
+              },
+              {
+                "kind": "GuardDoesNotPass",
+                "subject": "tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_work_dir_reached_through_symlink_is_accepted",
+                "detail": "Failed"
+              }
+            ]
+          },
+          {
+            "attempt": "Rewrite",
+            "state": "HeldAtTheSeal",
+            "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- checks_something: GuardDoesNotPass on tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_symlinked_cache_parent_inside_work_dir_is_accepted: Failed\n- checks_something: GuardDoesNotPass on tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_work_dir_reached_through_symlink_is_accepted: Failed\nThe end of pytest's output for that set on the code as it is today:\nlf.pid:\n                    self._handle_exitstatus(sts)\n                else:\n                    self.returncode = sys.maxsize\n            except ChildProcessError:\n                pass\n    \n            try:\n                exception_name, hex_errno, err_msg = (\n                        errpipe_data.split(b':', 2))\n                # The encoding here should match the encoding\n                # written in by the subprocess implementations\n                # like _posixsubprocess\n                err_msg = err_msg.decode()\n            except ValueError:\n                exception_name = b'SubprocessError'\n                hex_errno = b'0'\n                err_msg = 'Bad exception data from child: {!r}'.format(\n                              bytes(errpipe_data))\n            child_exception_type = getattr(\n                    builtins, exception_name.decode('ascii'),\n                    SubprocessError)\n            if issubclass(child_exception_type, OSError) and hex_errno:\n                errno_num = int(hex_errno, 16)\n                if err_msg == \"noexec:chdir\":\n                    err_msg = \"\"\n                    # The error must be from chdir(cwd).\n                    err_filename = cwd\n                elif err_msg == \"noexec\":\n                    err_msg = \"\"\n                    err_filename = None\n                else:\n                    err_filename = orig_executable\n                if errno_num != 0:\n                    err_msg = os.strerror(errno_num)\n                if err_filename is not None:\n>                   raise child_exception_type(errno_num, err_msg, err_filename)\nE                   PermissionError: [Errno 13] Permission denied: '/tmp/pytest-of-unknown/pytest-0/test_check_reflects_cache_pare0/work/.virtualenv-bootstrap/5523a46615266b0c/bin/python3.12'\n\n/usr/local/lib/python3.12/subprocess.py:1955: PermissionError\n=========================== short test summary info ============================\nFAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_symlinked_cache_parent_outside_work_dir_is_rejected_with_message\nFAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_rejected_cache_parent_leaves_link_target_untouched\nFAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_relative_symlink_cache_parent_outside_work_dir_is_rejected\nFAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_chained_link_resolving_outside_work_dir_is_rejected\nFAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_symlinked_cache_parent_inside_work_dir_is_accepted\nFAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_work_dir_reached_through_symlink_is_accepted\nFAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_check_reflects_cache_parent_as_it_is_at_call_time\n7 failed, 1 skipped in 0.54s\n\n",
+            "faults": []
+          }
+        ],
+        "files": {
+          "tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py": "from __future__ import annotations\n\nimport os\nfrom pathlib import Path\n\nimport pytest\n\nfrom tox.tox_env.errors import Fail\nfrom tox.tox_env.python.virtual_env.subprocess_adapter import ensure_bootstrap\n\nSPEC = \"virtualenv<20.22.0\"\nMESSAGE = \"bootstrap cache directory must stay within work directory\"\n\n\ndef run_bootstrap_past_creation(work_dir: Path) -> None:\n    # Creating the bootstrap environment may fail later in a sandbox (running the new interpreter or pip);\n    # only a Fail from the path guard matters here.\n    try:\n        ensure_bootstrap(work_dir, SPEC)\n    except Fail:\n        raise\n    except Exception:  # noqa: BLE001\n        pass\n\n\ndef created_envs(cache_dir: Path) -> list[Path]:\n    return list(cache_dir.glob(\"*/pyvenv.cfg\"))\n\n\ndef make_dirs(tmp_path: Path) -> tuple[Path, Path]:\n    root = tmp_path.resolve()\n    work_dir = root / \"work\"\n    outside = root / \"outside\"\n    work_dir.mkdir()\n    outside.mkdir()\n    return work_dir, outside\n\n\ndef test_plain_cache_parent_creates_environment_inside_work_dir(tmp_path: Path) -> None:\n    \"\"\"Without any link, the bootstrap environment is created below the work directory's cache parent.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    work_dir, outside = make_dirs(tmp_path)\n    run_bootstrap_past_creation(work_dir)\n    assert created_envs(work_dir / \".virtualenv-bootstrap\")\n    assert list(outside.iterdir()) == []\n\n\ndef test_symlinked_cache_parent_outside_work_dir_is_rejected_before_any_write(tmp_path: Path) -> None:\n    \"\"\"A cache parent linking outside the work directory is refused and nothing, not even a lock, is written there.\n\n    Checks the answer on: R1\n    \"\"\"\n    work_dir, outside = make_dirs(tmp_path)\n    os.symlink(outside, work_dir / \".virtualenv-bootstrap\", target_is_directory=True)\n    with pytest.raises(Fail):\n        ensure_bootstrap(work_dir, SPEC)\n    assert list(outside.iterdir()) == []\n\n\ndef test_symlinked_cache_parent_outside_work_dir_fails_with_message(tmp_path: Path) -> None:\n    \"\"\"A cache parent symlinked outside the work directory raises Fail with the agreed message.\n\n    Checks the answer on: Q1\n    \"\"\"\n    work_dir, outside = make_dirs(tmp_path)\n    os.symlink(outside, work_dir / \".virtualenv-bootstrap\", target_is_directory=True)\n    with pytest.raises(Fail) as exc_info:\n        ensure_bootstrap(work_dir, SPEC)\n    assert str(exc_info.value) == MESSAGE\n    assert list(outside.iterdir()) == []\n\n\ndef test_relative_symlink_cache_parent_outside_work_dir_is_rejected(tmp_path: Path) -> None:\n    \"\"\"A relative link at the cache parent that resolves outside the work directory is refused.\n\n    Checks the answer on: Q2\n    \"\"\"\n    work_dir, outside = make_dirs(tmp_path)\n    os.symlink(os.path.join(\"..\", \"outside\"), work_dir / \".virtualenv-bootstrap\", target_is_directory=True)\n    with pytest.raises(Fail) as exc_info:\n        ensure_bootstrap(work_dir, SPEC)\n    assert str(exc_info.value) == MESSAGE\n    assert list(outside.iterdir()) == []\n\n\ndef test_chained_link_resolving_outside_work_dir_is_rejected(tmp_path: Path) -> None:\n    \"\"\"A cache parent pointing at a link inside the work directory that itself leads outside is refused.\n\n    Checks the answer on: Q2\n    \"\"\"\n    work_dir, outside = make_dirs(tmp_path)\n    hop = work_dir / \"hop\"\n    os.symlink(outside, hop, target_is_directory=True)\n    os.symlink(hop, work_dir / \".virtualenv-bootstrap\", target_is_directory=True)\n    with pytest.raises(Fail) as exc_info:\n        ensure_bootstrap(work_dir, SPEC)\n    assert str(exc_info.value) == MESSAGE\n    assert list(outside.iterdir()) == []\n\n\ndef test_sibling_with_work_dir_name_prefix_is_rejected(tmp_path: Path) -> None:\n    \"\"\"A cache parent resolving to a sibling whose name starts with the work directory name is still outside.\n\n    Checks the answer on: Q2\n    \"\"\"\n    work_dir, _ = make_dirs(tmp_path)\n    sibling = work_dir.parent / \"work-other\"\n    sibling.mkdir()\n    os.symlink(sibling, work_dir / \".virtualenv-bootstrap\", target_is_directory=True)\n    with pytest.raises(Fail) as exc_info:\n        ensure_bootstrap(work_dir, SPEC)\n    assert str(exc_info.value) == MESSAGE\n    assert list(sibling.iterdir()) == []\n\n\ndef test_symlinked_cache_parent_inside_work_dir_is_accepted(tmp_path: Path) -> None:\n    \"\"\"A cache parent linking to a directory inside the work directory is used to create the environment.\n\n    Checks the answer on: Q2\n    Guards existing behaviour.\n    \"\"\"\n    work_dir, outside = make_dirs(tmp_path)\n    target = work_dir / \"real-cache\"\n    target.mkdir()\n    os.symlink(target, work_dir / \".virtualenv-bootstrap\", target_is_directory=True)\n    run_bootstrap_past_creation(work_dir)\n    assert created_envs(target)\n    assert list(outside.iterdir()) == []\n\n\ndef test_work_dir_reached_through_symlink_is_accepted(tmp_path: Path) -> None:\n    \"\"\"A work directory given through a symlink still gets its bootstrap environment in its own cache parent.\n\n    Checks the answer on: Q2\n    Guards existing behaviour.\n    \"\"\"\n    work_dir, outside = make_dirs(tmp_path)\n    alias = work_dir.parent / \"alias\"\n    os.symlink(work_dir, alias, target_is_directory=True)\n    run_bootstrap_past_creation(alias)\n    assert created_envs(work_dir / \".virtualenv-bootstrap\")\n    assert list(outside.iterdir()) == []\n\n\ndef test_check_reflects_cache_parent_as_it_is_at_call_time(tmp_path: Path) -> None:\n    \"\"\"The path check looks at the cache parent as it is when called, so replacing a bad link with a directory lets a later call proceed.\n\n    Checks the answer on: Q3\n    \"\"\"\n    work_dir, outside = make_dirs(tmp_path)\n    link = work_dir / \".virtualenv-bootstrap\"\n    os.symlink(outside, link, target_is_directory=True)\n    with pytest.raises(Fail) as exc_info:\n        ensure_bootstrap(work_dir, SPEC)\n    assert str(exc_info.value) == MESSAGE\n    link.unlink()\n    link.mkdir()\n    run_bootstrap_past_creation(work_dir)\n    assert created_envs(link)\n    assert list(outside.iterdir()) == []\n"
+        }
+      },
+      "tests": [
+        {
+          "test": "tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_plain_cache_parent_creates_environment_inside_work_dir",
+          "behaviour": "Without any link, the bootstrap environment is created below the work directory's cache parent.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "Guard",
+          "outcomes": {
+            "base": "Passed",
+            "gold": "Passed",
+            "attempt-1": "Passed"
+          }
+        },
+        {
+          "test": "tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_symlinked_cache_parent_outside_work_dir_is_rejected_before_any_write",
+          "behaviour": "A cache parent linking outside the work directory is refused and nothing, not even a lock, is written there.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Passed"
+          }
+        },
+        {
+          "test": "tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_symlinked_cache_parent_outside_work_dir_fails_with_message",
+          "behaviour": "A cache parent symlinked outside the work directory raises Fail with the agreed message.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Passed"
+          }
+        },
+        {
+          "test": "tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_relative_symlink_cache_parent_outside_work_dir_is_rejected",
+          "behaviour": "A relative link at the cache parent that resolves outside the work directory is refused.",
+          "answer": "Q2",
+          "basis": "Answered",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Passed"
+          }
+        },
+        {
+          "test": "tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_chained_link_resolving_outside_work_dir_is_rejected",
+          "behaviour": "A cache parent pointing at a link inside the work directory that itself leads outside is refused.",
+          "answer": "Q2",
+          "basis": "Answered",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Passed"
+          }
+        },
+        {
+          "test": "tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_sibling_with_work_dir_name_prefix_is_rejected",
+          "behaviour": "A cache parent resolving to a sibling whose name starts with the work directory name is still outside.",
+          "answer": "Q2",
+          "basis": "Answered",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Passed"
+          }
+        },
+        {
+          "test": "tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_symlinked_cache_parent_inside_work_dir_is_accepted",
+          "behaviour": "A cache parent linking to a directory inside the work directory is used to create the environment.",
+          "answer": "Q2",
+          "basis": "Answered",
+          "role": "Guard",
+          "outcomes": {
+            "base": "Passed",
+            "gold": "Passed",
+            "attempt-1": "Passed"
+          }
+        },
+        {
+          "test": "tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_work_dir_reached_through_symlink_is_accepted",
+          "behaviour": "A work directory given through a symlink still gets its bootstrap environment in its own cache parent.",
+          "answer": "Q2",
+          "basis": "Answered",
+          "role": "Guard",
+          "outcomes": {
+            "base": "Passed",
+            "gold": "Passed",
+            "attempt-1": "Passed"
+          }
+        },
+        {
+          "test": "tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_outside_work_dir.py::test_check_reflects_cache_parent_as_it_is_at_call_time",
+          "behaviour": "The path check looks at the cache parent as it is when called, so replacing a bad link with a directory lets a later call proceed.",
+          "answer": "Q3",
+          "basis": "Answered",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Passed",
+            "attempt-1": "Passed"
+          }
+        }
+      ],
+      "trees": [
+        {
+          "tree": "base",
+          "attempt": "",
+          "verdict": "Failed"
+        },
+        {
+          "tree": "gold",
+          "attempt": "",
+          "verdict": "Passed"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-1",
+          "verdict": "Passed",
+          "engine_grade": "Passed"
+        }
+      ],
+      "edits": {
+        "state": "Ran",
+        "noticed": 3,
+        "unnoticed": 0,
+        "not_run": 0,
+        "not_valid_python": 0,
+        "edits": [
+          {
+            "path": "src/tox/tox_env/python/virtual_env/subprocess_adapter.py",
+            "scope_kind": "Function",
+            "scope": "ensure_bootstrap",
+            "first_line": 219,
+            "last_line": 219,
+            "kind": "Negated",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/tox/tox_env/python/virtual_env/subprocess_adapter.py",
+            "scope_kind": "Function",
+            "scope": "ensure_bootstrap",
+            "first_line": 220,
+            "last_line": 220,
+            "kind": "Removed",
+            "state": "Noticed"
+          },
+          {
+            "path": "src/tox/tox_env/python/virtual_env/subprocess_adapter.py",
+            "scope_kind": "Function",
+            "scope": "ensure_bootstrap",
+            "first_line": 221,
+            "last_line": 221,
+            "kind": "Removed",
+            "state": "Noticed"
+          }
+        ],
+        "left_out": [],
+        "not_edited": [
+          "docs/changelog/+bootstrap-parent-link.bugfix.rst",
+          "docs/explanation.rst",
+          "docs/reference/config.rst"
+        ]
+      },
+      "spend": {
+        "calls": 9,
+        "usd": 1.076148,
+        "by_origin": {
+          "EarlierRun": {
+            "calls": 0,
+            "usd": 0.0
+          },
+          "ThisRun": {
+            "calls": 9,
+            "usd": 1.076148
+          }
+        }
+      },
+      "origin": "RunNow"
+    },
+    {
+      "task_id": "tox-dev__tox-4377",
+      "repo": "tox-dev/tox",
+      "ticket_source": "Issue",
+      "state": "SuiteWritten",
+      "suite": {
+        "ending": "SealableAfterRewrite",
+        "auditable": "Yes",
+        "outside_documents": [],
+        "files_left_out": [
+          {
+            "path": "src/tox/session/cmd/run/common.py",
+            "reason": "ForSize"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Prepare",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Requirements",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-1",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-2",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Reading",
+            "reader": "reader-3",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Grouping",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Answers",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Writing",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          },
+          {
+            "step": "Writing",
+            "reader": "",
+            "state": "Done",
+            "detail": ""
+          }
+        ],
+        "requirements": [
+          {
+            "sentence": "A `.tox` that an older tox created under the same umask still fails after upgrading.",
+            "kind": "Requirement"
+          },
+          {
+            "sentence": "Its directories are `775`, the staging check rejects them, and `tox -r` does not help:",
+            "kind": "Requirement"
+          },
+          {
+            "sentence": "A project directory that is itself `775` is fine with a fresh `.tox`.",
+            "kind": "Requirement"
+          }
+        ],
+        "questions": [
+          {
+            "kind": "TicketOffersAChoice",
+            "topic": "The ticket offers a choice: I'm happy to send a PR for whichever you prefer.",
+            "choices": [
+              "tighten group write on existing tox-owned directories",
+              "mention `rm -rf .tox` as the remedy for upgraded checkouts"
+            ],
+            "asked": "Settled",
+            "said": "AChoice",
+            "choice": "tighten group write on existing tox-owned directories",
+            "quote": "When the current user owns a group-writable work directory, package staging makes it owner-only, as a fresh `.tox` is, and removes group write from the staging directories inside it.",
+            "quote_from": [
+              "PullRequest"
+            ],
+            "name": "Q1"
+          },
+          {
+            "kind": "TicketOffersAChoice",
+            "topic": "The ticket offers a choice: Or mention `rm -rf .tox` in the error message, or in the changelog, for checkouts that hit this after upgrading.",
+            "choices": [
+              "mention it in the error message",
+              "mention it in the changelog"
+            ],
+            "asked": "NobodySettledIt",
+            "said": "Nothing",
+            "choice": "",
+            "quote": "",
+            "quote_from": [],
+            "name": ""
+          },
+          {
+            "kind": "ReadingsDiffer",
+            "topic": "How the remaining error is reported",
+            "choices": [
+              "Report it as a normal environment failure with the message, not as 'internal error' with a traceback.",
+              "Keep the current behaviour: an `internal error` with exit code 2 and a PermissionError carrying the improved message."
+            ],
+            "asked": "NobodySettledIt",
+            "said": "Nothing",
+            "choice": "",
+            "quote": "",
+            "quote_from": [],
+            "name": ""
+          },
+          {
+            "kind": "ReadingsDiffer",
+            "topic": "Notifying the user of a repair",
+            "choices": [
+              "Log one warning line per directory changed, giving the path and its old and new mode.",
+              "Log each permission change at debug level only. Normal output stays unchanged."
+            ],
+            "asked": "OverTheLimit",
+            "said": "Nothing",
+            "choice": "",
+            "quote": "",
+            "quote_from": [],
+            "name": ""
+          },
+          {
+            "kind": "ReadingsDiffer",
+            "topic": "Work or temp dir outside the project",
+            "choices": [
+              "If the work dir or temp_dir lies outside tox_root, do not change permissions there. Keep raising the existing error for those directories.",
+              "Still tighten only the work dir and its tox-created subdirectories on the staging path. Never touch parents above the work dir."
+            ],
+            "asked": "OverTheLimit",
+            "said": "Nothing",
+            "choice": "",
+            "quote": "",
+            "quote_from": [],
+            "name": ""
+          }
+        ],
+        "assumptions": [
+          {
+            "topic": "Directories owned by another account or by root",
+            "choices": [
+              "Never chmod them. They still fail the check with the existing error."
+            ]
+          },
+          {
+            "topic": "Effect of tox -r",
+            "choices": [
+              "No special handling. The repair runs on every invocation, so both plain runs and -r runs succeed on old .tox directories."
+            ]
+          },
+          {
+            "topic": "Existing numbered session dirs and files inside the staging dir",
+            "choices": [
+              "Leave their permissions unchanged; only the directory chain on the path is tightened."
+            ]
+          },
+          {
+            "topic": "Other tox-created directories (env dirs, logs)",
+            "choices": [
+              "Do not change their permissions. Only directories on the package staging path are tightened."
+            ]
+          },
+          {
+            "topic": "Overall fix approach",
+            "choices": [
+              "Repair automatically: when the staging check finds a directory tox can safely tighten, tox removes its group and other write bits and continues, instead of failing."
+            ]
+          },
+          {
+            "topic": "Resulting mode of repaired directories",
+            "choices": [
+              "Clear only the group and other write bits and keep all other bits, so 775 becomes 755. Do not force 700."
+            ]
+          },
+          {
+            "topic": "Sticky group-writable directories",
+            "choices": [
+              "Leave them unchanged, since they are already accepted."
+            ]
+          },
+          {
+            "topic": "Symlinked path components",
+            "choices": [
+              "Do not chmod through or on a symlink. A symlink that fails the check still raises the error."
+            ]
+          },
+          {
+            "topic": "Which directories may be repaired",
+            "choices": [
+              "Only directories strictly below the project root (tox_root) on the staging path, i.e. .tox, .tox/.tmp and .tox/.tmp/package. The project directory itself and anything above it are never modified."
+            ]
+          },
+          {
+            "topic": "Windows",
+            "choices": [
+              "No behaviour change, since the check is skipped on Windows."
+            ]
+          },
+          {
+            "topic": "Wording of the remaining error",
+            "choices": [
+              "Keep the existing text and append a hint: remove group/other write on that path or delete the .tox directory, e.g. rm -rf .tox."
+            ]
+          },
+          {
+            "topic": "chmod fails during repair",
+            "choices": [
+              "Fall back to the permission error, naming the offending path."
+            ]
+          }
+        ],
+        "answers": [
+          {
+            "name": "R1",
+            "basis": "Stated",
+            "text": "A `.tox` that an older tox created under the same umask still fails after upgrading."
+          },
+          {
+            "name": "R2",
+            "basis": "Stated",
+            "text": "Its directories are `775`, the staging check rejects them, and `tox -r` does not help:"
+          },
+          {
+            "name": "R3",
+            "basis": "Stated",
+            "text": "A project directory that is itself `775` is fine with a fresh `.tox`."
+          },
+          {
+            "name": "Q1",
+            "basis": "Answered",
+            "text": "The ticket offers a choice: I'm happy to send a PR for whichever you prefer. The people of the change settled it: tighten group write on existing tox-owned directories In their words: \"When the current user owns a group-writable work directory, package staging makes it owner-only, as a fresh `.tox` is, and removes group write from the staging directories inside it.\""
+          }
+        ],
+        "attempts": [
+          {
+            "attempt": "First",
+            "state": "RefusedAtTheSeal",
+            "told": "",
+            "faults": [
+              {
+                "kind": "PassesBeforeChange",
+                "subject": "tests/util/test_file_view_group_writable_work_dir.py::test_staging_works_in_tox_dir_made_by_older_tox",
+                "detail": ""
+              }
+            ]
+          },
+          {
+            "attempt": "Rewrite",
+            "state": "HeldAtTheSeal",
+            "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- checks_something: PassesBeforeChange on tests/util/test_file_view_group_writable_work_dir.py::test_staging_works_in_tox_dir_made_by_older_tox\nThe end of pytest's output for that set on the code as it is today:\n    Checks the answer on: Q1\n        \"\"\"\n        project, package = build_layout(tmp_path, tox_mode=0o775, tmp_mode=0o775, package_mode=0o775)\n    \n>       create_session_view(package, staging_path(project), project)\n\ntests/util/test_file_view_group_writable_work_dir.py:181: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/tox/util/file_view.py:22: in create_session_view\n    _ensure_private_staging_path(temp_path, trust_root, os.geteuid())\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ntemp_path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_staging_dirs_lose_group_w0/project/.tox/.tmp/package')\ntrust_root = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_staging_dirs_lose_group_w0/project')\nuser_id = 1000\n\n    def _ensure_private_staging_path(temp_path: Path, trust_root: Path | None, user_id: int) -> None:\n        trusted_roots: Final[set[Path]] = {trust_root, trust_root.resolve()} if trust_root is not None else set()\n        for candidate in {temp_path, temp_path.resolve()}:\n            for parent in (candidate, *candidate.parents):\n                if parent in trusted_roots:\n                    break\n                metadata: os.stat_result = parent.stat()\n                mutable_link: bool = (\n                    parent.is_symlink()\n                    and bool(parent.parent.stat().st_mode & (stat.S_IWGRP | stat.S_IWOTH))\n                    and parent.lstat().st_uid not in {0, user_id}\n                )\n                if (\n                    metadata.st_uid not in {0, user_id}\n                    or (metadata.st_mode & (stat.S_IWGRP | stat.S_IWOTH) and not metadata.st_mode & stat.S_ISVTX)\n                    or mutable_link\n                ):\n                    msg: str = f\"package staging path {parent} can be changed by another account\"\n>                   raise PermissionError(msg)\nE                   PermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_staging_dirs_lose_group_w0/project/.tox/.tmp/package can be changed by another account\n\nsrc/tox/util/file_view.py:58: PermissionError\n=========================== short test summary info ============================\nFAILED tests/util/test_file_view_group_writable_work_dir.py::test_staging_succeeds_with_old_group_writable_tox\nFAILED tests/util/test_file_view_group_writable_work_dir.py::test_staging_fixes_every_group_writable_directory\nFAILED tests/util/test_file_view_group_writable_work_dir.py::test_staging_succeeds_when_only_tmp_was_removed\nFAILED tests/util/test_file_view_group_writable_work_dir.py::test_staging_again_succeeds_after_old_tox\nFAILED tests/util/test_file_view_group_writable_work_dir.py::test_group_writable_project_is_left_alone_when_old_tox_is_fixed\nFAILED tests/util/test_file_view_group_writable_work_dir.py::test_group_writable_work_dir_becomes_owner_only\nFAILED tests/util/test_file_view_group_writable_work_dir.py::test_staging_dirs_lose_group_write\n7 failed, 4 passed in 0.27s\n\n",
+            "faults": []
+          }
+        ],
+        "files": {
+          "tests/util/test_file_view_group_writable_work_dir.py": "from __future__ import annotations\n\nimport stat\nimport sys\nfrom pathlib import Path\n\nimport pytest\n\nfrom tox.util.file_view import create_session_view\n\npytestmark = pytest.mark.skipif(sys.platform == \"win32\", reason=\"POSIX permissions only\")\n\nPACKAGE_CONTENT = b\"demo package content\"\n\n\ndef mode_of(path: Path) -> int:\n    return stat.S_IMODE(path.stat().st_mode)\n\n\ndef make_package(tmp_path: Path) -> Path:\n    dist = tmp_path / \"dist\"\n    dist.mkdir()\n    package = dist / \"demo-1.0.tar.gz\"\n    package.write_bytes(PACKAGE_CONTENT)\n    return package\n\n\ndef make_project(tmp_path: Path, mode: int) -> Path:\n    project = tmp_path / \"project\"\n    project.mkdir()\n    project.chmod(mode)\n    return project\n\n\ndef make_tox_dirs(project: Path, mode: int, *, with_tmp: bool = True) -> None:\n    tox_dir = project / \".tox\"\n    tox_dir.mkdir()\n    tox_dir.chmod(mode)\n    if with_tmp:\n        tmp_dir = tox_dir / \".tmp\"\n        tmp_dir.mkdir()\n        tmp_dir.chmod(mode)\n        package_dir = tmp_dir / \"package\"\n        package_dir.mkdir()\n        package_dir.chmod(mode)\n\n\ndef staging_path(project: Path) -> Path:\n    return project / \".tox\" / \".tmp\" / \"package\"\n\n\ndef test_fresh_tox_in_group_writable_project_stages_package(tmp_path: Path) -> None:\n    \"\"\"A project directory with mode 775 and no .tox yet gets the package staged and keeps its own mode.\n\n    Checks the answer on: R3\n    Guards existing behaviour.\n    \"\"\"\n    package = make_package(tmp_path)\n    project = make_project(tmp_path, 0o775)\n\n    result = create_session_view(package, staging_path(project), project)\n\n    assert result.read_bytes() == PACKAGE_CONTENT\n    assert result.parent.parent == staging_path(project)\n    assert result.name == package.name\n    assert mode_of(project / \".tox\") & 0o077 == 0\n    assert mode_of(project) == 0o775\n\n\ndef test_owner_only_tox_stays_owner_only_after_staging(tmp_path: Path) -> None:\n    \"\"\"A .tox whose directories are already owner-only stages the package and keeps mode 700 everywhere.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    package = make_package(tmp_path)\n    project = make_project(tmp_path, 0o755)\n    make_tox_dirs(project, 0o700)\n\n    result = create_session_view(package, staging_path(project), project)\n\n    assert result.read_bytes() == PACKAGE_CONTENT\n    assert mode_of(project / \".tox\") == 0o700\n    assert mode_of(project / \".tox\" / \".tmp\") == 0o700\n    assert mode_of(staging_path(project)) == 0o700\n\n\ndef test_old_tox_with_group_writable_dirs_stages_package(tmp_path: Path) -> None:\n    \"\"\"A .tox left by an older tox with all directories at mode 775 still gets the package staged.\n\n    Checks the answer on: R1\n    \"\"\"\n    package = make_package(tmp_path)\n    project = make_project(tmp_path, 0o755)\n    make_tox_dirs(project, 0o775)\n\n    result = create_session_view(package, staging_path(project), project)\n\n    assert result.read_bytes() == PACKAGE_CONTENT\n    assert result.parent.parent == staging_path(project)\n    assert result.name == package.name\n\n\ndef test_old_tox_staging_dirs_lose_group_write_and_staging_again_works(tmp_path: Path) -> None:\n    \"\"\"Staging into a .tox whose directories are 775 removes group write from them and a second staging also works.\n\n    Checks the answer on: R2\n    \"\"\"\n    package = make_package(tmp_path)\n    project = make_project(tmp_path, 0o755)\n    make_tox_dirs(project, 0o775)\n\n    first = create_session_view(package, staging_path(project), project)\n    second = create_session_view(package, staging_path(project), project)\n\n    assert first.read_bytes() == PACKAGE_CONTENT\n    assert second.read_bytes() == PACKAGE_CONTENT\n    assert first.parent != second.parent\n    for directory in (project / \".tox\", project / \".tox\" / \".tmp\", staging_path(project)):\n        assert not mode_of(directory) & stat.S_IWGRP\n\n\ndef test_old_tox_without_tmp_stages_package(tmp_path: Path) -> None:\n    \"\"\"A 775 .tox from an older tox whose .tmp was removed still gets the package staged and loses group write.\n\n    Checks the answer on: R2\n    \"\"\"\n    package = make_package(tmp_path)\n    project = make_project(tmp_path, 0o755)\n    make_tox_dirs(project, 0o775, with_tmp=False)\n\n    result = create_session_view(package, staging_path(project), project)\n\n    assert result.read_bytes() == PACKAGE_CONTENT\n    assert result.parent.parent == staging_path(project)\n    assert not mode_of(project / \".tox\") & stat.S_IWGRP\n\n\ndef test_group_writable_project_left_alone_when_old_tox_is_staged(tmp_path: Path) -> None:\n    \"\"\"A project directory at 775 holding an older 775 .tox gets the package staged and keeps its mode 775.\n\n    Checks the answer on: R3\n    \"\"\"\n    package = make_package(tmp_path)\n    project = make_project(tmp_path, 0o775)\n    make_tox_dirs(project, 0o775)\n\n    result = create_session_view(package, staging_path(project), project)\n\n    assert result.read_bytes() == PACKAGE_CONTENT\n    assert mode_of(project) == 0o775\n\n\ndef test_group_writable_work_dir_becomes_owner_only(tmp_path: Path) -> None:\n    \"\"\"Staging makes a group-writable .tox owned by the current user owner-only and removes group write inside it.\n\n    Checks the answer on: Q1\n    \"\"\"\n    package = make_package(tmp_path)\n    project = make_project(tmp_path, 0o755)\n    make_tox_dirs(project, 0o775)\n\n    result = create_session_view(package, staging_path(project), project)\n\n    assert result.read_bytes() == PACKAGE_CONTENT\n    tox_mode = mode_of(project / \".tox\")\n    assert tox_mode & 0o077 == 0\n    assert tox_mode & 0o700 == 0o700\n    assert not mode_of(project / \".tox\" / \".tmp\") & stat.S_IWGRP\n    assert not mode_of(staging_path(project)) & stat.S_IWGRP\n"
+        }
+      },
+      "tests": [
+        {
+          "test": "tests/util/test_file_view_group_writable_work_dir.py::test_fresh_tox_in_group_writable_project_stages_package",
+          "behaviour": "A project directory with mode 775 and no .tox yet gets the package staged and keeps its own mode.",
+          "answer": "R3",
+          "basis": "Stated",
+          "role": "Guard",
+          "outcomes": {
+            "base": "Passed",
+            "gold": "Failed",
+            "attempt-1": "Failed"
+          }
+        },
+        {
+          "test": "tests/util/test_file_view_group_writable_work_dir.py::test_owner_only_tox_stays_owner_only_after_staging",
+          "behaviour": "A .tox whose directories are already owner-only stages the package and keeps mode 700 everywhere.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "Guard",
+          "outcomes": {
+            "base": "Passed",
+            "gold": "Failed",
+            "attempt-1": "Failed"
+          }
+        },
+        {
+          "test": "tests/util/test_file_view_group_writable_work_dir.py::test_old_tox_with_group_writable_dirs_stages_package",
+          "behaviour": "A .tox left by an older tox with all directories at mode 775 still gets the package staged.",
+          "answer": "R1",
+          "basis": "Stated",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Failed",
+            "attempt-1": "Failed"
+          }
+        },
+        {
+          "test": "tests/util/test_file_view_group_writable_work_dir.py::test_old_tox_staging_dirs_lose_group_write_and_staging_again_works",
+          "behaviour": "Staging into a .tox whose directories are 775 removes group write from them and a second staging also works.",
+          "answer": "R2",
+          "basis": "Stated",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Failed",
+            "attempt-1": "Failed"
+          }
+        },
+        {
+          "test": "tests/util/test_file_view_group_writable_work_dir.py::test_old_tox_without_tmp_stages_package",
+          "behaviour": "A 775 .tox from an older tox whose .tmp was removed still gets the package staged and loses group write.",
+          "answer": "R2",
+          "basis": "Stated",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Failed",
+            "attempt-1": "Failed"
+          }
+        },
+        {
+          "test": "tests/util/test_file_view_group_writable_work_dir.py::test_group_writable_project_left_alone_when_old_tox_is_staged",
+          "behaviour": "A project directory at 775 holding an older 775 .tox gets the package staged and keeps its mode 775.",
+          "answer": "R3",
+          "basis": "Stated",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Failed",
+            "attempt-1": "Failed"
+          }
+        },
+        {
+          "test": "tests/util/test_file_view_group_writable_work_dir.py::test_group_writable_work_dir_becomes_owner_only",
+          "behaviour": "Staging makes a group-writable .tox owned by the current user owner-only and removes group write inside it.",
+          "answer": "Q1",
+          "basis": "Answered",
+          "role": "NewBehaviour",
+          "outcomes": {
+            "base": "Failed",
+            "gold": "Failed",
+            "attempt-1": "Failed"
+          }
+        }
+      ],
+      "trees": [
+        {
+          "tree": "base",
+          "attempt": "",
+          "verdict": "Failed"
+        },
+        {
+          "tree": "gold",
+          "attempt": "",
+          "verdict": "Failed"
+        },
+        {
+          "tree": "attempt",
+          "attempt": "attempt-1",
+          "verdict": "Failed",
+          "engine_grade": "Failed"
+        }
+      ],
+      "edits": {
+        "state": "NotRunVerdictNotPassed",
+        "noticed": 0,
+        "unnoticed": 0,
+        "not_run": 0,
+        "not_valid_python": 0,
+        "edits": [],
+        "left_out": [],
+        "not_edited": []
+      },
+      "spend": {
+        "calls": 9,
+        "usd": 1.3537720000000002,
+        "by_origin": {
+          "EarlierRun": {
+            "calls": 0,
+            "usd": 0.0
+          },
+          "ThisRun": {
+            "calls": 9,
+            "usd": 1.3537720000000002
+          }
+        }
+      },
+      "origin": "RunNow"
+    }
+  ],
+  "not_run": [],
+  "stopped_spend": {
+    "calls": 0,
+    "usd": 0.0
+  },
+  "totals": {
+    "cases": 3,
+    "by_ending": {
+      "Sealable": 1,
+      "SealableAfterRewrite": 2
+    },
+    "merged_change": {
+      "tests": 22,
+      "passed": 12,
+      "not_passed": 10,
+      "not_run": 0
+    },
+    "attempts": {
+      "total": 5,
+      "table": [
+        {
+          "engine_grade": "Failed",
+          "sealed": "Failed",
+          "attempts": 1
+        },
+        {
+          "engine_grade": "Passed",
+          "sealed": "Passed",
+          "attempts": 4
+        }
+      ]
+    },
+    "edits": {
+      "noticed": 3,
+      "unnoticed": 0,
+      "not_run": 0,
+      "not_valid_python": 0,
+      "total": 3,
+      "cases": {
+        "NotRunVerdictNotPassed": 2,
+        "Ran": 1
+      }
+    },
+    "spend": {
+      "calls": 26,
+      "usd": 3.406916
+    }
+  },
+  "left_out": []
+}

@@ -1,0 +1,12 @@
+diff -ruN a/conan/internal/rest/caching_file_downloader.py b/conan/internal/rest/caching_file_downloader.py
+--- a/conan/internal/rest/caching_file_downloader.py	2026-12-08 05:12:23.669776247 +0000
++++ b/conan/internal/rest/caching_file_downloader.py	2026-12-08 05:12:25.875118525 +0000
+@@ -92,7 +92,7 @@
+         # (commas included, so it is safe to split by ",") and recovered with a single unquote()
+         # Non-str urls (like None) are skipped, origin download warns about them and continues
+         url_list = urls if isinstance(urls, (list, tuple)) else [urls]
+-        origin_urls = json.dumps(url_list)
++        origin_urls = json.dumps([urlparse(url).path if isinstance(url, str) else url for url in url_list])
+         # iterates the origins until one works
+         for backup_url in source_origins:
+             if backup_url == "origin":  # download from the internet

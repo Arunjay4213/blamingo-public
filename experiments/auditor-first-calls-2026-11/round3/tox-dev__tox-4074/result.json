@@ -1,0 +1,323 @@
+{
+  "task_id": "tox-dev__tox-4074",
+  "ticket_source": "Issue",
+  "ticket_chars": 1709,
+  "auditable": "Yes",
+  "prepare": {
+    "state": "Done",
+    "detail": "",
+    "outside_documents": [],
+    "alternatives": [],
+    "files": [
+      "src/tox/config/loader/replacer.py",
+      "src/tox/config/main.py",
+      "src/tox/config/loader/toml/_product.py",
+      "src/tox/config/loader/toml/__init__.py",
+      "src/tox/config/source/toml_pyproject.py"
+    ],
+    "files_not_in_the_repo": []
+  },
+  "notes": {
+    "chars": 78979,
+    "files_left_out_for_size": []
+  },
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": 9
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": 10
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": 11
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": ""
+  },
+  "stand_in": {
+    "state": "NotTried",
+    "detail": "nothing to ask"
+  },
+  "support": {
+    "state": "Done",
+    "detail": ""
+  },
+  "narrow": {
+    "state": "Done",
+    "detail": ""
+  },
+  "follows": {
+    "state": "Done",
+    "detail": ""
+  },
+  "points": [
+    {
+      "topic": "Diagnostics when an empty override is applied",
+      "kind": "Agreed",
+      "choices": [
+        "No warning or log message is emitted; the empty value is used silently."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Effect on environment names and selection",
+      "kind": "Agreed",
+      "choices": [
+        "None. An empty override only changes the substituted text; environment names and the env list are unchanged."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Empty TOX_FACTOR_<label> when the factor group declares a 'default'",
+      "kind": "Agreed",
+      "choices": [
+        "The empty override wins over the group default and resolves to an empty string."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Empty TOX_FACTOR_<label> with an inline default like {factor:mode:fallback}",
+      "kind": "Agreed",
+      "choices": [
+        "The empty override wins and the substitution resolves to an empty string, not the inline default."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Empty override for a label not defined in the configuration",
+      "kind": "Agreed",
+      "choices": [
+        "Unchanged: an unknown label still resolves to the inline default, or to empty, and the environment variable is ignored."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Empty override vs env-name factor",
+      "kind": "RaisedBySome",
+      "choices": [
+        "An empty override wins over a matching factor in the environment name, as in the ticket: 'Mode []'."
+      ],
+      "basis": "Assumed",
+      "quote": "Expected: `description = Mode []`, because the explicitly supplied override is empty.",
+      "choice_before_narrowing": "An empty override wins over a matching factor in the environment name, as in the ticket: 'Mode []'.",
+      "choice": "When the explicitly supplied override is empty, the description is 'Mode []'.",
+      "sealed": false,
+      "why": "QuoteDoesNotSupportTheChoice"
+    },
+    {
+      "topic": "Empty value used as a command argument",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Substitute an empty string in place. A command argument that consists only of the substitution becomes an empty argument and is not dropped."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Environment variable name matching",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Unchanged: the exact name TOX_FACTOR_<label>, with the OS's normal case sensitivity rules."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Labels covered by the presence check",
+      "kind": "Agreed",
+      "choices": [
+        "The same presence semantics apply to every label resolved by {factor:...}: named labels, numeric index labels like TOX_FACTOR_0, and labels from env_list products as well as env_base."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Unset variable",
+      "kind": "RaisedBySome",
+      "choices": [
+        "No change: when the variable is absent, resolution falls back to the env-name factor, then the inline fallback, then the group default."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Where the override is read from",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Only the environment of the tox process; values set through set_env do not count"
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Whitespace-only override value",
+      "kind": "Agreed",
+      "choices": [
+        "Returned exactly as supplied, without stripping, and treated as a present value."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    }
+  ],
+  "tests": {
+    "answers": 0,
+    "attempts": [
+      {
+        "attempt": "first",
+        "state": "Done",
+        "detail": "",
+        "checks": {
+          "claims": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "checks_something": {
+            "state": "Faults",
+            "reason": "",
+            "faults": [
+              {
+                "kind": "GuardDoesNotPass",
+                "subject": "tests/config/test_factor_env_override_empty.py::test_non_empty_override_replaces_the_factor",
+                "detail": "Failed"
+              },
+              {
+                "kind": "GuardDoesNotPass",
+                "subject": "tests/config/test_factor_env_override_empty.py::test_without_override_the_factor_from_the_env_name_is_used",
+                "detail": "Failed"
+              }
+            ]
+          },
+          "steady": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names_from_the_top_of_the_workspace": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names": {
+            "root": "src",
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "files_without_a_guard": [],
+          "held": false
+        }
+      },
+      {
+        "attempt": "rewrite",
+        "state": "Done",
+        "detail": "",
+        "checks": {
+          "claims": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "checks_something": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "steady": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names_from_the_top_of_the_workspace": {
+            "state": "Faults",
+            "reason": "",
+            "faults": [
+              {
+                "kind": "UnknownModule",
+                "subject": "tests/config/test_factor_env_override_empty.py",
+                "detail": "tox.pytest"
+              }
+            ]
+          },
+          "names": {
+            "root": "src",
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "files_without_a_guard": [],
+          "held": true
+        }
+      }
+    ],
+    "files": {
+      "tests/config/test_factor_env_override_empty.py": "from __future__ import annotations\n\nimport os\nfrom contextlib import contextmanager\nfrom typing import TYPE_CHECKING\n\nif TYPE_CHECKING:\n    from collections.abc import Iterator\n\n    from tox.pytest import ToxProjectCreator\n\nTOML = '[env_base.task]\\nfactors = [{mode = [\"strict\"]}]\\ndescription = \"Mode [{factor:mode}]\"\\npackage = \"skip\"\\n'\n\nTOML_WITH_FALLBACK = (\n    '[env_base.task]\\nfactors = [{mode = [\"strict\"]}]\\ndescription = \"Mode [{factor:mode:fallback}]\"\\npackage = \"skip\"\\n'\n)\n\nKEY = \"TOX_FACTOR_mode\"\n\n\n@contextmanager\ndef _factor_env(value: str | None) -> Iterator[None]:\n    had = KEY in os.environ\n    old = os.environ.get(KEY)\n    try:\n        if value is None:\n            os.environ.pop(KEY, None)\n        else:\n            os.environ[KEY] = value\n        yield\n    finally:\n        if had:\n            os.environ[KEY] = old  # type: ignore[assignment]\n        else:\n            os.environ.pop(KEY, None)\n\n\ndef _description_lines(tox_project: ToxProjectCreator, content: str, value: str | None) -> list[str]:\n    project = tox_project({\"tox.toml\": content})\n    with _factor_env(value):\n        outcome = project.run(\"c\", \"-e\", \"task-strict\", \"-k\", \"description\")\n    outcome.assert_success()\n    return [line.strip() for line in outcome.out.splitlines() if line.strip().startswith(\"description\")]\n\n\ndef test_without_override_the_factor_from_the_env_name_is_used(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Without TOX_FACTOR_mode set, the factor substitution resolves to the factor in the environment name.\n\n    Checks the ticket.\n    Guards existing behaviour.\n    \"\"\"\n    lines = _description_lines(tox_project, TOML, None)\n    assert lines == [\"description = Mode [strict]\"]\n\n\ndef test_non_empty_override_replaces_the_factor(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A non-empty TOX_FACTOR_mode makes the factor substitution resolve to the supplied value.\n\n    Checks the ticket.\n    Guards existing behaviour.\n    \"\"\"\n    lines = _description_lines(tox_project, TOML, \"loose\")\n    assert lines == [\"description = Mode [loose]\"]\n\n\ndef test_empty_override_resolves_factor_to_empty_string(tox_project: ToxProjectCreator) -> None:\n    \"\"\"An empty TOX_FACTOR_mode makes the factor substitution resolve to an empty string.\n\n    Checks the ticket.\n    \"\"\"\n    lines = _description_lines(tox_project, TOML, \"\")\n    assert lines == [\"description = Mode []\"]\n\n\ndef test_empty_override_wins_over_env_factor_when_a_default_is_given(tox_project: ToxProjectCreator) -> None:\n    \"\"\"An empty TOX_FACTOR_mode resolves a factor substitution that has a fallback default to an empty string.\n\n    Checks the ticket.\n    \"\"\"\n    lines = _description_lines(tox_project, TOML_WITH_FALLBACK, \"\")\n    assert lines == [\"description = Mode []\"]\n"
+    },
+    "tests": [
+      {
+        "test": "tests/config/test_factor_env_override_empty.py::test_without_override_the_factor_from_the_env_name_is_used",
+        "behaviour": "Without TOX_FACTOR_mode set, the factor substitution resolves to the factor in the environment name.",
+        "topic": "",
+        "role": "Guard",
+        "basis": "Stated",
+        "base": "Passed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/test_factor_env_override_empty.py::test_non_empty_override_replaces_the_factor",
+        "behaviour": "A non-empty TOX_FACTOR_mode makes the factor substitution resolve to the supplied value.",
+        "topic": "",
+        "role": "Guard",
+        "basis": "Stated",
+        "base": "Passed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/test_factor_env_override_empty.py::test_empty_override_resolves_factor_to_empty_string",
+        "behaviour": "An empty TOX_FACTOR_mode makes the factor substitution resolve to an empty string.",
+        "topic": "",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/test_factor_env_override_empty.py::test_empty_override_wins_over_env_factor_when_a_default_is_given",
+        "behaviour": "An empty TOX_FACTOR_mode resolves a factor substitution that has a fallback default to an empty string.",
+        "topic": "",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      }
+    ]
+  },
+  "seal": "SealedAfterRewrite",
+  "runs": {
+    "base": {
+      "state": "Completed",
+      "detail": "..FF                                                                     [100%]\n=================================== FAILURES ===================================\n_____________ test_empty_override_resolves_factor_to_empty_string ______________\n\ntox_project = <function init_fixture.<locals>._init at 0xff59b07afd80>\n\n    def test_empty_override_resolves_factor_to_empty_string(tox_project: ToxProjectCreator) -> None:\n        \"\"\"An empty TOX_FACTOR_mode makes the factor substitution resolve to an empty string.\n    \n        Checks the ticket.\n        \"\"\"\n        lines = _description_lines(tox_project, TOML, \"\")\n>       assert lines == [\"description = Mode []\"]\nE       AssertionError: assert ['description = Mode [strict]'] == ['description = Mode []']\nE         \nE         At index 0 diff: 'description = Mode [strict]' != 'description = Mode []'\nE         \nE         Full diff:\nE           [\nE         -     'description = Mode []',\nE         +     'description = Mode [strict]',\nE         ?                          ++++++\nE           ]\n\ntests/config/test_factor_env_override_empty.py:72: AssertionError\n_______ test_empty_override_wins_over_env_factor_when_a_default_is_given _______\n\ntox_project = <function init_fixture.<locals>._init at 0xff59b07d6520>\n\n    def test_empty_override_wins_over_env_factor_when_a_default_is_given(tox_project: ToxProjectCreator) -> None:\n        \"\"\"An empty TOX_FACTOR_mode resolves a factor substitution that has a fallback default to an empty string.\n    \n        Checks the ticket.\n        \"\"\"\n        lines = _description_lines(tox_project, TOML_WITH_FALLBACK, \"\")\n>       assert lines == [\"description = Mode []\"]\nE       AssertionError: assert ['description = Mode [strict]'] == ['description = Mode []']\nE         \nE         At index 0 diff: 'description = Mode [strict]' != 'description = Mode []'\nE         \nE         Full diff:\nE           [\nE         -     'description = Mode []',\nE         +     'description = Mode [strict]',\nE         ?                          ++++++\nE           ]\n\ntests/config/test_factor_env_override_empty.py:81: AssertionError\n=========================== short test summary info ============================\nFAILED tests/config/test_factor_env_override_empty.py::test_empty_override_resolves_factor_to_empty_string\nFAILED tests/config/test_factor_env_override_empty.py::test_empty_override_wins_over_env_factor_when_a_default_is_given\n2 failed, 2 passed in 0.29s\n"
+    },
+    "gold": {
+      "state": "Completed",
+      "detail": "....                                                                     [100%]\n4 passed in 0.25s\n"
+    }
+  },
+  "usd": 0.98364
+}

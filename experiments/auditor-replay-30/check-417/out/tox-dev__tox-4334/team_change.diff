@@ -1,0 +1,90 @@
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4334/base/docs/changelog/+provision-url-redaction.bugfix.rst /var/tmp/auditor-replay-30/tox-dev__tox-4334/gold/docs/changelog/+provision-url-redaction.bugfix.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4334/base/docs/changelog/+provision-url-redaction.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4334/gold/docs/changelog/+provision-url-redaction.bugfix.rst	2026-11-24 19:16:55.493679418 +0000
+@@ -0,0 +1 @@
++Mask credentials in ``requires`` direct URLs in missing-requirement messages and echoed provisioning commands.
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4334/base/docs/how-to/usage.rst /var/tmp/auditor-replay-30/tox-dev__tox-4334/gold/docs/how-to/usage.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4334/base/docs/how-to/usage.rst	2026-11-24 19:16:55.049668571 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4334/gold/docs/how-to/usage.rst	2026-11-24 19:16:55.494674212 +0000
+@@ -39,7 +39,8 @@
+ (``access``, ``api``, ``auth``, ``client``, ``cred``, ``key``, ``passwd``, ``password``, ``private``, ``pwd``,
+ ``secret``, ``token``) are logged with their values redacted to prevent accidental secret leaking in CI/CD environments.
+ tox also masks secret-looking inline ``--name=value`` flags in command displays, ``TOX_OVERRIDE`` help defaults, and
+-warnings for invalid ``TOX_`` values. The space-separated ``--name value`` form is outside this masking rule.
++warnings for invalid ``TOX_`` values. tox masks URL userinfo in command displays, including provisioning commands, and
++in missing ``requires`` messages. The space-separated ``--name value`` form is outside the flag masking rule.
+ 
+ .. ------------------------------------------------------------------------------------------
+ 
+@@ -1814,7 +1815,7 @@
+ 
+ Environment variables with names containing sensitive words (``access``, ``api``, ``auth``, ``client``, ``cred``,
+ ``key``, ``passwd``, ``password``, ``private``, ``pwd``, ``secret``, ``token``) are logged with their values redacted to
+-prevent accidental secret leaking.
++prevent accidental secret leaking. tox also masks URL userinfo in logged commands.
+ 
+ ***************************************
+  Understand InvocationError exit codes
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4334/base/src/tox/execute/request.py /var/tmp/auditor-replay-30/tox-dev__tox-4334/gold/src/tox/execute/request.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4334/base/src/tox/execute/request.py	2026-11-24 19:16:55.055142241 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4334/gold/src/tox/execute/request.py	2026-11-24 19:16:55.494674212 +0000
+@@ -72,7 +72,7 @@
+ 
+     @property
+     def shell_cmd_redacted(self) -> str:
+-        """:returns: the command to run as a shell command with secret-looking flag values masked"""
++        """:returns: the command with URL userinfo and secret-looking inline flag values masked"""
+         return self._shell_cmd(redact=True)
+ 
+     def _shell_cmd(self, *, redact: bool) -> str:
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4334/base/src/tox/provision.py /var/tmp/auditor-replay-30/tox-dev__tox-4334/gold/src/tox/provision.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4334/base/src/tox/provision.py	2026-11-24 19:16:55.055564684 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4334/gold/src/tox/provision.py	2026-11-24 19:16:55.494674212 +0000
+@@ -106,7 +106,6 @@
+     requires = state.conf.core.get("requires", list[Requirement])
+     missing = _get_missing(requires)
+ 
+-    deps = ", ".join(f"{p}{'' if v is None else f' ({v})'}" for p, v in missing)
+     loader = MemoryLoader(  # these configuration values are loaded from in-memory always (no file conf)
+         base=[],  # disable inheritance for provision environments
+         skip_install=True,  # no packaging, including artifacts selected with --installpkg
+@@ -128,6 +127,7 @@
+             raise HandledError(msg)
+         return False
+ 
++    deps: Final[str] = redact_argv([", ".join(f"{p}{'' if v is None else f' ({v})'}" for p, v in missing)])[0]
+     miss_msg = f"is missing [requires (has)]: {deps}"
+ 
+     no_provision: bool | str = state.conf.options.no_provision
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4334/base/src/tox/util/redact.py /var/tmp/auditor-replay-30/tox-dev__tox-4334/gold/src/tox/util/redact.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4334/base/src/tox/util/redact.py	2026-11-24 19:16:55.059352253 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4334/gold/src/tox/util/redact.py	2026-11-24 19:16:55.494674212 +0000
+@@ -54,16 +54,25 @@
+ def redact_argv(argv: Sequence[str]) -> list[str]:
+     result: list[str] = []
+     for token in argv:
+-        for match in _INLINE_FLAG_REGEX.finditer(token):
++        redacted_token: str = _redact_url_userinfo(token)
++        for match in _INLINE_FLAG_REGEX.finditer(redacted_token):
+             if _SECRET_ENV_VAR_REGEX.match(match.group()):
+                 # A fused token has no reliable flag-value boundary.
+-                result.append(f"{token[: match.end()]}{'*' * (len(token) - match.end())}")
++                result.append(f"{redacted_token[: match.end()]}{'*' * (len(redacted_token) - match.end())}")
+                 break
+         else:
+-            result.append(token)
++            result.append(redacted_token)
+     return result
+ 
+ 
++def _redact_url_userinfo(token: str) -> str:
++    return re.sub(
++        r"([a-zA-Z][a-zA-Z0-9+.-]*://)([^/?#\s]+)@",
++        lambda match: f"{match[1]}{'*' * len(match[2])}@",
++        token,
++    )
++
++
+ __all__ = [
+     "redact_argv",
+     "redact_value",

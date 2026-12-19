@@ -1,0 +1,49 @@
+FFFFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+__________ test_group_writable_tox_from_older_tox_stages_the_package ___________
+tests/util/test_file_view_group_writable_work_dir.py:58: in test_group_writable_tox_from_older_tox_stages_the_package
+    result = create_session_view(package, staging, project)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+______ test_group_writable_tox_without_tmp_stages_and_becomes_owner_only _______
+tests/util/test_file_view_group_writable_work_dir.py:73: in test_group_writable_tox_without_tmp_stages_and_becomes_owner_only
+    result = create_session_view(package, staging, project)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+______________ test_staging_dirs_at_775_are_accepted_on_every_run ______________
+tests/util/test_file_view_group_writable_work_dir.py:88: in test_staging_dirs_at_775_are_accepted_on_every_run
+    first = create_session_view(package, staging, project)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+_______________ test_group_writable_work_dir_is_made_owner_only ________________
+tests/util/test_file_view_group_writable_work_dir.py:105: in test_group_writable_work_dir_is_made_owner_only
+    create_session_view(package, work / ".tmp" / "package", project)
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+________________ test_group_write_is_removed_from_staging_dirs _________________
+tests/util/test_file_view_group_writable_work_dir.py:120: in test_group_write_is_removed_from_staging_dirs
+    create_session_view(package, staging, project)
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+_______________________ test_work_dir_is_not_left_at_755 _______________________
+tests/util/test_file_view_group_writable_work_dir.py:136: in test_work_dir_is_not_left_at_755
+    create_session_view(package, work / ".tmp" / "package", project)
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+__________ test_fresh_tox_in_group_writable_project_stages_owner_only __________
+tests/util/test_file_view_group_writable_work_dir.py:156: in test_fresh_tox_in_group_writable_project_stages_owner_only
+    result = create_session_view(package, staging, project)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+_______________ test_owner_only_tox_stages_and_stays_owner_only ________________
+tests/util/test_file_view_group_writable_work_dir.py:173: in test_owner_only_tox_stages_and_stays_owner_only
+    result = create_session_view(package, staging, project)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: create_session_view() missing 1 required positional argument: 'work_dir'
+=========================== short test summary info ============================
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_group_writable_tox_from_older_tox_stages_the_package
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_group_writable_tox_without_tmp_stages_and_becomes_owner_only
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_staging_dirs_at_775_are_accepted_on_every_run
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_group_writable_work_dir_is_made_owner_only
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_group_write_is_removed_from_staging_dirs
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_work_dir_is_not_left_at_755
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_fresh_tox_in_group_writable_project_stages_owner_only
+FAILED tests/util/test_file_view_group_writable_work_dir.py::test_owner_only_tox_stages_and_stays_owner_only
+8 failed in 0.23s

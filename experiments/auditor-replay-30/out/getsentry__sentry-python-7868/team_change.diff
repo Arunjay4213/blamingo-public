@@ -1,0 +1,22 @@
+diff -ruN /var/tmp/auditor-replay-30/getsentry__sentry-python-7868/base/sentry_sdk/crons/api.py /var/tmp/auditor-replay-30/getsentry__sentry-python-7868/gold/sentry_sdk/crons/api.py
+--- /var/tmp/auditor-replay-30/getsentry__sentry-python-7868/base/sentry_sdk/crons/api.py	2026-11-24 19:16:31.252523461 +0000
++++ /var/tmp/auditor-replay-30/getsentry__sentry-python-7868/gold/sentry_sdk/crons/api.py	2026-11-24 19:16:32.159051083 +0000
+@@ -42,7 +42,7 @@
+     status: "Optional[str]" = None,
+     duration: "Optional[float]" = None,
+     monitor_config: "Optional[MonitorConfig]" = None,
+-) -> str:
++) -> "Optional[str]":
+     check_in_event = _create_check_in_event(
+         monitor_slug=monitor_slug,
+         check_in_id=check_in_id,
+@@ -51,7 +51,8 @@
+         monitor_config=monitor_config,
+     )
+ 
+-    sentry_sdk.capture_event(check_in_event)
++    if sentry_sdk.capture_event(check_in_event) is None:
++        return None
+ 
+     logger.debug(
+         f"[Crons] Captured check-in ({check_in_event.get('check_in_id')}): {check_in_event.get('monitor_slug')} -> {check_in_event.get('status')}"

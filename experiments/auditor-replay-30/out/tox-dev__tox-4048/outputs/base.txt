@@ -1,0 +1,38 @@
+..FF.                                                                    [100%]
+=================================== FAILURES ===================================
+_________________ test_posargs_string_element_spreads_cli_args _________________
+tests/config/loader/toml/test_toml_posargs_cli_separate.py:65: in test_posargs_string_element_spreads_cli_args
+    assert _commands_args(tox_project, STRING_FORM, "--", "tests", "src") == [["pytest", "--", "tests", "src"]]
+E   AssertionError: assert [['pytest', '--', 'tests src']] == [['pytest', '--', 'tests', 'src']]
+E     
+E     At index 0 diff: ['pytest', '--', 'tests src'] != ['pytest', '--', 'tests', 'src']
+E     
+E     Full diff:
+E       [
+E           [
+E               'pytest',
+E               '--',
+E     -         'tests',
+E     +         'tests src',
+E     ?               ++++
+E     -         'src',
+E           ],
+E       ]
+____________ test_posargs_string_element_shell_shows_separate_args _____________
+tests/config/loader/toml/test_toml_posargs_cli_separate.py:74: in test_posargs_string_element_shell_shows_separate_args
+    assert shells == ["pytest -- tests src"]
+E   assert ["pytest -- 'tests src'"] == ['pytest -- tests src']
+E     
+E     At index 0 diff: "pytest -- 'tests src'" != 'pytest -- tests src'
+E     
+E     Full diff:
+E       [
+E     -     'pytest -- tests src',
+E     ?     ^
+E     +     "pytest -- 'tests src'",
+E     ?     ^          +          +
+E       ]
+=========================== short test summary info ============================
+FAILED tests/config/loader/toml/test_toml_posargs_cli_separate.py::test_posargs_string_element_spreads_cli_args
+FAILED tests/config/loader/toml/test_toml_posargs_cli_separate.py::test_posargs_string_element_shell_shows_separate_args
+2 failed, 3 passed in 0.31s

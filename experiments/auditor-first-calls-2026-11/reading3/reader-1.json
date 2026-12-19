@@ -1,0 +1,170 @@
+{
+  "tickets": [
+    {
+      "task_id": "tox-dev__tox-4035",
+      "failed_before_for_another_reason": [],
+      "would_pass_on_a_wrong_change": [
+        {
+          "test": "tests/config/source/test_discover_unreadable.py::test_exact_unreadable_file_is_handled",
+          "which_change": "In _load_exact_source, catch OSError and `pass` (treat it like MissingRequiredConfigKeyError) so every source type is tried and the function ends with the existing HandledError 'could not recognize config file ...'. The test only asks for any HandledError, so a message that wrongly says the file is not recognised passes; the ticket asks to 'Report that the configuration source failed to load'."
+        },
+        {
+          "test": "tests/config/source/test_discover_unreadable.py::test_directory_discovery_of_unreadable_file_is_handled",
+          "which_change": "In the directory branch of discover_source, catch OSError and `continue` to the next source type; no other candidate exists, so the code reaches the existing `if src is None` HandledError ('could not find any config file in ...'). Wrong message, still a HandledError, test passes."
+        },
+        {
+          "test": "tests/config/source/test_discover_unreadable.py::test_directory_discovery_of_unreadable_tox_ini_directory_is_handled",
+          "which_change": "Same skip-and-continue change in the directory branch: the directory named tox.ini is skipped and the 'could not find any config file' HandledError is raised instead of a load failure."
+        },
+        {
+          "test": "tests/config/source/test_discover_unreadable.py::test_cli_exact_unreadable_file_gives_handled_error_without_traceback",
+          "which_change": "The skip-and-pass change in _load_exact_source: output is 'HandledError| could not recognize config file ...', exit -2, no traceback. The test checks only code, the absence of 'Traceback' and the word 'HandledError'."
+        },
+        {
+          "test": "tests/config/source/test_discover_unreadable.py::test_cli_directory_unreadable_config_gives_handled_error_without_traceback",
+          "which_change": "The skip-and-continue change in the directory branch: output says 'could not find any config file', which passes the same three weak checks."
+        }
+      ],
+      "tests_checking_something_unstated": [
+        {
+          "test": "tests/config/source/test_discover_unreadable.py::test_automatic_discovery_of_unreadable_tox_ini_directory_is_handled",
+          "reason": "tox_project({'tox.ini': None}) makes tox.ini a directory, so the test checks IsADirectoryError handling, which the ticket never mentions (it speaks of a file that exists but cannot be read, e.g. PermissionError) and which is exactly the 'Which OS errors are covered' point that was refused; the behaviour sentence ('a tox.ini which cannot be read') hides this."
+        },
+        {
+          "test": "tests/config/source/test_discover_unreadable.py::test_directory_discovery_of_unreadable_tox_ini_directory_is_handled",
+          "reason": "Same: tox.ini is a directory, so it checks IsADirectoryError, the refused 'Which OS errors are covered' choice, under basis Stated."
+        },
+        {
+          "test": "tests/config/source/test_discover_unreadable.py::test_cli_automatic_unreadable_config_gives_handled_error_without_traceback",
+          "reason": "Same: the 'unreadable' config is a directory named tox.ini (IsADirectoryError in the before traceback), not a permission-denied file; it also asserts exit code -2, which the ticket does not state (it only follows from 'same as malformed files')."
+        },
+        {
+          "test": "tests/config/source/test_discover_unreadable.py::test_cli_directory_unreadable_config_gives_handled_error_without_traceback",
+          "reason": "Same: tox.ini is a directory (IsADirectoryError), and exit code -2 is asserted though the ticket does not name it."
+        }
+      ],
+      "asked_by_the_ticket_and_not_tested": [
+        "That the error reports the configuration source failed to load ('Report that the configuration source failed to load'): no test checks any part of the message, not 'failed loading', not the file path, not the OS error text.",
+        "That the error is one line, like the malformed-file error: no test checks the output shape beyond the word 'HandledError'.",
+        "The ticket's own repro `tox list` (automatic discovery) on a chmod 000 tox.ini through the CLI: the CLI automatic test uses a directory named tox.ini, so a permission-denied file is checked for automatic discovery only at the discover_source level.",
+        "Likewise `-c <directory>` with a chmod 000 tox.ini through the CLI is not tested; the CLI directory test also uses a directory named tox.ini."
+      ],
+      "built_and_not_asked": [
+        "Only a changelog entry (docs/changelog/4031.bugfix.rst). The code change is exactly the three `except (ValueError, OSError)` edits the ticket's root cause names."
+      ],
+      "sealed_points": [],
+      "other": [
+        "No point was sealed. Two Assumed points were refused with QuoteDoesNotSupportTheChoice although their narrowed choice restates the quote almost word for word: 'How the error is shown' (choice: handled one-line error without a traceback, same as malformed files; quote: 'prints a full traceback instead of the handled one-line configuration error used for malformed files') and 'Which OS errors are covered' (choice: OSError subclasses such as PermissionError treated as load failures; quote says exactly that). The quote check is rejecting restatements.",
+        "Several points refused as NoSentenceOfTheTicketSupportsIt have support in the ticket: 'Error message wording' and 'Automatic discovery when a candidate is unreadable' both follow from 'Report that the configuration source failed to load' and 'the handled one-line configuration error used for malformed files'. Sealing either would have closed the message gap above.",
+        "The three permission-based tests call pytest.skip when the process can still read a chmod 0 file (running as root). They ran here, but on a root runner they skip silently, and the only tests left would be the directory-named-tox.ini ones, which do not test the ticket's PermissionError case at all.",
+        "The pull request says tests through the tox_project fixture passed on the unfixed code because the fixture converts exceptions. Here the opposite happened: the before output shows PermissionError escaping project.run (src/tox/pytest.py:294), so the CLI tests do tell the versions apart in this environment. They fail by the exception escaping, before their assertions run, which is the missing behaviour, so A is empty."
+      ]
+    },
+    {
+      "task_id": "tox-dev__tox-4074",
+      "failed_before_for_another_reason": [],
+      "would_pass_on_a_wrong_change": [],
+      "tests_checking_something_unstated": [
+        {
+          "test": "tests/config/test_factor_env_override_empty.py::test_empty_override_wins_over_env_factor_when_a_default_is_given",
+          "reason": "It checks that an empty override also beats an inline fallback `{factor:mode:fallback}`, which the ticket does not mention and which is the refused point 'Empty TOX_FACTOR_<label> with an inline default'; it is a fair reading of the documentation sentence the ticket quotes ('resolve to the supplied value'), and the team's change agrees, but it is labelled Stated."
+        }
+      ],
+      "asked_by_the_ticket_and_not_tested": [],
+      "built_and_not_asked": [
+        "The inline-fallback branch from #4072 was reworked: `default` is now None when no fallback argument is given, `return default or \"\"` for an undeclared label or no env name, and the last line uses `default is not None` instead of `len(args) > 1`. Meant to keep behaviour, but it is a refactor the ticket did not ask for.",
+        "An empty override now also wins over an inline fallback (stated in the new docs sentence), not only over the env-name factor the ticket names.",
+        "A new sentence in docs/reference/config.rst and a changelog entry."
+      ],
+      "sealed_points": [],
+      "other": [
+        "No point was sealed. 'Empty override vs env-name factor' was refused with QuoteDoesNotSupportTheChoice although its narrowed choice ('When the explicitly supplied override is empty, the description is Mode []') is the quote itself.",
+        "The tests are sound for what the ticket asks: both new-behaviour tests fail before at the exact assertion ('Mode [strict]' != 'Mode []'), and the fallback test kills the plausible lazy fix `return override or default`, which the plain test alone would not.",
+        "Nothing tests an undeclared label or a missing env name. A change that moves the override check above `if group is None or conf_args.env_name is None` would pass every test while making TOX_FACTOR_<label> apply to labels the configuration does not declare, which the existing docs forbid.",
+        "Both guards failed on the code before the change in the first attempt (GuardDoesNotPass) and were rewritten. The cause is not recorded; the builders should find out whether the first version had a set-up bug, since a guard that fails before the change is a test that does not work.",
+        "The maintainer's comment on the pull request says this request conflicts with #4072; the team resolved it by the None-default refactor. A reader of the ticket alone could not see that conflict."
+      ]
+    },
+    {
+      "task_id": "tox-dev__tox-4323",
+      "failed_before_for_another_reason": [],
+      "would_pass_on_a_wrong_change": [
+        {
+          "test": "tests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py::test_host_variable_not_in_pass_env_is_not_expanded",
+          "which_change": "A change that only silences tox's own 'Could not open requirements file' error for a nested -r file (skip a missing nested file in tox's parser) while still expanding from os.getenv. pip, started with the right environment, then opens the literal ${VAR}.txt and the run exits 0. The test checks only the exit code, so the host value is still used by tox, which is the leak the ticket is about."
+        },
+        {
+          "test": "tests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py::test_set_env_value_is_used_for_expansion_over_host_value",
+          "which_change": "The same silencing change: tox's parser fails to open hostvalue.txt and skips it, pip (which sees set_env) opens fromsetenv.txt, exit 0."
+        },
+        {
+          "test": "tests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py::test_set_env_value_is_used_when_host_lacks_variable",
+          "which_change": "The same silencing change: tox's parser skips the missing literal ${VAR}.txt, pip expands it from set_env and succeeds."
+        }
+      ],
+      "tests_checking_something_unstated": [],
+      "asked_by_the_ticket_and_not_tested": [
+        "The ticket's actual case: a `-c http://...${DEPLOY_TOKEN}...` URL that tox itself fetches. No test uses a remote file or observes what tox requests, so the security property (tox never sends a value pip does not get) is not observed directly; the tests infer it from whether tox can open a local nested file.",
+        "Constraint files (-c) inside requirements and the `constraints` setting: only nested -r is tested.",
+        "Package environments and PEP 723 scripts: the ticket's 'must use the same environment variables that pip receives' covers every installer, but only a run env's deps are tested. A change that wires the environment only into runner.py deps would pass all tests.",
+        "Variables tox itself injects for pip (TOX_ENV_NAME, VIRTUAL_ENV and so on) and disallow_pass_env: both are part of 'the same environment variables that pip receives' and neither is tested."
+      ],
+      "built_and_not_asked": [
+        "Direct callers of RequirementsFile without a provider still read os.environ (host lookup kept as a fallback), and provisioning keeps forwarding host variables; the ticket's expected sentence has no such exception.",
+        "The environment mapping is read lazily, only when a line contains ${...}.",
+        "Refactor of _PythonRequirementsFile.factory into a `_valid_raw` TypeIs helper, a new public `EnvironmentProvider` Protocol in __all__, and a rewritten comment over _ENV_VAR_RE with the docstring removed.",
+        "Docs added to docs/explanation.rst and two places in docs/reference/config.rst, plus a changelog entry."
+      ],
+      "sealed_points": [],
+      "other": [
+        "No point was sealed. 'Source of values for ${VAR} expansion' was refused with QuoteDoesNotSupportTheChoice although the narrowed choice ('uses the same environment variables that pip is started with') is the quote word for word.",
+        "'Variables defined only in set_env' and 'Host variable not forwarded by pass_env' were refused as NoSentenceOfTheTicketSupportsIt, yet the ticket says 'pip receives the environment configured by pass_env and set_env' and shows pip requesting the literal ${DEPLOY_TOKEN} path. The Stated tests cover them anyway, so the refusals cost nothing here, but they show the support check missing plain support.",
+        "All three new-behaviour tests fail before at the right place: tox's own parser tries to open hostsecret.txt, hostvalue.txt, or the literal ${VAR}.txt, which shows tox expanded from the host. The signal is sound but indirect: every assertion is `returncode == 0`, so any change that makes tox stop failing passes.",
+        "A stronger test would read the 1-install_deps.log or serve the nested file over a local HTTP server, as the ticket's own repro does, and assert what tox requested."
+      ]
+    },
+    {
+      "task_id": "tox-dev__tox-4423",
+      "failed_before_for_another_reason": [],
+      "would_pass_on_a_wrong_change": [
+        {
+          "test": "tests/config/test_set_env_empty_key.py::test_inline_line_with_empty_key_is_rejected",
+          "which_change": "Any change that raises some ValueError for '=2' with a message unlike the one for a line without '='. The behaviour sentence says 'rejected like a line without one' and the ticket gives `invalid line '=2' in set_env`, but the test accepts any ValueError. The team's change is such a change: per the pull request it reports 'invalid set_env entry with an empty name'."
+        },
+        {
+          "test": "tests/config/test_set_env_empty_key.py::test_env_file_line_with_empty_key_is_rejected",
+          "which_change": "A change that raises Fail with any other message (for example one that echoes the line, which the existing code avoids because it may hold a secret). The test checks only the exception type, not 'invalid line 2 in ... for set_env, expected KEY=VALUE'. The team's change does use that message, so this is a gap, not a miss."
+        }
+      ],
+      "tests_checking_something_unstated": [
+        {
+          "test": "tests/config/test_set_env_empty_key.py::test_inline_line_with_blank_key_is_rejected",
+          "reason": "It checks that a name of only spaces ('  =2') is rejected; the ticket says 'nothing before the =', and the 'Whitespace-only name' point was refused, yet the test is labelled Stated."
+        }
+      ],
+      "asked_by_the_ticket_and_not_tested": [
+        "The error messages the ticket expects: `invalid line 2 in .../e.env for set_env, expected KEY=VALUE` for the env file and `invalid line '=2' in set_env` inline, that is, 'rejected the same way a line without = is'. No test checks any message; the run tests only check that 'set_env' appears somewhere in the output.",
+        "`tox config -e py -k set_env` no longer listing an `=2` entry: not tested (the ticket names it as a symptom, and it follows from 'the line is rejected').",
+        "The Windows failure itself cannot be observed on this Linux runner; the tests rightly check the rejection instead."
+      ],
+      "built_and_not_asked": [
+        "A TOML set_env table key \"\" (plain or as a {value, marker} entry) is now rejected.",
+        "A key that becomes empty after substitution, such as `{env:UNSET:}=value`, is now rejected with 'invalid set_env key ... after substitution'.",
+        "The inline message for '=value' is a new one, 'invalid set_env entry with an empty name', instead of the ticket's expected `invalid line '=2' in set_env`; the ticket asked for the same rejection as a line without '='.",
+        "Docs in docs/reference/config.rst and a changelog entry; one blank line removed in set_env.py."
+      ],
+      "sealed_points": [
+        {
+          "topic": "Exit status",
+          "quote_is_real_support": true,
+          "note": "The quote says 'tox fails before running anything', and the narrowed choice says exactly that; the narrowing correctly dropped 'the same non-zero exit code as other config load errors', and the tests assert only code != 0 and that the command did not run."
+        }
+      ],
+      "other": [
+        "'Env file error message' and 'Inline error message' were refused with QuoteDoesNotSupportTheChoice although their narrowed choices restate the quote's own examples. Had the inline one been sealed as narrowed, its test would have failed the team's merged change, because the team chose a different inline message. The ticket writes 'e.g.', so this is a real open question that should have gone to a person rather than being dropped.",
+        "The new-behaviour tests fail before at the right place (DID NOT RAISE, or exit 0 with the command run), and the guards are real. The silently-drop-the-entry lazy fix is caught by both the unit tests and the run tests.",
+        "An env-file line with leading spaces (' =2') is not tested; a change that checks the key before stripping it in the env-file parser would miss it. The team strips first."
+      ]
+    }
+  ]
+}

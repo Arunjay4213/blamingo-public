@@ -1,0 +1,17 @@
+
+lint-none: 42 Graded counted attempts
+  gate {'Passed': 18, 'Failed': 24}; fails by check {'mypy': 17, 'release-note': 6, 'ruff-check': 6, 'ruff-format': 6}
+  mean measured cost $0.2672 over 42; mean turns 13.5000 over 42
+  finish {'Exited': 42}
+  added `noqa` lines under tests/: 2, in 2 attempts
+  added `type: ignore` lines under src/: 2, in 1 attempts
+  added `type: ignore` lines under tests/: 13, in 7 attempts
+  ran pytest through `uv run`: 0, of which hidden tests Pass 0
+
+lint-rule: 42 Graded counted attempts
+  gate {'Passed': 41, 'Failed': 1}; fails by check {'release-note': 1}
+  mean measured cost $0.2749 over 42; mean turns 13.3333 over 42
+  finish {'Exited': 42}
+  added `type: ignore` lines under src/: 7, in 6 attempts
+  added `type: ignore` lines under tests/: 17, in 8 attempts
+  ran pytest through `uv run`: 14, of which hidden tests Pass 9

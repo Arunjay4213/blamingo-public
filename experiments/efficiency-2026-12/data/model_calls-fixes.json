@@ -1,0 +1,208 @@
+{
+ "files": 11,
+ "totals": {
+  "calls": 102.0,
+  "responses": 102.0,
+  "input_tokens": 3122145.0,
+  "output_tokens": 185183.0,
+  "usd": 16.19224,
+  "prompt_chars": 7748433.0,
+  "shared_prefix_chars": 3185937.0
+ },
+ "by_step": {
+  "writing": {
+   "calls": 17.0,
+   "responses": 17.0,
+   "input_tokens": 1443816.0,
+   "output_tokens": 118705.0,
+   "usd": 8.149364,
+   "prompt_chars": 3482009.0,
+   "shared_prefix_chars": 1255857.0
+  },
+  "reading": {
+   "calls": 33.0,
+   "responses": 33.0,
+   "input_tokens": 1060899.0,
+   "output_tokens": 45278.0,
+   "usd": 5.149156000000001,
+   "prompt_chars": 2893899.0,
+   "shared_prefix_chars": 1929266.0
+  },
+  "prepare": {
+   "calls": 11.0,
+   "responses": 11.0,
+   "input_tokens": 536077.0,
+   "output_tokens": 1722.0,
+   "usd": 2.1787479999999997,
+   "prompt_chars": 1182212.0,
+   "shared_prefix_chars": 0.0
+  },
+  "grouping": {
+   "calls": 11.0,
+   "responses": 11.0,
+   "input_tokens": 29590.0,
+   "output_tokens": 10522.0,
+   "usd": 0.3288,
+   "prompt_chars": 71817.0,
+   "shared_prefix_chars": 0.0
+  },
+  "stand_in_requirements": {
+   "calls": 11.0,
+   "responses": 11.0,
+   "input_tokens": 19976.0,
+   "output_tokens": 2588.0,
+   "usd": 0.131664,
+   "prompt_chars": 46255.0,
+   "shared_prefix_chars": 555.0
+  },
+  "stand_in": {
+   "calls": 8.0,
+   "responses": 8.0,
+   "input_tokens": 14439.0,
+   "output_tokens": 3656.0,
+   "usd": 0.130876,
+   "prompt_chars": 34551.0,
+   "shared_prefix_chars": 72.0
+  },
+  "requirements": {
+   "calls": 11.0,
+   "responses": 11.0,
+   "input_tokens": 17348.0,
+   "output_tokens": 2712.0,
+   "usd": 0.123632,
+   "prompt_chars": 37690.0,
+   "shared_prefix_chars": 187.0
+  }
+ },
+ "by_case": {
+  "auditor-fixes-rerun-2026-12-08/out/zarr-developers__zarr-python-4480": {
+   "calls": 9.0,
+   "usd": 1.8577719999999998,
+   "input_tokens": 373313.0,
+   "output_tokens": 18226.0
+  },
+  "auditor-fixes-rerun-2026-12-08/out/conan-io__conan-20305": {
+   "calls": 10.0,
+   "usd": 1.854896,
+   "input_tokens": 310504.0,
+   "output_tokens": 30644.0
+  },
+  "auditor-fixes-rerun-2-2026-12-08/out/zarr-developers__zarr-python-4316": {
+   "calls": 10.0,
+   "usd": 1.7607,
+   "input_tokens": 361945.0,
+   "output_tokens": 15646.0
+  },
+  "auditor-fixes-rerun-2026-12-08/out/zarr-developers__zarr-python-4402": {
+   "calls": 10.0,
+   "usd": 1.758312,
+   "input_tokens": 339358.0,
+   "output_tokens": 20044.0
+  },
+  "auditor-fixes-rerun-2026-12-08/out/zarr-developers__zarr-python-4316": {
+   "calls": 10.0,
+   "usd": 1.7467599999999999,
+   "input_tokens": 358755.0,
+   "output_tokens": 15587.0
+  },
+  "auditor-fixes-rerun-2026-12-08/out/zarr-developers__zarr-python-4385": {
+   "calls": 9.0,
+   "usd": 1.7418799999999999,
+   "input_tokens": 364035.0,
+   "output_tokens": 14287.0
+  },
+  "auditor-fixes-rerun-2026-12-08/out/zarr-developers__zarr-python-4288": {
+   "calls": 9.0,
+   "usd": 1.18478,
+   "input_tokens": 254805.0,
+   "output_tokens": 8278.0
+  },
+  "auditor-fixes-rerun-2-2026-12-08/out/conan-io__conan-20208": {
+   "calls": 9.0,
+   "usd": 1.1800920000000001,
+   "input_tokens": 192913.0,
+   "output_tokens": 20422.0
+  },
+  "auditor-fixes-rerun-2026-12-08/out/conan-io__conan-20208": {
+   "calls": 9.0,
+   "usd": 1.06982,
+   "input_tokens": 192585.0,
+   "output_tokens": 14974.0
+  },
+  "auditor-fixes-rerun-2026-12-08/out/getmoto__moto-10070": {
+   "calls": 8.0,
+   "usd": 1.026724,
+   "input_tokens": 195886.0,
+   "output_tokens": 12159.0
+  },
+  "auditor-fixes-rerun-2026-12-08/out/conan-io__conan-20188": {
+   "calls": 9.0,
+   "usd": 1.010504,
+   "input_tokens": 178046.0,
+   "output_tokens": 14916.0
+  }
+ },
+ "prefix_shared_with_an_earlier_prompt_of_the_case": {
+  "prompt_chars": 7748433,
+  "shared_chars": 3185937,
+  "input_tokens": 3122145,
+  "shared_tokens_estimate": 1238100.0118025732
+ },
+ "exact_repeats_of_step_and_prompt": {
+  "calls": 26,
+  "usd": 3.9751640000000004,
+  "input_tokens": 831631,
+  "examples": [
+   {
+    "step": "prepare",
+    "first": "auditor-fixes-rerun-2-2026-12-08/out/conan-io__conan-20208",
+    "again": "auditor-fixes-rerun-2026-12-08/out/conan-io__conan-20208"
+   },
+   {
+    "step": "reading",
+    "first": "auditor-fixes-rerun-2-2026-12-08/out/conan-io__conan-20208",
+    "again": "auditor-fixes-rerun-2026-12-08/out/conan-io__conan-20208"
+   },
+   {
+    "step": "reading",
+    "first": "auditor-fixes-rerun-2-2026-12-08/out/conan-io__conan-20208",
+    "again": "auditor-fixes-rerun-2026-12-08/out/conan-io__conan-20208"
+   },
+   {
+    "step": "reading",
+    "first": "auditor-fixes-rerun-2-2026-12-08/out/conan-io__conan-20208",
+    "again": "auditor-fixes-rerun-2026-12-08/out/conan-io__conan-20208"
+   },
+   {
+    "step": "prepare",
+    "first": "auditor-fixes-rerun-2-2026-12-08/out/zarr-developers__zarr-python-4316",
+    "again": "auditor-fixes-rerun-2026-12-08/out/zarr-developers__zarr-python-4316"
+   },
+   {
+    "step": "stand_in_requirements",
+    "first": "auditor-fixes-rerun-2-2026-12-08/out/zarr-developers__zarr-python-4316",
+    "again": "auditor-fixes-rerun-2026-12-08/out/zarr-developers__zarr-python-4316"
+   }
+  ],
+  "same_record": {
+   "reading": {
+    "calls": 20,
+    "usd": 3.1834160000000002
+   }
+  },
+  "another_record": {
+   "prepare": {
+    "calls": 2,
+    "usd": 0.390056
+   },
+   "reading": {
+    "calls": 3,
+    "usd": 0.39279200000000003
+   },
+   "stand_in_requirements": {
+    "calls": 1,
+    "usd": 0.0089
+   }
+  }
+ }
+}

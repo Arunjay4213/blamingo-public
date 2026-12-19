@@ -1,0 +1,29 @@
+{
+  "state": "Done",
+  "detail": "",
+  "points": [
+    {
+      "topic": "When `default` is substituted",
+      "choices": [
+        "Substitute `default` only when the pattern matches nothing. An unused default is never evaluated, so it cannot raise errors.",
+        "Substitute `default` eagerly, before globbing, as the INI form does. A bad reference inside `default` errors even when the pattern matches."
+      ],
+      "readers_by_choice": {
+        "Substitute `default` only when the pattern matches nothing. An unused default is never evaluated, so it cannot raise errors.": [
+          "reader-1",
+          "reader-2"
+        ],
+        "Substitute `default` eagerly, before globbing, as the INI form does. A bad reference inside `default` errors even when the pattern matches.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Disagreed",
+      "ask": "Asked",
+      "said": "Nothing",
+      "quote": "",
+      "choice": "Substitute `default` only when the pattern matches nothing. An unused default is never evaluated, so it cannot raise errors.",
+      "basis": "Assumed"
+    }
+  ]
+}

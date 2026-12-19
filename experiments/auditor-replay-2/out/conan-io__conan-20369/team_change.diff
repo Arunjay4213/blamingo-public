@@ -1,0 +1,112 @@
+diff -ruN /var/tmp/auditor-replay-2/conan-io__conan-20369/base/conan/api/subapi/workspace.py /var/tmp/auditor-replay-2/conan-io__conan-20369/gold/conan/api/subapi/workspace.py
+--- /var/tmp/auditor-replay-2/conan-io__conan-20369/base/conan/api/subapi/workspace.py	2026-12-07 23:51:27.375965695 +0000
++++ /var/tmp/auditor-replay-2/conan-io__conan-20369/gold/conan/api/subapi/workspace.py	2026-12-07 23:51:28.300436541 +0000
+@@ -82,8 +82,7 @@
+         self._conan_api = conan_api
+         self._folder = _find_ws_folder()
+         if self._folder:
+-            ConanOutput().warning(f"Workspace found: {self._folder}")
+-            ConanOutput().warning("The Workspace feature is experimental", warn_tag="experimental")
++            ConanOutput().info(f"Workspace (experimental feature) found: {self._folder}")
+             self._ws = _load_workspace(self._folder, conan_api)  # Error if not loading
+ 
+     def enable(self, value):
+diff -ruN /var/tmp/auditor-replay-2/conan-io__conan-20369/base/conan/cli/commands/workspace.py /var/tmp/auditor-replay-2/conan-io__conan-20369/gold/conan/cli/commands/workspace.py
+--- /var/tmp/auditor-replay-2/conan-io__conan-20369/base/conan/cli/commands/workspace.py	2026-12-07 23:51:27.377900403 +0000
++++ /var/tmp/auditor-replay-2/conan-io__conan-20369/gold/conan/cli/commands/workspace.py	2026-12-07 23:51:28.300436541 +0000
+@@ -39,6 +39,7 @@
+     Return the folder containing the conanws.py/conanws.yml workspace file
+     """
+     parser.parse_args(*args)
++    ConanOutput().warning("The Workspace feature is experimental", warn_tag="experimental")
+     ws = conan_api.workspace
+     return ws.folder()
+ 
+@@ -62,6 +63,7 @@
+     group.add_argument("-nr", "--no-remote", action="store_true",
+                        help='Do not use remote, resolve exclusively in the cache')
+     args = parser.parse_args(*args)
++    ConanOutput().warning("The Workspace feature is experimental", warn_tag="experimental")
+     remotes = conan_api.remotes.list(args.remote) if not args.no_remote else []
+     if args.folder and not args.reference:
+         raise ConanException("'--folder' requires a 'reference' argument")
+@@ -93,6 +95,7 @@
+     group.add_argument("-nr", "--no-remote", action="store_true",
+                        help='Do not use remote, resolve exclusively in the cache')
+     args = parser.parse_args(*args)
++    ConanOutput().warning("The Workspace feature is experimental", warn_tag="experimental")
+     if args.path and args.ref:
+         raise ConanException("Do not use both 'path' and '--ref' argument")
+     if args.folder and not args.ref:
+@@ -136,6 +139,7 @@
+     group.add_argument("--lockfile-partial", action="store_true",
+                        help="Do not raise an error if some dependency is not found in lockfile")
+     args = parser.parse_args(*args)
++    ConanOutput().warning("The Workspace feature is experimental", warn_tag="experimental")
+     remotes = conan_api.remotes.list(args.remote) if not args.no_remote else []
+     # The lockfile by default if not defined will be read from the root workspace folder
+     ws_folder = conan_api.workspace.folder()
+@@ -157,6 +161,7 @@
+     subparser.add_argument('path',
+                            help='Path to the package folder in the user workspace')
+     args = parser.parse_args(*args)
++    ConanOutput().warning("The Workspace feature is experimental", warn_tag="experimental")
+     removed = conan_api.workspace.remove(make_abs_path(args.path))
+     ConanOutput().info(f"Removed from workspace: {removed}")
+ 
+@@ -184,6 +189,7 @@
+     Display info for current workspace
+     """
+     parser.parse_args(*args)
++    ConanOutput().warning("The Workspace feature is experimental", warn_tag="experimental")
+     return {"info": conan_api.workspace.info()}
+ 
+ 
+@@ -213,6 +219,7 @@
+     group.add_argument("--lockfile-partial", action="store_true",
+                        help="Do not raise an error if some dependency is not found in lockfile")
+     args = parser.parse_args(*args)
++    ConanOutput().warning("The Workspace feature is experimental", warn_tag="experimental")
+     # Basic collaborators: remotes, lockfile, profiles
+     remotes = conan_api.remotes.list(args.remote) if not args.no_remote else []
+     # The lockfile by default if not defined will be read from the root workspace folder
+@@ -303,6 +310,7 @@
+     add_common_install_arguments(subparser)
+     add_lockfile_args(subparser)
+     args = parser.parse_args(*args)
++    ConanOutput().warning("The Workspace feature is experimental", warn_tag="experimental")
+     # Basic collaborators: remotes, lockfile, profiles
+     remotes = conan_api.remotes.list(args.remote) if not args.no_remote else []
+     overrides = eval(args.lockfile_overrides) if args.lockfile_overrides else None
+@@ -355,6 +363,7 @@
+     Clean the temporary build folders when possible
+     """
+     parser.parse_args(*args)
++    ConanOutput().warning("The Workspace feature is experimental", warn_tag="experimental")
+     conan_api.workspace.clean()
+ 
+ 
+@@ -368,6 +377,7 @@
+                            help="Path to a folder where the workspace will be initialized. "
+                                 "Defaults to the current directory")
+     args = parser.parse_args(*args)
++    ConanOutput().warning("The Workspace feature is experimental", warn_tag="experimental")
+     conan_api.workspace.init(args.path)
+ 
+ 
+@@ -387,6 +397,7 @@
+                        help="Do not raise an error if some dependency is not found in lockfile")
+ 
+     args = parser.parse_args(*args)
++    ConanOutput().warning("The Workspace feature is experimental", warn_tag="experimental")
+     # Basic collaborators: remotes, lockfile, profiles
+     remotes = conan_api.remotes.list(args.remote) if not args.no_remote else []
+     # The lockfile by default if not defined will be read from the root workspace folder
+@@ -452,6 +463,7 @@
+     """
+     subparser.add_argument("--pkg", action="append", help='Define specific packages')
+     args = parser.parse_args(*args)
++    ConanOutput().warning("The Workspace feature is experimental", warn_tag="experimental")
+ 
+     remotes = conan_api.remotes.list()  # In case "python_requires" are needed
+     packages = conan_api.workspace.select_packages(args.pkg)

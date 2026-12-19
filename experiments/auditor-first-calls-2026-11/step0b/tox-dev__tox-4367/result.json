@@ -1,0 +1,423 @@
+{
+  "task_id": "tox-dev__tox-4367",
+  "ticket_chars": 2992,
+  "repo_notes_chars": 38411,
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Which plugins register runners in the preliminary pass",
+          "choice": "Call tox_register_tox_env for built-in modules and installed entry-point plugins during the preliminary option pass. Defer only the project's inline plugin (toxfile.py / conftest-style) until after that pass, as #4281 requires."
+        },
+        {
+          "topic": "Avoiding double registration",
+          "choice": "Track which plugins have already run tox_register_tox_env and skip them later. Built-in and external hooks therefore run exactly once; when the inline plugin loads, only its own hooks run."
+        },
+        {
+          "topic": "Duplicate runner names",
+          "choice": "Keep the existing ToxEnvRegister behaviour for a name registered twice. Do not add a new error, and do not make the hook re-run so that it trips duplicate checks."
+        },
+        {
+          "topic": "Runners registered by the inline plugin with --runner",
+          "choice": "Let the final full parse, which runs after the inline plugin loads, validate against the complete runner set. The preliminary pass must not reject a name only because it comes from the not-yet-loaded inline plugin; treat such names as unknown-but-deferred."
+        },
+        {
+          "topic": "Disabled external plugins",
+          "choice": "Keep honouring TOX_DISABLED_EXTERNAL_PLUGINS when registering installed plugins early. Disabled plugins contribute no runner choices."
+        },
+        {
+          "topic": "Built-in runners exposed",
+          "choice": "Offer every registered run env type as a choice, including virtualenv and the PEP 723 runner. The default stays virtualenv and must always be among the choices."
+        },
+        {
+          "topic": "Order of choices in help and error output",
+          "choice": "Keep registration order, built-ins first, matching pre-4.67.5 output. Do not sort."
+        },
+        {
+          "topic": "Invalid runner error message",
+          "choice": "Keep argparse's standard 'invalid choice' message, which now lists the available runners."
+        },
+        {
+          "topic": "Provisioning path",
+          "choice": "Apply the same early registration when tox provisions itself, so --runner validates the same way inside the provisioned tox."
+        },
+        {
+          "topic": "Regression tests",
+          "choice": "Add a test that `tox run --runner virtualenv` succeeds and that help lists the runner choices. Add a test that an inline-plugin runner is still loaded after the preliminary pass and is selectable, and that the #4281 ordering test still passes."
+        },
+        {
+          "topic": "Changelog",
+          "choice": "Add a docs/changelog/4365.bugfix.rst entry describing restored --runner choices."
+        }
+      ]
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Where the fix lives",
+          "choice": "In src/tox/plugin/manager.py, split plugin registration into two steps. Step one registers built-in modules and installed entry-point plugins, then calls tox_register_tox_env before the preliminary option pass. Step two loads only the inline toxfile plugin after that pass."
+        },
+        {
+          "topic": "Hook invoked early",
+          "choice": "Call the tox_register_tox_env hook for built-in and installed plugins during the preliminary pass, so ToxEnvRegister has run and package types before --runner choices are built."
+        },
+        {
+          "topic": "Duplicate registration on the second pass",
+          "choice": "After the inline plugin loads, do not re-run registration for plugins that are already registered. Only the newly added inline plugin's tox_register_tox_env is applied, so no duplicate or overwrite errors occur."
+        },
+        {
+          "topic": "Inline-plugin runners passed via --runner",
+          "choice": "The preliminary pass validates only against built-in and installed runners. Runners defined in toxfile.py become valid choices in the full parse after the inline plugin loads, which preserves the #4281 ordering."
+        },
+        {
+          "topic": "Package env types",
+          "choice": "Register package env types (e.g. virtualenv-pep-517, virtualenv-cmd-builder) early as well, because the same hook registers them."
+        },
+        {
+          "topic": "Default runner",
+          "choice": "Keep the existing default from ToxEnvRegister.default_env_runner (virtualenv) and leave the --runner option name and dest unchanged."
+        },
+        {
+          "topic": "Invalid runner value",
+          "choice": "Keep argparse's standard 'invalid choice' error, which now lists the registered runners. Add no custom message."
+        },
+        {
+          "topic": "Order of choices in help/error",
+          "choice": "Use registration order, as ToxEnvRegister.env_runners returns it. Do not re-sort."
+        },
+        {
+          "topic": "Disabled external plugins",
+          "choice": "Honour the existing TOX_DISABLED_EXTERNAL_PLUGINS handling in the early registration, as the later pass already does."
+        },
+        {
+          "topic": "Entry-point plugin load failure during preliminary pass",
+          "choice": "Handle it the same way as the current plugin loading does, with no new suppression or extra error wrapping."
+        },
+        {
+          "topic": "Regression tests",
+          "choice": "Add tests that 'tox run --runner virtualenv' succeeds and that the help output lists the built-in runners. Add a test that the inline toxfile plugin is still not loaded before the preliminary pass."
+        },
+        {
+          "topic": "Changelog entry",
+          "choice": "Add docs/changelog/4365.bugfix.rst with the ticket's summary line."
+        }
+      ]
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "When runner types are registered",
+          "choice": "Built-in and installed (entry-point) plugins are registered, and tox_register_tox_env is called on them, before the parser is built and before the preliminary option pass. The --runner choices list is therefore filled from that registry."
+        },
+        {
+          "topic": "Inline plugin loading order",
+          "choice": "Keep the #4281 behaviour. The selected project's inline plugin (toxfile.py / conftest-style) is loaded only after the preliminary pass has validated option values."
+        },
+        {
+          "topic": "Calling the registration hook for the late inline plugin",
+          "choice": "After the inline plugin loads, call tox_register_tox_env only for that plugin, using pluggy's subset_hook_caller (or an equivalent). Built-in and installed plugins are not asked to register a second time."
+        },
+        {
+          "topic": "Duplicate runner registration",
+          "choice": "If the same runner id is added again, the later class replaces the earlier one in the register dict, as today. No error is raised."
+        },
+        {
+          "topic": "Runners defined only by an inline plugin and selected via --runner",
+          "choice": "After the inline plugin registers, refresh the --runner action's choices so the final full parse accepts its runners. In the preliminary pass, only built-in and installed runners are valid choices."
+        },
+        {
+          "topic": "Package environment types",
+          "choice": "Register package env types (add_package_env) in the same early phase as run env types, using the same hook call."
+        },
+        {
+          "topic": "Default value of --runner",
+          "choice": "Leave the default as the register's default_env_runner, which is virtualenv from the built-in plugin. An inline plugin may still change the default once it is loaded."
+        },
+        {
+          "topic": "Order of choices in help and error output",
+          "choice": "List runners in registration order, which is what the register's env_runners already provides. Do not re-sort them."
+        },
+        {
+          "topic": "Invalid runner name error",
+          "choice": "Keep argparse's standard error, \"invalid choice: 'X' (choose from ...)\", which will now list the registered runners. No custom message."
+        },
+        {
+          "topic": "Externally disabled plugins",
+          "choice": "Runners from plugins excluded via TOX_DISABLED_EXTERNAL_PLUGINS are not registered early. They do not appear in the --runner choices."
+        },
+        {
+          "topic": "Regression tests",
+          "choice": "Add tests that check: `tox run --runner virtualenv` parses and runs; the --runner help lists virtualenv and the other built-ins; the inline plugin is still loaded after the preliminary pass, as in the existing #4281 test."
+        },
+        {
+          "topic": "Changelog entry",
+          "choice": "Add docs/changelog/4365.bugfix.rst stating that built-in runner choices are available to --runner again."
+        }
+      ]
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": ""
+  },
+  "agreed": [
+    {
+      "topic": "Avoiding double registration",
+      "choices": [
+        "Track which plugins have already run tox_register_tox_env and skip them later. Built-in and external hooks therefore run exactly once; when the inline plugin loads, only its own hooks run."
+      ],
+      "readers_by_choice": {
+        "Track which plugins have already run tox_register_tox_env and skip them later. Built-in and external hooks therefore run exactly once; when the inline plugin loads, only its own hooks run.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Built-in runners exposed",
+      "choices": [
+        "Offer every registered run env type as a choice, including virtualenv and the PEP 723 runner. The default stays virtualenv and must always be among the choices."
+      ],
+      "readers_by_choice": {
+        "Offer every registered run env type as a choice, including virtualenv and the PEP 723 runner. The default stays virtualenv and must always be among the choices.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Changelog",
+      "choices": [
+        "Add a docs/changelog/4365.bugfix.rst entry describing restored --runner choices."
+      ],
+      "readers_by_choice": {
+        "Add a docs/changelog/4365.bugfix.rst entry describing restored --runner choices.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Disabled external plugins",
+      "choices": [
+        "Keep honouring TOX_DISABLED_EXTERNAL_PLUGINS when registering installed plugins early. Disabled plugins contribute no runner choices."
+      ],
+      "readers_by_choice": {
+        "Keep honouring TOX_DISABLED_EXTERNAL_PLUGINS when registering installed plugins early. Disabled plugins contribute no runner choices.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Invalid runner error message",
+      "choices": [
+        "Keep argparse's standard 'invalid choice' message, which now lists the available runners."
+      ],
+      "readers_by_choice": {
+        "Keep argparse's standard 'invalid choice' message, which now lists the available runners.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Order of choices in help and error output",
+      "choices": [
+        "Keep registration order, built-ins first, matching pre-4.67.5 output. Do not sort."
+      ],
+      "readers_by_choice": {
+        "Keep registration order, built-ins first, matching pre-4.67.5 output. Do not sort.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Which plugins register runners in the preliminary pass",
+      "choices": [
+        "Call tox_register_tox_env for built-in modules and installed entry-point plugins during the preliminary option pass. Defer only the project's inline plugin (toxfile.py / conftest-style) until after that pass, as #4281 requires."
+      ],
+      "readers_by_choice": {
+        "Call tox_register_tox_env for built-in modules and installed entry-point plugins during the preliminary option pass. Defer only the project's inline plugin (toxfile.py / conftest-style) until after that pass, as #4281 requires.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    }
+  ],
+  "questions": [
+    {
+      "topic": "Duplicate runner names",
+      "choices": [
+        "Keep the existing ToxEnvRegister behaviour for a name registered twice. Do not add a new error, and do not make the hook re-run so that it trips duplicate checks."
+      ],
+      "readers_by_choice": {
+        "Keep the existing ToxEnvRegister behaviour for a name registered twice. Do not add a new error, and do not make the hook re-run so that it trips duplicate checks.": [
+          "reader-1",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-2"
+      ]
+    },
+    {
+      "topic": "Entry-point plugin load failure during preliminary pass",
+      "choices": [
+        "Handle it the same way as the current plugin loading does, with no new suppression or extra error wrapping."
+      ],
+      "readers_by_choice": {
+        "Handle it the same way as the current plugin loading does, with no new suppression or extra error wrapping.": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "Inline plugin loading order",
+      "choices": [
+        "Keep the #4281 behaviour. The selected project's inline plugin (toxfile.py / conftest-style) is loaded only after the preliminary pass has validated option values."
+      ],
+      "readers_by_choice": {
+        "Keep the #4281 behaviour. The selected project's inline plugin (toxfile.py / conftest-style) is loaded only after the preliminary pass has validated option values.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-2"
+      ]
+    },
+    {
+      "topic": "Package env types",
+      "choices": [
+        "Register package env types (e.g. virtualenv-pep-517, virtualenv-cmd-builder) early as well, because the same hook registers them."
+      ],
+      "readers_by_choice": {
+        "Register package env types (e.g. virtualenv-pep-517, virtualenv-cmd-builder) early as well, because the same hook registers them.": [
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1"
+      ]
+    },
+    {
+      "topic": "Provisioning path",
+      "choices": [
+        "Apply the same early registration when tox provisions itself, so --runner validates the same way inside the provisioned tox."
+      ],
+      "readers_by_choice": {
+        "Apply the same early registration when tox provisions itself, so --runner validates the same way inside the provisioned tox.": [
+          "reader-1"
+        ]
+      },
+      "silent_readers": [
+        "reader-2",
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "Regression tests",
+      "choices": [
+        "Add a test that `tox run --runner virtualenv` succeeds and that help lists the runner choices. Add a test that an inline-plugin runner is still loaded after the preliminary pass and is selectable, and that the #4281 ordering test still passes.",
+        "Add tests that 'tox run --runner virtualenv' succeeds and that the help output lists the built-in runners. Add a test that the inline toxfile plugin is still not loaded before the preliminary pass."
+      ],
+      "readers_by_choice": {
+        "Add a test that `tox run --runner virtualenv` succeeds and that help lists the runner choices. Add a test that an inline-plugin runner is still loaded after the preliminary pass and is selectable, and that the #4281 ordering test still passes.": [
+          "reader-1"
+        ],
+        "Add tests that 'tox run --runner virtualenv' succeeds and that the help output lists the built-in runners. Add a test that the inline toxfile plugin is still not loaded before the preliminary pass.": [
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Runners registered by the inline plugin with --runner",
+      "choices": [
+        "Let the final full parse, which runs after the inline plugin loads, validate against the complete runner set. The preliminary pass must not reject a name only because it comes from the not-yet-loaded inline plugin; treat such names as unknown-but-deferred.",
+        "The preliminary pass validates only against built-in and installed runners. Runners defined in toxfile.py become valid choices in the full parse after the inline plugin loads, which preserves the #4281 ordering."
+      ],
+      "readers_by_choice": {
+        "Let the final full parse, which runs after the inline plugin loads, validate against the complete runner set. The preliminary pass must not reject a name only because it comes from the not-yet-loaded inline plugin; treat such names as unknown-but-deferred.": [
+          "reader-1"
+        ],
+        "The preliminary pass validates only against built-in and installed runners. Runners defined in toxfile.py become valid choices in the full parse after the inline plugin loads, which preserves the #4281 ordering.": [
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    }
+  ],
+  "answers": {
+    "source": "MostReadersChose",
+    "given": [
+      {
+        "topic": "Duplicate runner names",
+        "choice": "Keep the existing ToxEnvRegister behaviour for a name registered twice. Do not add a new error, and do not make the hook re-run so that it trips duplicate checks."
+      },
+      {
+        "topic": "Entry-point plugin load failure during preliminary pass",
+        "choice": "Handle it the same way as the current plugin loading does, with no new suppression or extra error wrapping."
+      },
+      {
+        "topic": "Inline plugin loading order",
+        "choice": "Keep the #4281 behaviour. The selected project's inline plugin (toxfile.py / conftest-style) is loaded only after the preliminary pass has validated option values."
+      },
+      {
+        "topic": "Package env types",
+        "choice": "Register package env types (e.g. virtualenv-pep-517, virtualenv-cmd-builder) early as well, because the same hook registers them."
+      },
+      {
+        "topic": "Provisioning path",
+        "choice": "Apply the same early registration when tox provisions itself, so --runner validates the same way inside the provisioned tox."
+      },
+      {
+        "topic": "Regression tests",
+        "choice": "Add tests that 'tox run --runner virtualenv' succeeds and that the help output lists the built-in runners. Add a test that the inline toxfile plugin is still not loaded before the preliminary pass."
+      },
+      {
+        "topic": "Runners registered by the inline plugin with --runner",
+        "choice": "The preliminary pass validates only against built-in and installed runners. Runners defined in toxfile.py become valid choices in the full parse after the inline plugin loads, which preserves the #4281 ordering."
+      }
+    ]
+  },
+  "tests": {
+    "state": "ReplyRefused",
+    "detail": "TestsRefused(reason=<Refusal.ReplyUnreadable: 'ReplyUnreadable'>, faults={})",
+    "files": {},
+    "behaviours": {}
+  },
+  "usd": 0.560224
+}

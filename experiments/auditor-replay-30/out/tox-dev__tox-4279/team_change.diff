@@ -1,0 +1,42 @@
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4279/base/docs/changelog/4231.bugfix.rst /var/tmp/auditor-replay-30/tox-dev__tox-4279/gold/docs/changelog/4231.bugfix.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4279/base/docs/changelog/4231.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4279/gold/docs/changelog/4231.bugfix.rst	2026-11-24 19:16:43.659391989 +0000
+@@ -0,0 +1 @@
++Reject NUL characters in ``set_env`` file assignments with a handled input error instead of a subprocess traceback.
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4279/base/docs/reference/config.rst /var/tmp/auditor-replay-30/tox-dev__tox-4279/gold/docs/reference/config.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4279/base/docs/reference/config.rst	2026-11-24 19:16:43.241043948 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4279/gold/docs/reference/config.rst	2026-11-24 19:16:43.660458960 +0000
+@@ -1064,6 +1064,7 @@
+         - blank lines are ignored,
+         - lines starting with the ``#`` character are ignored,
+         - each line is in KEY=VALUE format; both the key and the value are stripped,
++        - NUL characters in keys and values are rejected,
+         - a leading ``export`` followed by a space or tab is ignored, so ``export KEY=value`` sets ``KEY``,
+         - there is no special handling of quotation marks, they are part of the key or value,
+         - PEP-508 markers are not supported in environment files, so a ``;`` is a plain value character.
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4279/base/src/tox/config/set_env.py /var/tmp/auditor-replay-30/tox-dev__tox-4279/gold/src/tox/config/set_env.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4279/base/src/tox/config/set_env.py	2026-11-24 19:16:43.244820823 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4279/gold/src/tox/config/set_env.py	2026-11-24 19:16:43.660458960 +0000
+@@ -349,6 +349,9 @@
+     def _extract_key_value(line: str) -> tuple[str, str]:
+         """Split an environment file line; markers do not apply here, so ``;`` is a plain value character."""
+         key, sep, value = line.partition("=")
++        if "\x00" in line:
++            nul_error: Final[str] = "invalid line in set_env"
++            raise Fail(nul_error)
+         if not sep:
+             msg = f"invalid line {line!r} in set_env"
+             raise Fail(msg)
+@@ -424,10 +427,10 @@
+                 self.changed = True
+ 
+ 
+-__all__ = (
++__all__ = [
+     "SetEnv",
+     "SetEnvEntry",
+     "SetEnvRaw",
+     "SetEnvReference",
+     "SetEnvValue",
+-)
++]

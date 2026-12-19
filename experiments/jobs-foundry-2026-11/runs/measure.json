@@ -1,0 +1,1506 @@
+{
+ "levels": {
+  "4": {
+   "jobs": 4,
+   "labels": [
+    "jobs4-foundry"
+   ],
+   "start": "2026-11-18T18:20:06Z",
+   "cap": 8.0,
+   "exit": 0,
+   "end": "2026-11-18T18:27:56Z",
+   "command_seconds": 470,
+   "run_set_end": "Completed",
+   "samples": 466,
+   "load1_max": 4.28,
+   "load1_median": 2.95,
+   "mem_available_min_gib": 25.99,
+   "swap_used_max_mib": 2.5,
+   "containers_seen": 45,
+   "containers_at_once_max": 4,
+   "container_peak_max_gib": 1.06,
+   "container_peak_max_limit_gib": 8.0,
+   "containers_at_memory_limit": 0,
+   "attempts": [
+    {
+     "label": "jobs4-foundry",
+     "grade_seconds": 2.8,
+     "grade_pytest_seconds": 0.2,
+     "gate_mypy_seconds": 22.42,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795026169.0,
+      1795026230.01
+     ],
+     "tokens_all": 195991,
+     "tokens_input_output": 5523,
+     "tokens_all_per_minute": 142022,
+     "task": "4227",
+     "attempt": "attempt-7",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 82.8,
+     "finish": "Exited",
+     "turns": 14,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.24836160000000002
+     },
+     "shell_calls": 8,
+     "shell_seconds": 27.1,
+     "outside_shell_seconds": 55.8,
+     "outside_shell_seconds_per_turn": 3.98,
+     "shell_ends": {
+      "Exited": 8
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 112.0
+    },
+    {
+     "label": "jobs4-foundry",
+     "grade_seconds": 48.55,
+     "grade_pytest_seconds": 44.74,
+     "gate_mypy_seconds": 22.02,
+     "gate_short_check_seconds": 0.2,
+     "window": [
+      1795026154.0,
+      1795026273.36
+     ],
+     "tokens_all": 75398,
+     "tokens_input_output": 2428,
+     "tokens_all_per_minute": 51349,
+     "task": "4239",
+     "attempt": "attempt-7",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 88.1,
+     "finish": "Exited",
+     "turns": 7,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.12473000000000001
+     },
+     "shell_calls": 6,
+     "shell_seconds": 61.2,
+     "outside_shell_seconds": 26.9,
+     "outside_shell_seconds_per_turn": 3.85,
+     "shell_ends": {
+      "Exited": 6
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 162.0
+    },
+    {
+     "label": "jobs4-foundry",
+     "grade_seconds": 5.81,
+     "grade_pytest_seconds": 2.91,
+     "gate_mypy_seconds": 20.92,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795026224.0,
+      1795026560.63
+     ],
+     "tokens_all": 471685,
+     "tokens_input_output": 9109,
+     "tokens_all_per_minute": 128222,
+     "task": "4455",
+     "attempt": "attempt-12",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 220.72,
+     "finish": "Exited",
+     "turns": 21,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.40293360000000006
+     },
+     "shell_calls": 19,
+     "shell_seconds": 140.7,
+     "outside_shell_seconds": 80.0,
+     "outside_shell_seconds_per_turn": 3.81,
+     "shell_ends": {
+      "Exited": 19
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 252.0
+    },
+    {
+     "label": "jobs4-foundry",
+     "grade_seconds": 6.41,
+     "grade_pytest_seconds": 3.44,
+     "gate_mypy_seconds": 21.52,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795026211.0,
+      1795026228.22
+     ],
+     "tokens_all": 43436,
+     "tokens_input_output": 1348,
+     "tokens_all_per_minute": 66586,
+     "task": "4466",
+     "attempt": "attempt-12",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 39.14,
+     "finish": "Exited",
+     "turns": 5,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.052344
+     },
+     "shell_calls": 2,
+     "shell_seconds": 24.6,
+     "outside_shell_seconds": 14.5,
+     "outside_shell_seconds_per_turn": 2.9,
+     "shell_ends": {
+      "Exited": 2
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 72.0
+    }
+   ],
+   "median_wall_seconds": 85.44999999999999,
+   "median_outside_shell_seconds_per_turn": 3.83,
+   "median_shell_seconds": 44.150000000000006,
+   "cost_usd": 0.8284,
+   "sessions_at_once_max": 4,
+   "seconds_by_sessions_at_once": {
+    "1": 302,
+    "2": 85,
+    "3": 15,
+    "4": 5
+   },
+   "seconds_with_2_or_more": 105,
+   "checks": {
+    "all_attempts_finished": true,
+    "no_time_or_memory_limit": true,
+    "no_rate_limit_end": true,
+    "median_within_20pct": true
+   },
+   "passes": true,
+   "median_wall_vs_jobs1": 1.071,
+   "fixed_parts": {
+    "grade_seconds": {
+     "median": 6.109999999999999,
+     "median_ratio_to_jobs1_same_task": 0.992
+    },
+    "grade_pytest_seconds": {
+     "median": 3.175,
+     "median_ratio_to_jobs1_same_task": 1.0
+    },
+    "gate_mypy_seconds": {
+     "median": 21.77,
+     "median_ratio_to_jobs1_same_task": 1.012
+    },
+    "gate_short_check_seconds": {
+     "median": 0.3,
+     "ratio_to_jobs1_median": 1.0
+    },
+    "outside_shell_seconds_per_turn": {
+     "median": 3.83,
+     "ratio_to_jobs1_median": 1.094
+    }
+   }
+  },
+  "3": {
+   "jobs": 3,
+   "labels": [
+    "jobs3-foundry"
+   ],
+   "start": "2026-11-18T18:27:56Z",
+   "cap": 7.1716,
+   "exit": 0,
+   "end": "2026-11-18T18:35:32Z",
+   "command_seconds": 456,
+   "run_set_end": "Completed",
+   "samples": 453,
+   "load1_max": 8.0,
+   "load1_median": 3.15,
+   "mem_available_min_gib": 25.96,
+   "swap_used_max_mib": 2.5,
+   "containers_seen": 27,
+   "containers_at_once_max": 3,
+   "container_peak_max_gib": 0.45,
+   "container_peak_max_limit_gib": 8.0,
+   "containers_at_memory_limit": 0,
+   "attempts": [
+    {
+     "label": "jobs3-foundry",
+     "grade_seconds": 2.9,
+     "grade_pytest_seconds": 0.2,
+     "gate_mypy_seconds": 24.62,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795026600.0,
+      1795026663.01
+     ],
+     "tokens_all": 218767,
+     "tokens_input_output": 5811,
+     "tokens_all_per_minute": 172325,
+     "task": "4227",
+     "attempt": "attempt-8",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 76.17,
+     "finish": "Exited",
+     "turns": 17,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.22758399999999998
+     },
+     "shell_calls": 8,
+     "shell_seconds": 20.3,
+     "outside_shell_seconds": 55.9,
+     "outside_shell_seconds_per_turn": 3.29,
+     "shell_ends": {
+      "Exited": 8
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 107.0
+    },
+    {
+     "label": "jobs3-foundry",
+     "grade_seconds": 51.65,
+     "grade_pytest_seconds": 45.11,
+     "gate_mypy_seconds": 22.32,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795026598.0,
+      1795026716.45
+     ],
+     "tokens_all": 89945,
+     "tokens_input_output": 3031,
+     "tokens_all_per_minute": 58286,
+     "task": "4239",
+     "attempt": "attempt-8",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 92.59,
+     "finish": "Exited",
+     "turns": 10,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.11463480000000001
+     },
+     "shell_calls": 5,
+     "shell_seconds": 61.8,
+     "outside_shell_seconds": 30.8,
+     "outside_shell_seconds_per_turn": 3.08,
+     "shell_ends": {
+      "Exited": 5
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 170.0
+    },
+    {
+     "label": "jobs3-foundry",
+     "grade_seconds": 6.01,
+     "grade_pytest_seconds": 3.12,
+     "gate_mypy_seconds": 20.97,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795026775.0,
+      1795026921.98
+     ],
+     "tokens_all": 303700,
+     "tokens_input_output": 6952,
+     "tokens_all_per_minute": 148146,
+     "task": "4455",
+     "attempt": "attempt-13",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 123.0,
+     "finish": "Exited",
+     "turns": 15,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.304612
+     },
+     "shell_calls": 14,
+     "shell_seconds": 56.5,
+     "outside_shell_seconds": 66.5,
+     "outside_shell_seconds_per_turn": 4.43,
+     "shell_ends": {
+      "Exited": 14
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 154.0
+    },
+    {
+     "label": "jobs3-foundry",
+     "grade_seconds": 6.41,
+     "grade_pytest_seconds": 3.47,
+     "gate_mypy_seconds": 21.43,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795026644.0,
+      1795026658.92
+     ],
+     "tokens_all": 45042,
+     "tokens_input_output": 1423,
+     "tokens_all_per_minute": 86536,
+     "task": "4466",
+     "attempt": "attempt-13",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 31.23,
+     "finish": "Exited",
+     "turns": 6,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.056425399999999994
+     },
+     "shell_calls": 3,
+     "shell_seconds": 16.6,
+     "outside_shell_seconds": 14.6,
+     "outside_shell_seconds_per_turn": 2.44,
+     "shell_ends": {
+      "Exited": 3
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 64.0
+    }
+   ],
+   "median_wall_seconds": 84.38,
+   "median_outside_shell_seconds_per_turn": 3.185,
+   "median_shell_seconds": 38.4,
+   "cost_usd": 0.7033,
+   "sessions_at_once_max": 3,
+   "seconds_by_sessions_at_once": {
+    "0": 58,
+    "1": 202,
+    "2": 49,
+    "3": 15
+   },
+   "seconds_with_2_or_more": 64,
+   "checks": {
+    "all_attempts_finished": true,
+    "no_time_or_memory_limit": true,
+    "no_rate_limit_end": true,
+    "median_within_20pct": true
+   },
+   "passes": true,
+   "median_wall_vs_jobs1": 1.058,
+   "fixed_parts": {
+    "grade_seconds": {
+     "median": 6.21,
+     "median_ratio_to_jobs1_same_task": 1.026
+    },
+    "grade_pytest_seconds": {
+     "median": 3.295,
+     "median_ratio_to_jobs1_same_task": 1.015
+    },
+    "gate_mypy_seconds": {
+     "median": 21.875,
+     "median_ratio_to_jobs1_same_task": 1.018
+    },
+    "gate_short_check_seconds": {
+     "median": 0.3,
+     "ratio_to_jobs1_median": 1.0
+    },
+    "outside_shell_seconds_per_turn": {
+     "median": 3.185,
+     "ratio_to_jobs1_median": 0.91
+    }
+   }
+  },
+  "2": {
+   "jobs": 2,
+   "labels": [
+    "jobs2-foundry"
+   ],
+   "start": "2026-11-18T18:41:23Z",
+   "cap": 6.4684,
+   "exit": 0,
+   "end": "2026-11-18T18:49:55Z",
+   "command_seconds": 512,
+   "run_set_end": "Completed",
+   "samples": 509,
+   "load1_max": 4.95,
+   "load1_median": 2.88,
+   "mem_available_min_gib": 26.04,
+   "swap_used_max_mib": 2.5,
+   "containers_seen": 20,
+   "containers_at_once_max": 2,
+   "container_peak_max_gib": 0.45,
+   "container_peak_max_limit_gib": 8.0,
+   "containers_at_memory_limit": 0,
+   "attempts": [
+    {
+     "label": "jobs2-foundry",
+     "grade_seconds": 4.81,
+     "grade_pytest_seconds": 0.2,
+     "gate_mypy_seconds": 22.12,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795027573.0,
+      1795027618.61
+     ],
+     "tokens_all": 162876,
+     "tokens_input_output": 4778,
+     "tokens_all_per_minute": 144011,
+     "task": "4227",
+     "attempt": "attempt-9",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 67.86,
+     "finish": "Exited",
+     "turns": 14,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.18316679999999996
+     },
+     "shell_calls": 6,
+     "shell_seconds": 18.7,
+     "outside_shell_seconds": 49.1,
+     "outside_shell_seconds_per_turn": 3.51,
+     "shell_ends": {
+      "Exited": 6
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 99.0
+    },
+    {
+     "label": "jobs2-foundry",
+     "grade_seconds": 49.15,
+     "grade_pytest_seconds": 44.82,
+     "gate_mypy_seconds": 21.62,
+     "gate_short_check_seconds": 0.25,
+     "window": [
+      1795027408.0,
+      1795027525.15
+     ],
+     "tokens_all": 177272,
+     "tokens_input_output": 3361,
+     "tokens_all_per_minute": 104176,
+     "task": "4239",
+     "attempt": "attempt-9",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 102.1,
+     "finish": "Exited",
+     "turns": 11,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.20508859999999998
+     },
+     "shell_calls": 7,
+     "shell_seconds": 66.6,
+     "outside_shell_seconds": 35.5,
+     "outside_shell_seconds_per_turn": 3.23,
+     "shell_ends": {
+      "Exited": 7
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 176.0
+    },
+    {
+     "label": "jobs2-foundry",
+     "grade_seconds": 5.81,
+     "grade_pytest_seconds": 2.89,
+     "gate_mypy_seconds": 20.42,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795027657.0,
+      1795027797.54
+     ],
+     "tokens_all": 191052,
+     "tokens_input_output": 6366,
+     "tokens_all_per_minute": 104974,
+     "task": "4455",
+     "attempt": "attempt-14",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 109.2,
+     "finish": "Exited",
+     "turns": 12,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.24576440000000005
+     },
+     "shell_calls": 11,
+     "shell_seconds": 49.7,
+     "outside_shell_seconds": 59.5,
+     "outside_shell_seconds_per_turn": 4.96,
+     "shell_ends": {
+      "Exited": 11
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 139.0
+    },
+    {
+     "label": "jobs2-foundry",
+     "grade_seconds": 6.42,
+     "grade_pytest_seconds": 3.5,
+     "gate_mypy_seconds": 21.52,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795027438.0,
+      1795027562.05
+     ],
+     "tokens_all": 55064,
+     "tokens_input_output": 1992,
+     "tokens_all_per_minute": 41205,
+     "task": "4466",
+     "attempt": "attempt-14",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 80.18,
+     "finish": "Exited",
+     "turns": 8,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.07125279999999999
+     },
+     "shell_calls": 3,
+     "shell_seconds": 59.6,
+     "outside_shell_seconds": 20.5,
+     "outside_shell_seconds_per_turn": 2.57,
+     "shell_ends": {
+      "Exited": 3
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 112.0
+    }
+   ],
+   "median_wall_seconds": 91.14,
+   "median_outside_shell_seconds_per_turn": 3.37,
+   "median_shell_seconds": 54.650000000000006,
+   "cost_usd": 0.7053,
+   "sessions_at_once_max": 2,
+   "seconds_by_sessions_at_once": {
+    "0": 48,
+    "1": 254,
+    "2": 88
+   },
+   "seconds_with_2_or_more": 88,
+   "checks": {
+    "all_attempts_finished": true,
+    "no_time_or_memory_limit": true,
+    "no_rate_limit_end": true,
+    "median_within_20pct": true
+   },
+   "passes": true,
+   "median_wall_vs_jobs1": 1.143,
+   "fixed_parts": {
+    "grade_seconds": {
+     "median": 6.115,
+     "median_ratio_to_jobs1_same_task": 1.026
+    },
+    "grade_pytest_seconds": {
+     "median": 3.1950000000000003,
+     "median_ratio_to_jobs1_same_task": 1.004
+    },
+    "gate_mypy_seconds": {
+     "median": 21.57,
+     "median_ratio_to_jobs1_same_task": 0.995
+    },
+    "gate_short_check_seconds": {
+     "median": 0.3,
+     "ratio_to_jobs1_median": 1.0
+    },
+    "outside_shell_seconds_per_turn": {
+     "median": 3.37,
+     "ratio_to_jobs1_median": 0.963
+    }
+   }
+  },
+  "1": {
+   "jobs": 1,
+   "labels": [
+    "jobs1-foundry"
+   ],
+   "start": "2026-11-18T18:49:56Z",
+   "cap": 5.7631,
+   "exit": 0,
+   "end": "2026-11-18T19:04:14Z",
+   "command_seconds": 858,
+   "run_set_end": "Completed",
+   "samples": 854,
+   "load1_max": 2.52,
+   "load1_median": 1.76,
+   "mem_available_min_gib": 26.13,
+   "swap_used_max_mib": 2.5,
+   "containers_seen": 53,
+   "containers_at_once_max": 3,
+   "container_peak_max_gib": 0.67,
+   "container_peak_max_limit_gib": 8.0,
+   "containers_at_memory_limit": 0,
+   "attempts": [
+    {
+     "label": "jobs1-foundry",
+     "grade_seconds": 2.9,
+     "grade_pytest_seconds": 0.2,
+     "gate_mypy_seconds": 22.22,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795028237.0,
+      1795028294.61
+     ],
+     "tokens_all": 188432,
+     "tokens_input_output": 5316,
+     "tokens_all_per_minute": 146507,
+     "task": "4227",
+     "attempt": "attempt-10",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 77.17,
+     "finish": "Exited",
+     "turns": 14,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.2029064
+     },
+     "shell_calls": 10,
+     "shell_seconds": 23.1,
+     "outside_shell_seconds": 54.1,
+     "outside_shell_seconds_per_turn": 3.86,
+     "shell_ends": {
+      "Exited": 10
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 106.0
+    },
+    {
+     "label": "jobs1-foundry",
+     "grade_seconds": 47.54,
+     "grade_pytest_seconds": 43.81,
+     "gate_mypy_seconds": 22.02,
+     "gate_short_check_seconds": 0.25,
+     "window": [
+      1795028076.0,
+      1795028191.84
+     ],
+     "tokens_all": 96706,
+     "tokens_input_output": 2623,
+     "tokens_all_per_minute": 70443,
+     "task": "4239",
+     "attempt": "attempt-10",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 82.37,
+     "finish": "Exited",
+     "turns": 10,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.1072622
+     },
+     "shell_calls": 4,
+     "shell_seconds": 54.4,
+     "outside_shell_seconds": 28.0,
+     "outside_shell_seconds_per_turn": 2.8,
+     "shell_ends": {
+      "Exited": 4
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 155.0
+    },
+    {
+     "label": "jobs1-foundry",
+     "grade_seconds": 5.71,
+     "grade_pytest_seconds": 2.91,
+     "gate_mypy_seconds": 20.52,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795028415.0,
+      1795028622.46
+     ],
+     "tokens_all": 493616,
+     "tokens_input_output": 9578,
+     "tokens_all_per_minute": 143430,
+     "task": "4455",
+     "attempt": "attempt-15",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 206.49,
+     "finish": "Exited",
+     "turns": 21,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.4268492
+     },
+     "shell_calls": 20,
+     "shell_seconds": 118.3,
+     "outside_shell_seconds": 88.2,
+     "outside_shell_seconds_per_turn": 4.2,
+     "shell_ends": {
+      "Exited": 20
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 237.0
+    },
+    {
+     "label": "jobs1-foundry",
+     "grade_seconds": 7.41,
+     "grade_pytest_seconds": 3.47,
+     "gate_mypy_seconds": 21.22,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795027883.0,
+      1795028001.86
+     ],
+     "tokens_all": 35665,
+     "tokens_input_output": 1481,
+     "tokens_all_per_minute": 28582,
+     "task": "4466",
+     "attempt": "attempt-15",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 74.87,
+     "finish": "Exited",
+     "turns": 5,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.055788
+     },
+     "shell_calls": 2,
+     "shell_seconds": 59.2,
+     "outside_shell_seconds": 15.7,
+     "outside_shell_seconds_per_turn": 3.14,
+     "shell_ends": {
+      "Exited": 2
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 108.0
+    }
+   ],
+   "median_wall_seconds": 79.77000000000001,
+   "median_outside_shell_seconds_per_turn": 3.5,
+   "median_shell_seconds": 56.8,
+   "cost_usd": 0.7928,
+   "sessions_at_once_max": 1,
+   "seconds_by_sessions_at_once": {
+    "0": 239,
+    "1": 501
+   },
+   "seconds_with_2_or_more": 0,
+   "checks": {
+    "all_attempts_finished": true,
+    "no_time_or_memory_limit": true,
+    "no_rate_limit_end": true,
+    "median_within_20pct": true
+   },
+   "passes": true,
+   "median_wall_vs_jobs1": 1.0,
+   "fixed_parts": {
+    "grade_seconds": {
+     "median": 6.5600000000000005,
+     "median_ratio_to_jobs1_same_task": 1.0
+    },
+    "grade_pytest_seconds": {
+     "median": 3.1900000000000004,
+     "median_ratio_to_jobs1_same_task": 1.0
+    },
+    "gate_mypy_seconds": {
+     "median": 21.619999999999997,
+     "median_ratio_to_jobs1_same_task": 1.0
+    },
+    "gate_short_check_seconds": {
+     "median": 0.3,
+     "ratio_to_jobs1_median": 1.0
+    },
+    "outside_shell_seconds_per_turn": {
+     "median": 3.5,
+     "ratio_to_jobs1_median": 1.0
+    }
+   }
+  },
+  "4r": {
+   "jobs": 4,
+   "labels": [
+    "jobs4r-foundry"
+   ],
+   "start": "2026-11-18T19:36:59Z",
+   "cap": 4.9703,
+   "exit": 0,
+   "end": "2026-11-18T19:46:45Z",
+   "command_seconds": 586,
+   "run_set_end": "Completed",
+   "samples": 583,
+   "load1_max": 5.41,
+   "load1_median": 2.15,
+   "mem_available_min_gib": 25.85,
+   "swap_used_max_mib": 2.5,
+   "containers_seen": 24,
+   "containers_at_once_max": 4,
+   "container_peak_max_gib": 1.31,
+   "container_peak_max_limit_gib": 8.0,
+   "containers_at_memory_limit": 0,
+   "attempts": [
+    {
+     "label": "jobs4r-foundry",
+     "grade_seconds": 3.01,
+     "grade_pytest_seconds": 0.21,
+     "gate_mypy_seconds": 22.12,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795030794.0,
+      1795030865.81
+     ],
+     "tokens_all": 172209,
+     "tokens_input_output": 5570,
+     "tokens_all_per_minute": 114679,
+     "task": "4227",
+     "attempt": "attempt-11",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 90.1,
+     "finish": "Exited",
+     "turns": 12,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.2318622
+     },
+     "shell_calls": 9,
+     "shell_seconds": 34.3,
+     "outside_shell_seconds": 55.8,
+     "outside_shell_seconds_per_turn": 4.65,
+     "shell_ends": {
+      "Exited": 9
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 119.0
+    },
+    {
+     "label": "jobs4r-foundry",
+     "grade_seconds": 49.06,
+     "grade_pytest_seconds": 45.24,
+     "gate_mypy_seconds": 22.22,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795030787.0,
+      1795030927.07
+     ],
+     "tokens_all": 108862,
+     "tokens_input_output": 4041,
+     "tokens_all_per_minute": 58408,
+     "task": "4239",
+     "attempt": "attempt-11",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 111.83,
+     "finish": "Exited",
+     "turns": 12,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.17316979999999998
+     },
+     "shell_calls": 4,
+     "shell_seconds": 71.2,
+     "outside_shell_seconds": 40.6,
+     "outside_shell_seconds_per_turn": 3.39,
+     "shell_ends": {
+      "Exited": 4
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 187.0
+    },
+    {
+     "label": "jobs4r-foundry",
+     "grade_seconds": 6.01,
+     "grade_pytest_seconds": 3.1,
+     "gate_mypy_seconds": 21.02,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795030853.0,
+      1795031041.09
+     ],
+     "tokens_all": 251246,
+     "tokens_input_output": 6589,
+     "tokens_all_per_minute": 108483,
+     "task": "4455",
+     "attempt": "attempt-16",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 138.96,
+     "finish": "Exited",
+     "turns": 14,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.27145860000000005
+     },
+     "shell_calls": 13,
+     "shell_seconds": 74.6,
+     "outside_shell_seconds": 64.4,
+     "outside_shell_seconds_per_turn": 4.6,
+     "shell_ends": {
+      "Exited": 13
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 170.0
+    },
+    {
+     "label": "jobs4r-foundry",
+     "grade_seconds": 6.41,
+     "grade_pytest_seconds": 3.47,
+     "gate_mypy_seconds": 21.32,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795030822.0,
+      1795031367.41
+     ],
+     "tokens_all": 74176,
+     "tokens_input_output": 2792,
+     "tokens_all_per_minute": 12475,
+     "task": "4466",
+     "attempt": "attempt-16",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 356.77,
+     "finish": "Exited",
+     "turns": 8,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.1022208
+     },
+     "shell_calls": 5,
+     "shell_seconds": 328.6,
+     "outside_shell_seconds": 28.2,
+     "outside_shell_seconds_per_turn": 3.52,
+     "shell_ends": {
+      "Exited": 5
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 389.0
+    }
+   ],
+   "median_wall_seconds": 125.39500000000001,
+   "median_outside_shell_seconds_per_turn": 4.06,
+   "median_shell_seconds": 72.9,
+   "cost_usd": 0.7787,
+   "sessions_at_once_max": 4,
+   "seconds_by_sessions_at_once": {
+    "1": 333,
+    "2": 142,
+    "3": 93,
+    "4": 13
+   },
+   "seconds_with_2_or_more": 248,
+   "checks": {
+    "all_attempts_finished": true,
+    "no_time_or_memory_limit": true,
+    "no_rate_limit_end": true,
+    "median_within_20pct": false
+   },
+   "passes": false,
+   "median_wall_vs_jobs1": 1.572,
+   "fixed_parts": {
+    "grade_seconds": {
+     "median": 6.21,
+     "median_ratio_to_jobs1_same_task": 1.035
+    },
+    "grade_pytest_seconds": {
+     "median": 3.285,
+     "median_ratio_to_jobs1_same_task": 1.041
+    },
+    "gate_mypy_seconds": {
+     "median": 21.72,
+     "median_ratio_to_jobs1_same_task": 1.007
+    },
+    "gate_short_check_seconds": {
+     "median": 0.3,
+     "ratio_to_jobs1_median": 1.0
+    },
+    "outside_shell_seconds_per_turn": {
+     "median": 4.06,
+     "ratio_to_jobs1_median": 1.16
+    }
+   }
+  },
+  "3r": {
+   "jobs": 3,
+   "labels": [
+    "jobs3r-foundry"
+   ],
+   "start": "2026-11-18T19:47:06Z",
+   "cap": 4.1916,
+   "exit": 0,
+   "end": "2026-11-18T19:59:28Z",
+   "command_seconds": 742,
+   "run_set_end": "Completed",
+   "samples": 738,
+   "load1_max": 3.36,
+   "load1_median": 1.76,
+   "mem_available_min_gib": 26.0,
+   "swap_used_max_mib": 2.5,
+   "containers_seen": 25,
+   "containers_at_once_max": 3,
+   "container_peak_max_gib": 1.13,
+   "container_peak_max_limit_gib": 8.0,
+   "containers_at_memory_limit": 0,
+   "attempts": [
+    {
+     "label": "jobs3r-foundry",
+     "grade_seconds": 2.9,
+     "grade_pytest_seconds": 0.2,
+     "gate_mypy_seconds": 21.63,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795031353.0,
+      1795031404.01
+     ],
+     "tokens_all": 166700,
+     "tokens_input_output": 4352,
+     "tokens_all_per_minute": 149775,
+     "task": "4227",
+     "attempt": "attempt-12",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 66.78,
+     "finish": "Exited",
+     "turns": 15,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.1756888
+     },
+     "shell_calls": 8,
+     "shell_seconds": 21.4,
+     "outside_shell_seconds": 45.4,
+     "outside_shell_seconds_per_turn": 3.02,
+     "shell_ends": {
+      "Exited": 8
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 95.0
+    },
+    {
+     "label": "jobs3r-foundry",
+     "grade_seconds": 48.65,
+     "grade_pytest_seconds": 44.81,
+     "gate_mypy_seconds": 22.52,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795031351.0,
+      1795031459.14
+     ],
+     "tokens_all": 80869,
+     "tokens_input_output": 2667,
+     "tokens_all_per_minute": 61125,
+     "task": "4239",
+     "attempt": "attempt-12",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 79.38,
+     "finish": "Exited",
+     "turns": 8,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.10767960000000001
+     },
+     "shell_calls": 4,
+     "shell_seconds": 52.3,
+     "outside_shell_seconds": 27.0,
+     "outside_shell_seconds_per_turn": 3.38,
+     "shell_ends": {
+      "Exited": 4
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 160.0
+    },
+    {
+     "label": "jobs3r-foundry",
+     "grade_seconds": 5.81,
+     "grade_pytest_seconds": 2.9,
+     "gate_mypy_seconds": 20.32,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795031519.0,
+      1795032144.6
+     ],
+     "tokens_all": 463049,
+     "tokens_input_output": 8809,
+     "tokens_all_per_minute": 66647,
+     "task": "4455",
+     "attempt": "attempt-17",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 416.87,
+     "finish": "Exited",
+     "turns": 20,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.38830319999999996
+     },
+     "shell_calls": 19,
+     "shell_seconds": 330.4,
+     "outside_shell_seconds": 86.5,
+     "outside_shell_seconds_per_turn": 4.32,
+     "shell_ends": {
+      "Exited": 19
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 448.0
+    },
+    {
+     "label": "jobs3r-foundry",
+     "grade_seconds": 6.51,
+     "grade_pytest_seconds": 3.46,
+     "gate_mypy_seconds": 23.12,
+     "gate_short_check_seconds": 0.55,
+     "window": [
+      1795031447.0,
+      1795031506.67
+     ],
+     "tokens_all": 44382,
+     "tokens_input_output": 1705,
+     "tokens_all_per_minute": 33931,
+     "task": "4466",
+     "attempt": "attempt-17",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 78.48,
+     "finish": "Exited",
+     "turns": 5,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.0531266
+     },
+     "shell_calls": 2,
+     "shell_seconds": 60.1,
+     "outside_shell_seconds": 18.4,
+     "outside_shell_seconds_per_turn": 3.68,
+     "shell_ends": {
+      "Exited": 2
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 113.0
+    }
+   ],
+   "median_wall_seconds": 78.93,
+   "median_outside_shell_seconds_per_turn": 3.5300000000000002,
+   "median_shell_seconds": 56.2,
+   "cost_usd": 0.7248,
+   "sessions_at_once_max": 2,
+   "seconds_by_sessions_at_once": {
+    "0": 12,
+    "1": 717,
+    "2": 65
+   },
+   "seconds_with_2_or_more": 65,
+   "checks": {
+    "all_attempts_finished": true,
+    "no_time_or_memory_limit": true,
+    "no_rate_limit_end": true,
+    "median_within_20pct": true
+   },
+   "passes": true,
+   "median_wall_vs_jobs1": 0.989,
+   "fixed_parts": {
+    "grade_seconds": {
+     "median": 6.16,
+     "median_ratio_to_jobs1_same_task": 1.009
+    },
+    "grade_pytest_seconds": {
+     "median": 3.1799999999999997,
+     "median_ratio_to_jobs1_same_task": 0.999
+    },
+    "gate_mypy_seconds": {
+     "median": 22.075,
+     "median_ratio_to_jobs1_same_task": 1.006
+    },
+    "gate_short_check_seconds": {
+     "median": 0.3,
+     "ratio_to_jobs1_median": 1.0
+    },
+    "outside_shell_seconds_per_turn": {
+     "median": 3.5300000000000002,
+     "ratio_to_jobs1_median": 1.009
+    }
+   }
+  },
+  "2r": {
+   "jobs": 2,
+   "labels": [
+    "jobs2r-foundry"
+   ],
+   "start": "2026-11-18T19:59:29Z",
+   "cap": 3.4668,
+   "exit": 0,
+   "end": "2026-11-18T20:08:17Z",
+   "command_seconds": 528,
+   "run_set_end": "Completed",
+   "samples": 525,
+   "load1_max": 3.16,
+   "load1_median": 1.88,
+   "mem_available_min_gib": 26.27,
+   "swap_used_max_mib": 2.5,
+   "containers_seen": 26,
+   "containers_at_once_max": 2,
+   "container_peak_max_gib": 0.45,
+   "container_peak_max_limit_gib": 8.0,
+   "containers_at_memory_limit": 0,
+   "attempts": [
+    {
+     "label": "jobs2r-foundry",
+     "grade_seconds": 3.2,
+     "grade_pytest_seconds": 0.2,
+     "gate_mypy_seconds": 21.92,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795032214.0,
+      1795032309.92
+     ],
+     "tokens_all": 215633,
+     "tokens_input_output": 5848,
+     "tokens_all_per_minute": 121598,
+     "task": "4227",
+     "attempt": "attempt-13",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 106.4,
+     "finish": "Exited",
+     "turns": 16,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.2253666
+     },
+     "shell_calls": 10,
+     "shell_seconds": 44.1,
+     "outside_shell_seconds": 62.3,
+     "outside_shell_seconds_per_turn": 3.89,
+     "shell_ends": {
+      "Exited": 10
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 135.0
+    },
+    {
+     "label": "jobs2r-foundry",
+     "grade_seconds": 47.94,
+     "grade_pytest_seconds": 44.23,
+     "gate_mypy_seconds": 21.82,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795032099.0,
+      1795032209.25
+     ],
+     "tokens_all": 91712,
+     "tokens_input_output": 2606,
+     "tokens_all_per_minute": 61565,
+     "task": "4239",
+     "attempt": "attempt-13",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 89.38,
+     "finish": "Exited",
+     "turns": 8,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.1076484
+     },
+     "shell_calls": 6,
+     "shell_seconds": 61.4,
+     "outside_shell_seconds": 28.0,
+     "outside_shell_seconds_per_turn": 3.5,
+     "shell_ends": {
+      "Exited": 6
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 163.0
+    },
+    {
+     "label": "jobs2r-foundry",
+     "grade_seconds": 5.71,
+     "grade_pytest_seconds": 2.9,
+     "gate_mypy_seconds": 20.32,
+     "gate_short_check_seconds": 0.3,
+     "window": [
+      1795032328.0,
+      1795032477.74
+     ],
+     "tokens_all": 375817,
+     "tokens_input_output": 7568,
+     "tokens_all_per_minute": 161723,
+     "task": "4455",
+     "attempt": "attempt-18",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 139.43,
+     "finish": "Exited",
+     "turns": 21,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.3146674000000001
+     },
+     "shell_calls": 20,
+     "shell_seconds": 63.7,
+     "outside_shell_seconds": 75.8,
+     "outside_shell_seconds_per_turn": 3.61,
+     "shell_ends": {
+      "Exited": 20
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 170.0
+    },
+    {
+     "label": "jobs2r-foundry",
+     "grade_seconds": 6.31,
+     "grade_pytest_seconds": 3.41,
+     "gate_mypy_seconds": 20.92,
+     "gate_short_check_seconds": 0.25,
+     "window": [
+      1795032136.0,
+      1795032168.81
+     ],
+     "tokens_all": 37340,
+     "tokens_input_output": 1681,
+     "tokens_all_per_minute": 66619,
+     "task": "4466",
+     "attempt": "attempt-18",
+     "state": "Graded",
+     "outcome": "Pass",
+     "reason": null,
+     "wall_seconds": 33.63,
+     "finish": "Exited",
+     "turns": 5,
+     "subtype": "success",
+     "cost": {
+      "kind": "Measured",
+      "usd": 0.0659582
+     },
+     "shell_calls": 2,
+     "shell_seconds": 16.1,
+     "outside_shell_seconds": 17.5,
+     "outside_shell_seconds_per_turn": 3.5,
+     "shell_ends": {
+      "Exited": 2
+     },
+     "grade_check": null,
+     "api_retry_by_status": {},
+     "cell_seconds": 65.0
+    }
+   ],
+   "median_wall_seconds": 97.89,
+   "median_outside_shell_seconds_per_turn": 3.5549999999999997,
+   "median_shell_seconds": 52.75,
+   "cost_usd": 0.7136,
+   "sessions_at_once_max": 2,
+   "seconds_by_sessions_at_once": {
+    "0": 22,
+    "1": 324,
+    "2": 33
+   },
+   "seconds_with_2_or_more": 33,
+   "checks": {
+    "all_attempts_finished": true,
+    "no_time_or_memory_limit": true,
+    "no_rate_limit_end": true,
+    "median_within_20pct": false
+   },
+   "passes": false,
+   "median_wall_vs_jobs1": 1.227,
+   "fixed_parts": {
+    "grade_seconds": {
+     "median": 6.01,
+     "median_ratio_to_jobs1_same_task": 1.004
+    },
+    "grade_pytest_seconds": {
+     "median": 3.1550000000000002,
+     "median_ratio_to_jobs1_same_task": 0.998
+    },
+    "gate_mypy_seconds": {
+     "median": 21.37,
+     "median_ratio_to_jobs1_same_task": 0.988
+    },
+    "gate_short_check_seconds": {
+     "median": 0.3,
+     "ratio_to_jobs1_median": 1.0
+    },
+    "outside_shell_seconds_per_turn": {
+     "median": 3.5549999999999997,
+     "ratio_to_jobs1_median": 1.016
+    }
+   }
+  }
+ },
+ "judged_levels": [
+  "1",
+  "2r",
+  "3r",
+  "4r"
+ ],
+ "chosen_jobs": 1,
+ "first_failing_level": 2,
+ "sustained_passes": null
+}

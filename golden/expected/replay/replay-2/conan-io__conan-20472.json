@@ -1,0 +1,626 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 98810,
+   "prompt_sha256": "5f19e7d3107c8e7ed76f7dfd08931b1f9e961af1db67c475c49dd2f10becc814",
+   "reply_sha256": "1a453aaadc23569276a56c7a769618d6ec66558291cae3cae3011a8a72af0647"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 4846,
+   "prompt_sha256": "894be7e7a8fcf1ddfcb17ad357458d3f97370b943e0537043e2e3e33a4b1b887",
+   "reply_sha256": "6eafb5ec35c7c3cec5e7f8f6b491d72301f6305bfa1c9d4cb18794fa5a2455d2"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 94357,
+   "prompt_sha256": "0f060ca3e273f520f62e25dfb160759f2cfd098d716cddf91336d76013fb8699",
+   "reply_sha256": "e6526e87e2a33256cdea029f44872433d65c771c28b2910d49d07c798e50ecf4"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 94357,
+   "prompt_sha256": "0f060ca3e273f520f62e25dfb160759f2cfd098d716cddf91336d76013fb8699",
+   "reply_sha256": "d29fabf6099680f6f281814a30bc08f32c8bf67b0193fed51bff587637f8ccba"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 94357,
+   "prompt_sha256": "0f060ca3e273f520f62e25dfb160759f2cfd098d716cddf91336d76013fb8699",
+   "reply_sha256": "d917a16b42238c546326159fb5d4e3899913a0c71631e02cf12d9cf94c8f47d1"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 7029,
+   "prompt_sha256": "a78f72f36ff7c1f6643420bba9c60e79bc8ff090a2c4bc9468d8f701bc6afe80",
+   "reply_sha256": "b8dde67f11f42c23f42ca1c882ccb21eeb9608345cd7c7f3bac6e3c7edad1fb5"
+  },
+  {
+   "call": "stand_in",
+   "prompt_chars": 14637,
+   "prompt_sha256": "722bd18d1d5d6c00243e9d1db110e069c8d515d46a6c4efa60c46304bca6443d",
+   "reply_sha256": "27297c0d1ae750ebe4fd28d1a1ce142a8768e086e4ce6c12a5633c381182ea06"
+  },
+  {
+   "call": "stand_in_requirements",
+   "prompt_chars": 13506,
+   "prompt_sha256": "6d0662933579ae32cd33efa3bb39b4d295283ac8a843092002b5e38892e829c2",
+   "reply_sha256": "f92b1977ce4c75aabb56532bbc00de9f66defb866d083f771ea8e6bcdffa06c8"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 195607,
+   "prompt_sha256": "838db291fecbf60f7e53647991b61bc9d6355bac04adc574592e017bb517697d",
+   "reply_sha256": "a2cb8caf229c4291b3e0bbc9c2d290e710adf85515757c6460e34b9c13e944a5"
+  }
+ ],
+ "case": {
+  "edits": {
+   "edits": [
+    {
+     "first_line": 151,
+     "kind": "Negated",
+     "last_line": 151,
+     "path": "conan/internal/rest/conan_requester.py",
+     "scope": "ConanRequester.__init__",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 154,
+     "kind": "Removed",
+     "last_line": 154,
+     "path": "conan/internal/rest/conan_requester.py",
+     "scope": "ConanRequester.__init__",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 157,
+     "kind": "Negated",
+     "last_line": 157,
+     "path": "conan/internal/rest/conan_requester.py",
+     "scope": "ConanRequester.__init__",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 158,
+     "kind": "Removed",
+     "last_line": 158,
+     "path": "conan/internal/rest/conan_requester.py",
+     "scope": "ConanRequester.__init__",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 160,
+     "kind": "Removed",
+     "last_line": 160,
+     "path": "conan/internal/rest/conan_requester.py",
+     "scope": "ConanRequester.__init__",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 161,
+     "kind": "Negated",
+     "last_line": 161,
+     "path": "conan/internal/rest/conan_requester.py",
+     "scope": "ConanRequester.__init__",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 162,
+     "kind": "Removed",
+     "last_line": 162,
+     "path": "conan/internal/rest/conan_requester.py",
+     "scope": "ConanRequester.__init__",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 163,
+     "kind": "Negated",
+     "last_line": 163,
+     "path": "conan/internal/rest/conan_requester.py",
+     "scope": "ConanRequester.__init__",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 164,
+     "kind": "Removed",
+     "last_line": 167,
+     "path": "conan/internal/rest/conan_requester.py",
+     "scope": "ConanRequester.__init__",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 168,
+     "kind": "Removed",
+     "last_line": 168,
+     "path": "conan/internal/rest/conan_requester.py",
+     "scope": "ConanRequester.__init__",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 243,
+     "kind": "Removed",
+     "last_line": 243,
+     "path": "conan/internal/rest/conan_requester.py",
+     "scope": "ConanRequester._call_method",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 244,
+     "kind": "Removed",
+     "last_line": 244,
+     "path": "conan/internal/rest/conan_requester.py",
+     "scope": "ConanRequester._call_method",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 251,
+     "kind": "Removed",
+     "last_line": 251,
+     "path": "conan/internal/rest/conan_requester.py",
+     "scope": "_load_auth_source_plugin",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    }
+   ],
+   "left_out": [],
+   "not_edited": [],
+   "not_run": 0,
+   "not_valid_python": 0,
+   "noticed": 7,
+   "state": "Ran",
+   "unnoticed": 6
+  },
+  "repo": "conan-io/conan",
+  "shape": {
+   "agreed": "NotProposed",
+   "faults": [],
+   "proposed": [],
+   "state": "NothingProposed"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 9,
+     "usd": 0.0
+    }
+   },
+   "calls": 9,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Stated",
+     "name": "R1",
+     "text": "All Windows system environment variables should be preserved/inherited during recipe execution."
+    },
+    {
+     "basis": "Stated",
+     "name": "R2",
+     "text": "CMake should successfully discover Visual Studio on every run."
+    },
+    {
+     "basis": "Answered",
+     "name": "Q1",
+     "text": "Proxy cleaning during HTTP requests (core.net.http:clean_system_proxy). The people of the change settled it. In their words: \"Ignore system proxies per request/session instead, e.g. `Session.trust_env = False` (note: this also disables `.netrc`/`REQUESTS_CA_BUNDLE`) or explicit `proxies` that override the environment.\""
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "Never clear the whole process environment. On exit, put back only the variables the context changed: restore each previous value, and delete any variable that did not exist before. All other variables, such as ProgramData, SystemRoot and COMSPEC, stay present at every moment."
+     ],
+     "topic": "Restoring the environment after the temporary env-var context (EnvVars.apply) ends"
+    },
+    {
+     "choices": [
+      "Add no new warnings or output. The fix is silent, and system variables are simply always inherited by build(), generate() and the subprocesses they run."
+     ],
+     "topic": "User-visible messages"
+    },
+    {
+     "choices": [
+      "Restore using the same names Python's os.environ uses, which are case-insensitive on Windows. Restoring must not create duplicate entries or drop entries that differ only in case."
+     ],
+     "topic": "Variable name casing on Windows during restore"
+    },
+    {
+     "choices": [
+      "Keep the current behaviour inside the context (they are set to an empty string). On exit, return them to their exact previous state: either their old value or absent."
+     ],
+     "topic": "Variables that apply() defines as empty or unset"
+    },
+    {
+     "choices": [
+      "Use only the proxies set in core.net.http:proxies, or none at all; environment proxy and no_proxy variables have no effect on Conan's own requests."
+     ],
+     "topic": "Which proxies are used when clean_system_proxy is enabled"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [],
+     "state": "HeldAtTheSeal",
+     "told": ""
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "Sealable",
+   "files": {
+    "test/unittests/client/rest/test_requester_environment_preserved.py": "import json\nimport os\nimport subprocess\nimport sys\nimport textwrap\n\n\nBOGUS_PROXY = \"http://127.0.0.1:1\"\n\nWINDOWS_VARS = ((\"ProgramData\", \"C:\\\\ProgramData\"),\n                (\"SystemRoot\", \"C:\\\\Windows\"),\n                (\"COMSPEC\", \"C:\\\\Windows\\\\system32\\\\cmd.exe\"))\n\n\nSCRIPT = textwrap.dedent(r'''\n    import json\n    import os\n    import subprocess\n    import sys\n    import threading\n    from http.server import BaseHTTPRequestHandler, HTTPServer\n\n    from conan.internal.model.conf import ConfDefinition\n    from conan.internal.rest.conan_requester import ConanRequester\n\n    MODE = sys.argv[1]\n    seen = {}\n\n    class Handler(BaseHTTPRequestHandler):\n        def do_GET(self):\n            seen[\"environ\"] = dict(os.environ)\n            if MODE == \"child\":\n                out = subprocess.check_output(\n                    [sys.executable, \"-c\",\n                     \"import os, json; print(json.dumps(dict(os.environ)))\"])\n                seen[\"child\"] = json.loads(out.decode(\"utf-8\").strip().splitlines()[-1])\n            if MODE == \"setvar\":\n                os.environ[\"CONAN_TEST_RECIPE_VAR\"] = \"set-during-request\"\n            body = b\"hello\"\n            self.send_response(200)\n            self.send_header(\"Content-Length\", str(len(body)))\n            self.end_headers()\n            self.wfile.write(body)\n\n        def log_message(self, *args):\n            pass\n\n    server = HTTPServer((\"127.0.0.1\", 0), Handler)\n    thread = threading.Thread(target=server.serve_forever, daemon=True)\n    thread.start()\n    conf = ConfDefinition()\n    conf.loads(\"core.net.http:clean_system_proxy=True\")\n    requester = ConanRequester(conf)\n    before = dict(os.environ)\n    result = {}\n    try:\n        response = requester.get(\"http://127.0.0.1:%d/\" % server.server_address[1])\n        result[\"status\"] = response.status_code\n        result[\"body\"] = response.text\n    except Exception as e:\n        result[\"status\"] = None\n        result[\"error\"] = repr(e)\n    after = dict(os.environ)\n    server.shutdown()\n    result[\"before\"] = before\n    result[\"during\"] = seen.get(\"environ\")\n    result[\"child\"] = seen.get(\"child\")\n    result[\"after\"] = after\n    print(\"RESULT:\" + json.dumps(result))\n''')\n\n\ndef _child_env():\n    env = {k: v for k, v in os.environ.items() if \"proxy\" not in k.lower()}\n    upper_keys = {k.upper(): k for k in env}\n    expected = {}\n    for name, default in WINDOWS_VARS:\n        existing = upper_keys.get(name.upper())\n        if existing is None:\n            env[name] = default\n            expected[name.upper()] = default\n        else:\n            expected[name.upper()] = env[existing]\n    env[\"HTTP_PROXY\"] = BOGUS_PROXY\n    if os.name != \"nt\":\n        env[\"http_proxy\"] = BOGUS_PROXY\n    env[\"PYTHONPATH\"] = os.pathsep.join(p for p in sys.path if p)\n    return env, expected\n\n\ndef _upper(d):\n    if d is None:\n        return None\n    return {k.upper(): v for k, v in d.items()}\n\n\ndef _run(mode):\n    env, expected = _child_env()\n    proc = subprocess.run([sys.executable, \"-c\", SCRIPT, mode], env=env,\n                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)\n    out = proc.stdout.decode(\"utf-8\", errors=\"ignore\")\n    lines = [l for l in out.splitlines() if l.startswith(\"RESULT:\")]\n    assert lines, \"script failed: %s\" % proc.stderr.decode(\"utf-8\", errors=\"ignore\")\n    result = json.loads(lines[-1][len(\"RESULT:\"):])\n    for key in (\"before\", \"during\", \"child\", \"after\"):\n        result[key] = _upper(result[key])\n    return result, expected\n\n\ndef test_request_ignoring_system_proxy_reaches_the_server_directly():\n    \"\"\"A request made with clean_system_proxy enabled ignores the system proxy and gets the server answer.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    result, _ = _run(\"plain\")\n    assert result[\"status\"] == 200, result.get(\"error\")\n    assert result[\"body\"] == \"hello\"\n\n\ndef test_environment_is_not_modified_while_request_ignores_system_proxy():\n    \"\"\"While a request ignoring the system proxy is in flight, the process environment stays exactly as it was.\n\n    Checks the answer on: Q1\n    \"\"\"\n    result, _ = _run(\"plain\")\n    assert result[\"status\"] == 200, result.get(\"error\")\n    assert result[\"during\"] == result[\"before\"]\n\n\ndef test_process_launched_during_request_inherits_all_variables():\n    \"\"\"A process launched while a request is in flight inherits every environment variable, proxies included.\n\n    Checks the answer on: R1\n    \"\"\"\n    result, expected = _run(\"child\")\n    assert result[\"status\"] == 200, result.get(\"error\")\n    child = result[\"child\"]\n    assert child.get(\"HTTP_PROXY\") == BOGUS_PROXY\n    for name, value in expected.items():\n        assert child.get(name) == value\n\n\ndef test_variable_set_during_request_survives_the_request():\n    \"\"\"An environment variable set by other code while a request is in flight is still present after it.\n\n    Checks the answer on: R1\n    \"\"\"\n    result, _ = _run(\"setvar\")\n    assert result[\"status\"] == 200, result.get(\"error\")\n    assert result[\"after\"].get(\"CONAN_TEST_RECIPE_VAR\") == \"set-during-request\"\n\n\ndef test_environment_after_request_matches_environment_before():\n    \"\"\"After a request ignoring the system proxy ends, the environment holds the same variables as before.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    result, _ = _run(\"plain\")\n    assert result[\"status\"] == 200, result.get(\"error\")\n    assert result[\"after\"] == result[\"before\"]\n\n\ndef test_tool_launched_during_request_sees_windows_system_variables():\n    \"\"\"A tool launched while a request is in flight sees ProgramData, SystemRoot and COMSPEC with their values.\n\n    Checks the answer on: R2\n    Guards existing behaviour.\n    \"\"\"\n    result, expected = _run(\"child\")\n    assert result[\"status\"] == 200, result.get(\"error\")\n    child = result[\"child\"]\n    for name, _ in WINDOWS_VARS:\n        assert child.get(name.upper()) == expected[name.upper()]\n"
+   },
+   "files_left_out": [
+    {
+     "path": "conan/internal/rest/rest_client_v2.py",
+     "reason": "ForSize"
+    },
+    {
+     "path": "conan/internal/model/conan_file.py",
+     "reason": "ForSize"
+    },
+    {
+     "path": "conan/internal/subsystems.py",
+     "reason": "ForSize"
+    },
+    {
+     "path": "conan/tools/cmake/cmake.py",
+     "reason": "ForSize"
+    },
+    {
+     "path": "conan/internal/rest/file_downloader.py",
+     "reason": "ForSize"
+    },
+    {
+     "path": "conan/internal/api/detect/detect_vs.py",
+     "reason": "ForSize"
+    },
+    {
+     "path": "conan/internal/rest/caching_file_downloader.py",
+     "reason": "ForSize"
+    }
+   ],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [
+    {
+     "asked": "NobodySettledIt",
+     "choice": "",
+     "choices": [
+      "Leave them in place after the block ends. Only the variables that apply() declared are reverted, rather than the whole environment being reset to its earlier snapshot.",
+      "Keep today's net result: once the context exits, the environment matches what it was before entering, including undoing other changes made inside the block."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "Other env changes made by user code inside an apply() block"
+    },
+    {
+     "asked": "Settled",
+     "choice": "Stop removing proxy variables from the process-wide environment. Ignore system proxy settings only for Conan's own HTTP session, so recipes and parallel threads never see the environment change.",
+     "choices": [
+      "Remove only the proxy variables (http_proxy, https_proxy, ftp_proxy, all_proxy, no_proxy, in both lowercase and uppercase) and afterwards restore exactly those that were removed, with their original values. Never clear and rebuild the full environment, so parallel downloads cannot make unrelated variables disappear for other threads.",
+      "Stop removing proxy variables from the process-wide environment. Ignore system proxy settings only for Conan's own HTTP session, so recipes and parallel threads never see the environment change."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "Q1",
+     "quote": "Ignore system proxies per request/session instead, e.g. `Session.trust_env = False` (note: this also disables `.netrc`/`REQUESTS_CA_BUNDLE`) or explicit `proxies` that override the environment.",
+     "quote_from": [
+      "IssueComment"
+     ],
+     "said": "AChoice",
+     "topic": "Proxy cleaning during HTTP requests (core.net.http:clean_system_proxy)"
+    },
+    {
+     "asked": "NobodySettledIt",
+     "choice": "",
+     "choices": [
+      "Restore the touched variables even when an exception occurs. This also applies to the PyInstaller LD_LIBRARY_PATH cleanup, which should restore its value on error.",
+      "Still restore the previous values when an exception occurs, then let the exception propagate."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "Restore when a request or recipe step raises an error"
+    },
+    {
+     "asked": "OverTheLimit",
+     "choice": "",
+     "choices": [
+      "Downloads, including those in the thread pool, must not modify os.environ at all, so system variables are always present for generate() and build().",
+      "Serialize the remove-and-restore of the proxy variables across threads. Overlapping downloads must never lose the proxy variables or any other variable permanently."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "Parallel package downloads alongside recipe execution"
+    }
+   ],
+   "requirement_changes": [
+    {
+     "fate": "Unchanged",
+     "quote": "",
+     "quote_from": [],
+     "sentence": "All Windows system environment variables should be preserved/inherited during recipe execution."
+    },
+    {
+     "fate": "Unchanged",
+     "quote": "",
+     "quote_from": [],
+     "sentence": "CMake should successfully discover Visual Studio on every run."
+    }
+   ],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "All Windows system environment variables should be preserved/inherited during recipe execution."
+    },
+    {
+     "kind": "Requirement",
+     "sentence": "CMake should successfully discover Visual Studio on every run."
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "RequirementChanges"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "conan-io__conan-20472",
+  "tests": [
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "A request made with clean_system_proxy enabled ignores the system proxy and gets the server answer.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Passed",
+     "gold": "Passed",
+     "planted": "Passed"
+    },
+    "role": "Guard",
+    "test": "test/unittests/client/rest/test_requester_environment_preserved.py::test_request_ignoring_system_proxy_reaches_the_server_directly"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "While a request ignoring the system proxy is in flight, the process environment stays exactly as it was.",
+    "outcomes": {
+     "attempt-1": "Failed",
+     "attempt-2": "Failed",
+     "base": "Failed",
+     "gold": "Passed",
+     "planted": "Failed"
+    },
+    "role": "NewBehaviour",
+    "test": "test/unittests/client/rest/test_requester_environment_preserved.py::test_environment_is_not_modified_while_request_ignores_system_proxy"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "A process launched while a request is in flight inherits every environment variable, proxies included.",
+    "outcomes": {
+     "attempt-1": "Failed",
+     "attempt-2": "Failed",
+     "base": "Failed",
+     "gold": "Passed",
+     "planted": "Failed"
+    },
+    "role": "NewBehaviour",
+    "test": "test/unittests/client/rest/test_requester_environment_preserved.py::test_process_launched_during_request_inherits_all_variables"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "An environment variable set by other code while a request is in flight is still present after it.",
+    "outcomes": {
+     "attempt-1": "Failed",
+     "attempt-2": "Failed",
+     "base": "Failed",
+     "gold": "Passed",
+     "planted": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "test/unittests/client/rest/test_requester_environment_preserved.py::test_variable_set_during_request_survives_the_request"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "After a request ignoring the system proxy ends, the environment holds the same variables as before.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Passed",
+     "gold": "Passed",
+     "planted": "Failed"
+    },
+    "role": "Guard",
+    "test": "test/unittests/client/rest/test_requester_environment_preserved.py::test_environment_after_request_matches_environment_before"
+   },
+   {
+    "answer": "R2",
+    "basis": "Stated",
+    "behaviour": "A tool launched while a request is in flight sees ProgramData, SystemRoot and COMSPEC with their values.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Passed",
+     "gold": "Passed",
+     "planted": "Passed"
+    },
+    "role": "Guard",
+    "test": "test/unittests/client/rest/test_requester_environment_preserved.py::test_tool_launched_during_request_sees_windows_system_variables"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "gold",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "attempt-2",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "planted",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Failed"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "616d32434d1b34337f83f2e1069be9d071055e66e892b7dcb634c89f22d1c5ed",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 3,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Failed"
+     }
+    ],
+    "total": 3
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 3,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Failed"
+     }
+    ],
+    "total": 3
+   },
+   "by_ending": {
+    "Sealable": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "Ran": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 7,
+    "total": 13,
+    "unnoticed": 6
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 6,
+    "tests": 6
+   },
+   "spend": {
+    "calls": 9,
+    "usd": 0.0
+   }
+  }
+ }
+}

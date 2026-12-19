@@ -1,0 +1,249 @@
+{
+  "state": "Done",
+  "detail": "",
+  "answers": 20,
+  "files": {
+    "tests/test_data_collection.py": "import inspect\nimport os\nfrom wsgiref.util import setup_testing_defaults\n\nimport pytest\n\nimport sentry_sdk\nfrom sentry_sdk.client import NonRecordingClient\nfrom sentry_sdk.consts import ClientConstructor\nfrom sentry_sdk.integrations.argv import ArgvIntegration\nfrom sentry_sdk.integrations.wsgi import SentryWsgiMiddleware\nfrom sentry_sdk.transport import Transport\n\n\nSUB_OPTION_KEYS = {\n    \"user_info\",\n    \"cookies\",\n    \"http_headers\",\n    \"http_bodies\",\n    \"query_params\",\n    \"gen_ai_inputs\",\n    \"gen_ai_outputs\",\n    \"stack_frame_variables\",\n    \"frame_context_lines\",\n}\n\n\nclass RecordingTransport(Transport):\n    def __init__(self):\n        super().__init__()\n        self.envelopes = []\n\n    def capture_envelope(self, envelope):\n        self.envelopes.append(envelope)\n\n    def events(self):\n        result = []\n        for envelope in self.envelopes:\n            event = envelope.get_event()\n            if event is not None:\n                result.append(event)\n        return result\n\n\ndef make_client(**options):\n    options.setdefault(\"default_integrations\", False)\n    return sentry_sdk.Client(**options)\n\n\ndef resolve(**options):\n    client = make_client(**options)\n    try:\n        return client.options[\"data_collection\"]\n    finally:\n        client.close()\n\n\n@pytest.fixture\ndef restore_scopes():\n    scopes = [\n        sentry_sdk.get_global_scope(),\n        sentry_sdk.get_isolation_scope(),\n        sentry_sdk.get_current_scope(),\n    ]\n    old_clients = [scope.client for scope in scopes]\n    sentry_sdk.get_current_scope().set_client(None)\n    sentry_sdk.get_isolation_scope().set_client(None)\n    try:\n        yield\n    finally:\n        for scope, old in zip(scopes, old_clients):\n            scope.set_client(old)\n\n\n@pytest.fixture\ndef bound_client(restore_scopes):\n    created = []\n\n    def bind(**options):\n        transport = RecordingTransport()\n        options.setdefault(\"default_integrations\", False)\n        client = sentry_sdk.Client(transport=transport, **options)\n        created.append(client)\n        sentry_sdk.get_current_scope().set_client(None)\n        sentry_sdk.get_isolation_scope().set_client(None)\n        sentry_sdk.get_global_scope().set_client(client)\n        return transport\n\n    try:\n        yield bind\n    finally:\n        for client in created:\n            client.close()\n\n\ndef _raise_and_capture():\n    try:\n        marker_local = \"local-marker-value\"  # noqa: F841\n        raise ValueError(\"boom\")\n    except ValueError:\n        sentry_sdk.capture_exception()\n\n\ndef _last_frame(event):\n    frames = event[\"exception\"][\"values\"][-1][\"stacktrace\"][\"frames\"]\n    return frames[-1]\n\n\ndef test_init_accepts_data_collection_and_exposes_it_on_the_client(restore_scopes):\n    \"\"\"Calling init with a data_collection dict succeeds and the active client exposes the setting.\n\n    Checks the ticket.\n    \"\"\"\n    sentry_sdk.init(default_integrations=False, data_collection={\"user_info\": True})\n    client = sentry_sdk.get_global_scope().client\n    try:\n        assert client.options[\"data_collection\"][\"user_info\"] is True\n    finally:\n        client.close()\n\n\ndef test_client_accepts_snake_case_data_collection_keyword():\n    \"\"\"The client constructor accepts the snake_case keyword data_collection.\n\n    Checks the answer on: Option name in init\n    \"\"\"\n    dc = resolve(data_collection={\"gen_ai_inputs\": True})\n    assert dc[\"gen_ai_inputs\"] is True\n\n\ndef test_client_constructor_defaults_data_collection_to_none():\n    \"\"\"The data_collection parameter of the client constructor defaults to None.\n\n    Checks the answer on: Default when not passed\n    \"\"\"\n    parameters = inspect.signature(ClientConstructor.__init__).parameters\n    assert \"data_collection\" in parameters\n    assert parameters[\"data_collection\"].default is None\n\n\ndef test_without_data_collection_pii_flag_behaves_as_before():\n    \"\"\"Without data_collection the client reports the send_default_pii value it was given.\n\n    Checks the answer on: Default when not passed\n    Guards existing behaviour.\n    \"\"\"\n    on = make_client(send_default_pii=True)\n    off = make_client(send_default_pii=False)\n    try:\n        assert on.should_send_default_pii() is True\n        assert off.should_send_default_pii() is False\n    finally:\n        on.close()\n        off.close()\n\n\ndef test_none_means_not_configured():\n    \"\"\"Passing None for data_collection behaves as if nothing was configured beyond send_default_pii.\n\n    Checks the answer on: Accepted value type\n    \"\"\"\n    baseline = resolve(send_default_pii=True, data_collection={})\n    dc = resolve(send_default_pii=True, data_collection=None)\n    assert dc is None or dc == baseline\n\n\ndef test_plain_dict_is_accepted():\n    \"\"\"A plain dict with snake_case keys is accepted and its values are applied.\n\n    Checks the answer on: Accepted value type\n    \"\"\"\n    dc = resolve(send_default_pii=False, data_collection={\"user_info\": True})\n    assert isinstance(dc, dict)\n    assert dc[\"user_info\"] is True\n\n\ndef test_resolved_dict_has_all_sub_option_keys():\n    \"\"\"The resolved data_collection contains every snake_case sub-option key.\n\n    Checks the answer on: Sub-option key names\n    \"\"\"\n    dc = resolve(data_collection={})\n    assert SUB_OPTION_KEYS <= set(dc.keys())\n\n\ndef test_each_scalar_sub_option_key_is_honoured():\n    \"\"\"Each scalar sub-option key given explicitly is applied under its snake_case name.\n\n    Checks the answer on: Sub-option key names\n    \"\"\"\n    given = {\n        \"user_info\": True,\n        \"http_bodies\": False,\n        \"query_params\": False,\n        \"gen_ai_inputs\": True,\n        \"gen_ai_outputs\": True,\n        \"stack_frame_variables\": False,\n        \"frame_context_lines\": 2,\n    }\n    dc = resolve(send_default_pii=False, data_collection=dict(given))\n    for key, value in given.items():\n        assert dc[key] == value, key\n\n\ndef test_defaults_without_pii():\n    \"\"\"With send_default_pii off, user info and gen AI data are off while bodies, query params and headers are collected.\n\n    Checks the answer on: Defaults with send_default_pii=False\n    \"\"\"\n    dc = resolve(send_default_pii=False, data_collection={})\n    assert dc[\"user_info\"] is False\n    assert dc[\"gen_ai_inputs\"] is False\n    assert dc[\"gen_ai_outputs\"] is False\n    assert dc[\"http_bodies\"] is True\n    assert dc[\"query_params\"] is True\n    assert isinstance(dc[\"http_headers\"], dict)\n    assert \"mode\" in dc[\"http_headers\"]\n    assert isinstance(dc[\"cookies\"], dict)\n    assert \"mode\" in dc[\"cookies\"]\n\n\ndef test_cookies_mode_depends_on_pii_default():\n    \"\"\"The default cookies mode without send_default_pii differs from the one with it.\n\n    Checks the answer on: Defaults with send_default_pii=False\n    \"\"\"\n    off = resolve(send_default_pii=False, data_collection={})\n    on = resolve(send_default_pii=True, data_collection={})\n    assert off[\"cookies\"][\"mode\"] != on[\"cookies\"][\"mode\"]\n\n\ndef test_frame_defaults_follow_include_options():\n    \"\"\"Stack frame variables and context lines default from include_local_variables and include_source_context.\n\n    Checks the answer on: Defaults with send_default_pii=False\n    \"\"\"\n    default = resolve(send_default_pii=False, data_collection={})\n    assert default[\"stack_frame_variables\"] is True\n    assert isinstance(default[\"frame_context_lines\"], int)\n    assert default[\"frame_context_lines\"] > 0\n\n    disabled = resolve(\n        send_default_pii=False,\n        include_local_variables=False,\n        include_source_context=False,\n        data_collection={},\n    )\n    assert disabled[\"stack_frame_variables\"] is False\n    assert disabled[\"frame_context_lines\"] == 0\n\n\ndef test_defaults_with_pii():\n    \"\"\"With send_default_pii on, user info, headers, bodies, query params and gen AI data are all collected.\n\n    Checks the answer on: Defaults with send_default_pii=True\n    \"\"\"\n    dc = resolve(send_default_pii=True, data_collection={})\n    assert dc[\"user_info\"] is True\n    assert dc[\"gen_ai_inputs\"] is True\n    assert dc[\"gen_ai_outputs\"] is True\n    assert dc[\"http_bodies\"] is True\n    assert dc[\"query_params\"] is True\n    assert isinstance(dc[\"http_headers\"], dict)\n    assert \"mode\" in dc[\"http_headers\"]\n    assert isinstance(dc[\"cookies\"], dict)\n    assert \"mode\" in dc[\"cookies\"]\n\n\ndef test_partial_dict_is_filled_from_pii_defaults():\n    \"\"\"Keys missing from a partial dict take the defaults derived from send_default_pii.\n\n    Checks the answer on: Partially specified dict\n    \"\"\"\n    for pii in (False, True):\n        baseline = resolve(send_default_pii=pii, data_collection={})\n        dc = resolve(send_default_pii=pii, data_collection={\"query_params\": False})\n        assert dc[\"query_params\"] is False\n        for key in SUB_OPTION_KEYS - {\"query_params\"}:\n            assert dc[key] == baseline[key], key\n\n\ndef test_explicit_keys_win_over_send_default_pii():\n    \"\"\"Keys set explicitly in data_collection override what send_default_pii would give for them.\n\n    Checks the answer on: Precedence over send_default_pii\n    \"\"\"\n    on_baseline = resolve(send_default_pii=True, data_collection={})\n    dc = resolve(\n        send_default_pii=True,\n        data_collection={\"user_info\": False, \"gen_ai_inputs\": False},\n    )\n    assert dc[\"user_info\"] is False\n    assert dc[\"gen_ai_inputs\"] is False\n    assert dc[\"gen_ai_outputs\"] == on_baseline[\"gen_ai_outputs\"]\n\n    off = resolve(\n        send_default_pii=False,\n        data_collection={\"user_info\": True, \"gen_ai_outputs\": True},\n    )\n    assert off[\"user_info\"] is True\n    assert off[\"gen_ai_outputs\"] is True\n    assert off[\"gen_ai_inputs\"] is False\n\n\ndef test_resolved_dict_is_a_copy_and_user_dict_untouched():\n    \"\"\"The stored data_collection is a filled-in copy and the dict the user passed is not changed.\n\n    Checks the answer on: Resolved configuration visibility\n    \"\"\"\n    user_dict = {\"user_info\": True}\n    client = make_client(send_default_pii=False, data_collection=user_dict)\n    try:\n        dc = client.options[\"data_collection\"]\n        assert user_dict == {\"user_info\": True}\n        assert dc is not user_dict\n        assert SUB_OPTION_KEYS <= set(dc.keys())\n        dc[\"user_info\"] = False\n        assert user_dict == {\"user_info\": True}\n    finally:\n        client.close()\n\n\ndef test_unknown_keys_are_ignored():\n    \"\"\"Unknown keys in data_collection are dropped without raising, and known keys still apply.\n\n    Checks the answer on: Unknown keys\n    \"\"\"\n    dc = resolve(\n        send_default_pii=False,\n        data_collection={\"not_a_real_option\": 1, \"user_info\": True},\n    )\n    assert \"not_a_real_option\" not in dc\n    assert dc[\"user_info\"] is True\n\n\ndef test_invalid_value_types_fall_back_to_defaults():\n    \"\"\"Values of the wrong type do not raise and are replaced by the default for that key.\n\n    Checks the answer on: Invalid value types\n    \"\"\"\n    baseline = resolve(send_default_pii=False, data_collection={})\n    dc = resolve(\n        send_default_pii=False,\n        data_collection={\n            \"user_info\": [\"truthy\"],\n            \"http_bodies\": {\"nonsense\": 1},\n            \"query_params\": True,\n        },\n    )\n    assert dc[\"user_info\"] == baseline[\"user_info\"]\n    assert dc[\"http_bodies\"] == baseline[\"http_bodies\"]\n    assert dc[\"query_params\"] is True\n\n\ndef test_non_dict_data_collection_does_not_raise():\n    \"\"\"A data_collection value that is not a dict does not make the client constructor raise.\n\n    Checks the answer on: Invalid value types\n    \"\"\"\n    baseline = resolve(send_default_pii=False, data_collection={})\n    client = make_client(send_default_pii=False, data_collection=\"everything\")\n    try:\n        dc = client.options[\"data_collection\"]\n        assert dc is None or dc == baseline\n        assert client.should_send_default_pii() is False\n    finally:\n        client.close()\n\n\ndef test_headers_and_cookies_take_mode_dicts():\n    \"\"\"Headers and cookies accept dict inputs with a mode key, which is applied.\n\n    Checks the answer on: Allow/deny lists for headers and cookies\n    \"\"\"\n    off = resolve(send_default_pii=False, data_collection={})\n    on = resolve(send_default_pii=True, data_collection={})\n    collecting_cookies = dict(on[\"cookies\"])\n    disabled_mode = dict(off[\"cookies\"])\n\n    dc = resolve(\n        send_default_pii=False,\n        data_collection={\"cookies\": collecting_cookies},\n    )\n    assert dc[\"cookies\"][\"mode\"] == collecting_cookies[\"mode\"]\n\n    dc = resolve(\n        send_default_pii=True,\n        data_collection={\"http_headers\": disabled_mode},\n    )\n    assert dc[\"http_headers\"][\"mode\"] == disabled_mode[\"mode\"]\n\n\ndef test_headers_and_cookies_reject_bare_values():\n    \"\"\"Bare strings, bools or lists for headers and cookies are not accepted and the default is used.\n\n    Checks the answer on: Allow/deny lists for headers and cookies\n    \"\"\"\n    baseline = resolve(send_default_pii=False, data_collection={})\n    for bad in (\"on\", True, [\"session\"]):\n        dc = resolve(\n            send_default_pii=False,\n            data_collection={\"cookies\": bad, \"http_headers\": bad},\n        )\n        assert dc[\"cookies\"] == baseline[\"cookies\"], bad\n        assert dc[\"http_headers\"] == baseline[\"http_headers\"], bad\n\n\ndef test_frame_context_lines_accepts_non_negative_integers():\n    \"\"\"frame_context_lines keeps non-negative integers, with 0 allowed to disable source context.\n\n    Checks the answer on: frame_context_lines limits\n    \"\"\"\n    assert resolve(data_collection={\"frame_context_lines\": 0})[\"frame_context_lines\"] == 0\n    assert resolve(data_collection={\"frame_context_lines\": 3})[\"frame_context_lines\"] == 3\n\n\ndef test_frame_context_lines_rejects_bad_values():\n    \"\"\"Negative or non-integer frame_context_lines values are replaced by the default.\n\n    Checks the answer on: frame_context_lines limits\n    \"\"\"\n    default = resolve(data_collection={})[\"frame_context_lines\"]\n    for bad in (-1, 2.5, \"5\"):\n        dc = resolve(data_collection={\"frame_context_lines\": bad})\n        assert dc[\"frame_context_lines\"] == default, bad\n\n\ndef test_should_send_default_pii_ignores_data_collection():\n    \"\"\"should_send_default_pii keeps returning the raw send_default_pii value whatever data_collection says.\n\n    Checks the answer on: should_send_default_pii result\n    \"\"\"\n    everything_on = {\n        \"user_info\": True,\n        \"gen_ai_inputs\": True,\n        \"gen_ai_outputs\": True,\n    }\n    everything_off = {\n        \"user_info\": False,\n        \"gen_ai_inputs\": False,\n        \"gen_ai_outputs\": False,\n    }\n    off = make_client(send_default_pii=False, data_collection=everything_on)\n    on = make_client(send_default_pii=True, data_collection=everything_off)\n    try:\n        assert off.should_send_default_pii() is False\n        assert on.should_send_default_pii() is True\n    finally:\n        off.close()\n        on.close()\n\n\ndef test_non_recording_client_resolves_conservatively():\n    \"\"\"A non-recording client exposes a data_collection that collects nothing extra.\n\n    Checks the answer on: Non-recording client\n    \"\"\"\n    client = NonRecordingClient()\n    dc = client.options[\"data_collection\"]\n    assert dc is None or (\n        dc[\"user_info\"] is False\n        and dc[\"gen_ai_inputs\"] is False\n        and dc[\"gen_ai_outputs\"] is False\n    )\n    assert client.should_send_default_pii() is False\n\n\ndef test_data_collection_is_not_read_from_environment():\n    \"\"\"An environment variable named after data_collection does not change the resolved setting.\n\n    Checks the answer on: Environment variable support\n    \"\"\"\n    name = \"SENTRY_DATA_COLLECTION\"\n    previous = os.environ.get(name)\n    os.environ[name] = '{\"user_info\": true, \"gen_ai_inputs\": true}'\n    try:\n        not_passed = resolve(send_default_pii=False)\n        assert not_passed is None or not_passed[\"user_info\"] is False\n        explicit = resolve(send_default_pii=False, data_collection={})\n        assert explicit[\"user_info\"] is False\n        assert explicit[\"gen_ai_inputs\"] is False\n    finally:\n        if previous is None:\n            os.environ.pop(name, None)\n        else:\n            os.environ[name] = previous\n\n\ndef test_integrations_accept_data_collection_and_keep_pii_flag():\n    \"\"\"A client with integrations accepts data_collection while still reporting send_default_pii as given.\n\n    Checks the answer on: Integrations that do not yet honour data_collection\n    \"\"\"\n    client = make_client(\n        integrations=[ArgvIntegration()],\n        send_default_pii=True,\n        data_collection={\"user_info\": False},\n    )\n    try:\n        assert client.get_integration(ArgvIntegration) is not None\n        assert client.options[\"data_collection\"][\"user_info\"] is False\n        assert client.should_send_default_pii() is True\n    finally:\n        client.close()\n\n\ndef test_include_local_variables_decides_when_not_set_explicitly():\n    \"\"\"Without an explicit stack_frame_variables, include_local_variables decides its resolved value.\n\n    Checks the answer on: Interaction with include_local_variables\n    \"\"\"\n    assert resolve(include_local_variables=False, data_collection={})[\"stack_frame_variables\"] is False\n    assert resolve(include_local_variables=True, data_collection={})[\"stack_frame_variables\"] is True\n\n\ndef test_explicit_stack_frame_variables_wins_in_resolved_options():\n    \"\"\"An explicit stack_frame_variables overrides include_local_variables in the resolved setting.\n\n    Checks the answer on: Interaction with include_local_variables\n    \"\"\"\n    dc = resolve(include_local_variables=False, data_collection={\"stack_frame_variables\": True})\n    assert dc[\"stack_frame_variables\"] is True\n    dc = resolve(include_local_variables=True, data_collection={\"stack_frame_variables\": False})\n    assert dc[\"stack_frame_variables\"] is False\n\n\ndef test_explicit_stack_frame_variables_adds_vars_to_events(bound_client):\n    \"\"\"Captured exceptions carry frame variables when stack_frame_variables is on even if include_local_variables is off.\n\n    Checks the answer on: Interaction with include_local_variables\n    \"\"\"\n    transport = bound_client(\n        include_local_variables=False,\n        data_collection={\"stack_frame_variables\": True},\n    )\n    _raise_and_capture()\n    events = transport.events()\n    assert len(events) == 1\n    assert \"marker_local\" in _last_frame(events[0]).get(\"vars\", {})\n\n\ndef test_explicit_stack_frame_variables_off_removes_vars_from_events(bound_client):\n    \"\"\"Captured exceptions carry no frame variables when stack_frame_variables is off even if include_local_variables is on.\n\n    Checks the answer on: Interaction with include_local_variables\n    \"\"\"\n    transport = bound_client(\n        include_local_variables=True,\n        data_collection={\"stack_frame_variables\": False},\n    )\n    _raise_and_capture()\n    events = transport.events()\n    assert len(events) == 1\n    assert \"marker_local\" not in _last_frame(events[0]).get(\"vars\", {})\n\n\ndef test_include_local_variables_off_still_drops_vars(bound_client):\n    \"\"\"With include_local_variables off and no data_collection, captured frames carry no variables.\n\n    Checks the answer on: Interaction with include_local_variables\n    Guards existing behaviour.\n    \"\"\"\n    transport = bound_client(include_local_variables=False)\n    _raise_and_capture()\n    events = transport.events()\n    assert len(events) == 1\n    assert \"marker_local\" not in _last_frame(events[0]).get(\"vars\", {})\n\n\ndef test_max_request_body_size_kept_alongside_http_bodies():\n    \"\"\"max_request_body_size is kept as configured whether http_bodies is enabled or disabled.\n\n    Checks the answer on: Interaction with max_request_body_size\n    \"\"\"\n    client = make_client(max_request_body_size=\"small\", data_collection={\"http_bodies\": True})\n    try:\n        assert client.options[\"max_request_body_size\"] == \"small\"\n        assert client.options[\"data_collection\"][\"http_bodies\"] is True\n    finally:\n        client.close()\n\n    client = make_client(max_request_body_size=\"always\", data_collection={\"http_bodies\": False})\n    try:\n        assert client.options[\"data_collection\"][\"http_bodies\"] is False\n    finally:\n        client.close()\n\n\ndef _run_failing_wsgi_request():\n    def app(environ, start_response):\n        raise ValueError(\"wsgi boom\")\n\n    environ = {}\n    setup_testing_defaults(environ)\n    environ[\"HTTP_AUTHORIZATION\"] = \"Bearer secret-token-123\"\n    environ[\"HTTP_COOKIE\"] = \"sessionid=secretsession456\"\n    environ[\"HTTP_X_CUSTOM_HEADER\"] = \"keep-me\"\n\n    def start_response(status, headers, exc_info=None):\n        return None\n\n    with pytest.raises(ValueError):\n        SentryWsgiMiddleware(app)(environ, start_response)\n\n\ndef test_sensitive_headers_filtered_while_headers_collected(bound_client):\n    \"\"\"With header collection on via data_collection, ordinary headers are kept but auth and session values are not sent.\n\n    Checks the answer on: Built-in sensitive denylist\n    \"\"\"\n    transport = bound_client(send_default_pii=False, data_collection={})\n    _run_failing_wsgi_request()\n    events = transport.events()\n    assert len(events) == 1\n    event = events[0]\n    headers = event[\"request\"][\"headers\"]\n    assert headers.get(\"X-Custom-Header\") == \"keep-me\"\n    assert \"secret-token-123\" not in repr(event)\n    assert \"secretsession456\" not in repr(event)\n\n\ndef test_sensitive_headers_filtered_without_data_collection(bound_client):\n    \"\"\"Without data_collection and without send_default_pii, auth and session values are not sent.\n\n    Checks the answer on: Built-in sensitive denylist\n    Guards existing behaviour.\n    \"\"\"\n    transport = bound_client(send_default_pii=False)\n    _run_failing_wsgi_request()\n    events = transport.events()\n    assert len(events) == 1\n    event = events[0]\n    assert event[\"request\"][\"headers\"].get(\"X-Custom-Header\") == \"keep-me\"\n    assert \"secret-token-123\" not in repr(event)\n    assert \"secretsession456\" not in repr(event)\n"
+  },
+  "tests": [
+    {
+      "test": "tests/test_data_collection.py::test_init_accepts_data_collection_and_exposes_it_on_the_client",
+      "behaviour": "Calling init with a data_collection dict succeeds and the active client exposes the setting.",
+      "topic": "",
+      "role": "NewBehaviour",
+      "basis": "Stated"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_client_accepts_snake_case_data_collection_keyword",
+      "behaviour": "The client constructor accepts the snake_case keyword data_collection.",
+      "topic": "Option name in init",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_client_constructor_defaults_data_collection_to_none",
+      "behaviour": "The data_collection parameter of the client constructor defaults to None.",
+      "topic": "Default when not passed",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_without_data_collection_pii_flag_behaves_as_before",
+      "behaviour": "Without data_collection the client reports the send_default_pii value it was given.",
+      "topic": "Default when not passed",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_none_means_not_configured",
+      "behaviour": "Passing None for data_collection behaves as if nothing was configured beyond send_default_pii.",
+      "topic": "Accepted value type",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_plain_dict_is_accepted",
+      "behaviour": "A plain dict with snake_case keys is accepted and its values are applied.",
+      "topic": "Accepted value type",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_resolved_dict_has_all_sub_option_keys",
+      "behaviour": "The resolved data_collection contains every snake_case sub-option key.",
+      "topic": "Sub-option key names",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_each_scalar_sub_option_key_is_honoured",
+      "behaviour": "Each scalar sub-option key given explicitly is applied under its snake_case name.",
+      "topic": "Sub-option key names",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_defaults_without_pii",
+      "behaviour": "With send_default_pii off, user info and gen AI data are off while bodies, query params and headers are collected.",
+      "topic": "Defaults with send_default_pii=False",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_cookies_mode_depends_on_pii_default",
+      "behaviour": "The default cookies mode without send_default_pii differs from the one with it.",
+      "topic": "Defaults with send_default_pii=False",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_frame_defaults_follow_include_options",
+      "behaviour": "Stack frame variables and context lines default from include_local_variables and include_source_context.",
+      "topic": "Defaults with send_default_pii=False",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_defaults_with_pii",
+      "behaviour": "With send_default_pii on, user info, headers, bodies, query params and gen AI data are all collected.",
+      "topic": "Defaults with send_default_pii=True",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_partial_dict_is_filled_from_pii_defaults",
+      "behaviour": "Keys missing from a partial dict take the defaults derived from send_default_pii.",
+      "topic": "Partially specified dict",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_explicit_keys_win_over_send_default_pii",
+      "behaviour": "Keys set explicitly in data_collection override what send_default_pii would give for them.",
+      "topic": "Precedence over send_default_pii",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_resolved_dict_is_a_copy_and_user_dict_untouched",
+      "behaviour": "The stored data_collection is a filled-in copy and the dict the user passed is not changed.",
+      "topic": "Resolved configuration visibility",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_unknown_keys_are_ignored",
+      "behaviour": "Unknown keys in data_collection are dropped without raising, and known keys still apply.",
+      "topic": "Unknown keys",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_invalid_value_types_fall_back_to_defaults",
+      "behaviour": "Values of the wrong type do not raise and are replaced by the default for that key.",
+      "topic": "Invalid value types",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_non_dict_data_collection_does_not_raise",
+      "behaviour": "A data_collection value that is not a dict does not make the client constructor raise.",
+      "topic": "Invalid value types",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_headers_and_cookies_take_mode_dicts",
+      "behaviour": "Headers and cookies accept dict inputs with a mode key, which is applied.",
+      "topic": "Allow/deny lists for headers and cookies",
+      "role": "NewBehaviour",
+      "basis": "Answered"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_headers_and_cookies_reject_bare_values",
+      "behaviour": "Bare strings, bools or lists for headers and cookies are not accepted and the default is used.",
+      "topic": "Allow/deny lists for headers and cookies",
+      "role": "NewBehaviour",
+      "basis": "Answered"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_frame_context_lines_accepts_non_negative_integers",
+      "behaviour": "frame_context_lines keeps non-negative integers, with 0 allowed to disable source context.",
+      "topic": "frame_context_lines limits",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_frame_context_lines_rejects_bad_values",
+      "behaviour": "Negative or non-integer frame_context_lines values are replaced by the default.",
+      "topic": "frame_context_lines limits",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_should_send_default_pii_ignores_data_collection",
+      "behaviour": "should_send_default_pii keeps returning the raw send_default_pii value whatever data_collection says.",
+      "topic": "should_send_default_pii result",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_non_recording_client_resolves_conservatively",
+      "behaviour": "A non-recording client exposes a data_collection that collects nothing extra.",
+      "topic": "Non-recording client",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_data_collection_is_not_read_from_environment",
+      "behaviour": "An environment variable named after data_collection does not change the resolved setting.",
+      "topic": "Environment variable support",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_integrations_accept_data_collection_and_keep_pii_flag",
+      "behaviour": "A client with integrations accepts data_collection while still reporting send_default_pii as given.",
+      "topic": "Integrations that do not yet honour data_collection",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_include_local_variables_decides_when_not_set_explicitly",
+      "behaviour": "Without an explicit stack_frame_variables, include_local_variables decides its resolved value.",
+      "topic": "Interaction with include_local_variables",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_explicit_stack_frame_variables_wins_in_resolved_options",
+      "behaviour": "An explicit stack_frame_variables overrides include_local_variables in the resolved setting.",
+      "topic": "Interaction with include_local_variables",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_explicit_stack_frame_variables_adds_vars_to_events",
+      "behaviour": "Captured exceptions carry frame variables when stack_frame_variables is on even if include_local_variables is off.",
+      "topic": "Interaction with include_local_variables",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_explicit_stack_frame_variables_off_removes_vars_from_events",
+      "behaviour": "Captured exceptions carry no frame variables when stack_frame_variables is off even if include_local_variables is on.",
+      "topic": "Interaction with include_local_variables",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_include_local_variables_off_still_drops_vars",
+      "behaviour": "With include_local_variables off and no data_collection, captured frames carry no variables.",
+      "topic": "Interaction with include_local_variables",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_max_request_body_size_kept_alongside_http_bodies",
+      "behaviour": "max_request_body_size is kept as configured whether http_bodies is enabled or disabled.",
+      "topic": "Interaction with max_request_body_size",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_sensitive_headers_filtered_while_headers_collected",
+      "behaviour": "With header collection on via data_collection, ordinary headers are kept but auth and session values are not sent.",
+      "topic": "Built-in sensitive denylist",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/test_data_collection.py::test_sensitive_headers_filtered_without_data_collection",
+      "behaviour": "Without data_collection and without send_default_pii, auth and session values are not sent.",
+      "topic": "Built-in sensitive denylist",
+      "role": "Guard",
+      "basis": "Assumed"
+    }
+  ],
+  "usd": 0.710944
+}

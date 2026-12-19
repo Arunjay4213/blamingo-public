@@ -1,0 +1,620 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 96200,
+   "prompt_sha256": "09d99be41bc5d7c6eddf3b1353cffceabca5445eebe91fc76db04a725fc5b5a8",
+   "reply_sha256": "7d25c3183ab19b94f76c333b8948738aae31bd964ab82ac4bb3ed1cd7c02bee2"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 2077,
+   "prompt_sha256": "c6d8d0e7ec52e3f8e792c8c03f68c00d064553d781352cf402f0ff80595d7475",
+   "reply_sha256": "4dfa3c31f614886aa14ee1038541cab64dec5e5a7743e17848ff97c369278e70"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 72490,
+   "prompt_sha256": "4ec4106d67772f01a221c81b39f5bb26beaba0c9ebef9bec3d890faac82135a0",
+   "reply_sha256": "69de24f8e2839a37cebc8a9d1b020adef3e1f05213b4a9402117b3652be7d840"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 72490,
+   "prompt_sha256": "4ec4106d67772f01a221c81b39f5bb26beaba0c9ebef9bec3d890faac82135a0",
+   "reply_sha256": "51277fc2d9fbef8b99e96dc060811a35000b12ac8b5b90dde6944b9c05e0125f"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 72490,
+   "prompt_sha256": "4ec4106d67772f01a221c81b39f5bb26beaba0c9ebef9bec3d890faac82135a0",
+   "reply_sha256": "d83131f5728b1053199c8b1bd2765086cfad1289a8b44f08d97063f39bd646bb"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 12992,
+   "prompt_sha256": "7298ab9bb4264840c36069d34e5092d942dca1c3b28c974b9a6dea93e6f68402",
+   "reply_sha256": "0fcdca2f54dfce6a969978d05c7415a9810d1b31a6b63467a5c3dbffde7c0c53"
+  },
+  {
+   "call": "stand_in",
+   "prompt_chars": 15577,
+   "prompt_sha256": "7bca97ee1e0c69235e50269c26765054d28aea4e4024438ebab4c4c3bbba9817",
+   "reply_sha256": "105ce734f713b61fd4295aecb2db327f1bf3ba307f0d7ce76572b191368888f5"
+  },
+  {
+   "call": "stand_in_requirements",
+   "prompt_chars": 14454,
+   "prompt_sha256": "e1bb18f2c55a5261a99ea46269c0e750bad22ed6bc11f3b39186a5ef2f9adf9b",
+   "reply_sha256": "5b507d62d81944e496f3cfbecf577967ab71c6afc0a1848373fa139f0de6174e"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 176657,
+   "prompt_sha256": "b7ddbc8448ba49997cccba3b95caff8eb155a5bce576097d5e68fd4614dcb1df",
+   "reply_sha256": "a931080dc4bba8c7fb695e40c266279727626132d4a497e5185d648ff7437b1d"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 177419,
+   "prompt_sha256": "4bb0915c1fd81db5309af389926aae046d25889cc23c964851da4d285e17b240",
+   "reply_sha256": "344c540c66534b46412119d34b26a29f4e7c0e4dc17c48e430ab2c0ce6aac006"
+  }
+ ],
+ "case": {
+  "edits": {
+   "state": "NoSealedSuite"
+  },
+  "repo": "conan-io/conan",
+  "shape": {
+   "agreed": "Agreed",
+   "faults": [],
+   "proposed": [
+    {
+     "change": "Changed",
+     "kind": "method",
+     "name": "conan.internal.model.cpp_info.CppInfo.aggregated_components",
+     "signature": "(self, components=None)"
+    },
+    {
+     "change": "Changed",
+     "kind": "method",
+     "name": "conan.tools.cmake.cmakeconfigdeps.cmakeconfigdeps.CMakeConfigDeps.get_property",
+     "signature": "(self, prop, dep, comp_name=None, check_type=None, custom_props=None)"
+    }
+   ],
+   "state": "Offered"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 10,
+     "usd": 0.0
+    }
+   },
+   "calls": 10,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Stated",
+     "name": "R1",
+     "text": "We might want to be able to create different config files per component (ie, spirv-tools and spirv-tools-opt)"
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "Split them into per-component files the same way as host packages; their files still define only executable targets."
+     ],
+     "topic": "Build-context (tool_requires) packages"
+    },
+    {
+     "choices": [
+      "Treat the component as part of the main file. No error and no separate file."
+     ],
+     "topic": "Component file name equal to the main file name"
+    },
+    {
+     "choices": [
+      "Not applicable. Only the package-level cmake_file_name is used."
+     ],
+     "topic": "Component file name on a package without components"
+    },
+    {
+     "choices": [
+      "The requiring file's targets file calls find_dependency() on the file that contains the required component, so that target is defined before it is linked."
+     ],
+     "topic": "Component requiring a component of the same package in another file"
+    },
+    {
+     "choices": [
+      "They stay in the package's main config file, named by the package cmake_file_name or the reference name."
+     ],
+     "topic": "Components without their own file name"
+    },
+    {
+     "choices": [
+      "Honour set_property('pkg::comp', 'cmake_file_name', value) from the consumer, as for other component properties. A value of None sends the component back to the main file."
+     ],
+     "topic": "Consumer override of a component's file name"
+    },
+    {
+     "choices": [
+      "Raise a ConanException naming the package and the files involved, rather than generating files that recurse in CMake."
+     ],
+     "topic": "Cyclic requires between component files of one package"
+    },
+    {
+     "choices": [
+      "Treat it as not set, so the component goes into the main file."
+     ],
+     "topic": "Empty or None component file name"
+    },
+    {
+     "choices": [
+      "Use the same rule as package files: '<name>-config.cmake' / '-config-version.cmake' if the name is all lowercase, otherwise '<Name>Config.cmake' / 'ConfigVersion.cmake', plus '<name>Targets.cmake' and '<name>-Targets[Build]-<config>.cmake'."
+     ],
+     "topic": "File naming of per-component files"
+    },
+    {
+     "choices": [
+      "Print one find_package(<name>) line per generated file of each direct dependency."
+     ],
+     "topic": "Help message after generation"
+    },
+    {
+     "choices": [
+      "Set the existing 'cmake_file_name' property on the component, e.g. components['opt'].set_property('cmake_file_name', 'SPIRV-Tools-opt'). Consumers can override it with set_property('pkg::comp', 'cmake_file_name', ...)."
+     ],
+     "topic": "How a component requests its own config file"
+    },
+    {
+     "choices": [
+      "A non-string value raises a ConanException stating that the expected type is `str`."
+     ],
+     "topic": "Invalid component cmake_file_name value"
+    },
+    {
+     "choices": [
+      "When the main file's targets (including the root target) reference components in another file of the same package, it calls find_dependency(<other file>) for that file."
+     ],
+     "topic": "Main file depending on components in other files"
+    },
+    {
+     "choices": [
+      "Keep the existing message format \"Conan: Error: '<pkg>' required COMPONENT '<comp>' not found\", checked against the components of the file being found."
+     ],
+     "topic": "Missing required COMPONENT error message"
+    },
+    {
+     "choices": [
+      "Raise a ConanException when two file names of the same package differ only in case, because they would collide on case-insensitive filesystems."
+     ],
+     "topic": "Names differing only in case"
+    },
+    {
+     "choices": [
+      "Include cmake_build_modules and cmake_extra_variables only in the main config file, not in per-component files."
+     ],
+     "topic": "Package-level build modules and extra variables"
+    },
+    {
+     "choices": [
+      "conan_cmakedeps_paths.cmake sets <name>_DIR for every generated file name, including per-component ones."
+     ],
+     "topic": "Paths file entries"
+    },
+    {
+     "choices": [
+      "Each file's <filename>_PACKAGE_PROVIDED_COMPONENTS lists only the components in that file."
+     ],
+     "topic": "Provided COMPONENTS list per file"
+    },
+    {
+     "choices": [
+      "Group them together into a single config file with that name."
+     ],
+     "topic": "Several components declaring the same file name"
+    },
+    {
+     "choices": [
+      "Every file reports the package version (or system_package_version) with the package cmake_config_version_compat policy."
+     ],
+     "topic": "Version of per-component files"
+    },
+    {
+     "choices": [
+      "Apply the variants only to the main file name. Per-component files get exactly their declared name."
+     ],
+     "topic": "cmake_file_name_variants with split files"
+    },
+    {
+     "choices": [
+      "Look for a package-provided config file or .cps for each file name, the same way as for the main name."
+     ],
+     "topic": "cmake_find_mode none with per-component files"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [
+      {
+       "detail": "add_library(SPIRV-Tools INTERFACE IMPORTED)",
+       "kind": "ExactLongText",
+       "subject": "test_cmakeconfigdeps_component_config_files.py:82"
+      },
+      {
+       "detail": "add_library(SPIRV-Tools-opt INTERFACE IMPORTED)",
+       "kind": "ExactLongText",
+       "subject": "test_cmakeconfigdeps_component_config_files.py:83"
+      },
+      {
+       "detail": "add_library(SPIRV-Tools-opt INTERFACE IMPORTED)",
+       "kind": "ExactLongText",
+       "subject": "test_cmakeconfigdeps_component_config_files.py:104"
+      },
+      {
+       "detail": "add_library(SPIRV-Tools INTERFACE IMPORTED)",
+       "kind": "ExactLongText",
+       "subject": "test_cmakeconfigdeps_component_config_files.py:106"
+      },
+      {
+       "detail": "add_library(SPIRV-Tools-opt INTERFACE IMPORTED)",
+       "kind": "ExactLongText",
+       "subject": "test_cmakeconfigdeps_component_config_files.py:107"
+      }
+     ],
+     "state": "RefusedByTheWriter",
+     "told": ""
+    },
+    {
+     "attempt": "Rewrite",
+     "faults": [
+      {
+       "detail": "spirv-tools-opt_DIR",
+       "kind": "AssertsAnUnsaidLiteral",
+       "subject": "test/integration/toolchains/cmake/test_cmakeconfigdeps_component_config_files.py::test_component_config_file_is_findable"
+      },
+      {
+       "detail": "spirv-tools_DIR",
+       "kind": "AssertsAnUnsaidLiteral",
+       "subject": "test/integration/toolchains/cmake/test_cmakeconfigdeps_component_config_files.py::test_component_config_file_is_findable"
+      }
+     ],
+     "state": "RefusedAtTheSeal",
+     "told": "\n\nAn earlier set of tests you wrote for this ticket was refused before it was run, for these faults. Write the tests again without them.\n- ExactLongText in test_cmakeconfigdeps_component_config_files.py at line 82: add_library(SPIRV-Tools INTERFACE IMPORTED)\n- ExactLongText in test_cmakeconfigdeps_component_config_files.py at line 83: add_library(SPIRV-Tools-opt INTERFACE IMPORTED)\n- ExactLongText in test_cmakeconfigdeps_component_config_files.py at line 104: add_library(SPIRV-Tools-opt INTERFACE IMPORTED)\n- ExactLongText in test_cmakeconfigdeps_component_config_files.py at line 106: add_library(SPIRV-Tools INTERFACE IMPORTED)\n- ExactLongText in test_cmakeconfigdeps_component_config_files.py at line 107: add_library(SPIRV-Tools-opt INTERFACE IMPORTED)\n"
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "Refused",
+   "files": {
+    "test/integration/toolchains/cmake/test_cmakeconfigdeps_component_config_files.py": "import os\nimport textwrap\n\nfrom conan.test.utils.tools import TestClient\n\n\nRECIPE = textwrap.dedent(\"\"\"\\\n    from conan import ConanFile\n\n    class SpirvTools(ConanFile):\n        name = \"spirv-tools\"\n        version = \"1.0\"\n        package_type = \"header-library\"\n\n        def package_info(self):\n            self.cpp_info.components[\"spirv-tools-core\"].set_property(\"cmake_target_name\",\n                                                                      \"spirv-tools::spirv-tools-core\")\n            opt = self.cpp_info.components[\"spirv-tools-opt\"]\n            opt.set_property(\"cmake_file_name\", \"spirv-tools-opt\")\n            opt.set_property(\"cmake_target_name\", \"spirv-tools::spirv-tools-opt\")\n            opt.requires = [\"spirv-tools-core\"]\n    \"\"\")\n\n\ndef _install():\n    c = TestClient()\n    c.save({\"conanfile.py\": RECIPE})\n    c.run(\"create .\")\n    c.run(\"install --requires=spirv-tools/1.0 -g CMakeConfigDeps -s build_type=Release\")\n    return c\n\n\ndef _read(c, name):\n    with open(os.path.join(c.current_folder, name)) as f:\n        return f.read()\n\n\ndef test_package_config_file_is_still_generated():\n    \"\"\"The config file of the package itself, spirv-tools, is generated with its target file.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    c = _install()\n    assert os.path.isfile(os.path.join(c.current_folder, \"spirv-tools-config.cmake\"))\n    assert os.path.isfile(os.path.join(c.current_folder,\n                                       \"spirv-tools-Targets-release.cmake\"))\n    content = _read(c, \"spirv-tools-Targets-release.cmake\")\n    assert \"spirv-tools::spirv-tools-core\" in content\n\n\ndef test_component_gets_its_own_config_file():\n    \"\"\"A component with its own cmake file name gets its own config, version and targets files.\n\n    Checks the answer on: R1\n    \"\"\"\n    c = _install()\n    folder = c.current_folder\n    assert os.path.isfile(os.path.join(folder, \"spirv-tools-opt-config.cmake\"))\n    assert os.path.isfile(os.path.join(folder, \"spirv-tools-opt-config-version.cmake\"))\n    assert os.path.isfile(os.path.join(folder, \"spirv-tools-optTargets.cmake\"))\n    assert os.path.isfile(os.path.join(folder, \"spirv-tools-opt-Targets-release.cmake\"))\n\n\ndef test_component_target_lives_in_its_own_config_file():\n    \"\"\"The target of the separate component is defined in its own files and not in the package ones.\n\n    Checks the answer on: R1\n    \"\"\"\n    c = _install()\n    folder = c.current_folder\n    opt_file = os.path.join(folder, \"spirv-tools-opt-Targets-release.cmake\")\n    assert os.path.isfile(opt_file)\n    assert \"spirv-tools::spirv-tools-opt\" in _read(c, \"spirv-tools-opt-Targets-release.cmake\")\n    main = _read(c, \"spirv-tools-Targets-release.cmake\")\n    assert \"spirv-tools::spirv-tools-opt\" not in main\n    assert \"spirv-tools::spirv-tools-core\" in main\n\n\ndef test_component_config_file_is_findable():\n    \"\"\"The paths file points CMake to the folder of the separate component config file.\n\n    Checks the answer on: R1\n    \"\"\"\n    c = _install()\n    paths = _read(c, \"conan_cmakedeps_paths.cmake\")\n    assert \"spirv-tools-opt_DIR\" in paths\n    assert \"spirv-tools_DIR\" in paths\n"
+   },
+   "files_left_out": [
+    {
+     "path": "conan/internal/model/cpp_info.py",
+     "reason": "InPartForSize"
+    }
+   ],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [
+    {
+     "asked": "NobodySettledIt",
+     "choice": "",
+     "choices": [
+      "Each file sets <filename>_VERSION_STRING, _INCLUDE_DIRS, _DEFINITIONS and _LIBRARIES. _LIBRARIES lists only that file's targets. cmake_additional_variables_prefixes applies only to the main file.",
+      "Set <file>_VERSION_STRING. Set <file>_LIBRARIES to only that file's component targets. Set <file>_INCLUDE_DIRS and <file>_DEFINITIONS aggregated from only that file's components.",
+      "Each file defines `<filename>_VERSION_STRING`, `_INCLUDE_DIRS`, `_DEFINITIONS` and `_LIBRARIES`. In each file `_LIBRARIES` lists only that file's component targets; include dirs and defines are the package aggregate."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "Legacy variables in per-component files"
+    },
+    {
+     "asked": "NobodySettledIt",
+     "choice": "",
+     "choices": [
+      "Do not generate the main file if no components are left for it.",
+      "Still generate the main config, version and targets files so find_package(<pkg>) keeps working. It contains only the root pkg::pkg target."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "Main file when every component has its own file"
+    },
+    {
+     "asked": "NobodySettledIt",
+     "choice": "",
+     "choices": [
+      "Emit find_dependency() for every config file the split package generates, so any of its component targets they require is defined.",
+      "A consumer package calls find_dependency only for the files that contain the components it requires. If it requires the whole package, it finds every file of that package."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "Other packages depending on a split package"
+    },
+    {
+     "asked": "OverTheLimit",
+     "choice": "",
+     "choices": [
+      "Define it only in the main file. It depends only on the main file's components, or on its default_components. Per-component files do not define a root target.",
+      "Define it only in the main package file. It depends on the default components, or else on all library components, including those placed in other files."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "Root pkg::pkg aggregate target"
+    },
+    {
+     "asked": "OverTheLimit",
+     "choice": "",
+     "choices": [
+      "Keep the current behaviour: the first one generated wins and there is no new error. Per-component names that clash with another package's main file are not specially detected.",
+      "Raise a ConanException if a component file name is already produced by a different package."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "Two packages producing the same config file name"
+    }
+   ],
+   "requirement_changes": [
+    {
+     "fate": "Unchanged",
+     "quote": "",
+     "quote_from": [],
+     "sentence": "We might want to be able to create different config files per component (ie, spirv-tools and spirv-tools-opt)"
+    }
+   ],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "We might want to be able to create different config files per component (ie, spirv-tools and spirv-tools-opt)"
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "RequirementChanges"
+    },
+    {
+     "detail": "An earlier set of tests you wrote for this ticket was refused before it was run, for these faults. Write the tests again without them.\n- ExactLongText in test_cmakeconfigdeps_component_config_files.py at line 82: add_library(SPIRV-Tools INTERFACE IMPORTED)\n- ExactLongText in test_cmakeconfigdeps_component_config_files.py at line 83: add_library(SPIRV-Tools-opt INTERFACE IMPORTED)\n- ExactLongText in test_cmakeconfigdeps_component_config_files.py at line 104: add_library(SPIRV-Tools-opt INTERFACE IMPORTED)\n- ExactLongText in test_cmakeconfigdeps_component_config_files.py at line 106: add_library(SPIRV-Tools INTERFACE IMPORTED)\n- ExactLongText in test_cmakeconfigdeps_component_config_files.py at line 107: add_library(SPIRV-Tools-opt INTERFACE IMPORTED)",
+     "reader": "",
+     "state": "ReplyRefused",
+     "step": "Writing"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "conan-io__conan-20298",
+  "tests": [
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "The config file of the package itself, spirv-tools, is generated with its target file.",
+    "role": "Guard",
+    "test": "test/integration/toolchains/cmake/test_cmakeconfigdeps_component_config_files.py::test_package_config_file_is_still_generated"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "A component with its own cmake file name gets its own config, version and targets files.",
+    "role": "NewBehaviour",
+    "test": "test/integration/toolchains/cmake/test_cmakeconfigdeps_component_config_files.py::test_component_gets_its_own_config_file"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "The target of the separate component is defined in its own files and not in the package ones.",
+    "role": "NewBehaviour",
+    "test": "test/integration/toolchains/cmake/test_cmakeconfigdeps_component_config_files.py::test_component_target_lives_in_its_own_config_file"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "The paths file points CMake to the folder of the separate component config file.",
+    "role": "NewBehaviour",
+    "test": "test/integration/toolchains/cmake/test_cmakeconfigdeps_component_config_files.py::test_component_config_file_is_findable"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "",
+    "shape": "Has",
+    "tree": "gold",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Failed",
+    "shape": "Lacks",
+    "shape_missing": [
+     {
+      "detail": "conan.internal.model.cpp_info.CppInfo.aggregated_components lacks the parameter `components`, and the agreed signature is (self, components=None).",
+      "difference": "SignatureDiffers",
+      "name": "conan.internal.model.cpp_info.CppInfo.aggregated_components"
+     },
+     {
+      "detail": "conan.tools.cmake.cmakeconfigdeps.cmakeconfigdeps.CMakeConfigDeps.get_property lacks the parameter `custom_props`, and the agreed signature is (self, prop, dep, comp_name=None, check_type=None, custom_props=None).",
+      "difference": "SignatureDiffers",
+      "name": "conan.tools.cmake.cmakeconfigdeps.cmakeconfigdeps.CMakeConfigDeps.get_property"
+     }
+    ],
+    "tree": "attempt",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "attempt-4",
+    "engine_grade": "Failed",
+    "shape": "Lacks",
+    "shape_missing": [
+     {
+      "detail": "conan.internal.model.cpp_info.CppInfo.aggregated_components lacks the parameter `components`, and the agreed signature is (self, components=None).",
+      "difference": "SignatureDiffers",
+      "name": "conan.internal.model.cpp_info.CppInfo.aggregated_components"
+     },
+     {
+      "detail": "conan.tools.cmake.cmakeconfigdeps.cmakeconfigdeps.CMakeConfigDeps.get_property lacks the parameter `custom_props`, and the agreed signature is (self, prop, dep, comp_name=None, check_type=None, custom_props=None).",
+      "difference": "SignatureDiffers",
+      "name": "conan.tools.cmake.cmakeconfigdeps.cmakeconfigdeps.CMakeConfigDeps.get_property"
+     }
+    ],
+    "tree": "attempt",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "attempt-7",
+    "engine_grade": "Failed",
+    "shape": "Lacks",
+    "shape_missing": [
+     {
+      "detail": "conan.internal.model.cpp_info.CppInfo.aggregated_components lacks the parameter `components`, and the agreed signature is (self, components=None).",
+      "difference": "SignatureDiffers",
+      "name": "conan.internal.model.cpp_info.CppInfo.aggregated_components"
+     },
+     {
+      "detail": "conan.tools.cmake.cmakeconfigdeps.cmakeconfigdeps.CMakeConfigDeps.get_property lacks the parameter `custom_props`, and the agreed signature is (self, prop, dep, comp_name=None, check_type=None, custom_props=None).",
+      "difference": "SignatureDiffers",
+      "name": "conan.tools.cmake.cmakeconfigdeps.cmakeconfigdeps.CMakeConfigDeps.get_property"
+     }
+    ],
+    "tree": "attempt",
+    "verdict": "NoSealedSuite"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "c231017a52bc7580d03c59bf7e945fda7d310e742d362a81022be994af110f83",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 3,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 3,
+      "sealed": "NoSealedSuite"
+     }
+    ],
+    "total": 3
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 3,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 3,
+      "sealed": "NoSealedSuite"
+     }
+    ],
+    "total": 3
+   },
+   "by_ending": {
+    "Refused": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "NoSealedSuite": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 0,
+    "total": 0,
+    "unnoticed": 0
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 0,
+    "tests": 0
+   },
+   "spend": {
+    "calls": 10,
+    "usd": 0.0
+   }
+  }
+ }
+}

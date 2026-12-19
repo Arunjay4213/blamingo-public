@@ -1,0 +1,8 @@
+matched cells 24 on 24 tasks
+  no-agent-files: cost mean $0.3031 (sum $7.2744, 0 not measured); turns mean 13.46; README.md touched 6/24; killed at the time limit 0
+  as-is: cost mean $0.3103 (sum $7.4466, 0 not measured); turns mean 14.25; README.md touched 21/24; killed at the time limit 0
+  cost: as-is higher on 16 tasks, lower on 8; sign test p = 0.1516
+  turns: as-is higher on 15 tasks, lower on 7; sign test p = 0.1338
+  README.md touched: as-is minus no-agent-files +15 attempts, stratified permutation test p = 6.10352e-05
+  authorship AgentWritten: 23 matched cells; cost mean no-agent-files $0.2932, as-is $0.3032
+  authorship NotStated: 1 matched cells; cost mean no-agent-files $0.5308, as-is $0.4728

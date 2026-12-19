@@ -1,0 +1,44 @@
+sr/local/lib/python3.12/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "/workspace/server/src/blamingo_server/github.py", line 224, in api_request
+    raise GitHubError(method, path, e.code, e.read().decode(errors="replace")[:500]) from None
+blamingo_server.github.GitHubError: GET /repos/owner/repo: 429: 
+____________ test_a_429_without_retry_after_waits_1_then_2_seconds _____________
+
+    def test_a_429_without_retry_after_waits_1_then_2_seconds():
+        """A 429 with no Retry-After is retried 1 second later and then 2 seconds later.
+    
+        Checks the answer on: R3
+        """
+        limited = answer(429, "Too Many Requests")
+        times = exchange([limited, limited, OK])
+>       assert len(times) == 3
+E       assert 1 == 3
+E        +  where 1 = len([23419.898231969])
+
+server/tests/test_github_retry_after.py:127: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Exception in thread Thread-1 (api_request):
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "/usr/local/lib/python3.12/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "/workspace/server/src/blamingo_server/github.py", line 224, in api_request
+    raise GitHubError(method, path, e.code, e.read().decode(errors="replace")[:500]) from None
+blamingo_server.github.GitHubError: GET /repos/owner/repo: 429: 
+=========================== short test summary info ============================
+FAILED server/tests/test_github_retry_after.py::test_retry_after_seconds_reads_a_whole_number_of_seconds
+FAILED server/tests/test_github_retry_after.py::test_retry_after_seconds_counts_an_unusable_value_as_absent[Wed, 21 Oct 2015 07:28:00 GMT]
+FAILED server/tests/test_github_retry_after.py::test_retry_after_seconds_counts_an_unusable_value_as_absent[]
+FAILED server/tests/test_github_retry_after.py::test_retry_after_seconds_counts_an_unusable_value_as_absent[-5]
+FAILED server/tests/test_github_retry_after.py::test_retry_after_seconds_counts_an_unusable_value_as_absent[None]
+FAILED server/tests/test_github_retry_after.py::test_a_429_is_retried_after_the_seconds_retry_after_gives
+FAILED server/tests/test_github_retry_after.py::test_a_403_with_retry_after_is_retried_after_the_seconds_it_gives
+FAILED server/tests/test_github_retry_after.py::test_a_long_retry_after_is_waited_for_no_more_than_60_seconds
+FAILED server/tests/test_github_retry_after.py::test_a_429_with_an_unusable_retry_after_waits_as_without_one[Wed, 21 Oct 2015 07:28:00 GMT]
+FAILED server/tests/test_github_retry_after.py::test_a_429_with_an_unusable_retry_after_waits_as_without_one[]
+FAILED server/tests/test_github_retry_after.py::test_a_429_with_an_unusable_retry_after_waits_as_without_one[-5]
+FAILED server/tests/test_github_retry_after.py::test_a_429_without_retry_after_waits_1_then_2_seconds
+12 failed, 3 passed in 142.11s (0:02:22)
+

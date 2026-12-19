@@ -1,0 +1,50 @@
+..FFF.FF                                                                 [100%]
+=================================== FAILURES ===================================
+_____________ test_staging_succeeds_in_work_dir_left_by_older_tox ______________
+tests/util/test_file_view_old_work_dir_umask.py:93: in test_staging_succeeds_in_work_dir_left_by_older_tox
+    result = create_session_view(package=package, temp_path=staging, trust_root=project, work_dir=work_dir)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/util/file_view.py:27: in create_session_view
+    _ensure_private_staging_path(temp_path, trust_root, os.geteuid())
+src/tox/util/file_view.py:142: in _ensure_private_staging_path
+    raise PermissionError(msg)
+E   PermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_staging_succeeds_in_work_0/proj/.tox can be changed by another account
+_______________ test_staging_succeeds_when_only_tmp_was_removed ________________
+tests/util/test_file_view_old_work_dir_umask.py:110: in test_staging_succeeds_when_only_tmp_was_removed
+    result = create_session_view(package=package, temp_path=staging, trust_root=project, work_dir=work_dir)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/util/file_view.py:27: in create_session_view
+    _ensure_private_staging_path(temp_path, trust_root, os.geteuid())
+src/tox/util/file_view.py:142: in _ensure_private_staging_path
+    raise PermissionError(msg)
+E   PermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_staging_succeeds_when_onl0/proj/.tox can be changed by another account
+_____________ test_repeated_staging_in_old_work_dir_keeps_working ______________
+tests/util/test_file_view_old_work_dir_umask.py:127: in test_repeated_staging_in_old_work_dir_keeps_working
+    first = create_session_view(package=package, temp_path=staging, trust_root=project, work_dir=work_dir)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/util/file_view.py:27: in create_session_view
+    _ensure_private_staging_path(temp_path, trust_root, os.geteuid())
+src/tox/util/file_view.py:142: in _ensure_private_staging_path
+    raise PermissionError(msg)
+E   PermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_repeated_staging_in_old_w0/proj/.tox can be changed by another account
+_________ test_repair_makes_work_dir_owner_only_and_drops_group_write __________
+tests/util/test_file_view_old_work_dir_umask.py:161: in test_repair_makes_work_dir_owner_only_and_drops_group_write
+    assert mode_of(work_dir) & 0o077 == 0
+E   AssertionError: assert (509 & 63) == 0
+E    +  where 509 = mode_of(PosixPath('/tmp/pytest-of-unknown/pytest-0/test_repair_makes_work_dir_own0/proj/.tox'))
+____________ test_package_staging_tightens_group_writable_work_dir _____________
+tests/util/test_file_view_old_work_dir_umask.py:176: in test_package_staging_tightens_group_writable_work_dir
+    result = create_session_view(package=package, temp_path=staging, trust_root=project, work_dir=work_dir)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/util/file_view.py:27: in create_session_view
+    _ensure_private_staging_path(temp_path, trust_root, os.geteuid())
+src/tox/util/file_view.py:142: in _ensure_private_staging_path
+    raise PermissionError(msg)
+E   PermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_package_staging_tightens_0/proj/.tox can be changed by another account
+=========================== short test summary info ============================
+FAILED tests/util/test_file_view_old_work_dir_umask.py::test_staging_succeeds_in_work_dir_left_by_older_tox
+FAILED tests/util/test_file_view_old_work_dir_umask.py::test_staging_succeeds_when_only_tmp_was_removed
+FAILED tests/util/test_file_view_old_work_dir_umask.py::test_repeated_staging_in_old_work_dir_keeps_working
+FAILED tests/util/test_file_view_old_work_dir_umask.py::test_repair_makes_work_dir_owner_only_and_drops_group_write
+FAILED tests/util/test_file_view_old_work_dir_umask.py::test_package_staging_tightens_group_writable_work_dir
+5 failed, 3 passed in 0.25s

@@ -1,0 +1,80 @@
+| Task | Attempt | Gate | Gate checks failed | Hidden tests |
+|---|---|---|---|---|
+| 6555 | 1 | Passed | - | Pass |
+| 6555 | 2 | Passed | - | Pass |
+| 6555 | 3 | Passed | - | Pass |
+| 6692 | 1 | Passed | - | Pass |
+| 6692 | 2 | Passed | - | Pass |
+| 6692 | 3 | Passed | - | Pass |
+| 6702 | 1 | Failed | ruff-check | Fail |
+| 6702 | 2 | Failed | ruff-check | Fail |
+| 6702 | 3 | Failed | ruff-check,ruff-format,mypy | Fail |
+| 6757 | 1 | Failed | ruff-check | Fail |
+| 6757 | 2 | Passed | - | Fail |
+| 6757 | 3 | Passed | - | Fail |
+| 6791 | 1 | Passed | - | Pass |
+| 6791 | 2 | Failed | ruff-format | Pass |
+| 6791 | 3 | Failed | ruff-format | Pass |
+| 6821 | 1 | Passed | - | Fail |
+| 6821 | 2 | Passed | - | Pass |
+| 6821 | 3 | Failed | ruff-format | Pass |
+| 6897 | 1 | Passed | - | Pass |
+| 6897 | 2 | Passed | - | Pass |
+| 6897 | 3 | Passed | - | Pass |
+| 6976 | 1 | Failed | ruff-check | Pass |
+| 6976 | 2 | Passed | - | Pass |
+| 6976 | 3 | Passed | - | Pass |
+| 7143 | 1 | Passed | - | Fail |
+| 7143 | 2 | Passed | - | Fail |
+| 7143 | 3 | Passed | - | Fail |
+| 7144 | 1 | Passed | - | Fail |
+| 7144 | 2 | Passed | - | Fail |
+| 7144 | 3 | Passed | - | Fail |
+| 7150 | 1 | Passed | - | Pass |
+| 7150 | 2 | Passed | - | Pass |
+| 7150 | 3 | Passed | - | Pass |
+| 7184 | 1 | Passed | - | Pass |
+| 7184 | 2 | Passed | - | Pass |
+| 7184 | 3 | Passed | - | Pass |
+| 7186 | 1 | Passed | - | Pass |
+| 7186 | 2 | Passed | - | Pass |
+| 7186 | 3 | Passed | - | Pass |
+| 7274 | 1 | Failed | mypy | Fail |
+| 7274 | 2 | Failed | mypy | Fail |
+| 7274 | 3 | Failed | mypy | Fail |
+| 7295 | 1 | Passed | - | Pass |
+| 7295 | 2 | Passed | - | Pass |
+| 7295 | 3 | Passed | - | Pass |
+| 7422 | 1 | Passed | - | Pass |
+| 7422 | 2 | Passed | - | Pass |
+| 7422 | 3 | Passed | - | Pass |
+| 7430 | 1 | Passed | - | Pass |
+| 7430 | 2 | Failed | ruff-check | Pass |
+| 7430 | 3 | Failed | mypy | Pass |
+| 7692 | 1 | Passed | - | Fail |
+| 7692 | 2 | Failed | mypy | Fail |
+| 7692 | 3 | Passed | - | Fail |
+| 7694 | 1 | Passed | - | Pass |
+| 7694 | 2 | Passed | - | Pass |
+| 7694 | 3 | Passed | - | Pass |
+| 7786 | 1 | Passed | - | Pass |
+| 7786 | 2 | Failed | ruff-check | Pass |
+| 7786 | 3 | Passed | - | Pass |
+| 7868 | 1 | Passed | - | Pass |
+| 7868 | 2 | Passed | - | Pass |
+| 7868 | 3 | Passed | - | Pass |
+| 7933 | 1 | Failed | ruff-check | Fail |
+| 7933 | 2 | Failed | ruff-check | Fail |
+| 7933 | 3 | Passed | - | Fail |
+| 8215 | 1 | Passed | - | Pass |
+| 8215 | 2 | Passed | - | Pass |
+| 8215 | 3 | Passed | - | Pass |
+
+| Gate | Hidden tests | Attempts |
+|---|---|---|
+| Failed | Fail | 10 |
+| Failed | Pass | 7 |
+| Passed | Fail | 12 |
+| Passed | Pass | 40 |
+
+69 attempts; gate Passed and hidden tests Fail: 12

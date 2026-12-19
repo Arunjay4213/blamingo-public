@@ -1,0 +1,149 @@
+............F.F......removed image lint:k (pass --keep-images to keep it); 
+removed image env:p (pass --keep-images to keep it); 
+...FF.F...................F...E......
+======================================================================
+ERROR: test_hook_commands_as_the_gate_runs_them (tests.test_gap.Sentences.test_hook_commands_as_the_gate_runs_them)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/blamingo-orch/.claude/worktrees/agent-a8d1be1166f4b1ad2/engine/tests/test_gap.py", line 219, in test_hook_commands_as_the_gate_runs_them
+    self.assertEqual(hooks.stated_entries(PRE_COMMIT, "ruff-check"),
+                     ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'blamingo_engine.hooks' has no attribute 'stated_entries'
+
+======================================================================
+FAIL: test_a_hook_whose_entries_name_no_changed_file_passes_and_runs_nothing (tests.test_gate.HookChecks.test_a_hook_whose_entries_name_no_changed_file_passes_and_runs_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/blamingo-orch/.claude/worktrees/agent-a8d1be1166f4b1ad2/engine/tests/test_gate.py", line 167, in test_a_hook_whose_entries_name_no_changed_file_passes_and_runs_nothing
+    self.assertEqual(self.commands, [])
+AssertionError: Lists differ: [('blamingo-lint/zarr:k', ['/opt/pre-commi[66 chars]y'])] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+('blamingo-lint/zarr:k', ['/opt/pre-commit-ruff/bin/ruff', 'check', '--force-exclude', '--no-fix', 'src/x.py'])
+
++ []
+- [('blamingo-lint/zarr:k',
+-   ['/opt/pre-commit-ruff/bin/ruff',
+-    'check',
+-    '--force-exclude',
+-    '--no-fix',
+-    'src/x.py'])]
+
+======================================================================
+FAIL: test_every_entry_of_a_hook_runs_and_one_that_fails_fails_the_check (tests.test_gate.HookChecks.test_every_entry_of_a_hook_runs_and_one_that_fails_fails_the_check)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/blamingo-orch/.claude/worktrees/agent-a8d1be1166f4b1ad2/engine/tests/test_gate.py", line 158, in test_every_entry_of_a_hook_runs_and_one_that_fails_fails_the_check
+    self.assertEqual(self.commands, [
+AssertionError: Lists differ: [('bl[91 chars]x', 'examples/y.py', 'mne/x.py', 'src/x.py'])] != [('bl[91 chars]x', 'mne/x.py']), ('blamingo-lint/zarr:k', ['/[101 chars]y'])]
+
+First differing element 0:
+('bla[72 chars]exclude', '--no-fix', 'examples/y.py', 'mne/x.py', 'src/x.py'])
+('bla[72 chars]exclude', '--no-fix', 'mne/x.py'])
+
+Second list contains 1 additional elements.
+First extra element 1:
+('blamingo-lint/zarr:k', ['/opt/pre-commit-ruff/bin/ruff', 'check', '--force-exclude', '--no-fix', '--ignore=D103', 'examples/y.py'])
+
+  [('blamingo-lint/zarr:k',
+    ['/opt/pre-commit-ruff/bin/ruff',
+     'check',
+     '--force-exclude',
+     '--no-fix',
+-    'examples/y.py',
+-    'mne/x.py',
++    'mne/x.py']),
+?              ++
+
+-    'src/x.py'])]
++  ('blamingo-lint/zarr:k',
++   ['/opt/pre-commit-ruff/bin/ruff',
++    'check',
++    '--force-exclude',
++    '--no-fix',
++    '--ignore=D103',
++    'examples/y.py'])]
+
+======================================================================
+FAIL: test_a_pattern_the_engine_cannot_read_is_a_reason (tests.test_signals.LintCommands.test_a_pattern_the_engine_cannot_read_is_a_reason)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/blamingo-orch/.claude/worktrees/agent-a8d1be1166f4b1ad2/engine/tests/test_signals.py", line 155, in test_a_pattern_the_engine_cannot_read_is_a_reason
+    self.assertIsInstance(hooks.lint_commands(folded, ["mne/x.py"], lint_env=False)["ruff-check"], str)
+AssertionError: ['/opt/pre-commit-ruff/bin/ruff', 'check', '--force-exclude', '--no-fix', 'mne/x.py'] is not an instance of <class 'str'>
+
+======================================================================
+FAIL: test_every_entry_of_a_hook_runs_on_the_files_it_names (tests.test_signals.LintCommands.test_every_entry_of_a_hook_runs_on_the_files_it_names)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/blamingo-orch/.claude/worktrees/agent-a8d1be1166f4b1ad2/engine/tests/test_signals.py", line 144, in test_every_entry_of_a_hook_runs_on_the_files_it_names
+    self.assertEqual(commands["ruff-check"], [
+AssertionError: Lists differ: ['/opt/pre-commit-ruff/bin/ruff', 'check',[104 chars].py'] != [['/opt/pre-commit-ruff/bin/ruff', 'check'[303 chars]py']]
+
+First differing element 0:
+'/opt/pre-commit-ruff/bin/ruff'
+['/opt/pre-commit-ruff/bin/ruff', 'check'[39 chars].py']
+
+First list contains 5 additional elements.
+First extra element 3:
+'--no-fix'
+
+Diff is 659 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_read_from_the_pre_commit_config (tests.test_signals.LintCommands.test_read_from_the_pre_commit_config)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/blamingo-orch/.claude/worktrees/agent-a8d1be1166f4b1ad2/engine/tests/test_signals.py", line 132, in test_read_from_the_pre_commit_config
+    self.assertEqual(commands["ruff-check"],
+AssertionError: Lists differ: ['/opt/pre-commit-ruff/bin/ruff', 'check',[54 chars].py'] != [['/opt/pre-commit-ruff/bin/ruff', 'check'[56 chars]py']]
+
+First differing element 0:
+'/opt/pre-commit-ruff/bin/ruff'
+['/opt/pre-commit-ruff/bin/ruff', 'check'[55 chars].py']
+
+First list contains 5 additional elements.
+First extra element 1:
+'check'
+
+- ['/opt/pre-commit-ruff/bin/ruff',
++ [['/opt/pre-commit-ruff/bin/ruff',
+? +
+
+-  'check',
++   'check',
+? +
+
+-  '--force-exclude',
++   '--force-exclude',
+? +
+
+-  '--no-fix',
++   '--no-fix',
+? +
+
+-  '--show-fixes',
++   '--show-fixes',
+? +
+
+-  'src/x.py']
++   'src/x.py']]
+? +            +
+
+
+======================================================================
+FAIL: test_a_hook_with_several_entries_names_each_with_its_files (tests.test_gap.Sentences.test_a_hook_with_several_entries_names_each_with_its_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/blamingo-orch/.claude/worktrees/agent-a8d1be1166f4b1ad2/engine/tests/test_gap.py", line 239, in test_a_hook_with_several_entries_names_each_with_its_files
+    self.assertEqual(text, "Run `ruff check --force-exclude --no-fix` on the `.py`, `.pyi` and `.ipynb` files you "
+AssertionError: 'Run [84 chars]anged, as the `ruff-check` hook of `.pre-commi[57 chars]ses.' != 'Run [84 chars]anged whose path matches `^mne/` and not `allo[205 chars]ses.'
+- Run `ruff check --force-exclude --no-fix` on the `.py`, `.pyi` and `.ipynb` files you changed, as the `ruff-check` hook of `.pre-commit-config.yaml` does, and fix what it reports until it passes.
++ Run `ruff check --force-exclude --no-fix` on the `.py`, `.pyi` and `.ipynb` files you changed whose path matches `^mne/` and not `allowlist.py`, and `ruff check --force-exclude --no-fix --ignore=D103` on those whose path matches `^examples/`, as the `ruff-check` hook of `.pre-commit-config.yaml` does, and fix what it reports until it passes.
+
+
+----------------------------------------------------------------------
+Ran 58 tests in 0.075s
+
+FAILED (failures=6, errors=1)

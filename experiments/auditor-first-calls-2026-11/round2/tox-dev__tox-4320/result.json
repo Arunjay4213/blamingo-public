@@ -1,0 +1,308 @@
+{
+  "task_id": "tox-dev__tox-4320",
+  "ticket_source": "Issue",
+  "ticket_chars": 9855,
+  "auditable": "Yes",
+  "prepare": {
+    "state": "Done",
+    "detail": "",
+    "outside_documents": [],
+    "alternatives": [
+      {
+        "quote": "Expected: tox must preserve the configured package names or reject the unsupported table; it must not install value and marker.",
+        "outcomes": [
+          "preserve the configured package names (apply marker to extended items)",
+          "reject the unsupported table combining extend and marker with an error"
+        ]
+      }
+    ],
+    "files": [
+      "src/tox/config/loader/toml/_replace.py",
+      "src/tox/config/loader/toml/__init__.py",
+      "src/tox/config/loader/toml/_validate.py",
+      "src/tox/config/loader/toml/_api.py",
+      "src/tox/tox_env/python/pip/req_file.py",
+      "src/tox/provision.py",
+      "src/tox/config/loader/replacer.py"
+    ],
+    "files_not_in_the_repo": []
+  },
+  "notes": {
+    "chars": 124893,
+    "files_left_out_for_size": []
+  },
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": 13
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": 14
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": 14
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": ""
+  },
+  "stand_in": {
+    "state": "Done",
+    "detail": ""
+  },
+  "support": {
+    "state": "Done",
+    "detail": ""
+  },
+  "points": [
+    {
+      "topic": "The ticket offers a choice: Expected: tox must preserve the configured package names or reject the unsupported table; it must not install value and marker.",
+      "kind": "TicketOffersAChoice",
+      "choices": [
+        "preserve the configured package names (apply marker to extended items)",
+        "reject the unsupported table combining extend and marker with an error"
+      ],
+      "sealed": true,
+      "basis": "Answered",
+      "choice": "reject the unsupported table combining extend and marker with an error",
+      "quote": "A TOML list entry with `extend = true` and a nonempty `marker` now raises `MatchError` with `a replace with extend=true cannot have a marker`.",
+      "said": "AChoice"
+    },
+    {
+      "topic": "Display in show-config",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Show the spread entries with their attached markers, matching what will be installed."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Empty marker string",
+      "kind": "Agreed",
+      "choices": [
+        "Treat it as no marker, keeping the current truthiness check."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Empty result with marker and extend (false if with no else, or an empty list)",
+      "kind": "Agreed",
+      "choices": [
+        "Contribute nothing to the list. Do not add a marker-only entry and do not raise an error."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Extended entry that already has its own marker",
+      "kind": "Agreed",
+      "choices": [
+        "Combine both markers as '(<entry marker>) and (<table marker>)', so both must hold."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Extended entry that is a pip option or file reference (-r, -c, -e, --index-url, etc.)",
+      "kind": "Disagreed",
+      "choices": [
+        "Fail configuration loading with an error saying a marker cannot be applied to that entry. Do not silently drop the marker.",
+        "Fail configuration loading with an error saying a marker cannot be applied to that entry, and quote the entry."
+      ],
+      "sealed": false,
+      "why": "ReadingsDifferAndNobodySettledIt"
+    },
+    {
+      "topic": "Marker evaluation for requires",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Evaluate the attached markers the same way as hand-written ones. Skip unmet entries when computing missing provision requirements, and leave per-entry markers for pip to evaluate in deps."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Marker value that is not a string, or has invalid marker syntax",
+      "kind": "Agreed",
+      "choices": [
+        "Fail configuration loading with an error naming the invalid marker, before anything is installed."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Marker with extend in a setting that is not a requirement list (commands, extras, env_list, set_env, etc.)",
+      "kind": "Agreed",
+      "choices": [
+        "Reject with a configuration error stating that 'marker' is only supported for requirement settings such as deps and requires."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Marker with extend in the constraints setting",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Reject with a configuration error, because constraints entries are files or URLs and cannot carry markers."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Marker without extend",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Leave the existing non-extend marker behaviour unchanged."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Outcome when the configuration is rejected",
+      "kind": "Agreed",
+      "choices": [
+        "tox exits non-zero at configuration load. It provisions nothing and installs no packages, including for requires."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Overall fix for marker combined with extend=true",
+      "kind": "Agreed",
+      "choices": [
+        "Spread the replaced entries into the parent list and attach the table's marker to each one. Never emit a {value, marker} table that gets iterated as package names."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Scalar string result with extend and marker",
+      "kind": "Agreed",
+      "choices": [
+        "Append it as a single requirement with the marker attached, the same as the extend behaviour without a marker."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Separator used when attaching the marker",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Append the marker as ' ; <marker>' with a space before the semicolon, so direct-URL requirements (name @ url) stay valid."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Settings covered",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Apply the same behaviour to the core 'requires' list and to an environment's 'deps', so provisioning and environment installs both get the original names carrying the marker."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Spread result containing non-string items (nested lists or tables)",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Reject with an error saying a marked extend result must be a list of requirement strings."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    }
+  ],
+  "tests": {
+    "state": "Done",
+    "detail": "",
+    "answers": 1,
+    "files": {
+      "tests/config/loader/test_toml_marker_with_extend.py": "from __future__ import annotations\n\nfrom typing import TYPE_CHECKING\n\nif TYPE_CHECKING:\n    from tox.pytest import ToxProject, ToxProjectCreator\n\n\nTOPIC = (\n    \"The ticket offers a choice: Expected: tox must preserve the configured package names or reject the \"\n    \"unsupported table; it must not install value and marker.\"\n)\n\n\ndef config_rejects_deps(project: ToxProject) -> bool:\n    try:\n        outcome = project.run(\"c\", \"-e\", \"py\", \"-k\", \"deps\")\n    except Exception:  # noqa: BLE001\n        return True\n    if outcome.code != 0 or \"Exception\" in outcome.out:\n        return True\n    try:\n        deps = outcome.env_conf(\"py\")[\"deps\"]\n    except Exception:  # noqa: BLE001\n        return True\n    lines = deps.lines()\n    assert \"value\" not in lines\n    assert \"marker\" not in lines\n    return False\n\n\ndef test_if_table_with_extend_and_marker_in_deps_is_rejected(tox_project: ToxProjectCreator) -> None:\n    \"\"\"An if replace table in deps that sets both extend and marker is rejected with an error.\n\n    Checks the answer on: The ticket offers a choice: Expected: tox must preserve the configured package names or reject the unsupported table; it must not install value and marker.\n    \"\"\"\n    toml = \"\"\"\n[env_run_base]\npackage = \"skip\"\ndeps = [\n  \"demo-base\",\n  { replace = \"if\", condition = \"factor.py\", then = [\"demo-linux-only\"], extend = true, marker = \"sys_platform == 'linux'\" },\n]\n\"\"\"\n    project = tox_project({\"tox.toml\": toml})\n    assert config_rejects_deps(project)\n\n\ndef test_env_table_with_extend_and_marker_in_deps_is_rejected(tox_project: ToxProjectCreator) -> None:\n    \"\"\"An env replace table in deps that sets both extend and marker is rejected with an error.\n\n    Checks the answer on: The ticket offers a choice: Expected: tox must preserve the configured package names or reject the unsupported table; it must not install value and marker.\n    \"\"\"\n    toml = \"\"\"\n[env_run_base]\npackage = \"skip\"\ndeps = [\n  \"demo-base\",\n  { replace = \"env\", name = \"TOX_TEST_SURELY_UNSET_VARIABLE_XYZ\", default = \"demo-x\", extend = true, marker = \"python_version >= '3.8'\" },\n]\n\"\"\"\n    project = tox_project({\"tox.toml\": toml})\n    assert config_rejects_deps(project)\n\n\ndef test_extend_without_marker_still_spreads_entries(tox_project: ToxProjectCreator) -> None:\n    \"\"\"An if replace table with extend but no marker still spreads its entries into deps.\n\n    Checks the ticket.\n    Guards existing behaviour.\n    \"\"\"\n    toml = \"\"\"\n[env_run_base]\npackage = \"skip\"\ndeps = [\n  \"demo-base\",\n  { replace = \"if\", condition = \"factor.py\", then = [\"demo-linux-only\"], extend = true },\n]\n\"\"\"\n    project = tox_project({\"tox.toml\": toml})\n    outcome = project.run(\"c\", \"-e\", \"py\", \"-k\", \"deps\")\n    outcome.assert_success()\n    assert outcome.env_conf(\"py\")[\"deps\"].lines() == [\"demo-base\", \"demo-linux-only\"]\n"
+    },
+    "tests": [
+      {
+        "test": "tests/config/loader/test_toml_marker_with_extend.py::test_if_table_with_extend_and_marker_in_deps_is_rejected",
+        "behaviour": "An if replace table in deps that sets both extend and marker is rejected with an error.",
+        "topic": "The ticket offers a choice: Expected: tox must preserve the configured package names or reject the unsupported table; it must not install value and marker.",
+        "role": "NewBehaviour",
+        "basis": "Answered",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/loader/test_toml_marker_with_extend.py::test_env_table_with_extend_and_marker_in_deps_is_rejected",
+        "behaviour": "An env replace table in deps that sets both extend and marker is rejected with an error.",
+        "topic": "The ticket offers a choice: Expected: tox must preserve the configured package names or reject the unsupported table; it must not install value and marker.",
+        "role": "NewBehaviour",
+        "basis": "Answered",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/loader/test_toml_marker_with_extend.py::test_extend_without_marker_still_spreads_entries",
+        "behaviour": "An if replace table with extend but no marker still spreads its entries into deps.",
+        "topic": "",
+        "role": "Guard",
+        "basis": "Stated",
+        "base": "Passed",
+        "gold": "Passed"
+      }
+    ]
+  },
+  "seal": {
+    "state": "FaultsFound",
+    "claims": {
+      "state": "Held",
+      "reason": "",
+      "faults": []
+    },
+    "names": {
+      "state": "Faults",
+      "reason": "",
+      "faults": [
+        {
+          "kind": "UnknownModule",
+          "subject": "tests/config/loader/test_toml_marker_with_extend.py",
+          "detail": "tox.pytest"
+        }
+      ]
+    },
+    "checks_something": {
+      "state": "Held",
+      "reason": "",
+      "faults": []
+    },
+    "steady": {
+      "state": "Held",
+      "reason": "",
+      "faults": []
+    },
+    "names_from_the_import_root": {
+      "root": "src",
+      "state": "Held",
+      "faults": []
+    }
+  },
+  "runs": {
+    "base": {
+      "state": "Completed",
+      "detail": "  deps = outcome.env_conf(\"py\")[\"deps\"]\n        except Exception:  # noqa: BLE001\n            return True\n        lines = deps.lines()\n>       assert \"value\" not in lines\nE       AssertionError: assert 'value' not in ['demo-base', 'value', 'marker']\n\ntests/config/loader/test_toml_marker_with_extend.py:27: AssertionError\n__________ test_env_table_with_extend_and_marker_in_deps_is_rejected ___________\n\ntox_project = <function init_fixture.<locals>._init at 0xf265f2066a20>\n\n    def test_env_table_with_extend_and_marker_in_deps_is_rejected(tox_project: ToxProjectCreator) -> None:\n        \"\"\"An env replace table in deps that sets both extend and marker is rejected with an error.\n    \n        Checks the answer on: The ticket offers a choice: Expected: tox must preserve the configured package names or reject the unsupported table; it must not install value and marker.\n        \"\"\"\n        toml = \"\"\"\n    [env_run_base]\n    package = \"skip\"\n    deps = [\n      \"demo-base\",\n      { replace = \"env\", name = \"TOX_TEST_SURELY_UNSET_VARIABLE_XYZ\", default = \"demo-x\", extend = true, marker = \"python_version >= '3.8'\" },\n    ]\n    \"\"\"\n        project = tox_project({\"tox.toml\": toml})\n>       assert config_rejects_deps(project)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/config/loader/test_toml_marker_with_extend.py:63: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nproject = ToxProject(path=/tmp/pytest-of-unknown/pytest-0/test_env_table_with_extend_and0/p) at 266519684998896\n\n    def config_rejects_deps(project: ToxProject) -> bool:\n        try:\n            outcome = project.run(\"c\", \"-e\", \"py\", \"-k\", \"deps\")\n        except Exception:  # noqa: BLE001\n            return True\n        if outcome.code != 0 or \"Exception\" in outcome.out:\n            return True\n        try:\n            deps = outcome.env_conf(\"py\")[\"deps\"]\n        except Exception:  # noqa: BLE001\n            return True\n        lines = deps.lines()\n>       assert \"value\" not in lines\nE       AssertionError: assert 'value' not in ['demo-base', 'value', 'marker']\n\ntests/config/loader/test_toml_marker_with_extend.py:27: AssertionError\n=========================== short test summary info ============================\nFAILED tests/config/loader/test_toml_marker_with_extend.py::test_if_table_with_extend_and_marker_in_deps_is_rejected\nFAILED tests/config/loader/test_toml_marker_with_extend.py::test_env_table_with_extend_and_marker_in_deps_is_rejected\n2 failed, 1 passed in 0.33s\n"
+    },
+    "gold": {
+      "state": "Completed",
+      "detail": "...                                                                      [100%]\n3 passed in 0.29s\n"
+    }
+  },
+  "usd": 1.24664
+}

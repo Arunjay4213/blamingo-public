@@ -1,0 +1,235 @@
+{
+  "task_id": "zarr-developers__zarr-python-4316",
+  "repo": "zarr-developers/zarr-python",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "NothingToTest",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "outline": "Whole",
+    "files_left_out": [
+      {
+        "path": "src/zarr/core/indexing.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/zarr/core/chunk_utils.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/zarr/core/codec_pipeline.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/zarr/core/array.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/zarr/abc/codec.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/zarr/core/buffer/core.py",
+        "reason": "ForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "NotTried",
+        "detail": "No question was asked."
+      },
+      {
+        "step": "RequirementChanges",
+        "reader": "",
+        "state": "NotTried",
+        "detail": "No requirement was listed."
+      }
+    ],
+    "requirements": [],
+    "questions": [],
+    "assumptions": [
+      {
+        "topic": "Consistency across pipelines and stores",
+        "choices": [
+          "Produce identical results on the sync and async codec pipelines, and for nested sharding."
+        ]
+      },
+      {
+        "topic": "Consistency with non-sharded arrays",
+        "choices": [
+          "Sharded and non-sharded arrays give the same results and raise the same errors for every mixed int/array oindex selection."
+        ]
+      },
+      {
+        "topic": "Duplicate indices in an oindex write",
+        "choices": [
+          "Match the behaviour of non-sharded arrays: the last occurrence wins."
+        ]
+      },
+      {
+        "topic": "Expected value shape when an integer scalar is mixed with index arrays",
+        "choices": [
+          "The integer-indexed axis is dropped, as in numpy orthogonal indexing. The value must broadcast to (3, 2) for the example."
+        ]
+      },
+      {
+        "topic": "Genuinely mismatched value shape",
+        "choices": [
+          "Raise a ValueError that names the expected selection shape, e.g. (3, 2), rather than an internal per-chunk shape such as (1,)."
+        ]
+      },
+      {
+        "topic": "Other mixes and positions of integers",
+        "choices": [
+          "Support any number of integer scalars in any axis position, including negative integers, combined with integer or boolean arrays."
+        ]
+      },
+      {
+        "topic": "Out-of-bounds integer in a mixed selection",
+        "choices": [
+          "Raise the existing bounds-check error before any data is written."
+        ]
+      },
+      {
+        "topic": "Reading with the same mixed oindex selection",
+        "choices": [
+          "Return an array of shape (3, 2) whose values match numpy orthogonal indexing on the equivalent array."
+        ]
+      },
+      {
+        "topic": "Result of the ticket's example write",
+        "choices": [
+          "The write succeeds. Element [i, 1, j] receives value[k, m], where i is the k-th entry of [3, 1, 2] and j is the m-th entry of [0, 2]. No other elements change."
+        ]
+      },
+      {
+        "topic": "Selections spanning multiple shards and inner chunks",
+        "choices": [
+          "Write correctly across all touched shards and inner chunks, including partial shards. Shards and inner chunks that are not touched keep their existing data or fill value."
+        ]
+      },
+      {
+        "topic": "Unsorted index arrays",
+        "choices": [
+          "Honour the user's order on both read and write. Value row k maps to index-array position k, not to the sorted position."
+        ]
+      }
+    ],
+    "answers": [],
+    "requirement_changes": [],
+    "attempts": [],
+    "files": {}
+  },
+  "tests": [],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "NoSealedSuite",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "NoSealedSuite",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-2",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-3",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-11",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-12",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "NoSealedSuite"
+  },
+  "spend": {
+    "calls": 6,
+    "usd": 0.712628,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 6,
+        "usd": 0.712628
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

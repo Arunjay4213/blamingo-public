@@ -1,0 +1,16 @@
+== gate against signals --lint, both on the CI environment
+hook, signals --lint, gate: attempts
+  mypy, Failed, Failed : 9
+  mypy, Passed, Passed : 61
+  ruff-check, Failed, Failed : 2
+  ruff-check, Passed, Passed : 68
+  ruff-format, Failed, Failed : 6
+  ruff-format, Passed, Passed : 64
+== gate on the CI environment against the stored signals --lint of #130 (prepared environment)
+hook, signals --lint, gate: attempts
+  mypy, Failed, Failed : 9
+  mypy, Passed, Passed : 61
+  ruff-check, Failed, Failed : 2
+  ruff-check, Passed, Passed : 68
+  ruff-format, Failed, Failed : 6
+  ruff-format, Passed, Passed : 64

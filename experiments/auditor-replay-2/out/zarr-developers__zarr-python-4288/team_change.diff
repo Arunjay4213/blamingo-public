@@ -1,0 +1,146 @@
+diff -ruN /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4288/base/changes/4288.bugfix.md /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4288/gold/changes/4288.bugfix.md
+--- /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4288/base/changes/4288.bugfix.md	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4288/gold/changes/4288.bugfix.md	2026-12-07 23:52:28.461360544 +0000
+@@ -0,0 +1,3 @@
++`zarr.from_array` now defaults to the fill value and the attributes of the source array. Previously both were silently discarded: the array was created with the data type's default scalar and no attributes.
++
++An explicit `fill_value=None` now selects the data type's default scalar (Zarr format 3) or a null fill value (Zarr format 2), consistently with `create_array`, and an empty `attributes` dict creates the array with no attributes.
+diff -ruN /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4288/base/src/zarr/api/synchronous.py /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4288/gold/src/zarr/api/synchronous.py
+--- /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4288/base/src/zarr/api/synchronous.py	2026-12-07 23:52:27.747415437 +0000
++++ /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4288/gold/src/zarr/api/synchronous.py	2026-12-07 23:52:28.462182257 +0000
+@@ -1105,6 +1105,8 @@
+     fill_value : Any, optional
+         Fill value for the array.
+         If not specified, defaults to the fill value of the data array.
++        Pass `None` explicitly to use the default scalar of the data type
++        (Zarr format 3) or a null fill value (Zarr format 2) instead.
+     order : {"C", "F"}, optional
+         The memory order of the array (default is "C").
+         For Zarr format 2, this parameter sets the memory order of the array.
+@@ -1118,6 +1120,7 @@
+     attributes : dict, optional
+         Attributes for the array.
+         If not specified, defaults to the attributes of the data array.
++        Pass an empty dict to create the array with no attributes.
+     chunk_key_encoding : ChunkKeyEncoding, optional
+         A specification of how the chunk keys are represented in storage.
+         For Zarr format 3, the default is `{"name": "default", "separator": "/"}}`.
+diff -ruN /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4288/base/src/zarr/core/array.py /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4288/gold/src/zarr/core/array.py
+--- /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4288/base/src/zarr/core/array.py	2026-12-07 23:52:27.750366728 +0000
++++ /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4288/gold/src/zarr/core/array.py	2026-12-07 23:52:28.462182257 +0000
+@@ -4179,6 +4179,8 @@
+     fill_value : Any, optional
+         Fill value for the array.
+         If not specified, defaults to the fill value of the data array.
++        Pass `None` explicitly to use the default scalar of the data type
++        (Zarr format 3) or a null fill value (Zarr format 2) instead.
+     order : {"C", "F"}, optional
+         The memory order of the array (default is "C").
+         For Zarr format 2, this parameter sets the memory order of the array.
+@@ -4192,6 +4194,7 @@
+     attributes : dict, optional
+         Attributes for the array.
+         If not specified, defaults to the attributes of the data array.
++        Pass an empty dict to create the array with no attributes.
+     chunk_key_encoding : ChunkKeyEncoding, optional
+         A specification of how the chunk keys are represented in storage.
+         For Zarr format 3, the default is `{"name": "default", "separator": "/"}}`.
+@@ -4276,6 +4279,7 @@
+         zarr_format,
+         chunk_key_encoding,
+         dimension_names,
++        attributes,
+     ) = _parse_keep_array_attr(
+         data=data,
+         chunks=chunks,
+@@ -4288,6 +4292,7 @@
+         zarr_format=zarr_format,
+         chunk_key_encoding=chunk_key_encoding,
+         dimension_names=dimension_names,
++        attributes=attributes,
+     )
+     if not hasattr(data, "dtype") or not hasattr(data, "shape"):
+         data = np.array(data)
+@@ -4772,6 +4777,7 @@
+     zarr_format: ZarrFormat | None,
+     chunk_key_encoding: ChunkKeyEncodingLike | None,
+     dimension_names: DimensionNamesLike,
++    attributes: dict[str, JSON] | None,
+ ) -> tuple[
+     ChunksLike | Literal["auto"],
+     ShardsLike | None,
+@@ -4783,6 +4789,7 @@
+     ZarrFormat,
+     ChunkKeyEncodingLike | None,
+     DimensionNamesLike,
++    dict[str, JSON] | None,
+ ]:
+     if isinstance(data, Array):
+         if chunks == "keep":
+@@ -4809,7 +4816,7 @@
+                 serializer = cast("SerializerLike", data.serializer)
+             else:
+                 serializer = "auto"
+-        if fill_value is None:
++        if fill_value is DEFAULT_FILL_VALUE:
+             fill_value = data.fill_value
+ 
+         if data.metadata.zarr_format == 2 and zarr_format == 3 and data.order == "F":
+@@ -4830,6 +4837,8 @@
+                 chunk_key_encoding = data.metadata.chunk_key_encoding
+         if dimension_names is None and data.metadata.zarr_format == 3:
+             dimension_names = data.metadata.dimension_names
++        if attributes is None:
++            attributes = dict(data.attrs)
+     else:
+         if chunks == "keep":
+             chunks = "auto"
+@@ -4856,6 +4865,7 @@
+         zarr_format,
+         chunk_key_encoding,
+         dimension_names,
++        attributes,
+     )
+ 
+ 
+diff -ruN /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4288/base/src/zarr/testing/stateful.py /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4288/gold/src/zarr/testing/stateful.py
+--- /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4288/base/src/zarr/testing/stateful.py	2026-12-07 23:52:27.756482373 +0000
++++ /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4288/gold/src/zarr/testing/stateful.py	2026-12-07 23:52:28.462182257 +0000
+@@ -152,29 +152,14 @@
+         )
+         note(f"Adding array:  path='{path}'  shape={a.shape}  chunks={a.metadata.chunk_grid}")
+ 
+-        # Recreate the same array in the store under test
+-        from zarr.core.metadata.v3 import RectilinearChunkGridMetadata, RegularChunkGridMetadata
+-
+-        chunk_grid = a.metadata.chunk_grid
+-        chunks_param: tuple[int, ...] | list[list[int]]
+-        if isinstance(chunk_grid, RectilinearChunkGridMetadata):
+-            chunks_param = [
+-                list(dim) if isinstance(dim, tuple) else [dim] for dim in chunk_grid.chunk_shapes
+-            ]
+-        elif isinstance(chunk_grid, RegularChunkGridMetadata):
+-            chunks_param = chunk_grid.chunk_shape
+-        else:
+-            chunks_param = a.chunks
+-
+-        root = zarr.open_group(store=self.store, mode="a")
+-        arr = root.create_array(
+-            path,
+-            shape=a.shape,
+-            chunks=chunks_param,
+-            dtype=a.dtype,
+-            fill_value=a.fill_value,
+-            dimension_names=a.metadata.dimension_names,  # type: ignore[union-attr]
+-            compressors=None,
++        # Recreate the same array in the store under test.
++        # The data is copied here rather than by `write_data=True`,
++        # whose shard-wise copy does not support rectilinear chunk grids.
++        arr = zarr.from_array(
++            self.store,
++            data=a,
++            name=path,
++            write_data=False,
+         )
+         arr[:] = a[:]
+         self.all_arrays.add(path)

@@ -1,0 +1,75 @@
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4330/base/docs/changelog/4227.bugfix.rst /var/tmp/auditor-replay-30/tox-dev__tox-4330/gold/docs/changelog/4227.bugfix.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4330/base/docs/changelog/4227.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4330/gold/docs/changelog/4227.bugfix.rst	2026-11-24 19:16:53.558632419 +0000
+@@ -0,0 +1,2 @@
++A path setting that expands to an empty value, such as ``env_tmp_dir = {env:SCRATCH_DIR}`` with ``SCRATCH_DIR`` unset,
++now fails with a configuration error instead of resolving to the current directory, which tox could then clear.
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4330/base/docs/reference/config.rst /var/tmp/auditor-replay-30/tox-dev__tox-4330/gold/docs/reference/config.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4330/base/docs/reference/config.rst	2026-11-24 19:16:53.117904175 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4330/gold/docs/reference/config.rst	2026-11-24 19:16:53.560118930 +0000
+@@ -793,6 +793,8 @@
+ 
+     A folder that is always reset at the start of the run.
+ 
++    An empty path, including one produced by an unset ``{env:...}`` substitution, is a configuration error.
++
+ .. conf::
+     :keys: env_log_dir, envlogdir
+     :default: {work_dir}/{env_name}/log
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4330/base/src/tox/config/loader/str_convert.py /var/tmp/auditor-replay-30/tox-dev__tox-4330/gold/src/tox/config/loader/str_convert.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4330/base/src/tox/config/loader/str_convert.py	2026-11-24 19:16:53.121110488 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4330/gold/src/tox/config/loader/str_convert.py	2026-11-24 19:16:53.560118930 +0000
+@@ -30,6 +30,9 @@
+     @staticmethod
+     @override
+     def to_path(value: str) -> Path:
++        if not value.strip():
++            msg = "path value is empty (does it reference an unset variable?)"
++            raise ValueError(msg)
+         return Path(value)
+ 
+     @staticmethod
+@@ -160,4 +163,6 @@
+         raise TypeError(msg)
+ 
+ 
+-__all__ = ("StrConvert",)
++__all__ = [
++    "StrConvert",
++]
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4330/base/src/tox/config/loader/toml/__init__.py /var/tmp/auditor-replay-30/tox-dev__tox-4330/gold/src/tox/config/loader/toml/__init__.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4330/base/src/tox/config/loader/toml/__init__.py	2026-11-24 19:16:53.121110488 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4330/gold/src/tox/config/loader/toml/__init__.py	2026-11-24 19:16:53.560118930 +0000
+@@ -2,7 +2,6 @@
+ 
+ import inspect
+ import logging
+-from pathlib import Path
+ from types import GenericAlias
+ from typing import TYPE_CHECKING, Any, Final, TypeVar, cast
+ 
+@@ -16,6 +15,7 @@
+     replace_once,
+     replace_requirement_lines,
+ )
++from tox.config.loader.str_convert import StrConvert
+ from tox.config.set_env import SetEnv
+ from tox.config.types import CircularChainError, Command, EnvList
+ from tox.report import HandledError
+@@ -28,6 +28,7 @@
+ 
+ if TYPE_CHECKING:
+     from collections.abc import Iterator, Mapping
++    from pathlib import Path
+     from types import UnionType
+ 
+     from tox.config.loader.convert import Factory
+@@ -154,7 +155,7 @@
+     @staticmethod
+     @override
+     def to_path(value: TomlTypes) -> Path:
+-        return Path(TomlLoader.to_str(value))
++        return StrConvert.to_path(TomlLoader.to_str(value))
+ 
+     @staticmethod
+     @override

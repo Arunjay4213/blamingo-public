@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Runs our own test suites, each with its test files in parallel processes, one suite after another, and prints
+# each suite's count, outcome and wall time. Exit 0 when every suite passed.
+#   tools/test-suites                 every suite
+#   tools/test-suites auditor server  only those (auditor, probes, server, vault-repo, connector, engine, tools)
+#   JOBS=N tools/test-suites          N worker processes per suite (the number of processors by default)
+set -euo pipefail
+
+repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+jobs=${JOBS:-$(nproc)}
+all=(auditor probes server vault-repo connector engine tools)
+suites=("$@")
+(( ${#suites[@]} )) || suites=("${all[@]}")
+
+command_of() {
+  case "$1" in
+    auditor) echo "auditor|uv run python $repo/tools/run_tests.py -j $jobs tests" ;;
+    probes) echo "auditor|uv run python $repo/tools/run_tests.py -j $jobs probes" ;;
+    server) echo "server|uv run pytest -q -n $jobs --dist worksteal" ;;
+    vault-repo) echo "vault-repo|python3 $repo/tools/run_tests.py -j $jobs tests" ;;
+    connector) echo "connector|uv run python $repo/tools/run_tests.py -j $jobs tests" ;;
+    engine) echo "engine|uv run python $repo/tools/run_tests.py -j $jobs tests" ;;
+    # The runner's own tests run under plain unittest, so a fault of the runner cannot hide them.
+    tools) echo "tools|python3 -I -m unittest discover -s ." ;;
+    *) echo "unknown suite: $1 (${all[*]})" >&2; exit 2 ;;
+  esac
+}
+
+failed=()
+summary=()
+for suite in "${suites[@]}"; do
+  spec=$(command_of "$suite")
+  folder=${spec%%|*}
+  command=${spec#*|}
+  echo "== $suite: cd $folder && $command" >&2
+  began=$(date +%s.%N)
+  status=0
+  (cd "$repo/$folder" && $command) || status=$?
+  seconds=$(echo "$(date +%s.%N) - $began" | bc)
+  summary+=("$(printf '%-10s exit %d  %7.1f s' "$suite" "$status" "$seconds")")
+  (( status == 0 )) || failed+=("$suite")
+done
+printf '%s\n' "${summary[@]}" >&2
+if (( ${#failed[@]} )); then
+  echo "failed: ${failed[*]}" >&2
+  exit 1
+fi

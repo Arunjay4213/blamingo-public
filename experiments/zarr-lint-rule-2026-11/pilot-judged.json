@@ -1,0 +1,3363 @@
+{
+  "mode": "pilot",
+  "none": "lint2-pilot-none",
+  "rule": "lint2-pilot-rule",
+  "rounds": 2,
+  "tasks": [
+    "zarr-developers__zarr-python-4157",
+    "zarr-developers__zarr-python-4206",
+    "zarr-developers__zarr-python-4279",
+    "zarr-developers__zarr-python-4284",
+    "zarr-developers__zarr-python-4324",
+    "zarr-developers__zarr-python-4359",
+    "zarr-developers__zarr-python-4382",
+    "zarr-developers__zarr-python-4385",
+    "zarr-developers__zarr-python-4402",
+    "zarr-developers__zarr-python-4405",
+    "zarr-developers__zarr-python-4408",
+    "zarr-developers__zarr-python-4415",
+    "zarr-developers__zarr-python-4452",
+    "zarr-developers__zarr-python-4455",
+    "zarr-developers__zarr-python-4466",
+    "zarr-developers__zarr-python-4475",
+    "zarr-developers__zarr-python-4480",
+    "zarr-developers__zarr-python-4557",
+    "zarr-developers__zarr-python-4581",
+    "zarr-developers__zarr-python-4589"
+  ],
+  "Gate": {
+    "rule": {
+      "name": "accept-rule-3",
+      "MIN_TASKS": 2,
+      "MIN_ROUNDS": 2,
+      "MIN_MATCHED_SHARE": 0.9,
+      "PASS_TEST_LEVEL": 0.05,
+      "NOISE_LEVEL": 0.5,
+      "COST_TOLERANCE": 0.05,
+      "COST_TEST_LEVEL": 0.05,
+      "MIN_POWER": 0.8,
+      "EFFECT": "NeverToAlways",
+      "EFFECT_TASKS": 2,
+      "POWER_RUNS": 2000,
+      "POWER_SEED": 20261116
+    },
+    "verdict": "Inconclusive",
+    "reason": "RunNotCompleted",
+    "explanation": "Of the 40 planned cells, 0 have no attempt under lint2-pilot-none and 1 none under lint2-pilot-rule, so no verdict is given. On the attempts so far: The fix arm passed 39 of 39 matched attempts and the baseline 23 of 39, on 20 held-out tasks (tasks that passed more often with the fix: 12; less often: 0). The gain of +16 holds up (permutation test stratified by task, two-sided, p = 0.0000), and no rise in cost beyond the tolerance of +5% is established. Mean cost per attempt went from $0.2482 to $0.2550 (+3%); the mean cost was higher in 13 tasks and lower in 7, sign test over tasks p = 0.2632.",
+    "failed_conditions": [],
+    "conditions": [
+      {
+        "name": "SameSettings",
+        "state": "Holds",
+        "detail": "both arms ran with one model, effort setting, claude code version, auth, remote flags, shell, test command in prompt, environment, statement kind"
+      },
+      {
+        "name": "EnoughTasks",
+        "state": "Holds",
+        "detail": "20 tasks have a matched cell; at least 2 are needed"
+      },
+      {
+        "name": "EnoughRounds",
+        "state": "Holds",
+        "detail": "2 round(s) have matched cells; at least 2 are needed, so that a task's result is more than one attempt"
+      },
+      {
+        "name": "EnoughMatchedCells",
+        "state": "Holds",
+        "detail": "39 of 40 cells are Graded in both arms; at least 90% are needed"
+      },
+      {
+        "name": "CostMeasured",
+        "state": "Holds",
+        "detail": "mean cost per matched attempt: baseline $0.2482, fix $0.2550"
+      },
+      {
+        "name": "PassRateHigher",
+        "state": "Holds",
+        "detail": "the fix arm passed +16 matched attempts against the baseline; exact two-sided permutation test stratified by task p = 0.0000; needed: a gap above 0 and p <= 0.05"
+      },
+      {
+        "name": "CostNotHigher",
+        "state": "Holds",
+        "detail": "mean cost per matched attempt changed by +2.8%; the mean cost was higher in 13 tasks and lower in 7, sign test over tasks p = 0.2632; the condition fails only when the mean rose by more than 5%, more tasks cost more than less, and p <= 0.05"
+      }
+    ],
+    "figures": {
+      "tasks": 20,
+      "cells": 40,
+      "matched_cells": 39,
+      "rounds": 2,
+      "settings": {
+        "lint2-pilot-none": {
+          "model": [
+            "claude-opus-5-5"
+          ],
+          "effort_setting": [
+            "medium"
+          ],
+          "claude_code_version": [
+            "2.1.326"
+          ],
+          "auth": [
+            "ApiKey"
+          ],
+          "remote_flags": [
+            "Off"
+          ],
+          "shell": [
+            "ContainerShell"
+          ],
+          "test_command_in_prompt": [
+            "NotNamed"
+          ],
+          "environment": [
+            "Prepared"
+          ],
+          "statement_kind": [
+            "PullRequestWithInterface"
+          ]
+        },
+        "lint2-pilot-rule": {
+          "model": [
+            "claude-opus-5-5"
+          ],
+          "effort_setting": [
+            "medium"
+          ],
+          "claude_code_version": [
+            "2.1.326"
+          ],
+          "auth": [
+            "ApiKey"
+          ],
+          "remote_flags": [
+            "Off"
+          ],
+          "shell": [
+            "ContainerShell"
+          ],
+          "test_command_in_prompt": [
+            "NotNamed"
+          ],
+          "environment": [
+            "Prepared"
+          ],
+          "statement_kind": [
+            "PullRequestWithInterface"
+          ]
+        }
+      },
+      "attempts_passed": {
+        "lint2-pilot-none": 23,
+        "lint2-pilot-rule": 39
+      },
+      "passed_per_round": {
+        "lint2-pilot-none": [
+          10,
+          13
+        ],
+        "lint2-pilot-rule": [
+          20,
+          19
+        ]
+      },
+      "gap": 16,
+      "permutation_test_p": 6e-06,
+      "power": 0.129,
+      "cost_usd_mean": {
+        "lint2-pilot-none": 0.248158,
+        "lint2-pilot-rule": 0.254997
+      },
+      "cost_change": 0.0276,
+      "tasks_cost_higher": 13,
+      "tasks_cost_lower": 7,
+      "cost_sign_test_p": 0.2632,
+      "attempts_without_measured_cost": {
+        "lint2-pilot-none": 0,
+        "lint2-pilot-rule": 0
+      },
+      "not_judged": {
+        "tasks_more_passes": 12,
+        "tasks_fewer_passes": 0,
+        "sign_test_p": 0.0005,
+        "largest_round_spread": 3,
+        "effort": {
+          "lint2-pilot-none": {
+            "turns_mean": 13.03,
+            "test_calls_mean": null,
+            "test_seconds_mean": null,
+            "test_calls_timed_out": 0,
+            "ended_at_turn_limit": 0,
+            "ended_at_time_limit": 0
+          },
+          "lint2-pilot-rule": {
+            "turns_mean": 13.33,
+            "test_calls_mean": null,
+            "test_seconds_mean": null,
+            "test_calls_timed_out": 0,
+            "ended_at_turn_limit": 0,
+            "ended_at_time_limit": 0
+          }
+        },
+        "counted_reruns": {
+          "lint2-pilot-none": 1,
+          "lint2-pilot-rule": 1
+        },
+        "errored_by_reason": {
+          "lint2-pilot-none": {
+            "Interrupted": 1
+          },
+          "lint2-pilot-rule": {
+            "Interrupted": 1
+          }
+        }
+      }
+    },
+    "comparison": {
+      "arms": [
+        "lint2-pilot-none",
+        "lint2-pilot-rule"
+      ],
+      "outcome": "Gate",
+      "planted_check": null,
+      "test_share": null,
+      "tasks": 20,
+      "cells": 40,
+      "matched_cells": 39,
+      "matched_tasks": 20,
+      "planned_rounds": 2,
+      "cells_without_attempt": {
+        "lint2-pilot-none": 0,
+        "lint2-pilot-rule": 1
+      },
+      "attempts_outside_planned_rounds": {
+        "lint2-pilot-none": 0,
+        "lint2-pilot-rule": 0
+      },
+      "unmatched_cells": [
+        {
+          "task": "zarr-developers__zarr-python-4480",
+          "number": 2,
+          "states": {
+            "lint2-pilot-none": "Graded(Pass)",
+            "lint2-pilot-rule": "Missing"
+          }
+        }
+      ],
+      "per_arm": {
+        "lint2-pilot-none": {
+          "variant": [
+            "none"
+          ],
+          "model": [
+            "claude-opus-5-5"
+          ],
+          "effort_setting": [
+            "medium"
+          ],
+          "claude_code_version": [
+            "2.1.326"
+          ],
+          "auth": [
+            "ApiKey"
+          ],
+          "remote_flags": [
+            "Off"
+          ],
+          "shell": [
+            "ContainerShell"
+          ],
+          "test_command_in_prompt": [
+            "NotNamed"
+          ],
+          "environment": [
+            "Prepared"
+          ],
+          "statement_kind": [
+            "PullRequestWithInterface"
+          ],
+          "gate_states": {
+            "Failed": 16,
+            "Passed": 24
+          },
+          "planted_results": null,
+          "matched": {
+            "tasks": 20,
+            "tasks_passed_any_attempt": 16,
+            "tasks_passed_every_attempt": 8,
+            "tasks_disagreeing": 8,
+            "graded_attempts": 39,
+            "attempts_passed": 23,
+            "rounds": [
+              {
+                "round": 1,
+                "graded_attempts": 20,
+                "attempts_passed": 10
+              },
+              {
+                "round": 2,
+                "graded_attempts": 19,
+                "attempts_passed": 13
+              }
+            ],
+            "round_spread": 3,
+            "counted_reruns": 1,
+            "effort": {
+              "attempts": 39,
+              "cost_usd_mean": 0.248158,
+              "attempts_without_measured_cost": 0,
+              "turns_mean": 13.03,
+              "test_calls_mean": null,
+              "test_seconds_mean": null,
+              "test_calls_timed_out": 0,
+              "shell_calls_mean": 10.23,
+              "shell_seconds_mean": 82.1,
+              "shell_calls_failed_mean": 0.26,
+              "shell_calls_timed_out": 0,
+              "denied_calls_mean": 0.0,
+              "attempts_with_a_denied_call": 0,
+              "ended_at_turn_limit": 0,
+              "ended_at_time_limit": 0
+            }
+          },
+          "matched_by_authorship": {
+            "AgentWritten": {
+              "tasks": 12,
+              "graded_attempts": 23,
+              "attempts_passed": 17
+            },
+            "NotStated": {
+              "tasks": 8,
+              "graded_attempts": 16,
+              "attempts_passed": 6
+            }
+          },
+          "all_graded": {
+            "tasks": 20,
+            "tasks_passed_any_attempt": 16,
+            "tasks_passed_every_attempt": 8,
+            "tasks_disagreeing": 8,
+            "graded_attempts": 40,
+            "attempts_passed": 24,
+            "rounds": [
+              {
+                "round": 1,
+                "graded_attempts": 20,
+                "attempts_passed": 10
+              },
+              {
+                "round": 2,
+                "graded_attempts": 20,
+                "attempts_passed": 14
+              }
+            ],
+            "round_spread": 4,
+            "counted_reruns": 1,
+            "effort": {
+              "attempts": 40,
+              "cost_usd_mean": 0.251996,
+              "attempts_without_measured_cost": 0,
+              "turns_mean": 13.1,
+              "test_calls_mean": null,
+              "test_seconds_mean": null,
+              "test_calls_timed_out": 0,
+              "shell_calls_mean": 10.35,
+              "shell_seconds_mean": 87.4,
+              "shell_calls_failed_mean": 0.25,
+              "shell_calls_timed_out": 0,
+              "denied_calls_mean": 0.0,
+              "attempts_with_a_denied_call": 0,
+              "ended_at_turn_limit": 0,
+              "ended_at_time_limit": 0
+            }
+          },
+          "every_attempt": {
+            "attempts": 41,
+            "cost_usd_mean": 0.251996,
+            "attempts_without_measured_cost": 1,
+            "turns_mean": 13.1,
+            "test_calls_mean": null,
+            "test_seconds_mean": null,
+            "test_calls_timed_out": 0,
+            "shell_calls_mean": 10.1,
+            "shell_seconds_mean": 85.3,
+            "shell_calls_failed_mean": 0.24,
+            "shell_calls_timed_out": 0,
+            "denied_calls_mean": 0.0,
+            "attempts_with_a_denied_call": 0,
+            "ended_at_turn_limit": 0,
+            "ended_at_time_limit": 0
+          },
+          "errored_by_reason": {
+            "Interrupted": 1
+          }
+        },
+        "lint2-pilot-rule": {
+          "variant": [
+            "zarr-lint-rule"
+          ],
+          "model": [
+            "claude-opus-5-5"
+          ],
+          "effort_setting": [
+            "medium"
+          ],
+          "claude_code_version": [
+            "2.1.326"
+          ],
+          "auth": [
+            "ApiKey"
+          ],
+          "remote_flags": [
+            "Off"
+          ],
+          "shell": [
+            "ContainerShell"
+          ],
+          "test_command_in_prompt": [
+            "NotNamed"
+          ],
+          "environment": [
+            "Prepared"
+          ],
+          "statement_kind": [
+            "PullRequestWithInterface"
+          ],
+          "gate_states": {
+            "Passed": 39
+          },
+          "planted_results": null,
+          "matched": {
+            "tasks": 20,
+            "tasks_passed_any_attempt": 20,
+            "tasks_passed_every_attempt": 20,
+            "tasks_disagreeing": 0,
+            "graded_attempts": 39,
+            "attempts_passed": 39,
+            "rounds": [
+              {
+                "round": 1,
+                "graded_attempts": 20,
+                "attempts_passed": 20
+              },
+              {
+                "round": 2,
+                "graded_attempts": 19,
+                "attempts_passed": 19
+              }
+            ],
+            "round_spread": 1,
+            "counted_reruns": 1,
+            "effort": {
+              "attempts": 39,
+              "cost_usd_mean": 0.254997,
+              "attempts_without_measured_cost": 0,
+              "turns_mean": 13.33,
+              "test_calls_mean": null,
+              "test_seconds_mean": null,
+              "test_calls_timed_out": 0,
+              "shell_calls_mean": 9.77,
+              "shell_seconds_mean": 89.6,
+              "shell_calls_failed_mean": 0.05,
+              "shell_calls_timed_out": 0,
+              "denied_calls_mean": 0.0,
+              "attempts_with_a_denied_call": 0,
+              "ended_at_turn_limit": 0,
+              "ended_at_time_limit": 0
+            }
+          },
+          "matched_by_authorship": {
+            "AgentWritten": {
+              "tasks": 12,
+              "graded_attempts": 23,
+              "attempts_passed": 23
+            },
+            "NotStated": {
+              "tasks": 8,
+              "graded_attempts": 16,
+              "attempts_passed": 16
+            }
+          },
+          "all_graded": {
+            "tasks": 20,
+            "tasks_passed_any_attempt": 20,
+            "tasks_passed_every_attempt": 20,
+            "tasks_disagreeing": 0,
+            "graded_attempts": 39,
+            "attempts_passed": 39,
+            "rounds": [
+              {
+                "round": 1,
+                "graded_attempts": 20,
+                "attempts_passed": 20
+              },
+              {
+                "round": 2,
+                "graded_attempts": 19,
+                "attempts_passed": 19
+              }
+            ],
+            "round_spread": 1,
+            "counted_reruns": 1,
+            "effort": {
+              "attempts": 39,
+              "cost_usd_mean": 0.254997,
+              "attempts_without_measured_cost": 0,
+              "turns_mean": 13.33,
+              "test_calls_mean": null,
+              "test_seconds_mean": null,
+              "test_calls_timed_out": 0,
+              "shell_calls_mean": 9.77,
+              "shell_seconds_mean": 89.6,
+              "shell_calls_failed_mean": 0.05,
+              "shell_calls_timed_out": 0,
+              "denied_calls_mean": 0.0,
+              "attempts_with_a_denied_call": 0,
+              "ended_at_turn_limit": 0,
+              "ended_at_time_limit": 0
+            }
+          },
+          "every_attempt": {
+            "attempts": 40,
+            "cost_usd_mean": 0.254997,
+            "attempts_without_measured_cost": 1,
+            "turns_mean": 13.33,
+            "test_calls_mean": null,
+            "test_seconds_mean": null,
+            "test_calls_timed_out": 0,
+            "shell_calls_mean": 9.77,
+            "shell_seconds_mean": 89.6,
+            "shell_calls_failed_mean": 0.05,
+            "shell_calls_timed_out": 0,
+            "denied_calls_mean": 0.0,
+            "attempts_with_a_denied_call": 0,
+            "ended_at_turn_limit": 0,
+            "ended_at_time_limit": 0
+          },
+          "errored_by_reason": {
+            "Interrupted": 1
+          }
+        }
+      },
+      "told": {
+        "tasks_mixed": {
+          "lint2-pilot-none": [],
+          "lint2-pilot-rule": []
+        },
+        "tasks_differing": [],
+        "tasks_not_recorded": []
+      },
+      "against_first_arm": {
+        "lint2-pilot-rule": {
+          "tasks": 20,
+          "tasks_more_passes": 12,
+          "tasks_fewer_passes": 0,
+          "tasks_same_passes": 8,
+          "sign_test_p": 0.0005,
+          "attempts_passed_gap": 16,
+          "permutation_test_p": 6.028163580246913e-06,
+          "per_task": [
+            {
+              "task": "zarr-developers__zarr-python-4157",
+              "attempts": 2,
+              "passed": [
+                1,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4206",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4279",
+              "attempts": 2,
+              "passed": [
+                1,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4284",
+              "attempts": 2,
+              "passed": [
+                1,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4324",
+              "attempts": 2,
+              "passed": [
+                1,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4359",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4382",
+              "attempts": 2,
+              "passed": [
+                0,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4385",
+              "attempts": 2,
+              "passed": [
+                1,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4402",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4405",
+              "attempts": 2,
+              "passed": [
+                1,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4408",
+              "attempts": 2,
+              "passed": [
+                0,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4415",
+              "attempts": 2,
+              "passed": [
+                1,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4452",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4455",
+              "attempts": 2,
+              "passed": [
+                1,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4466",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4475",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4480",
+              "attempts": 1,
+              "passed": [
+                1,
+                1
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4557",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4581",
+              "attempts": 2,
+              "passed": [
+                0,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4589",
+              "attempts": 2,
+              "passed": [
+                0,
+                2
+              ]
+            }
+          ],
+          "tasks_cost_higher": 13,
+          "tasks_cost_lower": 7
+        }
+      },
+      "largest_gap_between_arms": 16,
+      "largest_round_spread": 3,
+      "tasks_always_passed": 8,
+      "tasks_always_failed": 0,
+      "tasks_varying": 12,
+      "patterns": {
+        "zarr-developers__zarr-python-4157": {
+          "lint2-pilot-none": "FP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4206": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4279": {
+          "lint2-pilot-none": "FP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4284": {
+          "lint2-pilot-none": "PF",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4324": {
+          "lint2-pilot-none": "PF",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4359": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4382": {
+          "lint2-pilot-none": "FF",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4385": {
+          "lint2-pilot-none": "FP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4402": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4405": {
+          "lint2-pilot-none": "FP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4408": {
+          "lint2-pilot-none": "FF",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4415": {
+          "lint2-pilot-none": "FP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4452": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4455": {
+          "lint2-pilot-none": "FP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4466": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4475": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4480": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "P-"
+        },
+        "zarr-developers__zarr-python-4557": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4581": {
+          "lint2-pilot-none": "FF",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4589": {
+          "lint2-pilot-none": "FF",
+          "lint2-pilot-rule": "PP"
+        }
+      },
+      "differing_tasks": [
+        "zarr-developers__zarr-python-4157",
+        "zarr-developers__zarr-python-4279",
+        "zarr-developers__zarr-python-4284",
+        "zarr-developers__zarr-python-4324",
+        "zarr-developers__zarr-python-4382",
+        "zarr-developers__zarr-python-4385",
+        "zarr-developers__zarr-python-4405",
+        "zarr-developers__zarr-python-4408",
+        "zarr-developers__zarr-python-4415",
+        "zarr-developers__zarr-python-4455",
+        "zarr-developers__zarr-python-4480",
+        "zarr-developers__zarr-python-4581",
+        "zarr-developers__zarr-python-4589"
+      ],
+      "caution": "Caution: 20 tasks, 1 graded attempt(s) for the task with fewest. With fewer than 20 tasks or fewer than 3 attempts per task, a difference of a few tasks can be noise. Read the raw counts, not the percentages."
+    }
+  },
+  "Tests": {
+    "rule": {
+      "name": "accept-rule-3",
+      "MIN_TASKS": 2,
+      "MIN_ROUNDS": 2,
+      "MIN_MATCHED_SHARE": 0.9,
+      "PASS_TEST_LEVEL": 0.05,
+      "NOISE_LEVEL": 0.5,
+      "COST_TOLERANCE": 0.05,
+      "COST_TEST_LEVEL": 0.05,
+      "MIN_POWER": 0.8,
+      "EFFECT": "NeverToAlways",
+      "EFFECT_TASKS": 2,
+      "POWER_RUNS": 2000,
+      "POWER_SEED": 20261116
+    },
+    "verdict": "Inconclusive",
+    "reason": "RunNotCompleted",
+    "explanation": "Of the 40 planned cells, 0 have no attempt under lint2-pilot-none and 1 none under lint2-pilot-rule, so no verdict is given. On the attempts so far: The fix arm passed 26 of 39 matched attempts and the baseline 29 of 39, on 20 held-out tasks (tasks that passed more often with the fix: 0; less often: 2). The gap of -3 is not shown to be a gain (permutation test stratified by task, two-sided, p = 0.1667), and this run could not have shown one: a fix that makes the 2 tasks with the lowest baseline pass share pass every attempt would be accepted in 0% of runs like this one, and at least 80% is needed before a run without a gain may say there is none. So this run cannot tell whether the fix helps. A new run with more rounds, fixed before it starts, could. Mean cost per attempt went from $0.2482 to $0.2550 (+3%); the mean cost was higher in 13 tasks and lower in 7, sign test over tasks p = 0.2632.",
+    "failed_conditions": [
+      "PassRateHigher"
+    ],
+    "conditions": [
+      {
+        "name": "SameSettings",
+        "state": "Holds",
+        "detail": "both arms ran with one model, effort setting, claude code version, auth, remote flags, shell, test command in prompt, environment, statement kind"
+      },
+      {
+        "name": "EnoughTasks",
+        "state": "Holds",
+        "detail": "20 tasks have a matched cell; at least 2 are needed"
+      },
+      {
+        "name": "EnoughRounds",
+        "state": "Holds",
+        "detail": "2 round(s) have matched cells; at least 2 are needed, so that a task's result is more than one attempt"
+      },
+      {
+        "name": "EnoughMatchedCells",
+        "state": "Holds",
+        "detail": "39 of 40 cells are Graded in both arms; at least 90% are needed"
+      },
+      {
+        "name": "CostMeasured",
+        "state": "Holds",
+        "detail": "mean cost per matched attempt: baseline $0.2482, fix $0.2550"
+      },
+      {
+        "name": "PassRateHigher",
+        "state": "Fails",
+        "detail": "the fix arm passed -3 matched attempts against the baseline; exact two-sided permutation test stratified by task p = 0.1667; needed: a gap above 0 and p <= 0.05"
+      },
+      {
+        "name": "CostNotHigher",
+        "state": "Holds",
+        "detail": "mean cost per matched attempt changed by +2.8%; the mean cost was higher in 13 tasks and lower in 7, sign test over tasks p = 0.2632; the condition fails only when the mean rose by more than 5%, more tasks cost more than less, and p <= 0.05"
+      }
+    ],
+    "figures": {
+      "tasks": 20,
+      "cells": 40,
+      "matched_cells": 39,
+      "rounds": 2,
+      "settings": {
+        "lint2-pilot-none": {
+          "model": [
+            "claude-opus-5-5"
+          ],
+          "effort_setting": [
+            "medium"
+          ],
+          "claude_code_version": [
+            "2.1.326"
+          ],
+          "auth": [
+            "ApiKey"
+          ],
+          "remote_flags": [
+            "Off"
+          ],
+          "shell": [
+            "ContainerShell"
+          ],
+          "test_command_in_prompt": [
+            "NotNamed"
+          ],
+          "environment": [
+            "Prepared"
+          ],
+          "statement_kind": [
+            "PullRequestWithInterface"
+          ]
+        },
+        "lint2-pilot-rule": {
+          "model": [
+            "claude-opus-5-5"
+          ],
+          "effort_setting": [
+            "medium"
+          ],
+          "claude_code_version": [
+            "2.1.326"
+          ],
+          "auth": [
+            "ApiKey"
+          ],
+          "remote_flags": [
+            "Off"
+          ],
+          "shell": [
+            "ContainerShell"
+          ],
+          "test_command_in_prompt": [
+            "NotNamed"
+          ],
+          "environment": [
+            "Prepared"
+          ],
+          "statement_kind": [
+            "PullRequestWithInterface"
+          ]
+        }
+      },
+      "attempts_passed": {
+        "lint2-pilot-none": 29,
+        "lint2-pilot-rule": 26
+      },
+      "passed_per_round": {
+        "lint2-pilot-none": [
+          15,
+          14
+        ],
+        "lint2-pilot-rule": [
+          13,
+          13
+        ]
+      },
+      "gap": -3,
+      "permutation_test_p": 0.166667,
+      "power": 0.0,
+      "cost_usd_mean": {
+        "lint2-pilot-none": 0.248158,
+        "lint2-pilot-rule": 0.254997
+      },
+      "cost_change": 0.0276,
+      "tasks_cost_higher": 13,
+      "tasks_cost_lower": 7,
+      "cost_sign_test_p": 0.2632,
+      "attempts_without_measured_cost": {
+        "lint2-pilot-none": 0,
+        "lint2-pilot-rule": 0
+      },
+      "not_judged": {
+        "tasks_more_passes": 0,
+        "tasks_fewer_passes": 2,
+        "sign_test_p": 0.5,
+        "largest_round_spread": 1,
+        "effort": {
+          "lint2-pilot-none": {
+            "turns_mean": 13.03,
+            "test_calls_mean": null,
+            "test_seconds_mean": null,
+            "test_calls_timed_out": 0,
+            "ended_at_turn_limit": 0,
+            "ended_at_time_limit": 0
+          },
+          "lint2-pilot-rule": {
+            "turns_mean": 13.33,
+            "test_calls_mean": null,
+            "test_seconds_mean": null,
+            "test_calls_timed_out": 0,
+            "ended_at_turn_limit": 0,
+            "ended_at_time_limit": 0
+          }
+        },
+        "counted_reruns": {
+          "lint2-pilot-none": 1,
+          "lint2-pilot-rule": 1
+        },
+        "errored_by_reason": {
+          "lint2-pilot-none": {
+            "Interrupted": 1
+          },
+          "lint2-pilot-rule": {
+            "Interrupted": 1
+          }
+        }
+      }
+    },
+    "comparison": {
+      "arms": [
+        "lint2-pilot-none",
+        "lint2-pilot-rule"
+      ],
+      "outcome": "Tests",
+      "planted_check": null,
+      "test_share": null,
+      "tasks": 20,
+      "cells": 40,
+      "matched_cells": 39,
+      "matched_tasks": 20,
+      "planned_rounds": 2,
+      "cells_without_attempt": {
+        "lint2-pilot-none": 0,
+        "lint2-pilot-rule": 1
+      },
+      "attempts_outside_planned_rounds": {
+        "lint2-pilot-none": 0,
+        "lint2-pilot-rule": 0
+      },
+      "unmatched_cells": [
+        {
+          "task": "zarr-developers__zarr-python-4480",
+          "number": 2,
+          "states": {
+            "lint2-pilot-none": "Graded(Pass)",
+            "lint2-pilot-rule": "Missing"
+          }
+        }
+      ],
+      "per_arm": {
+        "lint2-pilot-none": {
+          "variant": [
+            "none"
+          ],
+          "model": [
+            "claude-opus-5-5"
+          ],
+          "effort_setting": [
+            "medium"
+          ],
+          "claude_code_version": [
+            "2.1.326"
+          ],
+          "auth": [
+            "ApiKey"
+          ],
+          "remote_flags": [
+            "Off"
+          ],
+          "shell": [
+            "ContainerShell"
+          ],
+          "test_command_in_prompt": [
+            "NotNamed"
+          ],
+          "environment": [
+            "Prepared"
+          ],
+          "statement_kind": [
+            "PullRequestWithInterface"
+          ],
+          "gate_states": {
+            "Failed": 16,
+            "Passed": 24
+          },
+          "planted_results": null,
+          "matched": {
+            "tasks": 20,
+            "tasks_passed_any_attempt": 15,
+            "tasks_passed_every_attempt": 15,
+            "tasks_disagreeing": 0,
+            "graded_attempts": 39,
+            "attempts_passed": 29,
+            "rounds": [
+              {
+                "round": 1,
+                "graded_attempts": 20,
+                "attempts_passed": 15
+              },
+              {
+                "round": 2,
+                "graded_attempts": 19,
+                "attempts_passed": 14
+              }
+            ],
+            "round_spread": 1,
+            "counted_reruns": 1,
+            "effort": {
+              "attempts": 39,
+              "cost_usd_mean": 0.248158,
+              "attempts_without_measured_cost": 0,
+              "turns_mean": 13.03,
+              "test_calls_mean": null,
+              "test_seconds_mean": null,
+              "test_calls_timed_out": 0,
+              "shell_calls_mean": 10.23,
+              "shell_seconds_mean": 82.1,
+              "shell_calls_failed_mean": 0.26,
+              "shell_calls_timed_out": 0,
+              "denied_calls_mean": 0.0,
+              "attempts_with_a_denied_call": 0,
+              "ended_at_turn_limit": 0,
+              "ended_at_time_limit": 0
+            }
+          },
+          "matched_by_authorship": {
+            "AgentWritten": {
+              "tasks": 12,
+              "graded_attempts": 23,
+              "attempts_passed": 15
+            },
+            "NotStated": {
+              "tasks": 8,
+              "graded_attempts": 16,
+              "attempts_passed": 14
+            }
+          },
+          "all_graded": {
+            "tasks": 20,
+            "tasks_passed_any_attempt": 15,
+            "tasks_passed_every_attempt": 15,
+            "tasks_disagreeing": 0,
+            "graded_attempts": 40,
+            "attempts_passed": 30,
+            "rounds": [
+              {
+                "round": 1,
+                "graded_attempts": 20,
+                "attempts_passed": 15
+              },
+              {
+                "round": 2,
+                "graded_attempts": 20,
+                "attempts_passed": 15
+              }
+            ],
+            "round_spread": 0,
+            "counted_reruns": 1,
+            "effort": {
+              "attempts": 40,
+              "cost_usd_mean": 0.251996,
+              "attempts_without_measured_cost": 0,
+              "turns_mean": 13.1,
+              "test_calls_mean": null,
+              "test_seconds_mean": null,
+              "test_calls_timed_out": 0,
+              "shell_calls_mean": 10.35,
+              "shell_seconds_mean": 87.4,
+              "shell_calls_failed_mean": 0.25,
+              "shell_calls_timed_out": 0,
+              "denied_calls_mean": 0.0,
+              "attempts_with_a_denied_call": 0,
+              "ended_at_turn_limit": 0,
+              "ended_at_time_limit": 0
+            }
+          },
+          "every_attempt": {
+            "attempts": 41,
+            "cost_usd_mean": 0.251996,
+            "attempts_without_measured_cost": 1,
+            "turns_mean": 13.1,
+            "test_calls_mean": null,
+            "test_seconds_mean": null,
+            "test_calls_timed_out": 0,
+            "shell_calls_mean": 10.1,
+            "shell_seconds_mean": 85.3,
+            "shell_calls_failed_mean": 0.24,
+            "shell_calls_timed_out": 0,
+            "denied_calls_mean": 0.0,
+            "attempts_with_a_denied_call": 0,
+            "ended_at_turn_limit": 0,
+            "ended_at_time_limit": 0
+          },
+          "errored_by_reason": {
+            "Interrupted": 1
+          }
+        },
+        "lint2-pilot-rule": {
+          "variant": [
+            "zarr-lint-rule"
+          ],
+          "model": [
+            "claude-opus-5-5"
+          ],
+          "effort_setting": [
+            "medium"
+          ],
+          "claude_code_version": [
+            "2.1.326"
+          ],
+          "auth": [
+            "ApiKey"
+          ],
+          "remote_flags": [
+            "Off"
+          ],
+          "shell": [
+            "ContainerShell"
+          ],
+          "test_command_in_prompt": [
+            "NotNamed"
+          ],
+          "environment": [
+            "Prepared"
+          ],
+          "statement_kind": [
+            "PullRequestWithInterface"
+          ],
+          "gate_states": {
+            "Passed": 39
+          },
+          "planted_results": null,
+          "matched": {
+            "tasks": 20,
+            "tasks_passed_any_attempt": 14,
+            "tasks_passed_every_attempt": 13,
+            "tasks_disagreeing": 1,
+            "graded_attempts": 39,
+            "attempts_passed": 26,
+            "rounds": [
+              {
+                "round": 1,
+                "graded_attempts": 20,
+                "attempts_passed": 13
+              },
+              {
+                "round": 2,
+                "graded_attempts": 19,
+                "attempts_passed": 13
+              }
+            ],
+            "round_spread": 0,
+            "counted_reruns": 1,
+            "effort": {
+              "attempts": 39,
+              "cost_usd_mean": 0.254997,
+              "attempts_without_measured_cost": 0,
+              "turns_mean": 13.33,
+              "test_calls_mean": null,
+              "test_seconds_mean": null,
+              "test_calls_timed_out": 0,
+              "shell_calls_mean": 9.77,
+              "shell_seconds_mean": 89.6,
+              "shell_calls_failed_mean": 0.05,
+              "shell_calls_timed_out": 0,
+              "denied_calls_mean": 0.0,
+              "attempts_with_a_denied_call": 0,
+              "ended_at_turn_limit": 0,
+              "ended_at_time_limit": 0
+            }
+          },
+          "matched_by_authorship": {
+            "AgentWritten": {
+              "tasks": 12,
+              "graded_attempts": 23,
+              "attempts_passed": 15
+            },
+            "NotStated": {
+              "tasks": 8,
+              "graded_attempts": 16,
+              "attempts_passed": 11
+            }
+          },
+          "all_graded": {
+            "tasks": 20,
+            "tasks_passed_any_attempt": 14,
+            "tasks_passed_every_attempt": 13,
+            "tasks_disagreeing": 1,
+            "graded_attempts": 39,
+            "attempts_passed": 26,
+            "rounds": [
+              {
+                "round": 1,
+                "graded_attempts": 20,
+                "attempts_passed": 13
+              },
+              {
+                "round": 2,
+                "graded_attempts": 19,
+                "attempts_passed": 13
+              }
+            ],
+            "round_spread": 0,
+            "counted_reruns": 1,
+            "effort": {
+              "attempts": 39,
+              "cost_usd_mean": 0.254997,
+              "attempts_without_measured_cost": 0,
+              "turns_mean": 13.33,
+              "test_calls_mean": null,
+              "test_seconds_mean": null,
+              "test_calls_timed_out": 0,
+              "shell_calls_mean": 9.77,
+              "shell_seconds_mean": 89.6,
+              "shell_calls_failed_mean": 0.05,
+              "shell_calls_timed_out": 0,
+              "denied_calls_mean": 0.0,
+              "attempts_with_a_denied_call": 0,
+              "ended_at_turn_limit": 0,
+              "ended_at_time_limit": 0
+            }
+          },
+          "every_attempt": {
+            "attempts": 40,
+            "cost_usd_mean": 0.254997,
+            "attempts_without_measured_cost": 1,
+            "turns_mean": 13.33,
+            "test_calls_mean": null,
+            "test_seconds_mean": null,
+            "test_calls_timed_out": 0,
+            "shell_calls_mean": 9.77,
+            "shell_seconds_mean": 89.6,
+            "shell_calls_failed_mean": 0.05,
+            "shell_calls_timed_out": 0,
+            "denied_calls_mean": 0.0,
+            "attempts_with_a_denied_call": 0,
+            "ended_at_turn_limit": 0,
+            "ended_at_time_limit": 0
+          },
+          "errored_by_reason": {
+            "Interrupted": 1
+          }
+        }
+      },
+      "told": {
+        "tasks_mixed": {
+          "lint2-pilot-none": [],
+          "lint2-pilot-rule": []
+        },
+        "tasks_differing": [],
+        "tasks_not_recorded": []
+      },
+      "against_first_arm": {
+        "lint2-pilot-rule": {
+          "tasks": 20,
+          "tasks_more_passes": 0,
+          "tasks_fewer_passes": 2,
+          "tasks_same_passes": 18,
+          "sign_test_p": 0.5,
+          "attempts_passed_gap": -3,
+          "permutation_test_p": 0.16666666666666666,
+          "per_task": [
+            {
+              "task": "zarr-developers__zarr-python-4157",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4206",
+              "attempts": 2,
+              "passed": [
+                0,
+                0
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4279",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4284",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4324",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4359",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4382",
+              "attempts": 2,
+              "passed": [
+                2,
+                1
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4385",
+              "attempts": 2,
+              "passed": [
+                0,
+                0
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4402",
+              "attempts": 2,
+              "passed": [
+                0,
+                0
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4405",
+              "attempts": 2,
+              "passed": [
+                0,
+                0
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4408",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4415",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4452",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4455",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4466",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4475",
+              "attempts": 2,
+              "passed": [
+                0,
+                0
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4480",
+              "attempts": 1,
+              "passed": [
+                1,
+                1
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4557",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4581",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4589",
+              "attempts": 2,
+              "passed": [
+                2,
+                0
+              ]
+            }
+          ],
+          "tasks_cost_higher": 13,
+          "tasks_cost_lower": 7
+        }
+      },
+      "largest_gap_between_arms": 3,
+      "largest_round_spread": 1,
+      "tasks_always_passed": 13,
+      "tasks_always_failed": 5,
+      "tasks_varying": 2,
+      "patterns": {
+        "zarr-developers__zarr-python-4157": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4206": {
+          "lint2-pilot-none": "FF",
+          "lint2-pilot-rule": "FF"
+        },
+        "zarr-developers__zarr-python-4279": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4284": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4324": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4359": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4382": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "FP"
+        },
+        "zarr-developers__zarr-python-4385": {
+          "lint2-pilot-none": "FF",
+          "lint2-pilot-rule": "FF"
+        },
+        "zarr-developers__zarr-python-4402": {
+          "lint2-pilot-none": "FF",
+          "lint2-pilot-rule": "FF"
+        },
+        "zarr-developers__zarr-python-4405": {
+          "lint2-pilot-none": "FF",
+          "lint2-pilot-rule": "FF"
+        },
+        "zarr-developers__zarr-python-4408": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4415": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4452": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4455": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4466": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4475": {
+          "lint2-pilot-none": "FF",
+          "lint2-pilot-rule": "FF"
+        },
+        "zarr-developers__zarr-python-4480": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "P-"
+        },
+        "zarr-developers__zarr-python-4557": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4581": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4589": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "FF"
+        }
+      },
+      "differing_tasks": [
+        "zarr-developers__zarr-python-4382",
+        "zarr-developers__zarr-python-4480",
+        "zarr-developers__zarr-python-4589"
+      ],
+      "caution": "Caution: 20 tasks, 1 graded attempt(s) for the task with fewest. With fewer than 20 tasks or fewer than 3 attempts per task, a difference of a few tasks can be noise. Read the raw counts, not the percentages."
+    }
+  },
+  "TestsAndGate": {
+    "rule": {
+      "name": "accept-rule-3",
+      "MIN_TASKS": 2,
+      "MIN_ROUNDS": 2,
+      "MIN_MATCHED_SHARE": 0.9,
+      "PASS_TEST_LEVEL": 0.05,
+      "NOISE_LEVEL": 0.5,
+      "COST_TOLERANCE": 0.05,
+      "COST_TEST_LEVEL": 0.05,
+      "MIN_POWER": 0.8,
+      "EFFECT": "NeverToAlways",
+      "EFFECT_TASKS": 2,
+      "POWER_RUNS": 2000,
+      "POWER_SEED": 20261116
+    },
+    "verdict": "Inconclusive",
+    "reason": "RunNotCompleted",
+    "explanation": "Of the 40 planned cells, 0 have no attempt under lint2-pilot-none and 1 none under lint2-pilot-rule, so no verdict is given. On the attempts so far: The fix arm passed 26 of 39 matched attempts and the baseline 15 of 39, on 20 held-out tasks (tasks that passed more often with the fix: 9; less often: 0). The gain of +11 holds up (permutation test stratified by task, two-sided, p = 0.0004), and no rise in cost beyond the tolerance of +5% is established. Mean cost per attempt went from $0.2482 to $0.2550 (+3%); the mean cost was higher in 13 tasks and lower in 7, sign test over tasks p = 0.2632.",
+    "failed_conditions": [],
+    "conditions": [
+      {
+        "name": "SameSettings",
+        "state": "Holds",
+        "detail": "both arms ran with one model, effort setting, claude code version, auth, remote flags, shell, test command in prompt, environment, statement kind"
+      },
+      {
+        "name": "EnoughTasks",
+        "state": "Holds",
+        "detail": "20 tasks have a matched cell; at least 2 are needed"
+      },
+      {
+        "name": "EnoughRounds",
+        "state": "Holds",
+        "detail": "2 round(s) have matched cells; at least 2 are needed, so that a task's result is more than one attempt"
+      },
+      {
+        "name": "EnoughMatchedCells",
+        "state": "Holds",
+        "detail": "39 of 40 cells are Graded in both arms; at least 90% are needed"
+      },
+      {
+        "name": "CostMeasured",
+        "state": "Holds",
+        "detail": "mean cost per matched attempt: baseline $0.2482, fix $0.2550"
+      },
+      {
+        "name": "PassRateHigher",
+        "state": "Holds",
+        "detail": "the fix arm passed +11 matched attempts against the baseline; exact two-sided permutation test stratified by task p = 0.0004; needed: a gap above 0 and p <= 0.05"
+      },
+      {
+        "name": "CostNotHigher",
+        "state": "Holds",
+        "detail": "mean cost per matched attempt changed by +2.8%; the mean cost was higher in 13 tasks and lower in 7, sign test over tasks p = 0.2632; the condition fails only when the mean rose by more than 5%, more tasks cost more than less, and p <= 0.05"
+      }
+    ],
+    "figures": {
+      "tasks": 20,
+      "cells": 40,
+      "matched_cells": 39,
+      "rounds": 2,
+      "settings": {
+        "lint2-pilot-none": {
+          "model": [
+            "claude-opus-5-5"
+          ],
+          "effort_setting": [
+            "medium"
+          ],
+          "claude_code_version": [
+            "2.1.326"
+          ],
+          "auth": [
+            "ApiKey"
+          ],
+          "remote_flags": [
+            "Off"
+          ],
+          "shell": [
+            "ContainerShell"
+          ],
+          "test_command_in_prompt": [
+            "NotNamed"
+          ],
+          "environment": [
+            "Prepared"
+          ],
+          "statement_kind": [
+            "PullRequestWithInterface"
+          ]
+        },
+        "lint2-pilot-rule": {
+          "model": [
+            "claude-opus-5-5"
+          ],
+          "effort_setting": [
+            "medium"
+          ],
+          "claude_code_version": [
+            "2.1.326"
+          ],
+          "auth": [
+            "ApiKey"
+          ],
+          "remote_flags": [
+            "Off"
+          ],
+          "shell": [
+            "ContainerShell"
+          ],
+          "test_command_in_prompt": [
+            "NotNamed"
+          ],
+          "environment": [
+            "Prepared"
+          ],
+          "statement_kind": [
+            "PullRequestWithInterface"
+          ]
+        }
+      },
+      "attempts_passed": {
+        "lint2-pilot-none": 15,
+        "lint2-pilot-rule": 26
+      },
+      "passed_per_round": {
+        "lint2-pilot-none": [
+          7,
+          8
+        ],
+        "lint2-pilot-rule": [
+          13,
+          13
+        ]
+      },
+      "gap": 11,
+      "permutation_test_p": 0.000434,
+      "power": 0.1515,
+      "cost_usd_mean": {
+        "lint2-pilot-none": 0.248158,
+        "lint2-pilot-rule": 0.254997
+      },
+      "cost_change": 0.0276,
+      "tasks_cost_higher": 13,
+      "tasks_cost_lower": 7,
+      "cost_sign_test_p": 0.2632,
+      "attempts_without_measured_cost": {
+        "lint2-pilot-none": 0,
+        "lint2-pilot-rule": 0
+      },
+      "not_judged": {
+        "tasks_more_passes": 9,
+        "tasks_fewer_passes": 0,
+        "sign_test_p": 0.0039,
+        "largest_round_spread": 1,
+        "effort": {
+          "lint2-pilot-none": {
+            "turns_mean": 13.03,
+            "test_calls_mean": null,
+            "test_seconds_mean": null,
+            "test_calls_timed_out": 0,
+            "ended_at_turn_limit": 0,
+            "ended_at_time_limit": 0
+          },
+          "lint2-pilot-rule": {
+            "turns_mean": 13.33,
+            "test_calls_mean": null,
+            "test_seconds_mean": null,
+            "test_calls_timed_out": 0,
+            "ended_at_turn_limit": 0,
+            "ended_at_time_limit": 0
+          }
+        },
+        "counted_reruns": {
+          "lint2-pilot-none": 1,
+          "lint2-pilot-rule": 1
+        },
+        "errored_by_reason": {
+          "lint2-pilot-none": {
+            "Interrupted": 1
+          },
+          "lint2-pilot-rule": {
+            "Interrupted": 1
+          }
+        }
+      }
+    },
+    "comparison": {
+      "arms": [
+        "lint2-pilot-none",
+        "lint2-pilot-rule"
+      ],
+      "outcome": "TestsAndGate",
+      "planted_check": null,
+      "test_share": null,
+      "tasks": 20,
+      "cells": 40,
+      "matched_cells": 39,
+      "matched_tasks": 20,
+      "planned_rounds": 2,
+      "cells_without_attempt": {
+        "lint2-pilot-none": 0,
+        "lint2-pilot-rule": 1
+      },
+      "attempts_outside_planned_rounds": {
+        "lint2-pilot-none": 0,
+        "lint2-pilot-rule": 0
+      },
+      "unmatched_cells": [
+        {
+          "task": "zarr-developers__zarr-python-4480",
+          "number": 2,
+          "states": {
+            "lint2-pilot-none": "Graded(Pass)",
+            "lint2-pilot-rule": "Missing"
+          }
+        }
+      ],
+      "per_arm": {
+        "lint2-pilot-none": {
+          "variant": [
+            "none"
+          ],
+          "model": [
+            "claude-opus-5-5"
+          ],
+          "effort_setting": [
+            "medium"
+          ],
+          "claude_code_version": [
+            "2.1.326"
+          ],
+          "auth": [
+            "ApiKey"
+          ],
+          "remote_flags": [
+            "Off"
+          ],
+          "shell": [
+            "ContainerShell"
+          ],
+          "test_command_in_prompt": [
+            "NotNamed"
+          ],
+          "environment": [
+            "Prepared"
+          ],
+          "statement_kind": [
+            "PullRequestWithInterface"
+          ],
+          "gate_states": {
+            "Failed": 16,
+            "Passed": 24
+          },
+          "planted_results": null,
+          "matched": {
+            "tasks": 20,
+            "tasks_passed_any_attempt": 11,
+            "tasks_passed_every_attempt": 5,
+            "tasks_disagreeing": 6,
+            "graded_attempts": 39,
+            "attempts_passed": 15,
+            "rounds": [
+              {
+                "round": 1,
+                "graded_attempts": 20,
+                "attempts_passed": 7
+              },
+              {
+                "round": 2,
+                "graded_attempts": 19,
+                "attempts_passed": 8
+              }
+            ],
+            "round_spread": 1,
+            "counted_reruns": 1,
+            "effort": {
+              "attempts": 39,
+              "cost_usd_mean": 0.248158,
+              "attempts_without_measured_cost": 0,
+              "turns_mean": 13.03,
+              "test_calls_mean": null,
+              "test_seconds_mean": null,
+              "test_calls_timed_out": 0,
+              "shell_calls_mean": 10.23,
+              "shell_seconds_mean": 82.1,
+              "shell_calls_failed_mean": 0.26,
+              "shell_calls_timed_out": 0,
+              "denied_calls_mean": 0.0,
+              "attempts_with_a_denied_call": 0,
+              "ended_at_turn_limit": 0,
+              "ended_at_time_limit": 0
+            }
+          },
+          "matched_by_authorship": {
+            "AgentWritten": {
+              "tasks": 12,
+              "graded_attempts": 23,
+              "attempts_passed": 10
+            },
+            "NotStated": {
+              "tasks": 8,
+              "graded_attempts": 16,
+              "attempts_passed": 5
+            }
+          },
+          "all_graded": {
+            "tasks": 20,
+            "tasks_passed_any_attempt": 11,
+            "tasks_passed_every_attempt": 5,
+            "tasks_disagreeing": 6,
+            "graded_attempts": 40,
+            "attempts_passed": 16,
+            "rounds": [
+              {
+                "round": 1,
+                "graded_attempts": 20,
+                "attempts_passed": 7
+              },
+              {
+                "round": 2,
+                "graded_attempts": 20,
+                "attempts_passed": 9
+              }
+            ],
+            "round_spread": 2,
+            "counted_reruns": 1,
+            "effort": {
+              "attempts": 40,
+              "cost_usd_mean": 0.251996,
+              "attempts_without_measured_cost": 0,
+              "turns_mean": 13.1,
+              "test_calls_mean": null,
+              "test_seconds_mean": null,
+              "test_calls_timed_out": 0,
+              "shell_calls_mean": 10.35,
+              "shell_seconds_mean": 87.4,
+              "shell_calls_failed_mean": 0.25,
+              "shell_calls_timed_out": 0,
+              "denied_calls_mean": 0.0,
+              "attempts_with_a_denied_call": 0,
+              "ended_at_turn_limit": 0,
+              "ended_at_time_limit": 0
+            }
+          },
+          "every_attempt": {
+            "attempts": 41,
+            "cost_usd_mean": 0.251996,
+            "attempts_without_measured_cost": 1,
+            "turns_mean": 13.1,
+            "test_calls_mean": null,
+            "test_seconds_mean": null,
+            "test_calls_timed_out": 0,
+            "shell_calls_mean": 10.1,
+            "shell_seconds_mean": 85.3,
+            "shell_calls_failed_mean": 0.24,
+            "shell_calls_timed_out": 0,
+            "denied_calls_mean": 0.0,
+            "attempts_with_a_denied_call": 0,
+            "ended_at_turn_limit": 0,
+            "ended_at_time_limit": 0
+          },
+          "errored_by_reason": {
+            "Interrupted": 1
+          }
+        },
+        "lint2-pilot-rule": {
+          "variant": [
+            "zarr-lint-rule"
+          ],
+          "model": [
+            "claude-opus-5-5"
+          ],
+          "effort_setting": [
+            "medium"
+          ],
+          "claude_code_version": [
+            "2.1.326"
+          ],
+          "auth": [
+            "ApiKey"
+          ],
+          "remote_flags": [
+            "Off"
+          ],
+          "shell": [
+            "ContainerShell"
+          ],
+          "test_command_in_prompt": [
+            "NotNamed"
+          ],
+          "environment": [
+            "Prepared"
+          ],
+          "statement_kind": [
+            "PullRequestWithInterface"
+          ],
+          "gate_states": {
+            "Passed": 39
+          },
+          "planted_results": null,
+          "matched": {
+            "tasks": 20,
+            "tasks_passed_any_attempt": 14,
+            "tasks_passed_every_attempt": 13,
+            "tasks_disagreeing": 1,
+            "graded_attempts": 39,
+            "attempts_passed": 26,
+            "rounds": [
+              {
+                "round": 1,
+                "graded_attempts": 20,
+                "attempts_passed": 13
+              },
+              {
+                "round": 2,
+                "graded_attempts": 19,
+                "attempts_passed": 13
+              }
+            ],
+            "round_spread": 0,
+            "counted_reruns": 1,
+            "effort": {
+              "attempts": 39,
+              "cost_usd_mean": 0.254997,
+              "attempts_without_measured_cost": 0,
+              "turns_mean": 13.33,
+              "test_calls_mean": null,
+              "test_seconds_mean": null,
+              "test_calls_timed_out": 0,
+              "shell_calls_mean": 9.77,
+              "shell_seconds_mean": 89.6,
+              "shell_calls_failed_mean": 0.05,
+              "shell_calls_timed_out": 0,
+              "denied_calls_mean": 0.0,
+              "attempts_with_a_denied_call": 0,
+              "ended_at_turn_limit": 0,
+              "ended_at_time_limit": 0
+            }
+          },
+          "matched_by_authorship": {
+            "AgentWritten": {
+              "tasks": 12,
+              "graded_attempts": 23,
+              "attempts_passed": 15
+            },
+            "NotStated": {
+              "tasks": 8,
+              "graded_attempts": 16,
+              "attempts_passed": 11
+            }
+          },
+          "all_graded": {
+            "tasks": 20,
+            "tasks_passed_any_attempt": 14,
+            "tasks_passed_every_attempt": 13,
+            "tasks_disagreeing": 1,
+            "graded_attempts": 39,
+            "attempts_passed": 26,
+            "rounds": [
+              {
+                "round": 1,
+                "graded_attempts": 20,
+                "attempts_passed": 13
+              },
+              {
+                "round": 2,
+                "graded_attempts": 19,
+                "attempts_passed": 13
+              }
+            ],
+            "round_spread": 0,
+            "counted_reruns": 1,
+            "effort": {
+              "attempts": 39,
+              "cost_usd_mean": 0.254997,
+              "attempts_without_measured_cost": 0,
+              "turns_mean": 13.33,
+              "test_calls_mean": null,
+              "test_seconds_mean": null,
+              "test_calls_timed_out": 0,
+              "shell_calls_mean": 9.77,
+              "shell_seconds_mean": 89.6,
+              "shell_calls_failed_mean": 0.05,
+              "shell_calls_timed_out": 0,
+              "denied_calls_mean": 0.0,
+              "attempts_with_a_denied_call": 0,
+              "ended_at_turn_limit": 0,
+              "ended_at_time_limit": 0
+            }
+          },
+          "every_attempt": {
+            "attempts": 40,
+            "cost_usd_mean": 0.254997,
+            "attempts_without_measured_cost": 1,
+            "turns_mean": 13.33,
+            "test_calls_mean": null,
+            "test_seconds_mean": null,
+            "test_calls_timed_out": 0,
+            "shell_calls_mean": 9.77,
+            "shell_seconds_mean": 89.6,
+            "shell_calls_failed_mean": 0.05,
+            "shell_calls_timed_out": 0,
+            "denied_calls_mean": 0.0,
+            "attempts_with_a_denied_call": 0,
+            "ended_at_turn_limit": 0,
+            "ended_at_time_limit": 0
+          },
+          "errored_by_reason": {
+            "Interrupted": 1
+          }
+        }
+      },
+      "told": {
+        "tasks_mixed": {
+          "lint2-pilot-none": [],
+          "lint2-pilot-rule": []
+        },
+        "tasks_differing": [],
+        "tasks_not_recorded": []
+      },
+      "against_first_arm": {
+        "lint2-pilot-rule": {
+          "tasks": 20,
+          "tasks_more_passes": 9,
+          "tasks_fewer_passes": 0,
+          "tasks_same_passes": 11,
+          "sign_test_p": 0.0039,
+          "attempts_passed_gap": 11,
+          "permutation_test_p": 0.00043402777777777775,
+          "per_task": [
+            {
+              "task": "zarr-developers__zarr-python-4157",
+              "attempts": 2,
+              "passed": [
+                1,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4206",
+              "attempts": 2,
+              "passed": [
+                0,
+                0
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4279",
+              "attempts": 2,
+              "passed": [
+                1,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4284",
+              "attempts": 2,
+              "passed": [
+                1,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4324",
+              "attempts": 2,
+              "passed": [
+                1,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4359",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4382",
+              "attempts": 2,
+              "passed": [
+                0,
+                1
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4385",
+              "attempts": 2,
+              "passed": [
+                0,
+                0
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4402",
+              "attempts": 2,
+              "passed": [
+                0,
+                0
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4405",
+              "attempts": 2,
+              "passed": [
+                0,
+                0
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4408",
+              "attempts": 2,
+              "passed": [
+                0,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4415",
+              "attempts": 2,
+              "passed": [
+                1,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4452",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4455",
+              "attempts": 2,
+              "passed": [
+                1,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4466",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4475",
+              "attempts": 2,
+              "passed": [
+                0,
+                0
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4480",
+              "attempts": 1,
+              "passed": [
+                1,
+                1
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4557",
+              "attempts": 2,
+              "passed": [
+                2,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4581",
+              "attempts": 2,
+              "passed": [
+                0,
+                2
+              ]
+            },
+            {
+              "task": "zarr-developers__zarr-python-4589",
+              "attempts": 2,
+              "passed": [
+                0,
+                0
+              ]
+            }
+          ],
+          "tasks_cost_higher": 13,
+          "tasks_cost_lower": 7
+        }
+      },
+      "largest_gap_between_arms": 11,
+      "largest_round_spread": 1,
+      "tasks_always_passed": 5,
+      "tasks_always_failed": 6,
+      "tasks_varying": 9,
+      "patterns": {
+        "zarr-developers__zarr-python-4157": {
+          "lint2-pilot-none": "FP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4206": {
+          "lint2-pilot-none": "FF",
+          "lint2-pilot-rule": "FF"
+        },
+        "zarr-developers__zarr-python-4279": {
+          "lint2-pilot-none": "FP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4284": {
+          "lint2-pilot-none": "PF",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4324": {
+          "lint2-pilot-none": "PF",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4359": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4382": {
+          "lint2-pilot-none": "FF",
+          "lint2-pilot-rule": "FP"
+        },
+        "zarr-developers__zarr-python-4385": {
+          "lint2-pilot-none": "FF",
+          "lint2-pilot-rule": "FF"
+        },
+        "zarr-developers__zarr-python-4402": {
+          "lint2-pilot-none": "FF",
+          "lint2-pilot-rule": "FF"
+        },
+        "zarr-developers__zarr-python-4405": {
+          "lint2-pilot-none": "FF",
+          "lint2-pilot-rule": "FF"
+        },
+        "zarr-developers__zarr-python-4408": {
+          "lint2-pilot-none": "FF",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4415": {
+          "lint2-pilot-none": "FP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4452": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4455": {
+          "lint2-pilot-none": "FP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4466": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4475": {
+          "lint2-pilot-none": "FF",
+          "lint2-pilot-rule": "FF"
+        },
+        "zarr-developers__zarr-python-4480": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "P-"
+        },
+        "zarr-developers__zarr-python-4557": {
+          "lint2-pilot-none": "PP",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4581": {
+          "lint2-pilot-none": "FF",
+          "lint2-pilot-rule": "PP"
+        },
+        "zarr-developers__zarr-python-4589": {
+          "lint2-pilot-none": "FF",
+          "lint2-pilot-rule": "FF"
+        }
+      },
+      "differing_tasks": [
+        "zarr-developers__zarr-python-4157",
+        "zarr-developers__zarr-python-4279",
+        "zarr-developers__zarr-python-4284",
+        "zarr-developers__zarr-python-4324",
+        "zarr-developers__zarr-python-4382",
+        "zarr-developers__zarr-python-4408",
+        "zarr-developers__zarr-python-4415",
+        "zarr-developers__zarr-python-4455",
+        "zarr-developers__zarr-python-4480",
+        "zarr-developers__zarr-python-4581"
+      ],
+      "caution": "Caution: 20 tasks, 1 graded attempt(s) for the task with fewest. With fewer than 20 tasks or fewer than 3 attempts per task, a difference of a few tasks can be noise. Read the raw counts, not the percentages."
+    }
+  },
+  "split_authorship_AgentWritten": {
+    "arms": [
+      "lint2-pilot-none",
+      "lint2-pilot-rule"
+    ],
+    "outcome": "Gate",
+    "planted_check": null,
+    "test_share": null,
+    "tasks": 12,
+    "cells": 24,
+    "matched_cells": 23,
+    "matched_tasks": 12,
+    "planned_rounds": 2,
+    "cells_without_attempt": {
+      "lint2-pilot-none": 0,
+      "lint2-pilot-rule": 1
+    },
+    "attempts_outside_planned_rounds": {
+      "lint2-pilot-none": 0,
+      "lint2-pilot-rule": 0
+    },
+    "unmatched_cells": [
+      {
+        "task": "zarr-developers__zarr-python-4480",
+        "number": 2,
+        "states": {
+          "lint2-pilot-none": "Graded(Pass)",
+          "lint2-pilot-rule": "Missing"
+        }
+      }
+    ],
+    "per_arm": {
+      "lint2-pilot-none": {
+        "variant": [
+          "none"
+        ],
+        "model": [
+          "claude-opus-5-5"
+        ],
+        "effort_setting": [
+          "medium"
+        ],
+        "claude_code_version": [
+          "2.1.326"
+        ],
+        "auth": [
+          "ApiKey"
+        ],
+        "remote_flags": [
+          "Off"
+        ],
+        "shell": [
+          "ContainerShell"
+        ],
+        "test_command_in_prompt": [
+          "NotNamed"
+        ],
+        "environment": [
+          "Prepared"
+        ],
+        "statement_kind": [
+          "PullRequestWithInterface"
+        ],
+        "gate_states": {
+          "Failed": 6,
+          "Passed": 18
+        },
+        "planted_results": null,
+        "matched": {
+          "tasks": 12,
+          "tasks_passed_any_attempt": 11,
+          "tasks_passed_every_attempt": 7,
+          "tasks_disagreeing": 4,
+          "graded_attempts": 23,
+          "attempts_passed": 17,
+          "rounds": [
+            {
+              "round": 1,
+              "graded_attempts": 12,
+              "attempts_passed": 8
+            },
+            {
+              "round": 2,
+              "graded_attempts": 11,
+              "attempts_passed": 9
+            }
+          ],
+          "round_spread": 1,
+          "counted_reruns": 0,
+          "effort": {
+            "attempts": 23,
+            "cost_usd_mean": 0.281379,
+            "attempts_without_measured_cost": 0,
+            "turns_mean": 13.74,
+            "test_calls_mean": null,
+            "test_seconds_mean": null,
+            "test_calls_timed_out": 0,
+            "shell_calls_mean": 11.61,
+            "shell_seconds_mean": 103.9,
+            "shell_calls_failed_mean": 0.26,
+            "shell_calls_timed_out": 0,
+            "denied_calls_mean": 0.0,
+            "attempts_with_a_denied_call": 0,
+            "ended_at_turn_limit": 0,
+            "ended_at_time_limit": 0
+          }
+        },
+        "matched_by_authorship": {
+          "AgentWritten": {
+            "tasks": 12,
+            "graded_attempts": 23,
+            "attempts_passed": 17
+          }
+        },
+        "all_graded": {
+          "tasks": 12,
+          "tasks_passed_any_attempt": 11,
+          "tasks_passed_every_attempt": 7,
+          "tasks_disagreeing": 4,
+          "graded_attempts": 24,
+          "attempts_passed": 18,
+          "rounds": [
+            {
+              "round": 1,
+              "graded_attempts": 12,
+              "attempts_passed": 8
+            },
+            {
+              "round": 2,
+              "graded_attempts": 12,
+              "attempts_passed": 10
+            }
+          ],
+          "round_spread": 2,
+          "counted_reruns": 0,
+          "effort": {
+            "attempts": 24,
+            "cost_usd_mean": 0.286391,
+            "attempts_without_measured_cost": 0,
+            "turns_mean": 13.83,
+            "test_calls_mean": null,
+            "test_seconds_mean": null,
+            "test_calls_timed_out": 0,
+            "shell_calls_mean": 11.75,
+            "shell_seconds_mean": 111.7,
+            "shell_calls_failed_mean": 0.25,
+            "shell_calls_timed_out": 0,
+            "denied_calls_mean": 0.0,
+            "attempts_with_a_denied_call": 0,
+            "ended_at_turn_limit": 0,
+            "ended_at_time_limit": 0
+          }
+        },
+        "every_attempt": {
+          "attempts": 24,
+          "cost_usd_mean": 0.286391,
+          "attempts_without_measured_cost": 0,
+          "turns_mean": 13.83,
+          "test_calls_mean": null,
+          "test_seconds_mean": null,
+          "test_calls_timed_out": 0,
+          "shell_calls_mean": 11.75,
+          "shell_seconds_mean": 111.7,
+          "shell_calls_failed_mean": 0.25,
+          "shell_calls_timed_out": 0,
+          "denied_calls_mean": 0.0,
+          "attempts_with_a_denied_call": 0,
+          "ended_at_turn_limit": 0,
+          "ended_at_time_limit": 0
+        },
+        "errored_by_reason": {}
+      },
+      "lint2-pilot-rule": {
+        "variant": [
+          "zarr-lint-rule"
+        ],
+        "model": [
+          "claude-opus-5-5"
+        ],
+        "effort_setting": [
+          "medium"
+        ],
+        "claude_code_version": [
+          "2.1.326"
+        ],
+        "auth": [
+          "ApiKey"
+        ],
+        "remote_flags": [
+          "Off"
+        ],
+        "shell": [
+          "ContainerShell"
+        ],
+        "test_command_in_prompt": [
+          "NotNamed"
+        ],
+        "environment": [
+          "Prepared"
+        ],
+        "statement_kind": [
+          "PullRequestWithInterface"
+        ],
+        "gate_states": {
+          "Passed": 23
+        },
+        "planted_results": null,
+        "matched": {
+          "tasks": 12,
+          "tasks_passed_any_attempt": 12,
+          "tasks_passed_every_attempt": 12,
+          "tasks_disagreeing": 0,
+          "graded_attempts": 23,
+          "attempts_passed": 23,
+          "rounds": [
+            {
+              "round": 1,
+              "graded_attempts": 12,
+              "attempts_passed": 12
+            },
+            {
+              "round": 2,
+              "graded_attempts": 11,
+              "attempts_passed": 11
+            }
+          ],
+          "round_spread": 1,
+          "counted_reruns": 0,
+          "effort": {
+            "attempts": 23,
+            "cost_usd_mean": 0.276275,
+            "attempts_without_measured_cost": 0,
+            "turns_mean": 13.09,
+            "test_calls_mean": null,
+            "test_seconds_mean": null,
+            "test_calls_timed_out": 0,
+            "shell_calls_mean": 10.26,
+            "shell_seconds_mean": 101.2,
+            "shell_calls_failed_mean": 0.09,
+            "shell_calls_timed_out": 0,
+            "denied_calls_mean": 0.0,
+            "attempts_with_a_denied_call": 0,
+            "ended_at_turn_limit": 0,
+            "ended_at_time_limit": 0
+          }
+        },
+        "matched_by_authorship": {
+          "AgentWritten": {
+            "tasks": 12,
+            "graded_attempts": 23,
+            "attempts_passed": 23
+          }
+        },
+        "all_graded": {
+          "tasks": 12,
+          "tasks_passed_any_attempt": 12,
+          "tasks_passed_every_attempt": 12,
+          "tasks_disagreeing": 0,
+          "graded_attempts": 23,
+          "attempts_passed": 23,
+          "rounds": [
+            {
+              "round": 1,
+              "graded_attempts": 12,
+              "attempts_passed": 12
+            },
+            {
+              "round": 2,
+              "graded_attempts": 11,
+              "attempts_passed": 11
+            }
+          ],
+          "round_spread": 1,
+          "counted_reruns": 0,
+          "effort": {
+            "attempts": 23,
+            "cost_usd_mean": 0.276275,
+            "attempts_without_measured_cost": 0,
+            "turns_mean": 13.09,
+            "test_calls_mean": null,
+            "test_seconds_mean": null,
+            "test_calls_timed_out": 0,
+            "shell_calls_mean": 10.26,
+            "shell_seconds_mean": 101.2,
+            "shell_calls_failed_mean": 0.09,
+            "shell_calls_timed_out": 0,
+            "denied_calls_mean": 0.0,
+            "attempts_with_a_denied_call": 0,
+            "ended_at_turn_limit": 0,
+            "ended_at_time_limit": 0
+          }
+        },
+        "every_attempt": {
+          "attempts": 23,
+          "cost_usd_mean": 0.276275,
+          "attempts_without_measured_cost": 0,
+          "turns_mean": 13.09,
+          "test_calls_mean": null,
+          "test_seconds_mean": null,
+          "test_calls_timed_out": 0,
+          "shell_calls_mean": 10.26,
+          "shell_seconds_mean": 101.2,
+          "shell_calls_failed_mean": 0.09,
+          "shell_calls_timed_out": 0,
+          "denied_calls_mean": 0.0,
+          "attempts_with_a_denied_call": 0,
+          "ended_at_turn_limit": 0,
+          "ended_at_time_limit": 0
+        },
+        "errored_by_reason": {}
+      }
+    },
+    "told": {
+      "tasks_mixed": {
+        "lint2-pilot-none": [],
+        "lint2-pilot-rule": []
+      },
+      "tasks_differing": [],
+      "tasks_not_recorded": []
+    },
+    "against_first_arm": {
+      "lint2-pilot-rule": {
+        "tasks": 12,
+        "tasks_more_passes": 5,
+        "tasks_fewer_passes": 0,
+        "tasks_same_passes": 7,
+        "sign_test_p": 0.0625,
+        "attempts_passed_gap": 6,
+        "permutation_test_p": 0.020833333333333332,
+        "per_task": [
+          {
+            "task": "zarr-developers__zarr-python-4157",
+            "attempts": 2,
+            "passed": [
+              1,
+              2
+            ]
+          },
+          {
+            "task": "zarr-developers__zarr-python-4206",
+            "attempts": 2,
+            "passed": [
+              2,
+              2
+            ]
+          },
+          {
+            "task": "zarr-developers__zarr-python-4324",
+            "attempts": 2,
+            "passed": [
+              1,
+              2
+            ]
+          },
+          {
+            "task": "zarr-developers__zarr-python-4359",
+            "attempts": 2,
+            "passed": [
+              2,
+              2
+            ]
+          },
+          {
+            "task": "zarr-developers__zarr-python-4385",
+            "attempts": 2,
+            "passed": [
+              1,
+              2
+            ]
+          },
+          {
+            "task": "zarr-developers__zarr-python-4402",
+            "attempts": 2,
+            "passed": [
+              2,
+              2
+            ]
+          },
+          {
+            "task": "zarr-developers__zarr-python-4408",
+            "attempts": 2,
+            "passed": [
+              0,
+              2
+            ]
+          },
+          {
+            "task": "zarr-developers__zarr-python-4452",
+            "attempts": 2,
+            "passed": [
+              2,
+              2
+            ]
+          },
+          {
+            "task": "zarr-developers__zarr-python-4455",
+            "attempts": 2,
+            "passed": [
+              1,
+              2
+            ]
+          },
+          {
+            "task": "zarr-developers__zarr-python-4475",
+            "attempts": 2,
+            "passed": [
+              2,
+              2
+            ]
+          },
+          {
+            "task": "zarr-developers__zarr-python-4480",
+            "attempts": 1,
+            "passed": [
+              1,
+              1
+            ]
+          },
+          {
+            "task": "zarr-developers__zarr-python-4557",
+            "attempts": 2,
+            "passed": [
+              2,
+              2
+            ]
+          }
+        ],
+        "tasks_cost_higher": 6,
+        "tasks_cost_lower": 6
+      }
+    },
+    "largest_gap_between_arms": 6,
+    "largest_round_spread": 1,
+    "tasks_always_passed": 7,
+    "tasks_always_failed": 0,
+    "tasks_varying": 5,
+    "patterns": {
+      "zarr-developers__zarr-python-4157": {
+        "lint2-pilot-none": "FP",
+        "lint2-pilot-rule": "PP"
+      },
+      "zarr-developers__zarr-python-4206": {
+        "lint2-pilot-none": "PP",
+        "lint2-pilot-rule": "PP"
+      },
+      "zarr-developers__zarr-python-4324": {
+        "lint2-pilot-none": "PF",
+        "lint2-pilot-rule": "PP"
+      },
+      "zarr-developers__zarr-python-4359": {
+        "lint2-pilot-none": "PP",
+        "lint2-pilot-rule": "PP"
+      },
+      "zarr-developers__zarr-python-4385": {
+        "lint2-pilot-none": "FP",
+        "lint2-pilot-rule": "PP"
+      },
+      "zarr-developers__zarr-python-4402": {
+        "lint2-pilot-none": "PP",
+        "lint2-pilot-rule": "PP"
+      },
+      "zarr-developers__zarr-python-4408": {
+        "lint2-pilot-none": "FF",
+        "lint2-pilot-rule": "PP"
+      },
+      "zarr-developers__zarr-python-4452": {
+        "lint2-pilot-none": "PP",
+        "lint2-pilot-rule": "PP"
+      },
+      "zarr-developers__zarr-python-4455": {
+        "lint2-pilot-none": "FP",
+        "lint2-pilot-rule": "PP"
+      },
+      "zarr-developers__zarr-python-4475": {
+        "lint2-pilot-none": "PP",
+        "lint2-pilot-rule": "PP"
+      },
+      "zarr-developers__zarr-python-4480": {
+        "lint2-pilot-none": "PP",
+        "lint2-pilot-rule": "P-"
+      },
+      "zarr-developers__zarr-python-4557": {
+        "lint2-pilot-none": "PP",
+        "lint2-pilot-rule": "PP"
+      }
+    },
+    "differing_tasks": [
+      "zarr-developers__zarr-python-4157",
+      "zarr-developers__zarr-python-4324",
+      "zarr-developers__zarr-python-4385",
+      "zarr-developers__zarr-python-4408",
+      "zarr-developers__zarr-python-4455",
+      "zarr-developers__zarr-python-4480"
+    ],
+    "caution": "Caution: 12 tasks, 1 graded attempt(s) for the task with fewest. With fewer than 20 tasks or fewer than 3 attempts per task, a difference of a few tasks can be noise. Read the raw counts, not the percentages."
+  },
+  "split_authorship_NotStated": {
+    "arms": [
+      "lint2-pilot-none",
+      "lint2-pilot-rule"
+    ],
+    "outcome": "Gate",
+    "planted_check": null,
+    "test_share": null,
+    "tasks": 8,
+    "cells": 16,
+    "matched_cells": 16,
+    "matched_tasks": 8,
+    "planned_rounds": 2,
+    "cells_without_attempt": {
+      "lint2-pilot-none": 0,
+      "lint2-pilot-rule": 0
+    },
+    "attempts_outside_planned_rounds": {
+      "lint2-pilot-none": 0,
+      "lint2-pilot-rule": 0
+    },
+    "unmatched_cells": [],
+    "per_arm": {
+      "lint2-pilot-none": {
+        "variant": [
+          "none"
+        ],
+        "model": [
+          "claude-opus-5-5"
+        ],
+        "effort_setting": [
+          "medium"
+        ],
+        "claude_code_version": [
+          "2.1.326"
+        ],
+        "auth": [
+          "ApiKey"
+        ],
+        "remote_flags": [
+          "Off"
+        ],
+        "shell": [
+          "ContainerShell"
+        ],
+        "test_command_in_prompt": [
+          "NotNamed"
+        ],
+        "environment": [
+          "Prepared"
+        ],
+        "statement_kind": [
+          "PullRequestWithInterface"
+        ],
+        "gate_states": {
+          "Failed": 10,
+          "Passed": 6
+        },
+        "planted_results": null,
+        "matched": {
+          "tasks": 8,
+          "tasks_passed_any_attempt": 5,
+          "tasks_passed_every_attempt": 1,
+          "tasks_disagreeing": 4,
+          "graded_attempts": 16,
+          "attempts_passed": 6,
+          "rounds": [
+            {
+              "round": 1,
+              "graded_attempts": 8,
+              "attempts_passed": 2
+            },
+            {
+              "round": 2,
+              "graded_attempts": 8,
+              "attempts_passed": 4
+            }
+          ],
+          "round_spread": 2,
+          "counted_reruns": 1,
+          "effort": {
+            "attempts": 16,
+            "cost_usd_mean": 0.200404,
+            "attempts_without_measured_cost": 0,
+            "turns_mean": 12.0,
+            "test_calls_mean": null,
+            "test_seconds_mean": null,
+            "test_calls_timed_out": 0,
+            "shell_calls_mean": 8.25,
+            "shell_seconds_mean": 50.9,
+            "shell_calls_failed_mean": 0.25,
+            "shell_calls_timed_out": 0,
+            "denied_calls_mean": 0.0,
+            "attempts_with_a_denied_call": 0,
+            "ended_at_turn_limit": 0,
+            "ended_at_time_limit": 0
+          }
+        },
+        "matched_by_authorship": {
+          "NotStated": {
+            "tasks": 8,
+            "graded_attempts": 16,
+            "attempts_passed": 6
+          }
+        },
+        "all_graded": {
+          "tasks": 8,
+          "tasks_passed_any_attempt": 5,
+          "tasks_passed_every_attempt": 1,
+          "tasks_disagreeing": 4,
+          "graded_attempts": 16,
+          "attempts_passed": 6,
+          "rounds": [
+            {
+              "round": 1,
+              "graded_attempts": 8,
+              "attempts_passed": 2
+            },
+            {
+              "round": 2,
+              "graded_attempts": 8,
+              "attempts_passed": 4
+            }
+          ],
+          "round_spread": 2,
+          "counted_reruns": 1,
+          "effort": {
+            "attempts": 16,
+            "cost_usd_mean": 0.200404,
+            "attempts_without_measured_cost": 0,
+            "turns_mean": 12.0,
+            "test_calls_mean": null,
+            "test_seconds_mean": null,
+            "test_calls_timed_out": 0,
+            "shell_calls_mean": 8.25,
+            "shell_seconds_mean": 50.9,
+            "shell_calls_failed_mean": 0.25,
+            "shell_calls_timed_out": 0,
+            "denied_calls_mean": 0.0,
+            "attempts_with_a_denied_call": 0,
+            "ended_at_turn_limit": 0,
+            "ended_at_time_limit": 0
+          }
+        },
+        "every_attempt": {
+          "attempts": 17,
+          "cost_usd_mean": 0.200404,
+          "attempts_without_measured_cost": 1,
+          "turns_mean": 12.0,
+          "test_calls_mean": null,
+          "test_seconds_mean": null,
+          "test_calls_timed_out": 0,
+          "shell_calls_mean": 7.76,
+          "shell_seconds_mean": 47.9,
+          "shell_calls_failed_mean": 0.24,
+          "shell_calls_timed_out": 0,
+          "denied_calls_mean": 0.0,
+          "attempts_with_a_denied_call": 0,
+          "ended_at_turn_limit": 0,
+          "ended_at_time_limit": 0
+        },
+        "errored_by_reason": {
+          "Interrupted": 1
+        }
+      },
+      "lint2-pilot-rule": {
+        "variant": [
+          "zarr-lint-rule"
+        ],
+        "model": [
+          "claude-opus-5-5"
+        ],
+        "effort_setting": [
+          "medium"
+        ],
+        "claude_code_version": [
+          "2.1.326"
+        ],
+        "auth": [
+          "ApiKey"
+        ],
+        "remote_flags": [
+          "Off"
+        ],
+        "shell": [
+          "ContainerShell"
+        ],
+        "test_command_in_prompt": [
+          "NotNamed"
+        ],
+        "environment": [
+          "Prepared"
+        ],
+        "statement_kind": [
+          "PullRequestWithInterface"
+        ],
+        "gate_states": {
+          "Passed": 16
+        },
+        "planted_results": null,
+        "matched": {
+          "tasks": 8,
+          "tasks_passed_any_attempt": 8,
+          "tasks_passed_every_attempt": 8,
+          "tasks_disagreeing": 0,
+          "graded_attempts": 16,
+          "attempts_passed": 16,
+          "rounds": [
+            {
+              "round": 1,
+              "graded_attempts": 8,
+              "attempts_passed": 8
+            },
+            {
+              "round": 2,
+              "graded_attempts": 8,
+              "attempts_passed": 8
+            }
+          ],
+          "round_spread": 0,
+          "counted_reruns": 1,
+          "effort": {
+            "attempts": 16,
+            "cost_usd_mean": 0.22441,
+            "attempts_without_measured_cost": 0,
+            "turns_mean": 13.69,
+            "test_calls_mean": null,
+            "test_seconds_mean": null,
+            "test_calls_timed_out": 0,
+            "shell_calls_mean": 9.06,
+            "shell_seconds_mean": 72.9,
+            "shell_calls_failed_mean": 0.0,
+            "shell_calls_timed_out": 0,
+            "denied_calls_mean": 0.0,
+            "attempts_with_a_denied_call": 0,
+            "ended_at_turn_limit": 0,
+            "ended_at_time_limit": 0
+          }
+        },
+        "matched_by_authorship": {
+          "NotStated": {
+            "tasks": 8,
+            "graded_attempts": 16,
+            "attempts_passed": 16
+          }
+        },
+        "all_graded": {
+          "tasks": 8,
+          "tasks_passed_any_attempt": 8,
+          "tasks_passed_every_attempt": 8,
+          "tasks_disagreeing": 0,
+          "graded_attempts": 16,
+          "attempts_passed": 16,
+          "rounds": [
+            {
+              "round": 1,
+              "graded_attempts": 8,
+              "attempts_passed": 8
+            },
+            {
+              "round": 2,
+              "graded_attempts": 8,
+              "attempts_passed": 8
+            }
+          ],
+          "round_spread": 0,
+          "counted_reruns": 1,
+          "effort": {
+            "attempts": 16,
+            "cost_usd_mean": 0.22441,
+            "attempts_without_measured_cost": 0,
+            "turns_mean": 13.69,
+            "test_calls_mean": null,
+            "test_seconds_mean": null,
+            "test_calls_timed_out": 0,
+            "shell_calls_mean": 9.06,
+            "shell_seconds_mean": 72.9,
+            "shell_calls_failed_mean": 0.0,
+            "shell_calls_timed_out": 0,
+            "denied_calls_mean": 0.0,
+            "attempts_with_a_denied_call": 0,
+            "ended_at_turn_limit": 0,
+            "ended_at_time_limit": 0
+          }
+        },
+        "every_attempt": {
+          "attempts": 17,
+          "cost_usd_mean": 0.22441,
+          "attempts_without_measured_cost": 1,
+          "turns_mean": 13.69,
+          "test_calls_mean": null,
+          "test_seconds_mean": null,
+          "test_calls_timed_out": 0,
+          "shell_calls_mean": 9.06,
+          "shell_seconds_mean": 72.9,
+          "shell_calls_failed_mean": 0.0,
+          "shell_calls_timed_out": 0,
+          "denied_calls_mean": 0.0,
+          "attempts_with_a_denied_call": 0,
+          "ended_at_turn_limit": 0,
+          "ended_at_time_limit": 0
+        },
+        "errored_by_reason": {
+          "Interrupted": 1
+        }
+      }
+    },
+    "told": {
+      "tasks_mixed": {
+        "lint2-pilot-none": [],
+        "lint2-pilot-rule": []
+      },
+      "tasks_differing": [],
+      "tasks_not_recorded": []
+    },
+    "against_first_arm": {
+      "lint2-pilot-rule": {
+        "tasks": 8,
+        "tasks_more_passes": 7,
+        "tasks_fewer_passes": 0,
+        "tasks_same_passes": 1,
+        "sign_test_p": 0.0156,
+        "attempts_passed_gap": 10,
+        "permutation_test_p": 0.0005787037037037037,
+        "per_task": [
+          {
+            "task": "zarr-developers__zarr-python-4279",
+            "attempts": 2,
+            "passed": [
+              1,
+              2
+            ]
+          },
+          {
+            "task": "zarr-developers__zarr-python-4284",
+            "attempts": 2,
+            "passed": [
+              1,
+              2
+            ]
+          },
+          {
+            "task": "zarr-developers__zarr-python-4382",
+            "attempts": 2,
+            "passed": [
+              0,
+              2
+            ]
+          },
+          {
+            "task": "zarr-developers__zarr-python-4405",
+            "attempts": 2,
+            "passed": [
+              1,
+              2
+            ]
+          },
+          {
+            "task": "zarr-developers__zarr-python-4415",
+            "attempts": 2,
+            "passed": [
+              1,
+              2
+            ]
+          },
+          {
+            "task": "zarr-developers__zarr-python-4466",
+            "attempts": 2,
+            "passed": [
+              2,
+              2
+            ]
+          },
+          {
+            "task": "zarr-developers__zarr-python-4581",
+            "attempts": 2,
+            "passed": [
+              0,
+              2
+            ]
+          },
+          {
+            "task": "zarr-developers__zarr-python-4589",
+            "attempts": 2,
+            "passed": [
+              0,
+              2
+            ]
+          }
+        ],
+        "tasks_cost_higher": 7,
+        "tasks_cost_lower": 1
+      }
+    },
+    "largest_gap_between_arms": 10,
+    "largest_round_spread": 2,
+    "tasks_always_passed": 1,
+    "tasks_always_failed": 0,
+    "tasks_varying": 7,
+    "patterns": {
+      "zarr-developers__zarr-python-4279": {
+        "lint2-pilot-none": "FP",
+        "lint2-pilot-rule": "PP"
+      },
+      "zarr-developers__zarr-python-4284": {
+        "lint2-pilot-none": "PF",
+        "lint2-pilot-rule": "PP"
+      },
+      "zarr-developers__zarr-python-4382": {
+        "lint2-pilot-none": "FF",
+        "lint2-pilot-rule": "PP"
+      },
+      "zarr-developers__zarr-python-4405": {
+        "lint2-pilot-none": "FP",
+        "lint2-pilot-rule": "PP"
+      },
+      "zarr-developers__zarr-python-4415": {
+        "lint2-pilot-none": "FP",
+        "lint2-pilot-rule": "PP"
+      },
+      "zarr-developers__zarr-python-4466": {
+        "lint2-pilot-none": "PP",
+        "lint2-pilot-rule": "PP"
+      },
+      "zarr-developers__zarr-python-4581": {
+        "lint2-pilot-none": "FF",
+        "lint2-pilot-rule": "PP"
+      },
+      "zarr-developers__zarr-python-4589": {
+        "lint2-pilot-none": "FF",
+        "lint2-pilot-rule": "PP"
+      }
+    },
+    "differing_tasks": [
+      "zarr-developers__zarr-python-4279",
+      "zarr-developers__zarr-python-4284",
+      "zarr-developers__zarr-python-4382",
+      "zarr-developers__zarr-python-4405",
+      "zarr-developers__zarr-python-4415",
+      "zarr-developers__zarr-python-4581",
+      "zarr-developers__zarr-python-4589"
+    ],
+    "caution": "Caution: 8 tasks, 2 graded attempt(s) for the task with fewest. With fewer than 20 tasks or fewer than 3 attempts per task, a difference of a few tasks can be noise. Read the raw counts, not the percentages."
+  }
+}

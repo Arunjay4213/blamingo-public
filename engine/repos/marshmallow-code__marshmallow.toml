@@ -1,0 +1,49 @@
+# Development target for the engine. Every key is required; see engine/README.md, section Contracts.
+# Image: the base image plus `system_packages`, then `install_command` run with only `dependency_files` present.
+base_image = "python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"
+system_packages = []
+# The test dependencies are pytest and simplejson in every commit since 2025. They moved from
+# [project.optional-dependencies] to [dependency-groups] on 2026-04-01, so they are named here directly.
+# pyproject.toml still keys the image, so any change to it gets a fresh image.
+# Named without a version, so the resolution is as of the base commit's own date, as for conan and moto.
+# mypy and types-simplejson are the `mypy` group of the developer setup (`tox -e mypy`). Its other tools, tox and
+# pre-commit, build their own environments from the network, which a container does not have, so they are left out;
+# ruff runs only through pre-commit in this repo.
+dependency_files = ["pyproject.toml"]
+install_command = ["uv", "pip", "install", "--quiet", "--python", "{python}", "--exclude-newer", "{base_date}", "pytest", "simplejson", "mypy", "types-simplejson"]
+# No installer setting: every package comes from PyPI, or from the address its lock file names.
+install_env = {}
+test_command = ["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "{test_files}"]
+test_timeout_seconds = 300
+# The whole suite takes 3 s at 2 CPUs (2026-11-17).
+attempt_timeout_seconds = 960
+# Each BASE, RED and GOLD run; marshmallow test files take 1 to 3 seconds.
+validate_timeout_seconds = 120
+# marshmallow has no runtime dependencies, so the mounted source is imported directly instead of being installed.
+env = { PYTHONPATH = "{checkout}/src" }
+# Measured on a Linux VM on 2026-11-17: the whole suite, `pytest tests`, peaks at 0.05 GiB and takes 3 s.
+container_memory = "2g"
+container_tmp = "512m"
+container_cpus = 2
+container_pids = 256
+test_globs = ["tests/*"]
+runnable_test_globs = ["tests/test_*.py", "tests/*/test_*.py"]
+source_globs = ["src/*"]
+test_support_globs = []
+testing_folders = []
+# Prompt text: "pr" (pull request title and body) or "pr_and_issue" (the same, then the issue it closes).
+prompt_source = "pr"
+public_json_sources = []
+# Nothing in the repo is out of scope, and its pyproject.toml changes do not change the image's install.
+unsupported_globs = []
+reject_dependency_changes = false
+checkout_files = {}
+exclude = []
+base_branches = []
+skipped_tests_allowed = true
+release_note_folder = ""
+lint_install_command = []
+# Bare environment: not verified on this repo. The offline source then holds only the prepared environment's packages.
+bare_system_packages = []
+offline_files = []
+offline_source_command = []

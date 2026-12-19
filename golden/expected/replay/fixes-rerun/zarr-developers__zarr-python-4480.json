@@ -1,0 +1,524 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 130267,
+   "prompt_sha256": "f137198e8ccc081a57034dc67ce98cac8e109de24b374e7dea3ea93354e52f06",
+   "reply_sha256": "9ee44f9bfe12b5291b3f01d6c46f939d2000469240490b8f8dc2205b27d42254"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 4228,
+   "prompt_sha256": "7e8a803c1038158e1850314f56deb17d6d7ecd57e294905f65a610ea6d1a21cd",
+   "reply_sha256": "da98e67286fe6815d258d46db5aaa38735c4d3230370442fc21aff7c5f456f13"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 93671,
+   "prompt_sha256": "050c01df14d998badeb9f2bfb32e49e344687c6768d88baf74ef915ec30bb9d0",
+   "reply_sha256": "f373fefb1dae60f42972134366de846766b7b5352af5af8eec1c90d7b603bbb2"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 93671,
+   "prompt_sha256": "050c01df14d998badeb9f2bfb32e49e344687c6768d88baf74ef915ec30bb9d0",
+   "reply_sha256": "51dc3c0363193d826b0b0edcf29667ba3fda4907c5f83bba3fe199bdebec8f74"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 93671,
+   "prompt_sha256": "050c01df14d998badeb9f2bfb32e49e344687c6768d88baf74ef915ec30bb9d0",
+   "reply_sha256": "1fe26a127a9a90bae760c5688fc9a1b799ca7c3642550f967462c64bef69ade5"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 5527,
+   "prompt_sha256": "834eee02bd2ecf8b40e09ee0359f78061864711a0e6d65d636fb9abf6131c95f",
+   "reply_sha256": "b007ea1f6161ad41327b0d2b59c269f13067afaffda67cafa5d42d9cadbf1429"
+  },
+  {
+   "call": "stand_in_requirements",
+   "prompt_chars": 6831,
+   "prompt_sha256": "e4086786efb27afcaaae50ba15e7b93014f4f3c0e8774a8047b9873034b9cfa7",
+   "reply_sha256": "f73a07796a794ab1a75d3a0c3f5cd2ebe7c17d573576cb481ce9154b98f6b2f2"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 226956,
+   "prompt_sha256": "a8ef24eb592b78f30f0b1756a8d6b6d8d5494fdb5bee09e4874ed1499f017283",
+   "reply_sha256": "3ecde89c94e7734dce73c776cac3506f183dd2cc14c4bcc24cbe5e09b7b4b372"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 228088,
+   "prompt_sha256": "12fc0a9c8bec519cd9a53e9d47b4c213ba355de4b6d25350ce5a261c15e78034",
+   "reply_sha256": "32f082bd9fa7bb0f953a09707bf6b39f4df99c15b5f492df50b0026678bb4996"
+  }
+ ],
+ "case": {
+  "edits": {
+   "state": "NoSealedSuite"
+  },
+  "repo": "zarr-developers/zarr-python",
+  "shape": {
+   "agreed": "NotProposed",
+   "faults": [],
+   "proposed": [],
+   "state": "NothingProposed"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 9,
+     "usd": 0.0
+    }
+   },
+   "calls": 9,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Stated",
+     "name": "R1",
+     "text": "For a sharding codec, that means recursing into its inner codecs with its inner chunk shape."
+    },
+    {
+     "basis": "Answered",
+     "name": "Q1",
+     "text": "Each codec is validated against the shape and data type it is handed. The people of the change settled this otherwise. In their words: \"Not fixed here, and left to #4352: a top-level sharding codec placed after a transpose is still checked against the untransposed chunk grid.\""
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "A regular chunk grid whose chunk shape is the outer inner chunk shape. This applies even when the outer array grid is rectilinear."
+     ],
+     "topic": "Chunk grid handed to nested codecs"
+    },
+    {
+     "choices": [
+      "Raise ValueError saying the shard's chunk_shape and the shape it is handed need the same number of dimensions."
+     ],
+     "topic": "Dimension-count mismatch in a nested shard"
+    },
+    {
+     "choices": [
+      "Reuse the existing message format: 'Chunk edge length {edge} in dimension {i} is not divisible by the shard's inner chunk size {inner}.' Here edge is the outer shard's inner chunk size."
+     ],
+     "topic": "Error message wording"
+    },
+    {
+     "choices": [
+      "Raise ValueError, the same type the top-level sharding divisibility check uses."
+     ],
+     "topic": "Error type for a non-dividing nested inner chunk shape"
+    },
+    {
+     "choices": [
+      "Also validate index_codecs, against shape chunks_per_shard + (2,) with a little-endian uint64 dtype."
+     ],
+     "topic": "Index codecs"
+    },
+    {
+     "choices": [
+      "Reject it with the same divisibility ValueError."
+     ],
+     "topic": "Inner chunk larger than the handed chunk"
+    },
+    {
+     "choices": [
+      "Accepted as valid, since it divides evenly."
+     ],
+     "topic": "Nested inner chunk shape equal to the outer inner chunk"
+    },
+    {
+     "choices": [
+      "Validation recurses to arbitrary depth, so a shard within a shard within a shard is checked at every level."
+     ],
+     "topic": "Nesting depth"
+    },
+    {
+     "choices": [
+      "Refuse to open it and raise the same error as on creation. No warning-only fallback and no silent read."
+     ],
+     "topic": "Opening an existing array whose stored metadata has a non-dividing inner shard"
+    },
+    {
+     "choices": [
+      "The outer sharding codec's inner chunk_shape, as transformed by any preceding array-to-array codecs in the inner chain (e.g. a transpose permutes it)."
+     ],
+     "topic": "Shape the nested codec is validated against"
+    },
+    {
+     "choices": [
+      "Leave unchanged. It is still checked against the array's chunk grid as today, so previously valid arrays are not newly rejected."
+     ],
+     "topic": "Top-level sharding validation"
+    },
+    {
+     "choices": [
+      "In array metadata validation, so both creating an array and opening existing metadata with a non-dividing nested shard raise. There is no opt-out, since such arrays already hold corrupted data."
+     ],
+     "topic": "When the new check fires"
+    },
+    {
+     "choices": [
+      "Every codec in the sharding codec's inner codecs list, not only nested sharding codecs. For example, a transpose whose order length mismatches the dimensions is now rejected."
+     ],
+     "topic": "Which inner codecs are validated"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [
+      {
+       "detail": "Failed",
+       "kind": "GuardDoesNotPass",
+       "subject": "tests/test_nested_sharding_validation.py::test_top_level_shard_after_transpose_checked_against_untransposed_grid_accepts"
+      }
+     ],
+     "state": "RefusedAtTheSeal",
+     "told": ""
+    },
+    {
+     "attempt": "Rewrite",
+     "faults": [
+      {
+       "detail": "_store_dict",
+       "kind": "PrivateName",
+       "subject": "tests/test_nested_sharding_validation.py:38"
+      },
+      {
+       "detail": "Chunk edge length 8 in dimension 0 is not divisible by the shard's inner chunk size 16.",
+       "kind": "ExactLongText",
+       "subject": "tests/test_nested_sharding_validation.py:162"
+      }
+     ],
+     "state": "RefusedByTheWriter",
+     "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- checks_something: GuardDoesNotPass on tests/test_nested_sharding_validation.py::test_top_level_shard_after_transpose_checked_against_untransposed_grid_accepts: Failed\nThe end of pytest's output for that set on the code as it is today:\n<the start, cut>\n============================= slowest 10 durations =============================\n\n(<n> durations < <s> hidden.  Use -vv to show these durations.)\n=========================== short test summary info ============================\nFAILED tests/test_nested_sharding_validation.py::test_ticket_array_with_non_dividing_inner_shard_is_refused\nFAILED tests/test_nested_sharding_validation.py::test_inner_shard_is_checked_against_inner_chunk_shape_not_array_chunks\nFAILED tests/test_nested_sharding_validation.py::test_sharding_validate_recurses_into_nested_shard\nFAILED tests/test_nested_sharding_validation.py::test_top_level_shard_after_transpose_checked_against_untransposed_grid_accepts\n4 failed, 3 passed in <seconds>s\n\n"
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "Refused",
+   "files": {
+    "tests/test_nested_sharding_validation.py": "import numpy as np\nimport pytest\n\nimport zarr\nfrom zarr.codecs import BytesCodec, ShardingCodec, TransposeCodec\nfrom zarr.core.dtype.npy.float import Float32\nfrom zarr.core.metadata.v3 import RegularChunkGridMetadata\n\n\ndef _grid(chunk_shape):\n    return RegularChunkGridMetadata.from_dict(\n        {\"name\": \"regular\", \"configuration\": {\"chunk_shape\": list(chunk_shape)}}\n    )\n\n\ndef test_ticket_array_with_non_dividing_inner_shard_is_refused():\n    \"\"\"Creating the ticket's array, whose inner shard (3, 4) does not divide the (4, 4) chunk it is handed, raises and stores nothing.\n\n    Checks the answer on: R1\n    \"\"\"\n    store = zarr.storage.MemoryStore()\n    with pytest.raises(ValueError):\n        zarr.create(\n            store=store,\n            shape=(16, 16),\n            chunks=(8, 8),\n            dtype=\"float32\",\n            zarr_format=3,\n            codecs=[\n                ShardingCodec(\n                    chunk_shape=(4, 4),\n                    codecs=[ShardingCodec(chunk_shape=(3, 4), codecs=[BytesCodec()])],\n                )\n            ],\n        )\n    with pytest.raises(FileNotFoundError):\n        zarr.open_array(store, mode=\"r\")\n\n\ndef test_dividing_inner_shard_round_trips_data():\n    \"\"\"An array whose inner shard (2, 4) divides the (4, 4) chunk it is handed writes and reads back the same data.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    store = zarr.storage.MemoryStore()\n    array = zarr.create(\n        store=store,\n        shape=(16, 16),\n        chunks=(8, 8),\n        dtype=\"float32\",\n        zarr_format=3,\n        codecs=[\n            ShardingCodec(\n                chunk_shape=(4, 4),\n                codecs=[ShardingCodec(chunk_shape=(2, 4), codecs=[BytesCodec()])],\n            )\n        ],\n    )\n    data = np.arange(256, dtype=\"float32\").reshape(16, 16)\n    array[...] = data\n    assert np.array_equal(zarr.open_array(store, mode=\"r\")[...], data)\n\n\ndef test_inner_shard_is_checked_against_inner_chunk_shape_not_array_chunks():\n    \"\"\"An inner shard (4, 4) that divides the array's (12, 12) chunks but not the outer shard's (6, 6) inner chunk is refused.\n\n    Checks the answer on: R1\n    \"\"\"\n    store = zarr.storage.MemoryStore()\n    with pytest.raises(ValueError):\n        zarr.create(\n            store=store,\n            shape=(24, 24),\n            chunks=(12, 12),\n            dtype=\"float32\",\n            zarr_format=3,\n            codecs=[\n                ShardingCodec(\n                    chunk_shape=(6, 6),\n                    codecs=[ShardingCodec(chunk_shape=(4, 4), codecs=[BytesCodec()])],\n                )\n            ],\n        )\n    with pytest.raises(FileNotFoundError):\n        zarr.open_array(store, mode=\"r\")\n\n\ndef test_sharding_validate_recurses_into_nested_shard():\n    \"\"\"ShardingCodec.validate raises when a nested sharding codec's chunk shape does not divide the outer inner chunk shape.\n\n    Checks the answer on: R1\n    \"\"\"\n    codec = ShardingCodec(\n        chunk_shape=(4, 4),\n        codecs=[ShardingCodec(chunk_shape=(3, 4), codecs=[BytesCodec()])],\n    )\n    with pytest.raises(ValueError):\n        codec.validate(shape=(16, 16), dtype=Float32(), chunk_grid=_grid((8, 8)))\n\n\ndef test_sharding_validate_accepts_dividing_nested_shard():\n    \"\"\"ShardingCodec.validate accepts a nested sharding codec whose chunk shape divides the outer inner chunk shape.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    codec = ShardingCodec(\n        chunk_shape=(4, 4),\n        codecs=[ShardingCodec(chunk_shape=(2, 4), codecs=[BytesCodec()])],\n    )\n    assert codec.validate(shape=(16, 16), dtype=Float32(), chunk_grid=_grid((8, 8))) is None\n\n\ndef test_top_level_shard_after_transpose_checked_against_untransposed_grid_accepts():\n    \"\"\"A top-level sharding codec after a transpose whose chunk shape divides the untransposed chunk grid is still accepted.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    store = zarr.storage.MemoryStore()\n    array = zarr.create(\n        store=store,\n        shape=(16, 16),\n        chunks=(8, 4),\n        dtype=\"float32\",\n        zarr_format=3,\n        codecs=[\n            TransposeCodec(order=(1, 0)),\n            ShardingCodec(chunk_shape=(8, 4), codecs=[BytesCodec()]),\n        ],\n    )\n    assert array.shape == (16, 16)\n\n\ndef test_top_level_shard_after_transpose_checked_against_untransposed_grid_refuses():\n    \"\"\"A top-level sharding codec after a transpose whose chunk shape divides only the transposed chunk is still refused.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    store = zarr.storage.MemoryStore()\n    with pytest.raises(ValueError):\n        zarr.create(\n            store=store,\n            shape=(16, 16),\n            chunks=(8, 4),\n            dtype=\"float32\",\n            zarr_format=3,\n            codecs=[\n                TransposeCodec(order=(1, 0)),\n                ShardingCodec(chunk_shape=(4, 8), codecs=[BytesCodec()]),\n            ],\n        )\n"
+   },
+   "files_left_out": [
+    {
+     "path": "src/zarr/core/metadata/v3.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "src/zarr/abc/codec.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "src/zarr/core/codec_pipeline.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "src/zarr/codecs/cast_value.py",
+     "reason": "ForSize"
+    },
+    {
+     "path": "src/zarr/codecs/scale_offset.py",
+     "reason": "ForSize"
+    },
+    {
+     "path": "src/zarr/core/chunk_grids.py",
+     "reason": "ForSize"
+    },
+    {
+     "path": "src/zarr/core/array_spec.py",
+     "reason": "ForSize"
+    },
+    {
+     "path": "src/zarr/codecs/numcodecs/_codecs.py",
+     "reason": "ForSize"
+    },
+    {
+     "path": "src/zarr/core/array.py",
+     "reason": "ForSize"
+    }
+   ],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [],
+   "requirement_changes": [
+    {
+     "fate": "Changed",
+     "quote": "Not fixed here, and left to #4352: a top-level sharding codec placed after a transpose is still checked against the untransposed chunk grid.",
+     "quote_from": [
+      "PullRequest"
+     ],
+     "sentence": "Each codec is validated against the shape and data type it is handed."
+    },
+    {
+     "fate": "Unchanged",
+     "quote": "",
+     "quote_from": [],
+     "sentence": "For a sharding codec, that means recursing into its inner codecs with its inner chunk shape."
+    }
+   ],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "Each codec is validated against the shape and data type it is handed."
+    },
+    {
+     "kind": "Requirement",
+     "sentence": "For a sharding codec, that means recursing into its inner codecs with its inner chunk shape."
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "No question was asked.",
+     "reader": "",
+     "state": "NotTried",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "RequirementChanges"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    },
+    {
+     "detail": "An earlier set of tests you wrote for this ticket was refused before it was run, for these faults. Write the tests again without them.\n- PrivateName in tests/test_nested_sharding_validation.py at line 38: _store_dict\n- ExactLongText in tests/test_nested_sharding_validation.py at line 162: Chunk edge length 8 in dimension 0 is not divisible by the shard's inner chunk size 16.",
+     "reader": "",
+     "state": "ReplyRefused",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "zarr-developers__zarr-python-4480",
+  "tests": [
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "Creating the ticket's array, whose inner shard (3, 4) does not divide the (4, 4) chunk it is handed, raises and stores nothing.",
+    "role": "NewBehaviour",
+    "test": "tests/test_nested_sharding_validation.py::test_ticket_array_with_non_dividing_inner_shard_is_refused"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "An array whose inner shard (2, 4) divides the (4, 4) chunk it is handed writes and reads back the same data.",
+    "role": "Guard",
+    "test": "tests/test_nested_sharding_validation.py::test_dividing_inner_shard_round_trips_data"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "An inner shard (4, 4) that divides the array's (12, 12) chunks but not the outer shard's (6, 6) inner chunk is refused.",
+    "role": "NewBehaviour",
+    "test": "tests/test_nested_sharding_validation.py::test_inner_shard_is_checked_against_inner_chunk_shape_not_array_chunks"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "ShardingCodec.validate raises when a nested sharding codec's chunk shape does not divide the outer inner chunk shape.",
+    "role": "NewBehaviour",
+    "test": "tests/test_nested_sharding_validation.py::test_sharding_validate_recurses_into_nested_shard"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "ShardingCodec.validate accepts a nested sharding codec whose chunk shape divides the outer inner chunk shape.",
+    "role": "Guard",
+    "test": "tests/test_nested_sharding_validation.py::test_sharding_validate_accepts_dividing_nested_shard"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "A top-level sharding codec after a transpose whose chunk shape divides the untransposed chunk grid is still accepted.",
+    "role": "Guard",
+    "test": "tests/test_nested_sharding_validation.py::test_top_level_shard_after_transpose_checked_against_untransposed_grid_accepts"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "A top-level sharding codec after a transpose whose chunk shape divides only the transposed chunk is still refused.",
+    "role": "Guard",
+    "test": "tests/test_nested_sharding_validation.py::test_top_level_shard_after_transpose_checked_against_untransposed_grid_refuses"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "gold",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "attempt-2",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "attempt-5",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "attempt-6",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "attempt-8",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "attempt-9",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "NoSealedSuite"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "e096d8d9bd54088176d13a32709071989c20b52a29f92c87738761f421f2508c",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 2,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "NoSealedSuite"
+     },
+     {
+      "attempts": 4,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "NoSealedSuite"
+     }
+    ],
+    "total": 6
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 2,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "NoSealedSuite"
+     },
+     {
+      "attempts": 4,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "NoSealedSuite"
+     }
+    ],
+    "total": 6
+   },
+   "by_ending": {
+    "Refused": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "NoSealedSuite": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 0,
+    "total": 0,
+    "unnoticed": 0
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 0,
+    "tests": 0
+   },
+   "spend": {
+    "calls": 9,
+    "usd": 0.0
+   }
+  }
+ }
+}

@@ -1,0 +1,22 @@
+plan from opus-working: 94 tasks with 1 to 1 Graded attempts each; 16 never passed, 78 always passed, 0 vary; mean cost per attempt $0.2577
+outcome planned: Gate. An attempt passes when every check of the repo's merge gate that applies to the task passes; the hidden tests are not read. A Graded attempt with no gate result shows as NoGateResult and is in no count. Left out: 45 tasks by heldout-left-out.txt (sha256 2e71d18039bb).
+fix variant tox-gap-rule (sha256 b981b9d20b4f): makes every change of the repo under test; applies at all 23 held-out base commits.
+The held-out set is taken to be like these tasks. Power is the share of 2000 simulated runs in which the pass rate condition holds (gap above 0, permutation test p <= 0.05).
+  NeverToAlways: the 2 tasks with the lowest pass share pass every attempt with the fix. This is the effect the rule asks a run to be able to show.
+  VaryingRise: every task that varies passes 30% of attempts more often with the fix. Shown beside it.
+
+rounds  NeverToAlways  VaryingRise  attempts  expected cost  to run
+     2           0.00         0.00       376         $96.89     120
+     3           1.00         0.00       564        $145.33     180
+     4           1.00         0.00       752        $193.78     240
+     5           1.00         0.00       940        $242.22     300
+     6           1.00         0.00      1128        $290.67     360
+     7           1.00         0.00      1316        $339.11     420
+     8           1.00         0.00      1504        $387.55     480
+     9           1.00         0.00      1692        $436.00     540
+    10           1.00         0.00      1880        $484.44     600
+
+to run: the cells of both arms on the 30 held-out tasks that the baseline has not Graded, a task whose baseline attempts all errored included; what a proof at that number of rounds starts.
+rounds needed: 3, the smallest number with a power of at least 0.8 for NeverToAlways. Give it as --attempts, with --outcome Gate; prove records both before the run and judges once, at that number, on that outcome.
+The expected cost is both arms at the mean cost measured under this label; a fix arm has cost more.
+Caution: a task with one attempt cannot show that it varies, so it counts as never or always passing and the power is too high. A label with 2 or more attempts on every task gives a better plan.

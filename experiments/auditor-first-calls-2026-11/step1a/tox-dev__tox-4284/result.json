@@ -1,0 +1,578 @@
+{
+  "task_id": "tox-dev__tox-4284",
+  "merged_at": "2026-10-29T21:53:20Z",
+  "authorship": "NotStated",
+  "ticket_source": "PullRequestText",
+  "ticket_chars": 3426,
+  "other_items": 0,
+  "repo_notes_chars": 36281,
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "How a rejected substitution is reported",
+          "choice": "Raise a configuration error that stops loading that setting. It is shown like other config errors: the env fails, and `tox config` shows it inline. It is not a warning."
+        },
+        {
+          "topic": "Error message content",
+          "choice": "Name the setting key, the substitution expression (e.g. {env:FOO}) and the offending separator. Advise moving the substitution into its own entry. Example: \"substitution {env:FOO} in deps supplies ',' within an entry; place it in its own entry\"."
+        },
+        {
+          "topic": "Revealing the substituted value in the error",
+          "choice": "Do not print the full resolved value, because it may be secret or attacker-controlled. Show only the expression and the separator character."
+        },
+        {
+          "topic": "Which characters count as line breaks",
+          "choice": "Treat \\n and \\r (and therefore \\r\\n) as line-break separators."
+        },
+        {
+          "topic": "Deciding whether a list is comma- or line-separated",
+          "choice": "Decide from the authored text before substitution. If it contains a line break, the list is line-separated and a substituted comma stays part of the value. Otherwise the list is comma-separated and substituted commas or line breaks are rejected."
+        },
+        {
+          "topic": "Whitespace around a lone substitution",
+          "choice": "Ignore surrounding whitespace. An entry that is only a substitution plus spaces still counts as occupying the whole entry and may expand to several entries."
+        },
+        {
+          "topic": "Several substitutions in one entry with no literal text",
+          "choice": "Treat adjacent substitutions such as {env:A}{env:B} as sharing an entry. Each is checked for separators."
+        },
+        {
+          "topic": "Default values inside substitutions",
+          "choice": "Check the resolved text the same way whether it came from the variable or from the substitution's default (e.g. {env:X:a,b}), when the substitution sits inside an entry."
+        },
+        {
+          "topic": "Nested or recursive substitutions",
+          "choice": "Check the final fully resolved text of the outermost substitution against the entry rule."
+        },
+        {
+          "topic": "posargs inside an entry",
+          "choice": "Apply the same rule to {posargs} and positional-argument substitutions. Commas or line breaks they supply inside an entry are rejected."
+        },
+        {
+          "topic": "Dictionary key/value delimiter",
+          "choice": "Only line breaks are rejected in dictionaries. A substituted '=' inside a line is not rejected."
+        },
+        {
+          "topic": "Comment characters in substituted values",
+          "choice": "Do not treat '#' or other comment markers as separators. Only the listed separators are checked."
+        },
+        {
+          "topic": "Braces in environment lists",
+          "choice": "Reject both '{' and '}' supplied by a substitution inside an env-list entry. Braces from a whole-entry substitution still expand through the existing factor logic."
+        },
+        {
+          "topic": "Factor-conditional lines",
+          "choice": "Evaluate entries after the factor prefix is filtered. In 'py39: {env:X}', the substitution counts as the whole entry."
+        },
+        {
+          "topic": "Append-style overrides",
+          "choice": "For -x/TOX_OVERRIDE using '+=' on these settings, apply the check to the appended override text as its own entries."
+        },
+        {
+          "topic": "TOML native values",
+          "choice": "Leave TOML array/table values unchanged. Only TOML text overrides for list, set, dict and env-list settings are checked."
+        },
+        {
+          "topic": "set_env and commands",
+          "choice": "Leave set_env and command settings on their existing substitution behaviour. They are not subject to the new check."
+        },
+        {
+          "topic": "Empty substituted values",
+          "choice": "Allow empty results inside an entry without error."
+        }
+      ]
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "How a rejection surfaces to the user",
+          "choice": "Raise a configuration error when the setting is loaded. tox reports it as a failed configuration load for that environment and exits non-zero, the same way other invalid configuration values are reported."
+        },
+        {
+          "topic": "Error message content",
+          "choice": "Name the setting key, the substitution expression (e.g. {env:FOO}) and the kind of separator it introduced (comma, line break or brace). Say that substituted values cannot add entries when mixed with other text in the same entry."
+        },
+        {
+          "topic": "Whitespace around a whole-entry substitution",
+          "choice": "Ignore leading and trailing whitespace. An entry whose only content is the substitution counts as a whole-entry substitution and may still expand to several entries."
+        },
+        {
+          "topic": "Substitution after a factor condition prefix",
+          "choice": "In an entry like 'py311: {env:X}', treat the text after the factor prefix as the entry. A lone substitution there counts as whole-entry and is allowed to expand."
+        },
+        {
+          "topic": "Choosing comma vs line separation for lists and sets",
+          "choice": "Decide from the authored text before substitution. If the authored value has line breaks, only line breaks count as separators and commas from substitutions stay part of the value. Otherwise commas and line breaks are both rejected inside an entry."
+        },
+        {
+          "topic": "Trailing newline in a substituted value inside an entry",
+          "choice": "Reject it like any other line break; do not silently strip it."
+        },
+        {
+          "topic": "Multiple substitutions in one entry",
+          "choice": "Check every substitution that shares the entry with other text, including another substitution such as '{env:A}{env:B}'. Reject if any of them supplies a separator."
+        },
+        {
+          "topic": "Default values of substitutions",
+          "choice": "Apply the same check to the default text (e.g. {env:X:a,b}) when the default is the value used."
+        },
+        {
+          "topic": "Nested substitutions",
+          "choice": "Check the fully resolved value of the outermost substitution as it appears in the entry. Separators produced at any nesting level are rejected."
+        },
+        {
+          "topic": "Posargs inside an entry",
+          "choice": "Treat {posargs} like any other substitution: allowed as a whole entry, rejected if it injects a separator inside an entry."
+        },
+        {
+          "topic": "Equals sign in dictionary values",
+          "choice": "Allow '=' supplied by a substitution inside a dictionary entry; only line breaks are rejected for dictionaries."
+        },
+        {
+          "topic": "Braces from substitutions in non-env-list settings",
+          "choice": "Do not reject braces for lists, sets or dictionaries; braces are only treated as separators for environment lists."
+        },
+        {
+          "topic": "Authored factor groups and ranges in env lists",
+          "choice": "Keep expanding authored factor groups and ranges as before. Only braces or commas coming from a substitution that shares an entry with other text are rejected."
+        },
+        {
+          "topic": "Settings outside the listed types",
+          "choice": "Leave commands, set_env, plain strings, paths and booleans unchanged. The check only applies to list, set, dict and env-list typed settings."
+        },
+        {
+          "topic": "TOML configuration values",
+          "choice": "Leave TOML array and table values unchanged. Only TOML text overrides (-x / TOX_OVERRIDE) targeting these setting types get the check."
+        },
+        {
+          "topic": "Append-style overrides",
+          "choice": "Apply the same check to text supplied with '+=' overrides as to plain '=' overrides for these settings."
+        },
+        {
+          "topic": "Empty substitution result inside an entry",
+          "choice": "Allow it; an empty value adds no separator and leaves the remaining authored text as the entry."
+        },
+        {
+          "topic": "Escaped separators in substituted values",
+          "choice": "Treat backslash-escaped commas or braces coming from a substitution as separators anyway and reject them inside an entry. Do not interpret escapes from substituted text."
+        }
+      ]
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "How a rejected substitution is reported",
+          "choice": "Configuration loading fails for that setting with a clear error, reported the same way as other configuration errors (e.g. `tox config` shows it for that key). The run stops with a failing exit code instead of silently splitting or dropping the value."
+        },
+        {
+          "topic": "Error message content",
+          "choice": "The message names the setting key, the substitution expression (e.g. `{env:FOO}`), and the separator found (comma, line break, or brace). It does not echo the resolved value, which may be sensitive."
+        },
+        {
+          "topic": "What counts as a whole-entry substitution",
+          "choice": "An entry whose only content, apart from surrounding whitespace, is a single substitution counts as whole-entry. It may still expand into several entries."
+        },
+        {
+          "topic": "Factor-conditional prefixes",
+          "choice": "Judge entry boundaries after the factor prefix (e.g. `py311: {env:X}`) has been filtered and removed. A lone substitution after the prefix counts as a whole entry."
+        },
+        {
+          "topic": "Multiple substitutions in one entry",
+          "choice": "When an entry contains two or more substitutions, each is treated as sharing the entry with other text, and each is checked for separators."
+        },
+        {
+          "topic": "Deciding whether a list is line-separated or comma-separated",
+          "choice": "Decide from the authored text before substitution. If the authored value contains a line break, commas supplied by a substitution stay part of the value. Otherwise commas count as separators."
+        },
+        {
+          "topic": "Line-break variants",
+          "choice": "Treat `\\n`, `\\r\\n` and a lone `\\r` from a substitution all as line breaks. A single trailing newline in a substituted value is also rejected when the substitution sits inside an entry."
+        },
+        {
+          "topic": "Dictionary entries containing injected '='",
+          "choice": "Only line breaks are rejected for dictionary settings. An `=` supplied by a substitution stays part of the key or value, as today."
+        },
+        {
+          "topic": "Scope of affected settings",
+          "choice": "Apply the check only to list, set, dict and env-list typed settings. `set_env` (its own type), commands, and plain string, path and bool settings keep their current substitution behaviour."
+        },
+        {
+          "topic": "Nested substitutions and defaults",
+          "choice": "Check the final resolved text of the outermost substitution in the entry, including any values from nested defaults such as `{env:A:{env:B}}`."
+        },
+        {
+          "topic": "Positional arguments",
+          "choice": "`{posargs}` follows the same rule. Inside an entry with other text it is rejected if it supplies a separator; as a whole entry it may expand to several entries."
+        },
+        {
+          "topic": "Brace handling in env lists",
+          "choice": "Braces supplied by a substitution inside an env-list entry are rejected. A whole-entry substitution may provide braces, which are factor-expanded as before. Authored factor groups like `py3{11,12}` stay valid."
+        },
+        {
+          "topic": "Overrides via -x and TOX_OVERRIDE",
+          "choice": "Both plain (`key=value`) and appending (`key+=value`) text overrides for these settings get the same check. The error is reported against the overridden key."
+        },
+        {
+          "topic": "TOML native values",
+          "choice": "TOML arrays and tables are left unchanged, since they have no text separators. Only text overrides that target TOML-loaded list, set, dict or env-list settings are checked."
+        },
+        {
+          "topic": "Empty substitution result",
+          "choice": "A substitution that resolves to an empty string inside an entry is accepted and leaves the rest of the entry as authored."
+        }
+      ]
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": ""
+  },
+  "stand_in": {
+    "state": "Done",
+    "detail": ""
+  },
+  "agreed": [
+    {
+      "topic": "Append-style overrides",
+      "choices": [
+        "For -x/TOX_OVERRIDE using '+=' on these settings, apply the check to the appended override text as its own entries."
+      ],
+      "readers_by_choice": {
+        "For -x/TOX_OVERRIDE using '+=' on these settings, apply the check to the appended override text as its own entries.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Braces in environment lists",
+      "choices": [
+        "Reject both '{' and '}' supplied by a substitution inside an env-list entry. Braces from a whole-entry substitution still expand through the existing factor logic."
+      ],
+      "readers_by_choice": {
+        "Reject both '{' and '}' supplied by a substitution inside an env-list entry. Braces from a whole-entry substitution still expand through the existing factor logic.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Deciding whether a list is comma- or line-separated",
+      "choices": [
+        "Decide from the authored text before substitution. If it contains a line break, the list is line-separated and a substituted comma stays part of the value. Otherwise the list is comma-separated and substituted commas or line breaks are rejected."
+      ],
+      "readers_by_choice": {
+        "Decide from the authored text before substitution. If it contains a line break, the list is line-separated and a substituted comma stays part of the value. Otherwise the list is comma-separated and substituted commas or line breaks are rejected.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Dictionary key/value delimiter",
+      "choices": [
+        "Only line breaks are rejected in dictionaries. A substituted '=' inside a line is not rejected."
+      ],
+      "readers_by_choice": {
+        "Only line breaks are rejected in dictionaries. A substituted '=' inside a line is not rejected.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Empty substituted values",
+      "choices": [
+        "Allow empty results inside an entry without error."
+      ],
+      "readers_by_choice": {
+        "Allow empty results inside an entry without error.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Factor-conditional lines",
+      "choices": [
+        "Evaluate entries after the factor prefix is filtered. In 'py39: {env:X}', the substitution counts as the whole entry."
+      ],
+      "readers_by_choice": {
+        "Evaluate entries after the factor prefix is filtered. In 'py39: {env:X}', the substitution counts as the whole entry.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "How a rejected substitution is reported",
+      "choices": [
+        "Raise a configuration error that stops loading that setting. It is shown like other config errors: the env fails, and `tox config` shows it inline. It is not a warning."
+      ],
+      "readers_by_choice": {
+        "Raise a configuration error that stops loading that setting. It is shown like other config errors: the env fails, and `tox config` shows it inline. It is not a warning.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Nested or recursive substitutions",
+      "choices": [
+        "Check the final fully resolved text of the outermost substitution against the entry rule."
+      ],
+      "readers_by_choice": {
+        "Check the final fully resolved text of the outermost substitution against the entry rule.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Several substitutions in one entry with no literal text",
+      "choices": [
+        "Treat adjacent substitutions such as {env:A}{env:B} as sharing an entry. Each is checked for separators."
+      ],
+      "readers_by_choice": {
+        "Treat adjacent substitutions such as {env:A}{env:B} as sharing an entry. Each is checked for separators.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "TOML native values",
+      "choices": [
+        "Leave TOML array/table values unchanged. Only TOML text overrides for list, set, dict and env-list settings are checked."
+      ],
+      "readers_by_choice": {
+        "Leave TOML array/table values unchanged. Only TOML text overrides for list, set, dict and env-list settings are checked.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Which characters count as line breaks",
+      "choices": [
+        "Treat \\n and \\r (and therefore \\r\\n) as line-break separators."
+      ],
+      "readers_by_choice": {
+        "Treat \\n and \\r (and therefore \\r\\n) as line-break separators.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Whitespace around a lone substitution",
+      "choices": [
+        "Ignore surrounding whitespace. An entry that is only a substitution plus spaces still counts as occupying the whole entry and may expand to several entries."
+      ],
+      "readers_by_choice": {
+        "Ignore surrounding whitespace. An entry that is only a substitution plus spaces still counts as occupying the whole entry and may expand to several entries.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "posargs inside an entry",
+      "choices": [
+        "Apply the same rule to {posargs} and positional-argument substitutions. Commas or line breaks they supply inside an entry are rejected."
+      ],
+      "readers_by_choice": {
+        "Apply the same rule to {posargs} and positional-argument substitutions. Commas or line breaks they supply inside an entry are rejected.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "set_env and commands",
+      "choices": [
+        "Leave set_env and command settings on their existing substitution behaviour. They are not subject to the new check."
+      ],
+      "readers_by_choice": {
+        "Leave set_env and command settings on their existing substitution behaviour. They are not subject to the new check.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    }
+  ],
+  "questions": [
+    {
+      "topic": "Braces from substitutions in non-env-list settings",
+      "choices": [
+        "Do not reject braces for lists, sets or dictionaries; braces are only treated as separators for environment lists."
+      ],
+      "readers_by_choice": {
+        "Do not reject braces for lists, sets or dictionaries; braces are only treated as separators for environment lists.": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "Comment characters in substituted values",
+      "choices": [
+        "Do not treat '#' or other comment markers as separators. Only the listed separators are checked."
+      ],
+      "readers_by_choice": {
+        "Do not treat '#' or other comment markers as separators. Only the listed separators are checked.": [
+          "reader-1"
+        ]
+      },
+      "silent_readers": [
+        "reader-2",
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "Default values inside substitutions",
+      "choices": [
+        "Check the resolved text the same way whether it came from the variable or from the substitution's default (e.g. {env:X:a,b}), when the substitution sits inside an entry."
+      ],
+      "readers_by_choice": {
+        "Check the resolved text the same way whether it came from the variable or from the substitution's default (e.g. {env:X:a,b}), when the substitution sits inside an entry.": [
+          "reader-1",
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "Error message content",
+      "choices": [
+        "Name the setting key, the substitution expression (e.g. {env:FOO}) and the offending separator. Advise moving the substitution into its own entry. Example: \"substitution {env:FOO} in deps supplies ',' within an entry; place it in its own entry\".",
+        "Name the setting key, the substitution expression (e.g. {env:FOO}) and the kind of separator it introduced (comma, line break or brace). Say that substituted values cannot add entries when mixed with other text in the same entry.",
+        "The message names the setting key, the substitution expression (e.g. `{env:FOO}`), and the separator found (comma, line break, or brace). It does not echo the resolved value, which may be sensitive."
+      ],
+      "readers_by_choice": {
+        "Name the setting key, the substitution expression (e.g. {env:FOO}) and the offending separator. Advise moving the substitution into its own entry. Example: \"substitution {env:FOO} in deps supplies ',' within an entry; place it in its own entry\".": [
+          "reader-1"
+        ],
+        "Name the setting key, the substitution expression (e.g. {env:FOO}) and the kind of separator it introduced (comma, line break or brace). Say that substituted values cannot add entries when mixed with other text in the same entry.": [
+          "reader-2"
+        ],
+        "The message names the setting key, the substitution expression (e.g. `{env:FOO}`), and the separator found (comma, line break, or brace). It does not echo the resolved value, which may be sensitive.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Escaped separators in substituted values",
+      "choices": [
+        "Treat backslash-escaped commas or braces coming from a substitution as separators anyway and reject them inside an entry. Do not interpret escapes from substituted text."
+      ],
+      "readers_by_choice": {
+        "Treat backslash-escaped commas or braces coming from a substitution as separators anyway and reject them inside an entry. Do not interpret escapes from substituted text.": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "Revealing the substituted value in the error",
+      "choices": [
+        "Do not print the full resolved value, because it may be secret or attacker-controlled. Show only the expression and the separator character."
+      ],
+      "readers_by_choice": {
+        "Do not print the full resolved value, because it may be secret or attacker-controlled. Show only the expression and the separator character.": [
+          "reader-1"
+        ]
+      },
+      "silent_readers": [
+        "reader-2",
+        "reader-3"
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "topic": "Braces from substitutions in non-env-list settings",
+      "choice": "Do not reject braces for lists, sets or dictionaries; braces are only treated as separators for environment lists.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Comment characters in substituted values",
+      "choice": "Do not treat '#' or other comment markers as separators. Only the listed separators are checked.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Default values inside substitutions",
+      "choice": "Check the resolved text the same way whether it came from the variable or from the substitution's default (e.g. {env:X:a,b}), when the substitution sits inside an entry.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Error message content",
+      "choice": "Name the setting key, the substitution expression (e.g. {env:FOO}) and the kind of separator it introduced (comma, line break or brace). Say that substituted values cannot add entries when mixed with other text in the same entry.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Escaped separators in substituted values",
+      "choice": "Treat backslash-escaped commas or braces coming from a substitution as separators anyway and reject them inside an entry. Do not interpret escapes from substituted text.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Revealing the substituted value in the error",
+      "choice": "Do not print the full resolved value, because it may be secret or attacker-controlled. Show only the expression and the separator character.",
+      "basis": "Assumed"
+    }
+  ],
+  "tests": {
+    "state": "NotTried",
+    "detail": "tests were not asked for in this run",
+    "files": {},
+    "behaviours": {}
+  },
+  "usd": 0.409276
+}

@@ -1,0 +1,2421 @@
+{
+  "repo": "cloud-custodian/cloud-custodian",
+  "run_id": "v1",
+  "label": "opus-working",
+  "model": "claude-opus-5-5",
+  "classing": "EveryClassOnItsOwn",
+  "min_tasks_per_cause": 2,
+  "tasks": {
+    "cloud-custodian__cloud-custodian-10880": {
+      "area": "c7n",
+      "failed_attempts": [
+        "attempt-3",
+        "attempt-4"
+      ],
+      "status": {
+        "state": "Verified"
+      },
+      "history": [
+        {
+          "at": "2026-11-17T21:58:52+00:00",
+          "step": "new_cluster_task",
+          "to": {
+            "state": "Pending"
+          }
+        },
+        {
+          "at": "2026-11-17T21:59:05+00:00",
+          "step": "verify_task",
+          "to": {
+            "state": "Verified"
+          }
+        }
+      ],
+      "clipped": [],
+      "attempts": [
+        {
+          "id": "attempt-3",
+          "number": 1,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "No convention or registry in the repository is involved. The failure comes from the behaviour the tests expect, which the task text contradicts.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": false,
+              "evidence": "No name, message text or output format is involved. The failure is about whether an IndexError is raised.",
+              "state": "DoesNotApply"
+            },
+            "VagueTask": {
+              "model_says": true,
+              "evidence": "The task text says the change 'skips rows that do not contain the requested column' and mentions a 'short row'. Yet hidden test_csv_column_ragged_rows_raise expects a non-blank short row ('4') to still raise IndexError, and only empty rows are skipped. The text says the opposite of what that test checks.",
+              "state": "Applies"
+            },
+            "AgentError": {
+              "model_says": false,
+              "evidence": "The agent did exactly what the task text describes: it skips rows that lack the column. The only failing test checks for behaviour the text never asked for.",
+              "state": "DoesNotApply"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished in 8 turns, ran its tests and gave a final message. It did not hit a limit.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "The test ran normally and failed on an assertion. Nothing in the environment or grading caused the failure.",
+              "state": "DoesNotApply"
+            }
+          },
+          "classes": [
+            "VagueTask"
+          ]
+        },
+        {
+          "id": "attempt-4",
+          "number": 2,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "No fact about the repository would have helped. The test expects behaviour the task text never asks for.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": false,
+              "evidence": "No name, message text or output format is involved. The failure is about whether an IndexError is raised.",
+              "state": "DoesNotApply"
+            },
+            "VagueTask": {
+              "model_says": true,
+              "evidence": "The task text asks to skip 'rows that do not contain the requested column', including short rows. The hidden test instead requires the short row '4' to raise IndexError, and only blank rows are skipped. That behaviour contradicts the text.",
+              "state": "Applies"
+            },
+            "AgentError": {
+              "model_says": false,
+              "evidence": "The agent's bounds check matches the behaviour the task text asks for. It fails only because the hidden test expects something the text contradicts.",
+              "state": "DoesNotApply"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished normally in 8 turns. It did not hit a limit.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "The test ran normally and failed on an assertion. Nothing in the environment or grading caused the failure.",
+              "state": "DoesNotApply"
+            }
+          },
+          "classes": [
+            "VagueTask"
+          ]
+        }
+      ]
+    },
+    "cloud-custodian__cloud-custodian-11015": {
+      "area": "tools/c7n_gcp",
+      "failed_attempts": [
+        "attempt-3",
+        "attempt-4"
+      ],
+      "status": {
+        "state": "Verified"
+      },
+      "history": [
+        {
+          "at": "2026-11-17T21:58:52+00:00",
+          "step": "new_cluster_task",
+          "to": {
+            "state": "Pending"
+          }
+        },
+        {
+          "at": "2026-11-17T21:59:32+00:00",
+          "step": "verify_task",
+          "to": {
+            "state": "Verified"
+          }
+        }
+      ],
+      "clipped": [
+        "diff",
+        "test_patch"
+      ],
+      "attempts": [
+        {
+          "id": "attempt-3",
+          "number": 1,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "The failures come from behaviour and URN choices the task left open, not from a missing repository convention or registry.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": true,
+              "evidence": "The hidden get_urns test expects 'metadata-store-artifact/store-a/labeled', from urn_id_segments=(-3,-1). That store/artifact URN shape is not given in the task text, and the agent's default ID-only URN fails it and the filtering test's uniqueness assertion.",
+              "state": "Applies"
+            },
+            "VagueTask": {
+              "model_says": true,
+              "evidence": "test_vertexai_query_manager_continues_after_disabled_error and the two tests that continue after disabled store or artifact errors check that 403/accessNotConfigured errors are skipped, including a change to the base VertexAIQueryManager. The task text never asks for this.",
+              "state": "Applies"
+            },
+            "AgentError": {
+              "model_says": false,
+              "evidence": "Within what the task asked, the implementation works: it enumerates stores and then artifacts per location with pagination. The failing tests check behaviour that was not specified.",
+              "state": "DoesNotApply"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished in 15 turns and wrote a final summary.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "The failures are real assertion failures about URNs and error handling, not problems with the environment or grading.",
+              "state": "DoesNotApply"
+            }
+          },
+          "classes": [
+            "HiddenName",
+            "VagueTask"
+          ]
+        },
+        {
+          "id": "attempt-4",
+          "number": 2,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "No repository fact a short note could supply would have fixed these failures; they come from design choices the task did not specify.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": true,
+              "evidence": "The hidden URN tests expect the 'metadata-store-artifact/<store>/<artifact>' format (urn_id_segments=(-3,-1)), which the task text does not give. The agent's URN uses only the artifact ID.",
+              "state": "Applies"
+            },
+            "VagueTask": {
+              "model_says": true,
+              "evidence": "Hidden tests check that disabled-API errors are skipped per location, per store list and per artifact list, and that no artifact client is made when a location has no stores. The task text asks for none of this.",
+              "state": "Applies"
+            },
+            "AgentError": {
+              "model_says": false,
+              "evidence": "The core enumeration matches what was asked. The failures are in behaviour the task did not specify.",
+              "state": "DoesNotApply"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished in 10 turns and wrote a final summary.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "The failures are real assertion failures, not problems with the environment or grading.",
+              "state": "DoesNotApply"
+            }
+          },
+          "classes": [
+            "HiddenName",
+            "VagueTask"
+          ]
+        }
+      ]
+    },
+    "cloud-custodian__cloud-custodian-10634": {
+      "area": "tools/c7n_azure",
+      "failed_attempts": [
+        "attempt-3",
+        "attempt-4"
+      ],
+      "status": {
+        "state": "Verified"
+      },
+      "history": [
+        {
+          "at": "2026-11-17T21:58:52+00:00",
+          "step": "new_cluster_task",
+          "to": {
+            "state": "Pending"
+          }
+        },
+        {
+          "at": "2026-11-17T21:59:25+00:00",
+          "step": "verify_task",
+          "to": {
+            "state": "Verified"
+          }
+        }
+      ],
+      "clipped": [
+        "diff",
+        "gold_patch"
+      ],
+      "attempts": [
+        {
+          "id": "attempt-3",
+          "number": 1,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "No fact about the repo would have avoided an environment variable that the grader doesn't set.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": false,
+              "evidence": "The failure is a None environment variable, not a name or format the agent got wrong.",
+              "state": "DoesNotApply"
+            },
+            "VagueTask": {
+              "model_says": false,
+              "evidence": "The task said what to build, and the failure doesn't come from behaviour the task left unspecified.",
+              "state": "DoesNotApply"
+            },
+            "AgentError": {
+              "model_says": false,
+              "evidence": "Its resources passed every other test, including schema, tagging and delete, and the get tests failed only because of the missing environment variable.",
+              "state": "DoesNotApply"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished after 25 turns and wrote a final summary.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": true,
+              "evidence": "Both failing tests crash on `r['name'].endswith(deployment_name)` because `os.environ.get('AZURE_OPENAI_DEPLOYMENT_NAME')` is None. Nothing in the repo sets that variable, so the grading environment doesn't provide it. The earlier `assertGreaterEqual(len(resources), 1)` passed, so the agent's enumeration did return resources.",
+              "state": "Applies"
+            }
+          },
+          "classes": [
+            "Infrastructure"
+          ]
+        },
+        {
+          "id": "attempt-4",
+          "number": 2,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "The failure comes from the environment, not from a missing repository convention.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": false,
+              "evidence": "There was no naming mismatch; the expected value was simply None.",
+              "state": "DoesNotApply"
+            },
+            "VagueTask": {
+              "model_says": false,
+              "evidence": "The failure doesn't come from anything the task left unclear.",
+              "state": "DoesNotApply"
+            },
+            "AgentError": {
+              "model_says": false,
+              "evidence": "Its other 20 tests passed, and the 2 failures come only from the missing environment variable.",
+              "state": "DoesNotApply"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished normally after 23 turns.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": true,
+              "evidence": "It fails the same way as attempt-3: `AZURE_OPENAI_DEPLOYMENT_NAME` isn't set in the grading environment, so `endswith(None)` raises a TypeError after resources were returned.",
+              "state": "Applies"
+            }
+          },
+          "classes": [
+            "Infrastructure"
+          ]
+        }
+      ]
+    },
+    "cloud-custodian__cloud-custodian-10889": {
+      "area": "tools/c7n_gcp",
+      "failed_attempts": [
+        "attempt-3",
+        "attempt-4"
+      ],
+      "status": {
+        "state": "Verified"
+      },
+      "history": [
+        {
+          "at": "2026-11-17T21:58:52+00:00",
+          "step": "new_cluster_task",
+          "to": {
+            "state": "Pending"
+          }
+        },
+        {
+          "at": "2026-11-17T21:59:24+00:00",
+          "step": "verify_task",
+          "to": {
+            "state": "Verified"
+          }
+        }
+      ],
+      "clipped": [
+        "diff",
+        "final_message",
+        "test_patch"
+      ],
+      "attempts": [
+        {
+          "id": "attempt-3",
+          "number": 1,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "No repository convention required attr_filter on Vertex cancel actions. The existing VertexAICustomJobCancel had none, and the agent copied that pattern.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": false,
+              "evidence": "The failing test calls the existing MethodAction.filter_resources and attr_filter interface. No new invented name is needed; the gap is missing behaviour.",
+              "state": "DoesNotApply"
+            },
+            "VagueTask": {
+              "model_says": true,
+              "evidence": "test_vertexai_job_cancel_skips_non_cancellable_states requires the cancel actions to filter by state, for the existing custom-job resource as well as the new one. The task text never asks for state-based skipping, nor for any change to the custom-job cancel action.",
+              "state": "Applies"
+            },
+            "AgentError": {
+              "model_says": false,
+              "evidence": "The resource, actions and registration match the gold patch. The only failure is behaviour the task did not request.",
+              "state": "DoesNotApply"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished after 19 turns with a complete implementation.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "The grading ran fine. 36 tests passed, and the 2 failures come from a missing attr_filter in the code.",
+              "state": "DoesNotApply"
+            }
+          },
+          "classes": [
+            "VagueTask"
+          ]
+        },
+        {
+          "id": "attempt-4",
+          "number": 2,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "The existing custom-job cancel action at the base commit has no attr_filter, so no repository convention pointed to it.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": false,
+              "evidence": "The test uses the existing filter_resources and attr_filter API. No hidden name is needed.",
+              "state": "DoesNotApply"
+            },
+            "VagueTask": {
+              "model_says": true,
+              "evidence": "The hidden test checks that the custom-job and HP-job cancel actions skip terminal and cancelling states through attr_filter. The task text never asks for this, and it changes an existing resource.",
+              "state": "Applies"
+            },
+            "AgentError": {
+              "model_says": false,
+              "evidence": "The implementation matches the gold patch apart from the unrequested state filtering.",
+              "state": "DoesNotApply"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished after 20 turns.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "The grading ran fine. The failure is a ValueError because attr_filter is empty.",
+              "state": "DoesNotApply"
+            }
+          },
+          "classes": [
+            "VagueTask"
+          ]
+        }
+      ]
+    },
+    "cloud-custodian__cloud-custodian-11119": {
+      "area": "tools/c7n_azure",
+      "failed_attempts": [
+        "attempt-3",
+        "attempt-4"
+      ],
+      "status": {
+        "state": "Verified"
+      },
+      "history": [
+        {
+          "at": "2026-11-17T21:58:52+00:00",
+          "step": "new_cluster_task",
+          "to": {
+            "state": "Pending"
+          }
+        },
+        {
+          "at": "2026-11-17T21:59:50+00:00",
+          "step": "verify_task",
+          "to": {
+            "state": "Verified"
+          }
+        }
+      ],
+      "clipped": [
+        "diff",
+        "gold_patch",
+        "test_patch"
+      ],
+      "attempts": [
+        {
+          "id": "attempt-3",
+          "number": 1,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "The agent read the existing NSG `FlowLogs` filter, which resolves `properties.flowLogs` references with `flow_logs.get`, and then chose a different design anyway. That is a choice it made, not a repository fact it lacked.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": true,
+              "evidence": "The hidden tests need an action named `set-flow-log` with keys `storage-account`, `enabled` and `retention`. Neither the task text nor the repository gives these names, and the agent named it `update-flow-logs` with a `properties` block, so the schema-validate and action tests fail on the name alone.",
+              "state": "Applies"
+            },
+            "VagueTask": {
+              "model_says": true,
+              "evidence": "The tests check that `storage-account` must be a full resource id and that a resource with no flow log raises `PolicyExecutionError`. The task text only says to update existing logs and asks for neither behaviour.",
+              "state": "Applies"
+            },
+            "AgentError": {
+              "model_says": true,
+              "evidence": "The filter lists every watcher (`network_watchers.list_all` plus `flow_logs.list`) instead of following the NSG pattern of resolving `properties.flowLogs` ids, so the recorded cassettes don't match. It also returns full flow-log objects, which breaks keys like `logs[0].retentionPolicy.days`. The filter tests fail for these reasons, whatever the action is named.",
+              "state": "Applies"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished in 18 turns and was not stopped at a limit.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "The failures come from the agent's design and naming, not from the environment or the grading.",
+              "state": "DoesNotApply"
+            }
+          },
+          "classes": [
+            "HiddenName",
+            "VagueTask",
+            "AgentError"
+          ]
+        },
+        {
+          "id": "attempt-4",
+          "number": 2,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "The agent looked at the NSG flow-logs filter and deliberately chose subscription-wide listing instead. That is a choice it made, not a missing repository fact.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": true,
+              "evidence": "The tests need `set-flow-log` with `storage-account`, `enabled` and `retention`. The agent used `update-flow-logs` with `retention-days` and traffic-analytics keys, and the task text never gives the expected names.",
+              "state": "Applies"
+            },
+            "VagueTask": {
+              "model_says": true,
+              "evidence": "The tests require validating the storage-account resource id and raising an error when a vnet has no flow log. The task never specifies either, and the agent chose to skip such vnets.",
+              "state": "Applies"
+            },
+            "AgentError": {
+              "model_says": true,
+              "evidence": "The filter departs from the existing NSG approach of `get` per `properties.flowLogs` id and stores the annotation at the top level of the resource, so the cassette-based filter tests fail. Those tests don't depend on the action name.",
+              "state": "Applies"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished in 16 turns and was not stopped at a limit.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "There is no sign of an environment or grading fault.",
+              "state": "DoesNotApply"
+            }
+          },
+          "classes": [
+            "HiddenName",
+            "VagueTask",
+            "AgentError"
+          ]
+        }
+      ]
+    },
+    "cloud-custodian__cloud-custodian-10924": {
+      "area": "c7n/resources",
+      "failed_attempts": [
+        "attempt-3",
+        "attempt-4"
+      ],
+      "status": {
+        "state": "Verified"
+      },
+      "history": [
+        {
+          "at": "2026-11-17T21:58:52+00:00",
+          "step": "new_cluster_task",
+          "to": {
+            "state": "Pending"
+          }
+        },
+        {
+          "at": "2026-11-17T21:59:42+00:00",
+          "step": "verify_task",
+          "to": {
+            "state": "Verified"
+          }
+        }
+      ],
+      "clipped": [],
+      "attempts": [
+        {
+          "id": "attempt-3",
+          "number": 1,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "The repository has no single convention for annotating a missing policy (kinesis keeps the same conditional pattern), so no note in the repo would have pointed the agent to the annotation.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": false,
+              "evidence": "The annotation key 'c7n:Policy' already exists in the code. The failure is about behaviour, not about a name.",
+              "state": "DoesNotApply"
+            },
+            "VagueTask": {
+              "model_says": true,
+              "evidence": "The task text says only to set `policy = None` before the conditional. The hidden test also requires `r['c7n:Policy']` to be set to None when no policy is found, which the text never asks for.",
+              "state": "Applies"
+            },
+            "AgentError": {
+              "model_says": false,
+              "evidence": "The agent made exactly the change the task text described.",
+              "state": "DoesNotApply"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished in 4 turns.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "The test failed on a real assertion about the missing annotation, not because of the environment.",
+              "state": "DoesNotApply"
+            }
+          },
+          "classes": [
+            "VagueTask"
+          ]
+        },
+        {
+          "id": "attempt-4",
+          "number": 2,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "There is no clear convention in the repository that requires annotating a None policy; kinesis.py uses the same conditional pattern.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": false,
+              "evidence": "No new name is involved. The test checks behaviour that the task text left unspecified.",
+              "state": "DoesNotApply"
+            },
+            "VagueTask": {
+              "model_says": true,
+              "evidence": "The hidden test asserts `assertIn('c7n:Policy', test_resource)` with a None value. The task text only asks to initialize `policy = None`, which the agent did.",
+              "state": "Applies"
+            },
+            "AgentError": {
+              "model_says": false,
+              "evidence": "The agent implemented the prescribed solution exactly.",
+              "state": "DoesNotApply"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished in 3 turns.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "This is a genuine assertion failure, not an environment problem.",
+              "state": "DoesNotApply"
+            }
+          },
+          "classes": [
+            "VagueTask"
+          ]
+        }
+      ]
+    },
+    "cloud-custodian__cloud-custodian-11039": {
+      "area": "c7n/filters",
+      "failed_attempts": [
+        "attempt-3"
+      ],
+      "status": {
+        "state": "Verified"
+      },
+      "history": [
+        {
+          "at": "2026-11-17T21:58:52+00:00",
+          "step": "new_cluster_task",
+          "to": {
+            "state": "Pending"
+          }
+        },
+        {
+          "at": "2026-11-17T21:59:47+00:00",
+          "step": "verify_task",
+          "to": {
+            "state": "Verified"
+          }
+        }
+      ],
+      "clipped": [
+        "diff"
+      ],
+      "attempts": [
+        {
+          "id": "attempt-3",
+          "number": 1,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "No missing repository fact. The task text already named the helper to use (manager data `{'query': [{'Scope': scope}]}`) and the exception (`PolicyValidationError`); the failure is the order of the check.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": false,
+              "evidence": "The test needs only `PolicyValidationError` from `get_query_params` on a conflicting Scope, and the task text names both.",
+              "state": "DoesNotApply"
+            },
+            "VagueTask": {
+              "model_says": false,
+              "evidence": "The task text says to raise `PolicyValidationError` on a conflicting `Scope` in `query_params` instead of silently discarding it, which is exactly what the hidden test checks.",
+              "state": "DoesNotApply"
+            },
+            "AgentError": {
+              "model_says": true,
+              "evidence": "The agent checked for a conflict only after merging the manager's `data['query']` into `query_params`. That merge overwrote the caller's CLOUDFRONT with REGIONAL, so the check never fired and the test failed with \"PolicyValidationError not raised\".",
+              "state": "Applies"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished normally after 13 turns.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "The other 37 hidden tests passed, and the one failure comes from the agent's code logic.",
+              "state": "DoesNotApply"
+            }
+          },
+          "classes": [
+            "AgentError"
+          ]
+        }
+      ]
+    },
+    "cloud-custodian__cloud-custodian-10505": {
+      "area": "c7n/resources",
+      "failed_attempts": [
+        "attempt-3",
+        "attempt-4"
+      ],
+      "status": {
+        "state": "Verified"
+      },
+      "history": [
+        {
+          "at": "2026-11-17T21:58:52+00:00",
+          "step": "new_cluster_task",
+          "to": {
+            "state": "Pending"
+          }
+        },
+        {
+          "at": "2026-11-17T22:00:07+00:00",
+          "step": "verify_task",
+          "to": {
+            "state": "Verified"
+          }
+        }
+      ],
+      "clipped": [
+        "diff"
+      ],
+      "attempts": [
+        {
+          "id": "attempt-3",
+          "number": 1,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": true,
+              "evidence": "The repo already has update-style passthrough actions (apigw update, keyspaces update) that use `shape_schema(..., drop_fields=...)` to put the API request fields straight into the action's top level. The gold patch follows that pattern. The agent instead wrapped the parameters in a `config` key, so the hidden policy with top-level `EBSOptions` raised KeyError.",
+              "state": "Applies"
+            },
+            "HiddenName": {
+              "model_says": true,
+              "evidence": "The hidden test passes `EBSOptions` at the top level of the action. Nothing in the task text says whether parameters go there or under a wrapper key, so the agent's working `config:` design fails.",
+              "state": "Applies"
+            },
+            "VagueTask": {
+              "model_says": false,
+              "evidence": "The task does say what to change: add an update-domain-config action that passes parameters through to the update API. Only the parameter layout is left open, which HiddenName covers.",
+              "state": "DoesNotApply"
+            },
+            "AgentError": {
+              "model_says": false,
+              "evidence": "The implementation works and validates correctly for the interface the agent chose. It fails only because the layout differs from what the test expects.",
+              "state": "DoesNotApply"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished in 11 turns and wrote a final summary.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "The failure is a KeyError: 'config' raised by the agent's own validate method.",
+              "state": "DoesNotApply"
+            }
+          },
+          "claim": {
+            "knowledge": "Passthrough update actions in c7n build their schema with `shape_schema(service, RequestShape, drop_fields=(id_field))`, which puts the API request parameters directly at the action's top level instead of under a wrapper key.",
+            "path": "c7n/resources/aws.py",
+            "text": "def shape_schema(service, shape_name, drop_fields=()):",
+            "agent_evidence": "The agent's diff defines `schema = type_schema('update-domain-config', config={'type': 'object'}, required=['config'])` and reads `self.data['config']`.",
+            "failing_assertion": "KeyError: 'config'",
+            "checks": [
+              {
+                "name": "ClaimComplete",
+                "state": "Holds",
+                "detail": "every part of the claim is given"
+              },
+              {
+                "name": "ExistsAtBase",
+                "state": "Holds",
+                "detail": "`def shape_schema(service, shape_name, drop_fields=()):` is in c7n/resources/aws.py at 061408c"
+              },
+              {
+                "name": "NotInPrompt",
+                "state": "Holds",
+                "detail": "the task text has neither the path, the file name nor the text"
+              },
+              {
+                "name": "GoldUsesIt",
+                "state": "Holds",
+                "detail": "the gold patch changes c7n/resources/aws.py"
+              },
+              {
+                "name": "AgentDidNot",
+                "state": "Holds",
+                "detail": "the agent's diff does not do what the gold patch does there"
+              },
+              {
+                "name": "AssertionInOutput",
+                "state": "Holds",
+                "detail": "the quoted line is in the stored hidden test output"
+              }
+            ],
+            "status": {
+              "state": "Verified"
+            }
+          },
+          "classes": [
+            "RepoKnowledge",
+            "HiddenName"
+          ]
+        },
+        {
+          "id": "attempt-4",
+          "number": 2,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": true,
+              "evidence": "Same as attempt-3: the repo's existing `shape_schema` pattern for update actions puts request fields at the top level. The agent used a nested `config` key, so the hidden test's top-level `EBSOptions` triggered KeyError.",
+              "state": "Applies"
+            },
+            "HiddenName": {
+              "model_says": true,
+              "evidence": "The test needs top-level parameters (`EBSOptions` directly on the action), and the task text never says this.",
+              "state": "Applies"
+            },
+            "VagueTask": {
+              "model_says": false,
+              "evidence": "The task clearly asks for an update-domain-config passthrough action. Only the parameter layout is unstated.",
+              "state": "DoesNotApply"
+            },
+            "AgentError": {
+              "model_says": false,
+              "evidence": "Under its chosen `config` interface the action works and is validated. The failure comes only from the layout mismatch.",
+              "state": "DoesNotApply"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished normally after 12 turns.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "The failure is a KeyError: 'config' raised by the agent's validate method.",
+              "state": "DoesNotApply"
+            }
+          },
+          "claim": {
+            "knowledge": "Passthrough update actions in c7n build their schema with `shape_schema(service, RequestShape, drop_fields=(id_field))`, which puts the API request parameters directly at the action's top level instead of under a wrapper key.",
+            "path": "c7n/resources/aws.py",
+            "text": "def shape_schema(service, shape_name, drop_fields=()):",
+            "agent_evidence": "The agent's diff uses `config={'type': 'object'}, required=['config']` and `config = dict(self.data['config'])` in validate.",
+            "failing_assertion": "KeyError: 'config'",
+            "checks": [
+              {
+                "name": "ClaimComplete",
+                "state": "Holds",
+                "detail": "every part of the claim is given"
+              },
+              {
+                "name": "ExistsAtBase",
+                "state": "Holds",
+                "detail": "`def shape_schema(service, shape_name, drop_fields=()):` is in c7n/resources/aws.py at 061408c"
+              },
+              {
+                "name": "NotInPrompt",
+                "state": "Holds",
+                "detail": "the task text has neither the path, the file name nor the text"
+              },
+              {
+                "name": "GoldUsesIt",
+                "state": "Holds",
+                "detail": "the gold patch changes c7n/resources/aws.py"
+              },
+              {
+                "name": "AgentDidNot",
+                "state": "Holds",
+                "detail": "the agent's diff does not do what the gold patch does there"
+              },
+              {
+                "name": "AssertionInOutput",
+                "state": "Holds",
+                "detail": "the quoted line is in the stored hidden test output"
+              }
+            ],
+            "status": {
+              "state": "Verified"
+            }
+          },
+          "classes": [
+            "RepoKnowledge",
+            "HiddenName"
+          ]
+        }
+      ]
+    },
+    "cloud-custodian__cloud-custodian-11063": {
+      "area": "tools/c7n_azure",
+      "failed_attempts": [
+        "attempt-3",
+        "attempt-4"
+      ],
+      "status": {
+        "state": "Verified"
+      },
+      "history": [
+        {
+          "at": "2026-11-17T21:58:52+00:00",
+          "step": "new_cluster_task",
+          "to": {
+            "state": "Pending"
+          }
+        },
+        {
+          "at": "2026-11-17T22:00:09+00:00",
+          "step": "verify_task",
+          "to": {
+            "state": "Verified"
+          }
+        }
+      ],
+      "clipped": [],
+      "attempts": [
+        {
+          "id": "attempt-3",
+          "number": 1,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "The missing piece is a behaviour change (listing with list_view_type='All'). No convention at the base commit implies it.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": false,
+              "evidence": "The failures come from listing behaviour, not from a name. The action name 'archive' is given in the task.",
+              "state": "DoesNotApply"
+            },
+            "VagueTask": {
+              "model_says": true,
+              "evidence": "The hidden tests require the data-container query to pass list_view_type='All' so archived containers are listed (child_query, query_includes_archived, the re-recorded policy_run cassette, and the archive test expecting both containers). The task only asks for an archive action.",
+              "state": "Applies"
+            },
+            "AgentError": {
+              "model_says": false,
+              "evidence": "The agent's archive action (set isArchived, call create_or_update, skip if already archived) is reasonable. The failing tests hinge on the listing change the task never asked for.",
+              "state": "DoesNotApply"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished in 9 turns with a final message.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "The failures follow from code differences. Nothing points to the environment.",
+              "state": "DoesNotApply"
+            }
+          },
+          "classes": [
+            "VagueTask"
+          ]
+        },
+        {
+          "id": "attempt-4",
+          "number": 2,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "No repository convention would tell the agent to include archived containers in the listing.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": false,
+              "evidence": "The failures are about query behaviour (list_view_type='All'), not naming.",
+              "state": "DoesNotApply"
+            },
+            "VagueTask": {
+              "model_says": true,
+              "evidence": "Four failing tests depend on the gold change adding list_view_type='All' to the list call (including the asserted mock call in child_query). The task text never asks for that.",
+              "state": "Applies"
+            },
+            "AgentError": {
+              "model_says": false,
+              "evidence": "The action is close to the gold one. The tests fail mainly because of the unrequested listing change.",
+              "state": "DoesNotApply"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished normally in 8 turns.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "No sign of environment or grading problems.",
+              "state": "DoesNotApply"
+            }
+          },
+          "classes": [
+            "VagueTask"
+          ]
+        }
+      ]
+    },
+    "cloud-custodian__cloud-custodian-10872": {
+      "area": "tools/c7n_azure",
+      "failed_attempts": [
+        "attempt-3"
+      ],
+      "status": {
+        "state": "Verified"
+      },
+      "history": [
+        {
+          "at": "2026-11-17T21:58:52+00:00",
+          "step": "new_cluster_task",
+          "to": {
+            "state": "Pending"
+          }
+        },
+        {
+          "at": "2026-11-17T22:00:05+00:00",
+          "step": "verify_task",
+          "to": {
+            "state": "Verified"
+          }
+        }
+      ],
+      "clipped": [
+        "diff"
+      ],
+      "attempts": [
+        {
+          "id": "attempt-3",
+          "number": 1,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "The failure does not come from a missing fact about the repository. The resource is registered correctly and the enumeration follows the existing pattern; the problem is an extra argument the agent chose to add.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": false,
+              "evidence": "The resource name, the class path and the filter key `properties.isArchived` all appear in the task text, and the agent used them correctly.",
+              "state": "DoesNotApply"
+            },
+            "VagueTask": {
+              "model_says": false,
+              "evidence": "The task text says to call `model_containers.list` and then `model_versions.list` the way the compute-instances code does, with no extra query options. Another attempt passed with the same text.",
+              "state": "DoesNotApply"
+            },
+            "AgentError": {
+              "model_says": true,
+              "evidence": "The agent added `list_view_type='All'` to both list calls, which the task never asked for, so the requests carry `listViewType=All`. The repo's VCR matcher compares query parameters other than api-version, so these requests don't match the PR's cassettes and the query and filter_archived tests fail. The agent also hand-wrote cassettes to fit its own requests, with version 1 archived, while the hidden test expects version 2 to be the archived one.",
+              "state": "Applies"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished in 14 turns without hitting a limit and wrote a final summary.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "The schema test passes and the two failures come from the requests the agent's code sends, which do not match the PR's recorded cassettes. Nothing points to an environment or grading fault.",
+              "state": "DoesNotApply"
+            }
+          },
+          "classes": [
+            "AgentError"
+          ]
+        }
+      ]
+    },
+    "cloud-custodian__cloud-custodian-11042": {
+      "area": "c7n/resources",
+      "failed_attempts": [
+        "attempt-3",
+        "attempt-4"
+      ],
+      "status": {
+        "state": "Verified"
+      },
+      "history": [
+        {
+          "at": "2026-11-17T21:58:52+00:00",
+          "step": "new_cluster_task",
+          "to": {
+            "state": "Pending"
+          }
+        },
+        {
+          "at": "2026-11-17T22:00:28+00:00",
+          "step": "verify_task",
+          "to": {
+            "state": "Verified"
+          }
+        }
+      ],
+      "clipped": [],
+      "attempts": [
+        {
+          "id": "attempt-3",
+          "number": 1,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "No short repository fact would have pointed to a runtime validate() check. The missing piece is a design choice the task did not state.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": false,
+              "evidence": "The tests only check that PolicyValidationError is raised and that the message contains 'BOGUS_POLICY'. No exact name or wording is needed.",
+              "state": "DoesNotApply"
+            },
+            "VagueTask": {
+              "model_says": true,
+              "evidence": "The task only asks to pull policy types from the boto model, which the agent did. The hidden tests load policies with validate=False and expect the filter's and action's own validate() to reject an unknown policy-type. The task text never asks to move the check out of the schema enum into runtime validation.",
+              "state": "Applies"
+            },
+            "AgentError": {
+              "model_says": false,
+              "evidence": "The agent's change does what the task text asks: the schema enum now comes from botocore. The failure comes from untold expectations about runtime validation, not from a mistake.",
+              "state": "DoesNotApply"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished in 8 turns with a final message.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "The tests ran normally: 18 passed and 2 failed with DID NOT RAISE PolicyValidationError, which comes from the code, not the environment.",
+              "state": "DoesNotApply"
+            }
+          },
+          "classes": [
+            "VagueTask"
+          ]
+        },
+        {
+          "id": "attempt-4",
+          "number": 2,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "The gap is an unstated design choice (runtime validation), not a repository convention.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": false,
+              "evidence": "The tests only need the exception type and 'BOGUS_POLICY' somewhere in the message.",
+              "state": "DoesNotApply"
+            },
+            "VagueTask": {
+              "model_says": true,
+              "evidence": "The hidden tests use validate=False and expect validate() on the policy filter and the set-policy action to raise for an unknown type. The task text only says to pull the types from the boto model, which the agent did through the schema enum.",
+              "state": "Applies"
+            },
+            "AgentError": {
+              "model_says": false,
+              "evidence": "The change is a reasonable, complete reading of the task text: the enum is now taken from botocore.",
+              "state": "DoesNotApply"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished in 11 turns with a final message.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "The tests ran normally, and the 2 failures are DID NOT RAISE PolicyValidationError.",
+              "state": "DoesNotApply"
+            }
+          },
+          "classes": [
+            "VagueTask"
+          ]
+        }
+      ]
+    },
+    "cloud-custodian__cloud-custodian-11159": {
+      "area": "tools/c7n_azure",
+      "failed_attempts": [
+        "attempt-3",
+        "attempt-4"
+      ],
+      "status": {
+        "state": "Verified"
+      },
+      "history": [
+        {
+          "at": "2026-11-17T21:58:52+00:00",
+          "step": "new_cluster_task",
+          "to": {
+            "state": "Pending"
+          }
+        },
+        {
+          "at": "2026-11-17T22:00:27+00:00",
+          "step": "verify_task",
+          "to": {
+            "state": "Verified"
+          }
+        }
+      ],
+      "clipped": [
+        "diff"
+      ],
+      "attempts": [
+        {
+          "id": "attempt-3",
+          "number": 1,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "The ML child resources at the base commit, model-version included, never catch ResourceNotFoundError when listing at workspace level, so no repository convention covers this case.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": false,
+              "evidence": "The failing test checks behaviour (`manager.resources() == []` when the container list raises a 404), not a name or a format.",
+              "state": "DoesNotApply"
+            },
+            "VagueTask": {
+              "model_says": true,
+              "evidence": "The only failing test is skips_missing_workspace. It expects an empty result when `environment_containers.list` raises ResourceNotFoundError, the case of a workspace stuck deleting. The task text only asks to skip curated environments whose versions 404 and never mentions a missing workspace.",
+              "state": "Applies"
+            },
+            "AgentError": {
+              "model_says": false,
+              "evidence": "The agent did everything the task text asks: list_view_type='All', registration, and skipping the curated-version 404. It passed 5 of 6 hidden tests.",
+              "state": "DoesNotApply"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "Finished in 10 turns and was not cut off.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "The failure is a real behavioural difference from the gold patch, not an environment or grading problem.",
+              "state": "DoesNotApply"
+            }
+          },
+          "classes": [
+            "VagueTask"
+          ]
+        },
+        {
+          "id": "attempt-4",
+          "number": 2,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "No existing resource at the base commit handles a 404 at workspace level for ML child resources, so there is no convention to point to.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": false,
+              "evidence": "The failure is about behaviour, not a name or a format.",
+              "state": "DoesNotApply"
+            },
+            "VagueTask": {
+              "model_says": true,
+              "evidence": "Same as attempt-3: skips_missing_workspace expects ResourceNotFoundError from the environment containers list to give [], and the task text never asks for that. It only mentions skipping curated environments whose versions 404.",
+              "state": "Applies"
+            },
+            "AgentError": {
+              "model_says": false,
+              "evidence": "The implementation matches the gold patch on everything the task text specifies, and 5 of 6 hidden tests pass.",
+              "state": "DoesNotApply"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "Finished in 11 turns and was not cut off.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "There is no sign of a problem with the environment or the grading.",
+              "state": "DoesNotApply"
+            }
+          },
+          "classes": [
+            "VagueTask"
+          ]
+        }
+      ]
+    },
+    "cloud-custodian__cloud-custodian-10929": {
+      "area": "tools/c7n_gcp",
+      "failed_attempts": [
+        "attempt-4"
+      ],
+      "status": {
+        "state": "Verified"
+      },
+      "history": [
+        {
+          "at": "2026-11-17T21:58:52+00:00",
+          "step": "new_cluster_task",
+          "to": {
+            "state": "Pending"
+          }
+        },
+        {
+          "at": "2026-11-17T22:00:23+00:00",
+          "step": "verify_task",
+          "to": {
+            "state": "Verified"
+          }
+        }
+      ],
+      "clipped": [
+        "diff"
+      ],
+      "attempts": [
+        {
+          "id": "attempt-4",
+          "number": 2,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "No missing repository convention, registry or helper was involved. The failure is a logic gap in `process()`, and the agent read that code itself.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": false,
+              "evidence": "The failing test uses only existing policy keys and the existing `filter-no-metrics` flight data. No new name or message format is needed.",
+              "state": "DoesNotApply"
+            },
+            "VagueTask": {
+              "model_says": false,
+              "evidence": "The issue says `missing-value` should be applied as a default and evaluation should go on \"without exiting early\". That covers the early `return []` when a batch has no time series. Another attempt passed, so the text was enough.",
+              "state": "DoesNotApply"
+            },
+            "AgentError": {
+              "model_says": true,
+              "evidence": "The agent saw that `if not time_series_data: return []` still ignores `missing-value`, and its final message calls this \"Still not covered\". It chose not to fix it, so `test_missing_value_batch_has_no_metrics` fails with 0 != 1.",
+              "state": "Applies"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished in 18 turns with a final summary and did not hit a limit.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "The grading ran normally. The one failure comes from the unfixed early return in the agent's code.",
+              "state": "DoesNotApply"
+            }
+          },
+          "classes": [
+            "AgentError"
+          ]
+        }
+      ]
+    },
+    "cloud-custodian__cloud-custodian-10476": {
+      "area": "c7n/resources",
+      "failed_attempts": [
+        "attempt-1"
+      ],
+      "status": {
+        "state": "Verified"
+      },
+      "history": [
+        {
+          "at": "2026-11-17T21:58:52+00:00",
+          "step": "new_cluster_task",
+          "to": {
+            "state": "Pending"
+          }
+        },
+        {
+          "at": "2026-11-17T22:00:38+00:00",
+          "step": "verify_task",
+          "to": {
+            "state": "Verified"
+          }
+        }
+      ],
+      "clipped": [],
+      "attempts": [
+        {
+          "id": "attempt-1",
+          "number": 1,
+          "ended_at_limit": false,
+          "verdicts": {
+            "RepoKnowledge": {
+              "model_says": false,
+              "evidence": "The agent found the lint test and saw that botocore does not list the Route config type, so it was not missing that fact. It chose to bypass the check instead.",
+              "state": "DoesNotApply"
+            },
+            "HiddenName": {
+              "model_says": false,
+              "evidence": "The resource name, class and ARN format all match the gold patch. The only failure is the config type check, not any exact name or text.",
+              "state": "DoesNotApply"
+            },
+            "VagueTask": {
+              "model_says": true,
+              "evidence": "The task text says the resource 'Includes AWS Config as a data source', but the gold patch sets only cfn_type and no config_type. The hidden test_config_resource_support rejects AWS::ApiGatewayV2::Route as a config type, so following the text literally fails.",
+              "state": "Applies"
+            },
+            "AgentError": {
+              "model_says": true,
+              "evidence": "The agent saw that botocore's Config service does not list AWS::ApiGatewayV2::Route. It still set config_type and added the type to the test's invalid_ignore list to silence the existing lint. The hidden test_policy.py does not have that ignore entry, so the check failed. The other attempt passed by leaving out config_type.",
+              "state": "Applies"
+            },
+            "RanOut": {
+              "model_says": false,
+              "evidence": "The agent finished in 19 turns and wrote a final summary.",
+              "state": "DoesNotApply"
+            },
+            "Infrastructure": {
+              "model_says": false,
+              "evidence": "The failure is a real lint assertion, 'Invalid config types AWS::ApiGatewayV2::Route', caused by the agent's config_type. It is not an environment or grading fault.",
+              "state": "DoesNotApply"
+            }
+          },
+          "classes": [
+            "VagueTask",
+            "AgentError"
+          ]
+        }
+      ]
+    }
+  },
+  "calls": [
+    {
+      "step": "classify cloud-custodian__cloud-custodian-10880",
+      "model": "claude-opus-5-5",
+      "claude_code_version": "2.1.326",
+      "agent_binary_sha256": "98d56f6ffe53469767a74864a38eaf359d62ef557a8de1b1ad524d61a66ec119",
+      "auth": "ApiKey",
+      "remote_flags": "Off",
+      "end": "Answered",
+      "cost": {
+        "kind": "Measured",
+        "usd": 0.064193
+      },
+      "tools": "Read,Grep,Glob",
+      "seconds": 9.72,
+      "reported_api_key_source": "ANTHROPIC_API_KEY",
+      "api_key_redactions": 0,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 8989,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 962,
+        "output_tokens_details": {
+          "thinking_tokens": 104
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 8989
+        },
+        "inference_geo": "global",
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "models_used": [
+        "claude-opus-5-5"
+      ],
+      "model_details": {
+        "claude-opus-5-5": {
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "costBasis": "list"
+        }
+      }
+    },
+    {
+      "step": "classify cloud-custodian__cloud-custodian-10889",
+      "model": "claude-opus-5-5",
+      "claude_code_version": "2.1.326",
+      "agent_binary_sha256": "98d56f6ffe53469767a74864a38eaf359d62ef557a8de1b1ad524d61a66ec119",
+      "auth": "ApiKey",
+      "remote_flags": "Off",
+      "end": "Answered",
+      "cost": {
+        "kind": "Measured",
+        "usd": 0.219849
+      },
+      "tools": "Read,Grep,Glob",
+      "seconds": 12.53,
+      "reported_api_key_source": "ANTHROPIC_API_KEY",
+      "api_key_redactions": 0,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 39319,
+        "cache_read_input_tokens": 4430,
+        "output_tokens": 1118,
+        "output_tokens_details": {
+          "thinking_tokens": 305
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 39319
+        },
+        "inference_geo": "global",
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "models_used": [
+        "claude-opus-5-5"
+      ],
+      "model_details": {
+        "claude-opus-5-5": {
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "costBasis": "list"
+        }
+      }
+    },
+    {
+      "step": "classify cloud-custodian__cloud-custodian-10634",
+      "model": "claude-opus-5-5",
+      "claude_code_version": "2.1.326",
+      "agent_binary_sha256": "98d56f6ffe53469767a74864a38eaf359d62ef557a8de1b1ad524d61a66ec119",
+      "auth": "ApiKey",
+      "remote_flags": "Off",
+      "end": "Answered",
+      "cost": {
+        "kind": "Measured",
+        "usd": 0.20561440000000003
+      },
+      "tools": "Read,Grep,Glob",
+      "seconds": 14.03,
+      "reported_api_key_source": "ANTHROPIC_API_KEY",
+      "api_key_redactions": 0,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 34382,
+        "cache_read_input_tokens": 42942,
+        "output_tokens": 1255,
+        "output_tokens_details": {
+          "thinking_tokens": 355
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 34382
+        },
+        "inference_geo": "global",
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "models_used": [
+        "claude-opus-5-5"
+      ],
+      "model_details": {
+        "claude-opus-5-5": {
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "costBasis": "list"
+        }
+      }
+    },
+    {
+      "step": "classify cloud-custodian__cloud-custodian-11015",
+      "model": "claude-opus-5-5",
+      "claude_code_version": "2.1.326",
+      "agent_binary_sha256": "98d56f6ffe53469767a74864a38eaf359d62ef557a8de1b1ad524d61a66ec119",
+      "auth": "ApiKey",
+      "remote_flags": "Off",
+      "end": "Answered",
+      "cost": {
+        "kind": "Measured",
+        "usd": 0.209389
+      },
+      "tools": "Read,Grep,Glob",
+      "seconds": 21.34,
+      "reported_api_key_source": "ANTHROPIC_API_KEY",
+      "api_key_redactions": 0,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 32851,
+        "cache_read_input_tokens": 4430,
+        "output_tokens": 2212,
+        "output_tokens_details": {
+          "thinking_tokens": 780
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 32851
+        },
+        "inference_geo": "global",
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "models_used": [
+        "claude-opus-5-5"
+      ],
+      "model_details": {
+        "claude-opus-5-5": {
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "costBasis": "list"
+        }
+      }
+    },
+    {
+      "step": "classify cloud-custodian__cloud-custodian-10924",
+      "model": "claude-opus-5-5",
+      "claude_code_version": "2.1.326",
+      "agent_binary_sha256": "98d56f6ffe53469767a74864a38eaf359d62ef557a8de1b1ad524d61a66ec119",
+      "auth": "ApiKey",
+      "remote_flags": "Off",
+      "end": "Answered",
+      "cost": {
+        "kind": "Measured",
+        "usd": 0.050362599999999993
+      },
+      "tools": "Read,Grep,Glob",
+      "seconds": 11.42,
+      "reported_api_key_source": "ANTHROPIC_API_KEY",
+      "api_key_redactions": 0,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 5547,
+        "cache_read_input_tokens": 13158,
+        "output_tokens": 999,
+        "output_tokens_details": {
+          "thinking_tokens": 172
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 5547
+        },
+        "inference_geo": "global",
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "models_used": [
+        "claude-opus-5-5"
+      ],
+      "model_details": {
+        "claude-opus-5-5": {
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "costBasis": "list"
+        }
+      }
+    },
+    {
+      "step": "classify cloud-custodian__cloud-custodian-11039",
+      "model": "claude-opus-5-5",
+      "claude_code_version": "2.1.326",
+      "agent_binary_sha256": "98d56f6ffe53469767a74864a38eaf359d62ef557a8de1b1ad524d61a66ec119",
+      "auth": "ApiKey",
+      "remote_flags": "Off",
+      "end": "Answered",
+      "cost": {
+        "kind": "Measured",
+        "usd": 0.089304
+      },
+      "tools": "Read,Grep,Glob",
+      "seconds": 10.52,
+      "reported_api_key_source": "ANTHROPIC_API_KEY",
+      "api_key_redactions": 0,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 13734,
+        "cache_read_input_tokens": 4430,
+        "output_tokens": 987,
+        "output_tokens_details": {
+          "thinking_tokens": 206
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 13734
+        },
+        "inference_geo": "global",
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "models_used": [
+        "claude-opus-5-5"
+      ],
+      "model_details": {
+        "claude-opus-5-5": {
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "costBasis": "list"
+        }
+      }
+    },
+    {
+      "step": "classify cloud-custodian__cloud-custodian-11119",
+      "model": "claude-opus-5-5",
+      "claude_code_version": "2.1.326",
+      "agent_binary_sha256": "98d56f6ffe53469767a74864a38eaf359d62ef557a8de1b1ad524d61a66ec119",
+      "auth": "ApiKey",
+      "remote_flags": "Off",
+      "end": "Answered",
+      "cost": {
+        "kind": "Measured",
+        "usd": 0.199714
+      },
+      "tools": "Read,Grep,Glob",
+      "seconds": 19.73,
+      "reported_api_key_source": "ANTHROPIC_API_KEY",
+      "api_key_redactions": 0,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 31968,
+        "cache_read_input_tokens": 4430,
+        "output_tokens": 1949,
+        "output_tokens_details": {
+          "thinking_tokens": 893
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 31968
+        },
+        "inference_geo": "global",
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "models_used": [
+        "claude-opus-5-5"
+      ],
+      "model_details": {
+        "claude-opus-5-5": {
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "costBasis": "list"
+        }
+      }
+    },
+    {
+      "step": "classify cloud-custodian__cloud-custodian-10872",
+      "model": "claude-opus-5-5",
+      "claude_code_version": "2.1.326",
+      "agent_binary_sha256": "98d56f6ffe53469767a74864a38eaf359d62ef557a8de1b1ad524d61a66ec119",
+      "auth": "ApiKey",
+      "remote_flags": "Off",
+      "end": "Answered",
+      "cost": {
+        "kind": "Measured",
+        "usd": 0.09745400000000001
+      },
+      "tools": "Read,Grep,Glob",
+      "seconds": 10.91,
+      "reported_api_key_source": "ANTHROPIC_API_KEY",
+      "api_key_redactions": 0,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 15332,
+        "cache_read_input_tokens": 4430,
+        "output_tokens": 995,
+        "output_tokens_details": {
+          "thinking_tokens": 414
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 15332
+        },
+        "inference_geo": "global",
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "models_used": [
+        "claude-opus-5-5"
+      ],
+      "model_details": {
+        "claude-opus-5-5": {
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "costBasis": "list"
+        }
+      }
+    },
+    {
+      "step": "classify cloud-custodian__cloud-custodian-10505",
+      "model": "claude-opus-5-5",
+      "claude_code_version": "2.1.326",
+      "agent_binary_sha256": "98d56f6ffe53469767a74864a38eaf359d62ef557a8de1b1ad524d61a66ec119",
+      "auth": "ApiKey",
+      "remote_flags": "Off",
+      "end": "Answered",
+      "cost": {
+        "kind": "Measured",
+        "usd": 0.17016200000000004
+      },
+      "tools": "Read,Grep,Glob",
+      "seconds": 21.83,
+      "reported_api_key_source": "ANTHROPIC_API_KEY",
+      "api_key_redactions": 0,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 24179,
+        "cache_read_input_tokens": 29555,
+        "output_tokens": 2167,
+        "output_tokens_details": {
+          "thinking_tokens": 737
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 24179
+        },
+        "inference_geo": "global",
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "models_used": [
+        "claude-opus-5-5"
+      ],
+      "model_details": {
+        "claude-opus-5-5": {
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "costBasis": "list"
+        }
+      }
+    },
+    {
+      "step": "classify cloud-custodian__cloud-custodian-11063",
+      "model": "claude-opus-5-5",
+      "claude_code_version": "2.1.326",
+      "agent_binary_sha256": "98d56f6ffe53469767a74864a38eaf359d62ef557a8de1b1ad524d61a66ec119",
+      "auth": "ApiKey",
+      "remote_flags": "Off",
+      "end": "Answered",
+      "cost": {
+        "kind": "Measured",
+        "usd": 0.12140899999999999
+      },
+      "tools": "Read,Grep,Glob",
+      "seconds": 17.34,
+      "reported_api_key_source": "ANTHROPIC_API_KEY",
+      "api_key_redactions": 0,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 17703,
+        "cache_read_input_tokens": 4430,
+        "output_tokens": 1600,
+        "output_tokens_details": {
+          "thinking_tokens": 493
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 17703
+        },
+        "inference_geo": "global",
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "models_used": [
+        "claude-opus-5-5"
+      ],
+      "model_details": {
+        "claude-opus-5-5": {
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "costBasis": "list"
+        }
+      }
+    },
+    {
+      "step": "classify cloud-custodian__cloud-custodian-10929",
+      "model": "claude-opus-5-5",
+      "claude_code_version": "2.1.326",
+      "agent_binary_sha256": "98d56f6ffe53469767a74864a38eaf359d62ef557a8de1b1ad524d61a66ec119",
+      "auth": "ApiKey",
+      "remote_flags": "Off",
+      "end": "Answered",
+      "cost": {
+        "kind": "Measured",
+        "usd": 0.070854
+      },
+      "tools": "Read,Grep,Glob",
+      "seconds": 8.71,
+      "reported_api_key_source": "ANTHROPIC_API_KEY",
+      "api_key_redactions": 0,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 10920,
+        "cache_read_input_tokens": 4430,
+        "output_tokens": 768,
+        "output_tokens_details": {
+          "thinking_tokens": 276
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 10920
+        },
+        "inference_geo": "global",
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "models_used": [
+        "claude-opus-5-5"
+      ],
+      "model_details": {
+        "claude-opus-5-5": {
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "costBasis": "list"
+        }
+      }
+    },
+    {
+      "step": "classify cloud-custodian__cloud-custodian-11159",
+      "model": "claude-opus-5-5",
+      "claude_code_version": "2.1.326",
+      "agent_binary_sha256": "98d56f6ffe53469767a74864a38eaf359d62ef557a8de1b1ad524d61a66ec119",
+      "auth": "ApiKey",
+      "remote_flags": "Off",
+      "end": "Answered",
+      "cost": {
+        "kind": "Measured",
+        "usd": 0.1722446
+      },
+      "tools": "Read,Grep,Glob",
+      "seconds": 13.41,
+      "reported_api_key_source": "ANTHROPIC_API_KEY",
+      "api_key_redactions": 0,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 28471,
+        "cache_read_input_tokens": 36868,
+        "output_tokens": 1125,
+        "output_tokens_details": {
+          "thinking_tokens": 178
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 28471
+        },
+        "inference_geo": "global",
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "models_used": [
+        "claude-opus-5-5"
+      ],
+      "model_details": {
+        "claude-opus-5-5": {
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "costBasis": "list"
+        }
+      }
+    },
+    {
+      "step": "classify cloud-custodian__cloud-custodian-11042",
+      "model": "claude-opus-5-5",
+      "claude_code_version": "2.1.326",
+      "agent_binary_sha256": "98d56f6ffe53469767a74864a38eaf359d62ef557a8de1b1ad524d61a66ec119",
+      "auth": "ApiKey",
+      "remote_flags": "Off",
+      "end": "Answered",
+      "cost": {
+        "kind": "Measured",
+        "usd": 0.08014399999999999
+      },
+      "tools": "Read,Grep,Glob",
+      "seconds": 15.82,
+      "reported_api_key_source": "ANTHROPIC_API_KEY",
+      "api_key_redactions": 0,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 9306,
+        "cache_read_input_tokens": 4430,
+        "output_tokens": 1636,
+        "output_tokens_details": {
+          "thinking_tokens": 546
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 9306
+        },
+        "inference_geo": "global",
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "models_used": [
+        "claude-opus-5-5"
+      ],
+      "model_details": {
+        "claude-opus-5-5": {
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "costBasis": "list"
+        }
+      }
+    },
+    {
+      "step": "classify cloud-custodian__cloud-custodian-10476",
+      "model": "claude-opus-5-5",
+      "claude_code_version": "2.1.326",
+      "agent_binary_sha256": "98d56f6ffe53469767a74864a38eaf359d62ef557a8de1b1ad524d61a66ec119",
+      "auth": "ApiKey",
+      "remote_flags": "Off",
+      "end": "Answered",
+      "cost": {
+        "kind": "Measured",
+        "usd": 0.079424
+      },
+      "tools": "Read,Grep,Glob",
+      "seconds": 11.12,
+      "reported_api_key_source": "ANTHROPIC_API_KEY",
+      "api_key_redactions": 0,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 11706,
+        "cache_read_input_tokens": 4430,
+        "output_tokens": 1000,
+        "output_tokens_details": {
+          "thinking_tokens": 440
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 11706
+        },
+        "inference_geo": "global",
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "models_used": [
+        "claude-opus-5-5"
+      ],
+      "model_details": {
+        "claude-opus-5-5": {
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "costBasis": "list"
+        }
+      }
+    }
+  ],
+  "commands": [
+    {
+      "at": "2026-11-17T22:00:38+00:00",
+      "max_cost": 2.9,
+      "spent_usd": 1.830118,
+      "unknown_cost_calls": 0,
+      "result": "Completed"
+    }
+  ],
+  "status": {
+    "state": "Completed"
+  },
+  "history": [
+    {
+      "at": "2026-11-17T21:58:52+00:00",
+      "step": "start_cluster",
+      "to": {
+        "state": "Classifying"
+      }
+    },
+    {
+      "at": "2026-11-17T22:00:38+00:00",
+      "step": "start_grouping",
+      "to": {
+        "state": "Grouping"
+      }
+    },
+    {
+      "at": "2026-11-17T22:00:38+00:00",
+      "step": "complete_cluster",
+      "to": {
+        "state": "Completed"
+      }
+    }
+  ],
+  "grouping": {
+    "claims": [
+      "cloud-custodian__cloud-custodian-10505/attempt-3",
+      "cloud-custodian__cloud-custodian-10505/attempt-4"
+    ],
+    "groups": [
+      {
+        "fact": "Passthrough update actions in c7n build their schema with `shape_schema(service, RequestShape, drop_fields=(id_field))`, which puts the API request parameters directly at the action's top level instead of under a wrapper key.",
+        "short": [
+          "c7n/resources/aws.py",
+          "def shape_schema(service, shape_name, drop_fields=()):"
+        ],
+        "claims": [
+          "cloud-custodian__cloud-custodian-10505/attempt-3"
+        ]
+      },
+      {
+        "fact": "Passthrough update actions in c7n build their schema with `shape_schema(service, RequestShape, drop_fields=(id_field))`, which puts the API request parameters directly at the action's top level instead of under a wrapper key.",
+        "short": [
+          "c7n/resources/aws.py",
+          "def shape_schema(service, shape_name, drop_fields=()):"
+        ],
+        "claims": [
+          "cloud-custodian__cloud-custodian-10505/attempt-4"
+        ]
+      }
+    ]
+  },
+  "causes": [
+    {
+      "id": "cause-1",
+      "state": "NotCounted",
+      "fact": "Passthrough update actions in c7n build their schema with `shape_schema(service, RequestShape, drop_fields=(id_field))`, which puts the API request parameters directly at the action's top level instead of under a wrapper key.",
+      "short": [
+        "c7n/resources/aws.py",
+        "def shape_schema(service, shape_name, drop_fields=()):"
+      ],
+      "area": "c7n/resources",
+      "tasks": [
+        "cloud-custodian__cloud-custodian-10505"
+      ],
+      "claims": [
+        "cloud-custodian__cloud-custodian-10505/attempt-3"
+      ],
+      "locations": [
+        {
+          "path": "c7n/resources/aws.py",
+          "text": "def shape_schema(service, shape_name, drop_fields=()):"
+        }
+      ]
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "behaviour-CallTimedOut",
+      "kind": "CallTimedOut",
+      "state": "NotCounted",
+      "calls": 0,
+      "attempts": 0,
+      "tasks": [],
+      "seconds": null,
+      "examples": []
+    },
+    {
+      "id": "behaviour-CallStoppedForMemory",
+      "kind": "CallStoppedForMemory",
+      "state": "Counted",
+      "calls": 6,
+      "attempts": 4,
+      "tasks": [
+        "cloud-custodian__cloud-custodian-11050",
+        "cloud-custodian__cloud-custodian-11198",
+        "cloud-custodian__cloud-custodian-11317"
+      ],
+      "seconds": 1526.4,
+      "examples": [
+        {
+          "task": "cloud-custodian__cloud-custodian-11317",
+          "attempt": "attempt-4",
+          "call": "mkdir -p /tmp/o && cp c7n/filters/iamaccess.py /tmp/o/new.py && python3 - <<'EOF'\ns=open('c7n/filters/iamaccess.py').read()\n# crude revert: neutralize new logic\ns=s.replace(\"if not sep or set_op not in set_conditions or inner_op not in set_wrapped:\",\"if not sep or set_op not in set_conditions:\")\ns=s.replace(\"if all_values and key.lower() not in non_null_keys:\",\"if False:\")\nopen('c7n/filters/iamaccess.py','w').write(s)\nEOF\n/opt/venv/bin/python -m pytest tests/test_iam.py -k CrossAccountChecker -q -p no:cacheprovider 2>&1 | grep -E \"FAILED|passed|failed\"; cp /tmp/o/new.py c7n/filters/iamaccess.py\nfiles=$(grep -lE \"cross-account|PolicyChecker|CrossAccount\" tests/test_*.py); /opt/venv/bin/python -m pytest $files -q -p no:cacheprovider -n 8 2>&1 | tail -2 || true; /opt/venv/bin/python -m ruff --version 2>&1; /opt/venv/bin/python -m flake8 c7n/filters/iamaccess.py tests/test_iam.py 2>&1 | tail -3",
+          "seconds": 169.97
+        },
+        {
+          "task": "cloud-custodian__cloud-custodian-11317",
+          "attempt": "attempt-4",
+          "call": "files=$(grep -lE \"cross-account|PolicyChecker|CrossAccount\" tests/test_*.py); echo $files | wc -w; timeout 550 /opt/venv/bin/python -m pytest $files tests/test_policy.py -q -p no:cacheprovider -x 2>&1 | tail -3",
+          "seconds": 185.53
+        },
+        {
+          "task": "cloud-custodian__cloud-custodian-11198",
+          "attempt": "attempt-5",
+          "call": "source /opt/venv/bin/activate; timeout 580 python -m pytest -q -n 8 tests -p no:cacheprovider 2>&1 | grep -o \"placebo/[^/]*/tagging.GetResources_[0-9]*\" | sort -u; ",
+          "seconds": 477.51
+        },
+        {
+          "task": "cloud-custodian__cloud-custodian-11198",
+          "attempt": "attempt-6",
+          "call": "cd tests/data/placebo; for d in test_iam_instance_profile_inuse test_iam_instance_profile_set_policy_attached test_iam_instance_profile_set_policy_detached test_iam_instance_profile_set_policy_nosuchentity test_iam_instance_profile_set_policy_wildcard test_iam_instance_profile_set_role test_iam_instance_profile_set_role_remove test_iam_instance_profile_unused test_iam_profile_has_specific_managed_policy test_security_hub_iam_profile; do cp test_iam_role_inuse/tagging.GetResources_1.json $d/; done\ncd /var/tmp/blamingo-work/6a58bde8415f/cloud-custodian/tests && timeout 550 /opt/venv/bin/python -m pytest -q -n 8 test_iam.py test_securityhub.py test_ec2.py test_policy.py -p no:cacheprovider 2>&1 | grep -E \"FAILED|Error:|passed|failed\" | head -20",
+          "seconds": 73.54
+        },
+        {
+          "task": "cloud-custodian__cloud-custodian-11198",
+          "attempt": "attempt-6",
+          "call": "cd tests; timeout 580 /opt/venv/bin/python -m pytest -q -n 4 . -p no:cacheprovider 2>&1 | grep -E \"^FAILED|passed|failed\" | tail -15",
+          "seconds": 456.24
+        }
+      ]
+    },
+    {
+      "id": "behaviour-TestPathDoesNotExist",
+      "kind": "TestPathDoesNotExist",
+      "state": "NotCounted",
+      "calls": 0,
+      "attempts": 0,
+      "tasks": [],
+      "seconds": null,
+      "examples": []
+    },
+    {
+      "id": "behaviour-RepeatedCallWithoutEdit",
+      "kind": "RepeatedCallWithoutEdit",
+      "state": "NotCounted",
+      "calls": 0,
+      "attempts": 0,
+      "tasks": [],
+      "seconds": null,
+      "examples": []
+    }
+  ],
+  "cost": {
+    "spent_usd": 1.830118,
+    "calls": 14,
+    "unknown_cost_calls": 0
+  },
+  "summary": {
+    "failed_tasks": 14,
+    "tasks_by_state": {
+      "Verified": 14
+    },
+    "failed_attempts_classed": 24,
+    "per_class": {
+      "RepoKnowledge": {
+        "model_says": 2,
+        "applies": 2,
+        "applies_alone": 0,
+        "tasks": 1
+      },
+      "HiddenName": {
+        "model_says": 6,
+        "applies": 6,
+        "applies_alone": 0,
+        "tasks": 3
+      },
+      "VagueTask": {
+        "model_says": 17,
+        "applies": 17,
+        "applies_alone": 12,
+        "tasks": 9
+      },
+      "AgentError": {
+        "model_says": 6,
+        "applies": 6,
+        "applies_alone": 3,
+        "tasks": 5
+      },
+      "RanOut": {
+        "model_says": 0,
+        "applies": 0,
+        "applies_alone": 0,
+        "tasks": 0
+      },
+      "Infrastructure": {
+        "model_says": 2,
+        "applies": 2,
+        "applies_alone": 2,
+        "tasks": 1
+      }
+    },
+    "attempts_by_classes": {
+      "VagueTask": 12,
+      "AgentError": 3,
+      "HiddenName+VagueTask": 2,
+      "Infrastructure": 2,
+      "HiddenName+VagueTask+AgentError": 2,
+      "RepoKnowledge+HiddenName": 2,
+      "VagueTask+AgentError": 1
+    },
+    "claims": {
+      "made": 2,
+      "verified": 2,
+      "disproved_by_check": {}
+    },
+    "causes_counted": 0,
+    "causes_not_counted": 1
+  }
+}

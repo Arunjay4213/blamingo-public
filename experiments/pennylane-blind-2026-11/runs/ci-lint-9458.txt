@@ -1,0 +1,41 @@
+=== Python 3.12, the group dev as of 2026-06-10T15:30:00Z
+astroid          4.0.4
+black            26.3.1
+isort            7.0.0
+numpy            2.4.6
+pylint           4.0.5
+changed: pennylane/devices/device_constructor.py
+pennylane/templates/subroutines/__init__.py
+pennylane/templates/subroutines/arithmetic/__init__.py
+pennylane/templates/subroutines/arithmetic/incrementer.py
+pennylane/templates/subroutines/arithmetic/out_multiplier.py
+pennylane/templates/subroutines/arithmetic/out_square.py
+pennylane/templates/subroutines/arithmetic/signed_out_multiplier.py
+pennylane/templates/subroutines/select.py
+tests/capture/test_templates.py
+tests/templates/subroutines/arithmetic/test_incrementer.py
+tests/templates/subroutines/arithmetic/test_signed_out_multiplier.py
+************* Module pennylane.templates.subroutines.arithmetic.signed_out_multiplier
+pennylane/templates/subroutines/arithmetic/signed_out_multiplier.py:19:0: W4904: Using deprecated class Hashable of module typing (deprecated-class)
+Your code has been rated at 9.99/10 (previous run: 9.99/10, +0.00)
+pylint source exit 4
+Your code has been rated at 10.00/10 (previous run: 10.00/10, +0.00)
+=== Python 3.11, the group dev as of 2026-06-10T15:30:00Z
+astroid          4.0.4
+black            26.3.1
+isort            7.0.0
+numpy            2.4.6
+pylint           4.0.5
+changed: pennylane/devices/device_constructor.py
+pennylane/templates/subroutines/__init__.py
+pennylane/templates/subroutines/arithmetic/__init__.py
+pennylane/templates/subroutines/arithmetic/incrementer.py
+pennylane/templates/subroutines/arithmetic/out_multiplier.py
+pennylane/templates/subroutines/arithmetic/out_square.py
+pennylane/templates/subroutines/arithmetic/signed_out_multiplier.py
+pennylane/templates/subroutines/select.py
+tests/capture/test_templates.py
+tests/templates/subroutines/arithmetic/test_incrementer.py
+tests/templates/subroutines/arithmetic/test_signed_out_multiplier.py
+Your code has been rated at 10.00/10 (previous run: 9.99/10, +0.01)
+Your code has been rated at 10.00/10 (previous run: 10.00/10, +0.00)

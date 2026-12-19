@@ -1,0 +1,64 @@
+.FEFEFE                                                                  [100%]
+==================================== ERRORS ====================================
+_ ERROR at teardown of test_ticket_example_keeps_release_with_equals_in_value __
+tests/conftest.py:153: in _
+    reraise(*e)
+sentry_sdk/utils.py:1833: in reraise
+    raise value
+sentry_sdk/tracing_utils.py:722: in from_incoming_header
+    key, val = item.split("=")
+    ^^^^^^^^
+E   ValueError: too many values to unpack (expected 2, got 4)
+______ ERROR at teardown of test_base64_padded_sentry_value_is_kept_whole ______
+tests/conftest.py:153: in _
+    reraise(*e)
+sentry_sdk/utils.py:1833: in reraise
+    raise value
+sentry_sdk/tracing_utils.py:722: in from_incoming_header
+    key, val = item.split("=")
+    ^^^^^^^^
+E   ValueError: too many values to unpack (expected 2, got 4)
+_ ERROR at teardown of test_item_with_equals_does_not_affect_later_sentry_items _
+tests/conftest.py:153: in _
+    reraise(*e)
+sentry_sdk/utils.py:1833: in reraise
+    raise value
+sentry_sdk/tracing_utils.py:722: in from_incoming_header
+    key, val = item.split("=")
+    ^^^^^^^^
+E   ValueError: too many values to unpack (expected 2, got 4)
+=================================== FAILURES ===================================
+____________ test_ticket_example_keeps_release_with_equals_in_value ____________
+tests/test_baggage_values_with_equals.py:24: in test_ticket_example_keeps_release_with_equals_in_value
+    assert baggage.sentry_items == {"release": "v1.0==1", "trace_id": "abc123"}
+E   AssertionError: assert {'trace_id': 'abc123'} == {'release': '...id': 'abc123'}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Right contains 1 more item:
+E     {'release': 'v1.0==1'}
+E     Use -v to get more diff
+________________ test_base64_padded_sentry_value_is_kept_whole _________________
+tests/test_baggage_values_with_equals.py:33: in test_base64_padded_sentry_value_is_kept_whole
+    assert baggage.sentry_items == {"release": "YWJjZA=="}
+E   AssertionError: assert {} == {'release': 'YWJjZA=='}
+E     
+E     Right contains 1 more item:
+E     {'release': 'YWJjZA=='}
+E     Use -v to get more diff
+___________ test_item_with_equals_does_not_affect_later_sentry_items ___________
+tests/test_baggage_values_with_equals.py:44: in test_item_with_equals_does_not_affect_later_sentry_items
+    assert baggage.sentry_items == {
+E   AssertionError: assert {'environment...id': 'abc123'} == {'environment...ion': 'a=b=c'}
+E     
+E     Omitting 2 identical items, use -vv to show
+E     Right contains 1 more item:
+E     {'transaction': 'a=b=c'}
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/test_baggage_values_with_equals.py::test_ticket_example_keeps_release_with_equals_in_value
+FAILED tests/test_baggage_values_with_equals.py::test_base64_padded_sentry_value_is_kept_whole
+FAILED tests/test_baggage_values_with_equals.py::test_item_with_equals_does_not_affect_later_sentry_items
+ERROR tests/test_baggage_values_with_equals.py::test_ticket_example_keeps_release_with_equals_in_value
+ERROR tests/test_baggage_values_with_equals.py::test_base64_padded_sentry_value_is_kept_whole
+ERROR tests/test_baggage_values_with_equals.py::test_item_with_equals_does_not_affect_later_sentry_items
+3 failed, 1 passed, 3 errors in 0.22s

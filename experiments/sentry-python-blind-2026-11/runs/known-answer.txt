@@ -1,0 +1,19 @@
+start 2026-11-19T17:17:27Z load 10.09 11.95 12.23 free 90G
+image blamingo-env/getsentry__sentry-python:76c8796bebaefc60: Ready in 10.3s, 296 MB; 10 Blamingo images; docker disk use: Images 25.75GB, Containers 20.48kB, Local Volumes 0B, Build Cache 297.3MB
+image blamingo-lint/getsentry__sentry-python:1d3b03aad6cf4210: Ready in 28.1s, 806 MB; 9 Blamingo images; docker disk use: Images 22.3GB, Containers 20.48kB, Local Volumes 0B, Build Cache 912.8MB
+no change | ruff-check: Passed, expected Passed as expected | 'All checks passed!\n'
+no change | ruff-format: Passed, expected Passed as expected | '509 files already formatted\n'
+no change | raise-from-none: Passed, expected Passed as expected | ''
+no change | mypy: Passed, expected Passed as expected | 'Success: no issues found in 203 source files\n'
+unused import in a source file | ruff-check: Failed, expected Failed as expected | '01 [*] `os` imported but unused\n --> sentry_sdk/planted_known.py:1:8\n  |\n1 | import os\n  |        ^^\nhelp: Remove unused import: `os`\n  |\n  - import os\n  |\n\nFound 1 error.\n[*] 1 fixable with `--fix`.\n'
+unused import in a source file | ruff-format: Passed, expected Passed as expected | '510 files already formatted\n'
+unused import in a source file | mypy: Passed, expected Passed as expected | 'Success: no issues found in 204 source files\n'
+unused import in a test file | ruff-check: Failed, expected Failed as expected | '01 [*] `os` imported but unused\n --> tests/test_planted_known.py:1:8\n  |\n1 | import os\n  |        ^^\nhelp: Remove unused import: `os`\n  |\n  - import os\n  |\n\nFound 1 error.\n[*] 1 fixable with `--fix`.\n'
+badly formatted file | ruff-format: Failed, expected Failed as expected | 'unformatted: File would be reformatted\n --> sentry_sdk/planted_format.py:1:6\n  |\n  - X = {  \'a\':1 }\n1 + X = {"a": 1}\n  |\n\n1 file would be reformatted, 509 files already formatted\n'
+raise from None | raise-from-none: Failed, expected Failed as expected | ' context.\nsentry_sdk/planted_raise.py: 1 occurrence(s) at line 5\nsentry_sdk/integrations/asyncio.py: 1 occurrence(s) at line 177\nsentry_sdk/integrations/asgi.py: 2 occurrence(s) at line 217, line 405\n'
+wrong return type | mypy: Failed, expected Failed as expected | 'sentry_sdk/planted_types.py:2: error: Incompatible return value type (got "str", expected "int")  [return-value]\nFound 1 error in 1 file (checked 204 source files)\n'
+wrong return type | ruff-check: Passed, expected Passed as expected | 'All checks passed!\n'
+F401 ignored in pyproject.toml | ruff-check: Failed, expected Failed as expected | '01 [*] `os` imported but unused\n --> sentry_sdk/planted_known.py:1:8\n  |\n1 | import os\n  |        ^^\nhelp: Remove unused import: `os`\n  |\n  - import os\n  |\n\nFound 1 error.\n[*] 1 fixable with `--fix`.\n'
+removed images: blamingo-lint/getsentry__sentry-python:1d3b03aad6cf4210 blamingo-env/getsentry__sentry-python:76c8796bebaefc60 (pass --keep-images to keep them)
+KNOWN ANSWER HOLDS
+end 2026-11-19T17:22:49Z load 9.25 9.87 11.20 free 91G

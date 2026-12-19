@@ -1,0 +1,26 @@
+[project]
+name = "blamingo-server"
+version = "0.0.0"
+description = "Receives GitHub's webhooks for the Blamingo app, runs engine jobs, and posts the results back."
+requires-python = ">=3.12"
+# cryptography signs the app's RS256 token. The auditor's own `certificate.verify` checks a judge's certificate, so
+# there is one verifier. Everything else is the standard library.
+dependencies = ["cryptography>=43", "blamingo-auditor"]
+
+[tool.uv.sources]
+blamingo-auditor = { path = "../auditor", editable = true }
+
+[project.scripts]
+blamingo-server = "blamingo_server.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-xdist>=3.8.0"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.20"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = ["-p", "slowest_first"]

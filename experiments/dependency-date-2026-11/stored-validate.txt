@@ -1,0 +1,38 @@
+heavy: slot 1 taken at 19:29:53, load 7.03 6.07 5.57
+load at start: 7.03 6.07 5.57 at 19:29:53
+validate: 0 of 9 candidates rejected by the statement's checks; 9 need 8 images; jobs 1
+image blamingo-env/tox-dev__tox:b65d635c8b3ead7d: Ready in 12.8s, 489 MB; 5 Blamingo images; docker disk use: Images 10.94GB, Containers 40.96kB, Local Volumes 0B, Build Cache 865.5MB
+image blamingo-env/tox-dev__tox:d03aa6939852d35a: Ready in 16.3s, 638 MB; 6 Blamingo images; docker disk use: Images 11.32GB, Containers 77.82kB, Local Volumes 0B, Build Cache 1.238GB
+tox-dev__tox-3990: Rejected EnvFailed (121.5s, of which image 0.0s) | 1/9
+removed image blamingo-env/tox-dev__tox:b65d635c8b3ead7d (pass --keep-images to keep it); 5 Blamingo images; docker disk use: Images 11.09GB, Containers 16.38kB, Local Volumes 0B, Build Cache 0B
+image blamingo-env/tox-dev__tox:4684cfb591e54932: Ready in 22.9s, 638 MB; 6 Blamingo images; docker disk use: Images 11.53GB, Containers 20.48kB, Local Volumes 0B, Build Cache 638.1MB
+tox-dev__tox-4095: Rejected EnvFailed (27.6s, of which image 0.1s) | 2/9
+removed image blamingo-env/tox-dev__tox:d03aa6939852d35a (pass --keep-images to keep it); 5 Blamingo images; docker disk use: Images 11.16GB, Containers 16.38kB, Local Volumes 0B, Build Cache 0B
+image blamingo-env/tox-dev__tox:ab3b02c78136df31: Ready in 22.8s, 638 MB; 6 Blamingo images; docker disk use: Images 11.24GB, Containers 16.38kB, Local Volumes 0B, Build Cache 1.015GB
+tox-dev__tox-4109: Rejected EnvFailed (27.3s, of which image 0.0s) | 3/9
+removed image blamingo-env/tox-dev__tox:4684cfb591e54932 (pass --keep-images to keep it); 5 Blamingo images; docker disk use: Images 11.09GB, Containers 16.38kB, Local Volumes 0B, Build Cache 0B
+image blamingo-env/tox-dev__tox:8d499317ba77c6ab: Ready in 10.9s, 376 MB; 6 Blamingo images; docker disk use: Images 11.27GB, Containers 20.48kB, Local Volumes 0B, Build Cache 376.2MB
+image blamingo-lint/tox-dev__tox:b821c04ac34dce91: Ready in 7.2s, 671 MB; 7 Blamingo images; docker disk use: Images 11.3GB, Containers 16.38kB, Local Volumes 0B, Build Cache 844.4MB
+tox-dev__tox-4126: Validated  (83.8s, of which image 0.0s) | 4/9
+removed image blamingo-lint/tox-dev__tox:b821c04ac34dce91 (pass --keep-images to keep it); 6 Blamingo images; docker disk use: Images 11.27GB, Containers 45.06kB, Local Volumes 0B, Build Cache 0B
+removed image blamingo-env/tox-dev__tox:ab3b02c78136df31 (pass --keep-images to keep it); 5 Blamingo images; docker disk use: Images 10.89GB, Containers 45.06kB, Local Volumes 0B, Build Cache 0B
+tox-dev__tox-4277: Rejected NotRed (19.9s, of which image 0.0s) | 5/9
+image blamingo-env/tox-dev__tox:26e103fd63b8037e: Ready in 11.9s, 376 MB; 6 Blamingo images; docker disk use: Images 11.07GB, Containers 20.48kB, Local Volumes 0B, Build Cache 376.2MB
+image blamingo-lint/tox-dev__tox:328ba324bf14c5ab: Ready in 4.4s, 408 MB; 7 Blamingo images; docker disk use: Images 11.1GB, Containers 45.06kB, Local Volumes 0B, Build Cache 581.9MB
+tox-dev__tox-4292: Validated  (44.4s, of which image 0.0s) | 6/9
+removed image blamingo-lint/tox-dev__tox:328ba324bf14c5ab (pass --keep-images to keep it); 6 Blamingo images; docker disk use: Images 11.07GB, Containers 45.06kB, Local Volumes 0B, Build Cache 0B
+removed image blamingo-env/tox-dev__tox:8d499317ba77c6ab (pass --keep-images to keep it); 5 Blamingo images; docker disk use: Images 10.89GB, Containers 45.06kB, Local Volumes 0B, Build Cache 0B
+tox-dev__tox-4349: Rejected EnvFailed (11.1s, of which image 0.0s) | 7/9
+removed image blamingo-env/tox-dev__tox:26e103fd63b8037e (pass --keep-images to keep it); 4 Blamingo images; docker disk use: Images 10.46GB, Containers 16.38kB, Local Volumes 0B, Build Cache 351.2MB
+image blamingo-env/tox-dev__tox:9462fa3764338945: Ready in 11.0s, 376 MB; 4 Blamingo images; docker disk use: Images 10.46GB, Containers 40.96kB, Local Volumes 0B, Build Cache 351.2MB
+image blamingo-env/tox-dev__tox:d9b997d84f861b07: Ready in 6.6s, 382 MB; 6 Blamingo images; docker disk use: Images 10.68GB, Containers 20.48kB, Local Volumes 0B, Build Cache 492.3MB
+image blamingo-lint/tox-dev__tox:0c423285b45ce3f8: Ready in 6.3s, 410 MB; 8 Blamingo images; docker disk use: Images 11.67GB, Containers 20.48kB, Local Volumes 0B, Build Cache 583MB
+tox-dev__tox-4401: Validated  (1007.8s, of which image 0.0s) | 8/9
+removed image blamingo-lint/tox-dev__tox:0c423285b45ce3f8 (pass --keep-images to keep it); 7 Blamingo images; docker disk use: Images 11.63GB, Containers 20.48kB, Local Volumes 0B, Build Cache 0B
+removed image blamingo-env/tox-dev__tox:9462fa3764338945 (pass --keep-images to keep it); 6 Blamingo images; docker disk use: Images 11.52GB, Containers 20.48kB, Local Volumes 0B, Build Cache 0B
+image blamingo-lint/tox-dev__tox:e768060da2ed6c97: Ready in 9.7s, 415 MB; 7 Blamingo images; docker disk use: Images 11.52GB, Containers 20.48kB, Local Volumes 0B, Build Cache 1.269GB
+tox-dev__tox-4419: Validated  (477.0s, of which image 0.1s) | 9/9
+removed image blamingo-lint/tox-dev__tox:e768060da2ed6c97 (pass --keep-images to keep it); 5 Blamingo images; docker disk use: Images 10.63GB, Containers 16.38kB, Local Volumes 0B, Build Cache 0B
+removed image blamingo-env/tox-dev__tox:d9b997d84f861b07 (pass --keep-images to keep it); 4 Blamingo images; docker disk use: Images 10.46GB, Containers 16.38kB, Local Volumes 0B, Build Cache 44.33MB
+validate: Completed; 9 of 9 candidates checked, 0 of them rejected because their image did not build; 111.4 GB free
+load at end: 19.56 17.22 12.68 at 20:01:13

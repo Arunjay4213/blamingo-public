@@ -1,0 +1,76 @@
+13680:
+    they did not appear in the generated API documentation. A changelog entry
+    has been added in `doc/changes/dev/12379.other.rst`.
+13911:
+    Also fixes a bug where we read `gantry_angle` as a float when it's an int in the acq file, and changed some write orders to match the order in which things are written as well. I don't think these need a changelog entry,
+13932:
+    This branch intentionally keeps the scope narrow. The separate changelog fragment should use the final PR number once the PR is opened on GitHub.
+14036:
+    1. Move from `mypy` to `ty`, including as pre-commit as `ty` is fast enough :rocket:
+    8. Switch to `prek` in CIs instead of `pre-commit` (pre-commit fails because our pre-commit env is too large now)
+    - Could switch contrib guide from `pre-commit` to `prek` if we wanted
+14100:
+    - Ruff check and format check passed
+14163:
+    - ruff check and format
+14164:
+    - ruff check and format
+14181:
+    No changelog entry needed I think since it's so minor. Changes drafted with Claude Opus 5 and reviewed/iterated by me.
+14211:
+    - Ruff check passed.
+14279:
+    Removed the threshold-calculation helpers and updated the docstring and changelog. Regression tests compare automatic detection with an explicit `threshold=0.3` across trial counts and sampling rates, with coverage for b
+    Local validation: 6 tests passed; the optional Picard case was skipped because Picard is not installed. Ruff lint, formatting, and changelog-name checks passed.
+14316:
+    The "big PR" half of #14195. Changes made using [this gist](https://gist.github.com/larsoner/06c897b50ec8d6a46aa54e983206b048) and drafted with the help of Claude Fable 5.1. A few minor typos (e.g., double dots) changed 
+14366:
+    > the changelog entry — though the old value was the budget, so it is hard to see
+    > and changelog; I verified the behaviour against the reproduction in the issue
+14377:
+    - Linting: passed with `ruff`
+14436:
+    5. adds a changelog entry in `doc/changes/dev/9953.bugfix.rst`.
+    i used an ai assistant to trace how `utc_offset` is formatted in FIFF and how `Info.set_meas_date` is structured across `mne/_fiff/meas_info.py` and `mne/annotations.py`. i checked the offset calculation logic, wrote the
+14443:
+    Bump `ty` to use latest available Python version by default. Also bump `scheduled_updates.yml` to setup `uv` with Python 3.14 for `prek-action` consistency.
+    ## The issue this pull request closes (#14440): Pre-commit inconsistency between `scheduled_updates` and PRs
+    Found today with @larsoner. Some pre-commit (`ty`) failures in the `scheduled_updates.yml` workflow do not manifest in the PRs this job subsequently produces. E.g., `scheduled_updates` failure on `prek-action` step: http
+    `prek-action` step in resulting PR passes: https://github.com/mne-tools/mne-python/actions/runs/39198411049/job/117886083243?pr=14432
+14447:
+    - added a towncrier changelog entry.
+    - [x] code style checked with `ruff` and `codespell`
+    - [x] changelog entry added in `doc/changes/dev/14385.newfeature.rst`
+14455:
+    - `ruff check`, `ruff format --check`, and `codespell` pass with no warnings.
+14480:
+    Bumps the actions group with 4 updates: [actions/setup-python](https://github.com/actions/setup-python), [j178/prek-action](https://github.com/j178/prek-action), [astral-sh/setup-uv](https://github.com/astral-sh/setup-uv
+    Updates `j178/prek-action` from 3.0.2 to 3.1.0
+    <p><em>Sourced from <a href="https://github.com/j178/prek-action/releases">j178/prek-action's releases</a>.</em></p>
+    <li>Add <code>sha256</code> input for prek downloads by <a href="https://github.com/j178"><code>@​j178</code></a> in <a href="https://redirect.github.com/j178/prek-action/pull/184">j178/prek-action#184</a></li>
+    <li>Support <code>latest-known</code> for prek versions by <a href="https://github.com/j178"><code>@​j178</code></a> in <a href="https://redirect.github.com/j178/prek-action/pull/193">j178/prek-action#193</a></li>
+    <p><strong>Full Changelog</strong>: <a href="https://github.com/j178/prek-action/compare/v3.0.2...v3.1.0">https://github.com/j178/prek-action/compare/v3.0.2...v3.1.0</a></p>
+    <li><a href="https://github.com/j178/prek-action/commit/44924fe9ef4a6f88253c4b6b1bf11c689d3ce53d"><code>44924fe</code></a> Update dependency string-argv to ^0.4.0 (<a href="https://redirect.github.com/j178/prek-action/is
+    <li><a href="https://github.com/j178/prek-action/commit/02957df929a0f1081ad2224717096288337c7bc1"><code>02957df</code></a> Support <code>latest-known</code> for prek versions (<a href="https://redirect.github.com/j178/pr
+    <li><a href="https://github.com/j178/prek-action/commit/a8c7a755ec0bf4e547fc7efe027bb5109e07bcff"><code>a8c7a75</code></a> Update dependency <code>@​actions/cache</code> to v6.3.0 (<a href="https://redirect.github.com/j1
+    <li><a href="https://github.com/j178/prek-action/commit/906445e773ca1533f53ad7cd06d76c2108c15b99"><code>906445e</code></a> Update npm dev dependencies (<a href="https://redirect.github.com/j178/prek-action/issues/189">#1
+    <li><a href="https://github.com/j178/prek-action/commit/d04c8ff43cd66948e243c543f919c3d00ce250c2"><code>d04c8ff</code></a> Update actions/setup-node action to v7 (<a href="https://redirect.github.com/j178/prek-action/iss
+    <li><a href="https://github.com/j178/prek-action/commit/2239efce38991b4ca86344882838e7b2e2722b0f"><code>2239efc</code></a> Update npm dev dependencies (major) (<a href="https://redirect.github.com/j178/prek-action/issues
+    <li><a href="https://github.com/j178/prek-action/commit/54d6013c5b0cab3a8e61145704c7460ee384109f"><code>54d6013</code></a> Update pre-commit hook biomejs/pre-commit to v2.5.15 (<a href="https://redirect.github.com/j178/p
+    <li><a href="https://github.com/j178/prek-action/commit/e6767ad696867fe8920989e62df24699d19b2282"><code>e6767ad</code></a> Update GitHub Actions (<a href="https://redirect.github.com/j178/prek-action/issues/186">#186</a>
+    <li><a href="https://github.com/j178/prek-action/commit/681cfaeaf0fd803d33a6ce570171c1515f4b714f"><code>681cfae</code></a> Update dependency j178/prek-action to v3 (<a href="https://redirect.github.com/j178/prek-action/i
+    <li><a href="https://github.com/j178/prek-action/commit/53f334ad146c9401317ea2f842bcf45592415103"><code>53f334a</code></a> Improve README inputs and example headings (<a href="https://redirect.github.com/j178/prek-action
+    <li>Additional commits viewable in <a href="https://github.com/j178/prek-action/compare/v3.0.2...v3.1.0">compare view</a></li>
+    <summary>Changelog</summary>
+    <p><em>Sourced from <a href="https://github.com/github/codeql-action/blob/main/CHANGELOG.md">github/codeql-action's changelog</a>.</em></p>
+    <li><a href="https://github.com/github/codeql-action/commit/20f5ec39109073afe1789b098456b2be0164f4ee"><code>20f5ec3</code></a> Update changelog for v4.39.1</li>
+14500:
+    ### changelog
+    - added a bugfix entry in `doc/changes/dev/14500.bugfix.rst`.
+14510:
+    Extended the existing export test to check both hemispheres, matching metadata in anatomical and time-series files, missing subject information, geometry and data ordering, time metadata, and rejection of mismatched vert
+14526:
+    Validation: 56 MNE checks passed (2 skipped), all 15 NWB cases passed with PyNWB 3.1.0, 84 MNE-BIDS read tests passed, and changed-file pre-commit passed. Full project suites and docs builds were not run.
+14534:
+    - local pytest (`pytest mne/viz/tests/test_evoked.py -k test_plot_compare_evokeds`) and `ruff check` pass.
+22 of 120 sample statements name a gated rule

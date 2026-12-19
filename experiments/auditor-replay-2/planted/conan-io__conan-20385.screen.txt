@@ -1,0 +1,18 @@
+== base
+Getting sources for conanfile.py (foo/1.0)
+Calling source() in /tmp/tmpa7h_dnuc/foo
+Checking backup: http://127.0.0.1:36567/
+Sources for https://example.com/libfoo.tar.gz found in remote backup http://127.0.0.1:36567/
+conan source -> ok
+backup GET /<sha256>: headers carrying the original URL: none
+backup GET /<sha256>.json: headers carrying the original URL: none
+the issue's case: does not hold
+== gold
+Getting sources for conanfile.py (foo/1.0)
+Calling source() in /tmp/tmpxfync53v/foo
+Checking backup: http://127.0.0.1:34191/
+Sources for https://example.com/libfoo.tar.gz found in remote backup http://127.0.0.1:34191/
+conan source -> ok
+backup GET /<sha256>: headers carrying the original URL: {'X-Conan-Origin-Urls': '["https://example.com/libfoo.tar.gz"]'}
+backup GET /<sha256>.json: headers carrying the original URL: none
+the issue's case: holds

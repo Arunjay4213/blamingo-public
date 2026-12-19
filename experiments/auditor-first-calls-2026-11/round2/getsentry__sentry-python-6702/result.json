@@ -1,0 +1,28 @@
+{
+  "task_id": "getsentry__sentry-python-6702",
+  "ticket_source": "Issue",
+  "ticket_chars": 473,
+  "auditable": "RestsOnAnOutsideDocument",
+  "prepare": {
+    "state": "Done",
+    "detail": "",
+    "outside_documents": [
+      "https://develop.sentry.dev/sdk/foundations/client/data-collection"
+    ],
+    "alternatives": [],
+    "files": [
+      "sentry_sdk/consts.py",
+      "sentry_sdk/client.py",
+      "sentry_sdk/_types.py",
+      "sentry_sdk/scope.py",
+      "sentry_sdk/_init_implementation.py",
+      "sentry_sdk/types.py",
+      "sentry_sdk/__init__.py",
+      "sentry_sdk/utils.py",
+      "sentry_sdk/scrubber.py",
+      "sentry_sdk/integrations/_wsgi_common.py"
+    ],
+    "files_not_in_the_repo": []
+  },
+  "usd": 0.13742
+}

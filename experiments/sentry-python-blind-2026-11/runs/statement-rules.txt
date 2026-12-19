@@ -1,0 +1,16 @@
+7 of 47 Validated statements have a line naming a gated rule or the lint step
+  getsentry__sentry-python-6445: - Please add tests to validate your changes, and lint your code using `uv run ruff`.
+  getsentry__sentry-python-7186: - `ruff check` and `ruff format --check`: clean on the changed files.
+  getsentry__sentry-python-7186: - `mypy sentry_sdk`: no new errors (the pre-existing ones are all in an unrelated integration).
+  getsentry__sentry-python-7186: AI assistance (Claude, Anthropic) was used in developing this change. The design, review and verification were done by the author. Verified locally before submitting: the tests, ruff and mypy above.
+  getsentry__sentry-python-7422: Skip formatting log records when Sentry logs are off
+  getsentry__sentry-python-7422: `SentryLogsHandler.emit` called `format()` before checking whether logs are enabled. Every stdlib record paid for a Formatter even with the feature off.
+  getsentry__sentry-python-7422: Format after the capture check.
+  getsentry__sentry-python-7561: * `ruff check` and `ruff format --check` clean on `sentry_sdk/scrubber.py` and `tests/test_scrubber.py`
+  getsentry__sentry-python-7868: It now returns `None` in that case, the same way `capture_event` does. `monitor` and the Celery Beat integration pass the returned id into the closing `capture_checkin` call, which generates a new id 
+  getsentry__sentry-python-7868: A possible change: return `None` from `capture_checkin` when `capture_event` returns `None`, so the return type becomes `Optional[str]`. `monitor` and the Celery Beat integration keep working, because
+  getsentry__sentry-python-8215: - `uv run ruff check` / `ruff format --check` on the changed files — clean.
+  getsentry__sentry-python-8215: - `uv run --group typing mypy sentry_sdk` — no issues in 203 files.
+  getsentry__sentry-python-8215: - Tests added and linted with `uv run ruff` as requested.
+  getsentry__sentry-python-8302: The W3C baggage format allows optional whitespace around '=' in a list member. from_incoming_header only stripped the item as a whole, so 'sentry-sample_rand = 0.5' produced the key 'sample_rand ' and
+0 of 47 have the template's example issue #1234 as their issue: 

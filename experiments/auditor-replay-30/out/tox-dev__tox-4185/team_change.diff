@@ -1,0 +1,460 @@
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4185/base/docs/changelog/4184.bugfix.rst /var/tmp/auditor-replay-30/tox-dev__tox-4185/gold/docs/changelog/4184.bugfix.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4185/base/docs/changelog/4184.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4185/gold/docs/changelog/4184.bugfix.rst	2026-11-24 19:16:40.865324133 +0000
+@@ -0,0 +1,2 @@
++A TOML ``{ replace = "env" }`` table in ``set_env`` whose ``default`` ends in a backslash now resolves to the variable
++or the default, instead of the literal ``{env:...}`` text.
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4185/base/src/tox/config/loader/ini/__init__.py /var/tmp/auditor-replay-30/tox-dev__tox-4185/gold/src/tox/config/loader/ini/__init__.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4185/base/src/tox/config/loader/ini/__init__.py	2026-11-24 19:16:40.444241139 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4185/gold/src/tox/config/loader/ini/__init__.py	2026-11-24 19:16:40.866771939 +0000
+@@ -7,8 +7,8 @@
+ from tox.config.loader.api import ConfigLoadArgs, Loader, Override
+ from tox.config.loader.ini.factor import filter_for_env
+ from tox.config.loader.ini.replace import ReplaceReferenceIni
++from tox.config.loader.replacer import MatchExpression, replace_command_lines, replace_once
+ from tox.config.loader.replacer import replace as replace_references
+-from tox.config.loader.replacer import replace_command_lines, replace_once
+ from tox.config.loader.str_convert import StrConvert
+ from tox.config.set_env import SetEnv
+ from tox.config.types import Command
+@@ -84,23 +84,20 @@
+         raw: str,
+         args: ConfigLoadArgs,
+     ) -> V:
++        if conf is None:  # no replacement supported in the core section
++            return self.to(raw, of_type, factory)
+         delay_replace = inspect.isclass(of_type) and issubclass(of_type, SetEnv)
+         replace_all = replace_command_lines if of_type == list[Command] else replace_references
+ 
+-        def replacer(raw_: str, args_: ConfigLoadArgs, *, recursive: bool = True) -> str:
+-            if conf is None:
+-                replaced = raw_  # no replacement supported in the core section
+-            else:
+-                reference_replacer = ReplaceReferenceIni(conf, self)
+-                try:
+-                    replaced = (replace_all if recursive else replace_once)(conf, reference_replacer, raw_, args_)
+-                except Exception as exception:
+-                    if isinstance(exception, (HandledError, Skip)):
+-                        raise
+-                    name = self.core_section.key if args_.env_name is None else args_.env_name
+-                    msg = f"replace failed in {name}.{key} with {exception!r}"
+-                    raise HandledError(msg) from exception
+-            return replaced
++        def replacer(raw_: str | MatchExpression, args_: ConfigLoadArgs, *, recursive: bool = True) -> str:
++            try:
++                return (replace_all if recursive else replace_once)(conf, ReplaceReferenceIni(conf, self), raw_, args_)
++            except Exception as exception:
++                if isinstance(exception, (HandledError, Skip)):
++                    raise
++                name = self.core_section.key if args_.env_name is None else args_.env_name
++                msg = f"replace failed in {name}.{key} with {exception!r}"
++                raise HandledError(msg) from exception
+ 
+         prepared = replacer(raw, args) if not delay_replace else raw
+         converted = self.to(prepared, of_type, factory)
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4185/base/src/tox/config/loader/ini/replace.py /var/tmp/auditor-replay-30/tox-dev__tox-4185/gold/src/tox/config/loader/ini/replace.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4185/base/src/tox/config/loader/ini/replace.py	2026-11-24 19:16:40.444498666 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4185/gold/src/tox/config/loader/ini/replace.py	2026-11-24 19:16:40.866805639 +0000
+@@ -78,7 +78,7 @@
+         escaped_semicolon: Final[str] = r"\;"
+         values = self.loader.set_env_reference(processed, overrides, self.conf, args).config.raw(args)
+         return "\n".join(
+-            f"{name}={value['value'].replace(';', escaped_semicolon)}"
++            f"{name}={str(value['value']).replace(';', escaped_semicolon)}"  # INI values are text
+             + (f"; {marker}" if (marker := value.get("marker")) else "")
+             for name, value in values.items()
+         )
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4185/base/src/tox/config/loader/replacer.py /var/tmp/auditor-replay-30/tox-dev__tox-4185/gold/src/tox/config/loader/replacer.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4185/base/src/tox/config/loader/replacer.py	2026-11-24 19:16:40.444498666 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4185/gold/src/tox/config/loader/replacer.py	2026-11-24 19:16:40.866805639 +0000
+@@ -65,22 +65,28 @@
+ MatchArg = Sequence[Union[str, "MatchExpression"]]
+ 
+ 
+-def find_replace_expr(value: str) -> MatchArg:
++def find_replace_expr(value: str | MatchExpression) -> MatchArg:
+     """Find all replaceable tokens within value."""
++    if isinstance(value, MatchExpression):
++        return [value]
+     return MatchExpression.parse_and_split_to_terminator(value)[0][0]
+ 
+ 
+-def replace(conf: Config, reference: ReplaceReference, value: str, args: ConfigLoadArgs, depth: int = 0) -> str:
++def replace(
++    conf: Config, reference: ReplaceReference, value: str | MatchExpression, args: ConfigLoadArgs, depth: int = 0
++) -> str:
+     """Replace all active tokens within value according to the config."""
+     return Replacer(conf, reference, conf_args=args, depth=depth).expand(value)
+ 
+ 
+-def replace_command_lines(conf: Config, reference: ReplaceReference, value: str, args: ConfigLoadArgs) -> str:
++def replace_command_lines(
++    conf: Config, reference: ReplaceReference, value: str | MatchExpression, args: ConfigLoadArgs
++) -> str:
+     """Replace all active tokens within value, where each line of value is one command."""
+     return CommandLinesReplacer(conf, reference, conf_args=args).expand(value)
+ 
+ 
+-def replace_once(conf: Config, reference: ReplaceReference, value: str, args: ConfigLoadArgs) -> str:
++def replace_once(conf: Config, reference: ReplaceReference, value: str | MatchExpression, args: ConfigLoadArgs) -> str:
+     """Replace the active tokens within value, but not the tokens within the text they are replaced with."""
+     return Replacer(conf, reference, conf_args=args, recursive=False).join(find_replace_expr(value))
+ 
+@@ -224,7 +230,7 @@
+     def join(self, value: MatchArg) -> str:
+         return "".join(self(value))
+ 
+-    def expand(self, value: str) -> str:
++    def expand(self, value: str | MatchExpression) -> str:
+         MatchRecursionError.check(self.depth, value)
+         return self.join_value(find_replace_expr(value))
+ 
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4185/base/src/tox/config/loader/toml/__init__.py /var/tmp/auditor-replay-30/tox-dev__tox-4185/gold/src/tox/config/loader/toml/__init__.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4185/base/src/tox/config/loader/toml/__init__.py	2026-11-24 19:16:40.444498666 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4185/gold/src/tox/config/loader/toml/__init__.py	2026-11-24 19:16:40.866805639 +0000
+@@ -7,7 +7,7 @@
+ from typing import TYPE_CHECKING, Any, TypeVar, cast
+ 
+ from tox.config.loader.api import ConfigLoadArgs, Loader, Override
+-from tox.config.loader.replacer import MatchRecursionError, replace, replace_once
++from tox.config.loader.replacer import MatchExpression, MatchRecursionError, replace, replace_once
+ from tox.config.set_env import SetEnv
+ from tox.config.types import Command, EnvList
+ from tox.report import HandledError
+@@ -78,12 +78,10 @@
+         unroll = Unroll(conf=conf, loader=self, args=args)
+         exploded = unroll(raw, skip_str=True) if delay_replace else unroll(raw)
+         result = self.to(exploded, of_type, factory)
+-        if delay_replace:
++        if delay_replace and conf is not None:  # the core section supports no replacement
+             loader = self
+ 
+-            def _toml_replacer(value: str, args_: ConfigLoadArgs, *, recursive: bool = True) -> str:
+-                if conf is None:
+-                    return value
++            def _toml_replacer(value: str | MatchExpression, args_: ConfigLoadArgs, *, recursive: bool = True) -> str:
+                 try:
+                     return (replace if recursive else replace_once)(conf, TomlReplaceLoader(conf, loader), value, args_)
+                 except MatchRecursionError as exception:
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4185/base/src/tox/config/loader/toml/_api.py /var/tmp/auditor-replay-30/tox-dev__tox-4185/gold/src/tox/config/loader/toml/_api.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4185/base/src/tox/config/loader/toml/_api.py	2026-11-24 19:16:40.444961118 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4185/gold/src/tox/config/loader/toml/_api.py	2026-11-24 19:16:40.866875324 +0000
+@@ -2,12 +2,15 @@
+ 
+ from typing import TYPE_CHECKING
+ 
++from tox.config.loader.replacer import MatchExpression
+ from tox.config.set_env import SetEnvReference
+ 
+ if TYPE_CHECKING:
+     from typing import TypeAlias
+ 
+-TomlTypes: TypeAlias = dict[str, "TomlTypes"] | list["TomlTypes"] | str | int | float | bool | SetEnvReference | None
++TomlTypes: TypeAlias = (
++    dict[str, "TomlTypes"] | list["TomlTypes"] | str | int | float | bool | SetEnvReference | MatchExpression | None
++)
+ 
+ __all__ = [
+     "TomlTypes",
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4185/base/src/tox/config/loader/toml/_replace.py /var/tmp/auditor-replay-30/tox-dev__tox-4185/gold/src/tox/config/loader/toml/_replace.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4185/base/src/tox/config/loader/toml/_replace.py	2026-11-24 19:16:40.444961118 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4185/gold/src/tox/config/loader/toml/_replace.py	2026-11-24 19:16:40.866890445 +0000
+@@ -10,11 +10,11 @@
+ from tox.config.loader.api import apply_overrides_to_raw
+ from tox.config.loader.ini.factor import active_factors
+ from tox.config.loader.replacer import (
+-    ARG_DELIMITER,
+-    BACKSLASH_ESCAPE_CHARS,
+     MatchError,
++    MatchExpression,
+     MatchRecursionError,
+     ReplaceReference,
++    find_replace_expr,
+     load_posargs,
+     replace,
+     replace_env,
+@@ -31,6 +31,7 @@
+     from collections.abc import Iterator
+ 
+     from tox.config.loader.api import ConfigLoadArgs
++    from tox.config.loader.replacer import MatchArg
+     from tox.config.loader.toml import TomlLoader
+     from tox.config.main import Config
+     from tox.config.sets import ConfigSet
+@@ -124,12 +125,13 @@
+ 
+     def _replace_env(self, value: dict[str, TomlTypes], depth: int, *, skip_str: bool) -> TomlTypes:
+         name = validate(value["name"], str)
+-        default = validate(self(value.get("default", ""), depth, skip_str=skip_str), str)
+-        if skip_str:
+-            return _env_expression(name, default)  # set_env resolves it when read, seeing the keys next to it
++        default = self(value.get("default", ""), depth, skip_str=skip_str)
++        if skip_str:  # set_env resolves it when read, seeing the keys next to it
++            # a parsed expression keeps the default verbatim, which the {env:NAME:DEFAULT} text cannot always do
++            return MatchExpression([["env"], [name], _parse_arg(default)])
+         # use a copy of the chain so this substitution's env references do not leak into
+         # adjacent entries of the same value tree and spuriously trip the circular check (#2869)
+-        return replace_env(self.conf, [name, default], self.args.copy())
++        return replace_env(self.conf, [name, validate(default, str)], self.args.copy())
+ 
+     def _replace_glob(self, value: dict[str, TomlTypes], depth: int, *, skip_str: bool) -> TomlTypes:
+         # substitute the pattern and the fallback like the INI ``{glob:PATTERN:DEFAULT}`` form does
+@@ -137,9 +139,7 @@
+             key: self(value[key], depth, skip_str=skip_str) for key in ("pattern", "default") if key in value
+         }
+         if skip_str:  # set_env resolves it when read, seeing the keys next to it
+-            pattern = _keep_substitutions(validate(resolved.get("pattern", ""), str), escape_delimiter=True)
+-            default = _keep_substitutions(validate(resolved.get("default", ""), str), escape_delimiter=False)
+-            return f"{{glob:{pattern}:{default}}}"
++            return MatchExpression([["glob"], *(_parse_arg(resolved.get(key, "")) for key in ("pattern", "default"))])
+         return _replace_glob_toml(self.conf, {**value, **resolved})
+ 
+     def _replace_if(self, value: dict[str, TomlTypes], depth: int, *, skip_str: bool) -> TomlTypes:
+@@ -181,37 +181,8 @@
+         return value
+ 
+ 
+-def _env_expression(name: str, default: str) -> str:
+-    """Write an ``env`` table as the ``{env:NAME:DEFAULT}`` string that resolves to the same value."""
+-    escaped_name = "".join(f"\\{char}" if char in BACKSLASH_ESCAPE_CHARS else char for char in name)
+-    return f"{{env:{escaped_name}:{_keep_substitutions(default, escape_delimiter=False)}}}"
+-
+-
+-def _keep_substitutions(text: str, *, escape_delimiter: bool) -> str:
+-    # the text keeps its substitutions, but a brace it does not pair would end the expression early and, for an argument
+-    # before the last one, a colon outside its substitutions would split it
+-    parts: list[str] = []
+-    unclosed: list[int] = []
+-    delimiters: list[tuple[int, int | None]] = []
+-    pos = 0
+-    while pos < len(text):
+-        piece = text[pos : pos + 2] if text[pos] == "\\" else text[pos]
+-        pos += len(piece)
+-        if piece == "{":
+-            unclosed.append(len(parts))
+-        elif piece == "}" and unclosed:
+-            unclosed.pop()
+-        elif piece == "}":
+-            piece = "\\}"
+-        elif piece == ARG_DELIMITER and escape_delimiter:
+-            delimiters.append((len(parts), unclosed[-1] if unclosed else None))
+-        parts.append(piece)
+-    for index in unclosed:
+-        parts[index] = "\\{"
+-    for index, opener in delimiters:
+-        if opener is None or opener in unclosed:
+-            parts[index] = f"\\{ARG_DELIMITER}"
+-    return "".join(parts)
++def _parse_arg(value: TomlTypes) -> MatchArg:
++    return find_replace_expr(value if isinstance(value, MatchExpression) else validate(value, str))
+ 
+ 
+ def _replace_glob_toml(conf: Config | None, value: dict[str, Any]) -> list[TomlTypes] | str:
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4185/base/src/tox/config/set_env.py /var/tmp/auditor-replay-30/tox-dev__tox-4185/gold/src/tox/config/set_env.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4185/base/src/tox/config/set_env.py	2026-11-24 19:16:40.444961118 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4185/gold/src/tox/config/set_env.py	2026-11-24 19:16:40.866890445 +0000
+@@ -9,6 +9,7 @@
+ from packaging.markers import Marker
+ 
+ from tox.config.loader.api import ConfigLoadArgs
++from tox.config.loader.replacer import MatchExpression
+ from tox.report import HandledError
+ from tox.tox_env.errors import Fail
+ 
+@@ -18,13 +19,17 @@
+ 
+ 
+ class Replacer(Protocol):
+-    def __call__(self, value: str, args: ConfigLoadArgs, /, *, recursive: bool = ...) -> str: ...
++    def __call__(self, value: str | MatchExpression, args: ConfigLoadArgs, /, *, recursive: bool = ...) -> str: ...
++
++
++# a TOML table such as ``{ replace = "env" }`` arrives parsed and resolves when its key is read
++SetEnvValue = str | MatchExpression
+ 
+ 
+ class SetEnvEntry(TypedDict):
+     """A single ``set_env`` value in structured (TOML) form."""
+ 
+-    value: str
++    value: SetEnvValue
+     marker: NotRequired[str]
+ 
+ 
+@@ -38,7 +43,12 @@
+     shape: Literal["string", "table", "array"]
+ 
+ 
+-SetEnvRaw = str | dict[str, str | SetEnvEntry] | SetEnvReference | list[dict[str, str | SetEnvEntry] | SetEnvReference]
++SetEnvRaw = (
++    str
++    | dict[str, SetEnvValue | SetEnvEntry]
++    | SetEnvReference
++    | list[dict[str, SetEnvValue | SetEnvEntry] | SetEnvReference]
++)
+ 
+ 
+ class SetEnv:
+@@ -56,17 +66,17 @@
+             else "string"
+         )
+         self._materialized: dict[str, str] = {}  # env vars we already loaded
+-        self._raw: dict[str, str] = {}  # could still need replacement
++        self._raw: dict[str, SetEnvValue] = {}  # could still need replacement
+         self._exported: dict[str, Callable[[], str]] = {}  # tox's own values, read from settings on first use
+         self._defined_keys: set[str] = set()  # keys explicitly defined during parsing (survives load() draining _raw)
+         self._markers: dict[str, Marker] = {}  # PEP-496 markers for conditional env vars
+         self._needs_replacement: list[str] = []  # env vars that need replacement
+         self._overrides: list[tuple[SetEnv, set[str]]] = []
+-        self._reference_entries: list[dict[str, str | SetEnvEntry] | SetEnvReference] = []
++        self._reference_entries: list[dict[str, SetEnvValue | SetEnvEntry] | SetEnvReference] = []
+         self._override_keys: set[str] = set()
+         self._expanding = False
+-        self._env_files: list[tuple[str, set[str]]] = []
+-        self._replacer: Replacer = lambda s, c, *, recursive=True: s  # ruff:ignore[unused-lambda-argument]
++        self._env_files: list[tuple[SetEnvValue, set[str]]] = []
++        self._replacer: Replacer = self._keep_text
+         self._name, self._env_name, self._root = name, env_name, root
+         self._args = ConfigLoadArgs([], name, env_name)
+         if isinstance(raw, list):
+@@ -79,6 +89,13 @@
+         else:
+             self._parse_str(raw, substituted=substituted)
+ 
++    @staticmethod
++    def _keep_text(value: SetEnvValue, _args: ConfigLoadArgs, /, *, recursive: bool = True) -> str:  # ruff:ignore[unused-static-method-argument]
++        if isinstance(value, str):  # without a loader there is nothing to substitute
++            return value
++        msg = f"set_env value {value!r} needs a configuration loader to resolve"
++        raise TypeError(msg)
++
+     def _parse_str(self, raw: str, *, substituted: bool) -> None:
+         keys_after_file: set[str] = set()
+         for line in raw.splitlines():
+@@ -109,7 +126,7 @@
+             raise
+         return key, value, marker
+ 
+-    def _define(self, key: str, value: str, marker: str | None, keys_after_file: set[str]) -> None:
++    def _define(self, key: str, value: SetEnvValue, marker: str | None, keys_after_file: set[str]) -> None:
+         self._raw[key] = value
+         self._defined_keys.add(key)
+         keys_after_file.add(key)
+@@ -118,7 +135,7 @@
+         else:  # an unconditional redefinition drops the marker an earlier entry set, as the INI form does
+             self._markers.pop(key, None)
+ 
+-    def _parse_list(self, raw: list[dict[str, str | SetEnvEntry] | SetEnvReference]) -> None:
++    def _parse_list(self, raw: list[dict[str, SetEnvValue | SetEnvEntry] | SetEnvReference]) -> None:
+         entries = (
+             entry.config.raw(entry.args, resolve=False) if isinstance(entry, SetEnvReference) else entry
+             for entry in raw
+@@ -129,16 +146,16 @@
+                 (key, value)
+                 for entry in entries
+                 for key, value in entry.items()
+-                if key != "file" or not isinstance(value, str)
++                if key != "file" or not isinstance(value, SetEnvValue)
+             )
+         else:
+             # Merging tables first would discard repeated file entries.
+             self._parse_dict(chain.from_iterable(entry.items() for entry in entries))
+ 
+-    def _parse_dict(self, raw: Iterable[tuple[str, str | SetEnvEntry]]) -> None:
++    def _parse_dict(self, raw: Iterable[tuple[str, SetEnvValue | SetEnvEntry]]) -> None:
+         keys_after_file: set[str] = set()
+         for key, value in raw:
+-            if not isinstance(value, str):
++            if not isinstance(value, SetEnvValue):
+                 if "value" in value:
+                     self._define(key, value["value"], value.get("marker"), keys_after_file)
+             elif key == "file":
+@@ -233,7 +250,7 @@
+             # A lookup made while expanding sees only the keys registered so far.
+             return
+         args = self._args.copy() if args is None else args
+-        entries: dict[str, tuple[str, Marker | None]] = {}
++        entries: dict[str, tuple[SetEnvValue, Marker | None]] = {}
+         self._expanding = True
+         try:
+             self._resolve_files(args)
+@@ -248,7 +265,9 @@
+             for entry in reversed(self._reference_entries):
+                 protected_keys.append(protected.copy())
+                 direct = entry.config.raw(entry.args, resolve=False) if isinstance(entry, SetEnvReference) else entry
+-                protected.update(key for key, value in direct.items() if key != "file" or not isinstance(value, str))
++                protected.update(
++                    key for key, value in direct.items() if key != "file" or not isinstance(value, SetEnvValue)
++                )
+             for entry, protected in zip(self._reference_entries, reversed(protected_keys), strict=True):
+                 if isinstance(entry, SetEnvReference):
+                     values = entry.config.raw(entry.args)
+@@ -285,8 +304,8 @@
+         self._merge_entries(entries)
+         self.changed = True  # loading while iterating can cause these values to be missed
+ 
+-    def _merge_entries(self, entries: Mapping[str, tuple[str, Marker | None]]) -> None:
+-        sub_raw: dict[str, str] = {}
++    def _merge_entries(self, entries: Mapping[str, tuple[SetEnvValue, Marker | None]]) -> None:
++        sub_raw: dict[str, SetEnvValue] = {}
+         for key, (value, marker) in entries.items():
+             if key not in self._exported:
+                 sub_raw[key] = value
+@@ -306,7 +325,7 @@
+                     self._markers.pop(key, None)
+         self._env_files.clear()
+ 
+-    def _stream_env_file(self, filename: str, args: ConfigLoadArgs) -> Iterator[tuple[str, str]]:
++    def _stream_env_file(self, filename: SetEnvValue, args: ConfigLoadArgs) -> Iterator[tuple[str, str]]:
+         # Our rules in the documentation, some upstream environment file rules (we follow mostly the docker one):
+         # - https://www.npmjs.com/package/dotenv#rules
+         # - https://docs.docker.com/compose/env-file/
+@@ -338,7 +357,7 @@
+ 
+     def _expand(
+         self, line: str, parents: tuple[str, ...], args: ConfigLoadArgs
+-    ) -> dict[str, tuple[str, Marker | None]]:
++    ) -> dict[str, tuple[SetEnvValue, Marker | None]]:
+         if line in parents:
+             msg = f"circular set_env reference {' -> '.join((*parents, line))}"
+             raise HandledError(msg)
+@@ -349,7 +368,7 @@
+         block = SetEnv(text, self._name, self._env_name, self._root, substituted=True)
+         block.use_replacer(self._replacer, args)
+         block._resolve_files(args)
+-        entries: dict[str, tuple[str, Marker | None]] = {}
++        entries: dict[str, tuple[SetEnvValue, Marker | None]] = {}
+         for nested in block._needs_replacement:  # the block's own lines win over what it pulls in
+             entries.update(self._expand(nested, (*parents, line), args))
+         entries.update((key, (value, block._markers.get(key))) for key, value in block._raw.items())
+@@ -410,4 +429,5 @@
+     "SetEnvEntry",
+     "SetEnvRaw",
+     "SetEnvReference",
++    "SetEnvValue",
+ )
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4185/base/src/tox/config/sets.py /var/tmp/auditor-replay-30/tox-dev__tox-4185/gold/src/tox/config/sets.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4185/base/src/tox/config/sets.py	2026-11-24 19:16:40.444961118 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4185/gold/src/tox/config/sets.py	2026-11-24 19:16:40.866933434 +0000
+@@ -8,7 +8,7 @@
+ from tox.util.typing_compat import override
+ 
+ from .of_type import ConfigConstantDefinition, ConfigDefinition, ConfigDynamicDefinition, ConfigLoadArgs
+-from .set_env import SetEnv, SetEnvRaw, SetEnvReference
++from .set_env import SetEnv, SetEnvRaw, SetEnvReference, SetEnvValue
+ from .types import EnvList
+ 
+ if TYPE_CHECKING:
+@@ -375,10 +375,10 @@
+ 
+         def set_env_factory(raw: object) -> SetEnv:
+             def is_valid_value(v: object) -> bool:
+-                if isinstance(v, str):
++                if isinstance(v, SetEnvValue):
+                     return True
+                 if isinstance(v, dict):
+-                    return "value" in v and isinstance(v.get("value"), str)
++                    return "value" in v and isinstance(v.get("value"), SetEnvValue)
+                 return False
+ 
+             if not (

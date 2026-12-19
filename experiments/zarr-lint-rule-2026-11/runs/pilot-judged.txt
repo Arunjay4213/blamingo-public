@@ -1,0 +1,61 @@
+variants: lint2-pilot-none ['{"name": "none"}']; lint2-pilot-rule ['{"name": "zarr-lint-rule", "sha256": "ba0a14c033fcac78aa747d82a86351e5cadc72aa5c00d9fe0977bcc14981ec31"}']
+pilot, Gate: lint2-pilot-none 23/39, lint2-pilot-rule 39/39, gap +16, permutation p 0.0000; cells without an attempt {'lint2-pilot-none': 0, 'lint2-pilot-rule': 1}; PILOT PASSES
+
+=== outcome Gate (JUDGED, the planned outcome); rule accept-rule-3, at least 2 tasks
+verdict: Inconclusive (RunNotCompleted)
+Of the 40 planned cells, 0 have no attempt under lint2-pilot-none and 1 none under lint2-pilot-rule, so no verdict is given. On the attempts so far: The fix arm passed 39 of 39 matched attempts and the baseline 23 of 39, on 20 held-out tasks (tasks that passed more often with the fix: 12; less often: 0). The gain of +16 holds up (permutation test stratified by task, two-sided, p = 0.0000), and no rise in cost beyond the tolerance of +5% is established. Mean cost per attempt went from $0.2482 to $0.2550 (+3%); the mean cost was higher in 13 tasks and lower in 7, sign test over tasks p = 0.2632.
+lint2-pilot-none ran with model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, remote flags Off, statement PullRequestWithInterface
+lint2-pilot-rule ran with model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, remote flags Off, statement PullRequestWithInterface
+conditions:
+  Holds         SameSettings: both arms ran with one model, effort setting, claude code version, auth, remote flags, shell, test command in prompt, environment, statement kind
+  Holds         EnoughTasks: 20 tasks have a matched cell; at least 2 are needed
+  Holds         EnoughRounds: 2 round(s) have matched cells; at least 2 are needed, so that a task's result is more than one attempt
+  Holds         EnoughMatchedCells: 39 of 40 cells are Graded in both arms; at least 90% are needed
+  Holds         CostMeasured: mean cost per matched attempt: baseline $0.2482, fix $0.2550
+  Holds         PassRateHigher: the fix arm passed +16 matched attempts against the baseline; exact two-sided permutation test stratified by task p = 0.0000; needed: a gap above 0 and p <= 0.05
+  Holds         CostNotHigher: mean cost per matched attempt changed by +2.8%; the mean cost was higher in 13 tasks and lower in 7, sign test over tasks p = 0.2632; the condition fails only when the mean rose by more than 5%, more tasks cost more than less, and p <= 0.05
+power: 0.13 for NeverToAlways with 2 tasks (2000 simulated runs); a run with less than 0.8 cannot give Rejected for no gain
+reported, not judged: sign test over tasks p = 0.0005 (12 tasks up, 0 down); largest spread between rounds of one arm 3
+reported, not judged: matched attempts that are a rerun of an Errored one, and Errored attempts by reason: lint2-pilot-none 1, Interrupted 1; lint2-pilot-rule 1, Interrupted 1
+
+=== outcome Tests (reported, not judged); rule accept-rule-3, at least 2 tasks
+verdict: Inconclusive (RunNotCompleted)
+Of the 40 planned cells, 0 have no attempt under lint2-pilot-none and 1 none under lint2-pilot-rule, so no verdict is given. On the attempts so far: The fix arm passed 26 of 39 matched attempts and the baseline 29 of 39, on 20 held-out tasks (tasks that passed more often with the fix: 0; less often: 2). The gap of -3 is not shown to be a gain (permutation test stratified by task, two-sided, p = 0.1667), and this run could not have shown one: a fix that makes the 2 tasks with the lowest baseline pass share pass every attempt would be accepted in 0% of runs like this one, and at least 80% is needed before a run without a gain may say there is none. So this run cannot tell whether the fix helps. A new run with more rounds, fixed before it starts, could. Mean cost per attempt went from $0.2482 to $0.2550 (+3%); the mean cost was higher in 13 tasks and lower in 7, sign test over tasks p = 0.2632.
+lint2-pilot-none ran with model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, remote flags Off, statement PullRequestWithInterface
+lint2-pilot-rule ran with model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, remote flags Off, statement PullRequestWithInterface
+conditions:
+  Holds         SameSettings: both arms ran with one model, effort setting, claude code version, auth, remote flags, shell, test command in prompt, environment, statement kind
+  Holds         EnoughTasks: 20 tasks have a matched cell; at least 2 are needed
+  Holds         EnoughRounds: 2 round(s) have matched cells; at least 2 are needed, so that a task's result is more than one attempt
+  Holds         EnoughMatchedCells: 39 of 40 cells are Graded in both arms; at least 90% are needed
+  Holds         CostMeasured: mean cost per matched attempt: baseline $0.2482, fix $0.2550
+  Fails         PassRateHigher: the fix arm passed -3 matched attempts against the baseline; exact two-sided permutation test stratified by task p = 0.1667; needed: a gap above 0 and p <= 0.05
+  Holds         CostNotHigher: mean cost per matched attempt changed by +2.8%; the mean cost was higher in 13 tasks and lower in 7, sign test over tasks p = 0.2632; the condition fails only when the mean rose by more than 5%, more tasks cost more than less, and p <= 0.05
+failed: PassRateHigher
+power: 0.00 for NeverToAlways with 2 tasks (2000 simulated runs); a run with less than 0.8 cannot give Rejected for no gain
+reported, not judged: sign test over tasks p = 0.5000 (0 tasks up, 2 down); largest spread between rounds of one arm 1
+reported, not judged: matched attempts that are a rerun of an Errored one, and Errored attempts by reason: lint2-pilot-none 1, Interrupted 1; lint2-pilot-rule 1, Interrupted 1
+
+=== outcome TestsAndGate (reported, not judged); rule accept-rule-3, at least 2 tasks
+verdict: Inconclusive (RunNotCompleted)
+Of the 40 planned cells, 0 have no attempt under lint2-pilot-none and 1 none under lint2-pilot-rule, so no verdict is given. On the attempts so far: The fix arm passed 26 of 39 matched attempts and the baseline 15 of 39, on 20 held-out tasks (tasks that passed more often with the fix: 9; less often: 0). The gain of +11 holds up (permutation test stratified by task, two-sided, p = 0.0004), and no rise in cost beyond the tolerance of +5% is established. Mean cost per attempt went from $0.2482 to $0.2550 (+3%); the mean cost was higher in 13 tasks and lower in 7, sign test over tasks p = 0.2632.
+lint2-pilot-none ran with model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, remote flags Off, statement PullRequestWithInterface
+lint2-pilot-rule ran with model claude-opus-5-5, effort medium, Claude Code 2.1.326, auth ApiKey, remote flags Off, statement PullRequestWithInterface
+conditions:
+  Holds         SameSettings: both arms ran with one model, effort setting, claude code version, auth, remote flags, shell, test command in prompt, environment, statement kind
+  Holds         EnoughTasks: 20 tasks have a matched cell; at least 2 are needed
+  Holds         EnoughRounds: 2 round(s) have matched cells; at least 2 are needed, so that a task's result is more than one attempt
+  Holds         EnoughMatchedCells: 39 of 40 cells are Graded in both arms; at least 90% are needed
+  Holds         CostMeasured: mean cost per matched attempt: baseline $0.2482, fix $0.2550
+  Holds         PassRateHigher: the fix arm passed +11 matched attempts against the baseline; exact two-sided permutation test stratified by task p = 0.0004; needed: a gap above 0 and p <= 0.05
+  Holds         CostNotHigher: mean cost per matched attempt changed by +2.8%; the mean cost was higher in 13 tasks and lower in 7, sign test over tasks p = 0.2632; the condition fails only when the mean rose by more than 5%, more tasks cost more than less, and p <= 0.05
+power: 0.15 for NeverToAlways with 2 tasks (2000 simulated runs); a run with less than 0.8 cannot give Rejected for no gain
+reported, not judged: sign test over tasks p = 0.0039 (9 tasks up, 0 down); largest spread between rounds of one arm 1
+reported, not judged: matched attempts that are a rerun of an Errored one, and Errored attempts by reason: lint2-pilot-none 1, Interrupted 1; lint2-pilot-rule 1, Interrupted 1
+
+split, Gate, reported, not judged: authorship AgentWritten: 12 tasks; lint2-pilot-none 17/23, lint2-pilot-rule 23/23, gap +6, permutation p 0.0208
+
+split, Gate, reported, not judged: authorship NotStated: 8 tasks; lint2-pilot-none 6/16, lint2-pilot-rule 16/16, gap +10, permutation p 0.0006
+
+  lint2-pilot-none: a new test function in 35 of 40 Graded attempts
+  lint2-pilot-rule: a new test function in 37 of 39 Graded attempts

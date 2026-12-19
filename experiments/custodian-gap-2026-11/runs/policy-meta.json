@@ -1,0 +1,1031 @@
+[
+ {
+  "task": 10476,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 15.72,
+  "output_tail": "........................................................................ [ 92%]\n......                                                                   [100%]\n78 passed in 8.74s\n"
+ },
+ {
+  "task": 10505,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 15.92,
+  "output_tail": "........................................................................ [ 92%]\n......                                                                   [100%]\n78 passed in 8.85s\n"
+ },
+ {
+  "task": 10476,
+  "who": "human",
+  "outcome": "Failed",
+  "seconds": 15.72,
+  "output_tail": "...........F............................................................ [ 92%]\n......                                                                   [100%]\n=================================== FAILURES ===================================\n_____________ PolicyMetaLint.test_resource_arn_override_generator ______________\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 634, in run\n    self._callTestMethod(testMethod)\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 589, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/work/tests/test_policy.py\", line 211, in test_resource_arn_override_generator\n    raise ValueError(\"unknown arn overrides in %s\" % (\", \".join(overrides)))\nValueError: unknown arn overrides in apigwv2-route\n=========================== short test summary info ============================\nFAILED tests/test_policy.py::PolicyMetaLint::test_resource_arn_override_generator\n1 failed, 77 passed in 8.71s\n"
+ },
+ {
+  "task": 10505,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 16.32,
+  "output_tail": "........................................................................ [ 92%]\n......                                                                   [100%]\n78 passed in 8.81s\n"
+ },
+ {
+  "task": 10476,
+  "who": "attempt-1",
+  "outcome": "Failed",
+  "seconds": 16.22,
+  "output_tail": "...\nfig_resource_support __________________\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 634, in run\n    self._callTestMethod(testMethod)\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 589, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/work/tests/test_policy.py\", line 751, in test_config_resource_support\n    raise AssertionError(\nAssertionError: Invalid config types \n AWS::ApiGatewayV2::Route\n_____________ PolicyMetaLint.test_resource_arn_override_generator ______________\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 634, in run\n    self._callTestMethod(testMethod)\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 589, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/work/tests/test_policy.py\", line 211, in test_resource_arn_override_generator\n    raise ValueError(\"unknown arn overrides in %s\" % (\", \".join(overrides)))\nValueError: unknown arn overrides in apigwv2-route\n=========================== short test summary info ============================\nFAILED tests/test_policy.py::PolicyMetaLint::test_config_resource_support - A...\nFAILED tests/test_policy.py::PolicyMetaLint::test_resource_arn_override_generator\n2 failed, 76 passed in 8.75s\n"
+ },
+ {
+  "task": 10476,
+  "who": "attempt-2",
+  "outcome": "Failed",
+  "seconds": 15.32,
+  "output_tail": "...........F............................................................ [ 92%]\n......                                                                   [100%]\n=================================== FAILURES ===================================\n_____________ PolicyMetaLint.test_resource_arn_override_generator ______________\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 634, in run\n    self._callTestMethod(testMethod)\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 589, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/work/tests/test_policy.py\", line 211, in test_resource_arn_override_generator\n    raise ValueError(\"unknown arn overrides in %s\" % (\", \".join(overrides)))\nValueError: unknown arn overrides in apigwv2-route\n=========================== short test summary info ============================\nFAILED tests/test_policy.py::PolicyMetaLint::test_resource_arn_override_generator\n1 failed, 77 passed in 8.66s\n"
+ },
+ {
+  "task": 10505,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 14.41,
+  "output_tail": "........................................................................ [ 92%]\n......                                                                   [100%]\n78 passed in 8.60s\n"
+ },
+ {
+  "task": 10505,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 14.32,
+  "output_tail": "........................................................................ [ 92%]\n......                                                                   [100%]\n78 passed in 8.76s\n"
+ },
+ {
+  "task": 10628,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 18.03,
+  "output_tail": "........................................................................ [ 92%]\n......                                                                   [100%]\n78 passed in 10.09s\n"
+ },
+ {
+  "task": 10628,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 18.13,
+  "output_tail": "........................................................................ [ 92%]\n......                                                                   [100%]\n78 passed in 10.22s\n"
+ },
+ {
+  "task": 10628,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 18.13,
+  "output_tail": "........................................................................ [ 92%]\n......                                                                   [100%]\n78 passed in 10.23s\n"
+ },
+ {
+  "task": 10628,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 14.12,
+  "output_tail": "........................................................................ [ 92%]\n......                                                                   [100%]\n78 passed in 9.89s\n"
+ },
+ {
+  "task": 10634,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 17.22,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.04s\n"
+ },
+ {
+  "task": 10634,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 17.42,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.12s\n"
+ },
+ {
+  "task": 10634,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 17.32,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.14s\n"
+ },
+ {
+  "task": 10634,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 13.51,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 8.94s\n"
+ },
+ {
+  "task": 10812,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 17.02,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 8.92s\n"
+ },
+ {
+  "task": 10812,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 16.93,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 8.91s\n"
+ },
+ {
+  "task": 10812,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 17.02,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 8.99s\n"
+ },
+ {
+  "task": 10812,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 13.31,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 8.82s\n"
+ },
+ {
+  "task": 10872,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 18.34,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.73s\n"
+ },
+ {
+  "task": 11050,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 18.34,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.73s\n"
+ },
+ {
+  "task": 10872,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 18.34,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.77s\n"
+ },
+ {
+  "task": 11050,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 16.33,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.75s\n"
+ },
+ {
+  "task": 10872,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 16.24,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.83s\n"
+ },
+ {
+  "task": 10872,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 16.53,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.88s\n"
+ },
+ {
+  "task": 11050,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 13.93,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.78s\n"
+ },
+ {
+  "task": 11050,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 13.72,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.64s\n"
+ },
+ {
+  "task": 10880,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 15.04,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.68s\n"
+ },
+ {
+  "task": 10922,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 14.94,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.65s\n"
+ },
+ {
+  "task": 10924,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 14.84,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.75s\n"
+ },
+ {
+  "task": 10928,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 15.13,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.72s\n"
+ },
+ {
+  "task": 10929,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 14.83,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.69s\n"
+ },
+ {
+  "task": 10934,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 15.04,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.75s\n"
+ },
+ {
+  "task": 10880,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 17.04,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.70s\n"
+ },
+ {
+  "task": 10922,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 17.23,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.82s\n"
+ },
+ {
+  "task": 10924,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 17.13,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.79s\n"
+ },
+ {
+  "task": 10928,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 18.42,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.79s\n"
+ },
+ {
+  "task": 10929,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 18.02,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.75s\n"
+ },
+ {
+  "task": 10934,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 17.82,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.61s\n"
+ },
+ {
+  "task": 10880,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 18.12,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.74s\n"
+ },
+ {
+  "task": 10880,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 17.92,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.82s\n"
+ },
+ {
+  "task": 10922,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 17.62,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.72s\n"
+ },
+ {
+  "task": 10922,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 14.73,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.71s\n"
+ },
+ {
+  "task": 10924,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 14.82,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.78s\n"
+ },
+ {
+  "task": 10924,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 14.72,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.70s\n"
+ },
+ {
+  "task": 10928,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 14.63,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.68s\n"
+ },
+ {
+  "task": 10928,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 14.52,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.60s\n"
+ },
+ {
+  "task": 10929,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 14.52,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.67s\n"
+ },
+ {
+  "task": 10929,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 18.33,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.71s\n"
+ },
+ {
+  "task": 10934,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 18.32,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.81s\n"
+ },
+ {
+  "task": 10934,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 18.24,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.66s\n"
+ },
+ {
+  "task": 10882,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 18.24,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.27s\n"
+ },
+ {
+  "task": 10885,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 18.43,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.71s\n"
+ },
+ {
+  "task": 10882,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 18.22,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.33s\n"
+ },
+ {
+  "task": 10885,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 18.22,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.32s\n"
+ },
+ {
+  "task": 10882,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 18.23,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.34s\n"
+ },
+ {
+  "task": 10882,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 18.02,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.66s\n"
+ },
+ {
+  "task": 10885,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 16.62,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.52s\n"
+ },
+ {
+  "task": 10885,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 16.52,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.48s\n"
+ },
+ {
+  "task": 10889,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 18.12,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.59s\n"
+ },
+ {
+  "task": 10952,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 18.22,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.67s\n"
+ },
+ {
+  "task": 10969,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 18.21,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.70s\n"
+ },
+ {
+  "task": 10985,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 19.42,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.65s\n"
+ },
+ {
+  "task": 11006,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 19.23,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.66s\n"
+ },
+ {
+  "task": 11039,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 19.12,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.57s\n"
+ },
+ {
+  "task": 10889,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 18.22,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.67s\n"
+ },
+ {
+  "task": 10952,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 17.83,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.54s\n"
+ },
+ {
+  "task": 10969,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 17.82,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.57s\n"
+ },
+ {
+  "task": 10985,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 17.93,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.66s\n"
+ },
+ {
+  "task": 11006,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 18.02,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.62s\n"
+ },
+ {
+  "task": 11039,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 18.02,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.71s\n"
+ },
+ {
+  "task": 10889,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 18.02,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.68s\n"
+ },
+ {
+  "task": 10889,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 17.62,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.55s\n"
+ },
+ {
+  "task": 10952,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 17.22,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.65s\n"
+ },
+ {
+  "task": 10952,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 18.02,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.63s\n"
+ },
+ {
+  "task": 10969,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 18.12,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.61s\n"
+ },
+ {
+  "task": 10969,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 18.12,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.56s\n"
+ },
+ {
+  "task": 10985,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 18.23,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.65s\n"
+ },
+ {
+  "task": 10985,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 18.12,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.61s\n"
+ },
+ {
+  "task": 11006,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 18.22,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.72s\n"
+ },
+ {
+  "task": 11006,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 18.42,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.63s\n"
+ },
+ {
+  "task": 11039,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 17.93,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.78s\n"
+ },
+ {
+  "task": 11039,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 17.72,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.74s\n"
+ },
+ {
+  "task": 10944,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 18.82,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.90s\n"
+ },
+ {
+  "task": 11015,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 19.12,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.88s\n"
+ },
+ {
+  "task": 11042,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 19.12,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.95s\n"
+ },
+ {
+  "task": 11063,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 18.42,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.94s\n"
+ },
+ {
+  "task": 11133,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 18.32,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.96s\n"
+ },
+ {
+  "task": 11148,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 18.52,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.89s\n"
+ },
+ {
+  "task": 10944,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 18.52,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.92s\n"
+ },
+ {
+  "task": 11015,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 18.12,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.95s\n"
+ },
+ {
+  "task": 11042,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 18.02,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.95s\n"
+ },
+ {
+  "task": 11063,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 20.02,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.03s\n"
+ },
+ {
+  "task": 11133,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 19.83,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.95s\n"
+ },
+ {
+  "task": 11148,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 19.53,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.09s\n"
+ },
+ {
+  "task": 10944,
+  "who": "attempt-1",
+  "outcome": "Passed",
+  "seconds": 18.62,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.99s\n"
+ },
+ {
+  "task": 10944,
+  "who": "attempt-2",
+  "outcome": "Passed",
+  "seconds": 18.62,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.10s\n"
+ },
+ {
+  "task": 11015,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 18.22,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.08s\n"
+ },
+ {
+  "task": 11015,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 18.72,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.04s\n"
+ },
+ {
+  "task": 11042,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 18.42,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.86s\n"
+ },
+ {
+  "task": 11042,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 18.62,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.04s\n"
+ },
+ {
+  "task": 11063,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 18.52,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.87s\n"
+ },
+ {
+  "task": 11063,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 18.52,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.87s\n"
+ },
+ {
+  "task": 11133,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 18.42,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.96s\n"
+ },
+ {
+  "task": 11133,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 18.62,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.97s\n"
+ },
+ {
+  "task": 11148,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 18.22,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.98s\n"
+ },
+ {
+  "task": 11148,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 18.12,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.93s\n"
+ },
+ {
+  "task": 10988,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 19.52,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.08s\n"
+ },
+ {
+  "task": 11119,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 19.63,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.23s\n"
+ },
+ {
+  "task": 11198,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 19.62,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.22s\n"
+ },
+ {
+  "task": 11264,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 20.02,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.17s\n"
+ },
+ {
+  "task": 11317,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 19.62,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.11s\n"
+ },
+ {
+  "task": 10988,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 19.42,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.19s\n"
+ },
+ {
+  "task": 11119,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 21.52,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.98s\n"
+ },
+ {
+  "task": 11198,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 19.63,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.09s\n"
+ },
+ {
+  "task": 11264,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 19.32,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.08s\n"
+ },
+ {
+  "task": 11317,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 18.33,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.15s\n"
+ },
+ {
+  "task": 10988,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 18.12,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.08s\n"
+ },
+ {
+  "task": 10988,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 16.52,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.05s\n"
+ },
+ {
+  "task": 11119,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 19.52,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.23s\n"
+ },
+ {
+  "task": 11119,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 19.42,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.26s\n"
+ },
+ {
+  "task": 11198,
+  "who": "attempt-6",
+  "outcome": "Passed",
+  "seconds": 19.32,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.12s\n"
+ },
+ {
+  "task": 11264,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 19.02,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.10s\n"
+ },
+ {
+  "task": 11264,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 18.82,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.00s\n"
+ },
+ {
+  "task": 11317,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 18.82,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.06s\n"
+ },
+ {
+  "task": 11317,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 14.81,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.06s\n"
+ },
+ {
+  "task": 11159,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 19.13,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.96s\n"
+ },
+ {
+  "task": 11159,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 19.12,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.93s\n"
+ },
+ {
+  "task": 11159,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 17.93,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.84s\n"
+ },
+ {
+  "task": 11159,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 14.62,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.94s\n"
+ },
+ {
+  "task": 11182,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 17.03,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.98s\n"
+ },
+ {
+  "task": 11187,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 16.62,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.17s\n"
+ },
+ {
+  "task": 11215,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 16.63,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.04s\n"
+ },
+ {
+  "task": 11239,
+  "who": "base",
+  "outcome": "Passed",
+  "seconds": 17.93,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.08s\n"
+ },
+ {
+  "task": 11182,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 18.63,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.05s\n"
+ },
+ {
+  "task": 11187,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 18.02,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.20s\n"
+ },
+ {
+  "task": 11215,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 19.02,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.10s\n"
+ },
+ {
+  "task": 11239,
+  "who": "human",
+  "outcome": "Passed",
+  "seconds": 18.83,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.05s\n"
+ },
+ {
+  "task": 11182,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 19.23,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.06s\n"
+ },
+ {
+  "task": 11182,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 16.32,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.90s\n"
+ },
+ {
+  "task": 11187,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 16.22,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.14s\n"
+ },
+ {
+  "task": 11187,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 16.22,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.13s\n"
+ },
+ {
+  "task": 11215,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 16.42,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.00s\n"
+ },
+ {
+  "task": 11215,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 15.82,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.05s\n"
+ },
+ {
+  "task": 11239,
+  "who": "attempt-3",
+  "outcome": "Passed",
+  "seconds": 15.12,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 10.03s\n"
+ },
+ {
+  "task": 11239,
+  "who": "attempt-4",
+  "outcome": "Passed",
+  "seconds": 14.31,
+  "output_tail": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 9.86s\n"
+ }
+]

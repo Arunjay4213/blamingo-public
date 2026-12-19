@@ -1,0 +1,397 @@
+{
+  "task_id": "tox-dev__tox-4142",
+  "merged_at": "2026-10-10T17:56:17Z",
+  "authorship": "NotStated",
+  "ticket_source": "PullRequestText",
+  "ticket_chars": 2176,
+  "other_items": 0,
+  "repo_notes_chars": 35899,
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Error message wording",
+          "choice": "Raise Fail with a message like \"dependency_groups configured but /abs/path/pyproject.toml does not exist\", using the absolute resolved path it checked."
+        },
+        {
+          "topic": "Which path is named",
+          "choice": "Name the full pyproject.toml path under the resolved package root, i.e. root / \"pyproject.toml\", not just the root directory."
+        },
+        {
+          "topic": "Empty dependency_groups setting",
+          "choice": "Fail only when at least one group is requested. An empty or unset dependency_groups with no pyproject.toml still succeeds as before."
+        },
+        {
+          "topic": "How the failure is reported",
+          "choice": "Report it the same way as the existing missing-table and missing-group failures: the env is marked failed in the summary with the message, the run exits non-zero, and other envs in the run still run."
+        },
+        {
+          "topic": "When the failure happens",
+          "choice": "Fail at the point where dependency groups are installed during env setup, before any commands run. Do not fail at config load or in show-config."
+        },
+        {
+          "topic": "skip_install and --skip-pkg-install",
+          "choice": "Still fail, because dependency groups are installed independently of the package."
+        },
+        {
+          "topic": "pyproject.toml path exists but is not a regular file",
+          "choice": "Treat it like a missing file and fail with the same message, rather than crashing with an OS error."
+        },
+        {
+          "topic": "Unchanged behaviour for extras",
+          "choice": "A missing pyproject.toml with extras still falls back to the static metadata path and does not raise."
+        },
+        {
+          "topic": "Exit code",
+          "choice": "Use the standard failing exit code that other Fail cases produce. Add no special exit code."
+        }
+      ]
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Error message wording",
+          "choice": "Phrase it like the existing dependency-group failures, e.g. \"dependency_groups configured but no pyproject.toml found at <path>\"."
+        },
+        {
+          "topic": "Path shown in the message",
+          "choice": "Show the full absolute path of the pyproject.toml file that was checked, not just its directory."
+        },
+        {
+          "topic": "Listing requested groups in the message",
+          "choice": "Do not list them; the message names only the missing file. The user's config already shows the groups."
+        },
+        {
+          "topic": "Empty dependency_groups setting",
+          "choice": "If no groups are requested, do not look for the file and do not fail. The run behaves as before."
+        },
+        {
+          "topic": "pyproject.toml path exists but is not a regular file (e.g. a directory)",
+          "choice": "Treat it the same as a missing file and fail with the same message."
+        },
+        {
+          "topic": "When the failure surfaces in the run",
+          "choice": "Fail at the dependency-group install step, before any commands run. The env is reported as failed, with the standard Fail exit code, and the session exits non-zero."
+        },
+        {
+          "topic": "Effect on other environments in the same session",
+          "choice": "Only the environments that request dependency groups fail. Other environments still run, and the overall result reflects the failure."
+        },
+        {
+          "topic": "Missing file with a non-existent group name",
+          "choice": "Report the missing file, because that check happens first. Do not report the unknown group."
+        },
+        {
+          "topic": "Config-display commands (tox config, tox list)",
+          "choice": "Do not fail; only the install step reads the file, so these commands are unaffected."
+        },
+        {
+          "topic": "Extras with a missing pyproject.toml",
+          "choice": "Leave unchanged; extras still fall back to static metadata without error."
+        }
+      ]
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "When the check applies",
+          "choice": "Fail only when at least one dependency group is configured; an empty dependency_groups setting with no pyproject.toml stays a silent no-op."
+        },
+        {
+          "topic": "Error message wording",
+          "choice": "Raise Fail with a message in the style of the existing ones, e.g. \"dependency_groups configured but no pyproject.toml found at <path>\"."
+        },
+        {
+          "topic": "Path shown in the message",
+          "choice": "Show the absolute path of the pyproject.toml file that was looked for (root / \"pyproject.toml\"), not just its directory."
+        },
+        {
+          "topic": "Requested group names in the message",
+          "choice": "Do not list the requested group names; naming the missing file is enough."
+        },
+        {
+          "topic": "How the failure is reported",
+          "choice": "Same as the other dependency-group errors: the env is marked failed with the message logged, the summary shows it as FAIL, and tox exits with a non-zero code instead of \"congratulations\"."
+        },
+        {
+          "topic": "Effect on other environments",
+          "choice": "Only the environment that configures the groups fails; other envs in the same run still run, as with any other Fail."
+        },
+        {
+          "topic": "pyproject.toml path that exists but is not a regular file",
+          "choice": "Treat it like a missing file and fail with the same message, rather than raising an unhandled read error."
+        },
+        {
+          "topic": "Timing of the failure",
+          "choice": "Fail at the dependency-group install step of env setup, before any commands run; deps installed earlier in that setup are not rolled back."
+        },
+        {
+          "topic": "Missing file and extras",
+          "choice": "Leave resolve_extras_static unchanged: a missing pyproject.toml when only extras are used still falls back to static metadata without error."
+        }
+      ]
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": ""
+  },
+  "stand_in": {
+    "state": "Done",
+    "detail": ""
+  },
+  "agreed": [
+    {
+      "topic": "Empty dependency_groups setting",
+      "choices": [
+        "Fail only when at least one group is requested. An empty or unset dependency_groups with no pyproject.toml still succeeds as before."
+      ],
+      "readers_by_choice": {
+        "Fail only when at least one group is requested. An empty or unset dependency_groups with no pyproject.toml still succeeds as before.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Unchanged behaviour for extras",
+      "choices": [
+        "A missing pyproject.toml with extras still falls back to the static metadata path and does not raise."
+      ],
+      "readers_by_choice": {
+        "A missing pyproject.toml with extras still falls back to the static metadata path and does not raise.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "When the failure happens",
+      "choices": [
+        "Fail at the point where dependency groups are installed during env setup, before any commands run. Do not fail at config load or in show-config."
+      ],
+      "readers_by_choice": {
+        "Fail at the point where dependency groups are installed during env setup, before any commands run. Do not fail at config load or in show-config.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Which path is named",
+      "choices": [
+        "Name the full pyproject.toml path under the resolved package root, i.e. root / \"pyproject.toml\", not just the root directory."
+      ],
+      "readers_by_choice": {
+        "Name the full pyproject.toml path under the resolved package root, i.e. root / \"pyproject.toml\", not just the root directory.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "pyproject.toml path exists but is not a regular file",
+      "choices": [
+        "Treat it like a missing file and fail with the same message, rather than crashing with an OS error."
+      ],
+      "readers_by_choice": {
+        "Treat it like a missing file and fail with the same message, rather than crashing with an OS error.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    }
+  ],
+  "questions": [
+    {
+      "topic": "Config-display commands (tox config, tox list)",
+      "choices": [
+        "Do not fail; only the install step reads the file, so these commands are unaffected."
+      ],
+      "readers_by_choice": {
+        "Do not fail; only the install step reads the file, so these commands are unaffected.": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "Effect on other environments in the same session",
+      "choices": [
+        "Only the environments that request dependency groups fail. Other environments still run, and the overall result reflects the failure."
+      ],
+      "readers_by_choice": {
+        "Only the environments that request dependency groups fail. Other environments still run, and the overall result reflects the failure.": [
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1"
+      ]
+    },
+    {
+      "topic": "Error message wording",
+      "choices": [
+        "Raise Fail with a message like \"dependency_groups configured but /abs/path/pyproject.toml does not exist\", using the absolute resolved path it checked.",
+        "Phrase it like the existing dependency-group failures, e.g. \"dependency_groups configured but no pyproject.toml found at <path>\"."
+      ],
+      "readers_by_choice": {
+        "Raise Fail with a message like \"dependency_groups configured but /abs/path/pyproject.toml does not exist\", using the absolute resolved path it checked.": [
+          "reader-1"
+        ],
+        "Phrase it like the existing dependency-group failures, e.g. \"dependency_groups configured but no pyproject.toml found at <path>\".": [
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Exit code",
+      "choices": [
+        "Use the standard failing exit code that other Fail cases produce. Add no special exit code."
+      ],
+      "readers_by_choice": {
+        "Use the standard failing exit code that other Fail cases produce. Add no special exit code.": [
+          "reader-1"
+        ]
+      },
+      "silent_readers": [
+        "reader-2",
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "How the failure is reported",
+      "choices": [
+        "Report it the same way as the existing missing-table and missing-group failures: the env is marked failed in the summary with the message, the run exits non-zero, and other envs in the run still run."
+      ],
+      "readers_by_choice": {
+        "Report it the same way as the existing missing-table and missing-group failures: the env is marked failed in the summary with the message, the run exits non-zero, and other envs in the run still run.": [
+          "reader-1",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-2"
+      ]
+    },
+    {
+      "topic": "Listing requested groups in the message",
+      "choices": [
+        "Do not list them; the message names only the missing file. The user's config already shows the groups."
+      ],
+      "readers_by_choice": {
+        "Do not list them; the message names only the missing file. The user's config already shows the groups.": [
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1"
+      ]
+    },
+    {
+      "topic": "Missing file with a non-existent group name",
+      "choices": [
+        "Report the missing file, because that check happens first. Do not report the unknown group."
+      ],
+      "readers_by_choice": {
+        "Report the missing file, because that check happens first. Do not report the unknown group.": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "skip_install and --skip-pkg-install",
+      "choices": [
+        "Still fail, because dependency groups are installed independently of the package."
+      ],
+      "readers_by_choice": {
+        "Still fail, because dependency groups are installed independently of the package.": [
+          "reader-1"
+        ]
+      },
+      "silent_readers": [
+        "reader-2",
+        "reader-3"
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "topic": "Config-display commands (tox config, tox list)",
+      "choice": "Do not fail; only the install step reads the file, so these commands are unaffected.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Effect on other environments in the same session",
+      "choice": "Only the environments that request dependency groups fail. Other environments still run, and the overall result reflects the failure.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Error message wording",
+      "choice": "Phrase it like the existing dependency-group failures, e.g. \"dependency_groups configured but no pyproject.toml found at <path>\".",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Exit code",
+      "choice": "Use the standard failing exit code that other Fail cases produce. Add no special exit code.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "How the failure is reported",
+      "choice": "Report it the same way as the existing missing-table and missing-group failures: the env is marked failed in the summary with the message, the run exits non-zero, and other envs in the run still run.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Listing requested groups in the message",
+      "choice": "Do not list them; the message names only the missing file. The user's config already shows the groups.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Missing file with a non-existent group name",
+      "choice": "Report the missing file, because that check happens first. Do not report the unknown group.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "skip_install and --skip-pkg-install",
+      "choice": "Still fail, because dependency groups are installed independently of the package.",
+      "basis": "Assumed"
+    }
+  ],
+  "tests": {
+    "state": "NotTried",
+    "detail": "tests were not asked for in this run",
+    "files": {},
+    "behaviours": {}
+  },
+  "usd": 0.291656
+}

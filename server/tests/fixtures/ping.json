@@ -1,0 +1,17 @@
+{
+  "zen": "Anything added dilutes everything else.",
+  "hook_id": 109948940,
+  "hook": {
+    "type": "Repository",
+    "id": 109948940,
+    "name": "web",
+    "active": true,
+    "events": [
+      "*"
+    ],
+    "config": {
+      "content_type": "json",
+      "url": "https://example.com/webhook"
+    }
+  }
+}

@@ -1,0 +1,632 @@
+{
+  "task_id": "getsentry__sentry-python-6702",
+  "merged_at": "2026-07-08T15:56:27Z",
+  "authorship": "NotStated",
+  "ticket_source": "Issue",
+  "ticket_chars": 473,
+  "other_items": 33,
+  "repo_notes_chars": 70115,
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Option name in init",
+          "choice": "Accept it as the snake_case keyword `data_collection`, consistent with other Python init options."
+        },
+        {
+          "topic": "Accepted value type",
+          "choice": "A plain dict with snake_case keys, typed as a TypedDict for hints. `None` means not configured."
+        },
+        {
+          "topic": "Default when not passed",
+          "choice": "Default to None. Behaviour is then derived entirely from `send_default_pii`, so existing users see no change."
+        },
+        {
+          "topic": "Sub-option key names",
+          "choice": "Use snake_case versions of the spec's fields: user_info, cookies, http_headers, http_bodies, query_params, gen_ai_inputs, gen_ai_outputs, stack_frame_variables, frame_context_lines."
+        },
+        {
+          "topic": "Partially specified dict",
+          "choice": "Fill any missing keys with the defaults the spec derives from the current `send_default_pii` value."
+        },
+        {
+          "topic": "Precedence over send_default_pii",
+          "choice": "Any key set explicitly in `data_collection` wins over `send_default_pii` for that category. `send_default_pii` only seeds the defaults for keys that are not set."
+        },
+        {
+          "topic": "Defaults with send_default_pii=False",
+          "choice": "Mirror today's non-PII behaviour: no user info, cookies, request bodies or gen-AI inputs/outputs. Collect headers only after sensitive-header filtering. Keep stack frame variables and context lines as they are now."
+        },
+        {
+          "topic": "Defaults with send_default_pii=True",
+          "choice": "Enable user info, cookies, headers, bodies, query params and gen-AI inputs/outputs, matching what PII mode collects today."
+        },
+        {
+          "topic": "Allow/deny lists for headers and cookies",
+          "choice": "Each accepts either a bool or a list of names. Lists act as allowlists and are matched case-insensitively."
+        },
+        {
+          "topic": "Built-in sensitive denylist",
+          "choice": "Keep filtering known sensitive headers and cookies (Authorization, Cookie, Set-Cookie, tokens) even when the category is enabled, unless the name is explicitly allowlisted."
+        },
+        {
+          "topic": "Unknown keys",
+          "choice": "Ignore them and emit a debug-level warning. Do not raise."
+        },
+        {
+          "topic": "Invalid value types",
+          "choice": "Log a warning, fall back to the default for that key, and never raise from init."
+        },
+        {
+          "topic": "should_send_default_pii result",
+          "choice": "Leave it returning the raw `send_default_pii` value, unaffected by `data_collection`."
+        },
+        {
+          "topic": "Resolved configuration visibility",
+          "choice": "Store the normalized, fully filled-in dict in client options under `data_collection`, copied so the user's dict is not mutated."
+        },
+        {
+          "topic": "Environment variable support",
+          "choice": "Do not read `data_collection` from any environment variable."
+        },
+        {
+          "topic": "Non-recording client",
+          "choice": "When there is no active client, resolve to the conservative defaults, i.e. collect nothing extra."
+        }
+      ]
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Option name in Python",
+          "choice": "Snake_case keyword argument `data_collection` on `sentry_sdk.init()`. It is also visible in `client.options[\"data_collection\"]` after resolution."
+        },
+        {
+          "topic": "Accepted value type",
+          "choice": "A plain dict, documented as a TypedDict, with snake_case keys. `None` means not configured."
+        },
+        {
+          "topic": "Key names exposed to users",
+          "choice": "Snake_case versions of the spec fields: `user_info`, `cookies`, `http_headers` (with `request`/`response`), `query_params`, `http_bodies`, `gen_ai_inputs`, `gen_ai_outputs`, `stack_frame_variables`."
+        },
+        {
+          "topic": "Default when data_collection is not passed",
+          "choice": "Behaviour is unchanged: resolve data collection from `send_default_pii`. If `send_default_pii` is True, all PII categories are on; otherwise the spec's safe defaults apply."
+        },
+        {
+          "topic": "Partially specified dict",
+          "choice": "Missing keys fall back to their spec default. They do not fall back to `send_default_pii`."
+        },
+        {
+          "topic": "Precedence when both send_default_pii and data_collection are set",
+          "choice": "Explicit `data_collection` values win over `send_default_pii` for the categories they set. Emit a debug-level log noting that `data_collection` takes precedence."
+        },
+        {
+          "topic": "should_send_default_pii() result when data_collection is set",
+          "choice": "Keep returning the `send_default_pii` value so integrations that have not migrated behave exactly as before."
+        },
+        {
+          "topic": "Unknown keys in data_collection",
+          "choice": "Ignore them and log a warning via the SDK logger (visible with `debug=True`). Do not raise."
+        },
+        {
+          "topic": "Invalid value types (e.g. non-dict, wrong type for a key)",
+          "choice": "Do not raise. Log a warning and use the default for that key, or the whole default config if the top-level value is not a dict."
+        },
+        {
+          "topic": "Allow-list form for cookies and headers",
+          "choice": "Accept either a bool or a list of names to collect. Matching is case-insensitive for header names and exact for cookie names."
+        },
+        {
+          "topic": "Sensitive headers and cookies when collection is enabled",
+          "choice": "Always filter the existing sensitive denylist (auth headers, session cookies, etc.), even when collection is on or the name appears in an allow-list."
+        },
+        {
+          "topic": "Interaction with include_local_variables",
+          "choice": "`include_local_variables` keeps working. If `data_collection` sets stack frame variables explicitly, that value wins; otherwise `include_local_variables` decides."
+        },
+        {
+          "topic": "Interaction with max_request_body_size",
+          "choice": "When `http_bodies` is enabled, `max_request_body_size` still limits body size. When `http_bodies` is disabled, no bodies are collected regardless of size."
+        },
+        {
+          "topic": "Environment variable configuration",
+          "choice": "No environment variable for `data_collection` in this change."
+        },
+        {
+          "topic": "Integrations that do not yet honour data_collection",
+          "choice": "Accept the option silently, without per-integration warnings. Those integrations keep using `send_default_pii`."
+        }
+      ]
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Option name in init",
+          "choice": "Accept it as the snake_case keyword argument `data_collection`, e.g. `sentry_sdk.init(data_collection={...})`."
+        },
+        {
+          "topic": "Shape of the option value",
+          "choice": "A plain dict with snake_case keys mirroring the spec: `user_info`, `cookies`, `http_headers`, `http_bodies`, `query_params`, `gen_ai_inputs`, `gen_ai_outputs`, `stack_frame_variables`, `frame_context_lines`."
+        },
+        {
+          "topic": "Default when the option is not passed",
+          "choice": "Default is None, and the effective data-collection settings are derived entirely from `send_default_pii`, so current behaviour is unchanged."
+        },
+        {
+          "topic": "Defaults derived when send_default_pii is False",
+          "choice": "Do not collect user info, cookies or gen AI inputs/outputs. Collect headers (with sensitive ones filtered), request bodies and query params as today. Stack frame variables and context lines follow `include_local_variables` and `include_source_context`."
+        },
+        {
+          "topic": "Defaults derived when send_default_pii is True",
+          "choice": "Same as the False case, except user info, cookies and gen AI inputs/outputs are collected."
+        },
+        {
+          "topic": "Precedence when both data_collection and send_default_pii are set",
+          "choice": "Keys given explicitly in `data_collection` win. Keys that are omitted fall back to the defaults derived from `send_default_pii`."
+        },
+        {
+          "topic": "Partially specified dict",
+          "choice": "Merge it over the derived defaults, so the resolved settings always contain every key."
+        },
+        {
+          "topic": "Conflict with include_local_variables / include_source_context",
+          "choice": "Explicit `stack_frame_variables` and `frame_context_lines` in `data_collection` override those older options; otherwise the older options apply."
+        },
+        {
+          "topic": "Unknown keys in data_collection",
+          "choice": "Ignore them and log a warning through the SDK debug logger; do not raise."
+        },
+        {
+          "topic": "Invalid value types for a known key",
+          "choice": "Log a warning and use the derived default for that key; do not raise."
+        },
+        {
+          "topic": "Non-dict value for data_collection",
+          "choice": "Log a warning and behave as if the option was not set."
+        },
+        {
+          "topic": "Accepted values for cookies/headers keys",
+          "choice": "Accept a boolean only for now; per-name allow/deny lists are deferred."
+        },
+        {
+          "topic": "frame_context_lines limits",
+          "choice": "Must be a non-negative integer; 0 disables source context. Negative or non-integer values are warned about and replaced by the default."
+        },
+        {
+          "topic": "Where users can read the resolved settings",
+          "choice": "`client.options[\"data_collection\"]` holds the fully resolved dict after init."
+        },
+        {
+          "topic": "should_send_default_pii() behaviour",
+          "choice": "Unchanged: it keeps returning the `send_default_pii` value and is not affected by `data_collection`."
+        },
+        {
+          "topic": "Effect on integrations in this change",
+          "choice": "No integration changes behaviour yet; the option is accepted and resolved, but captured data stays the same until integrations adopt it."
+        },
+        {
+          "topic": "Environment variable configuration",
+          "choice": "No environment variable for `data_collection`; it can only be set via `init`."
+        }
+      ]
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": ""
+  },
+  "stand_in": {
+    "state": "Done",
+    "detail": ""
+  },
+  "points": [
+    {
+      "topic": "Accepted value type",
+      "choices": [
+        "A plain dict with snake_case keys, typed as a TypedDict for hints. `None` means not configured."
+      ],
+      "readers_by_choice": {
+        "A plain dict with snake_case keys, typed as a TypedDict for hints. `None` means not configured.": [
+          "reader-1",
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-3"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "A plain dict with snake_case keys, typed as a TypedDict for hints. `None` means not configured.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Allow/deny lists for headers and cookies",
+      "choices": [
+        "Each accepts either a bool or a list of names. Lists act as allowlists and are matched case-insensitively.",
+        "Accept either a bool or a list of names to collect. Matching is case-insensitive for header names and exact for cookie names.",
+        "Accept a boolean only for now; per-name allow/deny lists are deferred."
+      ],
+      "readers_by_choice": {
+        "Each accepts either a bool or a list of names. Lists act as allowlists and are matched case-insensitively.": [
+          "reader-1"
+        ],
+        "Accept either a bool or a list of names to collect. Matching is case-insensitive for header names and exact for cookie names.": [
+          "reader-2"
+        ],
+        "Accept a boolean only for now; per-name allow/deny lists are deferred.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Disagreed",
+      "ask": "Asked",
+      "choice": "Accept a boolean only for now; per-name allow/deny lists are deferred.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Built-in sensitive denylist",
+      "choices": [
+        "Keep filtering known sensitive headers and cookies (Authorization, Cookie, Set-Cookie, tokens) even when the category is enabled, unless the name is explicitly allowlisted.",
+        "Always filter the existing sensitive denylist (auth headers, session cookies, etc.), even when collection is on or the name appears in an allow-list."
+      ],
+      "readers_by_choice": {
+        "Keep filtering known sensitive headers and cookies (Authorization, Cookie, Set-Cookie, tokens) even when the category is enabled, unless the name is explicitly allowlisted.": [
+          "reader-1"
+        ],
+        "Always filter the existing sensitive denylist (auth headers, session cookies, etc.), even when collection is on or the name appears in an allow-list.": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-3"
+      ],
+      "kind": "Disagreed",
+      "ask": "NotAskedOverLimit",
+      "choice": "Always filter the existing sensitive denylist (auth headers, session cookies, etc.), even when collection is on or the name appears in an allow-list.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Default when not passed",
+      "choices": [
+        "Default to None. Behaviour is then derived entirely from `send_default_pii`, so existing users see no change."
+      ],
+      "readers_by_choice": {
+        "Default to None. Behaviour is then derived entirely from `send_default_pii`, so existing users see no change.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Default to None. Behaviour is then derived entirely from `send_default_pii`, so existing users see no change.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Defaults with send_default_pii=False",
+      "choices": [
+        "Mirror today's non-PII behaviour: no user info, cookies, request bodies or gen-AI inputs/outputs. Collect headers only after sensitive-header filtering. Keep stack frame variables and context lines as they are now.",
+        "Do not collect user info, cookies or gen AI inputs/outputs. Collect headers (with sensitive ones filtered), request bodies and query params as today. Stack frame variables and context lines follow `include_local_variables` and `include_source_context`."
+      ],
+      "readers_by_choice": {
+        "Mirror today's non-PII behaviour: no user info, cookies, request bodies or gen-AI inputs/outputs. Collect headers only after sensitive-header filtering. Keep stack frame variables and context lines as they are now.": [
+          "reader-1"
+        ],
+        "Do not collect user info, cookies or gen AI inputs/outputs. Collect headers (with sensitive ones filtered), request bodies and query params as today. Stack frame variables and context lines follow `include_local_variables` and `include_source_context`.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-2"
+      ],
+      "kind": "Disagreed",
+      "ask": "NotAskedOverLimit",
+      "choice": "Do not collect user info, cookies or gen AI inputs/outputs. Collect headers (with sensitive ones filtered), request bodies and query params as today. Stack frame variables and context lines follow `include_local_variables` and `include_source_context`.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Defaults with send_default_pii=True",
+      "choices": [
+        "Enable user info, cookies, headers, bodies, query params and gen-AI inputs/outputs, matching what PII mode collects today."
+      ],
+      "readers_by_choice": {
+        "Enable user info, cookies, headers, bodies, query params and gen-AI inputs/outputs, matching what PII mode collects today.": [
+          "reader-1",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-2"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Enable user info, cookies, headers, bodies, query params and gen-AI inputs/outputs, matching what PII mode collects today.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Environment variable support",
+      "choices": [
+        "Do not read `data_collection` from any environment variable."
+      ],
+      "readers_by_choice": {
+        "Do not read `data_collection` from any environment variable.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Do not read `data_collection` from any environment variable.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Integrations that do not yet honour data_collection",
+      "choices": [
+        "Accept the option silently, without per-integration warnings. Those integrations keep using `send_default_pii`.",
+        "No integration changes behaviour yet; the option is accepted and resolved, but captured data stays the same until integrations adopt it."
+      ],
+      "readers_by_choice": {
+        "Accept the option silently, without per-integration warnings. Those integrations keep using `send_default_pii`.": [
+          "reader-2"
+        ],
+        "No integration changes behaviour yet; the option is accepted and resolved, but captured data stays the same until integrations adopt it.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1"
+      ],
+      "kind": "Disagreed",
+      "ask": "NotAskedOverLimit",
+      "choice": "Accept the option silently, without per-integration warnings. Those integrations keep using `send_default_pii`.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Interaction with include_local_variables",
+      "choices": [
+        "`include_local_variables` keeps working. If `data_collection` sets stack frame variables explicitly, that value wins; otherwise `include_local_variables` decides."
+      ],
+      "readers_by_choice": {
+        "`include_local_variables` keeps working. If `data_collection` sets stack frame variables explicitly, that value wins; otherwise `include_local_variables` decides.": [
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "`include_local_variables` keeps working. If `data_collection` sets stack frame variables explicitly, that value wins; otherwise `include_local_variables` decides.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Interaction with max_request_body_size",
+      "choices": [
+        "When `http_bodies` is enabled, `max_request_body_size` still limits body size. When `http_bodies` is disabled, no bodies are collected regardless of size."
+      ],
+      "readers_by_choice": {
+        "When `http_bodies` is enabled, `max_request_body_size` still limits body size. When `http_bodies` is disabled, no bodies are collected regardless of size.": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-3"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "When `http_bodies` is enabled, `max_request_body_size` still limits body size. When `http_bodies` is disabled, no bodies are collected regardless of size.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Invalid value types",
+      "choices": [
+        "Log a warning, fall back to the default for that key, and never raise from init."
+      ],
+      "readers_by_choice": {
+        "Log a warning, fall back to the default for that key, and never raise from init.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Log a warning, fall back to the default for that key, and never raise from init.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Non-recording client",
+      "choices": [
+        "When there is no active client, resolve to the conservative defaults, i.e. collect nothing extra."
+      ],
+      "readers_by_choice": {
+        "When there is no active client, resolve to the conservative defaults, i.e. collect nothing extra.": [
+          "reader-1"
+        ]
+      },
+      "silent_readers": [
+        "reader-2",
+        "reader-3"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "When there is no active client, resolve to the conservative defaults, i.e. collect nothing extra.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Option name in init",
+      "choices": [
+        "Accept it as the snake_case keyword `data_collection`, consistent with other Python init options."
+      ],
+      "readers_by_choice": {
+        "Accept it as the snake_case keyword `data_collection`, consistent with other Python init options.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Accept it as the snake_case keyword `data_collection`, consistent with other Python init options.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Partially specified dict",
+      "choices": [
+        "Fill any missing keys with the defaults the spec derives from the current `send_default_pii` value.",
+        "Missing keys fall back to their spec default. They do not fall back to `send_default_pii`."
+      ],
+      "readers_by_choice": {
+        "Fill any missing keys with the defaults the spec derives from the current `send_default_pii` value.": [
+          "reader-1",
+          "reader-3"
+        ],
+        "Missing keys fall back to their spec default. They do not fall back to `send_default_pii`.": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Disagreed",
+      "ask": "Asked",
+      "choice": "Fill any missing keys with the defaults the spec derives from the current `send_default_pii` value.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Precedence over send_default_pii",
+      "choices": [
+        "Any key set explicitly in `data_collection` wins over `send_default_pii` for that category. `send_default_pii` only seeds the defaults for keys that are not set."
+      ],
+      "readers_by_choice": {
+        "Any key set explicitly in `data_collection` wins over `send_default_pii` for that category. `send_default_pii` only seeds the defaults for keys that are not set.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Any key set explicitly in `data_collection` wins over `send_default_pii` for that category. `send_default_pii` only seeds the defaults for keys that are not set.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Resolved configuration visibility",
+      "choices": [
+        "Store the normalized, fully filled-in dict in client options under `data_collection`, copied so the user's dict is not mutated."
+      ],
+      "readers_by_choice": {
+        "Store the normalized, fully filled-in dict in client options under `data_collection`, copied so the user's dict is not mutated.": [
+          "reader-1",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-2"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Store the normalized, fully filled-in dict in client options under `data_collection`, copied so the user's dict is not mutated.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Sub-option key names",
+      "choices": [
+        "Use snake_case versions of the spec's fields: user_info, cookies, http_headers, http_bodies, query_params, gen_ai_inputs, gen_ai_outputs, stack_frame_variables, frame_context_lines.",
+        "Snake_case versions of the spec fields: `user_info`, `cookies`, `http_headers` (with `request`/`response`), `query_params`, `http_bodies`, `gen_ai_inputs`, `gen_ai_outputs`, `stack_frame_variables`."
+      ],
+      "readers_by_choice": {
+        "Use snake_case versions of the spec's fields: user_info, cookies, http_headers, http_bodies, query_params, gen_ai_inputs, gen_ai_outputs, stack_frame_variables, frame_context_lines.": [
+          "reader-1",
+          "reader-3"
+        ],
+        "Snake_case versions of the spec fields: `user_info`, `cookies`, `http_headers` (with `request`/`response`), `query_params`, `http_bodies`, `gen_ai_inputs`, `gen_ai_outputs`, `stack_frame_variables`.": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Disagreed",
+      "ask": "Asked",
+      "choice": "Use snake_case versions of the spec's fields: user_info, cookies, http_headers, http_bodies, query_params, gen_ai_inputs, gen_ai_outputs, stack_frame_variables, frame_context_lines.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Unknown keys",
+      "choices": [
+        "Ignore them and emit a debug-level warning. Do not raise."
+      ],
+      "readers_by_choice": {
+        "Ignore them and emit a debug-level warning. Do not raise.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Ignore them and emit a debug-level warning. Do not raise.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "frame_context_lines limits",
+      "choices": [
+        "Must be a non-negative integer; 0 disables source context. Negative or non-integer values are warned about and replaced by the default."
+      ],
+      "readers_by_choice": {
+        "Must be a non-negative integer; 0 disables source context. Negative or non-integer values are warned about and replaced by the default.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-2"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Must be a non-negative integer; 0 disables source context. Negative or non-integer values are warned about and replaced by the default.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "should_send_default_pii result",
+      "choices": [
+        "Leave it returning the raw `send_default_pii` value, unaffected by `data_collection`."
+      ],
+      "readers_by_choice": {
+        "Leave it returning the raw `send_default_pii` value, unaffected by `data_collection`.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Leave it returning the raw `send_default_pii` value, unaffected by `data_collection`.",
+      "basis": "Assumed"
+    }
+  ],
+  "tests": {
+    "state": "NotTried",
+    "detail": "tests were not asked for in this run",
+    "files": {},
+    "behaviours": {}
+  },
+  "usd": 0.5875239999999999
+}

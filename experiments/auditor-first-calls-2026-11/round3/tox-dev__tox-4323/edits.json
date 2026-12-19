@@ -1,0 +1,220 @@
+{
+  "task_id": "tox-dev__tox-4323",
+  "state": "Ran",
+  "verdict": "Passed",
+  "left_out": [],
+  "not_edited": [
+    "docs/changelog/4236.bugfix.rst",
+    "docs/explanation.rst",
+    "docs/reference/config.rst"
+  ],
+  "edits": [
+    {
+      "path": "src/tox/tox_env/python/pep723.py",
+      "scope_kind": "Function",
+      "scope": "Pep723Mixin._setup_env",
+      "first_line": 117,
+      "last_line": 121,
+      "kind": "Removed",
+      "state": "Unnoticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/pep723.py",
+      "scope_kind": "Function",
+      "scope": "Pep723Mixin._setup_env",
+      "first_line": 122,
+      "last_line": 122,
+      "kind": "Removed",
+      "state": "Unnoticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/pip/pip_install.py",
+      "scope_kind": "Function",
+      "scope": "Pip._register_config",
+      "first_line": 99,
+      "last_line": 107,
+      "kind": "Removed",
+      "state": "Noticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/pip/req/file.py",
+      "scope_kind": "Module",
+      "scope": "src.tox.tox_env.python.pip.req.file",
+      "first_line": 13,
+      "last_line": 13,
+      "kind": "Removed",
+      "state": "Noticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/pip/req/file.py",
+      "scope_kind": "Module",
+      "scope": "src.tox.tox_env.python.pip.req.file",
+      "first_line": 16,
+      "last_line": 16,
+      "kind": "Removed",
+      "state": "Noticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/pip/req/file.py",
+      "scope_kind": "Function",
+      "scope": "RequirementsFile.__init__",
+      "first_line": 210,
+      "last_line": 210,
+      "kind": "Removed",
+      "state": "Noticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/pip/req/file.py",
+      "scope_kind": "Function",
+      "scope": "RequirementsFile._expand_env_variables",
+      "first_line": 536,
+      "last_line": 536,
+      "kind": "Removed",
+      "state": "Noticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/pip/req/file.py",
+      "scope_kind": "Function",
+      "scope": "RequirementsFile._expand_env_variables",
+      "first_line": 540,
+      "last_line": 540,
+      "kind": "Negated",
+      "state": "Noticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/pip/req/file.py",
+      "scope_kind": "Function",
+      "scope": "RequirementsFile._expand_env_variables",
+      "first_line": 541,
+      "last_line": 541,
+      "kind": "Removed",
+      "state": "Noticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/pip/req/file.py",
+      "scope_kind": "Function",
+      "scope": "RequirementsFile._expand_env_variables",
+      "first_line": 541,
+      "last_line": 541,
+      "kind": "Negated",
+      "state": "Noticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/pip/req/file.py",
+      "scope_kind": "Function",
+      "scope": "RequirementsFile._expand_env_variables",
+      "first_line": 542,
+      "last_line": 542,
+      "kind": "Removed",
+      "state": "Noticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/pip/req/file.py",
+      "scope_kind": "Function",
+      "scope": "EnvironmentProvider.__call__",
+      "first_line": 601,
+      "last_line": 601,
+      "kind": "Removed",
+      "state": "Unnoticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/pip/req/file.py",
+      "scope_kind": "Module",
+      "scope": "src.tox.tox_env.python.pip.req.file",
+      "first_line": 616,
+      "last_line": 623,
+      "kind": "Removed",
+      "state": "Unnoticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/pip/req_file.py",
+      "scope_kind": "Module",
+      "scope": "src.tox.tox_env.python.pip.req_file",
+      "first_line": 29,
+      "last_line": 29,
+      "kind": "Removed",
+      "state": "Unnoticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/pip/req_file.py",
+      "scope_kind": "Module",
+      "scope": "src.tox.tox_env.python.pip.req_file",
+      "first_line": 31,
+      "last_line": 31,
+      "kind": "Removed",
+      "state": "Unnoticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/pip/req_file.py",
+      "scope_kind": "Function",
+      "scope": "_PythonRequirementsFile.__init__",
+      "first_line": 44,
+      "last_line": 44,
+      "kind": "Removed",
+      "state": "Noticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/pip/req_file.py",
+      "scope_kind": "Function",
+      "scope": "_PythonRequirementsFile._req_parser",
+      "first_line": 61,
+      "last_line": 63,
+      "kind": "Removed",
+      "state": "Noticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/pip/req_file.py",
+      "scope_kind": "Function",
+      "scope": "_PythonRequirementsFile.factory",
+      "first_line": 223,
+      "last_line": 223,
+      "kind": "Negated",
+      "state": "Noticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/pip/req_file.py",
+      "scope_kind": "Function",
+      "scope": "_PythonRequirementsFile.factory",
+      "first_line": 225,
+      "last_line": 225,
+      "kind": "Removed",
+      "state": "Noticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/pip/req_file.py",
+      "scope_kind": "Function",
+      "scope": "_PythonRequirementsFile._valid_raw",
+      "first_line": 229,
+      "last_line": 232,
+      "kind": "Removed",
+      "state": "Noticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/pip/req_file.py",
+      "scope_kind": "Function",
+      "scope": "PythonDeps.__add__",
+      "first_line": 267,
+      "last_line": 267,
+      "kind": "Removed",
+      "state": "Unnoticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/runner.py",
+      "scope_kind": "Function",
+      "scope": "PythonRun.register_config",
+      "first_line": 47,
+      "last_line": 53,
+      "kind": "Removed",
+      "state": "Noticed"
+    },
+    {
+      "path": "src/tox/tox_env/python/virtual_env/package/cmd_builder.py",
+      "scope_kind": "Function",
+      "scope": "VenvCmdBuilder.register_config",
+      "first_line": 52,
+      "last_line": 58,
+      "kind": "Removed",
+      "state": "Unnoticed"
+    }
+  ]
+}

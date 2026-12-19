@@ -1,0 +1,421 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 97477,
+   "prompt_sha256": "354f56de1a401b831aa5a23ee757c2f8db10af8b4287ed7434a3bc700a5bdc44",
+   "reply_sha256": "0eff94fb03daf6616d6122e95c361ea8ed9c31b0732c61528a919297440e7115"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 3259,
+   "prompt_sha256": "3c6f0427f85717b1fcc4a483a4545c2aeb76245cdabdf9e1fbd872e5e4deaed9",
+   "reply_sha256": "bcff0415f00ba42b5b8fc4e229611199928f44f20081ca97f40b79813640ae93"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 88753,
+   "prompt_sha256": "c8c36fc624322ff41b5dca436df753da17e291cf88663aba5f7fe6ece4cffa3a",
+   "reply_sha256": "62251a83f63f355ffd574303ac724c5e851fe8297dea9c9cef05081e336844b5"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 88753,
+   "prompt_sha256": "c8c36fc624322ff41b5dca436df753da17e291cf88663aba5f7fe6ece4cffa3a",
+   "reply_sha256": "43ea4b48c5f5d7187683542addcee6195ee7002281a706be23a3022a9d574cbb"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 88753,
+   "prompt_sha256": "c8c36fc624322ff41b5dca436df753da17e291cf88663aba5f7fe6ece4cffa3a",
+   "reply_sha256": "463e2c96a6ac4a9f999d635a78881677d1e89053251adf083454553636bb1c9a"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 6364,
+   "prompt_sha256": "ece251355a31f856c271805132fee06ab5ade81e86d4d7d3b8567a23d8f1ded2",
+   "reply_sha256": "208ad3acc6cb021f256d442317782b528ba9b01307c7195dc6e74892fb4cb16d"
+  },
+  {
+   "call": "stand_in_requirements",
+   "prompt_chars": 2088,
+   "prompt_sha256": "243c7c9aa10def8068a9843a3e7618cdbf76f7dc0d49f68e37691f06f6daeb4b",
+   "reply_sha256": "f92b1977ce4c75aabb56532bbc00de9f66defb866d083f771ea8e6bcdffa06c8"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 190076,
+   "prompt_sha256": "daf13353f3562a2ba16903c667f3b25b7de79541b9b3771946114b8fd2f2ad8e",
+   "reply_sha256": "a87e4e7d8d12759badd093716ade8f05573989713a82e526c14efc00a61b643d"
+  }
+ ],
+ "case": {
+  "edits": {
+   "edits": [],
+   "left_out": [],
+   "not_edited": [],
+   "not_run": 0,
+   "not_valid_python": 0,
+   "noticed": 0,
+   "state": "NotRunVerdictNotPassed",
+   "unnoticed": 0
+  },
+  "repo": "conan-io/conan",
+  "shape": {
+   "agreed": "NotProposed",
+   "faults": [],
+   "proposed": [],
+   "state": "NothingProposed"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 8,
+     "usd": 0.0
+    }
+   },
+   "calls": 8,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Stated",
+     "name": "R1",
+     "text": "the warning is printed (as it should be)"
+    },
+    {
+     "basis": "Stated",
+     "name": "R2",
+     "text": "the warning is printed, I would expect it suppressed"
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "With no skip configured, every command run inside a workspace still prints both warnings, with the same text as today."
+     ],
+     "topic": "Default behaviour without configuration"
+    },
+    {
+     "choices": [
+      "-vquiet and -verror continue to hide the warnings no matter what skip_warnings contains."
+     ],
+     "topic": "Effect of verbosity flags"
+    },
+    {
+     "choices": [
+      "At most once per Conan invocation (per API instance), even when configuration is re-initialised or commands call other commands."
+     ],
+     "topic": "How often the warning appears"
+    },
+    {
+     "choices": [
+      "If 'experimental' matches warnings_as_errors and is not skipped, finding a workspace raises an error, consistent with other tagged warnings. If the tag is skipped, there is no error."
+     ],
+     "topic": "Interaction with core:warnings_as_errors"
+    },
+    {
+     "choices": [
+      "Keep the existing behaviour: a value that is not a list raises the usual conf type error."
+     ],
+     "topic": "Invalid core:skip_warnings value"
+    },
+    {
+     "choices": [
+      "A --core-conf value for core:skip_warnings replaces the global.conf value, so -cc core:skip_warnings=[] shows the warning again."
+     ],
+     "topic": "Override precedence"
+    },
+    {
+     "choices": [
+      "Match the tag with the existing fnmatch patterns, so for example 'exp*' or '*' also suppress the workspace warnings."
+     ],
+     "topic": "Tag pattern matching"
+    },
+    {
+     "choices": [
+      "Tag this line 'experimental' as well, so skipping 'experimental' removes both lines. Without a skip it is still shown as a warning."
+     ],
+     "topic": "The 'Workspace found: <path>' line"
+    },
+    {
+     "choices": [
+      "When ConanAPI is created directly, the skip_warnings and warnings_as_errors values from global.conf still apply to the workspace warnings."
+     ],
+     "topic": "Use through the Python API without the CLI"
+    },
+    {
+     "choices": [
+      "Print them after the command line has been parsed and the core confs applied, so the -cc values are honoured. They are printed once per command invocation."
+     ],
+     "topic": "When the workspace warnings are printed"
+    },
+    {
+     "choices": [
+      "Both core:skip_warnings in global.conf and the same value passed with --core-conf (-cc) silence it. The command-line value overrides global.conf, as for every other core conf."
+     ],
+     "topic": "Which configuration sources silence the experimental workspace warning"
+    },
+    {
+     "choices": [
+      "Skipping the warnings only hides the messages. An invalid conanws.py or conanws.yml still raises its error."
+     ],
+     "topic": "Workspace loading errors when warnings are skipped"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [],
+     "state": "HeldAtTheSeal",
+     "told": ""
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "Sealable",
+   "files": {
+    "tests/test_workspace_experimental_warning_skip.py": "import os\nimport subprocess\nimport sys\n\nimport conan\n\nEXPERIMENTAL_WARNING = \"WARN: experimental: The Workspace feature is experimental\"\n\n_REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(conan.__file__)))\n\n_RUNNER = \"import sys; from conan.cli.cli import main; main(sys.argv[1:])\"\n\n\ndef _env(home):\n    env = dict(os.environ)\n    env[\"CONAN_HOME\"] = str(home)\n    env.pop(\"CONAN_LOG_LEVEL\", None)\n    env[\"NO_COLOR\"] = \"1\"\n    env.pop(\"CLICOLOR_FORCE\", None)\n    old = env.get(\"PYTHONPATH\")\n    env[\"PYTHONPATH\"] = _REPO_ROOT + (os.pathsep + old if old else \"\")\n    return env\n\n\ndef _conan(cwd, home, *args):\n    return subprocess.run([sys.executable, \"-c\", _RUNNER] + list(args), cwd=str(cwd),\n                          env=_env(home), stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n                          universal_newlines=True, timeout=300)\n\n\ndef _make_workspace(tmp_path):\n    home = tmp_path / \"conan_home\"\n    home.mkdir()\n    ws = tmp_path / \"test\"\n    ws.mkdir()\n    result = _conan(ws, home, \"workspace\", \"init\")\n    assert result.returncode == 0, result.stderr\n    assert (ws / \"conanws.yml\").is_file() or (ws / \"conanws.py\").is_file()\n    return ws, home\n\n\ndef test_experimental_warning_is_printed_by_default_in_a_workspace(tmp_path):\n    \"\"\"Inside a workspace, a command without any skip configuration prints the experimental warning.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    ws, home = _make_workspace(tmp_path)\n    result = _conan(ws, home, \"profile\", \"list\")\n    assert result.returncode == 0, result.stderr\n    assert EXPERIMENTAL_WARNING in result.stderr\n\n\ndef test_experimental_warning_is_printed_when_another_tag_is_skipped(tmp_path):\n    \"\"\"Skipping a different warning tag on the command line still prints the workspace experimental warning.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    ws, home = _make_workspace(tmp_path)\n    result = _conan(ws, home, \"profile\", \"list\", \"--core-conf\",\n                    'core:skip_warnings=[\"deprecated\"]')\n    assert result.returncode == 0, result.stderr\n    assert EXPERIMENTAL_WARNING in result.stderr\n\n\ndef test_experimental_warning_suppressed_with_core_conf_argument(tmp_path):\n    \"\"\"Passing core:skip_warnings with experimental via --core-conf suppresses the workspace experimental warning.\n\n    Checks the answer on: R2\n    \"\"\"\n    ws, home = _make_workspace(tmp_path)\n    result = _conan(ws, home, \"profile\", \"list\", \"--core-conf\",\n                    'core:skip_warnings=[\"experimental\"]')\n    assert result.returncode == 0, result.stderr\n    assert \"The Workspace feature is experimental\" not in result.stderr\n\n\ndef test_experimental_warning_suppressed_with_global_conf(tmp_path):\n    \"\"\"Adding core:skip_warnings with experimental to global.conf suppresses the workspace experimental warning.\n\n    Checks the answer on: R2\n    \"\"\"\n    ws, home = _make_workspace(tmp_path)\n    global_conf = home / \"global.conf\"\n    existing = global_conf.read_text() if global_conf.is_file() else \"\"\n    global_conf.write_text(existing + '\\ncore:skip_warnings=[\"experimental\"]\\n')\n    result = _conan(ws, home, \"profile\", \"list\")\n    assert result.returncode == 0, result.stderr\n    assert \"The Workspace feature is experimental\" not in result.stderr\n"
+   },
+   "files_left_out": [
+    {
+     "path": "conan/internal/model/conf.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "conan/api/subapi/config.py",
+     "reason": "InPartForSize"
+    }
+   ],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [],
+   "requirement_changes": [
+    {
+     "fate": "Unchanged",
+     "quote": "",
+     "quote_from": [],
+     "sentence": "the warning is printed (as it should be)"
+    },
+    {
+     "fate": "Unchanged",
+     "quote": "",
+     "quote_from": [],
+     "sentence": "the warning is printed, I would expect it suppressed"
+    }
+   ],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "the warning is printed (as it should be)"
+    },
+    {
+     "kind": "Requirement",
+     "sentence": "the warning is printed, I would expect it suppressed"
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "No question was asked.",
+     "reader": "",
+     "state": "NotTried",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "RequirementChanges"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "conan-io__conan-20369",
+  "tests": [
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "Inside a workspace, a command without any skip configuration prints the experimental warning.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Passed",
+     "gold": "Failed"
+    },
+    "role": "Guard",
+    "test": "tests/test_workspace_experimental_warning_skip.py::test_experimental_warning_is_printed_by_default_in_a_workspace"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "Skipping a different warning tag on the command line still prints the workspace experimental warning.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Passed",
+     "gold": "Failed"
+    },
+    "role": "Guard",
+    "test": "tests/test_workspace_experimental_warning_skip.py::test_experimental_warning_is_printed_when_another_tag_is_skipped"
+   },
+   {
+    "answer": "R2",
+    "basis": "Stated",
+    "behaviour": "Passing core:skip_warnings with experimental via --core-conf suppresses the workspace experimental warning.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/test_workspace_experimental_warning_skip.py::test_experimental_warning_suppressed_with_core_conf_argument"
+   },
+   {
+    "answer": "R2",
+    "basis": "Stated",
+    "behaviour": "Adding core:skip_warnings with experimental to global.conf suppresses the workspace experimental warning.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/test_workspace_experimental_warning_skip.py::test_experimental_warning_suppressed_with_global_conf"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "gold",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-2",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "4ba1fba6683b38396a078768e7b35872a0a25cb1135c494548f3610eff7fe010",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 2,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 2
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 2,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 2
+   },
+   "by_ending": {
+    "Sealable": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "NotRunVerdictNotPassed": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 0,
+    "total": 0,
+    "unnoticed": 0
+   },
+   "merged_change": {
+    "not_passed": 2,
+    "not_run": 0,
+    "passed": 2,
+    "tests": 4
+   },
+   "spend": {
+    "calls": 8,
+    "usd": 0.0
+   }
+  }
+ }
+}

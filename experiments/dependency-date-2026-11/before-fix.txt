@@ -1,0 +1,40 @@
+FEEF
+======================================================================
+ERROR: test_a_config_with_a_lock_installs_it_and_its_image_does_not_depend_on_the_date (test_pins.DependencyDate.test_a_config_with_a_lock_installs_it_and_its_image_does_not_depend_on_the_date)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/blamingo-orch/.claude/worktrees/agent-a06c89496142d81cb/engine/tests/test_pins.py", line 190, in test_a_config_with_a_lock_installs_it_and_its_image_does_not_depend_on_the_date
+    self.assertEqual(images.dockerfile(cfg, "2026-06-01T08:20:30Z"), images.dockerfile(cfg, "2026-09-15T23:59:00Z"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: dockerfile() takes 1 positional argument but 2 were given
+
+======================================================================
+ERROR: test_a_config_without_a_lock_resolves_as_of_each_base_commits_own_date (test_pins.DependencyDate.test_a_config_without_a_lock_resolves_as_of_each_base_commits_own_date)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/blamingo-orch/.claude/worktrees/agent-a06c89496142d81cb/engine/tests/test_pins.py", line 175, in test_a_config_without_a_lock_resolves_as_of_each_base_commits_own_date
+    self.assertEqual(images.base_date(mirror, june), "2026-06-01T08:20:30Z")
+                     ^^^^^^^^^^^^^^^^
+AttributeError: module 'blamingo_engine.images' has no attribute 'base_date'
+
+======================================================================
+FAIL: test_a_config_that_fixes_one_date_for_every_base_is_refused (test_pins.DependencyDate.test_a_config_that_fixes_one_date_for_every_base_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/blamingo-orch/.claude/worktrees/agent-a06c89496142d81cb/engine/tests/test_pins.py", line 198, in test_a_config_that_fixes_one_date_for_every_base_is_refused
+    with self.assertRaises(ValueError) as refused:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_every_config_that_resolves_by_date_uses_the_base_commits_date (test_pins.DependencyDate.test_every_config_that_resolves_by_date_uses_the_base_commits_date)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/blamingo-orch/.claude/worktrees/agent-a06c89496142d81cb/engine/tests/test_pins.py", line 207, in test_every_config_that_resolves_by_date_uses_the_base_commits_date
+    self.assertIn("--exclude-newer {base_date}", install, path.name)
+AssertionError: '--exclude-newer {base_date}' not found in 'sh -c set -- pytest; for f in engine/requirements.txt steering/requirements.txt; do if [ -f "$f" ]; then set -- "$@" -r "$f"; fi; done; uv pip install --quiet --python {python} --exclude-newer 2026-11-16T00:00:00Z "$@"' : Arunjay4213__MadHacks.toml
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.064s
+
+FAILED (failures=2, errors=2)

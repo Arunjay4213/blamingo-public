@@ -1,0 +1,130 @@
+name: start
+run-name: start ${{ inputs.task }} ${{ inputs.request }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: The task id, of sealedvault.NAME_FORM
+        required: true
+        type: string
+      request:
+        description: The request id, of sealedvault.NAME_FORM
+        required: true
+        type: string
+      repo:
+        description: The target repo, owner/name; it must have a file under targets/
+        required: true
+        type: string
+      base:
+        description: The full sha of the base commit
+        required: true
+        type: string
+      ticket:
+        description: The ticket's text
+        required: true
+        type: string
+      requested_by:
+        description: Who asked for the task
+        required: true
+        type: string
+      replies_fixture:
+        description: Empty, or a file name under fixtures/
+        required: false
+        default: ""
+        type: string
+      shape:
+        description: Empty, or the JSON text of the coding agent's proposed shape, at most 20000 bytes
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vault-data
+  cancel-in-progress: false
+
+jobs:
+  start:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment: vault
+    env:
+      VAULT_MAIN: ${{ github.workspace }}
+      VAULT_DATA: ${{ github.workspace }}/vault-data
+    steps:
+      - name: Check out main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check out vault-data
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: vault-data
+          path: vault-data
+      - name: Set up
+        uses: ./.github/actions/setup
+      # A wrapper state that is a normal outcome ends this step with exit 0 and ready=false, so the run is green and
+      # every step after it but the commit is skipped (issue #594).
+      - name: Check and check out the target
+        id: prepare
+        run: bash scripts/prepare.sh start
+        env:
+          TARGET_DEPLOY_KEY: ${{ secrets.TARGET_DEPLOY_KEY }}
+          DEMO_DEPLOY_KEY: ${{ secrets.DEMO_DEPLOY_KEY }}
+          TASK: ${{ inputs.task }}
+          REQUEST: ${{ inputs.request }}
+          REPO: ${{ inputs.repo }}
+          BASE: ${{ inputs.base }}
+          TICKET: ${{ inputs.ticket }}
+          REPLIES_FIXTURE: ${{ inputs.replies_fixture }}
+          SHAPE: ${{ inputs.shape }}
+      # The image the change's code runs in, built from the base's lock files when the target names lock_folders. The
+      # cache action saves the archive at the end of a run that succeeded, as a start run does, so seal and judge load it.
+      # job-start runs no container, so a start only makes sure the cache holds the image: on a hit under the plan's
+      # exact key it neither downloads nor loads the archive, which a run that succeeded saved under that key.
+      - name: Plan the target's image
+        id: image
+        if: steps.prepare.outputs.ready == 'true'
+        run: bash scripts/build_image.sh plan start
+        env:
+          TASK: ${{ inputs.task }}
+          REQUEST: ${{ inputs.request }}
+          REPO: ${{ inputs.repo }}
+      - name: Cache the target's image
+        id: image-cache
+        if: steps.prepare.outputs.ready == 'true' && steps.image.outputs.needed == 'true'
+        continue-on-error: true
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ${{ steps.image.outputs.archive }}
+          key: ${{ steps.image.outputs.key }}
+          lookup-only: true
+      - name: Build the target's image
+        if: steps.prepare.outputs.ready == 'true' && steps.image-cache.outputs.cache-hit != 'true'
+        run: bash scripts/build_image.sh build start
+        env:
+          TASK: ${{ inputs.task }}
+          REQUEST: ${{ inputs.request }}
+          REPO: ${{ inputs.repo }}
+      - name: job-start
+        if: steps.prepare.outputs.ready == 'true'
+        run: bash scripts/start.sh
+        env:
+          FOUNDRY_ENV: ${{ secrets.FOUNDRY_ENV }}
+          TASK: ${{ inputs.task }}
+          REQUEST: ${{ inputs.request }}
+          REPO: ${{ inputs.repo }}
+          BASE: ${{ inputs.base }}
+          TICKET: ${{ inputs.ticket }}
+          REQUESTED_BY: ${{ inputs.requested_by }}
+          REPLIES_FIXTURE: ${{ inputs.replies_fixture }}
+          SHAPE: ${{ inputs.shape }}
+      - name: Commit to vault-data
+        if: always()
+        run: bash scripts/commit.sh start
+        env:
+          TASK: ${{ inputs.task }}
+          REQUEST: ${{ inputs.request }}

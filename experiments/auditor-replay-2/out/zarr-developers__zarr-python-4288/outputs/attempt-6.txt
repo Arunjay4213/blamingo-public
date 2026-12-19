@@ -1,0 +1,14 @@
+.F....                                                                   [100%]
+=================================== FAILURES ===================================
+____________ test_explicit_none_fill_value_keeps_source_fill_value _____________
+tests/test_from_array_keeps_fill_value_and_attributes.py:30: in test_explicit_none_fill_value_keeps_source_fill_value
+    assert copy.fill_value == 42
+E   assert np.int32(0) == 42
+E    +  where np.int32(0) = <Array memory://276149019786880 shape=(4,) dtype=int32>.fill_value
+============================= slowest 10 durations =============================
+0.02s call     tests/test_from_array_keeps_fill_value_and_attributes.py::test_metadata_only_copy_reads_source_fill_value
+
+(9 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED tests/test_from_array_keeps_fill_value_and_attributes.py::test_explicit_none_fill_value_keeps_source_fill_value
+1 failed, 5 passed in 0.09s

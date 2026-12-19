@@ -1,0 +1,80 @@
+...................F.                                                    [100%]
+=================================== FAILURES ===================================
+____________________ test_unused_default_is_never_evaluated ____________________
+src/tox/config/loader/api.py:296: in _handle_bad_value
+    yield
+src/tox/config/loader/api.py:191: in load
+    converted = self.build(alias, of_type, factory, conf, raw, args)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/__init__.py:79: in build
+    exploded = unroll(raw, skip_str=True) if delay_replace else unroll(raw)
+                                                                ^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:68: in __call__
+    return self._replace_dict(value, depth, skip_str=skip_str)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:101: in _replace_dict
+    result = directive(value, depth, skip_str=skip_str)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:137: in _replace_glob
+    key: self(value[key], depth, skip_str=skip_str) for key in ("pattern", "default") if key in value
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:63: in __call__
+    value = replace(self.conf, reference, value, self.args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/replacer.py:75: in replace
+    return Replacer(conf, reference, conf_args=args, depth=depth).expand(value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/replacer.py:229: in expand
+    return self.join_value(find_replace_expr(value))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/replacer.py:232: in join_value
+    return self.join(value)
+           ^^^^^^^^^^^^^^^^
+src/tox/config/loader/replacer.py:225: in join
+    return "".join(self(value))
+                   ^^^^^^^^^^^
+src/tox/config/loader/replacer.py:222: in __call__
+    return [self._replace_match(me) if isinstance(me, MatchExpression) else str(me) for me in value]
+            ^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/replacer.py:239: in _replace_match
+    replace_value = self._resolve_replace(of_type, args, flattened_args, conf_args)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/replacer.py:271: in _resolve_replace
+    return self.reference(ARG_DELIMITER.join(flattened_args), conf_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/toml/_replace.py:354: in __call__
+    raise exception
+src/tox/config/loader/toml/_replace.py:341: in __call__
+    value = src.load(settings["key"], conf_args.chain)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/sets.py:208: in load
+    return config_definition.__call__(self._conf, self.loaders, ConfigLoadArgs(chain, self.name, self.env_name))  # ruff:ignore[unnecessary-dunder-call]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/of_type.py:127: in __call__
+    raise CircularChainError(msg)
+E   tox.config.types.CircularChainError: circular chain detected env.a.description
+
+The above exception was the direct cause of the following exception:
+tests/config/loader/toml/test_toml_replace_glob_substitution.py:331: in test_unused_default_is_never_evaluated
+    assert Path(outcome.env_conf("a")["description"]) == root / "sub" / "x1.txt"
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/sets.py:196: in __getitem__
+    return self.load(item)
+           ^^^^^^^^^^^^^^^
+src/tox/config/sets.py:208: in load
+    return config_definition.__call__(self._conf, self.loaders, ConfigLoadArgs(chain, self.name, self.env_name))  # ruff:ignore[unnecessary-dunder-call]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/of_type.py:131: in __call__
+    value = loader.load(primary_key, self.of_type, self.factory, conf, args, all_keys=alias_keys)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/loader/api.py:190: in load
+    with _handle_bad_value(alias, args):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/contextlib.py:158: in __exit__
+    self.gen.throw(value)
+src/tox/config/loader/api.py:301: in _handle_bad_value
+    raise HandledError(msg) from exception
+E   tox.report.HandledError: failed to load a.description: circular chain detected env.a.description
+=========================== short test summary info ============================
+FAILED tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_unused_default_is_never_evaluated
+1 failed, 20 passed in 0.82s

@@ -1,0 +1,468 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 96669,
+   "prompt_sha256": "07f51f02749fc35f1e452ca186acaaa578ee96649b31ff5dd9e4b2a213cd1c94",
+   "reply_sha256": "321008ad12e71b17b035212b898eab0d30dd30e564721256018a938816d4df03"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 2553,
+   "prompt_sha256": "7f68a1459e5b89700d2009038657d815db667f218b2cb64ea49bba3cdc8bc0e3",
+   "reply_sha256": "789b99e20882f3cee1cef598cc0caf46940e54029c6f266c81d5a96f052e484b"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 60300,
+   "prompt_sha256": "37eabcf4c2f6e4a1c10bb75ba5445e3624f422d304c0bfd66049fff2e4e6d31e",
+   "reply_sha256": "f0bf2be2b3b6ce5198048d91a575ca23682a0fb3aa7826830967846128b68689"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 60300,
+   "prompt_sha256": "37eabcf4c2f6e4a1c10bb75ba5445e3624f422d304c0bfd66049fff2e4e6d31e",
+   "reply_sha256": "6f9682a45ad252ff7dead351861c03f77929af5086e7a9804e15bbadbfc9ab42"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 60300,
+   "prompt_sha256": "37eabcf4c2f6e4a1c10bb75ba5445e3624f422d304c0bfd66049fff2e4e6d31e",
+   "reply_sha256": "2409ec1a99735134d3711ea174eee593183aafd2469fd8221c174a9ebe40f28f"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 6218,
+   "prompt_sha256": "d3f251dae69e76c66fe9e59e0f1ef43294586813b31eaa0e62e1467d6d2dce89",
+   "reply_sha256": "e66bd15efb2ba5c0cd89c2ac0e7ed392a24fda306d1940114838b30053ef6447"
+  },
+  {
+   "call": "stand_in_requirements",
+   "prompt_chars": 1950,
+   "prompt_sha256": "9fd0083a18a4822a493605941245d6721f50de0be7200d379e3c854b2efb3b64",
+   "reply_sha256": "f92b1977ce4c75aabb56532bbc00de9f66defb866d083f771ea8e6bcdffa06c8"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 161480,
+   "prompt_sha256": "6c5f19149363dd121978a46c29bd2428ef7c9491b97f65dfc3a2eb51650ec7a3",
+   "reply_sha256": "e423d83029b778760e3d22ca06c80fb9f3b5a8b5d48b3553f3ffcb8ee76b73fe"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 164242,
+   "prompt_sha256": "e4a8829d4cdb3cc9b1bf3b7a623930b17cddf77eb49c1b042006a8e93d4b20b1",
+   "reply_sha256": "23486ccf096ffe4eaa668366b742c43e8e198ade2bc635fb6a42608d991a1cc9"
+  }
+ ],
+ "case": {
+  "edits": {
+   "edits": [
+    {
+     "first_line": 92,
+     "kind": "Removed",
+     "last_line": 95,
+     "path": "conan/cli/commands/graph.py",
+     "scope": "graph_build_order",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 97,
+     "kind": "Removed",
+     "last_line": 99,
+     "path": "conan/cli/commands/graph.py",
+     "scope": "graph_build_order",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    }
+   ],
+   "left_out": [],
+   "not_edited": [],
+   "not_run": 0,
+   "not_valid_python": 0,
+   "noticed": 2,
+   "state": "Ran",
+   "unnoticed": 0
+  },
+  "repo": "conan-io/conan",
+  "shape": {
+   "agreed": "NotProposed",
+   "faults": [],
+   "proposed": [],
+   "state": "NothingProposed"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 9,
+     "usd": 0.0
+    }
+   },
+   "calls": 9,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Stated",
+     "name": "R1",
+     "text": "When processing a recipe with version ranges, `conan graph build-order` seems to always resolve to the newest version already cached, and does not honor `--update` in the way that `conan graph info` or `conan install` does (to check the remote for possibly-newer versions)."
+    },
+    {
+     "basis": "Stated",
+     "name": "R2",
+     "text": "(the same is also true for its call to `load_graph_requires`)"
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "`--build` values only affect which binaries are marked for building. They are no longer treated as update patterns during graph resolution, so for example `--build=*` stops triggering remote update checks."
+     ],
+     "topic": "--build no longer causes remote checks"
+    },
+    {
+     "choices": [
+      "Do not add it. `graph build-order` keeps its current set of options, and only the existing `--update` is fixed."
+     ],
+     "topic": "--check-updates option on build-order"
+    },
+    {
+     "choices": [
+      "No remote is contacted and resolution stays cache-only. No error or warning is shown, consistent with other commands."
+     ],
+     "topic": "--update with --no-remote"
+    },
+    {
+     "choices": [
+      "Locked versions still win over `--update`. The lockfile written by `--lockfile-out` records the newly resolved versions."
+     ],
+     "topic": "--update with a lockfile"
+    },
+    {
+     "choices": [
+      "Honour patterns such as `--update=zlib*` the same way as other commands. Only matching references are checked against the remotes; bare `--update` means all references."
+     ],
+     "topic": "--update with name patterns"
+    },
+    {
+     "choices": [
+      "The text, JSON and HTML build-order output lists the updated (newest) references and package ids. The command shows the same 'Checking remote' and 'Updating to latest' messages as `graph info`."
+     ],
+     "topic": "Build-order output after an update"
+    },
+    {
+     "choices": [
+      "Keep current resolution: use the newest version satisfying the range that is already in the cache, and only go to the remotes when nothing in the cache matches."
+     ],
+     "topic": "No --update given"
+    },
+    {
+     "choices": [
+      "`--update` also applies to python_requires and other recipes loaded with the consumer conanfile, the same as `graph info`."
+     ],
+     "topic": "Recipes loaded with the consumer (python_requires)"
+    },
+    {
+     "choices": [
+      "Make it behave exactly as in `conan graph info` and `conan install`. Version ranges and revisions are checked against the remotes, and the newest match is resolved and downloaded into the cache."
+     ],
+     "topic": "What --update does in graph build-order"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [
+      {
+       "detail": "pkg/1.1#",
+       "kind": "AssertsAnUnsaidLiteral",
+       "subject": "tests/test_graph_build_order_update.py::test_build_order_of_recipe_with_update_resolves_newer_remote_version"
+      },
+      {
+       "detail": "pkg/1.1#",
+       "kind": "AssertsAnUnsaidLiteral",
+       "subject": "tests/test_graph_build_order_update.py::test_build_order_of_requires_with_update_resolves_newer_remote_version"
+      }
+     ],
+     "state": "RefusedAtTheSeal",
+     "told": ""
+    },
+    {
+     "attempt": "Rewrite",
+     "faults": [],
+     "state": "HeldAtTheSeal",
+     "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- literals: AssertsAnUnsaidLiteral on tests/test_graph_build_order_update.py::test_build_order_of_recipe_with_update_resolves_newer_remote_version: pkg/1.1#\n- literals: AssertsAnUnsaidLiteral on tests/test_graph_build_order_update.py::test_build_order_of_requires_with_update_resolves_newer_remote_version: pkg/1.1#\nThe end of pytest's output for that set on the code as it is today:\n<the start, cut>\n=================================== FAILURES ===================================\n_____ test_build_order_of_recipe_with_update_resolves_newer_remote_version _____\n\n    def test_build_order_of_recipe_with_update_resolves_newer_remote_version():\n        \"\"\"Running graph build-order with --update on a recipe with a version range picks the newer version from the remote.\n    \n        Checks the answer on: R1\n        \"\"\"\n        c = _client_with_newer_version_only_in_remote()\n        c.run(\"graph build-order consumer --update --format=json\")\n        pkgs = _pkg_refs(_build_order_refs(c.stdout))\n        assert pkgs, pkgs\n>       assert all(r.startswith(\"pkg/1.1#\") for r in pkgs), pkgs\nE       AssertionError: ['pkg/1.0#<hex>']\nE       assert False\nE        +  where False = all(<generator object test_build_order_of_recipe_with_update_resolves_newer_remote_version.<locals>.<genexpr> at 0x<hex>>)\n\ntests/test_graph_build_order_update.py:44: AssertionError\n____ test_build_order_of_requires_with_update_resolves_newer_remote_version ____\n\n    def test_build_order_of_requires_with_update_resolves_newer_remote_version():\n        \"\"\"Running graph build-order with --requires and --update picks the newer version of a version range from the remote.\n    \n        Checks the answer on: R2\n        \"\"\"\n        c = _client_with_newer_version_only_in_remote()\n        c.run('graph build-order --requires=\"pkg/[*]\" --update --format=json')\n        pkgs = _pkg_refs(_build_order_refs(c.stdout))\n        assert pkgs, pkgs\n>       assert all(r.startswith(\"pkg/1.1#\") for r in pkgs), pkgs\nE       AssertionError: ['pkg/1.0#<hex>']\nE       assert False\nE        +  where False = all(<generator object test_build_order_of_requires_with_update_resolves_newer_remote_version.<locals>.<genexpr> at 0x<hex>>)\n\ntests/test_graph_build_order_update.py:80: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_graph_build_order_update.py::test_build_order_of_recipe_with_update_resolves_newer_remote_version\nFAILED tests/test_graph_build_order_update.py::test_build_order_of_requires_with_update_resolves_newer_remote_version\n2 failed, 3 passed in <seconds>s\n\n"
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "SealableAfterRewrite",
+   "files": {
+    "tests/test_graph_build_order_update.py": "import json\n\nfrom conan.api.model import RecipeReference\nfrom conan.test.utils.tools import TestClient, GenConanfile\n\nPKG_NAME = \"pkg\"\nOLDER = \"1.0\"\nNEWER = \"1.1\"\n\n\ndef client_with_newer_version_only_in_remote():\n    c = TestClient(default_server_user=True)\n    c.save({\"pkg/conanfile.py\": GenConanfile(PKG_NAME),\n            \"consumer/conanfile.py\": GenConanfile(\"consumer\", \"1.0\").with_requires(\n                f\"{PKG_NAME}/[*]\")})\n    c.run(f\"create pkg --version={OLDER}\")\n    c.run(f\"create pkg --version={NEWER}\")\n    c.run(f\"upload {PKG_NAME}/* -r=default -c\")\n    c.run(f\"remove {PKG_NAME}/{NEWER} -c\")\n    return c\n\n\ndef build_order_pkg_versions(stdout):\n    data = json.loads(stdout)\n    order = data[\"order\"] if isinstance(data, dict) else data\n    versions = []\n    for level in order:\n        for item in level:\n            ref = RecipeReference.loads(item[\"ref\"])\n            if str(ref.name) == PKG_NAME:\n                versions.append(str(ref.version))\n    return versions\n\n\ndef graph_info_pkg_versions(stdout):\n    data = json.loads(stdout)\n    versions = []\n    for node in data[\"graph\"][\"nodes\"].values():\n        ref = node.get(\"ref\")\n        if not ref or ref == \"conanfile\":\n            continue\n        try:\n            r = RecipeReference.loads(ref)\n        except Exception:\n            continue\n        if str(r.name) == PKG_NAME:\n            versions.append(str(r.version))\n    return versions\n\n\ndef test_build_order_of_recipe_with_update_resolves_newer_remote_version():\n    \"\"\"Running graph build-order with --update on a recipe with a version range picks the newer version from the remote.\n\n    Checks the answer on: R1\n    \"\"\"\n    c = client_with_newer_version_only_in_remote()\n    c.run(\"graph build-order consumer --update --format=json\")\n    versions = build_order_pkg_versions(c.stdout)\n    assert versions, versions\n    assert all(v == NEWER for v in versions), versions\n\n\ndef test_build_order_of_recipe_matches_graph_info_with_update():\n    \"\"\"Running graph build-order with --update resolves the version range to the same version as graph info with --update.\n\n    Checks the answer on: R1\n    \"\"\"\n    c = client_with_newer_version_only_in_remote()\n    c.run(\"graph info consumer --update --format=json\")\n    info_versions = graph_info_pkg_versions(c.stdout)\n    c2 = client_with_newer_version_only_in_remote()\n    c2.run(\"graph build-order consumer --update --format=json\")\n    order_versions = build_order_pkg_versions(c2.stdout)\n    assert info_versions, info_versions\n    assert order_versions, order_versions\n    assert set(order_versions) == set(info_versions)\n\n\ndef test_graph_info_of_recipe_with_update_resolves_newer_remote_version():\n    \"\"\"Running graph info with --update on a recipe with a version range picks the newer version from the remote.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    c = client_with_newer_version_only_in_remote()\n    c.run(\"graph info consumer --update --format=json\")\n    versions = graph_info_pkg_versions(c.stdout)\n    assert versions, versions\n    assert all(v == NEWER for v in versions), versions\n\n\ndef test_build_order_of_recipe_without_update_uses_cached_version():\n    \"\"\"Running graph build-order without --update on a recipe with a version range uses the version already cached.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    c = client_with_newer_version_only_in_remote()\n    c.run(\"graph build-order consumer --format=json\")\n    versions = build_order_pkg_versions(c.stdout)\n    assert versions, versions\n    assert all(v == OLDER for v in versions), versions\n\n\ndef test_build_order_of_requires_with_update_resolves_newer_remote_version():\n    \"\"\"Running graph build-order with --requires and --update picks the newer version of a version range from the remote.\n\n    Checks the answer on: R2\n    \"\"\"\n    c = client_with_newer_version_only_in_remote()\n    c.run(f'graph build-order --requires=\"{PKG_NAME}/[*]\" --update --format=json')\n    versions = build_order_pkg_versions(c.stdout)\n    assert versions, versions\n    assert all(v == NEWER for v in versions), versions\n\n\ndef test_build_order_of_requires_without_update_uses_cached_version():\n    \"\"\"Running graph build-order with --requires and without --update uses the version already cached.\n\n    Checks the answer on: R2\n    Guards existing behaviour.\n    \"\"\"\n    c = client_with_newer_version_only_in_remote()\n    c.run(f'graph build-order --requires=\"{PKG_NAME}/[*]\" --format=json')\n    versions = build_order_pkg_versions(c.stdout)\n    assert versions, versions\n    assert all(v == OLDER for v in versions), versions\n"
+   },
+   "files_left_out": [],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [],
+   "requirement_changes": [
+    {
+     "fate": "Unchanged",
+     "quote": "",
+     "quote_from": [],
+     "sentence": "When processing a recipe with version ranges, `conan graph build-order` seems to always resolve to the newest version already cached, and does not honor `--update` in the way that `conan graph info` or `conan install` does (to check the remote for possibly-newer versions)."
+    },
+    {
+     "fate": "Unchanged",
+     "quote": "",
+     "quote_from": [],
+     "sentence": "(the same is also true for its call to `load_graph_requires`)"
+    }
+   ],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "When processing a recipe with version ranges, `conan graph build-order` seems to always resolve to the newest version already cached, and does not honor `--update` in the way that `conan graph info` or `conan install` does (to check the remote for possibly-newer versions)."
+    },
+    {
+     "kind": "Requirement",
+     "sentence": "(the same is also true for its call to `load_graph_requires`)"
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "No question was asked.",
+     "reader": "",
+     "state": "NotTried",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "RequirementChanges"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "conan-io__conan-20356",
+  "tests": [
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "Running graph build-order with --update on a recipe with a version range picks the newer version from the remote.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/test_graph_build_order_update.py::test_build_order_of_recipe_with_update_resolves_newer_remote_version"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "Running graph build-order with --update resolves the version range to the same version as graph info with --update.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/test_graph_build_order_update.py::test_build_order_of_recipe_matches_graph_info_with_update"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "Running graph info with --update on a recipe with a version range picks the newer version from the remote.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/test_graph_build_order_update.py::test_graph_info_of_recipe_with_update_resolves_newer_remote_version"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "Running graph build-order without --update on a recipe with a version range uses the version already cached.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/test_graph_build_order_update.py::test_build_order_of_recipe_without_update_uses_cached_version"
+   },
+   {
+    "answer": "R2",
+    "basis": "Stated",
+    "behaviour": "Running graph build-order with --requires and --update picks the newer version of a version range from the remote.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/test_graph_build_order_update.py::test_build_order_of_requires_with_update_resolves_newer_remote_version"
+   },
+   {
+    "answer": "R2",
+    "basis": "Stated",
+    "behaviour": "Running graph build-order with --requires and without --update uses the version already cached.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/test_graph_build_order_update.py::test_build_order_of_requires_without_update_uses_cached_version"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "gold",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-2",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "5eb64fe2eda15fc38847adb125df9b21a6acab8923e1bcd8d98ef5da99a81afe",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 2,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 2
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 2,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 2
+   },
+   "by_ending": {
+    "SealableAfterRewrite": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "Ran": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 2,
+    "total": 2,
+    "unnoticed": 0
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 6,
+    "tests": 6
+   },
+   "spend": {
+    "calls": 9,
+    "usd": 0.0
+   }
+  }
+ }
+}

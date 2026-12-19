@@ -1,0 +1,15 @@
+image blamingo-env/tox-dev__tox:ef96574aa023df29: Ready in 10.5s, 383 MB; 4 Blamingo images; docker disk use: Images 1.867GB, Containers 0B, Local Volumes 0B, Build Cache 383.2MB
+no change | news: Failed, expected Failed as expected | 'no changelog fragment in docs/changelog/\n'
+no change | ruff-check: Passed, expected Passed as expected | 'no Python file changed'
+no change | ruff-format: Passed, expected Passed as expected | 'no Python file changed'
+numbered fragment | news: Passed, expected Passed as expected | 'fragments: docs/changelog/99999.bugfix.rst\n'
+orphan fragment | news: Passed, expected Passed as expected | 'fragments: docs/changelog/+planted-known.feature.rst\n'
+fragment of an unknown type | news: Failed, expected Failed as expected | 'not a valid fragment: docs/changelog/99999.oops.rst\n'
+good fragment and an empty one | news: Failed, expected Failed as expected | 'not a valid fragment: docs/changelog/99998.bugfix.rst\n'
+image blamingo-lint/tox-dev__tox:27466cb91ef4f6ef: Ready in 3.5s, 416 MB; 5 Blamingo images; docker disk use: Images 1.9GB, Containers 0B, Local Volumes 0B, Build Cache 416.4MB
+unused import | ruff-check: Failed, expected Failed as expected | '/planted_known.py:3:8\n  |\n1 | from __future__ import annotations\n2 |\n3 | import os\n  |        ^^\nhelp: Remove unused import: `os`\n  |\n2 |\n  - import os\n  |\n\nFound 1 error.\n[*] 1 fixable with `--fix`.\n'
+unused import | ruff-format: Passed, expected Passed as expected | '1 file already formatted\n'
+badly formatted file | ruff-format: Failed, expected Failed as expected | 'unformatted: File would be reformatted\n --> src/tox/planted_format.py:3:6\n  |\n2 |\n  - X = {  \'a\':1 }\n3 + X = {"a": 1}\n  |\n\n1 file would be reformatted\n'
+F401 ignored in pyproject.toml | ruff-check: Failed, expected Failed as expected | '/planted_known.py:3:8\n  |\n1 | from __future__ import annotations\n2 |\n3 | import os\n  |        ^^\nhelp: Remove unused import: `os`\n  |\n2 |\n  - import os\n  |\n\nFound 1 error.\n[*] 1 fixable with `--fix`.\n'
+removed images: blamingo-lint/tox-dev__tox:27466cb91ef4f6ef blamingo-env/tox-dev__tox:ef96574aa023df29 (pass --keep-images to keep them)
+KNOWN ANSWER HOLDS

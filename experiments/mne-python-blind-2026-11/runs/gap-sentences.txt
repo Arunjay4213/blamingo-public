@@ -1,0 +1,29 @@
+at 82c4d6776, the newest base of the window
+changelog | Follow the section "Changelog is per-PR fragment files (towncrier), not a single hand-edited file" of `AGENTS.md` for every change, as the `changelog` check requires; it says:
+  > User-facing changes need a file `doc/changes/dev/<PR-number>.<type>.rst` (types: `notable`,
+  > `dependency`, `bugfix`, `apichange`, `newfeature`, `other` — see `doc/development/contributing.rst`
+  > "Describe your changes in the changelog" section for full guidance). These get aggregated into
+  > `doc/changes/dev.rst` at release time; don't edit `doc/changes/dev.rst` or the versioned
+  > `doc/changes/vX.Y.rst` files directly for new changes. New contributors must also add themselves
+  > to `doc/changes/names.inc` (build fails otherwise) and are credited with `:newcontrib:` in their
+  > changelog entry instead of a plain name link. Pick `<type>` by intent (performance improvements
+  > are `newfeature`, not `bugfix`) and keep the entry to one short sentence ending with the
+  > contributor name link, e.g. "Speed up X by optimizing Y, by `Jane Doe`_"; read an existing
+  > fragment or two before writing yours.
+  >
+  > The `<PR-number>` is not known yet. While it can be determined based off of the highest
+  > current issue or PR number, this may change between creating the changelog fragment, and
+  > opening the PR. As an alternative, the file can be created without `<PR-number>`, i.e.,
+  > `doc/changes/dev/<type>.rst`. In this case, the `.github/workflows/autofix.yml` workflow will
+  > run on the PR and rename the file to include the PR number.
+  >
+  > Where multiple distinct changes of the same type are made in one PR, it may be appropriate to
+  > create multiple fragments, which use the optional `<count>` suffix,
+  > `doc/changes/dev/<PR-number>.<type>.<count>.rst`. E.g., `doc/changes/dev/1234.bugfix.1.rst` and
+  > `doc/changes/dev/1234.bugfix.2.rst`.
+changelog-names | Run `python tools/check_changelog_names.py` at the repository root and fix what it reports until it exits 0.
+
+ruff-check | Run `ruff check --force-exclude --no-fix` on the `.py`, `.pyi` and `.ipynb` files you changed whose path matches `^mne/|^tools/` and not `vulture_allowlist.py`, `ruff check --force-exclude --no-fix --preview --select=NPY201` on those whose path matches `^mne/|^tools/`, and `ruff check --force-exclude --no-fix --ignore=D103,D400` on those whose path matches `^doc/|^tutorials/|^examples/`, as the `ruff-check` hook of `.pre-commit-config.yaml` does, and fix what it reports until it passes.
+
+ruff-format | Run `ruff format --force-exclude --check` on the `.py`, `.pyi` and `.ipynb` files you changed whose path matches `^mne/|^doc/|^tutorials/|^examples/|^tools/`, as the `ruff-format` hook of `.pre-commit-config.yaml` does, and fix what it reports until it passes.
+

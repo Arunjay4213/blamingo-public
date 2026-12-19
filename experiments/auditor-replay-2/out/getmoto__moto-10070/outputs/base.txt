@@ -1,0 +1,93 @@
+[32m.[0m[31mF[0m[32m.[0m[31mF[0m[31mF[0m[31m                                                                    [100%][0m
+=================================== FAILURES ===================================
+[31m[1m____ test_run_task_with_asg_provider_and_no_container_instances_places_task ____[0m
+[1m[31mtests/test_ecs/test_ecs_run_task_capacity_provider_strategy.py[0m:114: in test_run_task_with_asg_provider_and_no_container_instances_places_task
+    [0mresp = ecs.run_task([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:606: in _api_call
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._make_api_call(operation_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/context.py[0m:123: in wrapper
+    [0m[94mreturn[39;49;00m func(*args, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:1076: in _make_api_call
+    [0mhttp, parsed_response = [96mself[39;49;00m._make_request([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:1100: in _make_request
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._endpoint.make_request(operation_model, request_dict)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:119: in make_request
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._send_request(request_dict, operation_model)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:200: in _send_request
+    [0m[94mwhile[39;49;00m [96mself[39;49;00m._needs_retry([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:360: in _needs_retry
+    [0mresponses = [96mself[39;49;00m._event_emitter.emit([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:412: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emitter.emit(aliased_event_name, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:256: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emit(event_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:239: in _emit
+    [0mresponse = handler(**kwargs)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:207: in __call__
+    [0m[94mif[39;49;00m [96mself[39;49;00m._checker(**checker_kwargs):[90m[39;49;00m
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:284: in __call__
+    [0mshould_retry = [96mself[39;49;00m._should_retry([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:307: in _should_retry
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._checker([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:363: in __call__
+    [0mchecker_response = checker([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:247: in __call__
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._check_caught_exception([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:416: in _check_caught_exception
+    [0m[94mraise[39;49;00m caught_exception[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:276: in _do_get_response
+    [0mresponses = [96mself[39;49;00m._event_emitter.emit(event_name, request=request)[90m[39;49;00m
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:412: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emitter.emit(aliased_event_name, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:256: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emit(event_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:239: in _emit
+    [0mresponse = handler(**kwargs)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/botocore_stubber.py[0m:38: in __call__
+    [0mresponse = [96mself[39;49;00m.process_request(request)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/botocore_stubber.py[0m:88: in process_request
+    [0mstatus, headers, body = method_to_execute([90m[39;49;00m
+[1m[31mmoto/core/responses.py[0m:217: in dispatch
+    [0m[94mreturn[39;49;00m [96mcls[39;49;00m()._dispatch(*args, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/responses.py[0m:393: in _dispatch
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m.call_action()[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/responses.py[0m:536: in call_action
+    [0mresponse = method()[90m[39;49;00m
+               ^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/ecs/responses.py[0m:214: in run_task
+    [0mtasks = [96mself[39;49;00m.ecs_backend.run_task([90m[39;49;00m
+[1m[31mmoto/ecs/models.py[0m:1293: in run_task
+    [0m[94mraise[39;49;00m [96mException[39;49;00m([33mf[39;49;00m[33m"[39;49;00m[33mNo instances found in cluster [39;49;00m[33m{[39;49;00mcluster.name[33m}[39;49;00m[33m"[39;49;00m)[90m[39;49;00m
+[1m[31mE   Exception: No instances found in cluster test-cluster[0m
+[31m[1m__________ test_run_task_with_fargate_provider_uses_fargate_placement __________[0m
+[1m[31mtests/test_ecs/test_ecs_run_task_capacity_provider_strategy.py[0m:173: in test_run_task_with_fargate_provider_uses_fargate_placement
+    [0m[94massert[39;49;00m tasks[[94m0[39;49;00m].get([33m"[39;49;00m[33mlaunchType[39;49;00m[33m"[39;49;00m) == [33m"[39;49;00m[33mFARGATE[39;49;00m[33m"[39;49;00m[90m[39;49;00m
+[1m[31mE   AssertionError: assert '' == 'FARGATE'[0m
+[1m[31mE     [0m
+[1m[31mE     [0m[91m- FARGATE[39;49;00m[90m[39;49;00m[0m
+[31m[1m_______ test_run_task_with_fargate_spot_provider_uses_fargate_placement ________[0m
+[1m[31mtests/test_ecs/test_ecs_run_task_capacity_provider_strategy.py[0m:197: in test_run_task_with_fargate_spot_provider_uses_fargate_placement
+    [0m[94massert[39;49;00m tasks[[94m0[39;49;00m].get([33m"[39;49;00m[33mlaunchType[39;49;00m[33m"[39;49;00m) == [33m"[39;49;00m[33mFARGATE[39;49;00m[33m"[39;49;00m[90m[39;49;00m
+[1m[31mE   AssertionError: assert '' == 'FARGATE'[0m
+[1m[31mE     [0m
+[1m[31mE     [0m[91m- FARGATE[39;49;00m[90m[39;49;00m[0m
+[36m[1m=========================== short test summary info ============================[0m
+[31mFAILED[0m tests/test_ecs/test_ecs_run_task_capacity_provider_strategy.py::[1mtest_run_task_with_asg_provider_and_no_container_instances_places_task[0m - Exception: No instances found in cluster test-cluster
+[31mFAILED[0m tests/test_ecs/test_ecs_run_task_capacity_provider_strategy.py::[1mtest_run_task_with_fargate_provider_uses_fargate_placement[0m - AssertionError: assert '' == 'FARGATE'
+[31mFAILED[0m tests/test_ecs/test_ecs_run_task_capacity_provider_strategy.py::[1mtest_run_task_with_fargate_spot_provider_uses_fargate_placement[0m - AssertionError: assert '' == 'FARGATE'
+[31m[31m[1m3 failed[0m, [32m2 passed[0m[31m in 2.00s[0m[0m

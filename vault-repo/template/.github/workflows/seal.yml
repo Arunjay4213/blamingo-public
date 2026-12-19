@@ -1,0 +1,100 @@
+name: seal
+run-name: seal ${{ inputs.task }} ${{ inputs.request }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: The task id, of sealedvault.NAME_FORM
+        required: true
+        type: string
+      request:
+        description: The request id, of sealedvault.NAME_FORM
+        required: true
+        type: string
+      answers:
+        description: The JSON text of the person's answers
+        required: true
+        type: string
+      replies_fixture:
+        description: Empty, or a file name under fixtures/
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vault-data
+  cancel-in-progress: false
+
+jobs:
+  seal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment: vault
+    env:
+      VAULT_MAIN: ${{ github.workspace }}
+      VAULT_DATA: ${{ github.workspace }}/vault-data
+    steps:
+      - name: Check out main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check out vault-data
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: vault-data
+          path: vault-data
+      - name: Set up
+        uses: ./.github/actions/setup
+      # A wrapper state that is a normal outcome ends this step with exit 0 and ready=false, so the run is green and
+      # every step after it but the commit is skipped (issue #594).
+      - name: Check and check out the target
+        id: prepare
+        run: bash scripts/prepare.sh seal
+        env:
+          TARGET_DEPLOY_KEY: ${{ secrets.TARGET_DEPLOY_KEY }}
+          DEMO_DEPLOY_KEY: ${{ secrets.DEMO_DEPLOY_KEY }}
+          TASK: ${{ inputs.task }}
+          REQUEST: ${{ inputs.request }}
+          REPLIES_FIXTURE: ${{ inputs.replies_fixture }}
+      # The image the change's code runs in, built from the base's lock files when the target names lock_folders. The
+      # cache action saves the archive at the end of a run that succeeded, as a start run does, so seal and judge load it.
+      - name: Plan the target's image
+        id: image
+        if: steps.prepare.outputs.ready == 'true'
+        run: bash scripts/build_image.sh plan seal
+        env:
+          TASK: ${{ inputs.task }}
+          REQUEST: ${{ inputs.request }}
+      - name: Cache the target's image
+        if: steps.prepare.outputs.ready == 'true' && steps.image.outputs.needed == 'true'
+        continue-on-error: true
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ${{ steps.image.outputs.archive }}
+          key: ${{ steps.image.outputs.key }}
+      - name: Build the target's image
+        if: steps.prepare.outputs.ready == 'true'
+        run: bash scripts/build_image.sh build seal
+        env:
+          TASK: ${{ inputs.task }}
+          REQUEST: ${{ inputs.request }}
+      - name: job-seal
+        if: steps.prepare.outputs.ready == 'true'
+        run: bash scripts/seal.sh
+        env:
+          VAULT_PRIVATE_KEY: ${{ secrets.VAULT_PRIVATE_KEY }}
+          FOUNDRY_ENV: ${{ secrets.FOUNDRY_ENV }}
+          TASK: ${{ inputs.task }}
+          REQUEST: ${{ inputs.request }}
+          ANSWERS: ${{ inputs.answers }}
+          REPLIES_FIXTURE: ${{ inputs.replies_fixture }}
+      - name: Commit to vault-data
+        if: always()
+        run: bash scripts/commit.sh seal
+        env:
+          TASK: ${{ inputs.task }}
+          REQUEST: ${{ inputs.request }}

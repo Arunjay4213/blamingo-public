@@ -1,0 +1,506 @@
+diff -ruN tox-dev__tox-4377/base/docs/changelog/4376.bugfix.rst tox-dev__tox-4377/attempts/attempt-1/docs/changelog/4376.bugfix.rst
+--- tox-dev__tox-4377/base/docs/changelog/4376.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ tox-dev__tox-4377/attempts/attempt-1/docs/changelog/4376.bugfix.rst	2026-11-24 19:13:40.398939804 +0000
+@@ -0,0 +1,5 @@
++Package builds no longer fail with ``can be changed by another account`` in a ``.tox`` that tox 4.67.4 or earlier
++created under umask ``0002``, or when tox provisions itself. When the current user owns a group-writable work
++directory, package staging makes it owner-only and removes group write from the staging directories inside it, walking
++from the project root without following symlinks. Provisioning runs the same repair before handing off, and creates a
++missing work directory owner-only.
+diff -ruN tox-dev__tox-4377/base/src/tox/provision.py tox-dev__tox-4377/attempts/attempt-1/src/tox/provision.py
+--- tox-dev__tox-4377/base/src/tox/provision.py	2026-11-24 19:13:39.640120567 +0000
++++ tox-dev__tox-4377/attempts/attempt-1/src/tox/provision.py	2026-11-24 19:13:40.399879488 +0000
+@@ -22,6 +22,8 @@
+ from tox.report import HandledError
+ from tox.tox_env.errors import Skip
+ from tox.tox_env.python.pip.req_file import PythonDeps
++from tox.util.file_view import repair_staging_modes
++from tox.util.path import ensure_private_dir
+ from tox.util.redact import redact_argv
+ 
+ if TYPE_CHECKING:
+@@ -233,6 +235,11 @@
+     tox_env: PythonRun = cast("PythonRun", state.envs[name])
+     env_python = tox_env.env_python()
+     logging.info("will run in a automatically provisioned python environment under %s", env_python)
++    work_dir: Final[Path] = state.conf.core.get("work_dir", Path)
++    ensure_private_dir(work_dir)
++    temp_dir: Final[Path] = state.conf.core.get("temp_dir", Path)
++    # the provisioned tox does the packaging and may predate the repair, so fix modes an older tox left behind here
++    repair_staging_modes(state.conf.core.get("tox_root", Path), work_dir, temp_dir / "package")
+     lock_path = tox_env.env_dir / "file.lock"
+     lock_path.parent.mkdir(parents=True, exist_ok=True)
+     with FileLock(lock_path):
+diff -ruN tox-dev__tox-4377/base/src/tox/tox_env/python/virtual_env/package/pyproject.py tox-dev__tox-4377/attempts/attempt-1/src/tox/tox_env/python/virtual_env/package/pyproject.py
+--- tox-dev__tox-4377/base/src/tox/tox_env/python/virtual_env/package/pyproject.py	2026-11-24 19:13:39.643128031 +0000
++++ tox-dev__tox-4377/attempts/attempt-1/src/tox/tox_env/python/virtual_env/package/pyproject.py	2026-11-24 19:13:40.399879488 +0000
+@@ -301,12 +301,17 @@
+             with self._pkg_lock:
+                 config_settings = self.conf["config_settings_build_sdist"]
+                 sdist = self._frontend.build_sdist(sdist_directory=self.pkg_dir, config_settings=config_settings).sdist
+-                sdist = create_session_view(sdist, self._package_temp_path, self.core["tox_root"])
++                sdist = create_session_view(
++                    sdist, self._package_temp_path, self.core["tox_root"], self.core["work_dir"]
++                )
+                 self._package_paths.add(sdist)
+                 package = SdistPackage(sdist, deps, config_settings=self.conf["config_settings_build_wheel"])
+         elif of_type == "sdist-wheel":
+             wheel = create_session_view(
+-                self._build_wheel_via_sdist(for_env), self._package_temp_path, self.core["tox_root"]
++                self._build_wheel_via_sdist(for_env),
++                self._package_temp_path,
++                self.core["tox_root"],
++                self.core["work_dir"],
+             )
+             self._package_paths.add(wheel)
+             package = WheelPackage(wheel, deps)
+@@ -331,7 +336,9 @@
+                         metadata_directory=self.meta_folder_if_populated,
+                         config_settings=config_settings,
+                     ).wheel
+-                    wheel = create_session_view(wheel, self._package_temp_path, self.core["tox_root"])
++                    wheel = create_session_view(
++                        wheel, self._package_temp_path, self.core["tox_root"], self.core["work_dir"]
++                    )
+                     self._package_paths.add(wheel)
+                 package = (EditablePackage if of_type == "editable" else WheelPackage)(wheel, deps)
+         else:  # pragma: no cover # for when we introduce new packaging types and don't implement
+diff -ruN tox-dev__tox-4377/base/src/tox/util/file_view.py tox-dev__tox-4377/attempts/attempt-1/src/tox/util/file_view.py
+--- tox-dev__tox-4377/base/src/tox/util/file_view.py	2026-11-24 19:13:39.643591427 +0000
++++ tox-dev__tox-4377/attempts/attempt-1/src/tox/util/file_view.py	2026-11-24 19:13:40.399879488 +0000
+@@ -5,21 +5,27 @@
+ import shutil
+ import stat
+ import sys
++from contextlib import contextmanager
+ from os.path import commonpath
+ from typing import TYPE_CHECKING, Final
+ 
+ from tox.util.path import ensure_private_dir
+ 
+ if TYPE_CHECKING:
++    from collections.abc import Callable, Generator
+     from pathlib import Path
+ 
++_WRITABLE: Final[int] = stat.S_IWGRP | stat.S_IWOTH
+ 
+-def create_session_view(package: Path, temp_path: Path, trust_root: Path | None = None) -> Path:
++
++def create_session_view(package: Path, temp_path: Path, trust_root: Path, work_dir: Path) -> Path:
+     if temp_path.is_symlink():
+         temp_path.unlink()
+     ensure_private_dir(temp_path)
+-    if sys.platform != "win32":
+-        _ensure_private_staging_path(temp_path, trust_root, os.geteuid())
++    with _repaired_staging_modes(trust_root, work_dir, temp_path) as verify:
++        if sys.platform != "win32":
++            _ensure_private_staging_path(temp_path, trust_root, os.geteuid())
++        verify()
+     file_id: Final[int] = max((int(entry.name) for entry in temp_path.iterdir() if entry.name.isnumeric()), default=0)
+     session_dir: Final[Path] = temp_path / str(file_id + 1)
+     session_dir.mkdir(mode=0o700)
+@@ -58,6 +64,94 @@
+                 raise PermissionError(msg)
+ 
+ 
++def repair_staging_modes(trust_root: Path, work_dir: Path, temp_path: Path) -> None:
++    """Remove group and other write access an older tox left on the work directory and the staging directories.
++
++    The work directory becomes owner-only and the staging directories inside it lose group and other write. Only
++    directories owned by the current user and reached from *trust_root* without following symlinks are changed.
++
++    :param trust_root: the trusted directory the walk starts from
++    :param work_dir: the tox work directory, under *trust_root*
++    :param temp_path: the package staging directory, under *work_dir*
++
++    """
++    with _repaired_staging_modes(trust_root, work_dir, temp_path) as verify:
++        verify()
++
++
++@contextmanager
++def _repaired_staging_modes(trust_root: Path, work_dir: Path, temp_path: Path) -> Generator[Callable[[], None]]:
++    opened: list[tuple[Path, int]] = []
++    try:
++        _repair_staging_modes(trust_root, work_dir, temp_path, opened)
++        yield lambda: _verify_opened(opened[1:])  # the trust root may be reached through a symlink, and is trusted
++    finally:
++        for _, descriptor in opened:
++            os.close(descriptor)
++
++
++def _repair_staging_modes(trust_root: Path, work_dir: Path, temp_path: Path, opened: list[tuple[Path, int]]) -> None:
++    directory_flag: Final[int | None] = getattr(os, "O_DIRECTORY", None)
++    nofollow_flag: Final[int | None] = getattr(os, "O_NOFOLLOW", None)
++    if (
++        sys.platform == "win32"
++        or directory_flag is None
++        or nofollow_flag is None
++        or os.open not in os.supports_dir_fd
++        or os.chmod not in os.supports_fd
++    ):
++        return  # without safe opens the existing permission check alone decides
++    try:
++        work_parts: Final[tuple[str, ...]] = work_dir.relative_to(trust_root).parts
++        staging_parts: Final[tuple[str, ...]] = temp_path.relative_to(work_dir).parts
++    except ValueError:
++        return
++    names: Final[tuple[str, ...]] = (*work_parts, *staging_parts)
++    if any(name in {"", ".", ".."} for name in names):
++        return
++    user_id: Final[int] = os.geteuid()
++    try:
++        parent_fd: int = os.open(trust_root, os.O_RDONLY | directory_flag)
++    except OSError:
++        return
++    opened.append((trust_root, parent_fd))
++    path: Path = trust_root
++    work_index: Final[int] = len(work_parts) - 1
++    for index, name in enumerate(names):
++        try:
++            descriptor = os.open(name, os.O_RDONLY | directory_flag | nofollow_flag, dir_fd=parent_fd)
++        except OSError:  # missing, a symlink, or not a directory: leave it to the permission check
++            return
++        path /= name
++        opened.append((path, descriptor))
++        parent_fd = descriptor
++        metadata = os.fstat(descriptor)
++        if metadata.st_uid not in {0, user_id}:
++            return
++        if (
++            index < work_index
++            or metadata.st_uid != user_id
++            or not metadata.st_mode & _WRITABLE
++            or metadata.st_mode & stat.S_ISVTX  # tox never creates sticky directories, the user chose this mode
++        ):
++            continue
++        mode = stat.S_IMODE(metadata.st_mode)
++        os.fchmod(descriptor, mode & stat.S_IRWXU if index == work_index else mode & ~_WRITABLE)
++
++
++def _verify_opened(opened: list[tuple[Path, int]]) -> None:
++    for path, descriptor in opened:
++        expected = os.fstat(descriptor)
++        try:
++            current = path.lstat()
++        except OSError:
++            current = None
++        if current is None or (current.st_dev, current.st_ino) != (expected.st_dev, expected.st_ino):
++            msg = f"package staging path {path} was replaced during permission repair"
++            raise PermissionError(msg)
++
++
+ __all__ = [
+     "create_session_view",
++    "repair_staging_modes",
+ ]
+diff -ruN tox-dev__tox-4377/base/src/tox/util/path.py tox-dev__tox-4377/attempts/attempt-1/src/tox/util/path.py
+--- tox-dev__tox-4377/base/src/tox/util/path.py	2026-11-24 19:13:39.643591427 +0000
++++ tox-dev__tox-4377/attempts/attempt-1/src/tox/util/path.py	2026-11-24 19:13:40.399955044 +0000
+@@ -25,7 +25,7 @@
+     """Ensure a ``CACHEDIR.TAG`` file exists in *work_dir* per https://bford.info/cachedir/spec.html."""
+     tag_path = work_dir / "CACHEDIR.TAG"
+     if not tag_path.exists():
+-        work_dir.mkdir(parents=True, exist_ok=True)
++        ensure_private_dir(work_dir)
+         tag_path.write_text(_CACHEDIR_TAG, encoding="utf-8")
+ 
+ 
+diff -ruN tox-dev__tox-4377/base/tests/test_provision.py tox-dev__tox-4377/attempts/attempt-1/tests/test_provision.py
+--- tox-dev__tox-4377/base/tests/test_provision.py	2026-11-24 19:13:39.647921567 +0000
++++ tox-dev__tox-4377/attempts/attempt-1/tests/test_provision.py	2026-11-24 19:13:40.399955044 +0000
+@@ -2,6 +2,7 @@
+ 
+ import json
+ import os
++import stat
+ import sys
+ import time
+ from contextlib import contextmanager
+@@ -876,3 +877,38 @@
+     result.assert_failed()
+     requires = json.loads((project.path / "out.json").read_text())
+     assert requires == {"minversion": "999", "requires": ["tox==999", "tox"]}
++
++
++@pytest.mark.skipif(sys.platform == "win32", reason="POSIX directory permissions")
++def test_provision_repairs_legacy_staging_modes(tox_project: ToxProjectCreator) -> None:
++    project = tox_project({"tox.ini": "[tox]\nrequires = tox<4.14\n[testenv]\npackage = skip"})
++    work_dir: Final[Path] = project.path / ".tox"
++    staging: Final[Path] = work_dir / ".tmp" / "package"
++    staging.mkdir(parents=True)
++    for directory in (work_dir, staging.parent, staging):
++        directory.chmod(0o775)
++    modes: dict[str, int] = {}
++
++    def _record_modes(request: ExecuteRequest) -> int | None:
++        if request.run_id == "provision":
++            modes.update({path.name: stat.S_IMODE(path.stat().st_mode) for path in (work_dir, staging.parent, staging)})
++            return 0
++        return 0 if "install" in request.run_id else None
++
++    project.patch_execute(_record_modes)
++    project.run("r")
++
++    assert modes == {".tox": 0o700, ".tmp": 0o755, "package": 0o755}
++
++
++@pytest.mark.skipif(sys.platform == "win32", reason="POSIX directory permissions")
++def test_provision_creates_private_work_dir(tox_project: ToxProjectCreator) -> None:
++    project = tox_project({"tox.ini": "[tox]\nrequires = tox<4.14\n[testenv]\npackage = skip"})
++    project.patch_execute(lambda request: 0 if request.run_id == "provision" or "install" in request.run_id else None)
++    previous: Final[int] = os.umask(0o002)
++    try:
++        project.run("r")
++    finally:
++        os.umask(previous)
++
++    assert stat.S_IMODE((project.path / ".tox").stat().st_mode) == 0o700
+diff -ruN tox-dev__tox-4377/base/tests/util/test_file_view.py tox-dev__tox-4377/attempts/attempt-1/tests/util/test_file_view.py
+--- tox-dev__tox-4377/base/tests/util/test_file_view.py	2026-11-24 19:13:39.651244831 +0000
++++ tox-dev__tox-4377/attempts/attempt-1/tests/util/test_file_view.py	2026-11-24 19:13:40.399955044 +0000
+@@ -8,7 +8,7 @@
+ 
+ import pytest
+ 
+-from tox.util.file_view import create_session_view
++from tox.util.file_view import create_session_view, repair_staging_modes
+ 
+ if TYPE_CHECKING:
+     from collections.abc import Callable
+@@ -21,7 +21,7 @@
+ def test_create_session_view_copies(tmp_path: Path) -> None:
+     package: Final[Path] = tmp_path / "pkg.whl"
+     package.write_bytes(b"data")
+-    result: Final[Path] = create_session_view(package, tmp_path / "temp")
++    result: Final[Path] = create_session_view(package, tmp_path / "temp", tmp_path, tmp_path)
+     assert result.read_bytes() == b"data"
+     assert result.parent.parent == tmp_path / "temp"
+ 
+@@ -37,7 +37,7 @@
+     staging: Final[Path] = tmp_path / ".tox" / ".tmp" / "package"
+     previous: Final[int] = os.umask(umask)
+     try:
+-        result: Final[Path] = create_session_view(package, staging, tmp_path)
++        result: Final[Path] = create_session_view(package, staging, tmp_path, tmp_path / ".tox")
+     finally:
+         os.umask(previous)
+ 
+@@ -51,7 +51,7 @@
+     (tmp_path / "dist" / "pkg.whl").write_bytes(b"data")
+     monkeypatch.chdir(tmp_path)
+ 
+-    result: Final[Path] = create_session_view(Path("dist/pkg.whl"), tmp_path / "temp", tmp_path)
++    result: Final[Path] = create_session_view(Path("dist/pkg.whl"), tmp_path / "temp", tmp_path, tmp_path)
+ 
+     assert result.is_absolute()
+     assert result.read_bytes() == b"data"
+@@ -66,7 +66,7 @@
+     staging: Final[Path] = tmp_path / "temp"
+     staging.symlink_to(outside, target_is_directory=True)
+ 
+-    result: Final[Path] = create_session_view(package, staging, tmp_path)
++    result: Final[Path] = create_session_view(package, staging, tmp_path, tmp_path)
+ 
+     assert (result.read_bytes(), staging.is_symlink(), list(outside.iterdir())) == (b"data", False, [])
+ 
+@@ -87,7 +87,7 @@
+     mocker.patch.object(Path, "mkdir", autospec=True, side_effect=mkdir_with_link)
+ 
+     with pytest.raises(FileExistsError):
+-        create_session_view(package, tmp_path / "temp", tmp_path)
++        create_session_view(package, tmp_path / "temp", tmp_path, tmp_path)
+ 
+     assert outside.read_bytes() == b"keep"
+ 
+@@ -99,11 +99,13 @@
+     parent: Final[Path] = tmp_path / "temp"
+     parent.mkdir(mode=0o777)
+     parent.chmod(0o777)
+-    staging: Final[Path] = parent / "package"
++    work_dir: Final[Path] = parent / "work"
++    work_dir.mkdir()
++    staging: Final[Path] = work_dir / "package"
+     staging.mkdir()
+ 
+     with pytest.raises(PermissionError):
+-        create_session_view(package, staging, tmp_path)
++        create_session_view(package, staging, tmp_path, work_dir)
+ 
+     assert list(staging.iterdir()) == []
+ 
+@@ -117,7 +119,7 @@
+     mocker.patch("os.geteuid", autospec=True, return_value=staging.stat().st_uid + 1)
+ 
+     with pytest.raises(PermissionError):
+-        create_session_view(package, staging, tmp_path)
++        create_session_view(package, staging, tmp_path, tmp_path)
+ 
+     assert list(staging.iterdir()) == []
+ 
+@@ -143,6 +145,146 @@
+     mocker.patch.object(Path, "lstat", autospec=True, side_effect=lstat_as_other_account)
+ 
+     with pytest.raises(PermissionError):
+-        create_session_view(package, link / "package", tmp_path)
++        create_session_view(package, link / "package", tmp_path, tmp_path)
+ 
+     assert list((target / "package").iterdir()) == []
++
++
++def _legacy_tree(tmp_path: Path) -> tuple[Path, Path]:
++    work_dir: Final[Path] = tmp_path / ".tox"
++    staging: Final[Path] = work_dir / ".tmp" / "package"
++    staging.mkdir(parents=True)
++    for directory in (work_dir, staging.parent, staging):
++        directory.chmod(0o775)
++    return work_dir, staging
++
++
++@pytest.mark.skipif(sys.platform == "win32", reason="POSIX directory permissions")
++def test_create_session_view_repairs_legacy_modes(tmp_path: Path) -> None:
++    package: Final[Path] = tmp_path / "pkg.whl"
++    package.write_bytes(b"data")
++    work_dir, staging = _legacy_tree(tmp_path)
++    build_env: Final[Path] = work_dir / ".pkg"
++    build_env.mkdir()
++    build_env.chmod(0o775)
++
++    result: Final[Path] = create_session_view(package, staging, tmp_path, work_dir)
++
++    assert result.read_bytes() == b"data"
++    assert stat.S_IMODE(work_dir.stat().st_mode) == 0o700
++    assert stat.S_IMODE(staging.parent.stat().st_mode) == 0o755
++    assert stat.S_IMODE(staging.stat().st_mode) == 0o755
++    assert stat.S_IMODE(build_env.stat().st_mode) == 0o775
++
++
++@pytest.mark.skipif(sys.platform == "win32", reason="POSIX directory permissions")
++def test_repair_staging_modes_missing_staging(tmp_path: Path) -> None:
++    work_dir: Final[Path] = tmp_path / ".tox"
++    work_dir.mkdir()
++    work_dir.chmod(0o775)
++
++    repair_staging_modes(tmp_path, work_dir, work_dir / ".tmp" / "package")
++
++    assert stat.S_IMODE(work_dir.stat().st_mode) == 0o700
++
++
++@pytest.mark.skipif(sys.platform == "win32", reason="POSIX directory permissions")
++def test_repair_staging_modes_keeps_trust_root_and_intermediate(tmp_path: Path) -> None:
++    middle: Final[Path] = tmp_path / "middle"
++    work_dir: Final[Path] = middle / ".tox"
++    work_dir.mkdir(parents=True)
++    for directory in (tmp_path, middle, work_dir):
++        directory.chmod(0o775)
++
++    repair_staging_modes(tmp_path, work_dir, work_dir / ".tmp" / "package")
++
++    assert stat.S_IMODE(tmp_path.stat().st_mode) == 0o775
++    assert stat.S_IMODE(middle.stat().st_mode) == 0o775
++    assert stat.S_IMODE(work_dir.stat().st_mode) == 0o700
++
++
++@pytest.mark.skipif(sys.platform == "win32", reason="creating symlinks needs privileges on Windows")
++def test_repair_staging_modes_does_not_follow_symlink(tmp_path: Path) -> None:
++    target: Final[Path] = tmp_path / "target"
++    target.mkdir()
++    target.chmod(0o775)
++    work_dir: Final[Path] = tmp_path / ".tox"
++    work_dir.symlink_to(target, target_is_directory=True)
++
++    repair_staging_modes(tmp_path, work_dir, work_dir / ".tmp" / "package")
++
++    assert stat.S_IMODE(target.stat().st_mode) == 0o775
++
++
++@pytest.mark.skipif(sys.platform == "win32", reason="POSIX directory ownership")
++def test_repair_staging_modes_skips_foreign_owner(tmp_path: Path, mocker: MockerFixture) -> None:
++    work_dir, staging = _legacy_tree(tmp_path)
++    mocker.patch("os.geteuid", autospec=True, return_value=work_dir.stat().st_uid + 1)
++
++    repair_staging_modes(tmp_path, work_dir, staging)
++
++    assert stat.S_IMODE(work_dir.stat().st_mode) == 0o775
++
++
++@pytest.mark.parametrize(
++    ("trust_root", "work_dir", "temp_path"),
++    [
++        pytest.param("other", ".tox", ".tox/.tmp/package", id="work-outside-root"),
++        pytest.param(".", ".tox", "elsewhere/package", id="temp-outside-work"),
++        pytest.param(".", "a/../.tox", ".tox/.tmp/package", id="parent-reference"),
++    ],
++)
++@pytest.mark.skipif(sys.platform == "win32", reason="POSIX directory permissions")
++def test_repair_staging_modes_ignores_unrelated_paths(
++    tmp_path: Path, trust_root: str, work_dir: str, temp_path: str
++) -> None:
++    legacy_work_dir, _ = _legacy_tree(tmp_path)
++    (tmp_path / "a").mkdir()
++
++    repair_staging_modes(tmp_path / trust_root, tmp_path / work_dir, tmp_path / temp_path)
++
++    assert stat.S_IMODE(legacy_work_dir.stat().st_mode) == 0o775
++
++
++@pytest.mark.skipif(sys.platform == "win32", reason="POSIX directory permissions")
++def test_repair_staging_modes_skips_without_safe_flags(tmp_path: Path, monkeypatch: MonkeyPatch) -> None:
++    work_dir, staging = _legacy_tree(tmp_path)
++    monkeypatch.delattr(os, "O_NOFOLLOW")
++
++    repair_staging_modes(tmp_path, work_dir, staging)
++
++    assert stat.S_IMODE(work_dir.stat().st_mode) == 0o775
++
++
++@pytest.mark.skipif(sys.platform == "win32", reason="POSIX directory permissions")
++def test_repair_staging_modes_unreadable_trust_root(tmp_path: Path) -> None:
++    work_dir, staging = _legacy_tree(tmp_path)
++
++    repair_staging_modes(tmp_path / "missing", tmp_path / "missing" / ".tox", tmp_path / "missing" / ".tox" / "x")
++
++    assert stat.S_IMODE(work_dir.stat().st_mode) == 0o775
++    assert staging.exists()
++
++
++@pytest.mark.skipif(sys.platform == "win32", reason="POSIX directory permissions")
++def test_create_session_view_rejects_directory_swapped_during_repair(tmp_path: Path, mocker: MockerFixture) -> None:
++    package: Final[Path] = tmp_path / "pkg.whl"
++    package.write_bytes(b"data")
++    work_dir, staging = _legacy_tree(tmp_path)
++    original_fchmod: Final[Callable[[int, int], None]] = os.fchmod
++    calls: list[int] = []
++
++    def fchmod_then_swap(descriptor: int, mode: int) -> None:
++        original_fchmod(descriptor, mode)
++        calls.append(mode)
++        if len(calls) == 2:  # .tmp is open and repaired, swap it for a new directory
++            staging.parent.rename(tmp_path / "old")
++            (staging.parent / "package").mkdir(mode=0o700, parents=True)
++            staging.parent.chmod(0o700)
++
++    mocker.patch("os.fchmod", side_effect=fchmod_then_swap)
++
++    with pytest.raises(PermissionError, match="replaced during permission repair"):
++        create_session_view(package, staging, tmp_path, work_dir)
++
++    assert list(staging.iterdir()) == []
+diff -ruN tox-dev__tox-4377/base/tests/util/test_path.py tox-dev__tox-4377/attempts/attempt-1/tests/util/test_path.py
+--- tox-dev__tox-4377/base/tests/util/test_path.py	2026-11-24 19:13:39.651244831 +0000
++++ tox-dev__tox-4377/attempts/attempt-1/tests/util/test_path.py	2026-11-24 19:13:40.400025064 +0000
+@@ -303,3 +303,14 @@
+     unreadable.chmod(0)
+     yield unreadable
+     unreadable.chmod(stat.S_IRWXU)  # let pytest delete tmp_path
++
++
++@pytest.mark.skipif(sys.platform == "win32", reason="POSIX directory permissions")
++def test_ensure_cachedir_tag_creates_private_work_dir(tmp_path: Path) -> None:
++    work_dir = tmp_path / ".tox"
++    previous = os.umask(0o002)
++    try:
++        ensure_cachedir_tag(work_dir)
++    finally:
++        os.umask(previous)
++    assert stat.S_IMODE(work_dir.stat().st_mode) == 0o700

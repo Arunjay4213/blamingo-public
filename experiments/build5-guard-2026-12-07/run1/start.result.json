@@ -1,0 +1,72 @@
+{
+ "state": "ReadyForAnswers",
+ "task": "t20261203-1",
+ "questions": [
+  {
+   "id": "q1",
+   "kind": "ReadingsDiffer",
+   "topic": "403 whose Retry-After is unusable",
+   "choices": [
+    {
+     "id": "q1c1",
+     "text": "Treated as a 403 with no Retry-After: it is not retried and fails at once, as today."
+    },
+    {
+     "id": "q1c2",
+     "text": "Retried like a 429 with no usable Retry-After, waiting 1 then 2 seconds."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "kind": "ReadingsDiffer",
+   "topic": "Number of tries for rate-limited answers",
+   "choices": [
+    {
+     "id": "q2c1",
+     "text": "Same as today: 3 tries in all, and 1 try for a POST not marked safe to resend."
+    },
+    {
+     "id": "q2c2",
+     "text": "The same 3 tries in all (ATTEMPTS) as for gateway errors."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "kind": "Shape",
+   "topic": "Do you agree that the change gives the code this outside shape? Each name is shown beside the nearest name its module already has, so you can tell whether it fits the code around it.\n- New function blamingo_server.github.retry_after_seconds(value: str | None) -> int | None, with no neighbour, as its module is not in the code yet",
+   "choices": [
+    {
+     "id": "q3c1",
+     "text": "Agree"
+    },
+    {
+     "id": "q3c2",
+     "text": "No answer"
+    }
+   ]
+  }
+ ],
+ "requirements": [
+  {
+   "sentence": "When GitHub answers 429, or 403 with a Retry-After header, the server retries after the number of seconds Retry-After gives, but never waits more than 60 seconds.",
+   "kind": "Requirement"
+  },
+  {
+   "sentence": "A Retry-After that is not a whole number of seconds (an HTTP date, an empty value, a negative number) counts as absent.",
+   "kind": "Requirement"
+  },
+  {
+   "sentence": "When there is no usable Retry-After, the server waits 1 second before its second try and 2 seconds before its third, as today.",
+   "kind": "Requirement"
+  },
+  {
+   "sentence": "Other statuses keep today's behaviour.",
+   "kind": "Requirement"
+  }
+ ],
+ "shape_state": "Offered",
+ "shape_faults": [],
+ "spend_usd": 0.778892
+}

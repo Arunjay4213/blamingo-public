@@ -1,0 +1,47 @@
+{
+ "state": "Sealed",
+ "task": "t20261203-1",
+ "suite_sha256": "254d41a8b1a819ca6845de34a0d6c1eb96de6e6974bf3da464b1085847d86e56",
+ "answered_by": "Arunjay",
+ "behaviours": [
+  {
+   "name": "R1",
+   "basis": "Stated",
+   "text": "When GitHub answers 429, or 403 with a Retry-After header, the server retries after the number of seconds Retry-After gives, but never waits more than 60 seconds."
+  },
+  {
+   "name": "R2",
+   "basis": "Stated",
+   "text": "A Retry-After that is not a whole number of seconds (an HTTP date, an empty value, a negative number) counts as absent."
+  },
+  {
+   "name": "R3",
+   "basis": "Stated",
+   "text": "When there is no usable Retry-After, the server waits 1 second before its second try and 2 seconds before its third, as today."
+  },
+  {
+   "name": "R4",
+   "basis": "Stated",
+   "text": "Other statuses keep today's behaviour."
+  }
+ ],
+ "unanswered": [
+  {
+   "id": "q1",
+   "topic": "403 whose Retry-After is unusable"
+  }
+ ],
+ "rules_state": "NotAsked",
+ "rules_to_prove": [],
+ "shape_state": "Agreed",
+ "agreed_shape": [
+  {
+   "name": "blamingo_server.github.retry_after_seconds",
+   "kind": "function",
+   "signature": "(value: str | None) -> int | None",
+   "change": "New"
+  }
+ ],
+ "shape_faults": [],
+ "spend_usd": 0.55164
+}

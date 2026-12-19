@@ -1,0 +1,7 @@
+suite=auditor-tests dir=auditor
+commit=16adf4b1337a51ba4adae6dd518048a5afe1f0ee
+host=linux-vm cores=8 mem_gb=30
+load=4.46 2.76 2.52 at=2026-12-08T17:48:46Z
+command=uv run python -m unittest discover -s tests -t . --durations 30
+after_host=linux-vm cores=8 mem_gb=30
+after_load=3.68 3.23 2.83 at=2026-12-08T18:02:14Z

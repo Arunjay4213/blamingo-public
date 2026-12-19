@@ -1,0 +1,19 @@
+plan from opus-working: 35 tasks with 2 to 2 Graded attempts each; 10 never passed, 23 always passed, 2 vary; mean cost per attempt $0.2496
+The held-out set is taken to be like these tasks. Power is the share of 2000 simulated runs in which the pass rate condition holds (gap above 0, permutation test p <= 0.05).
+  NeverToAlways: the 2 tasks with the lowest pass share pass every attempt with the fix. This is the effect the rule asks a run to be able to show.
+  VaryingRise: every task that varies passes 30% of attempts more often with the fix. Shown beside it.
+
+rounds  NeverToAlways  VaryingRise  attempts  expected cost  to run
+     2           0.21         0.00       140         $34.94     104
+     3           0.59         0.06       210         $52.42     156
+     4           0.79         0.14       280         $69.89     208
+     5           0.88         0.14       350         $87.36     260
+     6           0.96         0.22       420        $104.83     312
+     7           0.98         0.25       490        $122.30     364
+     8           1.00         0.29       560        $139.77     416
+     9           1.00         0.37       630        $157.25     468
+    10           1.00         0.40       700        $174.72     520
+
+to run: the cells of both arms on the 26 held-out tasks that the baseline has not Graded, a task whose baseline attempts all errored included; what a proof at that number of rounds starts.
+rounds needed: 5, the smallest number with a power of at least 0.8 for NeverToAlways. Give it as --attempts; prove records it before the run and judges once, at that number.
+The expected cost is both arms at the mean cost measured under this label; a fix arm has cost more.

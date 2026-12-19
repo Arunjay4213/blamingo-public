@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0 -- /opt/venv/bin/python
+rootdir: /work
+configfile: pyproject.toml
+plugins: forked-1.6.0, cov-7.1.0, localserver-0.10.0, asyncio-1.4.0, anyio-4.14.1, timeout-2.4.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 5 items
+
+tests/test_set_user_none_values_telemetry.py::test_user_values_that_are_set_are_applied_to_telemetry PASSED
+tests/test_set_user_none_values_telemetry.py::test_none_user_email_and_username_are_not_set_on_log PASSED
+tests/test_set_user_none_values_telemetry.py::test_none_user_values_are_dropped_while_others_are_kept PASSED
+tests/test_set_user_none_values_telemetry.py::test_none_user_id_is_not_set_on_metric PASSED
+tests/test_set_user_none_values_telemetry.py::test_all_user_values_none_sets_no_user_attributes PASSED
+
+============================= slowest 5 durations ==============================
+0.26s setup    tests/test_set_user_none_values_telemetry.py::test_user_values_that_are_set_are_applied_to_telemetry
+0.15s setup    tests/test_set_user_none_values_telemetry.py::test_none_user_email_and_username_are_not_set_on_log
+0.15s setup    tests/test_set_user_none_values_telemetry.py::test_none_user_values_are_dropped_while_others_are_kept
+0.15s setup    tests/test_set_user_none_values_telemetry.py::test_none_user_id_is_not_set_on_metric
+0.15s setup    tests/test_set_user_none_values_telemetry.py::test_all_user_values_none_sets_no_user_attributes
+============================== 5 passed in 0.94s ===============================

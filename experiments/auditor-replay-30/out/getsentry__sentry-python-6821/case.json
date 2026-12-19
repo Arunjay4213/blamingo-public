@@ -1,0 +1,490 @@
+{
+  "task_id": "getsentry__sentry-python-6821",
+  "repo": "getsentry/sentry-python",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [
+      {
+        "path": "sentry_sdk/tracing_utils.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "sentry_sdk/client.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "sentry_sdk/scope.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "sentry_sdk/traces.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "sentry_sdk/utils.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "sentry_sdk/tracing.py",
+        "reason": "ForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "NotTried",
+        "detail": "No question was asked."
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "Create top-level options for `trace_lifecycle`and `ignore_spans`",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [],
+    "assumptions": [
+      {
+        "topic": "Accepted trace_lifecycle values",
+        "choices": [
+          "Only the exact, case-sensitive strings \"static\" and \"stream\"."
+        ]
+      },
+      {
+        "topic": "Both top-level and _experiments set",
+        "choices": [
+          "The top-level option wins and the _experiments value is ignored."
+        ]
+      },
+      {
+        "topic": "Default value of top-level ignore_spans",
+        "choices": [
+          "Defaults to None, meaning no spans are ignored."
+        ]
+      },
+      {
+        "topic": "Default value of top-level trace_lifecycle",
+        "choices": [
+          "Defaults to \"static\", so behaviour is unchanged unless the user opts into \"stream\"."
+        ]
+      },
+      {
+        "topic": "Deprecation notice for the _experiments keys",
+        "choices": [
+          "When an experimental key is used, log a debug-logger warning recommending the top-level option. Do not raise a DeprecationWarning yet."
+        ]
+      },
+      {
+        "topic": "Empty ignore_spans list",
+        "choices": [
+          "Treated the same as None: no spans are ignored."
+        ]
+      },
+      {
+        "topic": "Environment variable for these options",
+        "choices": [
+          "No environment variable is added; they can only be set through init()."
+        ]
+      },
+      {
+        "topic": "Format of ignore_spans",
+        "choices": [
+          "Accept the same format the experimental option accepts today (IgnoreSpansConfig), with the same matching semantics. No new matching rules are added."
+        ]
+      },
+      {
+        "topic": "Invalid trace_lifecycle value",
+        "choices": [
+          "Do not raise. Log a warning and fall back to \"static\"."
+        ]
+      },
+      {
+        "topic": "Old _experiments keys",
+        "choices": [
+          "Still honour _experiments[\"trace_lifecycle\"] and _experiments[\"ignore_spans\"] as a fallback when the top-level option is not set, and log a deprecation warning pointing to the new top-level option."
+        ]
+      },
+      {
+        "topic": "Option names",
+        "choices": [
+          "Expose them exactly as `trace_lifecycle` and `ignore_spans` keyword arguments to `sentry_sdk.init()`, matching the existing `_experiments` key names."
+        ]
+      },
+      {
+        "topic": "Resolved value visible in client options",
+        "choices": [
+          "client.options[\"trace_lifecycle\"] and client.options[\"ignore_spans\"] hold the effective values, including values that came from the _experiments fallback."
+        ]
+      },
+      {
+        "topic": "before_send_span option",
+        "choices": [
+          "Stays under _experiments and is not promoted in this change."
+        ]
+      },
+      {
+        "topic": "ignore_spans in static mode",
+        "choices": [
+          "Has no effect unless trace_lifecycle is \"stream\", same as the current experimental behaviour."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "Create top-level options for `trace_lifecycle`and `ignore_spans`"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/test_top_level_trace_lifecycle_ignore_spans.py": "import pytest\n\nimport sentry_sdk\nfrom sentry_sdk.consts import DEFAULT_OPTIONS\nfrom sentry_sdk.tracing_utils import has_span_streaming_enabled, is_ignored_span\nfrom sentry_sdk.transport import Transport\n\n\nDSN = \"https://public@o1.ingest.sentry.io/1\"\n\n\nclass NullTransport(Transport):\n    def capture_envelope(self, envelope):\n        pass\n\n    def flush(self, timeout, callback=None):\n        pass\n\n    def kill(self):\n        pass\n\n\ndef make_init(**kwargs):\n    sentry_sdk.init(\n        dsn=DSN,\n        transport=NullTransport(),\n        default_integrations=False,\n        auto_enabling_integrations=False,\n        **kwargs\n    )\n    return sentry_sdk.get_client()\n\n\n@pytest.fixture(autouse=True)\ndef reset_client():\n    yield\n    client = sentry_sdk.get_client()\n    try:\n        client.close()\n    except Exception:\n        pass\n    sentry_sdk.get_global_scope().set_client(None)\n    sentry_sdk.get_isolation_scope().set_client(None)\n    sentry_sdk.get_current_scope().set_client(None)\n\n\ndef test_default_init_does_not_enable_span_streaming():\n    \"\"\"An SDK set up without any trace lifecycle option does not stream spans.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    client = make_init()\n    assert has_span_streaming_enabled(client.options) is False\n\n\ndef test_default_init_ignores_no_spans():\n    \"\"\"An SDK set up without any ignore option does not treat a span as ignored.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    make_init()\n    assert not is_ignored_span(\"foo\", {})\n\n\ndef test_default_options_contain_trace_lifecycle_and_ignore_spans():\n    \"\"\"The default SDK options list both trace_lifecycle and ignore_spans as top-level options.\n\n    Checks the answer on: R1\n    \"\"\"\n    assert \"trace_lifecycle\" in DEFAULT_OPTIONS\n    assert \"ignore_spans\" in DEFAULT_OPTIONS\n\n\ndef test_trace_lifecycle_is_accepted_by_init_and_kept_in_options():\n    \"\"\"Passing trace_lifecycle to init keeps the value in the client options.\n\n    Checks the answer on: R1\n    \"\"\"\n    client = make_init(trace_lifecycle=\"stream\")\n    assert client.options[\"trace_lifecycle\"] == \"stream\"\n\n\ndef test_top_level_trace_lifecycle_stream_enables_span_streaming():\n    \"\"\"Setting the top-level trace_lifecycle to stream turns span streaming on.\n\n    Checks the answer on: R1\n    \"\"\"\n    client = make_init(trace_lifecycle=\"stream\", traces_sample_rate=1.0)\n    assert has_span_streaming_enabled(client.options) is True\n\n\ndef test_top_level_trace_lifecycle_static_does_not_enable_span_streaming():\n    \"\"\"Setting the top-level trace_lifecycle to static keeps span streaming off.\n\n    Checks the answer on: R1\n    \"\"\"\n    client = make_init(trace_lifecycle=\"static\", traces_sample_rate=1.0)\n    assert client.options[\"trace_lifecycle\"] == \"static\"\n    assert has_span_streaming_enabled(client.options) is False\n\n\ndef test_ignore_spans_is_accepted_by_init_and_kept_in_options():\n    \"\"\"Passing ignore_spans to init keeps the value in the client options.\n\n    Checks the answer on: R1\n    \"\"\"\n    client = make_init(ignore_spans=[\"foo\"])\n    assert client.options[\"ignore_spans\"] == [\"foo\"]\n\n\ndef test_top_level_ignore_spans_marks_matching_span_as_ignored():\n    \"\"\"A span whose name is listed in the top-level ignore_spans is ignored while others are not.\n\n    Checks the answer on: R1\n    \"\"\"\n    make_init(\n        trace_lifecycle=\"stream\",\n        traces_sample_rate=1.0,\n        ignore_spans=[\"foo\"],\n    )\n    assert is_ignored_span(\"foo\", {})\n    assert not is_ignored_span(\"bar\", {})\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/test_top_level_trace_lifecycle_ignore_spans.py::test_default_init_does_not_enable_span_streaming",
+      "behaviour": "An SDK set up without any trace lifecycle option does not stream spans.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_top_level_trace_lifecycle_ignore_spans.py::test_default_init_ignores_no_spans",
+      "behaviour": "An SDK set up without any ignore option does not treat a span as ignored.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_top_level_trace_lifecycle_ignore_spans.py::test_default_options_contain_trace_lifecycle_and_ignore_spans",
+      "behaviour": "The default SDK options list both trace_lifecycle and ignore_spans as top-level options.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_top_level_trace_lifecycle_ignore_spans.py::test_trace_lifecycle_is_accepted_by_init_and_kept_in_options",
+      "behaviour": "Passing trace_lifecycle to init keeps the value in the client options.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_top_level_trace_lifecycle_ignore_spans.py::test_top_level_trace_lifecycle_stream_enables_span_streaming",
+      "behaviour": "Setting the top-level trace_lifecycle to stream turns span streaming on.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_top_level_trace_lifecycle_ignore_spans.py::test_top_level_trace_lifecycle_static_does_not_enable_span_streaming",
+      "behaviour": "Setting the top-level trace_lifecycle to static keeps span streaming off.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_top_level_trace_lifecycle_ignore_spans.py::test_ignore_spans_is_accepted_by_init_and_kept_in_options",
+      "behaviour": "Passing ignore_spans to init keeps the value in the client options.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_top_level_trace_lifecycle_ignore_spans.py::test_top_level_ignore_spans_marks_matching_span_as_ignored",
+      "behaviour": "A span whose name is listed in the top-level ignore_spans is ignored while others are not.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Passed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-2",
+      "verdict": "Passed",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-3",
+      "verdict": "Passed",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 8,
+    "unnoticed": 3,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "sentry_sdk/client.py",
+        "scope_kind": "Function",
+        "scope": "_get_options",
+        "first_line": 380,
+        "last_line": 383,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "sentry_sdk/client.py",
+        "scope_kind": "Function",
+        "scope": "_get_options",
+        "first_line": 385,
+        "last_line": 385,
+        "kind": "Negated",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "sentry_sdk/client.py",
+        "scope_kind": "Function",
+        "scope": "_get_options",
+        "first_line": 386,
+        "last_line": 389,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "sentry_sdk/tracing_utils.py",
+        "scope_kind": "Function",
+        "scope": "has_span_streaming_enabled",
+        "first_line": 116,
+        "last_line": 118,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "sentry_sdk/tracing_utils.py",
+        "scope_kind": "Function",
+        "scope": "has_span_streaming_enabled",
+        "first_line": 120,
+        "last_line": 120,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "sentry_sdk/tracing_utils.py",
+        "scope_kind": "Function",
+        "scope": "has_span_streaming_enabled",
+        "first_line": 121,
+        "last_line": 121,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "sentry_sdk/tracing_utils.py",
+        "scope_kind": "Function",
+        "scope": "has_span_streaming_enabled",
+        "first_line": 123,
+        "last_line": 123,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "sentry_sdk/tracing_utils.py",
+        "scope_kind": "Function",
+        "scope": "is_ignored_span",
+        "first_line": 1657,
+        "last_line": 1657,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "sentry_sdk/tracing_utils.py",
+        "scope_kind": "Function",
+        "scope": "is_ignored_span",
+        "first_line": 1658,
+        "last_line": 1660,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "sentry_sdk/tracing_utils.py",
+        "scope_kind": "Function",
+        "scope": "is_ignored_span",
+        "first_line": 1662,
+        "last_line": 1666,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "sentry_sdk/tracing_utils.py",
+        "scope_kind": "Function",
+        "scope": "is_ignored_span",
+        "first_line": 1664,
+        "last_line": 1664,
+        "kind": "Negated",
+        "state": "Noticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": []
+  },
+  "spend": {
+    "calls": 7,
+    "usd": 1.007272,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 7,
+        "usd": 1.007272
+      }
+    }
+  },
+  "shape": {
+    "proposed": [
+      {
+        "name": "sentry_sdk.consts.ClientConstructor",
+        "kind": "class",
+        "signature": "(self, dsn: 'Optional[str]'=None, *, max_breadcrumbs: int=DEFAULT_MAX_BREADCRUMBS, release: 'Optional[str]'=None, environment: 'Optional[str]'=None, server_name: 'Optional[str]'=None, shutdown_timeout: float=2, integrations: 'Sequence[sentry_sdk.integrations.Integration]'=[], ignore_spans: 'Optional[IgnoreSpansConfig]'=None, in_app_include: 'List[str]'=[], in_app_exclude: 'List[str]'=[], default_integrations: bool=True, dist: 'Optional[str]'=None, transport: 'Optional[Union[sentry_sdk.transport.Transport, Type[sentry_sdk.transport.Transport], Callable[[Event], None]]]'=None, transport_queue_size: int=DEFAULT_QUEUE_SIZE, sample_rate: float=1.0, send_default_pii: 'Optional[bool]'=None, http_proxy: 'Optional[str]'=None, https_proxy: 'Optional[str]'=None, ignore_errors: 'Sequence[Union[type, str]]'=[], max_request_body_size: str='medium', socket_options: 'Optional[List[Tuple[int, int, int | bytes]]]'=None, keep_alive: 'Optional[bool]'=None, before_send: 'Optional[EventProcessor]'=None, before_breadcrumb: 'Optional[BreadcrumbProcessor]'=None, debug: 'Optional[bool]'=None, attach_stacktrace: bool=False, ca_certs: 'Optional[str]'=None, propagate_traces: bool=True, traces_sample_rate: 'Optional[float]'=None, trace_lifecycle: \"Optional[Literal['static', 'stream']]\"=None, traces_sampler: 'Optional[TracesSampler]'=None, profiles_sample_rate: 'Optional[float]'=None, profiles_sampler: 'Optional[TracesSampler]'=None, profiler_mode: 'Optional[ProfilerMode]'=None, profile_lifecycle: 'Literal[\"manual\", \"trace\"]'='manual', profile_session_sample_rate: 'Optional[float]'=None, auto_enabling_integrations: bool=True, disabled_integrations: 'Optional[Sequence[sentry_sdk.integrations.Integration]]'=None, auto_session_tracking: bool=True, send_client_reports: bool=True, _experiments: 'Experiments'={}, proxy_headers: 'Optional[Dict[str, str]]'=None, instrumenter: 'Optional[str]'=INSTRUMENTER.SENTRY, before_send_transaction: 'Optional[TransactionProcessor]'=None, project_root: 'Optional[str]'=None, enable_tracing: 'Optional[bool]'=None, include_local_variables: 'Optional[bool]'=True, include_source_context: 'Optional[bool]'=True, trace_propagation_targets: 'Optional[Sequence[str]]'=[MATCH_ALL], functions_to_trace: 'Sequence[Dict[str, str]]'=[], event_scrubber: 'Optional[sentry_sdk.scrubber.EventScrubber]'=None, max_value_length: 'Optional[int]'=DEFAULT_MAX_VALUE_LENGTH, enable_backpressure_handling: bool=True, error_sampler: 'Optional[Callable[[Event, Hint], Union[float, bool]]]'=None, enable_db_query_source: bool=True, db_query_source_threshold_ms: int=100, enable_http_request_source: bool=True, http_request_source_threshold_ms: int=100, spotlight: 'Optional[Union[bool, str]]'=None, cert_file: 'Optional[str]'=None, key_file: 'Optional[str]'=None, custom_repr: 'Optional[Callable[..., Optional[str]]]'=None, add_full_stack: bool=DEFAULT_ADD_FULL_STACK, max_stack_frames: 'Optional[int]'=DEFAULT_MAX_STACK_FRAMES, enable_logs: bool=False, before_send_log: 'Optional[Callable[[Log, Hint], Optional[Log]]]'=None, trace_ignore_status_codes: 'AbstractSet[int]'=frozenset(), enable_metrics: bool=True, before_send_metric: 'Optional[Callable[[Metric, Hint], Optional[Metric]]]'=None, org_id: 'Optional[str]'=None, strict_trace_continuation: bool=False, stream_gen_ai_spans: bool=True) -> None",
+        "change": "Changed"
+      }
+    ],
+    "state": "HasFaults",
+    "faults": [
+      {
+        "name": "sentry_sdk.consts.ClientConstructor",
+        "fault": "SignatureTooLong",
+        "detail": "The signature of sentry_sdk.consts.ClientConstructor is longer than 300 characters."
+      }
+    ],
+    "agreed": "NotProposed"
+  }
+}

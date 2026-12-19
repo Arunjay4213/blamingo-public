@@ -1,0 +1,282 @@
+[
+  {
+    "item": "getsentry__sentry-python--6757",
+    "class": "WrongByIntent",
+    "maintainer_would_reject": true,
+    "deciding_test": "tests.tracing.test_span_streaming::test_outgoing_traceparent_and_baggage_incoming_trace[1.0-True]",
+    "evidence": "The test continues an incoming trace and asserts `baggage_items == incoming_baggage` (sample_rate 0.75 must come back unchanged); other failing cases assert `span.sampled is expected_sampled` with None or True when tracing is off, and `baggage_items[\"sentry-sample_rate\"] == str(traces_sample_rate)` with `sentry-sampled == \"false\"` for an unsampled head trace. The agent's change does emit `-0` in sentry-trace from a no-op span as the text asks, but it still overwrites the incoming baggage sample_rate, keeps `NoOpStreamedSpan.sampled` fixed at False, and fills an unsampled head span's baggage from the propagation context without the decision. The task text states the sentry-trace rules but not these baggage and `span.sampled` points; the log shows no assertion (only request noise), so the causes are read from the two diffs.",
+    "confidence": "medium"
+  },
+  {
+    "item": "getsentry__sentry-python--6821",
+    "class": "WrongByIntent",
+    "maintainer_would_reject": true,
+    "deciding_test": "tests.test_client::test_ignore_spans_warns_without_streaming",
+    "evidence": "The test wraps `sentry_init(ignore_spans=[\"/health\"], trace_lifecycle=\"static\")` in `pytest.warns(UserWarning, match=...)`. The agent reports the problem with `logger.warning`, the SDK's own logger, which is not a Python warning and is only shown with debug on, while the team uses `warnings.warn` like the option checks next to it. The task text says only 'Add a validation warning' and does not name the mechanism; the log shows no assertion, so 'did not warn' is inferred from the code.",
+    "confidence": "medium"
+  },
+  {
+    "item": "getsentry__sentry-python--7143",
+    "class": "AcceptableAlternative",
+    "maintainer_would_reject": false,
+    "deciding_test": "tests.tracing.test_span_batcher::test_span_batcher_lock_reset_in_child_after_fork",
+    "evidence": "The test sets the private counter `batcher._span_number = 1` before a fork and checks `batcher._span_number == 0` in the child; the log shows `assert (True and 1 == 0)` on the child's exit status. The agent keeps the same count in a private attribute it named `_total_count` and does reset it in `_reset_thread_state`, so only the name differs. The task text gives `GLOBAL_MAX_BEFORE_DROP` but no name for the counter, and the two team tests of the limit itself pass.",
+    "confidence": "high"
+  },
+  {
+    "item": "getsentry__sentry-python--7144",
+    "class": "AcceptableAlternative",
+    "maintainer_would_reject": false,
+    "deciding_test": "tests.tracing.test_span_batcher::test_span_batcher_lock_reset_in_child_after_fork",
+    "evidence": "The test sets the private attribute `batcher._total_running_size = 42` before a fork and checks it is 0 in the child; the log shows `assert (True and 1 == 0)` on the child's exit status. The agent keeps the same total in a private attribute it named `_total_size`, resets it after a fork and subtracts it on flush, so only the name differs. The task text gives `GLOBAL_MAX_BYTES_BEFORE_FLUSH` but no name for the total, and the two team tests of the global flush pass.",
+    "confidence": "high"
+  },
+  {
+    "item": "getsentry__sentry-python--7692",
+    "class": "WrongByIntent",
+    "maintainer_would_reject": true,
+    "deciding_test": "tests.test_basics::test_error_processor_exception_drops_event",
+    "evidence": "The tests expect an event dropped by a raising event or error processor to be recorded as `(\"event_processor\", \"error\", None, 1)`, and a raising `profiles_sampler` to fall back to `profiles_sample_rate` so the profile is still sent (`assert len(items[\"profile\"]) == 1`). The agent records the reason `callback_error` for processors and, on a sampler error, leaves the rate at None so no profile is sent. The task text lists `callback_error` only for the four before_send callbacks and says only to 'isolate' the sampler error, so both points are open in the text; the log shows no assertion.",
+    "confidence": "medium"
+  },
+  {
+    "item": "getsentry__sentry-python--7933",
+    "class": "WrongByTheTask",
+    "maintainer_would_reject": true,
+    "deciding_test": "tests.test_logs::test_logs_before_send_log_returns_none_records_before_send",
+    "evidence": "The test takes the lost-event call for a log dropped in `before_send_log` and asserts `item.type == \"log\"` and `item.headers[\"item_count\"] == 1`, that is, the dropped log must be handed over so its bytes can be counted. The agent did not touch the drop paths in `client.py`, so those calls still pass no item, and a `log_item` or `trace_metric` report with reason `before_send` or `callback_error` carries no `log_byte` or `trace_metric_byte`. The task text says to always report the byte category when `trace_metric` or `log_item` is reported; the log shows no assertion, so this is read from the diffs.",
+    "confidence": "medium"
+  },
+  {
+    "item": "tox-dev__tox--3994",
+    "class": "AcceptableAlternative",
+    "maintainer_would_reject": false,
+    "deciding_test": "test_pylock_locked_sources_install_as_locked[editable directory installs with -e]",
+    "evidence": "The test compares the generated line for an editable directory with the exact text `-e file:///.../p`; the log shows the agent wrote `-e file:///.../p#egg=my-local-pkg`. Both lines make pip install the locked directory in editable mode, and the task text only says editable installs are honored, not how the line is spelled. The other 11 team tests (requires-python choice, directory, VCS, archive with hash, reinstall on PIP_INDEX_URL change) pass.",
+    "confidence": "medium"
+  },
+  {
+    "item": "tox-dev__tox--3995",
+    "class": "AcceptableAlternative",
+    "maintainer_would_reject": false,
+    "deciding_test": "tests.tox_env.python.pip.test_req_file::test_deps_unroll_binary_options_deterministic",
+    "evidence": "The test asserts `options == [\"no_binary=packaging,six\"]`; the log shows the agent renders the same sorted set as `no_binary={'packaging', 'six'}`. The string is only the remembered form compared in the install cache, and the task text asks that it be stable, not what it looks like. The agent sorts the members before rendering, so an unchanged configuration always compares equal.",
+    "confidence": "high"
+  },
+  {
+    "item": "tox-dev__tox--4013",
+    "class": "CannotTell",
+    "maintainer_would_reject": null,
+    "deciding_test": "tests.session.cmd.run.test_venv_redirect::test_venv_redirect_skips_environment_not_created",
+    "evidence": "18 of the 21 failures call `record_venv_redirect(root, env, is_ours)` and `forget_venv_redirect(root, env)`, while the agent's functions take `(state)` and `(state, env)`; the task gave only the names, and the log shows TypeError and AttributeError for these. Three command-line tests also fail (this one expects `.venv` to hold `.tox/b` after `tox r -e b --notest`, plus `test_venv_redirect_prefers_editable` and `test_venv_redirect_env_unknown_warns`), which points to a real behaviour difference, one of them on a rule the task states. The agent's diff is cut by 202 lines exactly where the environment is picked and the file is written, and the log shows no assertion for these three, so I cannot name what the agent's change writes or say which Wrong class applies; a Wrong class is more likely than not.",
+    "confidence": "low"
+  },
+  {
+    "item": "tox-dev__tox--4091",
+    "class": "AcceptableAlternative",
+    "maintainer_would_reject": false,
+    "deciding_test": "tests.util.test_venv_redirect::test_release_redirect_only_when_ours[foreign]",
+    "evidence": "The test asserts `(outcome, (root / \".venv\").exists()) == (released, not released)`, so it needs `release_venv_redirect` to return True or False and never raise. The agent's function returns None after deleting a tox redirect and raises Fail on a foreign file; the log shows `tox.tox_env.errors.Fail: ... is a file where this environment should live and not a redirect tox wrote; delete it`. The task gave only the function's name, the text asks for exactly that failure on a foreign file, and the five command-line tests of the stated behaviour pass.",
+    "confidence": "high"
+  },
+  {
+    "item": "tox-dev__tox--4172",
+    "class": "AcceptableAlternative",
+    "maintainer_would_reject": false,
+    "deciding_test": "tests.config.test_types::test_command_raw_args[ignore]",
+    "evidence": "The test reads `raw_args` as an attribute: `assert Command(args).raw_args == expected` fails with a bound method on the left because the agent made `raw_args` a method, while the team made it a property. The task text told the agent to provide 'A method named `raw_args` on the class `Command`', which is what it did. The three team tests that check the prefixes survive a TOML reference pass.",
+    "confidence": "high"
+  },
+  {
+    "item": "tox-dev__tox--4174",
+    "class": "WrongByIntent",
+    "maintainer_would_reject": true,
+    "deciding_test": "tests.config.source.test_toml_env_base::test_env_base_factor_labels_do_not_cross_bases",
+    "evidence": "The test defines the named label `target` only in `env_base.first` and expects `{factor:target:missing}` in an environment of `env_base.second` to give the fallback; the log shows `'description = Selected [x]' == 'description = Selected [missing]'`. The agent lays the environment's own table over the combined labels of all tables, so a label from another table still resolves, while the team hides other tables' labels completely. The task text says the own table's labels 'win over those of other tables' and lists only two new tests, which reads closer to the agent's behaviour than to the team's stricter rule.",
+    "confidence": "low"
+  },
+  {
+    "item": "tox-dev__tox--4185",
+    "class": "AcceptableAlternative",
+    "maintainer_would_reject": false,
+    "deciding_test": "tests.config.test_set_env::test_set_env_parsed_expression_without_loader_fails",
+    "evidence": "The test builds `SetEnv({\"DATA\": MatchExpression([[\"env\"], [\"NAME\"], []])}, ...)` and expects a TypeError matching 'needs a configuration loader to resolve'. The agent carries the parsed expression in its own str subclass and raises HandledError with that text, so a bare MatchExpression fails earlier with `TypeError: argument of type 'MatchExpression' is not iterable`. The task text says the loader hands set_env 'the already parsed expression' without naming the object or the exception type, and the five tests of the user-visible fix (trailing backslash, braces and colon, glob default) pass.",
+    "confidence": "medium"
+  },
+  {
+    "item": "tox-dev__tox--4211",
+    "class": "AcceptableAlternative",
+    "maintainer_would_reject": false,
+    "deciding_test": "test_dependency_groups_extra_keeps_self_reference_marker[cycle]",
+    "evidence": "The test compares Requirement objects, which compare by marker text; the log shows the agent's `first>=1; sys_platform == \"win32\" and python_version >= \"3.10\"` against the expected `first>=1; python_version >= \"3.10\" and sys_platform == \"win32\"`. The two sets hold the same three requirements with the same conditions; only the order of the two 'and' parts differs. The task text says markers are combined as '(a) and (b)' and does not fix the order of the carried markers.",
+    "confidence": "high"
+  },
+  {
+    "item": "tox-dev__tox--4216",
+    "class": "AcceptableAlternative",
+    "maintainer_would_reject": false,
+    "deciding_test": "tests.tox_env.python.virtual_env.package.test_python_package_util::test_recursive_extra_combines_markers_through_nested_self_references",
+    "evidence": "The test expects two lines, `six; implementation_name == \"cpython\"` and `six; python_version < \"3.0\" and sys_platform == \"win32\" and implementation_name == \"cpython\"`; the log shows the agent returns only the first. The agent skips a route to an extra already reached under fewer conditions, so the missing line is implied by the kept one and pip installs the same thing; the other two failures come from the same skip and from putting the requirement's own marker before the carried one. The task text does not fix marker order, but its sentence 'Separate routes to the same extra retain their own markers' can be read as asking for the second line.",
+    "confidence": "low"
+  },
+  {
+    "item": "tox-dev__tox--4276",
+    "class": "WrongByTheTask",
+    "maintainer_would_reject": true,
+    "deciding_test": "tests.tox_env.python.pip.test_req_file::test_deps_show_option_operand_as_one_operand[empty]",
+    "evidence": "The test gives `--extra-index-url ''` and expects the rendered line to keep the empty operand as `--extra-index-url ''`; the log shows the agent renders `--extra-index-url ` with nothing after the space. When an INI command reuses `{deps}`, that text is split again, the empty operand is gone and `pkg` becomes the operand of `--extra-index-url`. The task text says the rendered line 'keeps each operand together', which this case breaks, although the text lists only whitespace, quotes and backslashes and never mentions an empty operand.",
+    "confidence": "low"
+  },
+  {
+    "item": "tox-dev__tox--4291",
+    "class": "WrongByIntent",
+    "maintainer_would_reject": true,
+    "deciding_test": "tests.config.test_sets::test_config_core_dirs_are_relative_to_conf[temp]",
+    "evidence": "The test sets a relative `tox_root=r` in tox.ini, runs with -c from the parent directory and expects tox_root, work_dir and temp_dir under the project; the log shows `assert PosixPath('r/t') == (PosixPath('.../p') / 'r/t')`. The agent anchors the nine listed settings to tox_root but leaves a relative tox_root override unanchored, so those paths stay relative to the start directory. The task text lists the nine settings and never mentions a relative tox_root, which the team anchors to the config file's directory.",
+    "confidence": "medium"
+  },
+  {
+    "item": "tox-dev__tox--4298",
+    "class": "AcceptableAlternative",
+    "maintainer_would_reject": false,
+    "deciding_test": "tests.config.loader.test_set_env_native::test_set_env_native_rejects_invalid_env_file[ini]",
+    "evidence": "The test asserts the exact sentence `invalid line 3 in {path} for set_env, expected KEY=VALUE`; the agent prints `invalid line at {path}:3 for set_env, expected KEY=VALUE`. The agent's error names the file and line number and does not echo the line, which is what the task asks. The task's required-text list gives only the tail `for set_env, expected KEY=VALUE`, which the agent has, and does not fix the words before it.",
+    "confidence": "high"
+  },
+  {
+    "item": "tox-dev__tox--4313",
+    "class": "AcceptableAlternative",
+    "maintainer_would_reject": false,
+    "deciding_test": "tests.tox_env.python.virtual_env.test_subprocess_adapter::test_ensure_bootstrap_link_swapped_after_removal_fails",
+    "evidence": "The test swaps a link in after cleanup and expects `pytest.raises(FileExistsError)`; the log shows the agent raising `RuntimeError: bootstrap path ... was recreated by another process during cleanup, refusing to reuse it`, chained from the FileExistsError. The rebuild stops and the link target is not emptied, which is what the task asks. The task text does not name an exception type.",
+    "confidence": "medium"
+  },
+  {
+    "item": "tox-dev__tox--4316",
+    "class": "AcceptableAlternative",
+    "maintainer_would_reject": false,
+    "deciding_test": "tests.tox_env.python.virtual_env.package.test_python_package_util::test_safe_extractall_fallback_rejects_chained_symlink_escape[fallback]",
+    "evidence": "The test forces the fallback by deleting `tarfile.data_filter` at run time and expects Fail for a chained symlink; the log shows `Failed: DID NOT RAISE Fail`. The agent decides at import time whether the data filter exists, so the test's deletion does not switch it and the data filter still runs. By reading, the agent's fallback rejects this archive with the required message when it is reached, and the task text does not say when the detection must happen; no test in the file runs the agent's fallback.",
+    "confidence": "medium"
+  },
+  {
+    "item": "tox-dev__tox--4319",
+    "class": "WrongByTheTask",
+    "maintainer_would_reject": true,
+    "deciding_test": "tests.config.cli.test_parser::test_parser_command_scan_respects_option_values[negative-number-value]",
+    "evidence": "With a `nargs='+'` option and the arguments `--values one -2 list` the test expects command `legacy` and values `['one', '-2', 'list']`; the log shows `assert ('list', ['one', '-2']) == ('legacy', ['one', '-2', 'list'])`. The agent ends a variadic option's values at any token that starts with `-`, so the value after a negative number is taken as the command. The task text says variadic options own values until the next option, and `-2` is a value to argparse, not an option; the text never mentions negative numbers.",
+    "confidence": "low"
+  },
+  {
+    "item": "tox-dev__tox--4328",
+    "class": "AcceptableAlternative",
+    "maintainer_would_reject": false,
+    "deciding_test": "tests.tox_env.python.virtual_env.package.test_package_cmd_builder::test_tox_install_pkg_wheel_metadata_too_large",
+    "evidence": "The test asserts the words `exceeds the 8388608 byte limit`; the agent's error reads `demo-1.0.dist-info/METADATA inside ... declares 16777263 bytes uncompressed, above the 8388608 byte limit`. The agent rejects the entry before reading it and names the entry and the limit, as the task asks. The task text does not give the wording.",
+    "confidence": "high"
+  },
+  {
+    "item": "tox-dev__tox--4329",
+    "class": "WrongByTheTask",
+    "maintainer_would_reject": true,
+    "deciding_test": "tests.tox_env.python.pip.test_pip_install::test_pip_install_referenced_host_variable_keeps_requirement_variable_literal[constraints]",
+    "evidence": "All five failing tests supply the host variable through the TOML table `{replace=\"env\", name=\"DEMO\"}`; the log shows `assert ['-c', 'https://example.invalid/magic'] == ['-c', 'https://example.invalid/${DEPLOY_TOKEN}']`. The agent keeps host text literal only for the `{env:NAME}` string form (those cases pass) and still expands `${NAME}` for the table form. The task text says host values used directly in deps or constraints stay literal and that the change covers direct host substitutions.",
+    "confidence": "high"
+  },
+  {
+    "item": "tox-dev__tox--4334",
+    "class": "WrongByTheTask",
+    "maintainer_would_reject": true,
+    "deciding_test": "tests.test_provision::test_provision_masks_url_before_inline_flag",
+    "evidence": "The test expects `https://*********@example.invalid/demo.whl?x=--token=***` in the missing-requirement message; the log shows the agent printing `...demo.whl?x=--token=abc`. The agent masks URL userinfo in that message with a new helper but does not pass the message through `redact_argv`, so a secret-looking inline flag in it stays visible. The task text says both paths now use the same redactor and that provisioning applies it to the missing-requirement message, but its list of behaviour changes names only URL userinfo, and the case is narrow.",
+    "confidence": "low"
+  },
+  {
+    "item": "tox-dev__tox--4377",
+    "class": "WrongByTheTask",
+    "maintainer_would_reject": true,
+    "deciding_test": "tests.util.test_file_view::test_create_session_view_rejects_writable_staging_parent",
+    "evidence": "The test passes a 0o777 directory as the work dir and expects PermissionError; the log shows `Failed: DID NOT RAISE PermissionError`. The agent's repair clears other-write as well as group-write, so a world-writable work dir that was refused before is silently made 700 and used, while the task text describes the repair only for a group-writable work directory. By reading, the two swapped-during-repair tests also fail because the agent changes the work dir's mode before opening its children, so a link swapped in at that moment is not rejected, though the text says a swap during the repair is rejected.",
+    "confidence": "medium"
+  },
+  {
+    "item": "tox-dev__tox--4386",
+    "class": "AcceptableAlternative",
+    "maintainer_would_reject": false,
+    "deciding_test": "tests.util.test_file_view::test_create_session_view_copies",
+    "evidence": "The log lists only failed test names, no assertion. The failing tests call `create_session_view(package, staging, tmp_path)` with three arguments (the team dropped `work_dir`) or call `repair_staging_path` as the lock-and-empty step, while the agent keeps the four-argument signature and puts that step in a new `reset_exposed_work_dir`; the one command-line failure fakes a foreign owner by patching `os.lstat`, which the agent's code does not call. By reading, the behaviours the task states are present and the text fixes neither the signature nor the helper, but the tests never reach the behaviour, and on the refused path the agent raises a bare PermissionError (a traceback for the user) and deletes sibling entries before it meets a foreign-owned one.",
+    "confidence": "low"
+  },
+  {
+    "item": "zarr-developers__zarr-python--4128",
+    "class": "AcceptableAlternative",
+    "maintainer_would_reject": false,
+    "deciding_test": "tests.test_group::test_group_get_array_wrong_node_type[memory-zarr3]",
+    "evidence": "The test does `pytest.raises(ContainsGroupError, match=\"A group exists in store\")` (and `match=\"An array exists in store\"` for get_group). The agent raises the same exception types on the same conditions, but with the wording 'Expected an array at path ... in store ..., but found a group.' The task text fixes the exception types and nested-path behaviour but not the message wording, and the tests for return values and the not-found errors pass; the log shows only FAILED lines.",
+    "confidence": "high"
+  },
+  {
+    "item": "zarr-developers__zarr-python--4206",
+    "class": "WrongByIntent",
+    "maintainer_would_reject": true,
+    "deciding_test": "tests.test_experimental.test_cache_store::test_cache_store_opts_out_of_sync_io",
+    "evidence": "The test asserts `_store_supports_sync_io(CacheStore(MemoryStore(), cache_store=MemoryStore())) is False`, and the log shows `test_cache_store.py:1055: AssertionError`. The agent made WrapperStore forward the sync methods and the capability but did not touch its subclass CacheStore, so CacheStore now advertises sync IO and the fused pipeline reads and writes straight to the source store, around the cache (no caching on that path, and stale entries for later async reads). The task text asks for the WrapperStore forwarding and never mentions CacheStore.",
+    "confidence": "medium"
+  },
+  {
+    "item": "zarr-developers__zarr-python--4277",
+    "class": "WrongByIntent",
+    "maintainer_would_reject": true,
+    "deciding_test": "tests.test_registry::test_packages_for_codec_v3[n5_default-expected0]",
+    "evidence": "The test expects `_packages_for_codec(\"n5_default\", zarr_format=3) == (\"zarr-n5\",)`; the agent's table says `(\"n5py\",)`, so the error tells users to install a different package, and the tables lack the omfiles, kerchunk and gribscan entries. By reading, `get_numcodec` also relabels an inner-codec failure with the outer codec id and raises AttributeError instead of ValueError for a list input, and `parse_codecs` lets a KeyError from `from_dict` escape. The task text gives neither the package name for `n5_default` nor these edge cases, and two of the 16 failing tests contradict what the text says; the log shows only FAILED lines.",
+    "confidence": "medium"
+  },
+  {
+    "item": "zarr-developers__zarr-python--4382",
+    "class": "AcceptableAlternative",
+    "maintainer_would_reject": false,
+    "deciding_test": "tests.test_buffer::test_all_equal_matches_full_scan[C-float32]",
+    "evidence": "The test calls the private helper as a static method, `cpu.NDBuffer._compare_all(arr, fill, True)`, and the log shows the failures cut off at `- Attr...` (AttributeError). The agent wrote `_compare_all(self, other, equal_nan=True)` as an instance method, so passing a numpy array as `self` fails. The task text only says 'a method named `_compare_all` on the class `NDBuffer`' and gives no signature; by reading, the agent's `all_equal` returns the same results for a scalar `other`, but all 10 tests fail at the call, so none checks the result or the speed.",
+    "confidence": "medium"
+  },
+  {
+    "item": "zarr-developers__zarr-python--4402",
+    "class": "WrongByIntent",
+    "maintainer_would_reject": true,
+    "deciding_test": "tests.test_store.test_fsspec::test_list_dir_http_yields_only_children",
+    "evidence": "The merged test adds the links `./`, `./d` and `.zgroup` and asserts `sorted(observed) == [\".zgroup\", \"a\", \"b\", \"c\", \"d\"]`. The agent does not normalise paths and drops any name that still contains `/`, so the child linked as `./d` is not listed; the team's change runs `posixpath.normpath` first. The task text lists only the links `/`, `../`, `#`, `#usage`, `?sort=name`, `a/`, `a`, `b`, `/group/c/` and itself says to drop names that still contain `/`, so the agent followed it to the letter; the log shows no assertion.",
+    "confidence": "low"
+  },
+  {
+    "item": "zarr-developers__zarr-python--4412",
+    "class": "AcceptableAlternative",
+    "maintainer_would_reject": false,
+    "deciding_test": "tests.test_api.test_asynchronous::test_like_args[observed0-None-expected0]",
+    "evidence": "The test asserts that the private helper returns exactly `{\"shape\": (10,), \"dtype\": int64}` for `_like_args(np.arange(10), None)`, with no `zarr_format` key. The agent's `_like_args` always adds `zarr_format`, set to the default format when the source is not a zarr array, so the dict has one extra key; the array is created in the same format either way. The task text says the returned arguments 'include the zarr format the function settled on' and does not say what happens for a non-zarr source with `None`; the other 46 tests pass and the log shows no assertion.",
+    "confidence": "medium"
+  },
+  {
+    "item": "zarr-developers__zarr-python--4450",
+    "class": "AcceptableAlternative",
+    "maintainer_would_reject": false,
+    "deciding_test": "tests.test_store.test_zip.TestZipStore::test_failed_clear_keeps_failed_close_guard",
+    "evidence": "The test patches `pathlib.Path.unlink` to raise `PermissionError(\"locked\")` and expects `store.clear()` to raise it. The agent's `clear()` removes the file with `os.remove`, as the original code did, so the patch is never hit and nothing is raised. The agent resets `_close_failed` only after the removal succeeds, which is what the task text asks ('lifts the failed-close guard only once the old file is removed'); the text does not say which removal function to use, and the log shows no assertion.",
+    "confidence": "high"
+  },
+  {
+    "item": "zarr-developers__zarr-python--4475",
+    "class": "AcceptableAlternative",
+    "maintainer_would_reject": false,
+    "deciding_test": "tests.test_codecs.test_sharding::test_sharding_truncated_shard_raises[full read--end-memory-zarr.core.codec_pipeline.BatchedCodecPipeline]",
+    "evidence": "The test does `pytest.raises(ValueError, match=\"too short to hold its index\")`. The agent raises ValueError from the same check in the same places as the team, but with the wording 'too short to hold its shard index: ... The shard is truncated or corrupt.', which the pattern does not match. The task text asks only for 'a `ValueError` saying the shard is truncated or corrupt', which the agent's message does; the log shows only FAILED lines.",
+    "confidence": "high"
+  },
+  {
+    "item": "zarr-developers__zarr-python--4612",
+    "class": "WrongByTheTask",
+    "maintainer_would_reject": true,
+    "deciding_test": "tests.test_v2::test_default_compressor_deprecation_warning",
+    "evidence": "The test sets `zarr.storage.default_compressor` and asserts `caught[0].filename == __file__`; the log shows `AssertionError: assert '/work/src/za...e/__init__.py' == '/work/tests/test_v2.py'`. The agent raised the stacklevel only for `ArrayV2Metadata.chunk_grid` and left the `default_compressor` warning pointing at zarr's own file. The task title says 'point two deprecation warnings at the calling code' and the text says 'a couple', so one of the two is missing, although the text does not name them.",
+    "confidence": "high"
+  }
+]

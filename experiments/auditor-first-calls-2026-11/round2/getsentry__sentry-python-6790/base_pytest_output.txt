@@ -1,0 +1,19 @@
+FFF....                                                                  [100%]
+=================================== FAILURES ===================================
+________________ test_experiments_declare_a_data_collection_key ________________
+tests/test_data_collection_experiment_flag.py:40: in test_experiments_declare_a_data_collection_key
+    assert "data_collection" in fields
+E   AssertionError: assert 'data_collection' in {'max_spans': Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='int', ctx=Load()), ctx=Load()), 'max_fla...ling_auto_start': Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='bool', ctx=Load()), ctx=Load()), ...}
+___________ test_data_collection_experiment_key_is_an_optional_bool ____________
+tests/test_data_collection_experiment_flag.py:49: in test_data_collection_experiment_key_is_an_optional_bool
+    assert "data_collection" in fields
+E   AssertionError: assert 'data_collection' in {'max_spans': Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='int', ctx=Load()), ctx=Load()), 'max_fla...ling_auto_start': Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='bool', ctx=Load()), ctx=Load()), ...}
+________ test_data_collection_key_sits_beside_existing_experiment_keys _________
+tests/test_data_collection_experiment_flag.py:61: in test_data_collection_key_sits_beside_existing_experiment_keys
+    assert "data_collection" in fields
+E   AssertionError: assert 'data_collection' in {'max_spans': Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='int', ctx=Load()), ctx=Load()), 'max_fla...ling_auto_start': Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='bool', ctx=Load()), ctx=Load()), ...}
+=========================== short test summary info ============================
+FAILED tests/test_data_collection_experiment_flag.py::test_experiments_declare_a_data_collection_key
+FAILED tests/test_data_collection_experiment_flag.py::test_data_collection_experiment_key_is_an_optional_bool
+FAILED tests/test_data_collection_experiment_flag.py::test_data_collection_key_sits_beside_existing_experiment_keys
+3 failed, 4 passed in 0.67s

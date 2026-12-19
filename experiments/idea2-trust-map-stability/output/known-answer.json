@@ -1,0 +1,131 @@
+{
+  "checks": [
+    {
+      "check": "counted tasks and passes per area equal the generated ones",
+      "detail": "recovered {'SYNTHETIC/planted:SYNTHETIC/area_a': (11, 40), 'SYNTHETIC/planted:SYNTHETIC/area_b': (16, 40), 'SYNTHETIC/planted:SYNTHETIC/area_c': (25, 40), 'SYNTHETIC/planted:SYNTHETIC/area_d': (30, 40), 'SYNTHETIC/planted:SYNTHETIC/area_e': (30, 40), 'SYNTHETIC/planted:SYNTHETIC/area_f': (40, 40)}, generated {'SYNTHETIC/planted:SYNTHETIC/area_a': (11, 40), 'SYNTHETIC/planted:SYNTHETIC/area_b': (16, 40), 'SYNTHETIC/planted:SYNTHETIC/area_c': (25, 40), 'SYNTHETIC/planted:SYNTHETIC/area_d': (30, 40), 'SYNTHETIC/planted:SYNTHETIC/area_e': (30, 40), 'SYNTHETIC/planted:SYNTHETIC/area_f': (40, 40)}",
+      "ok": true
+    },
+    {
+      "check": "SYNTHETIC/planted:SYNTHETIC/area_a rate within 3 standard errors of planted 0.2",
+      "detail": "11/40 = 0.275, 3 SE = 0.190",
+      "ok": true
+    },
+    {
+      "check": "SYNTHETIC/planted:SYNTHETIC/area_b rate within 3 standard errors of planted 0.4",
+      "detail": "16/40 = 0.400, 3 SE = 0.232",
+      "ok": true
+    },
+    {
+      "check": "SYNTHETIC/planted:SYNTHETIC/area_c rate within 3 standard errors of planted 0.6",
+      "detail": "25/40 = 0.625, 3 SE = 0.232",
+      "ok": true
+    },
+    {
+      "check": "SYNTHETIC/planted:SYNTHETIC/area_d rate within 3 standard errors of planted 0.75",
+      "detail": "30/40 = 0.750, 3 SE = 0.205",
+      "ok": true
+    },
+    {
+      "check": "SYNTHETIC/planted:SYNTHETIC/area_e rate within 3 standard errors of planted 0.85",
+      "detail": "30/40 = 0.750, 3 SE = 0.169",
+      "ok": true
+    },
+    {
+      "check": "SYNTHETIC/planted:SYNTHETIC/area_f rate within 3 standard errors of planted 0.97",
+      "detail": "40/40 = 1.000, 3 SE = 0.081",
+      "ok": true
+    },
+    {
+      "check": "median split-half Spearman at least 0.8",
+      "detail": "median 0.899 over 2000 splits",
+      "ok": true
+    },
+    {
+      "check": "SYNTHETIC/planted:SYNTHETIC/area_a label agreement within 0.03 of exact hypergeometric",
+      "detail": "empirical 1.000, exact 1.000",
+      "ok": true
+    },
+    {
+      "check": "SYNTHETIC/planted:SYNTHETIC/area_b label agreement within 0.03 of exact hypergeometric",
+      "detail": "empirical 1.000, exact 1.000",
+      "ok": true
+    },
+    {
+      "check": "SYNTHETIC/planted:SYNTHETIC/area_c label agreement within 0.03 of exact hypergeometric",
+      "detail": "empirical 0.498, exact 0.486",
+      "ok": true
+    },
+    {
+      "check": "SYNTHETIC/planted:SYNTHETIC/area_d label agreement within 0.03 of exact hypergeometric",
+      "detail": "empirical 0.728, exact 0.727",
+      "ok": true
+    },
+    {
+      "check": "SYNTHETIC/planted:SYNTHETIC/area_e label agreement within 0.03 of exact hypergeometric",
+      "detail": "empirical 0.710, exact 0.727",
+      "ok": true
+    },
+    {
+      "check": "SYNTHETIC/planted:SYNTHETIC/area_f label agreement within 0.03 of exact hypergeometric",
+      "detail": "empirical 1.000, exact 1.000",
+      "ok": true
+    },
+    {
+      "check": "mean of median Spearman between -0.15 and 0.15",
+      "detail": "mean 0.088; medians [0.05, 0.25, 0.16, -0.09, -0.02, -0.05, 0.52, -0.09, -0.19, 0.21, 0.18, -0.21, 0.12, 0.31, 0.38, 0.37, -0.39, 0.03, 0.25, -0.04]",
+      "ok": true
+    },
+    {
+      "check": "every split's halves were disjoint and complete",
+      "detail": "split_once asserts it on each area of each split",
+      "ok": true
+    }
+  ],
+  "ka1_split_half": {
+    "areas": [
+      "SYNTHETIC/planted:SYNTHETIC/area_a",
+      "SYNTHETIC/planted:SYNTHETIC/area_b",
+      "SYNTHETIC/planted:SYNTHETIC/area_c",
+      "SYNTHETIC/planted:SYNTHETIC/area_d",
+      "SYNTHETIC/planted:SYNTHETIC/area_e",
+      "SYNTHETIC/planted:SYNTHETIC/area_f"
+    ],
+    "label_agreement_by_area": {
+      "SYNTHETIC/planted:SYNTHETIC/area_a": 1.0,
+      "SYNTHETIC/planted:SYNTHETIC/area_b": 1.0,
+      "SYNTHETIC/planted:SYNTHETIC/area_c": 0.498,
+      "SYNTHETIC/planted:SYNTHETIC/area_d": 0.728,
+      "SYNTHETIC/planted:SYNTHETIC/area_e": 0.7095,
+      "SYNTHETIC/planted:SYNTHETIC/area_f": 1.0
+    },
+    "label_agreement_pooled": 0.8225833333333333,
+    "rho_mean": 0.8906094627785831,
+    "rho_median": 0.898645105261295,
+    "rho_share_at_least_pass": 0.998,
+    "rho_undefined_splits": 0,
+    "splits": 2000
+  },
+  "ka2_medians": [
+    0.046966821831386216,
+    0.25044280696986404,
+    0.15765029924453478,
+    -0.09240616554505462,
+    -0.01577332521561097,
+    -0.04622711850713476,
+    0.5236349380886428,
+    -0.09090909090909091,
+    -0.19082154295141984,
+    0.2107451805804535,
+    0.18407283221172127,
+    -0.20658356100321165,
+    0.1240762854377386,
+    0.30831362587051625,
+    0.3819187533841678,
+    0.373237917677155,
+    -0.39139018192821845,
+    0.030802055181684874,
+    0.2541284722329361,
+    -0.04411764705882353
+  ],
+  "ok": true
+}

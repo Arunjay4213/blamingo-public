@@ -1,0 +1,10 @@
+plan from sonnet-working: 23 tasks with 3 to 3 Graded attempts each; 7 never passed, 15 always passed, 1 vary; mean cost per attempt $0.0548
+outcome planned: Tests. An attempt passes when the hidden tests pass.
+The held-out set is taken to be like these tasks. Power is the share of 2000 simulated runs in which the pass rate condition holds (gap above 0, permutation test p <= 0.05). Each run draws each task's pass share from what its attempts leave possible, Beta(passes + 1, fails + 1), so a task that passed every attempt may still fail some.
+  NeverToAlways: the 2 tasks with the lowest pass share pass every attempt with the fix. This is the effect the rule asks a run to be able to show.
+  VaryingRise: every task that varies passes 30% of attempts more often with the fix. Shown beside it.
+
+3 rounds: power 0.17 for NeverToAlways, 0.02 for VaryingRise; 138 attempts to run, expected to cost $7.56
+to run: the cells of both arms on the 23 held-out tasks that the baseline has not Graded, a task whose baseline attempts all errored included. The expected cost is them at the mean cost measured under this label; a fix arm has cost more.
+With a power below 0.8, a proof can still accept a fix, and one that shows no gain ends Inconclusive(TooLittlePowerToRuleOutAGain), never Rejected(NoPassRateGain).
+A proof runs 3 rounds: give --outcome Tests; prove records the rounds and the outcome before the run and judges once, on them.

@@ -1,0 +1,388 @@
+# zarr-developers__zarr-python-4316 lint-none attempt-12
+
+variant: {'name': 'none'}
+model claude-opus-5-5, effort medium, image blamingo-lint/zarr-developers__zarr-python:977c6bb74c6e84b9
+cost {'kind': 'Measured', 'usd': 0.19721}, turns 15
+instruction files loaded: []
+
+## The task as the agent saw it
+fix(sharding): flatten any multi-dim value for coordinate selections in partial writes
+
+## Summary
+
+Fix a dumb singleton dimension bug that breaks oindex with mixed np.array / integer components with the sharding codec.
+
+Closes #4315 
+
+Claude wrote this, see the original PR here: https://github.com/d-v-b/zarr-python/pull/320
+
+## The issue this pull request closes (#4315): bug(indexing): oindex with mixed numpy array and integer indexing fails
+
+this looks good, i'm going to approve + merge. there's a remaining bugged case that I will fix in a follow-up PR:
+
+```python
+import numpy as np, zarr
+from zarr.storage import MemoryStore
+from zarr.codecs import ShardingCodec, BytesCodec
+
+a = zarr.create_array(
+    MemoryStore(), shape=(4, 4, 4), chunks=(2, 4, 4), dtype="int32",
+    serializer=ShardingCodec(chunk_shape=(2, 2, 2), codecs=(BytesCodec(),)),
+    compressors=None, fill_value=0,
+)
+a[:] = np.arange(64, dtype="int32").reshape(4, 4, 4)
+a.oindex[np.array([3, 1, 2]), 1, np.array([0, 2])] = np.arange(6, dtype="int32").reshape(3, 2)
+# ValueError: shape mismatch: value array of shape (1,2) could not be broadcast to indexing result of shape (1,)
+```
+
+_Originally posted by @d-v-b in https://github.com/zarr-developers/zarr-python/issues/4284#issuecomment-5537831542_
+
+This change is pull request #4316.
+
+Make the change described above in this repository, then stop. Each shell command you run is run by bash in a new container, where this repository is at the same path as here and there is no network. Pipes, redirects, `&&` and variables work as in any shell. Files a command changes in the repository are kept and are part of your change. Nothing else is kept from one call to the next: each call starts in the root of the repository with the same environment, /tmp is emptied, and processes left running are stopped. Everything outside the repository and /tmp is read-only, so nothing can be installed. The installed dependencies are in the container only, under /opt/venv: read them with shell commands such as `cat` and `grep`, because the Read, Grep and Glob tools see only the repository. The whole session is stopped after 1560 seconds. A call is stopped after 600 seconds, and when its container uses more than 8 GB of memory. The container gets 2 CPUs, although programs in it count every core of the machine.
+
+## Shell calls (12)
+--- call 1: {'kind': 'Exited', 'code': 0} 0.3s
+sed -n 795,815p src/zarr/codecs/sharding.py; sed -n 1360,1385p src/zarr/codecs/sharding.py
+--- output, end:
+ shard_array.reshape(shard_indexer.shape)
+        indexer = list(shard_indexer)
+
+        if self._is_complete_shard_write(indexer, chunks_per_shard):
+            shard_dict = dict.fromkeys(lexicographic_order_coords(chunks_per_shard))
+        else:
+            shard_reader = await self._load_full_shard_maybe(
+                byte_getter=byte_setter,
+                prototype=chunk_spec.prototype,
+
+--- call 2: {'kind': 'Exited', 'code': 0} 1.2s
+cat > /tmp/r.py <<'EOF'
+import numpy as np, zarr
+from zarr.storage import MemoryStore
+from zarr.codecs import ShardingCodec, BytesCodec
+import zarr.codecs.sharding as s
+a = zarr.create_array(
+    MemoryStore(), shape=(4, 4, 4), chunks=(2, 4, 4), dtype="int32",
+    serializer=ShardingCodec(chunk_shape=(2, 2, 2), codecs=(BytesCodec(),)),
+    compressors=None, fill_value=0,
+)
+a[:] = np.arange(64, dtype="int32").reshape(4, 4, 4)
+exp = np.arange(64, dtype="int32").reshape(4, 4, 4)
+v = np.arange(6, dtype="int32").reshape(3, 2)
+exp[np.ix_([3,1,2],[1],[0,2])] = v[:,None,:]
+a.oindex[np.array([3, 1, 2]), 1, np.array([0, 2])] = v
+assert (a[:] == exp).all(); print("ok")
+EOF
+/opt/venv/bin/python /tmp/r.py 2>&1 | tail -5; grep -n "sel_shape" src/zarr/core/indexing.py | head -30
+--- output, end:
+ __setitem__
+    self._data.__setitem__(key, value)
+ValueError: shape mismatch: value array of shape (1,2) could not be broadcast to indexing result of shape (1,)
+1172:    sel_shape: tuple[int, ...]
+1253:                    object.__setattr__(self, "sel_shape", coords.shape)
+1283:        sel_shape = selection_broadcast[0].shape or (1,)
+1315:        object.__setattr__(self, "sel_shape", sel_shape)
+
+--- call 3: {'kind': 'Exited', 'code': 0} 0.3s
+grep -rn "sel_shape" src/zarr --include=*.py | grep -v "core/indexing.py"
+--- output, end:
+        if sel_shape is not None and shard_array.shape == sel_shape:
+src/zarr/core/array.py:1590:            out_array = cast("NDArrayLikeOrScalar", np.array(out_array).reshape(indexer.sel_shape))
+src/zarr/core/array.py:3507:            out_array = np.array(out_array).reshape(indexer.sel_shape)
+src/zarr/core/array.py:3608:                f"Attempting to set a selection of {indexer.sel_shape[0]} "
+
+--- call 4: {'kind': 'Exited', 'code': 0} 0.3s
+python3 - <<'EOF'
+p='src/zarr/codecs/sharding.py'
+s=open(p).read()
+old1='''        # A coordinate indexer flattens the selection, so its projections address
+        # `value` as 1-D while the caller shaped it like `sel_shape`. Mirrors the
+        # reshape `_encode_partial_single` applies on the async path.
+        sel_shape = getattr(shard_indexer, "sel_shape", None)
+        if sel_shape is not None and value.shape == sel_shape:
+            value = value.reshape(shard_indexer.shape)'''
+new1='''        # A coordinate indexer flattens the selection, so its projections address
+        # `value` as 1-D. The caller may have shaped it like `sel_shape`, or like
+        # an outer-indexing result with singleton dimensions dropped or kept, so
+        # flatten any multi-dimensional value whose size matches the selection.
+        # Mirrors the reshape `_encode_partial_single` applies on the async path.
+        if (
+            hasattr(shard_indexer, "sel_shape")
+            and value.ndim > 1
+            and value.size == product(shard_indexer.shape)
+        ):
+            value = value.reshape(shard_indexer.shape)'''
+old2='''        # A coordinate indexer flattens the selection, so its projections address
+        # `shard_array` as 1-D while the caller shaped it like `sel_shape`. This
+        # mirrors the reshape `_decode_partial_single` applies on the way out.
+        sel_shape = getattr(shard_indexer, "sel_shape", None)
+        if sel_shape is not None and shard_array.shape == sel_shape:
+            shard_array = shard_array.reshape(shard_indexer.shape)'''
+new2='''        # A coordinate indexer flattens the selection, so its projections address
+        # `shard_array` as 1-D. The caller may have shaped it like `sel_shape`, or
+        # like an outer-indexing result with singleton dimensions dropped or kept,
+        # so flatten any multi-dimensional value whose size matches the selection.
+        # This mirrors the reshape `_decode_partial_single` applies on the way out.
+        if (
+            hasattr(shard_indexer, "sel_shape")
+            and shard_array.ndim > 1
+            and shard_array.size == product(shard_indexer.shape)
+        ):
+            shard_array = shard_array.reshape(shard_indexer.shape)'''
+assert old1 in s and old2 in s
+s=s.replace(old1,new1).replace(old2,new2)
+open(p,'w').write(s)
+EOF
+grep -n "^from\|^import\|product" src/zarr/codecs/sharding.py | head -40
+--- output, end:
+orage._utils import _normalize_byte_range_index
+812:            and value.size == product(shard_indexer.shape)
+1167:        n_chunks = product(chunks_per_shard)
+1385:            and shard_array.size == product(shard_indexer.shape)
+1455:        return len(all_chunk_coords) == product(chunks_per_shard)
+1540:                16 * product(chunks_per_shard), self._get_index_chunk_spec(chunks_per_shard)
+
+--- call 5: {'kind': 'Exited', 'code': 0} 0.3s
+/opt/venv/bin/python /tmp/r.py 2>&1 | tail -3; grep -rln "4284\|sel_shape\|oindex.*sharding\|mixed" tests/*.py | head
+--- output, end:
+/opt/venv/bin/python: can't open file '/tmp/r.py': [Errno 2] No such file or directory
+tests/test_array.py
+tests/test_chunk_transform.py
+tests/test_coalesce.py
+tests/test_fastpath_equivalence.py
+tests/test_group.py
+tests/test_indexing.py
+tests/test_unified_chunk_grid.py
+
+--- call 6: {'kind': 'Exited', 'code': 0} 0.3s
+grep -rn "4284\|oindex" tests/codecs/test_sharding*.py tests/test_indexing.py | head -20
+--- output, end:
+dexing.py:920:    """oindex on a 3D array matches numpy for array/slice/int combinations per axis."""
+tests/test_indexing.py:927:    """oindex on a shape-(1, 2, 3) array correctly handles mixing integer, slice, int-list, and bool-list indexers per axis."""
+tests/test_indexing.py:931:    expect = oindex(a, (0, slice(None), [0, 1, 2]))
+grep: tests/codecs/test_sharding*.py: No such file or directory
+
+--- call 7: {'kind': 'Exited', 'code': 0} 0.3s
+grep -rln "ShardingCodec" tests | head; grep -rn "def test.*mixed\|def test.*sel_shape\|def test.*coordinate.*shard\|def test.*oindex.*shard" tests | head
+--- output, end:
+:def test_spec_mixed_rle_and_bare_integers() -> None:
+tests/test_unified_chunk_grid.py:1505:def test_pipeline_orthogonal_selection_2d_mixed(tmp_path: Path) -> None:
+tests/test_store/test_fsspec_get_ranges.py:101:async def test_get_ranges_mixed_range_types(memory_store: FsspecStore) -> None:
+tests/test_codecs/test_sharding.py:865:def test_sharding_mixed_integer_list_indexing(store: Store) -> None:
+
+--- call 8: {'kind': 'Exited', 'code': 0} 0.3s
+sed -n 850,940p tests/test_codecs/test_sharding.py
+--- output, end:
+0,
+    )
+
+    arr[:] = np.arange(np.prod(shard_shape), dtype="uint8").reshape(shard_shape)
+
+    shard_buf = await store.get("c/0/0", prototype=default_buffer_prototype())
+    if shard_buf is None:
+        raise RuntimeError("data write failed")
+    index = (await _ShardReader.from_bytes(shard_buf, codec, chunks_per_shard)).index
+    offset_to_coord: dict[int, tuple[int, ...]] = dict(
+        zip(
+
+--- call 9: {'kind': 'Exited', 'code': 0} 3.0s
+sed -n 1,40p tests/test_codecs/test_sharding.py | grep -n "import\|Any\|BytesCodec\|MemoryStore\|ShardingCodec"; /opt/venv/bin/python -m pytest -q -x tests/test_codecs/test_sharding.py -k "oindex_set_mixed" 2>&1 | tail -15
+--- output, end:
+ction0-value_shape0]
+
+(2 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED tests/test_codecs/test_sharding.py::test_sharding_oindex_set_mixed_array_and_integer[selection0-value_shape0]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 208 deselected in 0.38s
+
+--- call 10: {'kind': 'Exited', 'code': 0} 30.93s
+sed -i 's/and value.ndim > 1/and len(value.shape) > 1/; s/and value.size == product/and product(value.shape) == product/; s/and shard_array.ndim > 1/and len(shard_array.shape) > 1/; s/and shard_array.size == product/and product(shard_array.shape) == product/' src/zarr/codecs/sharding.py
+sed -n 804,816p src/zarr/codecs/sharding.py; sed -n 1376,1388p src/zarr/codecs/sharding.py
+/opt/venv/bin/python -m pytest -q -p no:randomly tests/test_codecs/ tests/test_indexing.py tests/test_fastpath_equivalence.py tests/test_pipeline_parity.py 2>&1 | tail -5
+--- output, end:
+cs.registry.register_codec), or install a Python package that registers a codec implementation with numcodecs. Known packages supporting this codec: numcodecs[zfpy].
+XFAIL tests/test_indexing.py::test_get_selections_with_fields - fields are not supported in v3
+XFAIL tests/test_indexing.py::test_set_selections_with_fields - fields are not supported in v3
+1528 passed, 2 skipped, 4 xfailed in 28.07s
+
+--- call 11: {'kind': 'Exited', 'code': 0} 0.2s
+ls changes | head; cat changes/$(ls changes | grep -v README | head -1)
+--- output, end:
+ore strictly. The previous
+per-field checks compared values with ``==``, which accepts any numerically
+equal object, so a float such as ``2.0`` was accepted as ``zarr_format``; it is
+now rejected because it is not an ``int``. Booleans are likewise no longer
+accepted where an ``int`` is expected, since ``bool`` is an ``int`` subclass.
+Metadata that conforms to the Zarr specification is unaffected.
+
+--- call 12: {'kind': 'Exited', 'code': 0} 0.2s
+cat > changes/4315.bugfix.md <<'EOF'
+Fix orthogonal writes that mix integer arrays and integers (e.g.
+``arr.oindex[np.array([3, 1, 2]), 1, np.array([0, 2])] = value``) on arrays using
+the sharding codec, which previously failed with a broadcast ``ValueError``.
+EOF
+--- output, end:
+
+
+## Final message
+I fixed the bug from #4315: writing with `oindex` using a mix of integer arrays and plain integers on a sharded array no longer crashes. The example from the issue now writes the right values, and the related sharding, indexing and pipeline test suites pass (1528 passed, 2 skipped, 4 expected failures).
+
+**Cause:** the sharding codec handles this kind of selection internally as a flat list of points. Each shard has to receive its values as a 1-D array to match. Before, the codec only flattened the values when their shape matched one exact shape. In the issue's example each shard got values of shape `(1, 2)` with only 2 points to fill, so they weren't flattened and NumPy raised the broadcast error.
+
+**Fix** (`src/zarr/codecs/sharding.py`, in both the sync and async partial-write paths): for these point selections, any multi-dimensional value is now flattened to 1-D, as long as its total size equals the number of points.
+
+**Tests:** I added `test_sharding_oindex_set_mixed_array_and_integer` to `tests/test_codecs/test_sharding.py`. It runs the issue's case plus three variants: a size-1 slice instead of an integer, the integer on the first axis, and two integer axes. Each one checks the stored data against NumPy and reads it back. I didn't run the new test against the old code to confirm it fails there.
+
+I also added a changelog entry, `changes/4315.bugfix.md`.
+
+## Diff
+diff --git a/changes/4315.bugfix.md b/changes/4315.bugfix.md
+new file mode 100644
+index 0000000..3ca2a70
+--- /dev/null
++++ b/changes/4315.bugfix.md
+@@ -0,0 +1,3 @@
++Fix orthogonal writes that mix integer arrays and integers (e.g.
++``arr.oindex[np.array([3, 1, 2]), 1, np.array([0, 2])] = value``) on arrays using
++the sharding codec, which previously failed with a broadcast ``ValueError``.
+diff --git a/src/zarr/codecs/sharding.py b/src/zarr/codecs/sharding.py
+index 7a4a339..213dc50 100644
+--- a/src/zarr/codecs/sharding.py
++++ b/src/zarr/codecs/sharding.py
+@@ -802,10 +802,15 @@ class ShardingCodec(
+             chunk_grid=ChunkGrid.from_sizes(shard_shape, self.chunk_shape),
+         )
+         # A coordinate indexer flattens the selection, so its projections address
+-        # `value` as 1-D while the caller shaped it like `sel_shape`. Mirrors the
+-        # reshape `_encode_partial_single` applies on the async path.
+-        sel_shape = getattr(shard_indexer, "sel_shape", None)
+-        if sel_shape is not None and value.shape == sel_shape:
++        # `value` as 1-D. The caller may have shaped it like `sel_shape`, or like
++        # an outer-indexing result with singleton dimensions dropped or kept, so
++        # flatten any multi-dimensional value whose size matches the selection.
++        # Mirrors the reshape `_encode_partial_single` applies on the async path.
++        if (
++            hasattr(shard_indexer, "sel_shape")
++            and len(value.shape) > 1
++            and product(value.shape) == product(shard_indexer.shape)
++        ):
+             value = value.reshape(shard_indexer.shape)
+         indexer = list(shard_indexer)
+ 
+@@ -1370,10 +1375,15 @@ class ShardingCodec(
+             chunk_grid=ChunkGrid.from_sizes(shard_shape, chunk_shape),
+         )
+         # A coordinate indexer flattens the selection, so its projections address
+-        # `shard_array` as 1-D while the caller shaped it like `sel_shape`. This
+-        # mirrors the reshape `_decode_partial_single` applies on the way out.
+-        sel_shape = getattr(shard_indexer, "sel_shape", None)
+-        if sel_shape is not None and shard_array.shape == sel_shape:
++        # `shard_array` as 1-D. The caller may have shaped it like `sel_shape`, or
++        # like an outer-indexing result with singleton dimensions dropped or kept,
++        # so flatten any multi-dimensional value whose size matches the selection.
++        # This mirrors the reshape `_decode_partial_single` applies on the way out.
++        if (
++            hasattr(shard_indexer, "sel_shape")
++            and len(shard_array.shape) > 1
++            and product(shard_array.shape) == product(shard_indexer.shape)
++        ):
+             shard_array = shard_array.reshape(shard_indexer.shape)
+         indexer = list(shard_indexer)
+ 
+diff --git a/tests/test_codecs/test_sharding.py b/tests/test_codecs/test_sharding.py
+index 80fea63..5f38ea6 100644
+--- a/tests/test_codecs/test_sharding.py
++++ b/tests/test_codecs/test_sharding.py
+@@ -914,6 +914,47 @@ def test_sharding_mixed_integer_list_indexing(store: Store) -> None:
+     np.testing.assert_array_equal(c3, s3)
+ 
+ 
++@pytest.mark.parametrize(
++    ("selection", "value_shape"),
++    [
++        ((np.array([3, 1, 2]), 1, np.array([0, 2])), (3, 2)),
++        ((np.array([3, 1, 2]), slice(1, 2), np.array([0, 2])), (3, 1, 2)),
++        ((1, np.array([3, 0]), np.array([0, 2, 1])), (2, 3)),
++        ((np.array([0, 3]), 2, 1), (2,)),
++    ],
++)
++def test_sharding_oindex_set_mixed_array_and_integer(
++    selection: tuple[Any, ...], value_shape: tuple[int, ...]
++) -> None:
++    """Regression test for https://github.com/zarr-developers/zarr-python/issues/4315.
++
++    Orthogonal writes mixing integer arrays and integers on a sharded array
++    must not fail on singleton dimensions in the per-shard value.
++    """
++    data = np.arange(64, dtype="int32").reshape(4, 4, 4)
++    arr = zarr.create_array(
++        MemoryStore(),
++        shape=(4, 4, 4),
++        chunks=(2, 4, 4),
++        dtype="int32",
++        serializer=ShardingCodec(chunk_shape=(2, 2, 2), codecs=(BytesCodec(),)),
++        compressors=None,
++        fill_value=0,
++    )
++    arr[:] = data
++    value = np.arange(np.prod(value_shape), dtype="int32").reshape(value_shape)
++
++    expected = data.copy()
++    np_selection = tuple(np.array([s]) if isinstance(s, int) else s for s in selection)
++    expected[np.ix_(*(np.arange(4)[s] for s in np_selection))] = value.reshape(
++        expected[np.ix_(*(np.arange(4)[s] for s in np_selection))].shape
++    )
++
++    arr.oindex[selection] = value
++    np.testing.assert_array_equal(arr[:], expected)
++    np.testing.assert_array_equal(arr.oindex[selection], value)
++
++
+ async def stored_data_and_get_order(
+     codec: ShardingCodec, chunks_per_shard: tuple[int, ...]
+ ) -> list[tuple[int, ...]]:
+
+
+## Hidden tests
+{'state': 'Graded', 'outcome': 'Fail', 'detail': 'hidden tests Failed (exit 1)'}
+{
+ "image": "blamingo-env/zarr-developers__zarr-python:4efadddbd102407e",
+ "image_id": "sha256:c9af06dac6dd100352a321c396c603bd35587efab3aed68453d34a2512e1aadd",
+ "variant_paths_left_out": [],
+ "outcome": "Failed",
+ "run": {
+  "kind": "Exited",
+  "code": 1
+ },
+ "seconds": 150.53,
+ "log_tail": "...\nx_rectilinear\n10.92s call     tests/test_properties.py::test_vindex\n8.77s call     tests/test_properties.py::test_block_indexing\n8.00s call     tests/test_properties.py::test_mask_indexing\n6.97s call     tests/test_properties.py::test_basic_indexing\n5.05s call     tests/test_properties.py::test_array_creates_implicit_groups\n5.02s call     tests/test_properties.py::test_array_roundtrip\n3.13s call     tests/test_properties.py::test_roundtrip_array_metadata_from_store\n2.43s call     tests/test_properties.py::test_roundtrip_array_metadata_from_json\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_codecs/test_sharding.py:708: store does not support deletes\nSKIPPED [1] tests/test_indexing.py:502: fails on ubuntu, windows; numpy=2.2; in CI\nXFAIL tests/test_indexing.py::test_get_selections_with_fields - fields are not supported in v3\nXFAIL tests/test_indexing.py::test_set_selections_with_fields - fields are not supported in v3\nFAILED tests/test_indexing.py::test_set_selection_rejects_value_with_wrong_rank[mask-2d-value-sharded-batched]\nFAILED tests/test_indexing.py::test_set_selection_rejects_value_with_wrong_rank[mask-2d-value-sharded-fused]\nFAILED tests/test_indexing.py::test_set_selection_rejects_value_with_wrong_rank[oindex-extra-axis-sharded-batched]\nFAILED tests/test_indexing.py::test_set_selection_rejects_value_with_wrong_rank[oindex-extra-axis-sharded-fused]\n4 failed, 696 passed, 2 skipped, 2 xfailed in 147.65s (0:02:27)\n",
+ "network_evidence": [],
+ "counts": {
+  "failed": 4,
+  "passed": 696,
+  "skipped": 2,
+  "xfailed": 2
+ },
+ "test_report": "Recorded",
+ "gold_passed": 700
+}
+
+## Merge gate
+state Passed
+- changelog-entries: Passed
+Looking for changelog entries in /work/changes
+Found 20 entries
+
+
+- release-note: Passed
+
+- ruff-check: Passed
+All checks passed!
+
+- ruff-format: Passed
+2 files already formatted
+
+- mypy: Passed
+Success: no issues found in 196 source files
+

@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0 -- /opt/venv/bin/python
+rootdir: /work
+configfile: pyproject.toml
+plugins: cov-7.1.0, localserver-0.10.0, forked-1.7.5, asyncio-1.4.0, timeout-2.4.0, anyio-4.14.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 6 items
+
+tests/integrations/logging/test_sentry_logs_handler_format_order.py::test_record_is_formatted_once_when_sentry_logs_are_enabled PASSED
+tests/integrations/logging/test_sentry_logs_handler_format_order.py::test_captured_log_body_is_the_formatted_message PASSED
+tests/integrations/logging/test_sentry_logs_handler_format_order.py::test_record_is_not_formatted_when_sentry_logs_are_disabled PASSED
+tests/integrations/logging/test_sentry_logs_handler_format_order.py::test_record_is_not_formatted_when_enable_logs_is_false PASSED
+tests/integrations/logging/test_sentry_logs_handler_format_order.py::test_record_from_ignored_logger_is_not_formatted PASSED
+tests/integrations/logging/test_sentry_logs_handler_format_order.py::test_record_is_not_formatted_when_client_is_inactive PASSED
+
+============================= slowest 5 durations ==============================
+0.22s call     tests/integrations/logging/test_sentry_logs_handler_format_order.py::test_record_is_formatted_once_when_sentry_logs_are_enabled
+0.17s call     tests/integrations/logging/test_sentry_logs_handler_format_order.py::test_record_is_not_formatted_when_sentry_logs_are_disabled
+0.17s call     tests/integrations/logging/test_sentry_logs_handler_format_order.py::test_captured_log_body_is_the_formatted_message
+0.16s call     tests/integrations/logging/test_sentry_logs_handler_format_order.py::test_record_is_not_formatted_when_enable_logs_is_false
+0.16s call     tests/integrations/logging/test_sentry_logs_handler_format_order.py::test_record_from_ignored_logger_is_not_formatted
+============================== 6 passed in 1.03s ===============================

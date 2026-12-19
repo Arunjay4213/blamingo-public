@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0 -- /opt/venv/bin/python
+rootdir: /work
+configfile: pyproject.toml
+plugins: forked-1.6.0, cov-7.1.0, localserver-0.10.0, asyncio-1.4.0, anyio-4.14.1, timeout-2.4.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 5 items
+
+tests/test_set_user_none_values_telemetry.py::test_user_values_that_are_set_are_applied_to_telemetry PASSED
+tests/test_set_user_none_values_telemetry.py::test_none_email_and_username_are_not_set_on_telemetry FAILED
+tests/test_set_user_none_values_telemetry.py::test_none_values_dropped_while_other_values_kept FAILED
+tests/test_set_user_none_values_telemetry.py::test_none_id_and_ip_address_are_not_set_on_telemetry FAILED
+tests/test_set_user_none_values_telemetry.py::test_all_none_user_sets_no_user_attributes FAILED
+
+=================================== FAILURES ===================================
+____________ test_none_email_and_username_are_not_set_on_telemetry _____________
+tests/test_set_user_none_values_telemetry.py:55: in test_none_email_and_username_are_not_set_on_telemetry
+    assert "user.email" not in attributes
+E   AssertionError: assert 'user.email' not in {'user.name': None, 'user.email': None}
+_______________ test_none_values_dropped_while_other_values_kept _______________
+tests/test_set_user_none_values_telemetry.py:70: in test_none_values_dropped_while_other_values_kept
+    assert "user.name" not in attributes
+E   AssertionError: assert 'user.name' not in {'user.id': '42', 'user.name': None, 'user.email': 'jane@example.com', 'user.ip_address': None}
+_____________ test_none_id_and_ip_address_are_not_set_on_telemetry _____________
+tests/test_set_user_none_values_telemetry.py:83: in test_none_id_and_ip_address_are_not_set_on_telemetry
+    assert "user.id" not in attributes
+E   AssertionError: assert 'user.id' not in {'user.id': None, 'user.name': 'jane', 'user.ip_address': None}
+__________________ test_all_none_user_sets_no_user_attributes __________________
+tests/test_set_user_none_values_telemetry.py:98: in test_all_none_user_sets_no_user_attributes
+    assert name not in attributes
+E   AssertionError: assert 'user.id' not in {'user.id': None, 'user.name': None, 'user.email': None, 'user.ip_address': None}
+============================= slowest 5 durations ==============================
+0.27s setup    tests/test_set_user_none_values_telemetry.py::test_user_values_that_are_set_are_applied_to_telemetry
+0.15s setup    tests/test_set_user_none_values_telemetry.py::test_none_values_dropped_while_other_values_kept
+0.15s setup    tests/test_set_user_none_values_telemetry.py::test_none_id_and_ip_address_are_not_set_on_telemetry
+0.15s setup    tests/test_set_user_none_values_telemetry.py::test_all_none_user_sets_no_user_attributes
+0.15s setup    tests/test_set_user_none_values_telemetry.py::test_none_email_and_username_are_not_set_on_telemetry
+=========================== short test summary info ============================
+FAILED tests/test_set_user_none_values_telemetry.py::test_none_email_and_username_are_not_set_on_telemetry - AssertionError: assert 'user.email' not in {'user.name': None, 'user.email': None}
+FAILED tests/test_set_user_none_values_telemetry.py::test_none_values_dropped_while_other_values_kept - AssertionError: assert 'user.name' not in {'user.id': '42', 'user.name': None, 'user.email': 'jane@example.com', 'user.ip_address': None}
+FAILED tests/test_set_user_none_values_telemetry.py::test_none_id_and_ip_address_are_not_set_on_telemetry - AssertionError: assert 'user.id' not in {'user.id': None, 'user.name': 'jane', 'user.ip_address': None}
+FAILED tests/test_set_user_none_values_telemetry.py::test_all_none_user_sets_no_user_attributes - AssertionError: assert 'user.id' not in {'user.id': None, 'user.name': None, 'user.email': None, 'user.ip_address': None}
+========================= 4 failed, 1 passed in 1.02s ==========================

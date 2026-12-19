@@ -1,0 +1,226 @@
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4091/base/docs/changelog/4091.bugfix.rst /var/tmp/auditor-replay-30/tox-dev__tox-4091/gold/docs/changelog/4091.bugfix.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4091/base/docs/changelog/4091.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4091/gold/docs/changelog/4091.bugfix.rst	2026-11-24 19:16:39.033279640 +0000
+@@ -0,0 +1,7 @@
++A tox environment with ``env_dir = "{tox_root}/.venv"`` no longer crashes with ``FileExistsError`` after another
++environment ran (:issue:`4090`) - by :user:`gaborbernat`.
++
++- With :ref:`venv_redirect` unset, the new default, tox writes the redirect file unless a tox environment lives at
++  ``.venv``; with ``true``, tox fails the run with an error naming that environment.
++- tox deletes a redirect file it wrote where an environment should live, and fails the environment with an error naming
++  any other file there.
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4091/base/docs/explanation.rst /var/tmp/auditor-replay-30/tox-dev__tox-4091/gold/docs/explanation.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4091/base/docs/explanation.rst	2026-11-24 19:16:38.644270192 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4091/gold/docs/explanation.rst	2026-11-24 19:16:39.035112138 +0000
+@@ -766,8 +766,12 @@
+ The PEP asks tools not to overwrite a redirect file another tool wrote. The file carries no marker of who wrote it, so
+ tox judges by the target. It treats a path inside the :ref:`work_dir` or one of its environments as its own and leaves
+ any other path in place. tox also leaves a ``.venv`` directory alone, so projects managed by ``python -m venv``, uv or
+-PDM keep working as before. And because an environment is unusable between the moment tox empties it and the moment the
+-new interpreter lands, tox removes its redirect before a recreate and writes it back once the run ends.
++PDM keep working as before. tox also writes no redirect file while a tox environment's :ref:`env_dir` is ``.venv`` and
++:ref:`venv_redirect` is unset, because that environment is the ``.venv`` the PEP describes. Set :ref:`venv_redirect` to
++``true`` there and tox stops the run. Before it builds that environment, tox deletes a redirect file an earlier tox run
++left in its place, and fails the environment on any other file it finds there. And because an environment is unusable
++between the moment tox empties it and the moment the new interpreter lands, tox removes its redirect before a recreate
++and writes it back once the run ends.
+ 
+ The feature is provisional. :PEP:`832` is still a draft whose format changed twice during review, and tox tracks the PEP
+ rather than its own earlier behavior, so a minor or patch release may change what tox writes. Set :ref:`venv_redirect`
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4091/base/docs/reference/config.rst /var/tmp/auditor-replay-30/tox-dev__tox-4091/gold/docs/reference/config.rst
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4091/base/docs/reference/config.rst	2026-11-24 19:16:38.646374243 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4091/gold/docs/reference/config.rst	2026-11-24 19:16:39.035112138 +0000
+@@ -617,7 +617,7 @@
+ 
+ .. conf::
+     :keys: venv_redirect
+-    :default: true
++    :default: unset
+     :version_added: 4.64.0
+ 
+     .. warning::
+@@ -636,6 +636,12 @@
+     tox leaves a ``.venv`` directory or symlink alone, and a redirect file pointing outside the :ref:`work_dir` and the
+     tox environments, since then the user or another tool chose the environment.
+ 
++    Left unset, tox writes the redirect file unless a tox environment's :ref:`env_dir` is the ``.venv`` path, since that
++    environment is the project's ``.venv``. With ``true``, tox writes it and fails the run before any environment starts
++    when such an environment exists; with ``false``, tox writes nothing. When a file sits where an environment should
++    live, tox deletes it if it is a redirect file tox wrote, and otherwise fails that environment with an error naming the
++    file.
++
+ .. conf::
+     :keys: venv_redirect_env
+     :version_added: 4.64.0
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4091/base/src/tox/config/sets.py /var/tmp/auditor-replay-30/tox-dev__tox-4091/gold/src/tox/config/sets.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4091/base/src/tox/config/sets.py	2026-11-24 19:16:38.649238668 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4091/gold/src/tox/config/sets.py	2026-11-24 19:16:39.035112138 +0000
+@@ -341,8 +341,9 @@
+         self.add_config(
+             keys=["venv_redirect"],
+             of_type=bool,
+-            default=True,
+-            desc="(provisional) point a PEP-832 .venv redirect file at a tox environment, so editors can discover it",
++            default=None,
++            desc="(provisional) point a PEP-832 .venv redirect file at a tox environment, so editors can discover it; "
++            "unset means on unless a tox environment lives at .venv",
+         )
+         self.add_config(
+             keys=["venv_redirect_env"],
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4091/base/src/tox/session/cmd/run/common.py /var/tmp/auditor-replay-30/tox-dev__tox-4091/gold/src/tox/session/cmd/run/common.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4091/base/src/tox/session/cmd/run/common.py	2026-11-24 19:16:38.651614930 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4091/gold/src/tox/session/cmd/run/common.py	2026-11-24 19:16:39.035112138 +0000
+@@ -28,7 +28,7 @@
+ from tox.util.graph import stable_topological_sort
+ from tox.util.spinner import MISS_DURATION, Spinner
+ from tox.util.typing_compat import override
+-from tox.util.venv_redirect import record_venv_redirect
++from tox.util.venv_redirect import record_venv_redirect, venv_redirect_path
+ 
+ if TYPE_CHECKING:
+     from collections.abc import Callable, Iterator, Sequence
+@@ -237,6 +237,7 @@
+     to_run_list: list[str] = list(state.envs.iter())
+     for name in to_run_list:
+         cast("RunToxEnv", state.envs[name]).mark_active()
++    _venv_redirect_enabled(state, _env_dirs(state))  # reject a conflicting setting before any environment runs
+ 
+     scheduler_error: list[BaseException] = []
+ 
+@@ -305,6 +306,24 @@
+     return exit_code
+ 
+ 
++def _env_dirs(state: State) -> dict[str, Path]:
++    return {name: state.envs[name].env_dir for name in state.envs.iter(only_active=False)}
++
++
++def _venv_redirect_enabled(state: State, env_dirs: dict[str, Path]) -> bool:
++    redirect = venv_redirect_path(state.conf.core.get("tox_root", Path))
++    at_redirect = [name for name, env_dir in env_dirs.items() if env_dir == redirect]
++    if (setting := state.conf.core.get_optional("venv_redirect", bool)) is None:
++        return not at_redirect  # unset: an environment living at .venv is the project's .venv
++    if setting and at_redirect:
++        msg = (
++            f"venv_redirect is true, but tox environment {at_redirect[0]} lives at {redirect}, where the redirect file"
++            " goes; set venv_redirect to false or leave it unset"
++        )
++        raise HandledError(msg)
++    return setting
++
++
+ def _order_results(state: State, results: list[ToxEnvRunResult], to_run_list: list[str]) -> list[ToxEnvRunResult]:
+     name_to_run = {r.name: r for r in results}
+     ordered: list[ToxEnvRunResult] = [
+@@ -321,12 +340,10 @@
+ 
+ 
+ def _record_venv_redirect(state: State) -> None:
+-    core = state.conf.core
+-    if not core.get("venv_redirect", bool):
+-        return
+-    env_dirs = {name: state.envs[name].env_dir for name in state.envs.iter(only_active=False)}
+-    if (target := _venv_redirect_target(state, env_dirs)) is None:
++    env_dirs = _env_dirs(state)
++    if not _venv_redirect_enabled(state, env_dirs) or (target := _venv_redirect_target(state, env_dirs)) is None:
+         return
++    core = state.conf.core
+     work_dir, ours = core.get("work_dir", Path), set(env_dirs.values())
+     record_venv_redirect(core.get("tox_root", Path), target, lambda path: path in ours or path.is_relative_to(work_dir))
+ 
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4091/base/src/tox/tox.schema.json /var/tmp/auditor-replay-30/tox-dev__tox-4091/gold/src/tox/tox.schema.json
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4091/base/src/tox/tox.schema.json	2026-11-24 19:16:38.652053292 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4091/gold/src/tox/tox.schema.json	2026-11-24 19:16:39.035112138 +0000
+@@ -34,7 +34,7 @@
+     },
+     "venv_redirect": {
+       "type": "boolean",
+-      "description": "(provisional) point a PEP-832 .venv redirect file at a tox environment, so editors can discover it"
++      "description": "(provisional) point a PEP-832 .venv redirect file at a tox environment, so editors can discover it; unset means on unless a tox environment lives at .venv"
+     },
+     "venv_redirect_env": {
+       "type": "string",
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4091/base/src/tox/tox_env/api.py /var/tmp/auditor-replay-30/tox-dev__tox-4091/gold/src/tox/tox_env/api.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4091/base/src/tox/tox_env/api.py	2026-11-24 19:16:38.652595906 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4091/gold/src/tox/tox_env/api.py	2026-11-24 19:16:39.035112138 +0000
+@@ -20,7 +20,7 @@
+ from tox.util.path import ensure_cachedir_tag, ensure_empty_dir, ensure_gitignore
+ from tox.util.redact import redact_value
+ from tox.util.typing_compat import override
+-from tox.util.venv_redirect import forget_venv_redirect
++from tox.util.venv_redirect import forget_venv_redirect, release_venv_redirect
+ 
+ if TYPE_CHECKING:
+     from collections.abc import Iterator, Sequence
+@@ -316,6 +316,11 @@
+         2. contains a runner with the same type.
+ 
+         """
++        if self.env_dir.is_file() and not release_venv_redirect(
++            self.env_dir, lambda target: target.is_relative_to(self.core.get("work_dir", Path))
++        ):
++            msg = f"{self.env_dir} is a file where this environment should live and not a redirect tox wrote; delete it"
++            raise Fail(msg)
+         conf = {"name": self.conf.name, "type": type(self).__name__}
+         with self.cache.compare(conf, ToxEnv.__name__) as (eq, old):
+             if eq is False and old is not None:  # pragma: no branch  # recreate if already created and not equals
+@@ -349,9 +354,8 @@
+         env_dir = self.env_dir
+         if env_dir.exists():
+             LOGGER.warning("remove tox env folder %s", env_dir)
+-            if self.core.get(
+-                "venv_redirect", bool
+-            ):  # retract it so nothing points at the environment while it rebuilds
++            # retract the redirect so nothing points at the environment while it rebuilds
++            if self.core.get_optional("venv_redirect", bool) is not False:
+                 forget_venv_redirect(self.core.get("tox_root", Path), env_dir)
+             ensure_empty_dir(env_dir, except_filename="file.lock")
+         self._log_id = 0  # we deleted logs, so start over counter
+diff -ruN /var/tmp/auditor-replay-30/tox-dev__tox-4091/base/src/tox/util/venv_redirect.py /var/tmp/auditor-replay-30/tox-dev__tox-4091/gold/src/tox/util/venv_redirect.py
+--- /var/tmp/auditor-replay-30/tox-dev__tox-4091/base/src/tox/util/venv_redirect.py	2026-11-24 19:16:38.654656264 +0000
++++ /var/tmp/auditor-replay-30/tox-dev__tox-4091/gold/src/tox/util/venv_redirect.py	2026-11-24 19:16:39.035112138 +0000
+@@ -14,6 +14,15 @@
+ _FILE_NAME: Final[str] = ".venv"
+ 
+ 
++def venv_redirect_path(root: Path) -> Path:
++    """The :PEP:`832` ``.venv`` path under *root*, where a redirect file or the environment itself lives.
++
++    :param root: the project root
++
++    """
++    return root / _FILE_NAME
++
++
+ def record_venv_redirect(root: Path, env: Path, is_ours: Callable[[Path], bool]) -> None:
+     """Point the :PEP:`832` ``.venv`` redirect file under *root* at *env*.
+ 
+@@ -51,6 +60,21 @@
+         file.unlink()
+ 
+ 
++def release_venv_redirect(path: Path, is_ours: Callable[[Path], bool]) -> bool:
++    """Remove the redirect file an earlier tox run wrote at *path*, so a tox environment configured there can take it.
++
++    :param path: the file sitting where an environment is configured to live
++    :param is_ours: tells whether a redirect target belongs to tox, and so the file may go
++
++    :returns: whether the file was a tox redirect and is gone
++
++    """
++    if (target := _redirect_target(path)) is None or not is_ours(target):
++        return False
++    path.unlink()
++    return True
++
++
+ def _redirect_target(file: Path) -> Path | None:
+     if file.is_symlink() or not file.is_file():
+         return None
+@@ -65,4 +89,6 @@
+ __all__ = [
+     "forget_venv_redirect",
+     "record_venv_redirect",
++    "release_venv_redirect",
++    "venv_redirect_path",
+ ]

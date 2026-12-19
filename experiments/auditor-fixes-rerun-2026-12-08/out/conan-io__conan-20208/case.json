@@ -1,0 +1,406 @@
+{
+  "task_id": "conan-io__conan-20208",
+  "repo": "conan-io/conan",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "outline": "Whole",
+    "files_left_out": [],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "RequirementChanges",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "`conan lock upgrade-config --update-config-requires 'whatever/*' conanfile.py` fails on parsing the conanfile.py",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Output lockfile location when --lockfile-out is not given",
+        "choices": [
+          "Write conan.lock next to the given recipe or folder, consistent with 'conan lock create', rather than in the current directory.",
+          "Keep writing to --lockfile-out, or to conan.lock in the current working directory when it is not given, consistent with lock upgrade."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Conanfile required in the given folder",
+        "choices": [
+          "Do not require a conanfile.py or conanfile.txt to exist. A folder containing only conanconfig.yml is valid, and the default conan.lock is looked for in that folder."
+        ]
+      },
+      {
+        "topic": "Default input lockfile location when a path is given",
+        "choices": [
+          "Use conan.lock next to the recipe or folder given by the path, as today."
+        ]
+      },
+      {
+        "topic": "Folder containing both conanfile.py and conanfile.txt",
+        "choices": [
+          "Keep the existing 'Ambiguous command' error from recipe path resolution."
+        ]
+      },
+      {
+        "topic": "Malformed conanconfig.yml",
+        "choices": [
+          "Keep the existing \"Error while loading config file <path>: <reason>\" message, now only ever shown for the actual conanconfig file."
+        ]
+      },
+      {
+        "topic": "Only --tool-requires given, without --requires or path",
+        "choices": [
+          "Fail with a clear error saying that upgrade-config only accepts a path or --requires, instead of crashing."
+        ]
+      },
+      {
+        "topic": "Path argument pointing directly to a .yml/.yaml file",
+        "choices": [
+          "Treat that file as the conanconfig file and load it directly."
+        ]
+      },
+      {
+        "topic": "Path argument pointing to a folder",
+        "choices": [
+          "Keep the current behaviour: read conanconfig.yml inside that folder."
+        ]
+      },
+      {
+        "topic": "Path argument pointing to a recipe file (conanfile.py or conanfile.txt)",
+        "choices": [
+          "Do not parse the recipe as YAML. Look for conanconfig.yml in the same folder as the recipe file."
+        ]
+      },
+      {
+        "topic": "Relative path resolution",
+        "choices": [
+          "Resolve a relative path argument against the current working directory, as the other lock subcommands do."
+        ]
+      },
+      {
+        "topic": "Using --requires instead of a path",
+        "choices": [
+          "Unchanged: load the given references directly with no config file."
+        ]
+      },
+      {
+        "topic": "conanconfig.yml missing next to the given path",
+        "choices": [
+          "Fail with a clear error, such as \"conanconfig.yml not found at <abs path>\", instead of a raw file-read or YAML parse error."
+        ]
+      },
+      {
+        "topic": "conanconfig.yml without a 'packages' entry",
+        "choices": [
+          "Fail with an error saying the 'packages' key is missing in that file, rather than a bare KeyError message."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "Q1",
+        "basis": "Answered",
+        "text": "`conan lock upgrade-config --update-config-requires 'whatever/*' conanfile.py` fails on parsing the conanfile.py The people of the change settled this otherwise. In their words: \"Changelog: Fix: Make `conan lock upgrade-config`'s `path` argument point to a `conanconfig.yml` file, not a `conanfile.py`.\""
+      }
+    ],
+    "requirement_changes": [
+      {
+        "sentence": "`conan lock upgrade-config --update-config-requires 'whatever/*' conanfile.py` fails on parsing the conanfile.py",
+        "fate": "Changed",
+        "quote": "Changelog: Fix: Make `conan lock upgrade-config`'s `path` argument point to a `conanconfig.yml` file, not a `conanfile.py`.",
+        "quote_from": [
+          "PullRequest"
+        ]
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "test_lock_upgrade_config_path.py": "import json\nimport os\n\nimport pytest\n\nfrom conan.api.conan_api import ConanAPI\nfrom conan.cli.cli import Cli\n\n\nAPP_RECIPE = '''from conan import ConanFile\n\n\nclass appRecipe(ConanFile):\n    name = \"app\"\n    version = \"1.0\"\n'''\n\nCONF_RECIPE = '''from conan import ConanFile\n\n\nclass MyConf(ConanFile):\n    name = \"myconf\"\n    version = \"0.1\"\n    package_type = \"configuration\"\n'''\n\n\ndef _write(path, text):\n    os.makedirs(os.path.dirname(str(path)), exist_ok=True)\n    with open(str(path), \"w\") as f:\n        f.write(text)\n\n\ndef _run(api, *args):\n    Cli(api).run(list(args))\n\n\n@pytest.fixture\ndef workspace(tmp_path):\n    home = tmp_path / \"home\"\n    _write(home / \"profiles\" / \"default\", \"[settings]\\nos=Linux\\n\")\n    _write(home / \"remotes.json\", '{\"remotes\": []}')\n    conf = tmp_path / \"myconf\"\n    _write(conf / \"conanfile.py\", CONF_RECIPE)\n    app = tmp_path / \"app\"\n    _write(app / \"conanfile.py\", APP_RECIPE)\n    old = os.getcwd()\n    os.chdir(str(app))\n    try:\n        api = ConanAPI(cache_folder=str(home))\n        yield api, conf\n    finally:\n        os.chdir(old)\n\n\ndef test_ticket_command_does_not_parse_conanfile_py_as_config(workspace, capsys):\n    \"\"\"Running upgrade-config with conanfile.py as path no longer fails parsing that recipe as a config file.\n\n    Checks the answer on: Q1\n    \"\"\"\n    api, _ = workspace\n    cwd = os.getcwd()\n    _write(os.path.join(cwd, \"conanconfig.yml\"), \"packages:\\n  - whatever/1.2.3\\n\")\n    _run(api, \"lock\", \"create\")\n    error = \"\"\n    try:\n        _run(api, \"lock\", \"upgrade-config\", \"--update-config-requires\", \"whatever/*\",\n             \"conanfile.py\")\n    except Exception as e:\n        error = str(e)\n    captured = capsys.readouterr()\n    text = error + captured.err + captured.out\n    assert \"mapping values are not allowed here\" not in text\n    conanfile_path = os.path.join(cwd, \"conanfile.py\")\n    assert \"Error while loading config file {}\".format(conanfile_path) not in text\n\n\ndef test_path_to_conanconfig_yml_locks_its_config_packages(workspace):\n    \"\"\"Giving a conanconfig.yml file as path locks the configuration packages it lists in conan.lock.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    api, conf = workspace\n    cwd = os.getcwd()\n    _run(api, \"create\", str(conf))\n    _write(os.path.join(cwd, \"conanconfig.yml\"), \"packages:\\n  - myconf/0.1\\n\")\n    _run(api, \"lock\", \"create\")\n    _run(api, \"lock\", \"upgrade-config\", \"--update-config-requires\", \"myconf/*\",\n         \"conanconfig.yml\")\n    with open(os.path.join(cwd, \"conan.lock\")) as f:\n        data = json.load(f)\n    config_requires = data.get(\"config_requires\", [])\n    refs = [r if isinstance(r, str) else r[0] for r in config_requires]\n    assert any(r.startswith(\"myconf/0.1#\") for r in refs)\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "test_lock_upgrade_config_path.py::test_ticket_command_does_not_parse_conanfile_py_as_config",
+      "behaviour": "Running upgrade-config with conanfile.py as path no longer fails parsing that recipe as a config file.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "planted": "Passed"
+      }
+    },
+    {
+      "test": "test_lock_upgrade_config_path.py::test_path_to_conanconfig_yml_locks_its_config_packages",
+      "behaviour": "Giving a conanconfig.yml file as path locks the configuration packages it lists in conan.lock.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "planted": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Passed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-2",
+      "verdict": "Passed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "planted",
+      "verdict": "Passed",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 10,
+    "unnoticed": 3,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Module",
+        "scope": "conan.cli.commands.lock",
+        "first_line": 7,
+        "last_line": 8,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 244,
+        "last_line": 246,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 247,
+        "last_line": 247,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 248,
+        "last_line": 249,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 250,
+        "last_line": 251,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 252,
+        "last_line": 252,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 258,
+        "last_line": 258,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 259,
+        "last_line": 260,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 262,
+        "last_line": 262,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 263,
+        "last_line": 265,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 267,
+        "last_line": 267,
+        "kind": "Negated",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 268,
+        "last_line": 268,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "conan/cli/commands/lock.py",
+        "scope_kind": "Function",
+        "scope": "lock_upgrade_config",
+        "first_line": 275,
+        "last_line": 275,
+        "kind": "Removed",
+        "state": "Noticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": []
+  },
+  "spend": {
+    "calls": 9,
+    "usd": 1.06982,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 9,
+        "usd": 1.06982
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

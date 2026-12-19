@@ -1,0 +1,131 @@
+# The repo issue #216 chose for a blind run of the whole loop (experiments/blind-loop-2026-11/README.md). Every key is
+# required; see engine/README.md, section Contracts. Mine window: 2026-05-18 to 2026-11-18. Measured on a Linux VM on
+# 2026-11-18.
+base_image = "python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"
+system_packages = []
+# pylock.toml locks only Python 3.15 on x86_64, and a Linux VM is arm64, so the install reads pyproject.toml: the
+# project's dependencies, the extras completion and testing, and the groups test and type (CI's `type` env: ty, mypy,
+# pyrefly, the developer's type checkers), resolved as of the base commit's own date, as for marshmallow, conan and moto (issue #245).
+dependency_files = ["pyproject.toml"]
+# tox is imported from the checkout, but before it runs it checks that the distribution `tox` is installed (its
+# provisioning), and without one every test that starts tox tries `pip install tox` and fails offline (2026-11-18, task
+# 3948: 52 of 52 tests of tests/tox_env/python/pip/test_pip_install.py at the base). So the install also writes the
+# metadata of a distribution `tox` at the version of the stand-in src/tox/version.py below, and no code.
+install_command = [
+    "sh", "-c",
+    "uv pip install --quiet --python {python} --exclude-newer {base_date} -r pyproject.toml --extra completion --extra testing --group test --group type && d=$({python} -c 'import sysconfig; print(sysconfig.get_paths()[\"purelib\"])')/tox-4.99.0.dist-info && mkdir -p $d && printf 'Metadata-Version: 2.1\\nName: tox\\nVersion: 4.99.0\\n' > $d/METADATA && printf 'uv\\n' > $d/INSTALLER",
+]
+install_env = {}
+test_command = ["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "{test_files}"]
+# `pytest -n auto tests` with what PYTEST_ADDOPTS leaves out: 4,246 passed in 123 s at 2 CPUs, a peak of 1.13 GiB and
+# 91 processes (2026-11-18, task 4449). Validate's slowest task took 67 s.
+test_timeout_seconds = 600
+attempt_timeout_seconds = 1320
+validate_timeout_seconds = 300
+# PYTEST_ADDOPTS leaves out ten tests that need what no container of this image has (2026-11-18, task 4449): seven
+# start tox in a fresh process (`python -m tox`, `/opt/venv/bin/tox`, and the five SIGINT tests' child), which cannot
+# import tox, because tox is imported from the checkout and never installed; tests/docs/test_manpage.py runs `man`. No
+# hidden test file of a Validated task is one of these files, so no Validate verdict depends on it.
+env = { PYTHONPATH = "{checkout}/src", PYTEST_ADDOPTS = "--deselect tests/test_call_modes.py::test_call_as_module --deselect tests/test_call_modes.py::test_call_as_exe --deselect tests/execute/local_subprocess/test_local_subprocess.py::test_command_keyboard_interrupt --deselect tests/session/cmd/test_parallel.py::test_keyboard_interrupt --deselect tests/session/cmd/test_sequential.py::test_interrupt_post_commands_runs_after_sigint --deselect tests/session/cmd/test_sequential.py::test_interrupt_post_commands_not_run_by_default --deselect tests/session/cmd/test_sequential.py::test_second_interrupt_stops_post_commands --deselect tests/docs/test_manpage.py" }
+container_memory = "4g"
+container_tmp = "1g"
+container_cpus = 2
+container_pids = 512
+test_globs = ["tests/*"]
+runnable_test_globs = ["tests/test_*.py", "tests/*/test_*.py"]
+source_globs = ["src/*"]
+test_support_globs = []
+testing_folders = []
+prompt_source = "pr_and_issue"
+public_json_sources = []
+unsupported_globs = []
+# The install is resolved from pyproject.toml at image build, so a change to it gets its own image.
+reject_dependency_changes = false
+# src/tox/__init__.py imports src/tox/version.py, which hatch-vcs writes at build time and git ignores. The stand-in
+# declares the types as the generated file does, so a type checker sees `str`, not the literal (ty warned on
+# tests/test_version.py with the literal).
+checkout_files = { "src/tox/version.py" = "version: str\n__version__: str\n__version_tuple__: tuple[int | str, ...]\nversion_tuple: tuple[int | str, ...]\n__version__ = version = \"4.99.0\"\n__version_tuple__ = version_tuple = (4, 99, 0)\n" }
+exclude = []
+base_branches = ["main"]
+skipped_tests_allowed = true
+# towncrier fragments in docs/changelog/, checked by news.yaml.
+release_note_folder = "docs/changelog/"
+lint_install_command = []
+bare_system_packages = []
+offline_files = []
+offline_source_command = []
+
+# Merge gate (engine/README.md, section Merge gate; experiments/blind-loop-2026-11/README.md). Each check is read from the
+# base commit's own files, which differ over the window (experiments/blind-loop-2026-11/bases.py).
+[[gate]]
+name = "news"
+# A human pull request must add a changelog fragment. From 2026-07 news.yaml runs `release-creator validate-news`; before
+# it the Chronographer app asked the same (label `bot:chronographer:skip`). The command is validate-news's name rule:
+# every changed file directly in the base's [tool.towncrier] directory that is not an ignored name must have the
+# filename's suffix, a configured type and some text, and at least one must be there. Not checked: the fragment's
+# reStructuredText, shape and hand-written credit rules, which need release-creator and git. Before 2026-10-26 (#4193)
+# the base's pre-commit config also had a local hook `changelogs-rst` of `language: fail`, which pre-commit.ci runs on
+# every pull request and which fails every file under docs/changelog/ its `exclude` does not name (####.<type>.rst):
+# 70 of 169 Validated bases. A fragment such a hook fails is not valid either, as pre-commit runs it: `files` and
+# `exclude` are searched as regular expressions.
+source = ".github/workflows/news.yaml, job changelog, step `Validate news fragments` (tox-dev/github-workflows/validate-news: `release-creator validate-news`); the Chronographer app before it; the local pre-commit hook `changelogs-rst` where the base has it"
+command = ["{python}", "-c", '''
+import fnmatch, pathlib, re, sys, tomllib
+config = pathlib.Path(".pre-commit-config.yaml")
+fail_hooks = []
+for repo in re.split(r"^\s*-\s+repo:\s*", config.read_text() if config.is_file() else "", flags=re.M)[1:]:
+    for hook in re.split(r"^\s*-\s+id:\s*", repo, flags=re.M)[1:]:
+        if re.search(r"^\s*language:\s*fail\s*$", hook, re.M):
+            key = lambda k: (m := re.search(rf"^\s*{k}:\s*(.+?)\s*$", hook, re.M)) and m[1].strip("'\"")
+            fail_hooks.append((hook.split(None, 1)[0], key("files") or "", key("exclude")))
+t = tomllib.loads(pathlib.Path("pyproject.toml").read_text())["tool"]["towncrier"]
+folder = pathlib.Path(t.get("directory", "newsfragments"))
+suffix = pathlib.Path(t.get("filename", "NEWS.rst")).suffix
+types = {str(x.get("directory") or str(x.get("name", "")).lower()) for x in t["type"]} if "type" in t else {"feature", "bugfix", "doc", "removal", "misc"}
+ignored = {".gitignore", ".gitkeep", ".keep", "readme", "readme.md", "readme.rst", "*~"}
+if isinstance(t.get("template"), str):
+    ignored.add(pathlib.Path(t["template"]).name.lower())
+valid, bad = [], []
+for name in sys.argv[1:]:
+    p = pathlib.Path(name)
+    if p.parent != folder or not p.is_file() or any(fnmatch.fnmatch(p.name.lower(), i) for i in ignored):
+        continue
+    parts = p.stem.split(".")
+    if len(parts) > 2 and parts[-1].isdigit():
+        parts.pop()
+    ident, kind = (".".join(parts[:-1]), parts[-1]) if len(parts) >= 2 else ("", "")
+    ok = p.suffix == suffix and kind in types and ident not in ("", "+") and p.read_text(encoding="utf-8").strip()
+    failed = [h for h, files, exclude in fail_hooks if re.search(files, name) and not (exclude and re.search(exclude, name))]
+    (valid if ok and not failed else bad).append(name + (f" (pre-commit hook {failed[0]})" if failed else ""))
+if bad:
+    sys.exit("not a valid fragment: " + " ".join(bad))
+if not valid:
+    sys.exit(f"no changelog fragment in {folder}/")
+print("fragments:", " ".join(valid))
+''', "{changed_files}"]
+config_paths = ["pyproject.toml", ".pre-commit-config.yaml"]
+# The repo states the rule for a contributor in this section, which .github/PULL_REQUEST_TEMPLATE.md and
+# .github/CONTRIBUTING.md point to (the development documentation); `gap` quotes it in place of the command above.
+rule_file = "docs/development.rst"
+rule_section = "Changelog entries"
+signal = "release-note"
+
+# The repo's ruff hooks, run by pre-commit.ci on every pull request (the config's `ci:` key). The hooks run on the changed
+# files with the ruff the base's rev pins, frozen revs included. pre-commit.ci pushes a commit that fixes what ruff can
+# fix, so a fixable finding there is fixed by the bot rather than left to fail.
+[[gate]]
+name = "ruff-check"
+source = ".pre-commit-config.yaml, hook ruff-check of astral-sh/ruff-pre-commit, run by pre-commit.ci"
+hook = "ruff-check"
+config_paths = [".pre-commit-config.yaml", "pyproject.toml"]
+
+[[gate]]
+name = "ruff-format"
+source = ".pre-commit-config.yaml, hook ruff-format of astral-sh/ruff-pre-commit, run by pre-commit.ci"
+hook = "ruff-format"
+config_paths = [".pre-commit-config.yaml", "pyproject.toml"]
+
+# Not a check: CI's tox env `type` (`ty check`, then `mypy` and `pyrefly check` at newer bases). Its tools are resolved
+# unpinned when CI runs, and `ty` is pre-1.0 and changes its rules often, so no image holds the `ty` a base's CI ran:
+# the newest `ty` reports 57 diagnostics at the base of task 3948, where CI was green. pylock.toml pins them at 121 of the
+# 214 Candidate bases, but the env does not read it. cloud-custodian's bandit and semgrep are left out for the same reason.

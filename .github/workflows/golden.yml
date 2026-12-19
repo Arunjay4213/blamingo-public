@@ -1,0 +1,56 @@
+name: golden
+
+# The golden-set guard of decision 220 (golden/README.md): the parts GitHub's runner can run, on every pull request
+# and on main. A pull request that changes one of their outputs fails here unless it also updates golden/expected/.
+# The replay part needs the Linux VM's trees and images and runs there with `golden/check`.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  golden:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      UV_PYTHON: "3.12.13"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.9"
+      - name: Lean 4.36.0, cached
+        id: lean
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: elan-lean-v4.36.0-${{ runner.os }}-${{ runner.arch }}
+      - name: Install Lean 4.36.0
+        if: steps.lean.outputs.cache-hit != 'true'
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --no-modify-path --default-toolchain leanprover/lean4:v4.36.0
+      - name: Put Lean on the path
+        run: echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      # elan installs the toolchain on its first call; that call's messages must not land in a proof's detail.
+      - name: Lean's version
+        run: lean --version
+      - name: The auditor's environment
+        run: uv sync --project auditor --quiet
+      - name: The guard's own tests
+        run: python3 -I -m unittest discover -s golden
+      - name: The golden set's parts for this runner
+        env:
+          GOLDEN_RUNS: ${{ runner.temp }}/golden-runs
+          GOLDEN_STORE: ${{ runner.temp }}/golden-prompts
+        run: golden/check --ci
+      - name: Keep the run's outputs when they differ
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-run
+          path: ${{ runner.temp }}/golden-runs

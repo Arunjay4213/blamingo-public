@@ -1,0 +1,51 @@
+workspace: /var/tmp/a234-ws-tox
+sealed
+image blamingo-env/tox-dev__tox:ef96574aa023df29: Ready in 7.3s, 383 MB; 7 Blamingo images; docker disk use: Images 4.92GB, Containers 24.58kB, Local Volumes 0B, Build Cache 13.97GB
+image blamingo-lint/tox-dev__tox:32c4f1ed6d3335ea: Ready in 4.2s, 416 MB; 8 Blamingo images; docker disk use: Images 4.953GB, Containers 24.58kB, Local Volumes 0B, Build Cache 14GB
+shell: /var/tmp/a234-ws-tox.tools/bash
+run a line in the container: /var/tmp/a234-ws-tox.tools/bash --line '<line>'
+$ ruff --version
+  ruff 0.17.4
+$ python -m ruff --version
+  ruff 0.17.4
+$ /opt/venv/bin/python -m ruff --version
+  ruff 0.17.4
+$ uv run ruff --version
+  warning: Using incompatible environment (`/opt/venv`) due to `--no-sync` (The project environment's Python version does not satisfy the request: `Python >=3.15`)
+  ruff 0.17.4
+$ ruff check src | tail -n 1
+  [*] 1 fixable with `--fix`.
+$ mypy --version
+  bash: line 1: mypy: command not found
+$ python -m mypy --version
+  /opt/venv/bin/python: No module named mypy
+$ /opt/venv/bin/python -m mypy --version
+  /opt/venv/bin/python: No module named mypy
+$ uv run mypy --version
+  warning: Using incompatible environment (`/opt/venv`) due to `--no-sync` (The project environment's Python version does not satisfy the request: `Python >=3.15`)
+  error: Failed to spawn: mypy
+    cause: No such file or directory (os error 2)
+$ uv run --frozen mypy --version
+  warning: Using incompatible environment (`/opt/venv`) due to `--no-sync` (The project environment's Python version does not satisfy the request: `Python >=3.15`)
+  error: Failed to spawn: mypy
+    cause: No such file or directory (os error 2)
+$ uv run python -m mypy --version
+  warning: Using incompatible environment (`/opt/venv`) due to `--no-sync` (The project environment's Python version does not satisfy the request: `Python >=3.15`)
+  /opt/venv/bin/python: No module named mypy
+$ just --version
+  bash: line 1: just: command not found
+$ just typecheck 2>&1 | tail -n 1
+  bash: line 1: just: command not found
+$ uv run --frozen mypy 2>&1 | tail -n 1
+    cause: No such file or directory (os error 2)
+$ /opt/venv/bin/python -m mypy 2>&1 | tail -n 1
+  /opt/venv/bin/python: No module named mypy
+$ python -m mypy 2>&1 | tail -n 1
+  /opt/venv/bin/python: No module named mypy
+$ tox -e fix 2>&1 | tail -n 3
+  bash: line 1: tox: command not found
+$ python -m tox -e fix 2>&1 | tail -n 3
+  fix: skipped because could not find python interpreter with spec(s): 3.15
+    fix: SKIP (0.45 seconds)
+    evaluation failed :( (0.53 seconds)
+images used: blamingo-lint/tox-dev__tox:32c4f1ed6d3335ea

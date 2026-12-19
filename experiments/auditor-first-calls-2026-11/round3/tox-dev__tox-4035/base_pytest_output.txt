@@ -1,0 +1,218 @@
+..FFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+_____ test_automatic_discovery_of_unreadable_tox_ini_directory_is_handled ______
+tests/config/source/test_discover_unreadable.py:74: in test_automatic_discovery_of_unreadable_tox_ini_directory_is_handled
+    discover_source(None, None)
+src/tox/config/source/discover.py:39: in discover_source
+    src = _locate_source()
+          ^^^^^^^^^^^^^^^^
+src/tox/config/source/discover.py:71: in _locate_source
+    return src_type(candidate)
+           ^^^^^^^^^^^^^^^^^^^
+src/tox/config/source/ini.py:37: in __init__
+    content = path.read_text(encoding="utf-8")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   IsADirectoryError: [Errno 21] Is a directory: '/tmp/pytest-of-unknown/pytest-0/test_automatic_discovery_of_un0/p/tox.ini'
+_____ test_directory_discovery_of_unreadable_tox_ini_directory_is_handled ______
+tests/config/source/test_discover_unreadable.py:84: in test_directory_discovery_of_unreadable_tox_ini_directory_is_handled
+    discover_source(project.path, None)
+src/tox/config/source/discover.py:49: in discover_source
+    src = src_type(candidate)
+          ^^^^^^^^^^^^^^^^^^^
+src/tox/config/source/ini.py:37: in __init__
+    content = path.read_text(encoding="utf-8")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   IsADirectoryError: [Errno 21] Is a directory: '/tmp/pytest-of-unknown/pytest-0/test_directory_discovery_of_un0/p/tox.ini'
+____________________ test_exact_unreadable_file_is_handled _____________________
+tests/config/source/test_discover_unreadable.py:97: in test_exact_unreadable_file_is_handled
+    discover_source(path, None)
+src/tox/config/source/discover.py:60: in discover_source
+    src = _load_exact_source(config_file)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/source/discover.py:89: in _load_exact_source
+    return src_type(config_file)
+           ^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/source/ini.py:37: in __init__
+    content = path.read_text(encoding="utf-8")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   PermissionError: [Errno 13] Permission denied: '/tmp/pytest-of-unknown/pytest-0/test_exact_unreadable_file_is_0/p/tox.ini'
+____________ test_automatic_discovery_of_unreadable_file_is_handled ____________
+tests/config/source/test_discover_unreadable.py:112: in test_automatic_discovery_of_unreadable_file_is_handled
+    discover_source(None, None)
+src/tox/config/source/discover.py:39: in discover_source
+    src = _locate_source()
+          ^^^^^^^^^^^^^^^^
+src/tox/config/source/discover.py:71: in _locate_source
+    return src_type(candidate)
+           ^^^^^^^^^^^^^^^^^^^
+src/tox/config/source/ini.py:37: in __init__
+    content = path.read_text(encoding="utf-8")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   PermissionError: [Errno 13] Permission denied: '/tmp/pytest-of-unknown/pytest-0/test_automatic_discovery_of_un1/p/tox.ini'
+____________ test_directory_discovery_of_unreadable_file_is_handled ____________
+tests/config/source/test_discover_unreadable.py:127: in test_directory_discovery_of_unreadable_file_is_handled
+    discover_source(project.path, None)
+src/tox/config/source/discover.py:49: in discover_source
+    src = src_type(candidate)
+          ^^^^^^^^^^^^^^^^^^^
+src/tox/config/source/ini.py:37: in __init__
+    content = path.read_text(encoding="utf-8")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   PermissionError: [Errno 13] Permission denied: '/tmp/pytest-of-unknown/pytest-0/test_directory_discovery_of_un1/p/tox.ini'
+_____ test_cli_exact_unreadable_file_gives_handled_error_without_traceback _____
+tests/config/source/test_discover_unreadable.py:141: in test_cli_exact_unreadable_file_gives_handled_error_without_traceback
+    outcome = project.run("-c", str(path), "l")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:294: in run
+    tox_run(args)
+src/tox/run.py:23: in run
+    result = main(sys.argv[1:] if args is None else args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/run.py:42: in main
+    state = setup_state(args)
+            ^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:282: in our_setup_state
+    state = previous_setup_state(value)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/run.py:56: in setup_state
+    options = get_options(*args)
+              ^^^^^^^^^^^^^^^^^^
+src/tox/config/cli/parse.py:40: in get_options
+    guess_verbosity, log_handler, source = _get_base(args)
+                                           ^^^^^^^^^^^^^^^
+src/tox/config/cli/parse.py:65: in _get_base
+    source = discover_source(parsed.config_file, parsed.root_dir)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/source/discover.py:60: in discover_source
+    src = _load_exact_source(config_file)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/source/discover.py:89: in _load_exact_source
+    return src_type(config_file)
+           ^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/source/ini.py:37: in __init__
+    content = path.read_text(encoding="utf-8")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   PermissionError: [Errno 13] Permission denied: '/tmp/pytest-of-unknown/pytest-0/test_cli_exact_unreadable_file0/p/tox.ini'
+__ test_cli_automatic_unreadable_config_gives_handled_error_without_traceback __
+tests/config/source/test_discover_unreadable.py:156: in test_cli_automatic_unreadable_config_gives_handled_error_without_traceback
+    outcome = project.run("l")
+              ^^^^^^^^^^^^^^^^
+src/tox/pytest.py:294: in run
+    tox_run(args)
+src/tox/run.py:23: in run
+    result = main(sys.argv[1:] if args is None else args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/run.py:42: in main
+    state = setup_state(args)
+            ^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:282: in our_setup_state
+    state = previous_setup_state(value)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/run.py:56: in setup_state
+    options = get_options(*args)
+              ^^^^^^^^^^^^^^^^^^
+src/tox/config/cli/parse.py:40: in get_options
+    guess_verbosity, log_handler, source = _get_base(args)
+                                           ^^^^^^^^^^^^^^^
+src/tox/config/cli/parse.py:65: in _get_base
+    source = discover_source(parsed.config_file, parsed.root_dir)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/source/discover.py:39: in discover_source
+    src = _locate_source()
+          ^^^^^^^^^^^^^^^^
+src/tox/config/source/discover.py:71: in _locate_source
+    return src_type(candidate)
+           ^^^^^^^^^^^^^^^^^^^
+src/tox/config/source/ini.py:37: in __init__
+    content = path.read_text(encoding="utf-8")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   IsADirectoryError: [Errno 21] Is a directory: '/tmp/pytest-of-unknown/pytest-0/test_cli_automatic_unreadable_0/p/tox.ini'
+__ test_cli_directory_unreadable_config_gives_handled_error_without_traceback __
+tests/config/source/test_discover_unreadable.py:169: in test_cli_directory_unreadable_config_gives_handled_error_without_traceback
+    outcome = project.run("-c", str(project.path), "l")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:294: in run
+    tox_run(args)
+src/tox/run.py:23: in run
+    result = main(sys.argv[1:] if args is None else args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/run.py:42: in main
+    state = setup_state(args)
+            ^^^^^^^^^^^^^^^^^
+src/tox/pytest.py:282: in our_setup_state
+    state = previous_setup_state(value)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/run.py:56: in setup_state
+    options = get_options(*args)
+              ^^^^^^^^^^^^^^^^^^
+src/tox/config/cli/parse.py:40: in get_options
+    guess_verbosity, log_handler, source = _get_base(args)
+                                           ^^^^^^^^^^^^^^^
+src/tox/config/cli/parse.py:65: in _get_base
+    source = discover_source(parsed.config_file, parsed.root_dir)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/config/source/discover.py:49: in discover_source
+    src = src_type(candidate)
+          ^^^^^^^^^^^^^^^^^^^
+src/tox/config/source/ini.py:37: in __init__
+    content = path.read_text(encoding="utf-8")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   IsADirectoryError: [Errno 21] Is a directory: '/tmp/pytest-of-unknown/pytest-0/test_cli_directory_unreadable_0/p/tox.ini'
+=========================== short test summary info ============================
+FAILED tests/config/source/test_discover_unreadable.py::test_automatic_discovery_of_unreadable_tox_ini_directory_is_handled
+FAILED tests/config/source/test_discover_unreadable.py::test_directory_discovery_of_unreadable_tox_ini_directory_is_handled
+FAILED tests/config/source/test_discover_unreadable.py::test_exact_unreadable_file_is_handled
+FAILED tests/config/source/test_discover_unreadable.py::test_automatic_discovery_of_unreadable_file_is_handled
+FAILED tests/config/source/test_discover_unreadable.py::test_directory_discovery_of_unreadable_file_is_handled
+FAILED tests/config/source/test_discover_unreadable.py::test_cli_exact_unreadable_file_gives_handled_error_without_traceback
+FAILED tests/config/source/test_discover_unreadable.py::test_cli_automatic_unreadable_config_gives_handled_error_without_traceback
+FAILED tests/config/source/test_discover_unreadable.py::test_cli_directory_unreadable_config_gives_handled_error_without_traceback
+8 failed, 2 passed in 0.48s

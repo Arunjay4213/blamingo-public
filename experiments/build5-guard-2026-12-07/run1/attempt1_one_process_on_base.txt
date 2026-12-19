@@ -1,0 +1,388 @@
+FFFFFFFFFFF....                                                          [100%]
+=================================== FAILURES ===================================
+_______ test_429_with_retry_after_is_retried_after_the_seconds_it_gives ________
+
+github = <function github.<locals>.make at 0xe5925edc2200>
+
+    def test_429_with_retry_after_is_retried_after_the_seconds_it_gives(github):
+        """A 429 with Retry-After 2 is tried again about 2 seconds later, and the answer of that try is returned.
+    
+        Checks the answer on: R1
+        """
+        script, url = github([(429, [("Retry-After", "2")], b'{"message": "slow down"}'), OK])
+>       answer = api_request(url, "GET", "/repos/o/r", "token")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_github_retry_after.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+api_url = 'http://127.0.0.1:39171', method = 'GET', path = '/repos/o/r'
+bearer = 'token', body = None, resend = None
+
+    def api_request(api_url: str, method: str, path: str, bearer: str, body: dict | None = None, resend: bool | None = None):
+        """One call to GitHub's API with `bearer` as the credential, and its JSON answer.
+    
+        `resend` says whether the request may be sent again when its answer is lost. GET and PATCH always may.
+        A POST makes something, and GitHub may have made it before the answer was lost, so a POST is sent again
+        only when the caller says a second copy does no harm. Otherwise the caller looks for what the first made
+        (`_find_or_create`).
+        """
+        attempts = ATTEMPTS if (method != "POST" if resend is None else resend) else 1
+        request = urllib.request.Request(
+            api_url + path, method=method,
+            data=json.dumps(body).encode() if body is not None else None,
+            headers={
+                "Authorization": f"Bearer {bearer}",
+                "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28",
+                "User-Agent": "blamingo-server",
+                "Content-Type": "application/json",
+            })
+        for attempt in range(1, attempts + 1):
+            try:
+                with urllib.request.urlopen(request, timeout=30) as response:
+                    answer = response.read()
+            except urllib.error.HTTPError as e:
+                if e.code not in RETRIED_STATUS or attempt == attempts:
+>                   raise GitHubError(method, path, e.code, e.read().decode(errors="replace")[:500]) from None
+E                   blamingo_server.github.GitHubError: GET /repos/o/r: 429: {"message": "slow down"}
+
+src/blamingo_server/github.py:224: GitHubError
+_______ test_403_with_retry_after_is_retried_after_the_seconds_it_gives ________
+
+github = <function github.<locals>.make at 0xe5925edc32e0>
+
+    def test_403_with_retry_after_is_retried_after_the_seconds_it_gives(github):
+        """A 403 with Retry-After 3 is tried again about 3 seconds later, and the answer of that try is returned.
+    
+        Checks the answer on: R1
+        """
+        script, url = github([(403, [("Retry-After", "3")], b'{"message": "rate limited"}'), OK])
+>       answer = api_request(url, "GET", "/repos/o/r", "token")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_github_retry_after.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+api_url = 'http://127.0.0.1:43689', method = 'GET', path = '/repos/o/r'
+bearer = 'token', body = None, resend = None
+
+    def api_request(api_url: str, method: str, path: str, bearer: str, body: dict | None = None, resend: bool | None = None):
+        """One call to GitHub's API with `bearer` as the credential, and its JSON answer.
+    
+        `resend` says whether the request may be sent again when its answer is lost. GET and PATCH always may.
+        A POST makes something, and GitHub may have made it before the answer was lost, so a POST is sent again
+        only when the caller says a second copy does no harm. Otherwise the caller looks for what the first made
+        (`_find_or_create`).
+        """
+        attempts = ATTEMPTS if (method != "POST" if resend is None else resend) else 1
+        request = urllib.request.Request(
+            api_url + path, method=method,
+            data=json.dumps(body).encode() if body is not None else None,
+            headers={
+                "Authorization": f"Bearer {bearer}",
+                "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28",
+                "User-Agent": "blamingo-server",
+                "Content-Type": "application/json",
+            })
+        for attempt in range(1, attempts + 1):
+            try:
+                with urllib.request.urlopen(request, timeout=30) as response:
+                    answer = response.read()
+            except urllib.error.HTTPError as e:
+                if e.code not in RETRIED_STATUS or attempt == attempts:
+>                   raise GitHubError(method, path, e.code, e.read().decode(errors="replace")[:500]) from None
+E                   blamingo_server.github.GitHubError: GET /repos/o/r: 403: {"message": "rate limited"}
+
+src/blamingo_server/github.py:224: GitHubError
+___________ test_retry_after_longer_than_60_seconds_waits_60_seconds ___________
+
+github = <function github.<locals>.make at 0xe5925ee69440>
+
+    def test_retry_after_longer_than_60_seconds_waits_60_seconds(github):
+        """A 429 whose Retry-After asks for 120 seconds is tried again after 60 seconds, not later.
+    
+        Checks the answer on: R1
+        """
+        script, url = github([(429, [("Retry-After", "120")], b'{"message": "slow down"}'), OK])
+        outcome = {}
+    
+        def call():
+            try:
+                outcome["answer"] = api_request(url, "GET", "/repos/o/r", "token")
+            except GitHubError as e:
+                outcome["error"] = e
+    
+        thread = threading.Thread(target=call, daemon=True)
+        thread.start()
+        thread.join(timeout=75)
+>       assert len(script.times) >= 2
+E       assert 1 >= 2
+E        +  where 1 = len([23219.74382472])
+E        +    where [23219.74382472] = <test_github_retry_after.Script object at 0xe5925ede9bb0>.times
+
+tests/test_github_retry_after.py:112: AssertionError
+___________ test_retry_after_seconds_reads_a_whole_number_of_seconds ___________
+
+    def test_retry_after_seconds_reads_a_whole_number_of_seconds():
+        """A Retry-After of a whole number of seconds gives that number.
+    
+        Checks the answer on: R1
+        """
+>       from blamingo_server.github import retry_after_seconds
+E       ImportError: cannot import name 'retry_after_seconds' from 'blamingo_server.github' (~/blamingo-451-scratch/run1/target/server/src/blamingo_server/github.py)
+
+tests/test_github_retry_after.py:123: ImportError
+_ test_retry_after_seconds_counts_an_unusable_value_as_absent[Wed, 21 Oct 2015 07:28:00 GMT] _
+
+value = 'Wed, 21 Oct 2015 07:28:00 GMT'
+
+    @pytest.mark.parametrize("value", [DATE, "", "-5"])
+    def test_retry_after_seconds_counts_an_unusable_value_as_absent(value):
+        """An HTTP date, an empty value or a negative number in Retry-After reads as no Retry-After at all.
+    
+        Checks the answer on: R2
+        """
+>       from blamingo_server.github import retry_after_seconds
+E       ImportError: cannot import name 'retry_after_seconds' from 'blamingo_server.github' (~/blamingo-451-scratch/run1/target/server/src/blamingo_server/github.py)
+
+tests/test_github_retry_after.py:134: ImportError
+________ test_retry_after_seconds_counts_an_unusable_value_as_absent[] _________
+
+value = ''
+
+    @pytest.mark.parametrize("value", [DATE, "", "-5"])
+    def test_retry_after_seconds_counts_an_unusable_value_as_absent(value):
+        """An HTTP date, an empty value or a negative number in Retry-After reads as no Retry-After at all.
+    
+        Checks the answer on: R2
+        """
+>       from blamingo_server.github import retry_after_seconds
+E       ImportError: cannot import name 'retry_after_seconds' from 'blamingo_server.github' (~/blamingo-451-scratch/run1/target/server/src/blamingo_server/github.py)
+
+tests/test_github_retry_after.py:134: ImportError
+_______ test_retry_after_seconds_counts_an_unusable_value_as_absent[-5] ________
+
+value = '-5'
+
+    @pytest.mark.parametrize("value", [DATE, "", "-5"])
+    def test_retry_after_seconds_counts_an_unusable_value_as_absent(value):
+        """An HTTP date, an empty value or a negative number in Retry-After reads as no Retry-After at all.
+    
+        Checks the answer on: R2
+        """
+>       from blamingo_server.github import retry_after_seconds
+E       ImportError: cannot import name 'retry_after_seconds' from 'blamingo_server.github' (~/blamingo-451-scratch/run1/target/server/src/blamingo_server/github.py)
+
+tests/test_github_retry_after.py:134: ImportError
+_ test_429_with_unusable_retry_after_waits_one_second[Wed, 21 Oct 2015 07:28:00 GMT] _
+
+github = <function github.<locals>.make at 0xe5925ee6a660>
+value = 'Wed, 21 Oct 2015 07:28:00 GMT'
+
+    @pytest.mark.parametrize("value", [DATE, "", "-5"])
+    def test_429_with_unusable_retry_after_waits_one_second(github, value):
+        """A 429 whose Retry-After is an HTTP date, empty or negative is tried again after 1 second, as with none.
+    
+        Checks the answer on: R2
+        """
+        script, url = github([(429, [("Retry-After", value)], b'{"message": "slow down"}'), OK])
+>       answer = api_request(url, "GET", "/repos/o/r", "token")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_github_retry_after.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+api_url = 'http://127.0.0.1:36479', method = 'GET', path = '/repos/o/r'
+bearer = 'token', body = None, resend = None
+
+    def api_request(api_url: str, method: str, path: str, bearer: str, body: dict | None = None, resend: bool | None = None):
+        """One call to GitHub's API with `bearer` as the credential, and its JSON answer.
+    
+        `resend` says whether the request may be sent again when its answer is lost. GET and PATCH always may.
+        A POST makes something, and GitHub may have made it before the answer was lost, so a POST is sent again
+        only when the caller says a second copy does no harm. Otherwise the caller looks for what the first made
+        (`_find_or_create`).
+        """
+        attempts = ATTEMPTS if (method != "POST" if resend is None else resend) else 1
+        request = urllib.request.Request(
+            api_url + path, method=method,
+            data=json.dumps(body).encode() if body is not None else None,
+            headers={
+                "Authorization": f"Bearer {bearer}",
+                "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28",
+                "User-Agent": "blamingo-server",
+                "Content-Type": "application/json",
+            })
+        for attempt in range(1, attempts + 1):
+            try:
+                with urllib.request.urlopen(request, timeout=30) as response:
+                    answer = response.read()
+            except urllib.error.HTTPError as e:
+                if e.code not in RETRIED_STATUS or attempt == attempts:
+>                   raise GitHubError(method, path, e.code, e.read().decode(errors="replace")[:500]) from None
+E                   blamingo_server.github.GitHubError: GET /repos/o/r: 429: {"message": "slow down"}
+
+src/blamingo_server/github.py:224: GitHubError
+____________ test_429_with_unusable_retry_after_waits_one_second[] _____________
+
+github = <function github.<locals>.make at 0xe5925ee6a8e0>, value = ''
+
+    @pytest.mark.parametrize("value", [DATE, "", "-5"])
+    def test_429_with_unusable_retry_after_waits_one_second(github, value):
+        """A 429 whose Retry-After is an HTTP date, empty or negative is tried again after 1 second, as with none.
+    
+        Checks the answer on: R2
+        """
+        script, url = github([(429, [("Retry-After", value)], b'{"message": "slow down"}'), OK])
+>       answer = api_request(url, "GET", "/repos/o/r", "token")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_github_retry_after.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+api_url = 'http://127.0.0.1:32897', method = 'GET', path = '/repos/o/r'
+bearer = 'token', body = None, resend = None
+
+    def api_request(api_url: str, method: str, path: str, bearer: str, body: dict | None = None, resend: bool | None = None):
+        """One call to GitHub's API with `bearer` as the credential, and its JSON answer.
+    
+        `resend` says whether the request may be sent again when its answer is lost. GET and PATCH always may.
+        A POST makes something, and GitHub may have made it before the answer was lost, so a POST is sent again
+        only when the caller says a second copy does no harm. Otherwise the caller looks for what the first made
+        (`_find_or_create`).
+        """
+        attempts = ATTEMPTS if (method != "POST" if resend is None else resend) else 1
+        request = urllib.request.Request(
+            api_url + path, method=method,
+            data=json.dumps(body).encode() if body is not None else None,
+            headers={
+                "Authorization": f"Bearer {bearer}",
+                "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28",
+                "User-Agent": "blamingo-server",
+                "Content-Type": "application/json",
+            })
+        for attempt in range(1, attempts + 1):
+            try:
+                with urllib.request.urlopen(request, timeout=30) as response:
+                    answer = response.read()
+            except urllib.error.HTTPError as e:
+                if e.code not in RETRIED_STATUS or attempt == attempts:
+>                   raise GitHubError(method, path, e.code, e.read().decode(errors="replace")[:500]) from None
+E                   blamingo_server.github.GitHubError: GET /repos/o/r: 429: {"message": "slow down"}
+
+src/blamingo_server/github.py:224: GitHubError
+___________ test_429_with_unusable_retry_after_waits_one_second[-5] ____________
+
+github = <function github.<locals>.make at 0xe5925edc1b20>, value = '-5'
+
+    @pytest.mark.parametrize("value", [DATE, "", "-5"])
+    def test_429_with_unusable_retry_after_waits_one_second(github, value):
+        """A 429 whose Retry-After is an HTTP date, empty or negative is tried again after 1 second, as with none.
+    
+        Checks the answer on: R2
+        """
+        script, url = github([(429, [("Retry-After", value)], b'{"message": "slow down"}'), OK])
+>       answer = api_request(url, "GET", "/repos/o/r", "token")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_github_retry_after.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+api_url = 'http://127.0.0.1:35645', method = 'GET', path = '/repos/o/r'
+bearer = 'token', body = None, resend = None
+
+    def api_request(api_url: str, method: str, path: str, bearer: str, body: dict | None = None, resend: bool | None = None):
+        """One call to GitHub's API with `bearer` as the credential, and its JSON answer.
+    
+        `resend` says whether the request may be sent again when its answer is lost. GET and PATCH always may.
+        A POST makes something, and GitHub may have made it before the answer was lost, so a POST is sent again
+        only when the caller says a second copy does no harm. Otherwise the caller looks for what the first made
+        (`_find_or_create`).
+        """
+        attempts = ATTEMPTS if (method != "POST" if resend is None else resend) else 1
+        request = urllib.request.Request(
+            api_url + path, method=method,
+            data=json.dumps(body).encode() if body is not None else None,
+            headers={
+                "Authorization": f"Bearer {bearer}",
+                "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28",
+                "User-Agent": "blamingo-server",
+                "Content-Type": "application/json",
+            })
+        for attempt in range(1, attempts + 1):
+            try:
+                with urllib.request.urlopen(request, timeout=30) as response:
+                    answer = response.read()
+            except urllib.error.HTTPError as e:
+                if e.code not in RETRIED_STATUS or attempt == attempts:
+>                   raise GitHubError(method, path, e.code, e.read().decode(errors="replace")[:500]) from None
+E                   blamingo_server.github.GitHubError: GET /repos/o/r: 429: {"message": "slow down"}
+
+src/blamingo_server/github.py:224: GitHubError
+___________ test_429_without_retry_after_waits_one_then_two_seconds ____________
+
+github = <function github.<locals>.make at 0xe5925ee6a7a0>
+
+    def test_429_without_retry_after_waits_one_then_two_seconds(github):
+        """A 429 with no Retry-After is tried a second time after 1 second and a third after 2 seconds.
+    
+        Checks the answer on: R3
+        """
+        limited = (429, [], b'{"message": "slow down"}')
+        script, url = github([limited, limited, OK])
+>       answer = api_request(url, "GET", "/repos/o/r", "token")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_github_retry_after.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+api_url = 'http://127.0.0.1:33893', method = 'GET', path = '/repos/o/r'
+bearer = 'token', body = None, resend = None
+
+    def api_request(api_url: str, method: str, path: str, bearer: str, body: dict | None = None, resend: bool | None = None):
+        """One call to GitHub's API with `bearer` as the credential, and its JSON answer.
+    
+        `resend` says whether the request may be sent again when its answer is lost. GET and PATCH always may.
+        A POST makes something, and GitHub may have made it before the answer was lost, so a POST is sent again
+        only when the caller says a second copy does no harm. Otherwise the caller looks for what the first made
+        (`_find_or_create`).
+        """
+        attempts = ATTEMPTS if (method != "POST" if resend is None else resend) else 1
+        request = urllib.request.Request(
+            api_url + path, method=method,
+            data=json.dumps(body).encode() if body is not None else None,
+            headers={
+                "Authorization": f"Bearer {bearer}",
+                "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28",
+                "User-Agent": "blamingo-server",
+                "Content-Type": "application/json",
+            })
+        for attempt in range(1, attempts + 1):
+            try:
+                with urllib.request.urlopen(request, timeout=30) as response:
+                    answer = response.read()
+            except urllib.error.HTTPError as e:
+                if e.code not in RETRIED_STATUS or attempt == attempts:
+>                   raise GitHubError(method, path, e.code, e.read().decode(errors="replace")[:500]) from None
+E                   blamingo_server.github.GitHubError: GET /repos/o/r: 429: {"message": "slow down"}
+
+src/blamingo_server/github.py:224: GitHubError
+=========================== short test summary info ============================
+FAILED tests/test_github_retry_after.py::test_429_with_retry_after_is_retried_after_the_seconds_it_gives
+FAILED tests/test_github_retry_after.py::test_403_with_retry_after_is_retried_after_the_seconds_it_gives
+FAILED tests/test_github_retry_after.py::test_retry_after_longer_than_60_seconds_waits_60_seconds
+FAILED tests/test_github_retry_after.py::test_retry_after_seconds_reads_a_whole_number_of_seconds
+FAILED tests/test_github_retry_after.py::test_retry_after_seconds_counts_an_unusable_value_as_absent[Wed, 21 Oct 2015 07:28:00 GMT]
+FAILED tests/test_github_retry_after.py::test_retry_after_seconds_counts_an_unusable_value_as_absent[]
+FAILED tests/test_github_retry_after.py::test_retry_after_seconds_counts_an_unusable_value_as_absent[-5]
+FAILED tests/test_github_retry_after.py::test_429_with_unusable_retry_after_waits_one_second[Wed, 21 Oct 2015 07:28:00 GMT]
+FAILED tests/test_github_retry_after.py::test_429_with_unusable_retry_after_waits_one_second[]
+FAILED tests/test_github_retry_after.py::test_429_with_unusable_retry_after_waits_one_second[-5]
+FAILED tests/test_github_retry_after.py::test_429_without_retry_after_waits_one_then_two_seconds
+11 failed, 4 passed in 9.56s

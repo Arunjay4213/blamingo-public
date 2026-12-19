@@ -1,0 +1,123 @@
+{
+  "state": "Done",
+  "detail": "",
+  "answers": 14,
+  "files": {
+    "tests/config/loader/test_toml_marker_extend.py": "from __future__ import annotations\n\nimport pytest\n\nfrom tox.config.loader.replacer import MatchError\nfrom tox.pytest import ToxProjectCreator\n\nTRUE = \"not env.TOX_MARKER_EXTEND_NEVER_SET\"\nFALSE = \"env.TOX_MARKER_EXTEND_NEVER_SET\"\nLINUX = \"sys_platform == 'linux'\"\n\n\ndef if_table(then: str, marker: str | None = None, condition: str = TRUE, extend: bool = True) -> str:\n    parts = ['replace = \"if\"', f'condition = \"{condition}\"', f\"then = {then}\"]\n    if extend:\n        parts.append(\"extend = true\")\n    if marker is not None:\n        parts.append(f'marker = \"{marker}\"')\n    return \"{ \" + \", \".join(parts) + \" }\"\n\n\ndef deps_toml(*items: str) -> str:\n    body = \",\\n  \".join(items)\n    return f'[env_run_base]\\npackage = \"skip\"\\ndeps = [\\n  {body},\\n]\\n'\n\n\ndef deps_entries(out: str) -> list[str]:\n    entries: list[str] = []\n    collecting = False\n    for line in out.splitlines():\n        stripped = line.strip()\n        if not collecting:\n            if stripped.startswith(\"deps =\"):\n                collecting = True\n                rest = stripped[len(\"deps =\") :].strip()\n                if rest:\n                    entries.append(rest)\n            continue\n        if not stripped or not line[:1].isspace():\n            break\n        entries.append(stripped)\n    return entries\n\n\ndef show_deps(tox_project: ToxProjectCreator, toml: str):\n    project = tox_project({\"tox.toml\": toml})\n    outcome = project.run(\"c\", \"-e\", \"py\", \"-k\", \"deps\")\n    outcome.assert_success()\n    return outcome, deps_entries(outcome.out)\n\n\ndef failure_text(tox_project: ToxProjectCreator, toml: str, key: str) -> str:\n    project = tox_project({\"tox.toml\": toml})\n    try:\n        outcome = project.run(\"c\", \"-e\", \"py\", \"-k\", key)\n    except Exception as exception:  # noqa: BLE001\n        return f\"{type(exception).__name__}: {exception}\"\n    outcome.assert_failed()\n    return outcome.out + outcome.err\n\n\ndef test_extend_with_marker_installs_configured_packages_not_table_keys(tox_project: ToxProjectCreator) -> None:\n    \"\"\"An if table with extend and marker puts the configured package under the marker into deps instead of value and marker.\n\n    Checks the ticket.\n    \"\"\"\n    toml = deps_toml('\"demo-base\"', if_table('[\"demo-linux-only\"]', marker=LINUX))\n    _outcome, entries = show_deps(tox_project, toml)\n    assert entries == [\"demo-base\", \"demo-linux-only; sys_platform == 'linux'\"]\n    assert \"value\" not in entries\n    assert \"marker\" not in entries\n\n\ndef test_marker_is_attached_to_every_extended_item(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Every item an extending replace table adds to deps carries the marker and the table keys never appear.\n\n    Checks the answer on: Overall behaviour for extend plus marker\n    \"\"\"\n    toml = deps_toml('\"demo-base\"', if_table('[\"demo-a\", \"demo-b\"]', marker=LINUX))\n    _outcome, entries = show_deps(tox_project, toml)\n    assert entries == [\n        \"demo-base\",\n        \"demo-a; sys_platform == 'linux'\",\n        \"demo-b; sys_platform == 'linux'\",\n    ]\n    assert \"value\" not in entries\n    assert \"marker\" not in entries\n\n\ndef test_resulting_requirement_text_joins_item_and_marker(tox_project: ToxProjectCreator) -> None:\n    \"\"\"An extended item becomes the item text followed by a semicolon, a space and the marker.\n\n    Checks the answer on: Resulting requirement text\n    \"\"\"\n    toml = deps_toml(if_table('[\"demo-ci-plugin\"]', marker=\"python_version >= '3.11'\"))\n    _outcome, entries = show_deps(tox_project, toml)\n    assert entries == [\"demo-ci-plugin; python_version >= '3.11'\"]\n\n\ndef test_config_output_shows_marked_entries(tox_project: ToxProjectCreator) -> None:\n    \"\"\"The tox config output lists each extended entry as a package and marker string.\n\n    Checks the answer on: Display in tox config output\n    \"\"\"\n    toml = deps_toml(if_table('[\"demo-x\", \"demo-y\"]', marker=\"python_version >= '3.9'\"))\n    outcome, _entries = show_deps(tox_project, toml)\n    assert \"demo-x; python_version >= '3.9'\" in outcome.out\n    assert \"demo-y; python_version >= '3.9'\" in outcome.out\n\n\ndef test_marked_result_without_extend_stays_one_item(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A marked if table without extend still yields its single package with the marker.\n\n    Checks the answer on: Behaviour without extend\n    Guards existing behaviour.\n    \"\"\"\n    toml = deps_toml('\"demo-base\"', if_table('\"demo-single\"', marker=LINUX, extend=False))\n    outcome, entries = show_deps(tox_project, toml)\n    assert \"demo-single\" in outcome.out\n    assert \"sys_platform\" in outcome.out\n    assert \"value\" not in entries\n    assert \"marker\" not in entries\n\n\ndef test_false_condition_adds_nothing(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A marked extending table whose condition is false adds nothing and raises no error or warning.\n\n    Checks the answer on: Condition false or empty result\n    \"\"\"\n    toml = deps_toml(\n        '\"demo-base\"',\n        if_table('[\"demo-hidden\"]', marker=LINUX, condition=FALSE),\n        if_table('[\"demo-shown\"]', marker=LINUX),\n    )\n    outcome, entries = show_deps(tox_project, toml)\n    assert entries == [\"demo-base\", \"demo-shown; sys_platform == 'linux'\"]\n    assert \"demo-hidden\" not in outcome.out\n    assert \"warning\" not in (outcome.out + outcome.err).lower()\n\n\ndef test_empty_marker_extends_items_unchanged(tox_project: ToxProjectCreator) -> None:\n    \"\"\"An empty marker string is treated as no marker, so items are extended as they are.\n\n    Checks the answer on: Empty marker string\n    \"\"\"\n    toml = deps_toml(\n        '\"demo-base\"',\n        if_table('[\"alpha\"]', marker=\"\"),\n        if_table('[\"beta\"]', marker=LINUX),\n    )\n    _outcome, entries = show_deps(tox_project, toml)\n    assert entries == [\"demo-base\", \"alpha\", \"beta; sys_platform == 'linux'\"]\n\n\ndef test_single_string_result_is_appended_with_marker(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A replace result that is one string is appended as one item with the marker applied.\n\n    Checks the answer on: Replace result is a single string rather than a list\n    \"\"\"\n    toml = deps_toml('\"demo-base\"', if_table('\"demo-single\"', marker=LINUX))\n    _outcome, entries = show_deps(tox_project, toml)\n    assert entries == [\"demo-base\", \"demo-single; sys_platform == 'linux'\"]\n\n\ndef test_existing_marker_is_combined(tox_project: ToxProjectCreator) -> None:\n    \"\"\"An item that already has a marker gets both markers joined with and in parentheses.\n\n    Checks the answer on: Item that already has a marker\n    \"\"\"\n    toml = deps_toml(if_table(\"[\\\"demo-old; python_version >= '3.8'\\\"]\", marker=LINUX))\n    _outcome, entries = show_deps(tox_project, toml)\n    assert entries == [\"demo-old; (python_version >= '3.8') and (sys_platform == 'linux')\"]\n\n\ndef test_marker_for_other_platform_is_kept(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A marker that does not match this platform is kept on the requirement rather than dropped by tox.\n\n    Checks the answer on: Marker does not match the current platform\n    \"\"\"\n    toml = deps_toml(if_table('[\"demo-elsewhere\"]', marker=\"sys_platform == 'tox-no-such-platform'\"))\n    _outcome, entries = show_deps(tox_project, toml)\n    assert entries == [\"demo-elsewhere; sys_platform == 'tox-no-such-platform'\"]\n\n\ndef test_ref_replace_with_extend_and_marker(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A ref replace table with extend and marker applies the marker to each referenced item.\n\n    Checks the answer on: Other replace types (ref, env) combined with extend and marker\n    \"\"\"\n    toml = (\n        \"[env.src]\\n\"\n        'deps = [\"alpha\", \"beta\"]\\n'\n        \"\\n\"\n        \"[env_run_base]\\n\"\n        'package = \"skip\"\\n'\n        'deps = [\"demo-base\", { replace = \"ref\", of = [\"env\", \"src\", \"deps\"], extend = true, '\n        \"marker = \\\"sys_platform == 'linux'\\\" }]\\n\"\n    )\n    _outcome, entries = show_deps(tox_project, toml)\n    assert entries == [\n        \"demo-base\",\n        \"alpha; sys_platform == 'linux'\",\n        \"beta; sys_platform == 'linux'\",\n    ]\n\n\n@pytest.mark.parametrize(\"then\", ['[[\"nested-a\", \"nested-b\"]]', '[{ name = \"nested\" }]'])\ndef test_nested_extended_items_raise_match_error(tox_project: ToxProjectCreator, then: str) -> None:\n    \"\"\"An extending table with a marker whose items are nested lists or tables is rejected with a MatchError.\n\n    Checks the answer on: Extended items that are nested tables or lists rather than strings\n    \"\"\"\n    project = tox_project({\"tox.toml\": deps_toml('\"demo-base\"', if_table(then, marker=LINUX))})\n    with pytest.raises(MatchError):\n        project.run(\"c\", \"-e\", \"py\", \"-k\", \"deps\")\n\n\n@pytest.mark.parametrize(\"item\", [\"-r requirements.txt\", \"-c constraints.txt\"])\ndef test_option_lines_are_rejected(tox_project: ToxProjectCreator, item: str) -> None:\n    \"\"\"An option line extended under a marker fails configuration with an error about the marker and that item.\n\n    Checks the answer on: Extended items that are not plain requirements (option lines such as -r or -c, or non-string items)\n    \"\"\"\n    toml = deps_toml('\"demo-base\"', if_table(f'[\"{item}\"]', marker=LINUX))\n    text = failure_text(tox_project, toml, \"deps\")\n    assert \"marker\" in text.lower()\n    assert item.split()[1] in text\n\n\ndef test_non_string_item_is_rejected(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A non-string item extended under a marker fails configuration with an error about the marker.\n\n    Checks the answer on: Extended items that are not plain requirements (option lines such as -r or -c, or non-string items)\n    \"\"\"\n    toml = deps_toml('\"demo-base\"', if_table(\"[42]\", marker=LINUX))\n    text = failure_text(tox_project, toml, \"deps\")\n    assert \"marker\" in text.lower()\n\n\ndef test_invalid_marker_fails_naming_key_and_marker(tox_project: ToxProjectCreator) -> None:\n    \"\"\"An invalid marker fails configuration with an error naming the key and showing the marker.\n\n    Checks the answer on: Invalid marker syntax\n    \"\"\"\n    toml = deps_toml('\"demo-base\"', if_table('[\"demo-a\"]', marker=\"python_version >>>\"))\n    text = failure_text(tox_project, toml, \"deps\")\n    assert \"deps\" in text\n    assert \"python_version >>>\" in text\n\n\ndef test_marker_on_commands_is_rejected(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A marker on an extending table in commands fails configuration saying markers are only for requirement lists.\n\n    Checks the answer on: Marker on extend in keys that are not dependency lists (commands, env_list, set_env and similar)\n    \"\"\"\n    table = if_table('[[\"python\", \"-c\", \"print(2)\"]]', marker=LINUX)\n    toml = (\n        \"[env_run_base]\\n\"\n        'package = \"skip\"\\n'\n        f'commands = [[\"python\", \"-c\", \"print(1)\"], {table}]\\n'\n    )\n    text = failure_text(tox_project, toml, \"commands\")\n    assert \"marker\" in text.lower()\n    assert \"requirement\" in text.lower()\n"
+  },
+  "tests": [
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_extend_with_marker_installs_configured_packages_not_table_keys",
+      "behaviour": "An if table with extend and marker puts the configured package under the marker into deps instead of value and marker.",
+      "topic": "",
+      "role": "NewBehaviour",
+      "basis": "Stated"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_marker_is_attached_to_every_extended_item",
+      "behaviour": "Every item an extending replace table adds to deps carries the marker and the table keys never appear.",
+      "topic": "Overall behaviour for extend plus marker",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_resulting_requirement_text_joins_item_and_marker",
+      "behaviour": "An extended item becomes the item text followed by a semicolon, a space and the marker.",
+      "topic": "Resulting requirement text",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_config_output_shows_marked_entries",
+      "behaviour": "The tox config output lists each extended entry as a package and marker string.",
+      "topic": "Display in tox config output",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_marked_result_without_extend_stays_one_item",
+      "behaviour": "A marked if table without extend still yields its single package with the marker.",
+      "topic": "Behaviour without extend",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_false_condition_adds_nothing",
+      "behaviour": "A marked extending table whose condition is false adds nothing and raises no error or warning.",
+      "topic": "Condition false or empty result",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_empty_marker_extends_items_unchanged",
+      "behaviour": "An empty marker string is treated as no marker, so items are extended as they are.",
+      "topic": "Empty marker string",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_single_string_result_is_appended_with_marker",
+      "behaviour": "A replace result that is one string is appended as one item with the marker applied.",
+      "topic": "Replace result is a single string rather than a list",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_existing_marker_is_combined",
+      "behaviour": "An item that already has a marker gets both markers joined with and in parentheses.",
+      "topic": "Item that already has a marker",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_marker_for_other_platform_is_kept",
+      "behaviour": "A marker that does not match this platform is kept on the requirement rather than dropped by tox.",
+      "topic": "Marker does not match the current platform",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_ref_replace_with_extend_and_marker",
+      "behaviour": "A ref replace table with extend and marker applies the marker to each referenced item.",
+      "topic": "Other replace types (ref, env) combined with extend and marker",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_nested_extended_items_raise_match_error",
+      "behaviour": "An extending table with a marker whose items are nested lists or tables is rejected with a MatchError.",
+      "topic": "Extended items that are nested tables or lists rather than strings",
+      "role": "NewBehaviour",
+      "basis": "Answered"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_option_lines_are_rejected",
+      "behaviour": "An option line extended under a marker fails configuration with an error about the marker and that item.",
+      "topic": "Extended items that are not plain requirements (option lines such as -r or -c, or non-string items)",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_non_string_item_is_rejected",
+      "behaviour": "A non-string item extended under a marker fails configuration with an error about the marker.",
+      "topic": "Extended items that are not plain requirements (option lines such as -r or -c, or non-string items)",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_invalid_marker_fails_naming_key_and_marker",
+      "behaviour": "An invalid marker fails configuration with an error naming the key and showing the marker.",
+      "topic": "Invalid marker syntax",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/test_toml_marker_extend.py::test_marker_on_commands_is_rejected",
+      "behaviour": "A marker on an extending table in commands fails configuration saying markers are only for requirement lists.",
+      "topic": "Marker on extend in keys that are not dependency lists (commands, env_list, set_env and similar)",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    }
+  ],
+  "usd": 0.54012
+}

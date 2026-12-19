@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0 -- /opt/venv/bin/python
+rootdir: /work
+configfile: pyproject.toml
+plugins: forked-1.6.0, cov-7.1.0, localserver-0.10.0, asyncio-1.4.0, anyio-4.14.1, timeout-2.4.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 4 items
+
+tests/test_set_user_none_values_telemetry.py::test_user_attributes_with_values_are_applied_to_telemetry PASSED
+tests/test_set_user_none_values_telemetry.py::test_none_email_and_username_are_not_set_on_telemetry FAILED
+tests/test_set_user_none_values_telemetry.py::test_none_id_and_ip_address_are_not_set_on_telemetry FAILED
+tests/test_set_user_none_values_telemetry.py::test_all_none_user_values_leave_no_user_attributes FAILED
+
+=================================== FAILURES ===================================
+____________ test_none_email_and_username_are_not_set_on_telemetry _____________
+tests/test_set_user_none_values_telemetry.py:40: in test_none_email_and_username_are_not_set_on_telemetry
+    assert "user.email" not in attributes
+E   AssertionError: assert 'user.email' not in {'user.id': '42', 'user.name': None, 'user.email': None}
+_____________ test_none_id_and_ip_address_are_not_set_on_telemetry _____________
+tests/test_set_user_none_values_telemetry.py:53: in test_none_id_and_ip_address_are_not_set_on_telemetry
+    assert "user.id" not in attributes
+E   AssertionError: assert 'user.id' not in {'user.id': None, 'user.email': 'jane@example.com', 'user.ip_address': None}
+______________ test_all_none_user_values_leave_no_user_attributes ______________
+tests/test_set_user_none_values_telemetry.py:67: in test_all_none_user_values_leave_no_user_attributes
+    assert name not in attributes
+E   AssertionError: assert 'user.id' not in {'user.id': None, 'user.name': None, 'user.email': None, 'user.ip_address': None}
+============================= slowest 5 durations ==============================
+0.27s call     tests/test_set_user_none_values_telemetry.py::test_user_attributes_with_values_are_applied_to_telemetry
+0.15s call     tests/test_set_user_none_values_telemetry.py::test_none_email_and_username_are_not_set_on_telemetry
+0.15s call     tests/test_set_user_none_values_telemetry.py::test_none_id_and_ip_address_are_not_set_on_telemetry
+0.15s call     tests/test_set_user_none_values_telemetry.py::test_all_none_user_values_leave_no_user_attributes
+0.00s setup    tests/test_set_user_none_values_telemetry.py::test_user_attributes_with_values_are_applied_to_telemetry
+=========================== short test summary info ============================
+FAILED tests/test_set_user_none_values_telemetry.py::test_none_email_and_username_are_not_set_on_telemetry - AssertionError: assert 'user.email' not in {'user.id': '42', 'user.name': None, 'user.email': None}
+FAILED tests/test_set_user_none_values_telemetry.py::test_none_id_and_ip_address_are_not_set_on_telemetry - AssertionError: assert 'user.id' not in {'user.id': None, 'user.email': 'jane@example.com', 'user.ip_address': None}
+FAILED tests/test_set_user_none_values_telemetry.py::test_all_none_user_values_leave_no_user_attributes - AssertionError: assert 'user.id' not in {'user.id': None, 'user.name': None, 'user.email': None, 'user.ip_address': None}
+========================= 3 failed, 1 passed in 0.82s ==========================

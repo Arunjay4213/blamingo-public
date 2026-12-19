@@ -1,0 +1,293 @@
+{
+  "areas": {
+    "cloud-custodian/cloud-custodian:c7n": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 3,
+      "tasks": 4
+    },
+    "cloud-custodian/cloud-custodian:c7n/filters": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 2,
+      "tasks": 4
+    },
+    "cloud-custodian/cloud-custodian:c7n/resources": {
+      "label_on_all": "Not ready for agents yet",
+      "passed": 9,
+      "tasks": 17
+    },
+    "cloud-custodian/cloud-custodian:tools/c7n_azure": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 1,
+      "tasks": 4
+    },
+    "cloud-custodian/cloud-custodian:tools/c7n_gcp": {
+      "label_on_all": "Not ready for agents yet",
+      "passed": 2,
+      "tasks": 5
+    },
+    "conan-io/conan:conan/api": {
+      "label_on_all": "Not ready for agents yet",
+      "passed": 7,
+      "tasks": 12
+    },
+    "conan-io/conan:conan/cli": {
+      "label_on_all": "Not ready for agents yet",
+      "passed": 3,
+      "tasks": 7
+    },
+    "conan-io/conan:conan/cps": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 0,
+      "tasks": 1
+    },
+    "conan-io/conan:conan/internal": {
+      "label_on_all": "Not ready for agents yet",
+      "passed": 3,
+      "tasks": 12
+    },
+    "conan-io/conan:conan/tools": {
+      "label_on_all": "Not ready for agents yet",
+      "passed": 8,
+      "tasks": 14
+    },
+    "getmoto/moto:moto/appconfig": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 1,
+      "tasks": 1
+    },
+    "getmoto/moto:moto/athena": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 0,
+      "tasks": 1
+    },
+    "getmoto/moto:moto/autoscaling": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 0,
+      "tasks": 1
+    },
+    "getmoto/moto:moto/cloudformation": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 3,
+      "tasks": 3
+    },
+    "getmoto/moto:moto/cloudwatch": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 1,
+      "tasks": 1
+    },
+    "getmoto/moto:moto/codebuild": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 1,
+      "tasks": 1
+    },
+    "getmoto/moto:moto/codedeploy": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 1,
+      "tasks": 1
+    },
+    "getmoto/moto:moto/cognitoidp": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 1,
+      "tasks": 1
+    },
+    "getmoto/moto:moto/core": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 1,
+      "tasks": 2
+    },
+    "getmoto/moto:moto/dms": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 0,
+      "tasks": 1
+    },
+    "getmoto/moto:moto/dynamodb": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 0,
+      "tasks": 3
+    },
+    "getmoto/moto:moto/ec2": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 1,
+      "tasks": 2
+    },
+    "getmoto/moto:moto/ecr": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 2,
+      "tasks": 2
+    },
+    "getmoto/moto:moto/emrserverless": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 1,
+      "tasks": 1
+    },
+    "getmoto/moto:moto/events": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 1,
+      "tasks": 1
+    },
+    "getmoto/moto:moto/fsx": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 0,
+      "tasks": 1
+    },
+    "getmoto/moto:moto/glue": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 1,
+      "tasks": 1
+    },
+    "getmoto/moto:moto/guardduty": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 0,
+      "tasks": 1
+    },
+    "getmoto/moto:moto/pipes": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 0,
+      "tasks": 1
+    },
+    "getmoto/moto:moto/s3": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 0,
+      "tasks": 1
+    },
+    "getmoto/moto:moto/s3control": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 1,
+      "tasks": 1
+    },
+    "getmoto/moto:moto/s3tables": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 1,
+      "tasks": 1
+    },
+    "getmoto/moto:moto/servicediscovery": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 2,
+      "tasks": 2
+    },
+    "getmoto/moto:moto/sqs": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 2,
+      "tasks": 2
+    },
+    "getmoto/moto:moto/stepfunctions": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 0,
+      "tasks": 1
+    },
+    "getmoto/moto:moto/swf": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 0,
+      "tasks": 1
+    },
+    "getmoto/moto:moto/transfer": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 1,
+      "tasks": 2
+    },
+    "zarr-developers/zarr-python:zarr": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 0,
+      "tasks": 1
+    },
+    "zarr-developers/zarr-python:zarr/api": {
+      "label_on_all": "Not ready for agents yet",
+      "passed": 2,
+      "tasks": 5
+    },
+    "zarr-developers/zarr-python:zarr/codecs": {
+      "label_on_all": "Not measured, so not ready",
+      "passed": 2,
+      "tasks": 4
+    },
+    "zarr-developers/zarr-python:zarr/core": {
+      "label_on_all": "Not ready for agents yet",
+      "passed": 8,
+      "tasks": 16
+    },
+    "zarr-developers/zarr-python:zarr/storage": {
+      "label_on_all": "Not ready for agents yet",
+      "passed": 5,
+      "tasks": 8
+    }
+  },
+  "label": "baseline",
+  "label_agreement_exact": {
+    "cloud-custodian/cloud-custodian:c7n/resources": 0.846565199506376,
+    "conan-io/conan:conan/api": 0.7575757575757576,
+    "conan-io/conan:conan/internal": 1.0,
+    "conan-io/conan:conan/tools": 0.40792540792540793,
+    "zarr-developers/zarr-python:zarr/core": 0.8680652680652681
+  },
+  "left_out_no_pass_or_fail": 5,
+  "runs": [
+    "~/blamingo-runs/conan-io__conan/v1",
+    "~/blamingo-runs/zarr-developers__zarr-python/v1",
+    "~/blamingo-runs/getmoto__moto/v1",
+    "~/blamingo-runs/cloud-custodian__cloud-custodian/v1"
+  ],
+  "split_half": {
+    "areas": [
+      "cloud-custodian/cloud-custodian:c7n/resources",
+      "conan-io/conan:conan/api",
+      "conan-io/conan:conan/internal",
+      "conan-io/conan:conan/tools",
+      "zarr-developers/zarr-python:zarr/core"
+    ],
+    "label_agreement_by_area": {
+      "cloud-custodian/cloud-custodian:c7n/resources": 0.8465,
+      "conan-io/conan:conan/api": 0.759,
+      "conan-io/conan:conan/internal": 1.0,
+      "conan-io/conan:conan/tools": 0.417,
+      "zarr-developers/zarr-python:zarr/core": 0.864
+    },
+    "label_agreement_pooled": 0.7773,
+    "rho_mean": -0.012016520261680225,
+    "rho_median": 0.051298917604257706,
+    "rho_share_at_least_pass": 0.051,
+    "rho_undefined_splits": 0,
+    "splits": 2000
+  },
+  "tasks_with_attempts": 156,
+  "time_split": {
+    "areas": {
+      "cloud-custodian/cloud-custodian:c7n/resources": {
+        "earlier": "4/8",
+        "earlier_label": "Not ready for agents yet",
+        "later": "5/9",
+        "later_label": "Not ready for agents yet"
+      },
+      "conan-io/conan:conan/api": {
+        "earlier": "3/6",
+        "earlier_label": "Not ready for agents yet",
+        "later": "4/6",
+        "later_label": "Not ready for agents yet"
+      },
+      "conan-io/conan:conan/internal": {
+        "earlier": "2/6",
+        "earlier_label": "Not ready for agents yet",
+        "later": "1/6",
+        "later_label": "Not ready for agents yet"
+      },
+      "conan-io/conan:conan/tools": {
+        "earlier": "5/7",
+        "earlier_label": "A human approves each change",
+        "later": "3/7",
+        "later_label": "Not ready for agents yet"
+      },
+      "zarr-developers/zarr-python:zarr/core": {
+        "earlier": "5/8",
+        "earlier_label": "Not ready for agents yet",
+        "later": "3/8",
+        "later_label": "Not ready for agents yet"
+      }
+    },
+    "labels_same": 4,
+    "spearman": 0.15389675281277312
+  },
+  "verdict": {
+    "correlation_part": "fail",
+    "label_part": "pass",
+    "verdict": "does not work"
+  }
+}

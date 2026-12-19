@@ -1,0 +1,18 @@
+..FF                                                                     [100%]
+=================================== FAILURES ===================================
+____________ test_existing_file_with_option_like_name_stays_a_path _____________
+/work/tests/config/test_pos_args_option_like_path.py:78: in test_existing_file_with_option_like_name_stays_a_path
+    assert not result[1].startswith("-")
+E   AssertionError: assert not True
+E    +  where True = <built-in method startswith of str object at 0xe53a7b660af0>('-')
+E    +    where <built-in method startswith of str object at 0xe53a7b660af0> = '--config=evil.cfg'.startswith
+_________ test_first_option_like_path_with_program_first_stays_a_path __________
+/work/tests/config/test_pos_args_option_like_path.py:95: in test_first_option_like_path_with_program_first_stays_a_path
+    assert not result[0].startswith("-")
+E   AssertionError: assert not True
+E    +  where True = <built-in method startswith of str object at 0xe53a7b7c8bd0>('-')
+E    +    where <built-in method startswith of str object at 0xe53a7b7c8bd0> = '-v'.startswith
+=========================== short test summary info ============================
+FAILED tests/config/test_pos_args_option_like_path.py::test_existing_file_with_option_like_name_stays_a_path
+FAILED tests/config/test_pos_args_option_like_path.py::test_first_option_like_path_with_program_first_stays_a_path
+2 failed, 2 passed in 0.19s

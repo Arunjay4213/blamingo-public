@@ -1,0 +1,44 @@
+{
+  "phase": "pilot",
+  "commit": "086528b98470528c4e6d30981927d9beca9f9044",
+  "started_at": "2026-12-08T06:30:49.243180991Z",
+  "cap_usd": 6.00,
+  "spent_before_out": 10.549424000000004,
+  "setup_since_out": "Changed",
+  "moved_out_to": "/home/ubuntu/blamingo-orch/experiments/auditor-replay-2/out-moved-20261208T063049Z-ldMc",
+  "cases_read_back": [],
+  "cases_run_again": [],
+  "cases_new": [
+    "conan-io__conan-20208",
+    "conan-io__conan-20385",
+    "conan-io__conan-20472"
+  ],
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "seal_runs": 2,
+  "max_edits": 60,
+  "cases_sha256": {
+    "zarr-developers__zarr-python/v1/cases.json": "7cefba98d9685983dd89ef7909f432a06fb48e50b0686e0f05f6fcbc675be023",
+    "conan-io__conan/v1/cases.json": "955ff535ac43e4c76a5301118b62d0ac3ef25b901f857612b82ff8a9c55bf979",
+    "getmoto__moto/v1/cases.json": "944d20ad41bedddf5ba607f8c4c2214c8808c92a6836b0c36e1140312fbc0269"
+  },
+  "case_inputs": {
+    "conan-io__conan-20208": {
+      "case": "1bb2ce0c27f812ace88c0d50fb50df1822433ad009784c69ae36c78d99fa0d58",
+      "trees": "08cbe5261d2f7f7caeb44634fb4bdf17330060404f9b64128e6c6ef3baed28e1"
+    },
+    "conan-io__conan-20385": {
+      "case": "067ee3057021f1236e639b95737009cd0ba90431822436fa3c42ccbefe40908f",
+      "trees": "0adfb889c8b4f6c68166355e0a6671554f36f348a7a8ed7be680f5292ecb1eaf"
+    },
+    "conan-io__conan-20472": {
+      "case": "4e57d124df14d89dead5a716c28f502b96463f8951fb7d36d1c41a368777c343",
+      "trees": "92e5e02199f491286feb12c2f02e059db9dffc15020d1b00c1ea8c39a6e3e420"
+    }
+  },
+  "tasks": [
+    "conan-io__conan-20208",
+    "conan-io__conan-20385",
+    "conan-io__conan-20472"
+  ]
+}

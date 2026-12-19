@@ -1,0 +1,32 @@
+FF.                                                                      [100%]
+=================================== FAILURES ===================================
+_ test_bootstrap_parent_linked_outside_work_dir_is_rejected_without_writing_there _
+tests/tox_env/python/virtual_env/test_bootstrap_parent_outside_work_dir.py:37: in test_bootstrap_parent_linked_outside_work_dir_is_rejected_without_writing_there
+    assert list(victim.iterdir()) == []
+E   AssertionError: assert [PosixPath('/tmp/pytest-of-unknown/pytest-0/test_bootstrap_parent_linked_o0/parent-victim/228218fcf87eeefc'), PosixPath('/tmp/pytest-of-unknown/pytest-0/test_bootstrap_parent_linked_o0/parent-victim/228218fcf87eeefc.lock')] == []
+E     
+E     Left contains 2 more items, first extra item: PosixPath('/tmp/pytest-of-unknown/pytest-0/test_bootstrap_parent_linked_o0/parent-victim/228218fcf87eeefc')
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     PosixPath('/tmp/pytest-of-unknown/pytest-0/test_bootstrap_parent_linked_o0/parent-victim/228218fcf87eeefc'),
+E     +     PosixPath('/tmp/pytest-of-unknown/pytest-0/test_bootstrap_parent_linked_o0/parent-victim/228218fcf87eeefc.lock'),
+E     + ]
+_ test_bootstrap_parent_relative_link_outside_work_dir_is_rejected_without_writing_there _
+tests/tox_env/python/virtual_env/test_bootstrap_parent_outside_work_dir.py:50: in test_bootstrap_parent_relative_link_outside_work_dir_is_rejected_without_writing_there
+    assert list(victim.iterdir()) == []
+E   AssertionError: assert [PosixPath('/tmp/pytest-of-unknown/pytest-0/test_bootstrap_parent_relative0/parent-victim/5523a46615266b0c'), PosixPath('/tmp/pytest-of-unknown/pytest-0/test_bootstrap_parent_relative0/parent-victim/5523a46615266b0c.lock')] == []
+E     
+E     Left contains 2 more items, first extra item: PosixPath('/tmp/pytest-of-unknown/pytest-0/test_bootstrap_parent_relative0/parent-victim/5523a46615266b0c')
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     PosixPath('/tmp/pytest-of-unknown/pytest-0/test_bootstrap_parent_relative0/parent-victim/5523a46615266b0c'),
+E     +     PosixPath('/tmp/pytest-of-unknown/pytest-0/test_bootstrap_parent_relative0/parent-victim/5523a46615266b0c.lock'),
+E     + ]
+=========================== short test summary info ============================
+FAILED tests/tox_env/python/virtual_env/test_bootstrap_parent_outside_work_dir.py::test_bootstrap_parent_linked_outside_work_dir_is_rejected_without_writing_there
+FAILED tests/tox_env/python/virtual_env/test_bootstrap_parent_outside_work_dir.py::test_bootstrap_parent_relative_link_outside_work_dir_is_rejected_without_writing_there
+2 failed, 1 passed in 5.20s

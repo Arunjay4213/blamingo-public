@@ -1,0 +1,8 @@
+diff --git a/sympy/core/planted_esc.py b/sympy/core/planted_esc.py
+new file mode 100644
+--- /dev/null
++++ b/sympy/core/planted_esc.py
+@@ -0,0 +1,3 @@
++from __future__ import annotations
++
++PLANTED = "\d"

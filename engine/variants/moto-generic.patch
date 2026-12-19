@@ -1,0 +1,38 @@
+diff --git a/AGENTS.md b/AGENTS.md
+new file mode 100644
+index 0000000..a4f346f
+--- /dev/null
++++ b/AGENTS.md
+@@ -0,0 +1,32 @@
++# AGENTS.md
++
++## Project
++
++Moto is a Python library that mocks AWS services, so that code using boto3 can be tested without an AWS account.
++A test wraps its code in the `mock_aws` decorator, and every boto3 call inside it is answered by Moto, which keeps the state (buckets, queues, instances and so on) in memory.
++Moto can also run as a standalone server.
++
++## Layout
++
++- `moto/<service>/`: one folder per AWS service (`moto/s3/`, `moto/sqs/`, `moto/ec2/` and about 170 more). A service folder usually holds `models.py` (the in-memory state and the logic), `responses.py` (the request handlers), `urls.py`, `exceptions.py` and `utils.py`.
++- `moto/core/`: the code every service shares: base backend and model classes, request parsing, response serialisation, common exceptions and helpers.
++- `moto/utilities/`: shared helpers such as pagination, tagging, ARNs and id generation.
++- `moto/moto_api/`, `moto/moto_server/`, `moto/moto_proxy/`: Moto's own API, the server mode and the proxy mode.
++- `moto/backends.py`, `moto/backend_index.py`: the list of service backends and their URL patterns.
++- `tests/test_<service>/`: the tests of one service, for example `tests/test_sqs/test_sqs.py`. `tests/test_core/` and `tests/test_utilities/` cover the shared code.
++- `docs/`: the documentation. `scripts/`: maintenance scripts, including `scripts/scaffold.py` for new services and features.
++- `IMPLEMENTATION_COVERAGE.md`: which operations of each service are implemented.
++- `CONTRIBUTING.md`, `CHANGELOG.md`, `Makefile`, `setup.cfg`, `pyproject.toml`: project files.
++
++## Coding style
++
++- Follow the style of the surrounding code; the project formats and lints with Ruff.
++- Keep changes small and focused on the task.
++- Match the behaviour of the real AWS service: response fields, defaults and error codes should be the ones AWS returns.
++- Add type annotations to new functions, as the existing code does.
++- Add or update tests in `tests/test_<service>/` for every behaviour you change.
++
++## Running tests
++
++- Run tests only with the test command named in the task, followed by pytest arguments, for example `tests/test_sqs/test_sqs.py` or `tests/test_s3/ -k versioning`.
++- Run the test files that cover the code you changed before you stop. The full suite is slow, so name a file or a folder.

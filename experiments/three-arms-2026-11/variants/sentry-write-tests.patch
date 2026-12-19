@@ -1,0 +1,12 @@
+diff --git a/AGENTS.md b/AGENTS.md
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -14,6 +14,8 @@ Use **tox** for testing (not pytest directly):
+ - Run specific test file: `TESTPATH=tests/integrations/logging/test_logging.py uv run tox -e py3.14-common`
+ - Run single test: `TESTPATH=tests/path/to/test_file.py uv run tox -e py3.14-common -- -k "test_name"`
+
++Write tests for your change and make them pass.
++
+ ## Type Checking
+
+ Mypy and its type stubs live in the opt-in `typing` dependency group:

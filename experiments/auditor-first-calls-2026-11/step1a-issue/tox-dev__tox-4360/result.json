@@ -1,0 +1,457 @@
+{
+  "task_id": "tox-dev__tox-4360",
+  "merged_at": "2026-11-02T15:53:48Z",
+  "authorship": "NotStated",
+  "ticket_source": "Issue",
+  "ticket_chars": 4155,
+  "other_items": 3,
+  "repo_notes_chars": 38374,
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Permissions of staging directories tox creates",
+          "choice": "Create `.tox/.tmp` and `.tox/.tmp/package` with mode 0700 whatever the umask, so a umask of 002 (or any other) no longer causes a failure."
+        },
+        {
+          "topic": "Existing group/world-writable staging dirs left by earlier runs",
+          "choice": "If a directory on the staging path is owned by the current user but group- or world-writable, quietly remove the group and other write bits and carry on instead of failing."
+        },
+        {
+          "topic": "Which directories get tightened",
+          "choice": "Only directories below the tox root on the way to the staging path (the work dir such as `.tox`, then `.tmp`, then `package`). Only the group and other write bits are removed; read and execute bits are left alone."
+        },
+        {
+          "topic": "Directories at or above the tox root",
+          "choice": "Trust them and never check or change them, so a group-writable project checkout made under umask 002 still works."
+        },
+        {
+          "topic": "Directory owned by another account",
+          "choice": "Still reject it. Do not try to change it."
+        },
+        {
+          "topic": "chmod not permitted",
+          "choice": "If tightening fails, report the same 'package staging path ... can be changed by another account' error and do not continue."
+        },
+        {
+          "topic": "How the remaining rejection is reported",
+          "choice": "Show it as a clean failure of the environment with the path and a hint to fix its ownership or permissions, not as an 'internal error' traceback."
+        },
+        {
+          "topic": "Sticky world-writable ancestors such as /tmp",
+          "choice": "Keep accepting directories that have the sticky bit set."
+        },
+        {
+          "topic": "Windows / no POSIX ownership",
+          "choice": "Skip the ownership and mode check and the tightening, keeping current behaviour."
+        },
+        {
+          "topic": "Permissions of staged package files",
+          "choice": "Leave the modes of the staged sdist/wheel files unchanged; only directories are affected."
+        }
+      ]
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Fix approach",
+          "choice": "tox creates the package staging directory and its tox-made parents under the work dir with owner-only permissions (0700), whatever the umask, so the existing check passes."
+        },
+        {
+          "topic": "Existing group/other-writable dirs owned by the current user",
+          "choice": "If a staging directory or tox-made parent is owned by the current user but group- or other-writable (e.g. left by 4.67.5 under umask 002), tox removes the group/other write bits and continues instead of failing."
+        },
+        {
+          "topic": "Dirs owned by another account",
+          "choice": "Any staging directory or parent below the trust root that is owned by another account and writable by others still fails with the PermissionError."
+        },
+        {
+          "topic": "Scope of the permission check",
+          "choice": "Only directories from the staging path up to, but not including, the trust root (tox_root) are checked, so a group-writable project checkout made under umask 002 is accepted."
+        },
+        {
+          "topic": "Notification when tightening permissions",
+          "choice": "Tightening permissions happens silently, with no warning printed."
+        },
+        {
+          "topic": "Other .tox contents",
+          "choice": "Only the staging directories are forced to owner-only. Virtualenvs, logs and other .tox content keep following the user's umask."
+        },
+        {
+          "topic": "Error message",
+          "choice": "Keep the existing 'package staging path <path> can be changed by another account' wording and append the offending directory's owner and mode."
+        },
+        {
+          "topic": "How the remaining failure is reported",
+          "choice": "A rejected staging path fails the environment with the error message and no internal-error traceback."
+        },
+        {
+          "topic": "Platforms without POSIX ownership",
+          "choice": "On Windows (no geteuid) the check and the permission tightening are skipped."
+        },
+        {
+          "topic": "Symlinked staging path",
+          "choice": "A staging path that is a symlink is still rejected."
+        }
+      ]
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Mode of newly created staging directories",
+          "choice": "Create the .tmp directory and its package staging subdirectory with mode 0700 explicitly, whatever the user's umask (002, 022, 077 alike)."
+        },
+        {
+          "topic": "Existing staging directory left too open by an earlier run",
+          "choice": "If the directory is owned by the current user but is group- or world-writable (e.g. from a previous run under umask 002), silently tighten it to 0700 and continue instead of failing."
+        },
+        {
+          "topic": "Directory owned by another account",
+          "choice": "Keep refusing to stage when the staging path or a checked ancestor is owned by a different user and is writable by others. Do not change its permissions."
+        },
+        {
+          "topic": "Group-writable ancestors owned by the current user",
+          "choice": "Accept group-writable ancestors between the trust root and the staging path, such as .tox created under umask 002, when the current user owns them. Leave their mode unchanged; only the staging directories tox owns for packaging are forced private."
+        },
+        {
+          "topic": "Ancestors above the trust root",
+          "choice": "Do not check or modify anything above the project root (tox_root), so shared parents such as /tmp and group-writable project checkouts do not cause failures."
+        },
+        {
+          "topic": "Custom work_dir outside the project root",
+          "choice": "When the staging path is not under the trust root, check and tighten only the staging directories themselves, not their parents."
+        },
+        {
+          "topic": "How a remaining permission failure is reported",
+          "choice": "Report it as a normal environment failure with a clear one-line message instead of an 'internal error' traceback."
+        },
+        {
+          "topic": "Wording of the remaining permission error",
+          "choice": "Keep 'package staging path <path> can be changed by another account', and add the offending directory with its owner and mode plus a hint to fix its permissions or remove it."
+        },
+        {
+          "topic": "Platforms without POSIX ownership (Windows)",
+          "choice": "Skip the ownership and mode check entirely and stage as before."
+        },
+        {
+          "topic": "Permissions of staged package files",
+          "choice": "Leave the copied sdist/wheel file permissions as they are today. Only directory privacy changes."
+        }
+      ]
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": ""
+  },
+  "stand_in": {
+    "state": "Done",
+    "detail": ""
+  },
+  "points": [
+    {
+      "topic": "Custom work_dir outside the project root",
+      "choices": [
+        "When the staging path is not under the trust root, check and tighten only the staging directories themselves, not their parents."
+      ],
+      "readers_by_choice": {
+        "When the staging path is not under the trust root, check and tighten only the staging directories themselves, not their parents.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-2"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "When the staging path is not under the trust root, check and tighten only the staging directories themselves, not their parents.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Directories at or above the tox root",
+      "choices": [
+        "Trust them and never check or change them, so a group-writable project checkout made under umask 002 still works."
+      ],
+      "readers_by_choice": {
+        "Trust them and never check or change them, so a group-writable project checkout made under umask 002 still works.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Trust them and never check or change them, so a group-writable project checkout made under umask 002 still works.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Directory owned by another account",
+      "choices": [
+        "Still reject it. Do not try to change it."
+      ],
+      "readers_by_choice": {
+        "Still reject it. Do not try to change it.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Still reject it. Do not try to change it.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Error message",
+      "choices": [
+        "Keep the existing 'package staging path <path> can be changed by another account' wording and append the offending directory's owner and mode.",
+        "Keep 'package staging path <path> can be changed by another account', and add the offending directory with its owner and mode plus a hint to fix its permissions or remove it."
+      ],
+      "readers_by_choice": {
+        "Keep the existing 'package staging path <path> can be changed by another account' wording and append the offending directory's owner and mode.": [
+          "reader-2"
+        ],
+        "Keep 'package staging path <path> can be changed by another account', and add the offending directory with its owner and mode plus a hint to fix its permissions or remove it.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1"
+      ],
+      "kind": "Disagreed",
+      "ask": "Asked",
+      "choice": "Keep 'package staging path <path> can be changed by another account', and add the offending directory with its owner and mode plus a hint to fix its permissions or remove it.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Existing group/world-writable staging dirs left by earlier runs",
+      "choices": [
+        "If a directory on the staging path is owned by the current user but group- or world-writable, quietly remove the group and other write bits and carry on instead of failing.",
+        "If the directory is owned by the current user but is group- or world-writable (e.g. from a previous run under umask 002), silently tighten it to 0700 and continue instead of failing."
+      ],
+      "readers_by_choice": {
+        "If a directory on the staging path is owned by the current user but group- or world-writable, quietly remove the group and other write bits and carry on instead of failing.": [
+          "reader-1",
+          "reader-2"
+        ],
+        "If the directory is owned by the current user but is group- or world-writable (e.g. from a previous run under umask 002), silently tighten it to 0700 and continue instead of failing.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Disagreed",
+      "ask": "Asked",
+      "choice": "If a directory on the staging path is owned by the current user but group- or world-writable, quietly remove the group and other write bits and carry on instead of failing.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "How the remaining rejection is reported",
+      "choices": [
+        "Show it as a clean failure of the environment with the path and a hint to fix its ownership or permissions, not as an 'internal error' traceback."
+      ],
+      "readers_by_choice": {
+        "Show it as a clean failure of the environment with the path and a hint to fix its ownership or permissions, not as an 'internal error' traceback.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Show it as a clean failure of the environment with the path and a hint to fix its ownership or permissions, not as an 'internal error' traceback.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Notification when tightening permissions",
+      "choices": [
+        "Tightening permissions happens silently, with no warning printed."
+      ],
+      "readers_by_choice": {
+        "Tightening permissions happens silently, with no warning printed.": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-3"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Tightening permissions happens silently, with no warning printed.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Other .tox contents",
+      "choices": [
+        "Only the staging directories are forced to owner-only. Virtualenvs, logs and other .tox content keep following the user's umask."
+      ],
+      "readers_by_choice": {
+        "Only the staging directories are forced to owner-only. Virtualenvs, logs and other .tox content keep following the user's umask.": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-3"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Only the staging directories are forced to owner-only. Virtualenvs, logs and other .tox content keep following the user's umask.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Permissions of staged package files",
+      "choices": [
+        "Leave the modes of the staged sdist/wheel files unchanged; only directories are affected."
+      ],
+      "readers_by_choice": {
+        "Leave the modes of the staged sdist/wheel files unchanged; only directories are affected.": [
+          "reader-1",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-2"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Leave the modes of the staged sdist/wheel files unchanged; only directories are affected.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Permissions of staging directories tox creates",
+      "choices": [
+        "Create `.tox/.tmp` and `.tox/.tmp/package` with mode 0700 whatever the umask, so a umask of 002 (or any other) no longer causes a failure."
+      ],
+      "readers_by_choice": {
+        "Create `.tox/.tmp` and `.tox/.tmp/package` with mode 0700 whatever the umask, so a umask of 002 (or any other) no longer causes a failure.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Create `.tox/.tmp` and `.tox/.tmp/package` with mode 0700 whatever the umask, so a umask of 002 (or any other) no longer causes a failure.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Sticky world-writable ancestors such as /tmp",
+      "choices": [
+        "Keep accepting directories that have the sticky bit set."
+      ],
+      "readers_by_choice": {
+        "Keep accepting directories that have the sticky bit set.": [
+          "reader-1"
+        ]
+      },
+      "silent_readers": [
+        "reader-2",
+        "reader-3"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "Keep accepting directories that have the sticky bit set.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Symlinked staging path",
+      "choices": [
+        "A staging path that is a symlink is still rejected."
+      ],
+      "readers_by_choice": {
+        "A staging path that is a symlink is still rejected.": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-3"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "A staging path that is a symlink is still rejected.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Which directories get tightened",
+      "choices": [
+        "Only directories below the tox root on the way to the staging path (the work dir such as `.tox`, then `.tmp`, then `package`). Only the group and other write bits are removed; read and execute bits are left alone.",
+        "Accept group-writable ancestors between the trust root and the staging path, such as .tox created under umask 002, when the current user owns them. Leave their mode unchanged; only the staging directories tox owns for packaging are forced private."
+      ],
+      "readers_by_choice": {
+        "Only directories below the tox root on the way to the staging path (the work dir such as `.tox`, then `.tmp`, then `package`). Only the group and other write bits are removed; read and execute bits are left alone.": [
+          "reader-1"
+        ],
+        "Accept group-writable ancestors between the trust root and the staging path, such as .tox created under umask 002, when the current user owns them. Leave their mode unchanged; only the staging directories tox owns for packaging are forced private.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-2"
+      ],
+      "kind": "Disagreed",
+      "ask": "Asked",
+      "choice": "Accept group-writable ancestors between the trust root and the staging path, such as .tox created under umask 002, when the current user owns them. Leave their mode unchanged; only the staging directories tox owns for packaging are forced private.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Windows / no POSIX ownership",
+      "choices": [
+        "Skip the ownership and mode check and the tightening, keeping current behaviour."
+      ],
+      "readers_by_choice": {
+        "Skip the ownership and mode check and the tightening, keeping current behaviour.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Agreed",
+      "ask": "NotAQuestion",
+      "choice": "Skip the ownership and mode check and the tightening, keeping current behaviour.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "chmod not permitted",
+      "choices": [
+        "If tightening fails, report the same 'package staging path ... can be changed by another account' error and do not continue."
+      ],
+      "readers_by_choice": {
+        "If tightening fails, report the same 'package staging path ... can be changed by another account' error and do not continue.": [
+          "reader-1"
+        ]
+      },
+      "silent_readers": [
+        "reader-2",
+        "reader-3"
+      ],
+      "kind": "RaisedBySome",
+      "ask": "NotAQuestion",
+      "choice": "If tightening fails, report the same 'package staging path ... can be changed by another account' error and do not continue.",
+      "basis": "Assumed"
+    }
+  ],
+  "tests": {
+    "state": "NotTried",
+    "detail": "tests were not asked for in this run",
+    "files": {},
+    "behaviours": {}
+  },
+  "usd": 0.371328
+}

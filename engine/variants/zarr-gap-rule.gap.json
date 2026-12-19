@@ -1,0 +1,349 @@
+{
+  "run": "zarr-developers__zarr-python/v1",
+  "label": "opus-working",
+  "variant": "zarr-gap-rule",
+  "gate_definition_sha256": "1518be4489018fcd",
+  "rules": {
+    "HUMAN_MIN_SHARE": 0.9,
+    "MIN_GAP_TASKS": 2,
+    "COVERED_BY": {
+      "test-file": "test-function"
+    },
+    "PASS_TEST_LEVEL": 0.05
+  },
+  "tasks": 35,
+  "attempts": 70,
+  "rows": [
+    {
+      "kind": "GateCheck",
+      "name": "changelog-entries",
+      "human": {
+        "has": 35,
+        "of": 35
+      },
+      "attempts": {
+        "has": 70,
+        "of": 70
+      },
+      "tasks": [],
+      "verdict": "TooFewTasks"
+    },
+    {
+      "kind": "GateCheck",
+      "name": "release-note",
+      "human": {
+        "has": 34,
+        "of": 35
+      },
+      "attempts": {
+        "has": 63,
+        "of": 68
+      },
+      "tasks": [
+        "zarr-developers__zarr-python-4279",
+        "zarr-developers__zarr-python-4353",
+        "zarr-developers__zarr-python-4408",
+        "zarr-developers__zarr-python-4415",
+        "zarr-developers__zarr-python-4612"
+      ],
+      "verdict": "Counts"
+    },
+    {
+      "kind": "GateCheck",
+      "name": "ruff-check",
+      "human": {
+        "has": 35,
+        "of": 35
+      },
+      "attempts": {
+        "has": 68,
+        "of": 70
+      },
+      "tasks": [
+        "zarr-developers__zarr-python-4405",
+        "zarr-developers__zarr-python-4475"
+      ],
+      "verdict": "Counts"
+    },
+    {
+      "kind": "GateCheck",
+      "name": "ruff-format",
+      "human": {
+        "has": 35,
+        "of": 35
+      },
+      "attempts": {
+        "has": 64,
+        "of": 70
+      },
+      "tasks": [
+        "zarr-developers__zarr-python-4284",
+        "zarr-developers__zarr-python-4288",
+        "zarr-developers__zarr-python-4382",
+        "zarr-developers__zarr-python-4408",
+        "zarr-developers__zarr-python-4412",
+        "zarr-developers__zarr-python-4581"
+      ],
+      "verdict": "Counts"
+    },
+    {
+      "kind": "GateCheck",
+      "name": "mypy",
+      "human": {
+        "has": 35,
+        "of": 35
+      },
+      "attempts": {
+        "has": 61,
+        "of": 70
+      },
+      "tasks": [
+        "zarr-developers__zarr-python-4324",
+        "zarr-developers__zarr-python-4382",
+        "zarr-developers__zarr-python-4385",
+        "zarr-developers__zarr-python-4450",
+        "zarr-developers__zarr-python-4475",
+        "zarr-developers__zarr-python-4480",
+        "zarr-developers__zarr-python-4495",
+        "zarr-developers__zarr-python-4581"
+      ],
+      "verdict": "Counts"
+    },
+    {
+      "kind": "Signal",
+      "name": "test-function",
+      "human": {
+        "has": 33,
+        "of": 35
+      },
+      "attempts": {
+        "has": 60,
+        "of": 70
+      },
+      "tasks": [
+        "zarr-developers__zarr-python-4412",
+        "zarr-developers__zarr-python-4466",
+        "zarr-developers__zarr-python-4581",
+        "zarr-developers__zarr-python-4589",
+        "zarr-developers__zarr-python-4612"
+      ],
+      "verdict": "Counts"
+    },
+    {
+      "kind": "Signal",
+      "name": "docs",
+      "human": {
+        "has": 3,
+        "of": 35
+      },
+      "attempts": {
+        "has": 0,
+        "of": 70
+      },
+      "tasks": [
+        "zarr-developers__zarr-python-4128",
+        "zarr-developers__zarr-python-4277",
+        "zarr-developers__zarr-python-4612"
+      ],
+      "verdict": "HumanShareLow"
+    },
+    {
+      "kind": "Signal",
+      "name": "test-file",
+      "human": {
+        "has": 35,
+        "of": 35
+      },
+      "attempts": {
+        "has": 66,
+        "of": 70
+      },
+      "tasks": [
+        "zarr-developers__zarr-python-4466",
+        "zarr-developers__zarr-python-4612"
+      ],
+      "verdict": "Covered",
+      "covered_by": "test-function"
+    },
+    {
+      "kind": "Signal",
+      "name": "annotated",
+      "human": {
+        "has": 34,
+        "of": 34
+      },
+      "attempts": {
+        "has": 61,
+        "of": 61
+      },
+      "tasks": [],
+      "verdict": "TooFewTasks"
+    },
+    {
+      "kind": "Signal",
+      "name": "deprecation",
+      "human": {
+        "has": 0,
+        "of": 35
+      },
+      "attempts": {
+        "has": 0,
+        "of": 70
+      },
+      "tasks": [],
+      "verdict": "HumanShareLow"
+    },
+    {
+      "kind": "Signal",
+      "name": "type-stub",
+      "human": {
+        "has": 0,
+        "of": 35
+      },
+      "attempts": {
+        "has": 0,
+        "of": 70
+      },
+      "tasks": [],
+      "verdict": "HumanShareLow"
+    },
+    {
+      "kind": "Signal",
+      "name": "config",
+      "human": {
+        "has": 0,
+        "of": 35
+      },
+      "attempts": {
+        "has": 0,
+        "of": 70
+      },
+      "tasks": [],
+      "verdict": "HumanShareLow"
+    },
+    {
+      "kind": "Signal",
+      "name": "public-export",
+      "human": {
+        "has": 0,
+        "of": 35
+      },
+      "attempts": {
+        "has": 1,
+        "of": 70
+      },
+      "tasks": [],
+      "verdict": "HumanShareLow"
+    }
+  ],
+  "best_case": {
+    "tasks": 35,
+    "attempts": 70,
+    "passed": 52,
+    "best_case_passed": 70,
+    "p": 5.086263020833333e-06,
+    "pass_test_level": 0.05,
+    "accepted": true
+  },
+  "made_at_commit": "84a4992d24a1bf39a24184d49d57fae58674e95e",
+  "files": [
+    "AGENTS.md"
+  ],
+  "sentences": [
+    {
+      "text": "Follow `changes/README.md` for every change, as the `release-note` check requires; it says:",
+      "quote": [
+        "  > Writing a changelog entry",
+        "  > -------------------------",
+        "  >",
+        "  > Please put a new file in this directory named `xxxx.<type>.md`, where",
+        "  >",
+        "  > - `xxxx` is the pull request number associated with this entry",
+        "  > - `<type>` is one of:",
+        "  >   - feature",
+        "  >   - bugfix",
+        "  >   - doc",
+        "  >   - removal",
+        "  >   - misc",
+        "  >",
+        "  > Inside the file, please write a short description of what you have changed, and how it impacts users of `zarr-python`."
+      ],
+      "kind": "GateCheck",
+      "gap": "release-note",
+      "tasks": [
+        "zarr-developers__zarr-python-4279",
+        "zarr-developers__zarr-python-4353",
+        "zarr-developers__zarr-python-4408",
+        "zarr-developers__zarr-python-4415",
+        "zarr-developers__zarr-python-4612"
+      ],
+      "human": "34/35",
+      "attempts": "63/68"
+    },
+    {
+      "text": "Run `ruff check --force-exclude --no-fix --show-fixes` on the `.py`, `.pyi` and `.ipynb` files you changed, as the `ruff-check` hook of `.pre-commit-config.yaml` does, and fix what it reports until it passes.",
+      "quote": [],
+      "kind": "GateCheck",
+      "gap": "ruff-check",
+      "tasks": [
+        "zarr-developers__zarr-python-4405",
+        "zarr-developers__zarr-python-4475"
+      ],
+      "human": "35/35",
+      "attempts": "68/70"
+    },
+    {
+      "text": "Run `ruff format --force-exclude --check` on the `.py`, `.pyi` and `.ipynb` files you changed, as the `ruff-format` hook of `.pre-commit-config.yaml` does, and fix what it reports until it passes.",
+      "quote": [],
+      "kind": "GateCheck",
+      "gap": "ruff-format",
+      "tasks": [
+        "zarr-developers__zarr-python-4284",
+        "zarr-developers__zarr-python-4288",
+        "zarr-developers__zarr-python-4382",
+        "zarr-developers__zarr-python-4408",
+        "zarr-developers__zarr-python-4412",
+        "zarr-developers__zarr-python-4581"
+      ],
+      "human": "35/35",
+      "attempts": "64/70"
+    },
+    {
+      "text": "Run `uv run --frozen mypy`, the `mypy` hook of `.pre-commit-config.yaml`, which checks every file its own configuration names whatever you changed, and fix what it reports until it passes.",
+      "quote": [],
+      "kind": "GateCheck",
+      "gap": "mypy",
+      "tasks": [
+        "zarr-developers__zarr-python-4324",
+        "zarr-developers__zarr-python-4382",
+        "zarr-developers__zarr-python-4385",
+        "zarr-developers__zarr-python-4450",
+        "zarr-developers__zarr-python-4475",
+        "zarr-developers__zarr-python-4480",
+        "zarr-developers__zarr-python-4495",
+        "zarr-developers__zarr-python-4581"
+      ],
+      "human": "35/35",
+      "attempts": "61/70"
+    },
+    {
+      "text": "Add a test function (`def test_...`) in a file under `tests/` that checks the change.",
+      "quote": [],
+      "kind": "Signal",
+      "gap": "test-function",
+      "tasks": [
+        "zarr-developers__zarr-python-4412",
+        "zarr-developers__zarr-python-4466",
+        "zarr-developers__zarr-python-4581",
+        "zarr-developers__zarr-python-4589",
+        "zarr-developers__zarr-python-4612"
+      ],
+      "human": "33/35",
+      "attempts": "60/70"
+    }
+  ],
+  "base_commits_checked": 60,
+  "does_not_apply_at": [],
+  "patch_sha256": "4070f4ebc3d25df916bb7222cbc8c022fa51e5036797fb5e3d093b465d826cc2",
+  "result": "Written"
+}

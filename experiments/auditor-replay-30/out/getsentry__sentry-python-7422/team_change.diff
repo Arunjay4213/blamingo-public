@@ -1,0 +1,19 @@
+diff -ruN /var/tmp/auditor-replay-30/getsentry__sentry-python-7422/base/sentry_sdk/integrations/logging.py /var/tmp/auditor-replay-30/getsentry__sentry-python-7422/gold/sentry_sdk/integrations/logging.py
+--- /var/tmp/auditor-replay-30/getsentry__sentry-python-7422/base/sentry_sdk/integrations/logging.py	2026-11-24 19:16:28.487023489 +0000
++++ /var/tmp/auditor-replay-30/getsentry__sentry-python-7422/gold/sentry_sdk/integrations/logging.py	2026-11-24 19:16:29.373340803 +0000
+@@ -395,7 +395,6 @@
+ 
+     def emit(self, record: "LogRecord") -> "Any":
+         with capture_internal_exceptions():
+-            self.format(record)
+             if not self._can_record(record):
+                 return
+ 
+@@ -420,6 +419,7 @@
+             if not should_capture_logs:
+                 return
+ 
++            self.format(record)
+             self._capture_log_from_record(client, record)
+ 
+     def _capture_log_from_record(

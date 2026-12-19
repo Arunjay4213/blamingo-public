@@ -1,0 +1,449 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 73526,
+   "prompt_sha256": "1846276c9837a9f29c63786543b5fd3dbf5d917bf014e1c9771931678b2d5edb",
+   "reply_sha256": "4837d2a9b0111401cc7d0fba37feb4857c83755f6b0f9c08cb197cedcbda19f3"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 4130,
+   "prompt_sha256": "9ca8001508a50d5e448f8c03c5d467d77bc380939c8d08955db1ee14e0a294b7",
+   "reply_sha256": "ae3ed1df3fad0221cef1ec02c1bd0c3bf5da9b607bdbc73502d1fbc8d0e3fd2a"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 93218,
+   "prompt_sha256": "206837a2de54134558d7730b52c4c971550b96c9fd0479bd036bf3883bec1385",
+   "reply_sha256": "05dade9d9109448e5f99333c7c22528615c9ce5a2127d35acecec268e121e6ce"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 93218,
+   "prompt_sha256": "206837a2de54134558d7730b52c4c971550b96c9fd0479bd036bf3883bec1385",
+   "reply_sha256": "80bdc7c765df13f1c8b20e2723567e4df944d32a04afd3e80875f2653bbd19cc"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 93218,
+   "prompt_sha256": "206837a2de54134558d7730b52c4c971550b96c9fd0479bd036bf3883bec1385",
+   "reply_sha256": "ad6fc09ff80e71c6aac69096a19dcd44c6b12f2d1c68e21a6d28fdd54dcd9aa8"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 6177,
+   "prompt_sha256": "0d7e04f748cd467a48cd105b430665ec0b6cea4b5cfe8b3033d4085b2a6c383b",
+   "reply_sha256": "a03524dd4795d56eeeb5b6c8253a87eb460fff670215a66524ad5e8790e4f743"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 169242,
+   "prompt_sha256": "4dc8eb3e4739c632839e6afcac09f01c0665f11c64751cce5937f13c81c40416",
+   "reply_sha256": "7abf6d6d165b54f0b7f1cd60c9be3d392a88f3c0e30d7c5686b65ecbe702ba41"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 171825,
+   "prompt_sha256": "06ae2eeabf34e68c348f16258fbd71e4a8784837c2cbdcf39927f002eb4475e8",
+   "reply_sha256": "ccb3db45f289c1cee5723198b9f07661ff0129caa74b07986464af65b4aa9312"
+  }
+ ],
+ "case": {
+  "edits": {
+   "edits": [
+    {
+     "first_line": 422,
+     "kind": "Removed",
+     "last_line": 422,
+     "path": "sentry_sdk/integrations/logging.py",
+     "scope": "SentryLogsHandler.emit",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    }
+   ],
+   "left_out": [],
+   "not_edited": [],
+   "not_run": 0,
+   "not_valid_python": 0,
+   "noticed": 1,
+   "state": "Ran",
+   "unnoticed": 0
+  },
+  "repo": "getsentry/sentry-python",
+  "shape": {
+   "agreed": "NotProposed",
+   "faults": [],
+   "proposed": [],
+   "state": "NothingProposed"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 8,
+     "usd": 0.0
+    }
+   },
+   "calls": 8,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Stated",
+     "name": "R1",
+     "text": "Move the three guards above the `format()` call:"
+    },
+    {
+     "basis": "Stated",
+     "name": "R2",
+     "text": "`_capture_log_from_record` reads `record.message`, which `format()` sets, so it has to stay before that call - just not before the guards."
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "The formatter is no longer called, so no 'Internal error in sentry_sdk' message is logged. Accept this as intended."
+     ],
+     "topic": "A user formatter that raises while Sentry Logs are off"
+    },
+    {
+     "choices": [
+      "Unchanged: the body is still record.message from format(), and attributes and severity are the same as today."
+     ],
+     "topic": "Content of captured Sentry Logs when enabled"
+    },
+    {
+     "choices": [
+      "Leave both unchanged; they still format before their own checks. The hint's log_record and breadcrumb messages keep their current behaviour."
+     ],
+     "topic": "EventHandler and BreadcrumbHandler"
+    },
+    {
+     "choices": [
+      "Run the ignored-logger check, then the client-active check, then the capture-enabled check. Call format() only after all three pass, and right before building the log."
+     ],
+     "topic": "Order of checks before formatting"
+    },
+    {
+     "choices": [
+      "Do not format them at all; return before format() is called."
+     ],
+     "topic": "Records from ignored loggers (ignore_logger_for_sentry_logs)"
+    },
+    {
+     "choices": [
+      "The Sentry logs handler no longer sets these attributes. Breadcrumb and event handlers still format as before, so their output is unchanged."
+     ],
+     "topic": "Side effects on the record (record.message, asctime, exc_text) when Sentry Logs are off"
+    },
+    {
+     "choices": [
+      "Keep calling handler.handle() so user-attached filters still run as before. The short-circuit happens only inside emit."
+     ],
+     "topic": "User filters on SentryLogsHandler"
+    },
+    {
+     "choices": [
+      "Keep the existing rule unchanged. Logs are captured if LoggingIntegration's capture_sentry_logs is True, or if it was left unset and enable_logs (top-level or under _experiments) is on. The ticket's has_logs_enabled helper is not used, because this file does not have it."
+     ],
+     "topic": "Which 'logs enabled' rule gates formatting"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [
+      {
+       "detail": "tests.format_order",
+       "kind": "UnknownName",
+       "subject": "tests/integrations/logging/test_sentry_logs_handler_format_order.py"
+      }
+     ],
+     "state": "RefusedAtTheSeal",
+     "told": ""
+    },
+    {
+     "attempt": "Rewrite",
+     "faults": [],
+     "state": "HeldAtTheSeal",
+     "told": "\n\nAn earlier set of tests you wrote for this ticket was refused by these checks, run on the code as it is today. Write the tests again so that every check holds.\n- names: UnknownName on tests/integrations/logging/test_sentry_logs_handler_format_order.py: tests.format_order\nThe end of pytest's output for that set on the code as it is today:\n<the start, cut>\n=================================== FAILURES ===================================\n__________ test_record_is_not_formatted_when_sentry_logs_are_disabled __________\ntests/integrations/logging/test_sentry_logs_handler_format_order.py:64: in test_record_is_not_formatted_when_sentry_logs_are_disabled\n    assert formatter.calls == 0\nE   assert 1 == 0\nE    +  where 1 = <test_sentry_logs_handler_format_order.CountingFormatter object at 0x<hex>>.calls\n_______________ test_record_from_ignored_logger_is_not_formatted _______________\ntests/integrations/logging/test_sentry_logs_handler_format_order.py:85: in test_record_from_ignored_logger_is_not_formatted\n    assert formatter.calls == 0\nE   assert 1 == 0\nE    +  where 1 = <test_sentry_logs_handler_format_order.CountingFormatter object at 0x<hex>>.calls\n___________ test_format_happens_only_after_guards_and_before_capture ___________\ntests/integrations/logging/test_sentry_logs_handler_format_order.py:138: in test_format_happens_only_after_guards_and_before_capture\n    assert formatter.calls == 1\nE   assert 2 == 1\nE    +  where 2 = <test_sentry_logs_handler_format_order.CountingFormatter object at 0x<hex>>.calls\n----------------- generated xml file: /blamingo-out/junit.xml ------------------\n============================= slowest 5 durations ==============================\n=========================== short test summary info ============================\nFAILED tests/integrations/logging/test_sentry_logs_handler_format_order.py::test_record_is_not_formatted_when_sentry_logs_are_disabled - assert 1 == 0\n +  where 1 = <test_sentry_logs_handler_format_order.CountingFormatter object at 0x<hex>>.calls\nFAILED tests/integrations/logging/test_sentry_logs_handler_format_order.py::test_record_from_ignored_logger_is_not_formatted - assert 1 == 0\n +  where 1 = <test_sentry_logs_handler_format_order.CountingFormatter object at 0x<hex>>.calls\nFAILED tests/integrations/logging/test_sentry_logs_handler_format_order.py::test_format_happens_only_after_guards_and_before_capture - assert 2 == 1\n +  where 2 = <test_sentry_logs_handler_format_order.CountingFormatter object at 0x<hex>>.calls\n========================= 3 failed, 2 passed in <seconds>s ==========================\n\n"
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "SealableAfterRewrite",
+   "files": {
+    "tests/integrations/logging/test_sentry_logs_handler_format_order.py": "import logging\n\nfrom sentry_sdk.integrations.logging import LoggingIntegration, SentryLogsHandler\n\n\nclass CountingFormatter(logging.Formatter):\n    def __init__(self):\n        super().__init__()\n        self.calls = 0\n\n    def format(self, record):\n        self.calls += 1\n        return super().format(record)\n\n\ndef make_record(name=\"my.app\"):\n    return logging.LogRecord(\n        name, logging.INFO, __file__, 10, \"hello %s\", (42,), None\n    )\n\n\ndef make_handler():\n    handler = SentryLogsHandler(level=logging.INFO)\n    formatter = CountingFormatter()\n    handler.setFormatter(formatter)\n    return handler, formatter\n\n\ndef test_record_is_formatted_once_when_sentry_logs_are_enabled(sentry_init):\n    \"\"\"With Sentry Logs enabled, the handler formats the record once and captures it.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    captured = []\n\n    def before_send_log(log, hint):\n        captured.append(log)\n        return log\n\n    sentry_init(\n        integrations=[LoggingIntegration()],\n        enable_logs=True,\n        before_send_log=before_send_log,\n    )\n    handler, formatter = make_handler()\n    handler.emit(make_record())\n    assert formatter.calls == 1\n    assert len(captured) == 1\n\n\ndef test_captured_log_body_is_the_formatted_message(sentry_init):\n    \"\"\"With Sentry Logs enabled, the captured log body is the message the record formats to.\n\n    Checks the answer on: R2\n    Guards existing behaviour.\n    \"\"\"\n    captured = []\n\n    def before_send_log(log, hint):\n        captured.append(log)\n        return log\n\n    sentry_init(\n        integrations=[LoggingIntegration()],\n        enable_logs=True,\n        before_send_log=before_send_log,\n    )\n    handler, formatter = make_handler()\n    record = make_record()\n    handler.emit(record)\n    assert len(captured) == 1\n    assert captured[0][\"body\"] == \"hello 42\"\n    assert record.message == \"hello 42\"\n\n\ndef test_record_is_not_formatted_when_sentry_logs_are_disabled(sentry_init):\n    \"\"\"With Sentry Logs not enabled, the handler does not format the record at all.\n\n    Checks the answer on: R1\n    \"\"\"\n    captured = []\n\n    def before_send_log(log, hint):\n        captured.append(log)\n        return log\n\n    sentry_init(\n        integrations=[LoggingIntegration()],\n        before_send_log=before_send_log,\n    )\n    handler, formatter = make_handler()\n    handler.emit(make_record())\n    assert formatter.calls == 0\n    assert captured == []\n\n\ndef test_record_is_not_formatted_when_enable_logs_is_false(sentry_init):\n    \"\"\"With enable_logs set to False, the handler does not format the record.\n\n    Checks the answer on: R1\n    \"\"\"\n    sentry_init(integrations=[LoggingIntegration()], enable_logs=False)\n    handler, formatter = make_handler()\n    handler.emit(make_record())\n    assert formatter.calls == 0\n\n\ndef test_record_from_ignored_logger_is_not_formatted(sentry_init):\n    \"\"\"A record from a logger ignored for Sentry Logs is neither formatted nor captured.\n\n    Checks the answer on: R1\n    \"\"\"\n    captured = []\n\n    def before_send_log(log, hint):\n        captured.append(log)\n        return log\n\n    sentry_init(\n        integrations=[LoggingIntegration()],\n        enable_logs=True,\n        before_send_log=before_send_log,\n    )\n    handler, formatter = make_handler()\n    handler.emit(make_record(name=\"urllib3.connectionpool\"))\n    assert formatter.calls == 0\n    assert captured == []\n\n\ndef test_record_is_not_formatted_when_client_is_inactive():\n    \"\"\"Without an active Sentry client, the handler does not format the record.\n\n    Checks the answer on: R1\n    \"\"\"\n    handler, formatter = make_handler()\n    handler.emit(make_record())\n    assert formatter.calls == 0\n"
+   },
+   "files_left_out": [
+    {
+     "path": "sentry_sdk/client.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "sentry_sdk/api.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "sentry_sdk/integrations/loguru.py",
+     "reason": "ForSize"
+    }
+   ],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [],
+   "requirement_changes": [],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "Move the three guards above the `format()` call:"
+    },
+    {
+     "kind": "Requirement",
+     "sentence": "`_capture_log_from_record` reads `record.message`, which `format()` sets, so it has to stay before that call - just not before the guards."
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "No question was asked.",
+     "reader": "",
+     "state": "NotTried",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "getsentry__sentry-python-7422",
+  "tests": [
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "With Sentry Logs enabled, the handler formats the record once and captures it.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/integrations/logging/test_sentry_logs_handler_format_order.py::test_record_is_formatted_once_when_sentry_logs_are_enabled"
+   },
+   {
+    "answer": "R2",
+    "basis": "Stated",
+    "behaviour": "With Sentry Logs enabled, the captured log body is the message the record formats to.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/integrations/logging/test_sentry_logs_handler_format_order.py::test_captured_log_body_is_the_formatted_message"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "With Sentry Logs not enabled, the handler does not format the record at all.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/integrations/logging/test_sentry_logs_handler_format_order.py::test_record_is_not_formatted_when_sentry_logs_are_disabled"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "With enable_logs set to False, the handler does not format the record.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/integrations/logging/test_sentry_logs_handler_format_order.py::test_record_is_not_formatted_when_enable_logs_is_false"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "A record from a logger ignored for Sentry Logs is neither formatted nor captured.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/integrations/logging/test_sentry_logs_handler_format_order.py::test_record_from_ignored_logger_is_not_formatted"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "Without an active Sentry client, the handler does not format the record.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/integrations/logging/test_sentry_logs_handler_format_order.py::test_record_is_not_formatted_when_client_is_inactive"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "gold",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-2",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-3",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "14c2c923c240e68ddf9a83dc4a65980681aa2c048258d1e607141827274b5617",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 3,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 3
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 3,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 3
+   },
+   "by_ending": {
+    "SealableAfterRewrite": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "Ran": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 1,
+    "total": 1,
+    "unnoticed": 0
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 6,
+    "tests": 6
+   },
+   "spend": {
+    "calls": 8,
+    "usd": 0.0
+   }
+  }
+ }
+}

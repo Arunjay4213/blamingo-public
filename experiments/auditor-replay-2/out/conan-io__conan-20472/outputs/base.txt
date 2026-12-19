@@ -1,0 +1,28 @@
+.FFF..                                                                   [100%]
+=================================== FAILURES ===================================
+_____ test_environment_is_not_modified_while_request_ignores_system_proxy ______
+test/unittests/client/rest/test_requester_environment_preserved.py:128: in test_environment_is_not_modified_while_request_ignores_system_proxy
+    assert result["during"] == result["before"]
+E   AssertionError: assert {'PATH': '/op...C.UTF-8', ...} == {'PATH': '/op...C.UTF-8', ...}
+E     
+E     Omitting 16 identical items, use -vv to show
+E     Right contains 1 more item:
+E     {'HTTP_PROXY': 'http://127.0.0.1:1'}
+E     Use -v to get more diff
+_________ test_process_launched_during_request_inherits_all_variables __________
+test/unittests/client/rest/test_requester_environment_preserved.py:139: in test_process_launched_during_request_inherits_all_variables
+    assert child.get("HTTP_PROXY") == BOGUS_PROXY
+E   AssertionError: assert None == 'http://127.0.0.1:1'
+E    +  where None = <built-in method get of dict object at 0xfbe81e267e80>('HTTP_PROXY')
+E    +    where <built-in method get of dict object at 0xfbe81e267e80> = {'PATH': '/opt/venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin', 'HOSTNAME': '609...l/lib/python3.12:/usr/local/lib/python3.12/lib-dynload:/opt/venv/lib/python3.12/site-packages', 'LANG': 'C.UTF-8', ...}.get
+____________ test_variable_set_during_request_survives_the_request _____________
+test/unittests/client/rest/test_requester_environment_preserved.py:151: in test_variable_set_during_request_survives_the_request
+    assert result["after"].get("CONAN_TEST_RECIPE_VAR") == "set-during-request"
+E   AssertionError: assert None == 'set-during-request'
+E    +  where None = <built-in method get of dict object at 0xfbe81df4f380>('CONAN_TEST_RECIPE_VAR')
+E    +    where <built-in method get of dict object at 0xfbe81df4f380> = {'PATH': '/opt/venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin', 'HOSTNAME': '609...l/lib/python3.12:/usr/local/lib/python3.12/lib-dynload:/opt/venv/lib/python3.12/site-packages', 'LANG': 'C.UTF-8', ...}.get
+=========================== short test summary info ============================
+FAILED test/unittests/client/rest/test_requester_environment_preserved.py::test_environment_is_not_modified_while_request_ignores_system_proxy
+FAILED test/unittests/client/rest/test_requester_environment_preserved.py::test_process_launched_during_request_inherits_all_variables
+FAILED test/unittests/client/rest/test_requester_environment_preserved.py::test_variable_set_during_request_survives_the_request
+3 failed, 3 passed in 6.64s

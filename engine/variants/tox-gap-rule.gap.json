@@ -1,0 +1,352 @@
+{
+  "run": "tox-dev__tox/v1",
+  "label": "opus-working",
+  "variant": "tox-gap-rule",
+  "gate_definition_sha256": "d337d6bbc073074b",
+  "rules": {
+    "HUMAN_MIN_SHARE": 0.9,
+    "MIN_GAP_TASKS": 2,
+    "COVERED_BY": {
+      "test-file": "test-function"
+    },
+    "PASS_TEST_LEVEL": 0.05
+  },
+  "tasks": 94,
+  "attempts": 94,
+  "rows": [
+    {
+      "kind": "GateCheck",
+      "name": "news",
+      "human": {
+        "has": 94,
+        "of": 94
+      },
+      "attempts": {
+        "has": 91,
+        "of": 94
+      },
+      "tasks": [
+        "tox-dev__tox-3991",
+        "tox-dev__tox-4029",
+        "tox-dev__tox-4168"
+      ],
+      "verdict": "Counts"
+    },
+    {
+      "kind": "GateCheck",
+      "name": "ruff-check",
+      "human": {
+        "has": 94,
+        "of": 94
+      },
+      "attempts": {
+        "has": 82,
+        "of": 94
+      },
+      "tasks": [
+        "tox-dev__tox-3991",
+        "tox-dev__tox-4014",
+        "tox-dev__tox-4049",
+        "tox-dev__tox-4120",
+        "tox-dev__tox-4213",
+        "tox-dev__tox-4267",
+        "tox-dev__tox-4279",
+        "tox-dev__tox-4289",
+        "tox-dev__tox-4317",
+        "tox-dev__tox-4322",
+        "tox-dev__tox-4402",
+        "tox-dev__tox-4418"
+      ],
+      "verdict": "Counts"
+    },
+    {
+      "kind": "GateCheck",
+      "name": "ruff-format",
+      "human": {
+        "has": 94,
+        "of": 94
+      },
+      "attempts": {
+        "has": 87,
+        "of": 94
+      },
+      "tasks": [
+        "tox-dev__tox-4049",
+        "tox-dev__tox-4120",
+        "tox-dev__tox-4267",
+        "tox-dev__tox-4269",
+        "tox-dev__tox-4279",
+        "tox-dev__tox-4289",
+        "tox-dev__tox-4404"
+      ],
+      "verdict": "Counts"
+    },
+    {
+      "kind": "Signal",
+      "name": "test-function",
+      "human": {
+        "has": 87,
+        "of": 94
+      },
+      "attempts": {
+        "has": 85,
+        "of": 94
+      },
+      "tasks": [
+        "tox-dev__tox-4014",
+        "tox-dev__tox-4259",
+        "tox-dev__tox-4328",
+        "tox-dev__tox-4364",
+        "tox-dev__tox-4440"
+      ],
+      "verdict": "Counts"
+    },
+    {
+      "kind": "Signal",
+      "name": "config",
+      "human": {
+        "has": 5,
+        "of": 94
+      },
+      "attempts": {
+        "has": 1,
+        "of": 94
+      },
+      "tasks": [
+        "tox-dev__tox-3991",
+        "tox-dev__tox-4013",
+        "tox-dev__tox-4014",
+        "tox-dev__tox-4143"
+      ],
+      "verdict": "HumanShareLow"
+    },
+    {
+      "kind": "Signal",
+      "name": "release-note",
+      "human": {
+        "has": 94,
+        "of": 94
+      },
+      "attempts": {
+        "has": 91,
+        "of": 94
+      },
+      "tasks": [
+        "tox-dev__tox-3991",
+        "tox-dev__tox-4029",
+        "tox-dev__tox-4168"
+      ],
+      "verdict": "Counts"
+    },
+    {
+      "kind": "Signal",
+      "name": "test-file",
+      "human": {
+        "has": 94,
+        "of": 94
+      },
+      "attempts": {
+        "has": 91,
+        "of": 94
+      },
+      "tasks": [
+        "tox-dev__tox-4014",
+        "tox-dev__tox-4364",
+        "tox-dev__tox-4440"
+      ],
+      "verdict": "Covered",
+      "covered_by": "test-function"
+    },
+    {
+      "kind": "Signal",
+      "name": "docs",
+      "human": {
+        "has": 94,
+        "of": 94
+      },
+      "attempts": {
+        "has": 91,
+        "of": 94
+      },
+      "tasks": [
+        "tox-dev__tox-3991",
+        "tox-dev__tox-4029",
+        "tox-dev__tox-4168"
+      ],
+      "verdict": "Counts"
+    },
+    {
+      "kind": "Signal",
+      "name": "public-export",
+      "human": {
+        "has": 6,
+        "of": 94
+      },
+      "attempts": {
+        "has": 4,
+        "of": 94
+      },
+      "tasks": [
+        "tox-dev__tox-4014",
+        "tox-dev__tox-4329"
+      ],
+      "verdict": "HumanShareLow"
+    },
+    {
+      "kind": "Signal",
+      "name": "type-stub",
+      "human": {
+        "has": 1,
+        "of": 94
+      },
+      "attempts": {
+        "has": 0,
+        "of": 94
+      },
+      "tasks": [
+        "tox-dev__tox-4014"
+      ],
+      "verdict": "HumanShareLow"
+    },
+    {
+      "kind": "Signal",
+      "name": "annotated",
+      "human": {
+        "has": 87,
+        "of": 87
+      },
+      "attempts": {
+        "has": 88,
+        "of": 88
+      },
+      "tasks": [],
+      "verdict": "TooFewTasks"
+    },
+    {
+      "kind": "Signal",
+      "name": "deprecation",
+      "human": {
+        "has": 0,
+        "of": 94
+      },
+      "attempts": {
+        "has": 0,
+        "of": 94
+      },
+      "tasks": [],
+      "verdict": "HumanShareLow"
+    }
+  ],
+  "best_case": {
+    "tasks": 94,
+    "attempts": 94,
+    "passed": 78,
+    "best_case_passed": 94,
+    "p": 3.0517578125e-05,
+    "pass_test_level": 0.05,
+    "accepted": true
+  },
+  "made_at_commit": "cf64cb9ec323869b3a66c1b7e09704aaff7418d7",
+  "files": [
+    "AGENTS.md"
+  ],
+  "sentences": [
+    {
+      "text": "Run `python -c 'import fnmatch, pathlib, sys, tomllib\nt = tomllib.loads(pathlib.Path(\"pyproject.toml\").read_text())[\"tool\"][\"towncrier\"]\nfolder = pathlib.Path(t.get(\"directory\", \"newsfragments\"))\nsuffix = pathlib.Path(t.get(\"filename\", \"NEWS.rst\")).suffix\ntypes = {str(x.get(\"directory\") or str(x.get(\"name\", \"\")).lower()) for x in t[\"type\"]} if \"type\" in t else {\"feature\", \"bugfix\", \"doc\", \"removal\", \"misc\"}\nignored = {\".gitignore\", \".gitkeep\", \".keep\", \"readme\", \"readme.md\", \"readme.rst\", \"*~\"}\nif isinstance(t.get(\"template\"), str):\n    ignored.add(pathlib.Path(t[\"template\"]).name.lower())\nvalid, bad = [], []\nfor name in sys.argv[1:]:\n    p = pathlib.Path(name)\n    if p.parent != folder or not p.is_file() or any(fnmatch.fnmatch(p.name.lower(), i) for i in ignored):\n        continue\n    parts = p.stem.split(\".\")\n    if len(parts) > 2 and parts[-1].isdigit():\n        parts.pop()\n    ident, kind = (\".\".join(parts[:-1]), parts[-1]) if len(parts) >= 2 else (\"\", \"\")\n    ok = p.suffix == suffix and kind in types and ident not in (\"\", \"+\") and p.read_text(encoding=\"utf-8\").strip()\n    (valid if ok else bad).append(name)\nif bad:\n    sys.exit(\"not a valid fragment: \" + \" \".join(bad))\nif not valid:\n    sys.exit(f\"no changelog fragment in {folder}/\")\nprint(\"fragments:\", \" \".join(valid))\n' '<the files you changed>'` at the repository root and fix what it reports until it exits 0.",
+      "quote": [],
+      "kind": "GateCheck",
+      "gap": "news",
+      "tasks": [
+        "tox-dev__tox-3991",
+        "tox-dev__tox-4029",
+        "tox-dev__tox-4168"
+      ],
+      "human": "94/94",
+      "attempts": "91/94"
+    },
+    {
+      "text": "Run `ruff check --force-exclude --no-fix --unsafe-fixes --exit-non-zero-on-fix` on the `.py`, `.pyi` and `.ipynb` files you changed, as the `ruff-check` hook of `.pre-commit-config.yaml` does, and fix what it reports until it passes.",
+      "quote": [],
+      "kind": "GateCheck",
+      "gap": "ruff-check",
+      "tasks": [
+        "tox-dev__tox-3991",
+        "tox-dev__tox-4014",
+        "tox-dev__tox-4049",
+        "tox-dev__tox-4120",
+        "tox-dev__tox-4213",
+        "tox-dev__tox-4267",
+        "tox-dev__tox-4279",
+        "tox-dev__tox-4289",
+        "tox-dev__tox-4317",
+        "tox-dev__tox-4322",
+        "tox-dev__tox-4402",
+        "tox-dev__tox-4418"
+      ],
+      "human": "94/94",
+      "attempts": "82/94"
+    },
+    {
+      "text": "Run `ruff format --force-exclude --check` on the `.py`, `.pyi` and `.ipynb` files you changed, as the `ruff-format` hook of `.pre-commit-config.yaml` does, and fix what it reports until it passes.",
+      "quote": [],
+      "kind": "GateCheck",
+      "gap": "ruff-format",
+      "tasks": [
+        "tox-dev__tox-4049",
+        "tox-dev__tox-4120",
+        "tox-dev__tox-4267",
+        "tox-dev__tox-4269",
+        "tox-dev__tox-4279",
+        "tox-dev__tox-4289",
+        "tox-dev__tox-4404"
+      ],
+      "human": "94/94",
+      "attempts": "87/94"
+    },
+    {
+      "text": "Add a test function (`def test_...`) in a file under `tests/` that checks the change.",
+      "quote": [],
+      "kind": "Signal",
+      "gap": "test-function",
+      "tasks": [
+        "tox-dev__tox-4014",
+        "tox-dev__tox-4259",
+        "tox-dev__tox-4328",
+        "tox-dev__tox-4364",
+        "tox-dev__tox-4440"
+      ],
+      "human": "87/94",
+      "attempts": "85/94"
+    },
+    {
+      "text": "Add a release note: a new file under `docs/changelog/`.",
+      "quote": [],
+      "kind": "Signal",
+      "gap": "release-note",
+      "tasks": [
+        "tox-dev__tox-3991",
+        "tox-dev__tox-4029",
+        "tox-dev__tox-4168"
+      ],
+      "human": "94/94",
+      "attempts": "91/94"
+    },
+    {
+      "text": "Update the documentation the change affects, under `docs/` or in the `.rst` or `.md` file that covers it.",
+      "quote": [],
+      "kind": "Signal",
+      "gap": "docs",
+      "tasks": [
+        "tox-dev__tox-3991",
+        "tox-dev__tox-4029",
+        "tox-dev__tox-4168"
+      ],
+      "human": "94/94",
+      "attempts": "91/94"
+    }
+  ],
+  "base_commits_checked": 83,
+  "does_not_apply_at": [],
+  "patch_sha256": "b981b9d20b4f3b41304892c11e518993122119cd3701e290ac10731e34d860c0",
+  "result": "Written"
+}

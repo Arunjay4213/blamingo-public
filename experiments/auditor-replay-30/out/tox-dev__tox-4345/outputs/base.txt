@@ -1,0 +1,31 @@
+FFF..                                                                    [100%]
+=================================== FAILURES ===================================
+____ test_symlinked_cache_parent_outside_work_dir_raises_fail_with_message _____
+tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_link.py:42: in test_symlinked_cache_parent_outside_work_dir_raises_fail_with_message
+    ensure_bootstrap(work_dir, "virtualenv")
+src/tox/tox_env/python/virtual_env/subprocess_adapter.py:237: in ensure_bootstrap
+    raise RuntimeError(msg)
+E   RuntimeError: failed to install virtualenv into bootstrap env: DEPRECATION: --no-python-version-warning is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to remove the flag as it's a no-op. Discussion can be found at https://github.com/pypa/pip/issues/13154
+E   ERROR: Could not find a version that satisfies the requirement virtualenv (from versions: none)
+E   ERROR: No matching distribution found for virtualenv
+___ test_rejection_happens_before_any_lock_or_environment_is_written_outside ___
+tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_link.py:60: in test_rejection_happens_before_any_lock_or_environment_is_written_outside
+    ensure_bootstrap(work_dir, "virtualenv")
+src/tox/tox_env/python/virtual_env/subprocess_adapter.py:237: in ensure_bootstrap
+    raise RuntimeError(msg)
+E   RuntimeError: failed to install virtualenv into bootstrap env: DEPRECATION: --no-python-version-warning is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to remove the flag as it's a no-op. Discussion can be found at https://github.com/pypa/pip/issues/13154
+E   ERROR: Could not find a version that satisfies the requirement virtualenv (from versions: none)
+E   ERROR: No matching distribution found for virtualenv
+_____________ test_link_to_sibling_sharing_name_prefix_is_rejected _____________
+tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_link.py:77: in test_link_to_sibling_sharing_name_prefix_is_rejected
+    ensure_bootstrap(work_dir, "virtualenv")
+src/tox/tox_env/python/virtual_env/subprocess_adapter.py:237: in ensure_bootstrap
+    raise RuntimeError(msg)
+E   RuntimeError: failed to install virtualenv into bootstrap env: DEPRECATION: --no-python-version-warning is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to remove the flag as it's a no-op. Discussion can be found at https://github.com/pypa/pip/issues/13154
+E   ERROR: Could not find a version that satisfies the requirement virtualenv (from versions: none)
+E   ERROR: No matching distribution found for virtualenv
+=========================== short test summary info ============================
+FAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_link.py::test_symlinked_cache_parent_outside_work_dir_raises_fail_with_message
+FAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_link.py::test_rejection_happens_before_any_lock_or_environment_is_written_outside
+FAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent_link.py::test_link_to_sibling_sharing_name_prefix_is_rejected
+3 failed, 2 passed in 7.88s

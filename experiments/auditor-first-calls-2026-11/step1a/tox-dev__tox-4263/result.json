@@ -1,0 +1,487 @@
+{
+  "task_id": "tox-dev__tox-4263",
+  "merged_at": "2026-10-29T21:46:08Z",
+  "authorship": "NotStated",
+  "ticket_source": "PullRequestText",
+  "ticket_chars": 2478,
+  "other_items": 0,
+  "repo_notes_chars": 36281,
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "What starts an inline flag",
+          "choice": "One or two leading dashes followed by a name of letters, digits, '-' or '_', ending at '='. It counts only at the argument start or right after any whitespace (space, tab, newline), a single or double quote, or an enclosing flag's '='."
+        },
+        {
+          "topic": "Dash run in the middle of a word",
+          "choice": "Not treated as a flag. 'foo--token=x' is left unmasked; only the boundaries listed above qualify."
+        },
+        {
+          "topic": "Which flag names count as secret",
+          "choice": "Reuse the existing secret-name heuristic from redact_value unchanged, with the same case-insensitive matching. No new keywords."
+        },
+        {
+          "topic": "Mask text",
+          "choice": "Use the same mask string tox already uses for redacted values. The whole remainder from '=' to the argument end becomes one mask, not one per word."
+        },
+        {
+          "topic": "What stays visible around a masked flag",
+          "choice": "Text before the secret flag stays visible, including any leading quote or the enclosing flag's 'name='. The secret flag's name and its '=' also stay visible. Everything after that '=', including closing quotes and later words, is masked."
+        },
+        {
+          "topic": "Several secret flags in one argument",
+          "choice": "Mask from the first secret-looking flag's '='. Later flags are hidden inside that mask."
+        },
+        {
+          "topic": "Non-secret flag before a secret one in the same argument",
+          "choice": "The non-secret flag and its value stay visible up to the secret flag. Only text from the secret flag's '=' onward is masked."
+        },
+        {
+          "topic": "Secret flag with an empty value",
+          "choice": "Leave '--token=' at the end of an argument unchanged, since there is nothing to hide."
+        },
+        {
+          "topic": "Which arguments are scanned",
+          "choice": "Every argv element is scanned the same way, including the first (the program)."
+        },
+        {
+          "topic": "Shell quoting of the displayed command",
+          "choice": "Redact each argument first, then shell-quote the result for the echo and log. A masked argument that still contains spaces appears quoted as one token."
+        },
+        {
+          "topic": "Arguments with no secret flag",
+          "choice": "Displayed exactly as before, byte for byte, so existing output does not change."
+        }
+      ]
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Which flag names count as secret-looking inside a fused argument",
+          "choice": "Use the same name heuristic that redact_value/redact_argv already apply to standalone flags (e.g. names containing token, password, secret, key, auth), so the result is the same whether or not the flag is fused."
+        },
+        {
+          "topic": "Case sensitivity of secret flag detection",
+          "choice": "Match flag names case-insensitively, as the existing heuristic does."
+        },
+        {
+          "topic": "Mask text shown in place of the hidden part",
+          "choice": "Use the existing redaction placeholder (the same mask string already shown for standalone secret flags)."
+        },
+        {
+          "topic": "What the masked display keeps",
+          "choice": "Keep everything up to and including the secret flag's '='. Replace everything after it, to the end of the argument, with a single mask."
+        },
+        {
+          "topic": "Dash forms recognised as inline flags",
+          "choice": "Recognise both single-dash and double-dash flags (-x=\u2026 and --name=\u2026) once they are followed by a name and '='."
+        },
+        {
+          "topic": "Boundaries that start an inline flag",
+          "choice": "An inline flag is detected only at the argument start, after any whitespace character (space, tab, newline), after a single or double quote, or after an enclosing flag's '='. A dash in the middle of a word (e.g. foo--token=x) is not treated as a flag."
+        },
+        {
+          "topic": "Nested flag inside a non-secret flag's value",
+          "choice": "For --opt=--token=abc, keep --opt= and --token= visible and mask only from the inner secret flag's '='."
+        },
+        {
+          "topic": "Multiple secret flags in one argument",
+          "choice": "Mask from the first secret flag's '=' to the argument end. Any later secret flags fall inside that mask, so a single mask is shown."
+        },
+        {
+          "topic": "Secret flag with an empty value",
+          "choice": "Leave '--token=' with nothing after the '=' unchanged, since there is nothing to hide, consistent with standalone handling."
+        },
+        {
+          "topic": "Closing quotes and trailing text after the secret value",
+          "choice": "Hide them as part of the mask, because masking runs to the end of the argument. Do not try to restore the quotes."
+        },
+        {
+          "topic": "Non-dash assignments like TOKEN=abc inside an argument",
+          "choice": "Do not mask these; this change covers only dash-prefixed flags."
+        },
+        {
+          "topic": "Shell quoting of the echoed redacted command",
+          "choice": "Apply the mask before shell-quoting, so the echo and log show the masked argument quoted the same way any other argument would be."
+        },
+        {
+          "topic": "Arguments with no secret-looking inline flag",
+          "choice": "Display them exactly as before, without changing quoting or content."
+        }
+      ]
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": [
+        {
+          "topic": "Mask text shown in place of a secret value",
+          "choice": "Use the same mask string that the existing redaction already shows for `--flag=value` arguments (e.g. `***`), so masked output looks the same everywhere."
+        },
+        {
+          "topic": "Extent of masking inside a fused argument",
+          "choice": "Keep everything up to and including the secret flag's `=`, then replace the whole rest of that argument with a single mask. This includes any trailing quote, later flags and non-secret text."
+        },
+        {
+          "topic": "Multiple secret flags in one fused argument",
+          "choice": "The first secret-looking flag found masks to the end of the argument, so any later secret flags are hidden under that one mask; no second mask is emitted."
+        },
+        {
+          "topic": "Non-secret flags before a secret flag in the same argument",
+          "choice": "Show non-secret flags and their values unchanged up to the position of the first secret-looking flag."
+        },
+        {
+          "topic": "What counts as an inline flag start",
+          "choice": "Treat `-` or `--` followed by a name as a flag only when it is at the argument start or directly follows whitespace, a single or double quote, or an enclosing flag's `=`. Dashes in the middle of a word (e.g. `foo--token=x`) are not treated as flags."
+        },
+        {
+          "topic": "Whitespace characters that separate inline flags",
+          "choice": "Any whitespace (space, tab, newline) counts as a separator before an inline flag."
+        },
+        {
+          "topic": "Quote characters recognised before an inline flag",
+          "choice": "Both single (`'`) and double (`\"`) quotes."
+        },
+        {
+          "topic": "Secret flag nested as another flag's value",
+          "choice": "For input like `--opt=--token=abc`, detect the inner flag after the outer `=` and mask from the inner flag's `=` (`--opt=--token=***`)."
+        },
+        {
+          "topic": "Secret flag without `=` inside a fused argument",
+          "choice": "Do not mask; for `--token abc`, whether it is a separate argument or inside a fused one, the value is left visible, matching the stated space-separated exclusion."
+        },
+        {
+          "topic": "Secret-name matching rules",
+          "choice": "Reuse the existing secret-name heuristic and its case-insensitivity unchanged; only the position scanning is new."
+        },
+        {
+          "topic": "Secret flag with an empty value",
+          "choice": "Behave as the existing redaction does for a top-level `--token=`. No new special case is added for fused arguments."
+        },
+        {
+          "topic": "Which arguments are scanned",
+          "choice": "Scan every argument in the echoed command, including the executable token, rather than only those starting with `-`."
+        },
+        {
+          "topic": "Flag name characters",
+          "choice": "A flag name consists of letters, digits, `-` and `_`. The name ends at `=`, whitespace, a quote or the argument end."
+        },
+        {
+          "topic": "Arguments with no secret-looking flag",
+          "choice": "Display them exactly as before, with no change to quoting or content."
+        },
+        {
+          "topic": "Outputs affected",
+          "choice": "Only the command echo and the command log change. The executed argv and the result JSON command field stay raw and unchanged."
+        }
+      ]
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": ""
+  },
+  "stand_in": {
+    "state": "Done",
+    "detail": ""
+  },
+  "agreed": [
+    {
+      "topic": "Arguments with no secret flag",
+      "choices": [
+        "Displayed exactly as before, byte for byte, so existing output does not change."
+      ],
+      "readers_by_choice": {
+        "Displayed exactly as before, byte for byte, so existing output does not change.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Mask text",
+      "choices": [
+        "Use the same mask string tox already uses for redacted values. The whole remainder from '=' to the argument end becomes one mask, not one per word."
+      ],
+      "readers_by_choice": {
+        "Use the same mask string tox already uses for redacted values. The whole remainder from '=' to the argument end becomes one mask, not one per word.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Secret flag with an empty value",
+      "choices": [
+        "Leave '--token=' at the end of an argument unchanged, since there is nothing to hide."
+      ],
+      "readers_by_choice": {
+        "Leave '--token=' at the end of an argument unchanged, since there is nothing to hide.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Several secret flags in one argument",
+      "choices": [
+        "Mask from the first secret-looking flag's '='. Later flags are hidden inside that mask."
+      ],
+      "readers_by_choice": {
+        "Mask from the first secret-looking flag's '='. Later flags are hidden inside that mask.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "What starts an inline flag",
+      "choices": [
+        "One or two leading dashes followed by a name of letters, digits, '-' or '_', ending at '='. It counts only at the argument start or right after any whitespace (space, tab, newline), a single or double quote, or an enclosing flag's '='."
+      ],
+      "readers_by_choice": {
+        "One or two leading dashes followed by a name of letters, digits, '-' or '_', ending at '='. It counts only at the argument start or right after any whitespace (space, tab, newline), a single or double quote, or an enclosing flag's '='.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "What stays visible around a masked flag",
+      "choices": [
+        "Text before the secret flag stays visible, including any leading quote or the enclosing flag's 'name='. The secret flag's name and its '=' also stay visible. Everything after that '=', including closing quotes and later words, is masked."
+      ],
+      "readers_by_choice": {
+        "Text before the secret flag stays visible, including any leading quote or the enclosing flag's 'name='. The secret flag's name and its '=' also stay visible. Everything after that '=', including closing quotes and later words, is masked.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    },
+    {
+      "topic": "Which flag names count as secret",
+      "choices": [
+        "Reuse the existing secret-name heuristic from redact_value unchanged, with the same case-insensitive matching. No new keywords."
+      ],
+      "readers_by_choice": {
+        "Reuse the existing secret-name heuristic from redact_value unchanged, with the same case-insensitive matching. No new keywords.": [
+          "reader-1",
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": []
+    }
+  ],
+  "questions": [
+    {
+      "topic": "Dash forms recognised as inline flags",
+      "choices": [
+        "Recognise both single-dash and double-dash flags (-x=\u2026 and --name=\u2026) once they are followed by a name and '='."
+      ],
+      "readers_by_choice": {
+        "Recognise both single-dash and double-dash flags (-x=\u2026 and --name=\u2026) once they are followed by a name and '='.": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "Flag name characters",
+      "choices": [
+        "A flag name consists of letters, digits, `-` and `_`. The name ends at `=`, whitespace, a quote or the argument end."
+      ],
+      "readers_by_choice": {
+        "A flag name consists of letters, digits, `-` and `_`. The name ends at `=`, whitespace, a quote or the argument end.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-2"
+      ]
+    },
+    {
+      "topic": "Nested flag inside a non-secret flag's value",
+      "choices": [
+        "For --opt=--token=abc, keep --opt= and --token= visible and mask only from the inner secret flag's '='."
+      ],
+      "readers_by_choice": {
+        "For --opt=--token=abc, keep --opt= and --token= visible and mask only from the inner secret flag's '='.": [
+          "reader-2",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1"
+      ]
+    },
+    {
+      "topic": "Non-dash assignments like TOKEN=abc inside an argument",
+      "choices": [
+        "Do not mask these; this change covers only dash-prefixed flags."
+      ],
+      "readers_by_choice": {
+        "Do not mask these; this change covers only dash-prefixed flags.": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "Non-secret flag before a secret one in the same argument",
+      "choices": [
+        "The non-secret flag and its value stay visible up to the secret flag. Only text from the secret flag's '=' onward is masked."
+      ],
+      "readers_by_choice": {
+        "The non-secret flag and its value stay visible up to the secret flag. Only text from the secret flag's '=' onward is masked.": [
+          "reader-1",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-2"
+      ]
+    },
+    {
+      "topic": "Outputs affected",
+      "choices": [
+        "Only the command echo and the command log change. The executed argv and the result JSON command field stay raw and unchanged."
+      ],
+      "readers_by_choice": {
+        "Only the command echo and the command log change. The executed argv and the result JSON command field stay raw and unchanged.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-2"
+      ]
+    },
+    {
+      "topic": "Secret flag without `=` inside a fused argument",
+      "choices": [
+        "Do not mask; for `--token abc`, whether it is a separate argument or inside a fused one, the value is left visible, matching the stated space-separated exclusion."
+      ],
+      "readers_by_choice": {
+        "Do not mask; for `--token abc`, whether it is a separate argument or inside a fused one, the value is left visible, matching the stated space-separated exclusion.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1",
+        "reader-2"
+      ]
+    },
+    {
+      "topic": "Shell quoting of the displayed command",
+      "choices": [
+        "Redact each argument first, then shell-quote the result for the echo and log. A masked argument that still contains spaces appears quoted as one token."
+      ],
+      "readers_by_choice": {
+        "Redact each argument first, then shell-quote the result for the echo and log. A masked argument that still contains spaces appears quoted as one token.": [
+          "reader-1",
+          "reader-2"
+        ]
+      },
+      "silent_readers": [
+        "reader-3"
+      ]
+    },
+    {
+      "topic": "Which arguments are scanned",
+      "choices": [
+        "Every argv element is scanned the same way, including the first (the program)."
+      ],
+      "readers_by_choice": {
+        "Every argv element is scanned the same way, including the first (the program).": [
+          "reader-1",
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-2"
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "topic": "Dash forms recognised as inline flags",
+      "choice": "Recognise both single-dash and double-dash flags (-x=\u2026 and --name=\u2026) once they are followed by a name and '='.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Flag name characters",
+      "choice": "A flag name consists of letters, digits, `-` and `_`. The name ends at `=`, whitespace, a quote or the argument end.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Nested flag inside a non-secret flag's value",
+      "choice": "For --opt=--token=abc, keep --opt= and --token= visible and mask only from the inner secret flag's '='.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Non-dash assignments like TOKEN=abc inside an argument",
+      "choice": "Do not mask these; this change covers only dash-prefixed flags.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Non-secret flag before a secret one in the same argument",
+      "choice": "The non-secret flag and its value stay visible up to the secret flag. Only text from the secret flag's '=' onward is masked.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Outputs affected",
+      "choice": "Only the command echo and the command log change. The executed argv and the result JSON command field stay raw and unchanged.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Secret flag without `=` inside a fused argument",
+      "choice": "Do not mask; for `--token abc`, whether it is a separate argument or inside a fused one, the value is left visible, matching the stated space-separated exclusion.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Shell quoting of the displayed command",
+      "choice": "Redact each argument first, then shell-quote the result for the echo and log. A masked argument that still contains spaces appears quoted as one token.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Which arguments are scanned",
+      "choice": "Every argv element is scanned the same way, including the first (the program).",
+      "basis": "Assumed"
+    }
+  ],
+  "tests": {
+    "state": "NotTried",
+    "detail": "tests were not asked for in this run",
+    "files": {},
+    "behaviours": {}
+  },
+  "usd": 0.359448
+}

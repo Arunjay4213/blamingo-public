@@ -1,0 +1,141 @@
+.FFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+_______________ test_ref_argument_defines_the_editable_reference _______________
+test/integration/editable/test_editable_add_ref_arg.py:63: in test_ref_argument_defines_the_editable_reference
+    _run(home, "editable", "add", folder, "--ref", "mylib/0.1@me/private")
+test/integration/editable/test_editable_add_ref_arg.py:30: in _run
+    cli.run(list(args))
+conan/cli/cli.py:194: in run
+    command.run(self._conan_api, args[0][1:])
+conan/cli/command.py:213: in run
+    sub.run(conan_api, parser, *args)
+conan/cli/command.py:231: in run
+    info = self._method(conan_api, parent_parser, self._parser, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+conan/cli/commands/editable.py:39: in editable_add
+    args = parser.parse_args(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+conan/cli/command.py:136: in parse_args
+    args = super().parse_args(args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1908: in parse_args
+    self.error(msg)
+/usr/local/lib/python3.12/argparse.py:2650: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+/usr/local/lib/python3.12/argparse.py:2637: in exit
+    _sys.exit(status)
+E   SystemExit: 2
+----------------------------- Captured stderr call -----------------------------
+usage: conan editable [-h] [--out-file OUT_FILE]
+                      [-v [{quiet,error,warning,notice,status,verbose,debug,v,trace,vv}]]
+                      [-cc CORE_CONF]
+                      {add} ...
+conan editable: error: unrecognized arguments: --ref
+__________________ test_ref_argument_without_user_and_channel __________________
+test/integration/editable/test_editable_add_ref_arg.py:82: in test_ref_argument_without_user_and_channel
+    _run(home, "editable", "add", folder, "--ref", "mylib/0.1")
+test/integration/editable/test_editable_add_ref_arg.py:30: in _run
+    cli.run(list(args))
+conan/cli/cli.py:194: in run
+    command.run(self._conan_api, args[0][1:])
+conan/cli/command.py:213: in run
+    sub.run(conan_api, parser, *args)
+conan/cli/command.py:231: in run
+    info = self._method(conan_api, parent_parser, self._parser, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+conan/cli/commands/editable.py:39: in editable_add
+    args = parser.parse_args(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+conan/cli/command.py:136: in parse_args
+    args = super().parse_args(args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1908: in parse_args
+    self.error(msg)
+/usr/local/lib/python3.12/argparse.py:2650: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+/usr/local/lib/python3.12/argparse.py:2637: in exit
+    _sys.exit(status)
+E   SystemExit: 2
+----------------------------- Captured stderr call -----------------------------
+usage: conan editable [-h] [--out-file OUT_FILE]
+                      [-v [{quiet,error,warning,notice,status,verbose,debug,v,trace,vv}]]
+                      [-cc CORE_CONF]
+                      {add} ...
+conan editable: error: unrecognized arguments: --ref
+____________ test_ref_argument_is_equivalent_to_the_separate_flags _____________
+test/integration/editable/test_editable_add_ref_arg.py:100: in test_ref_argument_is_equivalent_to_the_separate_flags
+    _run(home_ref, "editable", "add", folder, "--ref", "mylib/0.1@me/private")
+test/integration/editable/test_editable_add_ref_arg.py:30: in _run
+    cli.run(list(args))
+conan/cli/cli.py:194: in run
+    command.run(self._conan_api, args[0][1:])
+conan/cli/command.py:213: in run
+    sub.run(conan_api, parser, *args)
+conan/cli/command.py:231: in run
+    info = self._method(conan_api, parent_parser, self._parser, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+conan/cli/commands/editable.py:39: in editable_add
+    args = parser.parse_args(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+conan/cli/command.py:136: in parse_args
+    args = super().parse_args(args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1908: in parse_args
+    self.error(msg)
+/usr/local/lib/python3.12/argparse.py:2650: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+/usr/local/lib/python3.12/argparse.py:2637: in exit
+    _sys.exit(status)
+E   SystemExit: 2
+----------------------------- Captured stderr call -----------------------------
+Reference 'mylib/0.1@me/private' in editable mode
+usage: conan editable [-h] [--out-file OUT_FILE]
+                      [-v [{quiet,error,warning,notice,status,verbose,debug,v,trace,vv}]]
+                      [-cc CORE_CONF]
+                      {add} ...
+conan editable: error: unrecognized arguments: --ref
+_________ test_path_is_positional_and_reference_given_with_ref_option __________
+test/integration/editable/test_editable_add_ref_arg.py:114: in test_path_is_positional_and_reference_given_with_ref_option
+    _run(home, "editable", "add", "--ref", "mylib/0.1@me/private", folder)
+test/integration/editable/test_editable_add_ref_arg.py:30: in _run
+    cli.run(list(args))
+conan/cli/cli.py:194: in run
+    command.run(self._conan_api, args[0][1:])
+conan/cli/command.py:213: in run
+    sub.run(conan_api, parser, *args)
+conan/cli/command.py:231: in run
+    info = self._method(conan_api, parent_parser, self._parser, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+conan/cli/commands/editable.py:39: in editable_add
+    args = parser.parse_args(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+conan/cli/command.py:136: in parse_args
+    args = super().parse_args(args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1908: in parse_args
+    self.error(msg)
+/usr/local/lib/python3.12/argparse.py:2650: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+/usr/local/lib/python3.12/argparse.py:2637: in exit
+    _sys.exit(status)
+E   SystemExit: 2
+----------------------------- Captured stderr call -----------------------------
+usage: conan editable [-h] [--out-file OUT_FILE]
+                      [-v [{quiet,error,warning,notice,status,verbose,debug,v,trace,vv}]]
+                      [-cc CORE_CONF]
+                      {add} ...
+conan editable: error: unrecognized arguments: --ref
+____________ test_positional_reference_before_path_is_not_accepted _____________
+test/integration/editable/test_editable_add_ref_arg.py:128: in test_positional_reference_before_path_is_not_accepted
+    with pytest.raises(SystemExit):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE SystemExit
+----------------------------- Captured stderr call -----------------------------
+Reference 'mylib/0.1@me/private' in editable mode
+=========================== short test summary info ============================
+FAILED test/integration/editable/test_editable_add_ref_arg.py::test_ref_argument_defines_the_editable_reference
+FAILED test/integration/editable/test_editable_add_ref_arg.py::test_ref_argument_without_user_and_channel
+FAILED test/integration/editable/test_editable_add_ref_arg.py::test_ref_argument_is_equivalent_to_the_separate_flags
+FAILED test/integration/editable/test_editable_add_ref_arg.py::test_path_is_positional_and_reference_given_with_ref_option
+FAILED test/integration/editable/test_editable_add_ref_arg.py::test_positional_reference_before_path_is_not_accepted
+5 failed, 1 passed in 0.86s

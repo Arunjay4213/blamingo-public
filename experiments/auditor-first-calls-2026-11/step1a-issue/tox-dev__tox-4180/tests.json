@@ -1,0 +1,144 @@
+{
+  "state": "Done",
+  "detail": "",
+  "answers": 16,
+  "files": {
+    "tests/config/loader/toml/test_toml_replace_glob_substitution.py": "from __future__ import annotations\n\nfrom pathlib import Path\nfrom typing import Any\n\nimport pytest\n\nfrom tox.pytest import ToxProjectCreator\n\nHEAD = '[env.a]\\npackage = \"skip\"\\n'\n\n\ndef tox_root_of(outcome: Any) -> Path:\n    return Path(outcome.state.conf.core[\"tox_root\"])\n\n\ndef command_args(outcome: Any, env: str = \"a\") -> list[list[str]]:\n    return [list(cmd.args) for cmd in outcome.env_conf(env)[\"commands\"]]\n\n\ndef as_paths(values: list[str]) -> list[Path]:\n    return [Path(v) for v in values]\n\n\ndef test_glob_table_substitutes_pattern_and_default_as_in_ticket(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A TOML glob table substitutes references in its pattern and in its list default, as the INI form does.\n\n    Checks the ticket.\n    \"\"\"\n    toml = (\n        HEAD\n        + 'set_env = { D = \"sub\" }\\n'\n        + \"commands = [\\n\"\n        + '  [\"echo\", { replace = \"glob\", pattern = \"{env:D}/*.txt\", extend = true }],\\n'\n        + '  [\"echo\", { replace = \"glob\", pattern = \"nomatch/*.txt\", default = [\"{tox_root}\"], extend = true }],\\n'\n        + \"]\\n\"\n    )\n    project = tox_project({\"tox.toml\": toml, \"sub\": {\"x1.txt\": \"\"}})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"commands\")\n    outcome.assert_success()\n    root = tox_root_of(outcome)\n    args = command_args(outcome)\n    assert len(args) == 2\n    assert args[0][0] == \"echo\"\n    assert as_paths(args[0][1:]) == [root / \"sub\" / \"x1.txt\"]\n    assert args[1][0] == \"echo\"\n    assert as_paths(args[1][1:]) == [root]\n\n\ndef test_pattern_is_substituted_before_globbing(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A pattern that becomes an absolute path after substitution is globbed as that substituted path.\n\n    Checks the answer on: Order of substitution and globbing\n    \"\"\"\n    toml = HEAD + 'commands = [[\"echo\", { replace = \"glob\", pattern = \"{tox_root}/sub/*.txt\", extend = true }]]\\n'\n    project = tox_project({\"tox.toml\": toml, \"sub\": {\"x1.txt\": \"\"}})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"commands\")\n    root = tox_root_of(outcome)\n    args = command_args(outcome)\n    assert args[0][0] == \"echo\"\n    assert as_paths(args[0][1:]) == [root / \"sub\" / \"x1.txt\"]\n\n\ndef test_list_default_is_substituted_per_element_and_spliced(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Each element of a list default is substituted on its own and spliced as separate command arguments.\n\n    Checks the answer on: List-valued `default`\n    \"\"\"\n    toml = (\n        HEAD\n        + 'commands = [[\"echo\", { replace = \"glob\", pattern = \"nomatch/*.txt\", '\n        + 'default = [\"{tox_root}\", \"{env_name}\"], extend = true }]]\\n'\n    )\n    project = tox_project({\"tox.toml\": toml})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"commands\")\n    root = tox_root_of(outcome)\n    args = command_args(outcome)\n    assert len(args) == 1\n    assert len(args[0]) == 3\n    assert args[0][0] == \"echo\"\n    assert Path(args[0][1]) == root\n    assert args[0][2] == \"a\"\n\n\ndef test_string_default_is_substituted_as_single_string(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A string default is substituted and returned as one string when the pattern matches nothing.\n\n    Checks the answer on: String-valued `default`\n    \"\"\"\n    toml = HEAD + 'description = { replace = \"glob\", pattern = \"nomatch/*.txt\", default = \"{env_name}-none\" }\\n'\n    project = tox_project({\"tox.toml\": toml})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"description\")\n    assert outcome.env_conf(\"a\")[\"description\"] == \"a-none\"\n\n\ndef test_circular_reference_in_pattern_is_reported(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A pattern that refers back to the key being loaded is reported as a circular reference.\n\n    Checks the answer on: Circular references in `pattern` or `default`\n    \"\"\"\n    toml = HEAD + 'description = { replace = \"glob\", pattern = \"{description}/*.txt\" }\\n'\n    project = tox_project({\"tox.toml\": toml, \"sub\": {\"x1.txt\": \"\"}})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"description\", raise_on_config_fail=False)\n    assert \"circular\" in outcome.out.lower()\n\n\ndef test_escaped_braces_in_pattern_are_literal(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Escaped braces in a pattern become literal braces in the globbed path.\n\n    Checks the answer on: Escaped braces in `pattern`\n    \"\"\"\n    escaped = \"\\\\{lit\\\\}\"\n    toml = HEAD + \"commands = [[\\\"echo\\\", { replace = \\\"glob\\\", pattern = '\" + escaped + \"/*.txt', extend = true }]]\\n\"\n    project = tox_project({\"tox.toml\": toml, \"{lit}\": {\"y.txt\": \"\"}})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"commands\")\n    root = tox_root_of(outcome)\n    args = command_args(outcome)\n    assert args[0][0] == \"echo\"\n    assert as_paths(args[0][1:]) == [root / \"{lit}\" / \"y.txt\"]\n\n\n@pytest.mark.parametrize(\"glob_value\", [\"*.txt\", \"x?.txt\", \"x[12].txt\"])\ndef test_glob_characters_from_substituted_values_are_glob_syntax(\n    tox_project: ToxProjectCreator, glob_value: str\n) -> None:\n    \"\"\"Glob characters that come from a substituted env var act as glob syntax in the pattern.\n\n    Checks the answer on: Glob characters coming from substituted values\n    \"\"\"\n    toml = (\n        HEAD\n        + 'set_env = { P = \"' + glob_value + '\" }\\n'\n        + 'commands = [[\"echo\", { replace = \"glob\", pattern = \"sub/{env:P}\", extend = true }]]\\n'\n    )\n    project = tox_project({\"tox.toml\": toml, \"sub\": {\"x1.txt\": \"\", \"x2.txt\": \"\", \"y.log\": \"\"}})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"commands\")\n    root = tox_root_of(outcome)\n    args = command_args(outcome)\n    assert args[0][0] == \"echo\"\n    assert as_paths(args[0][1:]) == [root / \"sub\" / \"x1.txt\", root / \"sub\" / \"x2.txt\"]\n\n\ndef test_substituted_pattern_matches_are_sorted_and_space_joined(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Matches of a substituted pattern in the non-extend form are sorted and joined with spaces.\n\n    Checks the answer on: Match ordering and joining\n    \"\"\"\n    toml = HEAD + 'set_env = { D = \"sub\" }\\n' + 'description = { replace = \"glob\", pattern = \"{env:D}/*.txt\" }\\n'\n    project = tox_project({\"tox.toml\": toml, \"sub\": {\"b.txt\": \"\", \"a.txt\": \"\"}})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"description\")\n    root = tox_root_of(outcome)\n    description = outcome.env_conf(\"a\")[\"description\"]\n    assert as_paths(description.split(\" \")) == [root / \"sub\" / \"a.txt\", root / \"sub\" / \"b.txt\"]\n\n\ndef test_plain_pattern_matches_are_sorted_and_space_joined(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Matches of a pattern without references in the non-extend form are sorted and joined with spaces.\n\n    Checks the answer on: Match ordering and joining\n    Guards existing behaviour.\n    \"\"\"\n    toml = HEAD + 'description = { replace = \"glob\", pattern = \"sub/*.txt\" }\\n'\n    project = tox_project({\"tox.toml\": toml, \"sub\": {\"b.txt\": \"\", \"a.txt\": \"\"}})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"description\")\n    root = tox_root_of(outcome)\n    description = outcome.env_conf(\"a\")[\"description\"]\n    assert as_paths(description.split(\" \")) == [root / \"sub\" / \"a.txt\", root / \"sub\" / \"b.txt\"]\n\n\ndef test_matched_paths_with_braces_are_not_substituted(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A matched file path containing braces is returned verbatim and not substituted again.\n\n    Checks the answer on: Matched file paths containing braces\n    \"\"\"\n    toml = (\n        HEAD\n        + 'set_env = { D = \"sub\" }\\n'\n        + 'commands = [[\"echo\", { replace = \"glob\", pattern = \"{env:D}/*.txt\", extend = true }]]\\n'\n    )\n    project = tox_project({\"tox.toml\": toml, \"sub\": {\"{env_name}.txt\": \"\"}})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"commands\")\n    root = tox_root_of(outcome)\n    args = command_args(outcome)\n    assert args[0][0] == \"echo\"\n    assert as_paths(args[0][1:]) == [root / \"sub\" / \"{env_name}.txt\"]\n\n\ndef test_nested_replace_table_as_pattern_is_resolved(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A nested env replace table used as the pattern is resolved before globbing.\n\n    Checks the answer on: Nested replace tables inside `pattern` or `default`\n    \"\"\"\n    toml = (\n        HEAD\n        + 'set_env = { PAT = \"sub/*.txt\" }\\n'\n        + 'commands = [[\"echo\", { replace = \"glob\", pattern = { replace = \"env\", name = \"PAT\" }, extend = true }]]\\n'\n    )\n    project = tox_project({\"tox.toml\": toml, \"sub\": {\"x1.txt\": \"\"}})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"commands\")\n    root = tox_root_of(outcome)\n    args = command_args(outcome)\n    assert args[0][0] == \"echo\"\n    assert as_paths(args[0][1:]) == [root / \"sub\" / \"x1.txt\"]\n\n\ndef test_nested_replace_table_in_default_is_resolved(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A nested env replace table inside a list default is resolved when the pattern matches nothing.\n\n    Checks the answer on: Nested replace tables inside `pattern` or `default`\n    \"\"\"\n    toml = (\n        HEAD\n        + 'set_env = { D = \"fallback\" }\\n'\n        + 'commands = [[\"echo\", { replace = \"glob\", pattern = \"nomatch/*.txt\", '\n        + 'default = [{ replace = \"env\", name = \"D\" }], extend = true }]]\\n'\n    )\n    project = tox_project({\"tox.toml\": toml})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"commands\")\n    assert command_args(outcome) == [[\"echo\", \"fallback\"]]\n\n\ndef test_no_match_and_no_default_adds_no_arguments(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A pattern that matches nothing and has no default adds no arguments in the extend form.\n\n    Checks the answer on: No matches and no `default`\n    Guards existing behaviour.\n    \"\"\"\n    toml = (\n        HEAD\n        + 'set_env = { D = \"sub\" }\\n'\n        + 'commands = [[\"echo\", { replace = \"glob\", pattern = \"{env:D}/*.none\", extend = true }]]\\n'\n    )\n    project = tox_project({\"tox.toml\": toml, \"sub\": {\"x1.txt\": \"\"}})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"commands\")\n    assert command_args(outcome) == [[\"echo\"]]\n\n\ndef test_explicit_extend_false_keeps_joined_single_argument(tox_project: ToxProjectCreator) -> None:\n    \"\"\"An explicit extend of false still yields one space-joined argument after the pattern is substituted.\n\n    Checks the answer on: Other keys in the glob table\n    \"\"\"\n    toml = (\n        HEAD\n        + 'set_env = { D = \"sub\" }\\n'\n        + 'commands = [[\"echo\", { replace = \"glob\", pattern = \"{env:D}/*.txt\", extend = false }]]\\n'\n    )\n    project = tox_project({\"tox.toml\": toml, \"sub\": {\"b.txt\": \"\", \"a.txt\": \"\"}})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"commands\")\n    root = tox_root_of(outcome)\n    args = command_args(outcome)\n    assert len(args) == 1\n    assert len(args[0]) == 2\n    assert args[0][0] == \"echo\"\n    assert as_paths(args[0][1].split(\" \")) == [root / \"sub\" / \"a.txt\", root / \"sub\" / \"b.txt\"]\n\n\ndef test_pattern_resolving_to_non_string_raises_invalid_pattern_error(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A pattern that resolves to a non-string raises the same kind of error as an invalid pattern value.\n\n    Checks the answer on: Pattern that substitutes to a non-string\n    Guards existing behaviour.\n    \"\"\"\n    toml = (\n        '[env.b]\\npackage = \"skip\"\\n'\n        + 'description = { replace = \"glob\", pattern = 1 }\\n'\n        + '[env.c]\\npackage = \"skip\"\\n'\n        + 'description = { replace = \"glob\", pattern = { replace = \"posargs\", default = [\"x\", \"y\"] } }\\n'\n    )\n    project = tox_project({\"tox.toml\": toml})\n    outcome = project.run(\"c\", \"-e\", \"b,c\", \"-k\", \"description\", raise_on_config_fail=False)\n    with pytest.raises(Exception) as invalid:\n        outcome.env_conf(\"b\")[\"description\"]\n    with pytest.raises(Exception) as substituted:\n        outcome.env_conf(\"c\")[\"description\"]\n    assert type(substituted.value) is type(invalid.value)\n\n\ndef test_relative_substituted_pattern_resolves_against_tox_root(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A pattern still relative after substitution is resolved against tox_root, not the working directory.\n\n    Checks the answer on: Relative patterns after substitution\n    \"\"\"\n    toml = (\n        HEAD\n        + 'set_env = { D = \"sub\" }\\n'\n        + 'commands = [[\"echo\", { replace = \"glob\", pattern = \"{env:D}/*.txt\", extend = true }]]\\n'\n    )\n    project = tox_project({\"tox.toml\": toml, \"sub\": {\"x1.txt\": \"\"}, \"other\": {\"sub\": {\"wrong.txt\": \"\"}}})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"commands\", from_cwd=project.path / \"other\")\n    root = tox_root_of(outcome)\n    args = command_args(outcome)\n    assert args[0][0] == \"echo\"\n    assert as_paths(args[0][1:]) == [root / \"sub\" / \"x1.txt\"]\n\n\ndef test_unset_env_var_in_pattern_behaves_like_plain_env_reference(tox_project: ToxProjectCreator) -> None:\n    \"\"\"An unset env var in a pattern is substituted the same way as the same reference in a plain TOML string.\n\n    Checks the answer on: Unset env var without default inside `pattern`\n    \"\"\"\n    var = \"TOX_GLOB_SUBST_TEST_SURELY_UNSET_VARIABLE\"\n    toml = (\n        HEAD\n        + 'commands = [[\"echo\", { replace = \"glob\", pattern = \"sub/x1{env:' + var + '}.txt\", extend = true }]]\\n'\n        + '[env.b]\\npackage = \"skip\"\\n'\n        + 'description = \"x1{env:' + var + '}.txt\"\\n'\n    )\n    project = tox_project({\"tox.toml\": toml, \"sub\": {\"x1.txt\": \"\"}})\n    outcome = project.run(\"c\", \"-e\", \"a,b\", \"-k\", \"commands\", \"description\")\n    root = tox_root_of(outcome)\n    plain = outcome.env_conf(\"b\")[\"description\"]\n    args = command_args(outcome)\n    assert args[0][0] == \"echo\"\n    assert as_paths(args[0][1:]) == [root / \"sub\" / plain]\n\n\ndef test_unused_default_is_never_evaluated(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A default that would raise a circular error is not evaluated when the pattern matches.\n\n    Checks the answer on: When `default` is substituted\n    \"\"\"\n    toml = (\n        HEAD\n        + 'set_env = { D = \"sub\" }\\n'\n        + 'description = { replace = \"glob\", pattern = \"{env:D}/*.txt\", default = \"{description}\" }\\n'\n    )\n    project = tox_project({\"tox.toml\": toml, \"sub\": {\"x1.txt\": \"\"}})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"description\")\n    root = tox_root_of(outcome)\n    assert Path(outcome.env_conf(\"a\")[\"description\"]) == root / \"sub\" / \"x1.txt\"\n\n\ndef test_posargs_in_pattern_are_space_joined(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Positional arguments in a pattern are substituted as one space-joined string before globbing.\n\n    Checks the answer on: posargs inside pattern\n    \"\"\"\n    toml = HEAD + 'commands = [[\"echo\", { replace = \"glob\", pattern = \"sub/{posargs}\", extend = true }]]\\n'\n    project = tox_project({\"tox.toml\": toml, \"sub\": {\"a b.txt\": \"\", \"a.txt\": \"\"}})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"commands\", \"--\", \"a\", \"b.txt\")\n    root = tox_root_of(outcome)\n    args = command_args(outcome)\n    assert args[0][0] == \"echo\"\n    assert as_paths(args[0][1:]) == [root / \"sub\" / \"a b.txt\"]\n"
+  },
+  "tests": [
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_glob_table_substitutes_pattern_and_default_as_in_ticket",
+      "behaviour": "A TOML glob table substitutes references in its pattern and in its list default, as the INI form does.",
+      "topic": "",
+      "role": "NewBehaviour",
+      "basis": "Stated"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_pattern_is_substituted_before_globbing",
+      "behaviour": "A pattern that becomes an absolute path after substitution is globbed as that substituted path.",
+      "topic": "Order of substitution and globbing",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_list_default_is_substituted_per_element_and_spliced",
+      "behaviour": "Each element of a list default is substituted on its own and spliced as separate command arguments.",
+      "topic": "List-valued `default`",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_string_default_is_substituted_as_single_string",
+      "behaviour": "A string default is substituted and returned as one string when the pattern matches nothing.",
+      "topic": "String-valued `default`",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_circular_reference_in_pattern_is_reported",
+      "behaviour": "A pattern that refers back to the key being loaded is reported as a circular reference.",
+      "topic": "Circular references in `pattern` or `default`",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_escaped_braces_in_pattern_are_literal",
+      "behaviour": "Escaped braces in a pattern become literal braces in the globbed path.",
+      "topic": "Escaped braces in `pattern`",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_glob_characters_from_substituted_values_are_glob_syntax",
+      "behaviour": "Glob characters that come from a substituted env var act as glob syntax in the pattern.",
+      "topic": "Glob characters coming from substituted values",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_substituted_pattern_matches_are_sorted_and_space_joined",
+      "behaviour": "Matches of a substituted pattern in the non-extend form are sorted and joined with spaces.",
+      "topic": "Match ordering and joining",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_plain_pattern_matches_are_sorted_and_space_joined",
+      "behaviour": "Matches of a pattern without references in the non-extend form are sorted and joined with spaces.",
+      "topic": "Match ordering and joining",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_matched_paths_with_braces_are_not_substituted",
+      "behaviour": "A matched file path containing braces is returned verbatim and not substituted again.",
+      "topic": "Matched file paths containing braces",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_nested_replace_table_as_pattern_is_resolved",
+      "behaviour": "A nested env replace table used as the pattern is resolved before globbing.",
+      "topic": "Nested replace tables inside `pattern` or `default`",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_nested_replace_table_in_default_is_resolved",
+      "behaviour": "A nested env replace table inside a list default is resolved when the pattern matches nothing.",
+      "topic": "Nested replace tables inside `pattern` or `default`",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_no_match_and_no_default_adds_no_arguments",
+      "behaviour": "A pattern that matches nothing and has no default adds no arguments in the extend form.",
+      "topic": "No matches and no `default`",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_explicit_extend_false_keeps_joined_single_argument",
+      "behaviour": "An explicit extend of false still yields one space-joined argument after the pattern is substituted.",
+      "topic": "Other keys in the glob table",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_pattern_resolving_to_non_string_raises_invalid_pattern_error",
+      "behaviour": "A pattern that resolves to a non-string raises the same kind of error as an invalid pattern value.",
+      "topic": "Pattern that substitutes to a non-string",
+      "role": "Guard",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_relative_substituted_pattern_resolves_against_tox_root",
+      "behaviour": "A pattern still relative after substitution is resolved against tox_root, not the working directory.",
+      "topic": "Relative patterns after substitution",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_unset_env_var_in_pattern_behaves_like_plain_env_reference",
+      "behaviour": "An unset env var in a pattern is substituted the same way as the same reference in a plain TOML string.",
+      "topic": "Unset env var without default inside `pattern`",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_unused_default_is_never_evaluated",
+      "behaviour": "A default that would raise a circular error is not evaluated when the pattern matches.",
+      "topic": "When `default` is substituted",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_posargs_in_pattern_are_space_joined",
+      "behaviour": "Positional arguments in a pattern are substituted as one space-joined string before globbing.",
+      "topic": "posargs inside pattern",
+      "role": "NewBehaviour",
+      "basis": "Assumed"
+    }
+  ],
+  "usd": 0.50126
+}

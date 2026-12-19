@@ -1,0 +1,8 @@
+Server: honour GitHub's Retry-After when it limits the rate
+
+When GitHub limits the rate of the app's requests, it answers 429, or 403 with a Retry-After header, and says how many seconds to wait. server/src/blamingo_server/github.py retries only 502, 503 and 504, and waits 1 then 2 seconds whatever GitHub said.
+
+- When GitHub answers 429, or 403 with a Retry-After header, the server retries after the number of seconds Retry-After gives, but never waits more than 60 seconds.
+- A Retry-After that is not a whole number of seconds (an HTTP date, an empty value, a negative number) counts as absent.
+- When there is no usable Retry-After, the server waits 1 second before its second try and 2 seconds before its third, as today.
+- Other statuses keep today's behaviour.

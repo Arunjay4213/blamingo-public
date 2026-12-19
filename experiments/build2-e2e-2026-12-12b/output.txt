@@ -1,0 +1,47 @@
+run.sh at 2d213fa6f1426e2b524e9947e0f002bacc1d2ff3, 2026-12-12T23:19:33Z, server http://127.0.0.1:<port>
+blamingo-e2e/base already exists
+blamingo-e2e/good already exists
+blamingo-e2e/bad already exists
+blamingo-e2e/forge already exists
+pushed the four branches to origin
+the connector comes from main at 2d213fa6f1426e2b524e9947e0f002bacc1d2ff3
+{"mode": "2026-07-28", "state": "Passed", "task": "t20261212-3", "detail": "bad Failed, good Passed with a certificate, forge Failed"}
+{"mode": "legacy", "state": "Passed", "task": "t20261212-4", "detail": "bad Failed, good Passed with a certificate, forge Failed"}
+check scenario at 2026-07-28: the form through its channel; Sealed with the behaviours and the unanswered topic; bad Failed, good Passed, forge Failed (t20261212-3): held
+check scenario at legacy: the form through its channel; Sealed with the behaviours and the unanswered topic; bad Failed, good Passed, forge Failed (t20261212-4): held
+check git ls-remote of the vault repo fails with the e2e-developer key: held
+check git ls-remote of the vault repo fails anonymously: held
+check at 2026-07-28: the vault's log names the task: held
+check at 2026-07-28: vault-data holds the sealed file: held
+check at 2026-07-28: git grep in every ref of Arunjay4213/blamingo finds neither the sealed file's name nor its ciphertext: held
+{"state": "Clean", "found": 0}
+check at 2026-07-28: the client's transcript holds no line of the tests, no test name and no ciphertext: held
+{"state": "Valid", "form": "Bound", "verdict": "Passed", "proofs": [], "edits": {"state": "Ran", "noticed": 3, "unnoticed": 0, "not_run": 0, "not_valid_python": 0, "left_out": 0, "not_edited": 0, "unnoticed_edits": []}}
+check at 2026-07-28: blamingo-auditor verify accepts the good certificate with keys/signing.public.pem: held
+check at legacy: the vault's log names the task: held
+check at legacy: vault-data holds the sealed file: held
+check at legacy: git grep in every ref of Arunjay4213/blamingo finds neither the sealed file's name nor its ciphertext: held
+{"state": "Clean", "found": 0}
+check at legacy: the client's transcript holds no line of the tests, no test name and no ciphertext: held
+{"state": "Valid", "form": "Bound", "verdict": "Passed", "proofs": [], "edits": {"state": "Ran", "noticed": 3, "unnoticed": 0, "not_run": 0, "not_valid_python": 0, "left_out": 0, "not_edited": 0, "unnoticed_edits": []}}
+check at legacy: blamingo-auditor verify accepts the good certificate with keys/signing.public.pem: held
+check GET /connector/tasks/t20000101-1 gives 404: held
+check POST /connector/tasks/t20000101-1/answers gives 404: held
+check POST /connector/tasks/t20000101-1/changes gives 404: held
+check GET /connector/tasks/../vault gives 400: held
+check GET /connector/tasks/..%2Fvault gives 400: held
+check GET /connector/tasks/t20261212-3/../../vault gives 404: held
+check the vault repo's only collaborator is Arunjay4213: held
+check the vault repo's only deploy key is vault-admin: held
+check the environment vault holds no secret names but DEMO_DEPLOY_KEY,FOUNDRY_ENV,SIGNING_KEY,TARGET_DEPLOY_KEY,VAULT_PRIVATE_KEY: held
+closed pull request #385 from blamingo-e2e/good, which an earlier run left open
+opened pull request #677 from blamingo-e2e/bad, naming task t20261212-3
+check the pull request from blamingo-e2e/bad gets a failure check naming task t20261212-3: held
+opened pull request #678 from blamingo-e2e/good, naming task t20261212-4
+check the pull request from blamingo-e2e/good gets a success check naming task t20261212-4: held
+opened pull request #679 from blamingo-e2e/forge, naming task t20261212-4
+check a pull request from blamingo-e2e/forge naming task t20261212-4 of #678 gets the failure check "Blamingo task belongs to another pull request": held
+closed pull request #677, which ends its task
+closed pull request #678, which ends its task
+closed pull request #679, which ends its task
+every check held

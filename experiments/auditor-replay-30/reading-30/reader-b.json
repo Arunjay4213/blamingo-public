@@ -1,0 +1,104 @@
+{
+  "17": {
+    "answer": "Yes",
+    "ticket_sentence": "Add a global size limit to trigger a batcher flush. This mirrors the per-bucket logic.",
+    "evidence": "attempt.diff adds GLOBAL_MAX_BYTES_BEFORE_FLUSH = 25 MB on SpanBatcher, a running _total_size that add() increases by each span's estimated size, and a check in add() that when _total_size reaches the limit puts every bucket in _pending_flush and notifies the flusher. _flush subtracts each flushed bucket's size (self._total_size -= self._running_size.pop(bucket_id, 0)), so the total stays accurate. _total_size is also reset where the per-bucket sizes are reset.",
+    "confidence": "High"
+  },
+  "16": {
+    "answer": "Yes",
+    "ticket_sentence": "When a no op streamed span is active, use it to populate propagation headers. Only use propagation context if tracing is disabled.",
+    "evidence": "scope.py: get_traceparent and get_baggage now use any active streamed_span (not only type StreamedSpan), and iter_trace_propagation_headers no longer skips NoOpStreamedSpan. Unsampled and ignored segments are created as NoOpStreamedSpan with the propagation context's trace_id and baggage and propagated_sampled=False. traces.py: NoOpStreamedSpan keeps its own trace_id and span_id (no more all-zero ids) and adds _to_traceparent that appends -0 or -1, plus _to_baggage and _iter_headers. So an unsampled or ignored segment now sends trace_id-spanid-0 instead of a deferred header. An ignored child of a sampled span inherits the parent's ids and sampled flag. The tracing-disabled path still uses the propagation context, as the issue says. It does not copy the team's smaller changes (sample_rate in baggage, the deferred decision returned from _make_sampling_decision), but the issue's core behaviour is done.",
+    "confidence": "Medium"
+  },
+  "15": {
+    "answer": "Yes",
+    "ticket_sentence": "tox now rejects .dist-info entries that declare more than 8 MiB uncompressed before reading them. Package selection keeps one parsed metadata record for its dependency and extras lookups. Affected wheels fail with an error naming the entry and limit.",
+    "evidence": "WheelDistribution.read_text calls zip_file.getinfo(entry) and raises Fail when info.file_size > MAX_WHEEL_METADATA_SIZE (8 * 1024 * 1024), and the message names the entry and the byte limit. It then reads at most limit + 1 bytes as a second guard. _wheel_package now takes dependencies from metadata.get_all(\"Requires-Dist\") on the metadata it already parsed, instead of wheel_dist.requires, which parsed METADATA a second time.",
+    "confidence": "High"
+  },
+  "14": {
+    "answer": "Yes",
+    "ticket_sentence": "When a no op streamed span is active, use it to populate propagation headers. Only use propagation context if tracing is disabled.",
+    "evidence": "scope.py: get_traceparent and get_baggage use isinstance(self.streamed_span, StreamedSpan), so a NoOpStreamedSpan now counts. iter_trace_propagation_headers no longer excludes NoOpStreamedSpan. Unsampled and ignored segments get the propagation context's trace_id and baggage. traces.py: NoOpStreamedSpan stores real trace and span ids and adds _to_traceparent, which always appends -1 or -0 (-0 for an unsampled or ignored segment), and _iter_headers. An ignored child of a sampled parent carries the parent's ids with sampled=True, and the child of a no-op span inherits its parent's ids. The tracing-disabled path still uses the propagation context.",
+    "confidence": "Medium"
+  },
+  "13": {
+    "answer": "Yes",
+    "ticket_sentence": "tox now counts the run of backslashes before a quote: an odd run escapes it, an even run is literal backslashes and the quote closes. A ; keeps its existing rule, where one backslash in front escapes it ... The KEY=VALUE; marker line syntax ... now lives in its own component.",
+    "evidence": "New module src/tox/config/set_env_line.py has split_line, split_value_marker, format_line and unescape_semicolons. split_value_marker treats a quote as escaped only when _backslash_run(value, index) is odd. A ';' is still escaped by any backslash directly in front of it, so C:\\tools\\\\;C:\\bin still unescapes to C:\\tools\\;C:\\bin. set_env.py removes its own parsing methods and calls split_line, split_value_marker and format_line, and lines() is rebuilt on format_line. config.rst and explanation.rst now state the escaping rules and that the syntax applies to INI lines and set_env+= overrides.",
+    "confidence": "High"
+  },
+  "12": {
+    "answer": "Yes",
+    "ticket_sentence": "The scan now accounts for each option's value count. Variadic options own values until the next option; fixed-count options own the declared number. tox -f py run treats run as a factor.",
+    "evidence": "parse_known_args replaces the skip-one-token loop with a while loop that advances past _values_owned(action.nargs, rest, choices) tokens. _values_owned returns 1 for nargs None, the declared count for an int nargs, and all remaining tokens for REMAINDER and PARSER. For '+', '*' and '?' it counts tokens until the next option or '--' ('?' stops after one), and it keeps the old rule that '?' or '*' followed directly by a command name owns nothing. So in -f py legacy and in -f py run, the later values stay with -f.",
+    "confidence": "High"
+  },
+  "11": {
+    "answer": "Yes",
+    "ticket_sentence": "The extractor uses the tarfile data filter when available. On interpreters without it, tox checks each member against paths and links created by earlier members. Both paths report rejected members as tox errors.",
+    "evidence": "safe_extractall now uses filter=\"data\" whenever tarfile has data_filter, not only on Python 3.12 and later. Otherwise it uses _checked_extractall, which extracts one member at a time. Before each member, _check_member resolves the member's target on disk, so earlier symlinks are followed. It rejects a target outside the root, absolute or escaping symlink and hard-link targets, and special files. Both paths turn the error into Fail(f\"cannot extract tar member {exc.tarinfo.name!r} into {path}: {exc}\"), which is the exact required text.",
+    "confidence": "High"
+  },
+  "10": {
+    "answer": "Partly",
+    "ticket_sentence": "With DEMO=a==${DEPLOY_TOKEN}, set_env.MIRROR={env:DEMO}, and deps={env:MIRROR}, tox now passes a==${DEPLOY_TOKEN} to pip. A host value supplying the full MIRROR=... assignment has the same result. ... INI and TOML reference defaults retain the origin of a host value.",
+    "evidence": "replacer.py adds a HostSpans str subclass and concat_host_text, so _replace_match and nested expansion keep the spans that came from the host instead of converting to plain str. RequirementLinesReplacer._resolve_replace and the TOML _replace_env protect only those spans via protect_host_spans. The env default in _replace_env also keeps spans, and _validate.py reports 'str' for the subclass. This covers the issue's main nested set_env case (the agent added the issue's own test). But set_env.py is not changed, so a host value that supplies a whole MIRROR=... assignment is still split and unescaped as a plain string and loses its origin. ini/replace.py and the TOML reference-default return in toml/_replace.py are also not changed, so {[section]key:default} defaults do not keep their host origin. The ticket lists both of these as behaviour changes.",
+    "confidence": "Medium"
+  },
+  "09": {
+    "answer": "Yes",
+    "ticket_sentence": "Native TOML command references lose the - (ignore nonzero exit) and ! (invert exit result) prefixes ... a referenced command is reconstructed from its .args alone.",
+    "evidence": "types.py adds Command.raw_args(), which returns the '-' or '!' prefix plus args, and __repr__ uses it. toml/_replace.py now returns result.raw_args() and [entry.raw_args() for entry in result] for referenced Command values instead of .args, so the referenced command keeps its prefix. raw_args is a method, as the ticket names it (the team's version is a property).",
+    "confidence": "High"
+  },
+  "08": {
+    "answer": "Yes",
+    "ticket_sentence": "Add a global size limit to trigger a batcher flush. This mirrors the per-bucket logic.",
+    "evidence": "Same design as the other attempts at this ticket: GLOBAL_MAX_BYTES_BEFORE_FLUSH on SpanBatcher, a _total_size counter increased in add(), a flush of all buckets via _pending_flush plus notify when the total reaches the limit, and a decrease in _flush by each flushed bucket's size. The limit here is 10 MB rather than 25 MB. The ticket sets no value, so this still does what it asks.",
+    "confidence": "High"
+  },
+  "07": {
+    "answer": "Yes",
+    "ticket_sentence": "The loader now hands set_env the already parsed expression, and the replacer resolves it the same way it resolves {env:NAME:DEFAULT} ... The default is never rendered back to text ... A { replace = \"glob\" } table in set_env ... now uses the parsed form too.",
+    "evidence": "replacer.py adds ParsedExpression, a str subclass that carries a MatchExpression built from already split arguments, and find_replace_expr returns that expression directly. So the default is never re-parsed as {env:...} text and a trailing backslash stays. toml/_replace.py returns ParsedExpression(\"env\", name, default) and ParsedExpression(\"glob\", pattern, default) for set_env, and it deletes _env_expression and _keep_substitutions, the escaping code. The replacer still resolves env through replace_env, which uses sibling set_env keys, the host and then the default. glob skips the drive-letter rejoin for parsed args. A ParsedExpression with no loader raises '... needs a configuration loader to resolve', the required text, in set_env.py and the TOML loader.",
+    "confidence": "Medium"
+  },
+  "06": {
+    "answer": "Yes",
+    "ticket_sentence": "When a no op streamed span is active, use it to populate propagation headers. Only use propagation context if tracing is disabled.",
+    "evidence": "scope.py: get_traceparent and get_baggage use any non-None streamed_span, and iter_trace_propagation_headers no longer excludes NoOpStreamedSpan. Unsampled and ignored segments get the propagation context's trace_id and baggage, with propagated_sampled=False. An ignored child of a sampled span inherits the parent's ids and sampled flag. traces.py: NoOpStreamedSpan stores real ids and adds _to_traceparent (appends -0 or -1), _get_baggage (builds a baggage with trace_id and sampled when none was passed), _dynamic_sampling_context and _iter_headers. So an unsampled segment now emits an unsampled (-0) decision instead of a deferred one. The tracing-disabled path still uses the propagation context.",
+    "confidence": "Medium"
+  },
+  "05": {
+    "answer": "Yes",
+    "ticket_sentence": "tox now reports the file and line number for malformed and NUL-containing lines without echoing their text.",
+    "evidence": "_read_env_file enumerates lines from 1 and passes env_file and line_number to _extract_key_value. The NUL error becomes f\"invalid line in set_env at {env_file}:{line_number}: NUL character\". The missing '=' error becomes f\"invalid line at {env_file}:{line_number} for set_env, expected KEY=VALUE\" and no longer includes the line text. Both required texts are present. The inline set_env path is untouched.",
+    "confidence": "High"
+  },
+  "04": {
+    "answer": "Yes",
+    "ticket_sentence": "Expose trace_lifecycle and ignore_spans as top-level sentry_sdk.init() parameters ... the top-level value now takes precedence ... Add a validation warning when ignore_spans is set but span streaming is not enabled.",
+    "evidence": "consts.py adds trace_lifecycle and ignore_spans parameters to the client options. has_span_streaming_enabled reads options['trace_lifecycle'] first and falls back to _experiments only when it is None. is_ignored_span does the same for ignore_spans. client.py _get_options warns when ignore_spans is set and streaming is not enabled, with text containing '`ignore_spans` parameter only works'. Docstrings in traces.py now point to trace_lifecycle=\"stream\". The warning uses logger.warning (the SDK debug logger) rather than warnings.warn as the team did, so by default a user may not see it. It is still a validation warning.",
+    "confidence": "Medium"
+  },
+  "03": {
+    "answer": "Yes",
+    "ticket_sentence": "Add a global size limit to trigger a batcher flush. This mirrors the per-bucket logic.",
+    "evidence": "Adds GLOBAL_MAX_BYTES_BEFORE_FLUSH = 25 MB on SpanBatcher and a _total_size that add() increases by each span's estimated size and that is reset alongside _running_size. In add(), when _total_size reaches the limit, every bucket goes into _pending_flush and the flusher is notified. _flush subtracts each flushed bucket's running size from _total_size, which keeps the total accurate.",
+    "confidence": "High"
+  },
+  "02": {
+    "answer": "Yes",
+    "ticket_sentence": "An override now resolves the same substitutions a value in the configuration file would, and each format keeps its own reference syntax. set_env is the exception.",
+    "evidence": "loader/api.py: in load(), each override value passes through self.replace_override(...) before _STR_CONVERT.to, except when of_type is SetEnv or conf is None. IniLoader.replace_override uses the same replace(conf, ReplaceReferenceIni(...)) path as file values, now shared via _replace. TomlLoader.replace_override uses replace(conf, TomlReplaceLoader(conf, self), ...). So {posargs}, {env:VAR} and {env_name} in -x, --override and TOX_OVERRIDE now resolve, while the value is still converted with the ini string rules.",
+    "confidence": "High"
+  },
+  "01": {
+    "answer": "Yes",
+    "ticket_sentence": "This change treats an existing link as missing state, replaces the link when saving, and leaves the target unchanged ... Writes use a temporary file in the same directory and replace the state path after closing the file.",
+    "evidence": "Info.__init__ uses {} when self._path.is_symlink() instead of reading the target. _write creates a temp file with tempfile.mkstemp in the same directory, writes and closes it, then os.replace(tmp_name, self._path). That replaces the link itself, not its target, and the temp file is removed if anything fails.",
+    "confidence": "High"
+  }
+}

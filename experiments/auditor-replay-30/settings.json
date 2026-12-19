@@ -1,0 +1,12 @@
+{
+  "tox-dev/tox": {
+    "python": "/opt/venv/bin/python",
+    "user": "1000:1000",
+    "environment": {"PYTHONPATH": "/work/src"}
+  },
+  "getsentry/sentry-python": {
+    "python": "/opt/venv/bin/python",
+    "user": "1000:1000",
+    "environment": {"PYTHONPATH": "/work", "COVERAGE_FILE": "/tmp/.coverage"}
+  }
+}

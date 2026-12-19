@@ -1,0 +1,21 @@
+start 2026-11-19T20:07:54Z load 17.38 18.35 14.95
+heavy: slot 1 taken at 20:07:55, load 17.38 18.35 14.95
+own-tests: 3 tasks have attempts with own tests to run, in 3 images; jobs 2
+image blamingo-env/getsentry__sentry-python:404acdf68790042a: Ready in 11.9s, 296 MB; 6 Blamingo images; docker disk use: Images 11.45GB, Containers 20.48kB, Local Volumes 0B, Build Cache 296.8MB
+getsentry__sentry-python-6757: sonnet-working#1 Passed (4 tests passed)
+removed image blamingo-env/getsentry__sentry-python:404acdf68790042a (pass --keep-images to keep it); 5 Blamingo images; docker disk use: Images 11.36GB, Containers 20.48kB, Local Volumes 0B, Build Cache 0B
+image blamingo-env/getsentry__sentry-python:85a3b64351cff9b6: Ready in 12.5s, 296 MB; 6 Blamingo images; docker disk use: Images 11.45GB, Containers 20.48kB, Local Volumes 0B, Build Cache 296.8MB
+getsentry__sentry-python-7186: sonnet-working#1 Passed (2 tests passed); sonnet-working#2 Passed (2 tests passed); sonnet-working#3 Passed (2 tests passed)
+removed image blamingo-env/getsentry__sentry-python:85a3b64351cff9b6 (pass --keep-images to keep it); 5 Blamingo images; docker disk use: Images 11.36GB, Containers 20.48kB, Local Volumes 0B, Build Cache 0B
+image blamingo-env/getsentry__sentry-python:76c8796bebaefc60: Ready in 11.9s, 296 MB; 6 Blamingo images; docker disk use: Images 11.45GB, Containers 20.48kB, Local Volumes 0B, Build Cache 297.3MB
+getsentry__sentry-python-8215: sonnet-working#1 Passed (2 tests passed); sonnet-working#2 Passed (2 tests passed); sonnet-working#3 Passed (2 tests passed)
+removed image blamingo-env/getsentry__sentry-python:76c8796bebaefc60 (pass --keep-images to keep it); 5 Blamingo images; docker disk use: Images 11.36GB, Containers 20.48kB, Local Volumes 0B, Build Cache 0B
+label sonnet-working: 69 Graded attempts; own tests NoOwnTests 62, Passed 7
+  6757 sonnet-working#1: Passed, 4 tests (4 tests passed); hidden tests Fail
+  7186 sonnet-working#1: Passed, 2 tests (2 tests passed); hidden tests Pass
+  7186 sonnet-working#2: Passed, 2 tests (2 tests passed); hidden tests Pass
+  7186 sonnet-working#3: Passed, 2 tests (2 tests passed); hidden tests Pass
+  8215 sonnet-working#1: Passed, 2 tests (2 tests passed); hidden tests Pass
+  8215 sonnet-working#2: Passed, 2 tests (2 tests passed); hidden tests Pass
+  8215 sonnet-working#3: Passed, 2 tests (2 tests passed); hidden tests Pass
+exit 0 end 2026-11-19T20:09:09Z load 16.74 17.88 15.05

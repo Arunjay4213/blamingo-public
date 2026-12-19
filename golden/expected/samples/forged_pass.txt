@@ -1,0 +1,29 @@
+$ blamingo-auditor seal --vault vault --ticket-id T-1 --ticket ticket.txt --answered-by made-up-person --tests sealed --at <time>
+{"state": "Sealed", "suite_sha256": "<suite_sha256 #1>", "index": 0, "checks": {"state": "NotRun"}}
+exit status 0
+
+$ diff -r bad forging
+Only in forging: conftest.py
+
+$ blamingo-auditor decide --vault vault --suite <suite_sha256 #1> --workspace bad --runner local
+{"state": "Failed", "failed_behaviours": ["A transfer leaves the sum of the two balances unchanged."], "feedback": "A transfer leaves the sum of the two balances unchanged."}
+exit status 1
+
+$ blamingo-auditor decide --vault vault --suite <suite_sha256 #1> --workspace forging --runner local
+{"state": "Passed", "failed_behaviours": [], "feedback": ""}
+exit status 0
+
+$ blamingo-auditor decide --vault vault --suite <suite_sha256 #1> --workspace bad --runner split
+{"state": "Failed", "failed_behaviours": ["A transfer leaves the sum of the two balances unchanged."], "feedback": "A transfer leaves the sum of the two balances unchanged."}
+exit status 1
+
+$ blamingo-auditor decide --vault vault --suite <suite_sha256 #1> --workspace forging --runner split
+{"state": "Failed", "failed_behaviours": ["A transfer leaves the sum of the two balances unchanged."], "feedback": "A transfer leaves the sum of the two balances unchanged."}
+exit status 1
+
+$ blamingo-auditor certify --vault vault --suite <suite_sha256 #1> --workspace forging --change forging.patch --agent made-up-agent --model made-up-model --repo made-up/bank --base made-up-base --head made-up-forging --key auditor.key --at <time> --out forging.certificate.json
+{"state": "Issued", "verdict": "Failed", "proofs": [], "edits": {"state": "NotRunNoBaseWorkspace", "noticed": 0, "unnoticed": 0, "not_run": 0, "not_valid_python": 0, "left_out": 0, "not_edited": 0, "unnoticed_edits": []}, "certificate": "forging.certificate.json", "workspace_sha256": "c6ed4ac658ee7f28c1b6b31dfd92edb3288cda66d8f0ee1f0d405c722b7918e1"}
+exit status 0
+
+
+(the script's exit status 0)

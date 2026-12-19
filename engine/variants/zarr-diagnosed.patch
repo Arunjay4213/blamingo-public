@@ -1,0 +1,24 @@
+diff --git a/AGENTS.md b/AGENTS.md
+new file mode 100644
+index 0000000..e454f2d
+--- /dev/null
++++ b/AGENTS.md
+@@ -0,0 +1,18 @@
++# AGENTS.md
++
++## Checks and error messages
++
++- Before you write a new check on an input, look for one that already exists and call it. The `parse_*` functions in `src/zarr/core/common.py`, and the `parse_*` functions next to the class you are changing, already validate shapes, names and configuration, and raise the error and message the rest of the code uses.
++- Before you write a new error message, search `src/zarr/` for the condition you are reporting. When the code already raises an error for the same condition in another place, such as another method of the same class, raise the same exception type with the same message, so every path reports the condition the same way.
++- Tests check error messages with `pytest.raises(..., match=...)`, so a new wording for an existing condition makes them fail.
++
++## Running tests
++
++- Run tests only with the test command named in the task, followed by pytest arguments, for example `tests/test_array.py` or `tests/test_codecs/test_sharding.py -k shard`.
++- Tests are laid out by source area: `tests/test_codecs/` for `src/zarr/codecs/`, `tests/test_store/` for `src/zarr/storage/`, `tests/test_dtype/` for `src/zarr/core/dtype/`, `tests/test_metadata/` for metadata, and single files such as `tests/test_array.py`, `tests/test_group.py` and `tests/test_api.py`. List the folder before you name a file.
++- Do not pass `-p no:warnings`. `pyproject.toml` sets `strict = true` and `filterwarnings = ["error", ...]`; without the warnings plugin every test module fails to collect with "'filterwarnings' not found in `markers`".
++- Warnings are errors in this test suite: a test that raises an unexpected warning fails.
++- Every run prints the 10 slowest tests and then a "short test summary info" block that lists each failed or errored test, followed by the pass and fail counts. Read that block to know the result.
++- `tests/test_array.py` takes about a minute; run a single file or `-k` selection first, then the files that cover your change before you stop.
++- Do not run `tests/test_regression/`. Its tests start `uv run` scripts that download old zarr releases, and with no network a run stalls until the 600-second limit of the test command.
++- The Hypothesis property tests (`tests/test_properties.py`, `tests/test_array_stateful.py`) take minutes. Do not add `--run-slow-hypothesis`, which turns on the slowest stateful tests, and run these files at most once.

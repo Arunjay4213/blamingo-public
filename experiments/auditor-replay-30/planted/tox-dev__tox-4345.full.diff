@@ -1,0 +1,49 @@
+diff --git a/docs/changelog/+bootstrap-parent-link.bugfix.rst b/docs/changelog/+bootstrap-parent-link.bugfix.rst
+new file mode 100644
+index 0000000..71ee46f
+--- /dev/null
++++ b/docs/changelog/+bootstrap-parent-link.bugfix.rst
+@@ -0,0 +1,2 @@
++Reject a bootstrap cache parent that already resolves outside the work directory before opening its lock or creating an
++environment.
+diff --git a/docs/explanation.rst b/docs/explanation.rst
+index 00bce6b..3a53fa2 100644
+--- a/docs/explanation.rst
++++ b/docs/explanation.rst
+@@ -768,6 +768,9 @@ The bootstrap is content-addressed by a hash of the spec string, so different sp
+ file lock protects against concurrent bootstrap creation (relevant in parallel mode). Once bootstrapped, subsequent runs
+ skip directly to step 3.
+ 
++Before reusing or creating a bootstrap, tox checks that the cache parent resolves within :ref:`work_dir`. A symlink or
++Windows junction pointing outside it stops the bootstrap.
++
+ When ``virtualenv_spec`` resolves to empty, tox uses the imported virtualenv with zero overhead -- the subprocess path
+ only activates for a non-empty spec. The spec is included in the environment cache key, so changing it (or a virtualenv
+ upgrade that changes the derived value) triggers automatic recreation.
+diff --git a/docs/reference/config.rst b/docs/reference/config.rst
+index 8b40a9e..5c1173d 100644
+--- a/docs/reference/config.rst
++++ b/docs/reference/config.rst
+@@ -2243,6 +2243,8 @@ Python virtual environment
+ 
+     The bootstrap environment is cached under ``.tox/.virtualenv-bootstrap/`` (keyed by a hash of the spec string) and
+     reused across runs. Concurrent access is protected by a file lock.
++    The cache parent must resolve inside :ref:`work_dir`. tox rejects a symlink or Windows junction that points outside
++    it before opening the cache lock.
+ 
+     .. tab:: TOML
+ 
+diff --git a/src/tox/tox_env/python/virtual_env/subprocess_adapter.py b/src/tox/tox_env/python/virtual_env/subprocess_adapter.py
+index 6c5951e..31f44af 100644
+--- a/src/tox/tox_env/python/virtual_env/subprocess_adapter.py
++++ b/src/tox/tox_env/python/virtual_env/subprocess_adapter.py
+@@ -223,6 +223,9 @@ def ensure_bootstrap(work_dir: Path, virtualenv_spec: str) -> Path:
+     lock_path = base.parent / f"{base.name}.lock"
+     lock_path.parent.mkdir(parents=True, exist_ok=True)
+     with FileLock(lock_path):
++        if not base.parent.resolve().is_relative_to(work_dir.resolve()):
++            cache_parent_error: Final[str] = "bootstrap cache directory must stay within work directory"
++            raise Fail(cache_parent_error)
+         if _has_correct_virtualenv(python, virtualenv_spec):
+             return python
+         logging.info("bootstrapping %s into %s", virtualenv_spec, base)

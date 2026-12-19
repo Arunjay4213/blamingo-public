@@ -1,0 +1,17 @@
+{
+ "getsentry/sentry-python": {
+  "environment": {
+   "COVERAGE_FILE": "/tmp/.coverage",
+   "PYTHONPATH": "/work"
+  },
+  "python": "/opt/venv/bin/python",
+  "user": "1000:1000"
+ },
+ "tox-dev/tox": {
+  "environment": {
+   "PYTHONPATH": "/work/src"
+  },
+  "python": "/opt/venv/bin/python",
+  "user": "1000:1000"
+ }
+}

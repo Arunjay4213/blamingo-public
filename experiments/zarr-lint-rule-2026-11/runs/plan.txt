@@ -1,0 +1,81 @@
+== stored baseline opus-working: 70 Graded working attempts, 70 with a gate result on the gate of now (changelog-entries, release-note, ruff-check, ruff-format, mypy)
+  changelog-entries: failed in 0 of 70 attempts where it applies
+  release-note: failed in 5 of 68 attempts where it applies
+  ruff-check: failed in 2 of 70 attempts where it applies
+  ruff-format: failed in 6 of 70 attempts where it applies
+  mypy: failed in 9 of 70 attempts where it applies
+  Gate (every check that applies): failed in 18 of 70; cost per attempt $0.2496
+  Gate pass share per working task: Counter({1.0: 18, 0.5: 16, 0.0: 1})
+
+== known-effect pilot: working tasks in the order of random.Random(20261118).shuffle of the sorted ids; the first n are the pilot. Effect: each baseline Gate fail becomes a pass with chance 0.8.
+  tasks rounds attempts(both arms) cost expected-fails(none, line) power
+      4      1        8 $  2.00   0.5   0.1 0.000
+      4      2       16 $  3.99   1.0   0.2 0.000
+      4      3       24 $  5.99   1.5   0.3 0.000
+      6      1       12 $  3.00   0.5   0.1 0.000
+      6      2       24 $  5.99   1.0   0.2 0.000
+      6      3       36 $  8.99   1.5   0.3 0.000
+      8      1       16 $  3.99   1.0   0.2 0.000
+      8      2       32 $  7.99   2.0   0.4 0.000
+      8      3       48 $ 11.98   3.0   0.6 0.109
+     10      1       20 $  4.99   2.0   0.4 0.000
+     10      2       40 $  9.98   4.0   0.8 0.194
+     10      3       60 $ 14.98   6.0   1.2 0.428
+     12      1       24 $  5.99   2.5   0.5 0.000
+     12      2       48 $ 11.98   5.0   1.0 0.309
+     12      3       72 $ 17.97   7.5   1.5 0.548
+     15      1       30 $  7.49   3.5   0.7 0.035
+     15      2       60 $ 14.98   7.0   1.4 0.503
+     15      3       90 $ 22.46  10.5   2.1 0.741
+     20      1       40 $  9.98   6.0   1.2 0.317
+     20      2       80 $ 19.97  12.0   2.4 0.860
+     20      3      120 $ 29.95  18.0   3.6 0.973
+     25      1       50 $ 12.48   7.0   1.4 0.445
+     25      2      100 $ 24.96  14.0   2.8 0.900
+     25      3      150 $ 37.44  21.0   4.2 0.989
+     30      1       60 $ 14.98   7.5   1.5 0.510
+     30      2      120 $ 29.95  15.0   3.0 0.926
+     30      3      180 $ 44.93  22.5   4.5 0.994
+     35      1       70 $ 17.47   9.0   1.8 0.649
+     35      2      140 $ 34.94  18.0   3.6 0.966
+     35      3      210 $ 52.42  27.0   5.4 0.998
+  smallest pilot with power >= 0.8: 20 tasks x 2 rounds = 80 attempts
+
+== held-out set: 26 Validated, 21 used (left out [4146, 4270, 4332, 4376, 4387]); run order random.Random(20261118).shuffle of the sorted ids
+  4506: authorship AgentWritten; gate checks dropped: none; record 8dbee6a8ba261eab
+  4257: authorship AgentWritten; gate checks dropped: none; record 8dbee6a8ba261eab
+  4340: authorship AgentWritten; gate checks dropped: none; record 8dbee6a8ba261eab
+  4265: authorship AgentWritten; gate checks dropped: none; record 8dbee6a8ba261eab
+  4335: authorship AgentWritten; gate checks dropped: none; record 8dbee6a8ba261eab
+  4201: authorship NotStated; gate checks dropped: none; record 8dbee6a8ba261eab
+  4435: authorship AgentWritten; gate checks dropped: none; record 8dbee6a8ba261eab
+  4413: authorship AgentWritten; gate checks dropped: none; record 8dbee6a8ba261eab
+  4410: authorship AgentWritten; gate checks dropped: none; record 8dbee6a8ba261eab
+  4483: authorship AgentWritten; gate checks dropped: none; record 8dbee6a8ba261eab
+  4342: authorship AgentWritten; gate checks dropped: none; record 8dbee6a8ba261eab
+  4204: authorship AgentWritten; gate checks dropped: none; record 8dbee6a8ba261eab
+  4202: authorship AgentWritten; gate checks dropped: none; record 8dbee6a8ba261eab
+  4595: authorship NotStated; gate checks dropped: none; record 8dbee6a8ba261eab
+  4189: authorship NotStated; gate checks dropped: none; record 8dbee6a8ba261eab
+  4179: authorship AgentWritten; gate checks dropped: none; record 8dbee6a8ba261eab
+  4183: authorship NotStated; gate checks dropped: none; record 8dbee6a8ba261eab
+  4187: authorship AgentWritten; gate checks dropped: none; record 8dbee6a8ba261eab
+  4316: authorship AgentWritten; gate checks dropped: none; record 8dbee6a8ba261eab
+  4203: authorship AgentWritten; gate checks dropped: none; record 8dbee6a8ba261eab
+  4616: authorship NotStated; gate checks dropped: none; record 8dbee6a8ba261eab
+  authorship of the used tasks: {'AgentWritten': 16, 'NotStated': 5}
+
+== proof rounds, outcome Gate, from opus-working (2 rounds), with the shares of the first 21 working tasks of the seeded order standing for the 21 held-out tasks
+  rounds attempts cost power(NeverToAlways, the rule's effect) power(LineRemovesMost)
+       2       84 $ 20.97 0.070 0.860
+       3      126 $ 31.45 0.144 0.973
+       4      168 $ 41.93 0.173 0.997
+       5      210 $ 52.42 0.223 1.000
+       6      252 $ 62.90 0.272 1.000
+       7      294 $ 73.38 0.342 1.000
+       8      336 $ 83.86 0.399 1.000
+       9      378 $ 94.35 0.457 1.000
+      10      420 $104.83 0.466 1.000
+  rounds needed (power >= 0.8 for NeverToAlways): None
+
+wrote ../experiments/zarr-lint-rule-2026-11/pilot-tasks.txt and ../experiments/zarr-lint-rule-2026-11/heldout-tasks.txt

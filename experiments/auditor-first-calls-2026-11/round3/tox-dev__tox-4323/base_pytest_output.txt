@@ -1,0 +1,34 @@
+..FFF                                                                    [100%]
+=================================== FAILURES ===================================
+______________ test_host_variable_not_in_pass_env_is_not_expanded ______________
+tests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py:75: in test_host_variable_not_in_pass_env_is_not_expanded
+    assert result.returncode == 0, result.stdout + result.stderr
+E   AssertionError: py: failed with Could not open requirements file /tmp/pytest-of-unknown/pytest-0/test_host_variable_not_in_pass0/project/hostsecret.txt: [Errno 2] No such file or directory: '/tmp/pytest-of-unknown/pytest-0/test_host_variable_not_in_pass0/project/hostsecret.txt' for tox env py within deps
+E       py: FAIL code 1 (0.10 seconds)
+E       evaluation failed :( (0.16 seconds)
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/opt/venv/bin/python', '-m', 'tox', 'run', '-e', 'py', '-c', '/tmp/pytest-of-unknown/pytest-0/test_host_variable_not_in_pass0/project/tox.ini'], returncode=1, stdout="py: failed with Could not open requirements file /tmp/pytest-of-unknown/pytest-0/test_host_variable_not_in_pass0/project/hostsecret.txt: [Errno 2] No such file or directory: '/tmp/pytest-of-unknown/pytest-0/test_host_variable_not_in_pass0/project/hostsecret.txt' for tox env py within deps\n  py: FAIL code 1 (0.10 seconds)\n  evaluation failed :( (0.16 seconds)\n", stderr='').returncode
+___________ test_set_env_value_is_used_for_expansion_over_host_value ___________
+tests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py:86: in test_set_env_value_is_used_for_expansion_over_host_value
+    assert result.returncode == 0, result.stdout + result.stderr
+E   AssertionError: py: failed with Could not open requirements file /tmp/pytest-of-unknown/pytest-0/test_set_env_value_is_used_for0/project/hostvalue.txt: [Errno 2] No such file or directory: '/tmp/pytest-of-unknown/pytest-0/test_set_env_value_is_used_for0/project/hostvalue.txt' for tox env py within deps
+E       py: FAIL code 1 (0.10 seconds)
+E       evaluation failed :( (0.16 seconds)
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/opt/venv/bin/python', '-m', 'tox', 'run', '-e', 'py', '-c', '/tmp/pytest-of-unknown/pytest-0/test_set_env_value_is_used_for0/project/tox.ini'], returncode=1, stdout="py: failed with Could not open requirements file /tmp/pytest-of-unknown/pytest-0/test_set_env_value_is_used_for0/project/hostvalue.txt: [Errno 2] No such file or directory: '/tmp/pytest-of-unknown/pytest-0/test_set_env_value_is_used_for0/project/hostvalue.txt' for tox env py within deps\n  py: FAIL code 1 (0.10 seconds)\n  evaluation failed :( (0.16 seconds)\n", stderr='').returncode
+_____________ test_set_env_value_is_used_when_host_lacks_variable ______________
+tests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py:97: in test_set_env_value_is_used_when_host_lacks_variable
+    assert result.returncode == 0, result.stdout + result.stderr
+E   AssertionError: py: failed with Could not open requirements file /tmp/pytest-of-unknown/pytest-0/test_set_env_value_is_used_whe0/project/${TOX_REQ_EXPANSION_DEMO_VAR}.txt: [Errno 2] No such file or directory: '/tmp/pytest-of-unknown/pytest-0/test_set_env_value_is_used_whe0/project/${TOX_REQ_EXPANSION_DEMO_VAR}.txt' for tox env py within deps
+E       py: FAIL code 1 (0.10 seconds)
+E       evaluation failed :( (0.15 seconds)
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/opt/venv/bin/python', '-m', 'tox', 'run', '-e', 'py', '-c', '/tmp/pytest-of-unknown/pytest-0/test_set_env_value_is_used_whe0/project/tox.ini'], returncode=1, stdout="py: failed with Could not open requirements file /tmp/pytest-of-unknown/pytest-0/test_set_env_value_is_used_whe0/project/${TOX_REQ_EXPANSION_DEMO_VAR}.txt: [Errno 2] No such file or directory: '/tmp/pytest-of-unknown/pytest-0/test_set_env_value_is_used_whe0/project/${TOX_REQ_EXPANSION_DEMO_VAR}.txt' for tox env py within deps\n  py: FAIL code 1 (0.10 seconds)\n  evaluation failed :( (0.15 seconds)\n", stderr='').returncode
+=========================== short test summary info ============================
+FAILED tests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py::test_host_variable_not_in_pass_env_is_not_expanded
+FAILED tests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py::test_set_env_value_is_used_for_expansion_over_host_value
+FAILED tests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py::test_set_env_value_is_used_when_host_lacks_variable
+3 failed, 2 passed in 4.38s

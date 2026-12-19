@@ -1,0 +1,32 @@
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4320/base/docs/changelog/4220.bugfix.rst /var/tmp/auditor-pilot/tox-dev__tox-4320/gold/docs/changelog/4220.bugfix.rst
+--- /var/tmp/auditor-pilot/tox-dev__tox-4320/base/docs/changelog/4220.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4320/gold/docs/changelog/4220.bugfix.rst	2026-11-22 23:10:23.953580026 +0000
+@@ -0,0 +1,2 @@
++An extending TOML ``replace`` table with a nonempty ``marker`` now raises an error instead of adding its internal
++``value`` and ``marker`` keys to :ref:`deps` or :ref:`requires`. Markers on ``set_env`` values remain supported.
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4320/base/docs/reference/config.rst /var/tmp/auditor-pilot/tox-dev__tox-4320/gold/docs/reference/config.rst
+--- /var/tmp/auditor-pilot/tox-dev__tox-4320/base/docs/reference/config.rst	2026-11-22 23:10:23.511578322 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4320/gold/docs/reference/config.rst	2026-11-22 23:10:23.954839087 +0000
+@@ -2803,6 +2803,8 @@
+ (e.g. ``then = "-v"``) adds one item rather than its individual characters, and a false ``if`` with no ``else`` adds
+ nothing.
+ 
++An extending ``replace`` table cannot also set a nonempty ``marker``. Markers on ``set_env`` values remain supported.
++
+ When referencing Command-type configuration values (like ``list_dependencies_command``), the reference automatically
+ extracts the command's argument list, making it compatible with TOML's structured ``commands`` format. For example:
+ 
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4320/base/src/tox/config/loader/toml/_replace.py /var/tmp/auditor-pilot/tox-dev__tox-4320/gold/src/tox/config/loader/toml/_replace.py
+--- /var/tmp/auditor-pilot/tox-dev__tox-4320/base/src/tox/config/loader/toml/_replace.py	2026-11-22 23:10:23.514882772 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4320/gold/src/tox/config/loader/toml/_replace.py	2026-11-22 23:10:23.954839087 +0000
+@@ -119,6 +119,10 @@
+                 res_list.append(got)
+             elif not (isinstance(val, dict) and val.get("replace") and val.get("extend")):
+                 res_list.append(got)
++            elif val.get("marker"):
++                # A marked result is a table; extending it would add its keys as list entries.
++                msg = "a replace with extend=true cannot have a marker"
++                raise MatchError(msg)
+             elif isinstance(got, str):
+                 # ``extend`` spreads an iterable result (list, set of extras, ...) into the
+                 # parent. A scalar string is the exception: iterating it would split it

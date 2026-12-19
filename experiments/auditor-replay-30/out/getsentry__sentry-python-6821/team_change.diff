@@ -1,0 +1,106 @@
+diff -ruN /var/tmp/auditor-replay-30/getsentry__sentry-python-6821/base/sentry_sdk/client.py /var/tmp/auditor-replay-30/getsentry__sentry-python-6821/gold/sentry_sdk/client.py
+--- /var/tmp/auditor-replay-30/getsentry__sentry-python-6821/base/sentry_sdk/client.py	2026-11-24 19:16:23.334156178 +0000
++++ /var/tmp/auditor-replay-30/getsentry__sentry-python-6821/gold/sentry_sdk/client.py	2026-11-24 19:16:24.132796688 +0000
+@@ -382,6 +382,12 @@
+             stacklevel=2,
+         )
+ 
++    if rv["ignore_spans"] and not has_span_streaming_enabled(rv):
++        warnings.warn(
++            "The `ignore_spans` parameter only works when `trace_lifecycle` is set to `stream`.",
++            stacklevel=2,
++        )
++
+     return rv
+ 
+ 
+diff -ruN /var/tmp/auditor-replay-30/getsentry__sentry-python-6821/base/sentry_sdk/consts.py /var/tmp/auditor-replay-30/getsentry__sentry-python-6821/gold/sentry_sdk/consts.py
+--- /var/tmp/auditor-replay-30/getsentry__sentry-python-6821/base/sentry_sdk/consts.py	2026-11-24 19:16:23.334156178 +0000
++++ /var/tmp/auditor-replay-30/getsentry__sentry-python-6821/gold/sentry_sdk/consts.py	2026-11-24 19:16:24.132847097 +0000
+@@ -1272,6 +1272,7 @@
+         server_name: "Optional[str]" = None,
+         shutdown_timeout: float = 2,
+         integrations: "Sequence[sentry_sdk.integrations.Integration]" = [],  # noqa: B006
++        ignore_spans: "Optional[IgnoreSpansConfig]" = None,
+         in_app_include: "List[str]" = [],  # noqa: B006
+         in_app_exclude: "List[str]" = [],  # noqa: B006
+         default_integrations: bool = True,
+@@ -1293,6 +1294,7 @@
+         ca_certs: "Optional[str]" = None,
+         propagate_traces: bool = True,
+         traces_sample_rate: "Optional[float]" = None,
++        trace_lifecycle: "Optional[Literal['static', 'stream']]" = None,
+         traces_sampler: "Optional[TracesSampler]" = None,
+         profiles_sample_rate: "Optional[float]" = None,
+         profiles_sampler: "Optional[TracesSampler]" = None,
+@@ -1757,6 +1759,12 @@
+         :param stream_gen_ai_spans: When set, generative AI spans are sent in a new transport format to
+             reduce downstream data loss.
+ 
++        :param trace_lifecycle: Controls how traces are sent. Set to `"stream"` to send spans as they
++            finish, or `"static"` to send a completed trace as a transaction event.
++
++        :param ignore_spans: A sequence of span-matching rules. Matching spans are ignored when
++            `trace_lifecycle="stream"` is enabled.
++
+         :param _experiments: Dictionary of experimental, opt-in features that are not yet stable.
+ 
+             ``data_collection`` (EXPERIMENTAL): structured configuration controlling what data integrations
+diff -ruN /var/tmp/auditor-replay-30/getsentry__sentry-python-6821/base/sentry_sdk/traces.py /var/tmp/auditor-replay-30/getsentry__sentry-python-6821/gold/sentry_sdk/traces.py
+--- /var/tmp/auditor-replay-30/getsentry__sentry-python-6821/base/sentry_sdk/traces.py	2026-11-24 19:16:23.345898505 +0000
++++ /var/tmp/auditor-replay-30/getsentry__sentry-python-6821/gold/sentry_sdk/traces.py	2026-11-24 19:16:24.132878659 +0000
+@@ -4,7 +4,7 @@
+ The API in this file is only meant to be used in span streaming mode.
+ 
+ You can enable span streaming mode via
+-sentry_sdk.init(_experiments={"trace_lifecycle": "stream"}).
++sentry_sdk.init(trace_lifecycle="stream").
+ """
+ 
+ import sys
+@@ -854,7 +854,7 @@
+     Returns the currently active span on the scope if the span is a `StreamedSpan`, otherwise `None`.
+ 
+     This function will only return a non-`None` value when the streaming trace lifecycle is enabled.
+-    To enable the lifecycle, pass `_experiments={"trace_lifecycle": "stream"}` to `sentry.init()`.
++    To enable the lifecycle, pass `trace_lifecycle="stream"` to `sentry.init()`.
+     """
+     scope = scope or sentry_sdk.get_current_scope()
+     current_span = scope.streamed_span
+diff -ruN /var/tmp/auditor-replay-30/getsentry__sentry-python-6821/base/sentry_sdk/tracing_utils.py /var/tmp/auditor-replay-30/getsentry__sentry-python-6821/gold/sentry_sdk/tracing_utils.py
+--- /var/tmp/auditor-replay-30/getsentry__sentry-python-6821/base/sentry_sdk/tracing_utils.py	2026-11-24 19:16:23.346898530 +0000
++++ /var/tmp/auditor-replay-30/getsentry__sentry-python-6821/gold/sentry_sdk/tracing_utils.py	2026-11-24 19:16:24.132901009 +0000
+@@ -113,7 +113,14 @@
+     if options is None:
+         return False
+ 
+-    return (options.get("_experiments") or {}).get("trace_lifecycle") == "stream"
++    is_enabled_in_experiment_config = (options.get("_experiments") or {}).get(
++        "trace_lifecycle"
++    ) == "stream"
++
++    if options.get("trace_lifecycle") is not None:
++        return options.get("trace_lifecycle") == "stream"
++
++    return is_enabled_in_experiment_config
+ 
+ 
+ def should_truncate_gen_ai_input(options: "Optional[dict[str, Any]]") -> bool:
+@@ -1647,7 +1654,16 @@
+ def is_ignored_span(name: str, attributes: "Optional[Attributes]") -> bool:
+     """Determine if a span fits one of the rules in ignore_spans."""
+     client = sentry_sdk.get_client()
+-    ignore_spans = (client.options.get("_experiments") or {}).get("ignore_spans")
++    is_ignored_at_top_level = client.options.get("ignore_spans", None)
++    is_ignored_in_experiment_config = (client.options.get("_experiments") or {}).get(
++        "ignore_spans"
++    )
++
++    ignore_spans = (
++        is_ignored_at_top_level
++        if is_ignored_at_top_level is not None
++        else is_ignored_in_experiment_config
++    )
+ 
+     if not ignore_spans:
+         return False

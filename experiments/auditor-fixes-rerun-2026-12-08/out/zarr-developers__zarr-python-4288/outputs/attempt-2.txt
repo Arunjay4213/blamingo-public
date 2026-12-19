@@ -1,0 +1,20 @@
+....FF.                                                                  [100%]
+=================================== FAILURES ===================================
+_________ test_explicit_none_fill_value_gives_the_dtype_default_for_v3 _________
+tests/test_from_array_keeps_fill_value_and_attributes.py:73: in test_explicit_none_fill_value_gives_the_dtype_default_for_v3
+    assert explicit_none.fill_value == 0
+E   assert np.int32(42) == 0
+E    +  where np.int32(42) = <Array memory://256128422866240 shape=(4,) dtype=int32>.fill_value
+_________ test_explicit_none_fill_value_gives_a_null_fill_value_for_v2 _________
+tests/test_from_array_keeps_fill_value_and_attributes.py:85: in test_explicit_none_fill_value_gives_a_null_fill_value_for_v2
+    assert explicit_none.fill_value is None
+E   assert np.int32(42) is None
+E    +  where np.int32(42) = <Array memory://256128422728896 shape=(4,) dtype=int32>.fill_value
+============================= slowest 10 durations =============================
+0.02s call     tests/test_from_array_keeps_fill_value_and_attributes.py::test_from_array_without_writing_data_reads_the_source_fill_value
+
+(9 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED tests/test_from_array_keeps_fill_value_and_attributes.py::test_explicit_none_fill_value_gives_the_dtype_default_for_v3
+FAILED tests/test_from_array_keeps_fill_value_and_attributes.py::test_explicit_none_fill_value_gives_a_null_fill_value_for_v2
+2 failed, 5 passed in 0.10s

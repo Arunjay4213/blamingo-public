@@ -1,0 +1,10 @@
+diff --git a/sympy/core/planted_raise.py b/sympy/core/planted_raise.py
+new file mode 100644
+--- /dev/null
++++ b/sympy/core/planted_raise.py
+@@ -0,0 +1,5 @@
++from __future__ import annotations
++
++
++def planted():
++    raise Exception("planted")

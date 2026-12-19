@@ -1,0 +1,161 @@
+{
+  "task_id": "tox-dev__tox-4360",
+  "image": "blamingo-env/tox-dev__tox:206546ad540bbbe9",
+  "written": "Done",
+  "trees": {
+    "base": {
+      "state": "Completed",
+      "detail": "      ^^^^^^^^^^^^^^^^^^^^^^\nE             File \"/work/src/tox/tox_env/python/runner.py\", line 236, in _build_packages\nE               packages = package_env.perform_packaging(self.conf)\nE                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE             File \"/work/src/tox/tox_env/package.py\", line 71, in _func\nE               return meth(*args, **kwargs)\nE                      ^^^^^^^^^^^^^^^^^^^^^\nE             File \"/work/src/tox/tox_env/python/virtual_env/package/pyproject.py\", line 304, in perform_packaging\nE               sdist = create_session_view(sdist, self._package_temp_path, self.core[\"tox_root\"])\nE                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE             File \"/work/src/tox/util/file_view.py\", line 20, in create_session_view\nE               _ensure_private_staging_path(temp_path, trust_root, os.geteuid())\nE             File \"/work/src/tox/util/file_view.py\", line 56, in _ensure_private_staging_path\nE               raise PermissionError(msg)\nE           PermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_rejected_staging_dir_is_a0/p/.tox/.tmp/package can be changed by another account\nE           .pkg: _exit> python /opt/venv/lib/python3.12/site-packages/pyproject_api/_backend.py True backend\nE             py: FAIL code 2 (0.09 seconds)\nE             evaluation failed :( (0.15 seconds)\n\ntests/util/test_file_view_staging_permissions.py:417: AssertionError\n=========================== short test summary info ============================\nFAILED tests/util/test_file_view_staging_permissions.py::test_created_staging_dirs_are_owner_only_for_any_umask[2]\nFAILED tests/util/test_file_view_staging_permissions.py::test_created_staging_dirs_are_owner_only_for_any_umask[0]\nFAILED tests/util/test_file_view_staging_permissions.py::test_created_staging_dirs_are_owner_only_for_any_umask[18]\nFAILED tests/util/test_file_view_staging_permissions.py::test_umask_002_no_longer_breaks_package_staging\nFAILED tests/util/test_file_view_staging_permissions.py::test_only_missing_dirs_are_tightened_existing_work_dir_untouched\nFAILED tests/util/test_file_view_staging_permissions.py::test_group_writable_project_and_parents_are_trusted\nFAILED tests/util/test_file_view_staging_permissions.py::test_work_dir_outside_project_does_not_check_its_parents\nFAILED tests/util/test_file_view_staging_permissions.py::test_staged_package_file_keeps_readable_mode\nFAILED tests/util/test_file_view_staging_permissions.py::test_tightening_prints_no_warning\nFAILED tests/util/test_file_view_staging_permissions.py::test_other_tox_content_still_follows_umask\nFAILED tests/util/test_file_view_staging_permissions.py::test_rejection_names_offending_dir_owner_and_mode\nFAILED tests/util/test_file_view_staging_permissions.py::test_symlinked_staging_path_is_rejected\nFAILED tests/util/test_file_view_staging_permissions.py::test_rejected_staging_dir_is_a_clean_env_failure\n13 failed, 3 passed, 2 skipped in 0.50s\n"
+    },
+    "gold": {
+      "state": "Completed",
+      "detail": "y True backend\nE           .pkg: build_sdist> python /opt/venv/lib/python3.12/site-packages/pyproject_api/_backend.py True backend\nE           py: internal error\nE           Traceback (most recent call last):\nE             File \"/work/src/tox/session/cmd/run/single.py\", line 57, in _run_with_teardown\nE               tox_env.setup()\nE             File \"/work/src/tox/tox_env/api.py\", line 294, in setup\nE               self._setup_with_env()\nE             File \"/work/src/tox/tox_env/python/runner.py\", line 214, in _setup_with_env\nE               super()._setup_with_env()\nE             File \"/work/src/tox/tox_env/runner.py\", line 211, in _setup_with_env\nE               self._setup_pkg()\nE             File \"/work/src/tox/tox_env/python/runner.py\", line 142, in _setup_pkg\nE               super()._setup_pkg()\nE             File \"/work/src/tox/tox_env/runner.py\", line 234, in _setup_pkg\nE               self._packages = self._build_packages()\nE                                ^^^^^^^^^^^^^^^^^^^^^^\nE             File \"/work/src/tox/tox_env/python/runner.py\", line 236, in _build_packages\nE               packages = package_env.perform_packaging(self.conf)\nE                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE             File \"/work/src/tox/tox_env/package.py\", line 72, in _func\nE               return meth(*args, **kwargs)\nE                      ^^^^^^^^^^^^^^^^^^^^^\nE             File \"/work/src/tox/tox_env/python/virtual_env/package/pyproject.py\", line 304, in perform_packaging\nE               sdist = create_session_view(sdist, self._package_temp_path, self.core[\"tox_root\"])\nE                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE             File \"/work/src/tox/util/file_view.py\", line 22, in create_session_view\nE               _ensure_private_staging_path(temp_path, trust_root, os.geteuid())\nE             File \"/work/src/tox/util/file_view.py\", line 58, in _ensure_private_staging_path\nE               raise PermissionError(msg)\nE           PermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_rejected_staging_dir_is_a0/p/.tox/.tmp/package can be changed by another account\nE           .pkg: _exit> python /opt/venv/lib/python3.12/site-packages/pyproject_api/_backend.py True backend\nE             py: FAIL code 2 (0.09 seconds)\nE             evaluation failed :( (0.15 seconds)\n\ntests/util/test_file_view_staging_permissions.py:417: AssertionError\n=========================== short test summary info ============================\nFAILED tests/util/test_file_view_staging_permissions.py::test_work_dir_outside_project_does_not_check_its_parents\nFAILED tests/util/test_file_view_staging_permissions.py::test_rejection_names_offending_dir_owner_and_mode\nFAILED tests/util/test_file_view_staging_permissions.py::test_symlinked_staging_path_is_rejected\nFAILED tests/util/test_file_view_staging_permissions.py::test_rejected_staging_dir_is_a_clean_env_failure\n4 failed, 12 passed, 2 skipped in 0.44s\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_created_staging_dirs_are_owner_only_for_any_umask",
+      "behaviour": "Staging a package creates the missing .tox/.tmp and .tox/.tmp/package directories owner-only and succeeds whatever the umask.",
+      "topic": "Permissions of staging directories tox creates",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_umask_002_no_longer_breaks_package_staging",
+      "behaviour": "With a umask of 002 a package is staged into .tox/.tmp/package instead of being rejected.",
+      "topic": "",
+      "role": "NewBehaviour",
+      "basis": "Stated",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_only_missing_dirs_are_tightened_existing_work_dir_untouched",
+      "behaviour": "Only the staging directories that are missing are created owner-only, an existing work directory keeps its mode.",
+      "topic": "Which directories get tightened",
+      "role": "NewBehaviour",
+      "basis": "Answered",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_group_writable_project_and_parents_are_trusted",
+      "behaviour": "Group or world writable directories at or above the tox root are trusted and left unchanged.",
+      "topic": "Directories at or above the tox root",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_work_dir_outside_project_does_not_check_its_parents",
+      "behaviour": "A staging path outside the tox root only has its staging directories checked and tightened, not the parents.",
+      "topic": "Custom work_dir outside the project root",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_staged_package_file_keeps_readable_mode",
+      "behaviour": "The staged package file is not made owner-only, it stays readable by group and others.",
+      "topic": "Permissions of staged package files",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_tightening_prints_no_warning",
+      "behaviour": "Creating the staging directories owner-only happens without any warning being logged or printed.",
+      "topic": "Notification when tightening permissions",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_other_tox_content_still_follows_umask",
+      "behaviour": "After staging, the process umask is unchanged so other directories made in .tox still follow it.",
+      "topic": "Other .tox contents",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_existing_group_writable_staging_dir_is_left_as_is",
+      "behaviour": "An existing group writable staging directory from an earlier run is not tightened and is rejected.",
+      "topic": "Existing group/world-writable staging dirs left by earlier runs",
+      "role": "Guard",
+      "basis": "Answered",
+      "base": "Passed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_untightenable_staging_dir_stops_with_same_error",
+      "behaviour": "When a staging directory cannot be made private, the same staging path error is raised and nothing is staged.",
+      "topic": "chmod not permitted",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Passed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_rejection_names_offending_dir_owner_and_mode",
+      "behaviour": "The rejection message keeps its wording and adds the offending directory with its owner, mode and a hint.",
+      "topic": "Error message",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_staging_dir_owned_by_other_account_is_rejected",
+      "behaviour": "A staging directory owned by another account is rejected and its ownership and mode are not changed.",
+      "topic": "Directory owned by another account",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Errored",
+      "gold": "Errored"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_sticky_world_writable_dir_is_accepted",
+      "behaviour": "A world writable directory with the sticky bit set on the way to the staging path is accepted and left unchanged.",
+      "topic": "Sticky world-writable ancestors such as /tmp",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Passed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_symlinked_staging_path_is_rejected",
+      "behaviour": "A staging path that is a symlink is rejected and nothing is staged through it.",
+      "topic": "Symlinked staging path",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_windows_staging_skips_ownership_checks",
+      "behaviour": "On Windows a package is staged without any ownership or mode check.",
+      "topic": "Windows / no POSIX ownership",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Errored",
+      "gold": "Errored"
+    },
+    {
+      "test": "tests/util/test_file_view_staging_permissions.py::test_rejected_staging_dir_is_a_clean_env_failure",
+      "behaviour": "A rejected staging directory fails the environment with the path in the output and no internal error traceback.",
+      "topic": "How the remaining rejection is reported",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    }
+  ]
+}

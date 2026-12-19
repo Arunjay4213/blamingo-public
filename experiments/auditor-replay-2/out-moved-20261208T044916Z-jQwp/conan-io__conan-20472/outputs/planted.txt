@@ -1,0 +1,20 @@
+FF.                                                                      [100%]
+=================================== FAILURES ===================================
+__________ test_variables_present_before_a_request_are_kept_after_it ___________
+tests/unittests/client/rest/test_requester_keeps_environment.py:75: in test_variables_present_before_a_request_are_kept_after_it
+    assert os.environ.get("http_proxy") == UNREACHABLE_PROXY
+E   AssertionError: assert None == 'http://127.0.0.1:9'
+E    +  where None = get('http_proxy')
+E    +    where get = environ({'PATH': '/opt/venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin', 'HOSTNAM...onment.py::test_variables_present_before_a_request_are_kept_after_it (call)', 'CONAN_TEST_SYSTEM_VAR': 'system-value'}).get
+E    +      where environ({'PATH': '/opt/venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin', 'HOSTNAM...onment.py::test_variables_present_before_a_request_are_kept_after_it (call)', 'CONAN_TEST_SYSTEM_VAR': 'system-value'}) = os.environ
+_______ test_variable_defined_by_another_thread_during_a_request_is_kept _______
+tests/unittests/client/rest/test_requester_keeps_environment.py:99: in test_variable_defined_by_another_thread_during_a_request_is_kept
+    assert os.environ.get("http_proxy") == UNREACHABLE_PROXY
+E   AssertionError: assert None == 'http://127.0.0.1:9'
+E    +  where None = get('http_proxy')
+E    +    where get = environ({'PATH': '/opt/venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin', 'HOSTNAM...ned_by_another_thread_during_a_request_is_kept (call)', 'CONAN_TEST_DEFINED_DURING_REQUEST': 'defined-during-request'}).get
+E    +      where environ({'PATH': '/opt/venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin', 'HOSTNAM...ned_by_another_thread_during_a_request_is_kept (call)', 'CONAN_TEST_DEFINED_DURING_REQUEST': 'defined-during-request'}) = os.environ
+=========================== short test summary info ============================
+FAILED tests/unittests/client/rest/test_requester_keeps_environment.py::test_variables_present_before_a_request_are_kept_after_it
+FAILED tests/unittests/client/rest/test_requester_keeps_environment.py::test_variable_defined_by_another_thread_during_a_request_is_kept
+2 failed, 1 passed in 2.10s

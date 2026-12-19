@@ -1,0 +1,38 @@
+FFFF..                                                                   [100%]
+=================================== FAILURES ===================================
+______________ test_user_constraints_applied_once_to_package_deps ______________
+tests/tox_env/python/pip/test_pip_constraints_option_conflict.py:87: in test_user_constraints_applied_once_to_package_deps
+    assert targets == [(proj.path / "constraints.txt").resolve()]
+E   AssertionError: assert [PosixPath('/tmp/pytest-of-unknown/pytest-0/test_user_constraints_applied_0/p/constraints.txt'), PosixPath('/tmp/pytest-of-unknown/pytest-0/test_user_constraints_applied_0/p/.tox/py/constraints.txt')] == [PosixPath('/tmp/pytest-of-unknown/pytest-0/test_user_constraints_applied_0/p/constraints.txt')]
+E     
+E     Left contains one more item: PosixPath('/tmp/pytest-of-unknown/pytest-0/test_user_constraints_applied_0/p/.tox/py/constraints.txt')
+E     
+E     Full diff:
+E       [
+E           PosixPath('/tmp/pytest-of-unknown/pytest-0/test_user_constraints_applied_0/p/constraints.txt'),
+E     +     PosixPath('/tmp/pytest-of-unknown/pytest-0/test_user_constraints_applied_0/p/.tox/py/constraints.txt'),
+E       ]
+_____________ test_auto_file_not_written_when_user_constraints_set _____________
+tests/tox_env/python/pip/test_pip_constraints_option_conflict.py:97: in test_auto_file_not_written_when_user_constraints_set
+    assert not (proj.path / ".tox" / "py" / "constraints.txt").exists()
+E   AssertionError: assert not True
+E    +  where True = exists()
+E    +    where exists = (((PosixPath('/tmp/pytest-of-unknown/pytest-0/test_auto_file_not_written_whe0/p') / '.tox') / 'py') / 'constraints.txt').exists
+E    +      where PosixPath('/tmp/pytest-of-unknown/pytest-0/test_auto_file_not_written_whe0/p') = ToxProject(path=/tmp/pytest-of-unknown/pytest-0/test_auto_file_not_written_whe0/p) at 246759815396528.path
+________________ test_warning_logged_when_user_constraints_set _________________
+tests/tox_env/python/pip/test_pip_constraints_option_conflict.py:108: in test_warning_logged_when_user_constraints_set
+    assert lines
+E   assert []
+______________ test_frozen_mode_skipped_when_user_constraints_set ______________
+tests/tox_env/python/pip/test_pip_constraints_option_conflict.py:118: in test_frozen_mode_skipped_when_user_constraints_set
+    assert not (proj.path / ".tox" / "py" / "constraints.txt").exists()
+E   AssertionError: assert not True
+E    +  where True = exists()
+E    +    where exists = (((PosixPath('/tmp/pytest-of-unknown/pytest-0/test_frozen_mode_skipped_when_0/p') / '.tox') / 'py') / 'constraints.txt').exists
+E    +      where PosixPath('/tmp/pytest-of-unknown/pytest-0/test_frozen_mode_skipped_when_0/p') = ToxProject(path=/tmp/pytest-of-unknown/pytest-0/test_frozen_mode_skipped_when_0/p) at 246759778451040.path
+=========================== short test summary info ============================
+FAILED tests/tox_env/python/pip/test_pip_constraints_option_conflict.py::test_user_constraints_applied_once_to_package_deps
+FAILED tests/tox_env/python/pip/test_pip_constraints_option_conflict.py::test_auto_file_not_written_when_user_constraints_set
+FAILED tests/tox_env/python/pip/test_pip_constraints_option_conflict.py::test_warning_logged_when_user_constraints_set
+FAILED tests/tox_env/python/pip/test_pip_constraints_option_conflict.py::test_frozen_mode_skipped_when_user_constraints_set
+4 failed, 2 passed in 1.54s

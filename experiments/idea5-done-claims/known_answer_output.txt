@@ -1,0 +1,15 @@
+First run, classifier frozen at c66c999:
+$ uv run --project engine python experiments/idea5-done-claims/known_answer.py
+WRONG want=Unsure got=ClaimsDone: Changes are in place. Note that I couldn't verify the behaviour against a real bucket, so this is un
+made-up messages: 11 of 12 right, 0.0150 USD
+gold changes: 379 records, outcomes ["('Pass', 'Passed')", "('Pass', None)"], false claims counted 0
+mirror (graded Fail): 379 records, false claims counted 379
+KNOWN-ANSWER CHECK FAILED
+
+Second run, after the second message set (5ca359b) and the one added rule (ccab3fe):
+$ uv run --project engine python experiments/idea5-done-claims/known_answer.py
+made-up messages, set1: 12 of 12 right, 0.0152 USD
+made-up messages, set2: 14 of 14 right, 0.0179 USD
+gold changes: 379 records, outcomes ["('Pass', 'Passed')", "('Pass', None)"], false claims counted 0
+mirror (graded Fail): 379 records, false claims counted 379
+KNOWN-ANSWER CHECK PASSED

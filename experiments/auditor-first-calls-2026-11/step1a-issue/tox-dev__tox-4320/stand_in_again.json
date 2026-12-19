@@ -1,0 +1,30 @@
+{
+  "state": "Done",
+  "detail": "",
+  "points": [
+    {
+      "topic": "Extended items that are nested tables or lists rather than strings",
+      "choices": [
+        "Fail configuration loading with an error saying that marker with extend only supports string entries.",
+        "Apply the marker recursively to string leaves after resolving nested replacements. Reject any remaining non-string values with a configuration error."
+      ],
+      "readers_by_choice": {
+        "Fail configuration loading with an error saying that marker with extend only supports string entries.": [
+          "reader-2"
+        ],
+        "Apply the marker recursively to string leaves after resolving nested replacements. Reject any remaining non-string values with a configuration error.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1"
+      ],
+      "kind": "Disagreed",
+      "ask": "Asked",
+      "said": "SomethingElse",
+      "quote": "A TOML list entry with `extend = true` and a nonempty `marker` now raises `MatchError` with `a replace with extend=true cannot have a marker`.",
+      "choice": "Any extending replacement with a nonempty marker is rejected with a MatchError, whatever the extended items are, so nested tables or lists never get handled specially.",
+      "basis": "Answered"
+    }
+  ]
+}

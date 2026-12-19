@@ -1,0 +1,18 @@
+fails on main:  test_tasks.WholeSuiteSample.test_the_whole_suite_is_measured_at_a_seeded_sample_of_bases_not_one
+    ImportError: Failed to import test module: test_tasks
+fails on main:  test_signals.LintCommands.test_every_name_of_a_gated_tool_gives_the_ci_one
+    AssertionError: 'RUN uv pip install --quiet --python /opt/venv/bin/python ruff==0.17.3' not found in 'RUN /usr/local/bin/python3 -m pip install --no-cache-dir --disable-pip-version-check --target /opt/pre-commit-ruff ruf
+fails on main:  test_gate.HookChecks.test_where_pre_commit_ci_pushes_fixes_the_change_is_judged_after_them
+    AttributeError: <module 'blamingo_engine.hooks' from '/tmp/claude-1000/-home-ubuntu-blamingo-orch/750d26dd-6446-4fda-8fc9-c2e757381555/scratchpad/a234/before/engine/src/blamingo_engine/hooks.py'> does not have the attrib
+fails on main:  test_tasks.TemplateText.test_an_item_annotated_shortened_or_of_an_older_template_is_cut
+    AssertionError: 'One [38 chars]x] Changes documented as a new file in `change[207 chars]es\n' != 'One [38 chars]x] Checked the loader by hand on two names'
+fails on main:  test_overlap.CallsAtOnce.test_a_file_moved_out_of_the_workspace_is_named_when_the_call_ends
+    AssertionError: '1 file(s) of the repository are gone from the workspace: pkg/core.py.' not found in 'core.py\n'
+fails on main:  test_gate.ToxNews.test_a_name_the_bases_changelogs_rst_hook_fails_is_not_a_fragment
+    AssertionError: True is not false
+fails on main:  test_gate.RuffBaseCheck.test_the_base_check_of_a_ruff_hook_runs_over_the_tree_so_a_dirty_base_drops_it
+    AssertionError: Lists differ: [] != ['pkg/clean.py', 'pkg/dirty.py']
+fails on main:  test_tasks.OddPaths.test_a_non_ascii_path_is_read_from_a_diff_and_kept_by_mine
+    AssertionError: 'docs/über.rst' not found in ['"docs/\\303\\274ber.rst"', 'pkg/core.py']
+fails on main:  test_tasks.OddPaths.test_a_hidden_test_path_with_brackets_wins_over_the_agents_edit
+    AssertionError: 'agent\n' != 'old\n'

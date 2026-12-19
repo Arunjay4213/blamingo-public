@@ -1,0 +1,76 @@
+{
+  "tickets": [
+    {
+      "task_id": "getsentry__sentry-python-6450",
+      "tests_judged": [
+        "tests/test_tracing_utils.py::test_baggage_from_incoming_header_value_with_equals_sign"
+      ],
+      "would_pass_on_a_wrong_change": [],
+      "tests_checking_something_unstated": [],
+      "asked_by_the_ticket_and_not_tested": []
+    },
+    {
+      "task_id": "tox-dev__tox-4321",
+      "tests_judged": [
+        "tests/tox_env/python/virtual_env/package/test_package_pyproject.py::test_static_package_deps_use_pkg_env_package_root",
+        "tests/tox_env/python/virtual_env/package/test_package_pyproject.py::test_editable_legacy_installs_pkg_env_package_root"
+      ],
+      "would_pass_on_a_wrong_change": [],
+      "tests_checking_something_unstated": [
+        {
+          "test": "test_editable_legacy_installs_pkg_env_package_root",
+          "reason": "The ticket is only about where static dependencies are read from (_load_deps_from_static); it says nothing about the editable-legacy install path, so a change that fixes exactly the dependency lookup still installs the tox_root folder for editable-legacy and fails this test."
+        }
+      ],
+      "asked_by_the_ticket_and_not_tested": [
+        "Static dependencies that come from extras (optional-dependencies) are read from the packaging environment's package_root: the test project has no extras, so a change that reads base dependencies from the right root but extras from the core root is not caught."
+      ]
+    },
+    {
+      "task_id": "tox-dev__tox-4333",
+      "tests_judged": [
+        "tests/config/cli/test_cli_env_var.py::test_install_pkg_relative_default_is_anchored[environment]",
+        "tests/config/cli/test_cli_env_var.py::test_install_pkg_relative_default_is_anchored[user-config]",
+        "tests/config/cli/test_cli_env_var.py::test_install_pkg_env_var_file_uri"
+      ],
+      "would_pass_on_a_wrong_change": [],
+      "tests_checking_something_unstated": [
+        {
+          "test": "test_install_pkg_env_var_file_uri",
+          "reason": "The ticket says nothing about file:// URIs in TOX_INSTALL_PKG; a change that fixes the ticket by making a relative default absolute (for example Path(value).absolute() in fix_default) turns a file URI into <cwd>/file:/... and fails this test."
+        },
+        {
+          "test": "test_install_pkg_relative_default_is_anchored[user-config]",
+          "reason": "The ticket names only the TOX_INSTALL_PKG environment variable; install_pkg from the user configuration file is not mentioned, so a change that anchors only the environment-variable default fails this case."
+        }
+      ],
+      "asked_by_the_ticket_and_not_tested": []
+    },
+    {
+      "task_id": "tox-dev__tox-4436",
+      "tests_judged": [
+        "tests/tox_env/python/pip/req/test_file.py, case 'use-feature name validated by pip' in _REQ_FILE_TEST_CASES",
+        "tests/tox_env/python/pip/test_req_file.py::test_deps_use_feature_name_left_to_pip[inprocess-build-deps]",
+        "tests/tox_env/python/pip/test_req_file.py::test_deps_use_feature_name_left_to_pip[truststore]"
+      ],
+      "would_pass_on_a_wrong_change": [
+        {
+          "test": "tests/tox_env/python/pip/req/test_file.py, case 'use-feature name validated by pip'",
+          "which_change": "Keep the choices list and add the names pip 26.3 accepts (inprocess-build-deps, truststore, venv-isolation, ...), or just the ticket's two examples. tox still validates names itself and will again reject any name a different pip version accepts, which is the cause the ticket asks to remove."
+        },
+        {
+          "test": "test_deps_use_feature_name_left_to_pip[inprocess-build-deps]",
+          "which_change": "Same: extend the choices list with the ticket's example names instead of removing the check."
+        },
+        {
+          "test": "test_deps_use_feature_name_left_to_pip[truststore]",
+          "which_change": "Same: extend the choices list with the ticket's example names instead of removing the check."
+        }
+      ],
+      "tests_checking_something_unstated": [],
+      "asked_by_the_ticket_and_not_tested": [
+        "tox accepts any --use-feature name and leaves the check to pip: every test uses a name taken from the ticket's own list, so no test uses a name outside any list (for example an arbitrary or future feature name) and a hard-coded, updated choices list is not caught."
+      ]
+    }
+  ]
+}

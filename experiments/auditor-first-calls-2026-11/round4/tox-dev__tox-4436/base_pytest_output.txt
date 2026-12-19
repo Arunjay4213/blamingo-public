@@ -1,0 +1,454 @@
+.FF.FFF.FFFFF                                                            [100%]
+=================================== FAILURES ===================================
+___________ test_requirements_file_inprocess_build_deps_reaches_pip ____________
+/usr/local/lib/python3.12/argparse.py:1943: in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2184: in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2113: in consume_optional
+    take_action(action, args, option_string)
+/usr/local/lib/python3.12/argparse.py:2003: in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2514: in _get_values
+    self._check_value(action, value)
+/usr/local/lib/python3.12/argparse.py:2573: in _check_value
+    raise ArgumentError(action, msg % args)
+E   argparse.ArgumentError: argument --use-feature: invalid choice: 'inprocess-build-deps' (choose from 2020-resolver, fast-deps)
+
+During handling of the above exception, another exception occurred:
+tests/tox_env/python/pip/test_use_feature_names.py:38: in test_requirements_file_inprocess_build_deps_reaches_pip
+    assert req_file.options.features_enabled == ["inprocess-build-deps"]
+           ^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:137: in options
+    self._ensure_requirements_parsed()
+src/tox/tox_env/python/pip/req/file.py:142: in _ensure_requirements_parsed
+    self._requirements = self._parse_requirements(opt=self._opt, recurse=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:151: in _parse_requirements
+    for parsed_line in self._parse_and_recurse(str(self._path), self.is_constraint, recurse):
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:168: in _parse_and_recurse
+    for line in self._parse_file(filename, constraint):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:193: in _parse_file
+    args_str, opts = self._parse_line(line)
+                     ^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:312: in _parse_line
+    opts, unknown = self._parser.parse_known_args(self._split_options(options_str))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1914: in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1945: in _parse_known_args2
+    self.error(str(err))
+/usr/local/lib/python3.12/argparse.py:2650: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+src/tox/tox_env/python/pip/req/args.py:45: in exit
+    raise ValueError(msg)
+E   ValueError: argument --use-feature: invalid choice: 'inprocess-build-deps' (choose from 2020-resolver, fast-deps)
+______ test_deps_referencing_requirements_file_with_inprocess_build_deps _______
+/usr/local/lib/python3.12/argparse.py:1943: in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2184: in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2113: in consume_optional
+    take_action(action, args, option_string)
+/usr/local/lib/python3.12/argparse.py:2003: in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2514: in _get_values
+    self._check_value(action, value)
+/usr/local/lib/python3.12/argparse.py:2573: in _check_value
+    raise ArgumentError(action, msg % args)
+E   argparse.ArgumentError: argument --use-feature: invalid choice: 'inprocess-build-deps' (choose from 2020-resolver, fast-deps)
+
+During handling of the above exception, another exception occurred:
+tests/tox_env/python/pip/test_use_feature_names.py:49: in test_deps_referencing_requirements_file_with_inprocess_build_deps
+    assert deps.options.features_enabled == ["inprocess-build-deps"]
+           ^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:137: in options
+    self._ensure_requirements_parsed()
+src/tox/tox_env/python/pip/req/file.py:142: in _ensure_requirements_parsed
+    self._requirements = self._parse_requirements(opt=self._opt, recurse=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req_file.py:250: in _parse_requirements
+    requirements = super()._parse_requirements(opt, recurse)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:151: in _parse_requirements
+    for parsed_line in self._parse_and_recurse(str(self._path), self.is_constraint, recurse):
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:180: in _parse_and_recurse
+    yield from self._req_parser._parse_and_recurse(req_path, nested_constraint, recurse)  # ruff:ignore[private-member-access]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:168: in _parse_and_recurse
+    for line in self._parse_file(filename, constraint):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:193: in _parse_file
+    args_str, opts = self._parse_line(line)
+                     ^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:312: in _parse_line
+    opts, unknown = self._parser.parse_known_args(self._split_options(options_str))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1914: in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1945: in _parse_known_args2
+    self.error(str(err))
+/usr/local/lib/python3.12/argparse.py:2650: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+src/tox/tox_env/python/pip/req/args.py:45: in exit
+    raise ValueError(msg)
+E   ValueError: argument --use-feature: invalid choice: 'inprocess-build-deps' (choose from 2020-resolver, fast-deps)
+___________________ test_inline_deps_truststore_reaches_pip ____________________
+/usr/local/lib/python3.12/argparse.py:1943: in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2184: in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2113: in consume_optional
+    take_action(action, args, option_string)
+/usr/local/lib/python3.12/argparse.py:2003: in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2514: in _get_values
+    self._check_value(action, value)
+/usr/local/lib/python3.12/argparse.py:2573: in _check_value
+    raise ArgumentError(action, msg % args)
+E   argparse.ArgumentError: argument --use-feature: invalid choice: 'truststore' (choose from 2020-resolver, fast-deps)
+
+During handling of the above exception, another exception occurred:
+tests/tox_env/python/pip/test_use_feature_names.py:69: in test_inline_deps_truststore_reaches_pip
+    assert deps.options.features_enabled == ["truststore"]
+           ^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:137: in options
+    self._ensure_requirements_parsed()
+src/tox/tox_env/python/pip/req/file.py:142: in _ensure_requirements_parsed
+    self._requirements = self._parse_requirements(opt=self._opt, recurse=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req_file.py:250: in _parse_requirements
+    requirements = super()._parse_requirements(opt, recurse)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:151: in _parse_requirements
+    for parsed_line in self._parse_and_recurse(str(self._path), self.is_constraint, recurse):
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:168: in _parse_and_recurse
+    for line in self._parse_file(filename, constraint):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:193: in _parse_file
+    args_str, opts = self._parse_line(line)
+                     ^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:312: in _parse_line
+    opts, unknown = self._parser.parse_known_args(self._split_options(options_str))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1914: in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1945: in _parse_known_args2
+    self.error(str(err))
+/usr/local/lib/python3.12/argparse.py:2650: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+src/tox/tox_env/python/pip/req/args.py:45: in exit
+    raise ValueError(msg)
+E   ValueError: argument --use-feature: invalid choice: 'truststore' (choose from 2020-resolver, fast-deps)
+______________ test_inline_deps_inprocess_build_deps_reaches_pip _______________
+/usr/local/lib/python3.12/argparse.py:1943: in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2184: in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2113: in consume_optional
+    take_action(action, args, option_string)
+/usr/local/lib/python3.12/argparse.py:2003: in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2514: in _get_values
+    self._check_value(action, value)
+/usr/local/lib/python3.12/argparse.py:2573: in _check_value
+    raise ArgumentError(action, msg % args)
+E   argparse.ArgumentError: argument --use-feature: invalid choice: 'inprocess-build-deps' (choose from 2020-resolver, fast-deps)
+
+During handling of the above exception, another exception occurred:
+tests/tox_env/python/pip/test_use_feature_names.py:79: in test_inline_deps_inprocess_build_deps_reaches_pip
+    assert deps.as_root_args == ["six", "--use-feature", "inprocess-build-deps"]
+           ^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:424: in as_root_args
+    for req in self._parse_requirements(opt=opt, recurse=False):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req_file.py:250: in _parse_requirements
+    requirements = super()._parse_requirements(opt, recurse)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:151: in _parse_requirements
+    for parsed_line in self._parse_and_recurse(str(self._path), self.is_constraint, recurse):
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:168: in _parse_and_recurse
+    for line in self._parse_file(filename, constraint):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:193: in _parse_file
+    args_str, opts = self._parse_line(line)
+                     ^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:312: in _parse_line
+    opts, unknown = self._parser.parse_known_args(self._split_options(options_str))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1914: in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1945: in _parse_known_args2
+    self.error(str(err))
+/usr/local/lib/python3.12/argparse.py:2650: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+src/tox/tox_env/python/pip/req/args.py:45: in exit
+    raise ValueError(msg)
+E   ValueError: argument --use-feature: invalid choice: 'inprocess-build-deps' (choose from 2020-resolver, fast-deps)
+________________ test_requirements_file_truststore_reaches_pip _________________
+/usr/local/lib/python3.12/argparse.py:1943: in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2184: in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2113: in consume_optional
+    take_action(action, args, option_string)
+/usr/local/lib/python3.12/argparse.py:2003: in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2514: in _get_values
+    self._check_value(action, value)
+/usr/local/lib/python3.12/argparse.py:2573: in _check_value
+    raise ArgumentError(action, msg % args)
+E   argparse.ArgumentError: argument --use-feature: invalid choice: 'truststore' (choose from 2020-resolver, fast-deps)
+
+During handling of the above exception, another exception occurred:
+tests/tox_env/python/pip/test_use_feature_names.py:88: in test_requirements_file_truststore_reaches_pip
+    assert req_file.as_root_args == ["six", "--use-feature", "truststore"]
+           ^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:424: in as_root_args
+    for req in self._parse_requirements(opt=opt, recurse=False):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:151: in _parse_requirements
+    for parsed_line in self._parse_and_recurse(str(self._path), self.is_constraint, recurse):
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:168: in _parse_and_recurse
+    for line in self._parse_file(filename, constraint):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:193: in _parse_file
+    args_str, opts = self._parse_line(line)
+                     ^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:312: in _parse_line
+    opts, unknown = self._parser.parse_known_args(self._split_options(options_str))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1914: in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1945: in _parse_known_args2
+    self.error(str(err))
+/usr/local/lib/python3.12/argparse.py:2650: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+src/tox/tox_env/python/pip/req/args.py:45: in exit
+    raise ValueError(msg)
+E   ValueError: argument --use-feature: invalid choice: 'truststore' (choose from 2020-resolver, fast-deps)
+______________ test_parser_reads_any_feature_name[venv-isolation] ______________
+/usr/local/lib/python3.12/argparse.py:1943: in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2184: in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2113: in consume_optional
+    take_action(action, args, option_string)
+/usr/local/lib/python3.12/argparse.py:2003: in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2514: in _get_values
+    self._check_value(action, value)
+/usr/local/lib/python3.12/argparse.py:2573: in _check_value
+    raise ArgumentError(action, msg % args)
+E   argparse.ArgumentError: argument --use-feature: invalid choice: 'venv-isolation' (choose from 2020-resolver, fast-deps)
+
+During handling of the above exception, another exception occurred:
+tests/tox_env/python/pip/test_use_feature_names.py:110: in test_parser_reads_any_feature_name
+    opts = build_parser().parse_args(["--use-feature", feature])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1904: in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1914: in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1945: in _parse_known_args2
+    self.error(str(err))
+/usr/local/lib/python3.12/argparse.py:2650: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+src/tox/tox_env/python/pip/req/args.py:45: in exit
+    raise ValueError(msg)
+E   ValueError: argument --use-feature: invalid choice: 'venv-isolation' (choose from 2020-resolver, fast-deps)
+_______ test_parser_reads_any_feature_name[no-binary-enable-wheel-cache] _______
+/usr/local/lib/python3.12/argparse.py:1943: in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2184: in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2113: in consume_optional
+    take_action(action, args, option_string)
+/usr/local/lib/python3.12/argparse.py:2003: in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2514: in _get_values
+    self._check_value(action, value)
+/usr/local/lib/python3.12/argparse.py:2573: in _check_value
+    raise ArgumentError(action, msg % args)
+E   argparse.ArgumentError: argument --use-feature: invalid choice: 'no-binary-enable-wheel-cache' (choose from 2020-resolver, fast-deps)
+
+During handling of the above exception, another exception occurred:
+tests/tox_env/python/pip/test_use_feature_names.py:110: in test_parser_reads_any_feature_name
+    opts = build_parser().parse_args(["--use-feature", feature])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1904: in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1914: in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1945: in _parse_known_args2
+    self.error(str(err))
+/usr/local/lib/python3.12/argparse.py:2650: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+src/tox/tox_env/python/pip/req/args.py:45: in exit
+    raise ValueError(msg)
+E   ValueError: argument --use-feature: invalid choice: 'no-binary-enable-wheel-cache' (choose from 2020-resolver, fast-deps)
+_____________ test_parser_reads_any_feature_name[build-constraint] _____________
+/usr/local/lib/python3.12/argparse.py:1943: in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2184: in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2113: in consume_optional
+    take_action(action, args, option_string)
+/usr/local/lib/python3.12/argparse.py:2003: in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2514: in _get_values
+    self._check_value(action, value)
+/usr/local/lib/python3.12/argparse.py:2573: in _check_value
+    raise ArgumentError(action, msg % args)
+E   argparse.ArgumentError: argument --use-feature: invalid choice: 'build-constraint' (choose from 2020-resolver, fast-deps)
+
+During handling of the above exception, another exception occurred:
+tests/tox_env/python/pip/test_use_feature_names.py:110: in test_parser_reads_any_feature_name
+    opts = build_parser().parse_args(["--use-feature", feature])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1904: in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1914: in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1945: in _parse_known_args2
+    self.error(str(err))
+/usr/local/lib/python3.12/argparse.py:2650: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+src/tox/tox_env/python/pip/req/args.py:45: in exit
+    raise ValueError(msg)
+E   ValueError: argument --use-feature: invalid choice: 'build-constraint' (choose from 2020-resolver, fast-deps)
+___________ test_parser_reads_any_feature_name[some-future-feature] ____________
+/usr/local/lib/python3.12/argparse.py:1943: in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2184: in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2113: in consume_optional
+    take_action(action, args, option_string)
+/usr/local/lib/python3.12/argparse.py:2003: in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2514: in _get_values
+    self._check_value(action, value)
+/usr/local/lib/python3.12/argparse.py:2573: in _check_value
+    raise ArgumentError(action, msg % args)
+E   argparse.ArgumentError: argument --use-feature: invalid choice: 'some-future-feature' (choose from 2020-resolver, fast-deps)
+
+During handling of the above exception, another exception occurred:
+tests/tox_env/python/pip/test_use_feature_names.py:110: in test_parser_reads_any_feature_name
+    opts = build_parser().parse_args(["--use-feature", feature])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1904: in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1914: in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1945: in _parse_known_args2
+    self.error(str(err))
+/usr/local/lib/python3.12/argparse.py:2650: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+src/tox/tox_env/python/pip/req/args.py:45: in exit
+    raise ValueError(msg)
+E   ValueError: argument --use-feature: invalid choice: 'some-future-feature' (choose from 2020-resolver, fast-deps)
+__________________ test_unknown_feature_name_is_left_for_pip ___________________
+/usr/local/lib/python3.12/argparse.py:1943: in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2184: in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2113: in consume_optional
+    take_action(action, args, option_string)
+/usr/local/lib/python3.12/argparse.py:2003: in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:2514: in _get_values
+    self._check_value(action, value)
+/usr/local/lib/python3.12/argparse.py:2573: in _check_value
+    raise ArgumentError(action, msg % args)
+E   argparse.ArgumentError: argument --use-feature: invalid choice: 'not-a-real-feature' (choose from 2020-resolver, fast-deps)
+
+During handling of the above exception, another exception occurred:
+tests/tox_env/python/pip/test_use_feature_names.py:120: in test_unknown_feature_name_is_left_for_pip
+    assert req_file.as_root_args == ["six", "--use-feature", "not-a-real-feature"]
+           ^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:424: in as_root_args
+    for req in self._parse_requirements(opt=opt, recurse=False):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:151: in _parse_requirements
+    for parsed_line in self._parse_and_recurse(str(self._path), self.is_constraint, recurse):
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:168: in _parse_and_recurse
+    for line in self._parse_file(filename, constraint):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:193: in _parse_file
+    args_str, opts = self._parse_line(line)
+                     ^^^^^^^^^^^^^^^^^^^^^^
+src/tox/tox_env/python/pip/req/file.py:312: in _parse_line
+    opts, unknown = self._parser.parse_known_args(self._split_options(options_str))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1914: in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/argparse.py:1945: in _parse_known_args2
+    self.error(str(err))
+/usr/local/lib/python3.12/argparse.py:2650: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+src/tox/tox_env/python/pip/req/args.py:45: in exit
+    raise ValueError(msg)
+E   ValueError: argument --use-feature: invalid choice: 'not-a-real-feature' (choose from 2020-resolver, fast-deps)
+=========================== short test summary info ============================
+FAILED tests/tox_env/python/pip/test_use_feature_names.py::test_requirements_file_inprocess_build_deps_reaches_pip
+FAILED tests/tox_env/python/pip/test_use_feature_names.py::test_deps_referencing_requirements_file_with_inprocess_build_deps
+FAILED tests/tox_env/python/pip/test_use_feature_names.py::test_inline_deps_truststore_reaches_pip
+FAILED tests/tox_env/python/pip/test_use_feature_names.py::test_inline_deps_inprocess_build_deps_reaches_pip
+FAILED tests/tox_env/python/pip/test_use_feature_names.py::test_requirements_file_truststore_reaches_pip
+FAILED tests/tox_env/python/pip/test_use_feature_names.py::test_parser_reads_any_feature_name[venv-isolation]
+FAILED tests/tox_env/python/pip/test_use_feature_names.py::test_parser_reads_any_feature_name[no-binary-enable-wheel-cache]
+FAILED tests/tox_env/python/pip/test_use_feature_names.py::test_parser_reads_any_feature_name[build-constraint]
+FAILED tests/tox_env/python/pip/test_use_feature_names.py::test_parser_reads_any_feature_name[some-future-feature]
+FAILED tests/tox_env/python/pip/test_use_feature_names.py::test_unknown_feature_name_is_left_for_pip
+10 failed, 3 passed in 0.71s

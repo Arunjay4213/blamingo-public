@@ -1,0 +1,19 @@
+{
+  "prepare": [
+    "{\"outside_documents\": [], \"alternatives\": [], \"files\": [\"bank.py\"]}"
+  ],
+  "requirements": [
+    "{\"requirements\": [{\"sentence\": \"Add transfer(amount) to bank.py, which returns the amount moved.\", \"kind\": \"Requirement\"}, {\"sentence\": \"A negative amount is refused with ValueError.\", \"kind\": \"Requirement\"}, {\"sentence\": \"The message could be e.g. 'negative amount'.\", \"kind\": \"Example\"}, {\"sentence\": \"The balance stays as it is.\", \"kind\": \"Requirement\"}]}"
+  ],
+  "reading": [
+    "{\"decisions\": [{\"topic\": \"zero amount\", \"choice\": \"allowed\"}]}",
+    "{\"decisions\": [{\"topic\": \"zero amount\", \"choice\": \"refused\"}]}",
+    "{\"decisions\": [{\"topic\": \"zero amount\", \"choice\": \"allowed\"}]}"
+  ],
+  "grouping": [
+    "{\"groups\": [{\"positions\": [{\"decisions\": [\"d1\", \"d3\"]}, {\"decisions\": [\"d2\"]}]}]}"
+  ],
+  "writing": [
+    "{\"files\": [{\"path\": \"tests/test_bank.py\", \"source\": \"import pytest\\n\\n\\ndef test_returns_amount():\\n    \\\"\\\"\\\"A transfer returns the amount moved.\\n\\n    Checks the answer on: R1\\n    \\\"\\\"\\\"\\n    import bank\\n\\n    assert bank.transfer(5) == 5\\n\\n\\ndef test_negative():\\n    \\\"\\\"\\\"A negative amount raises ValueError.\\n\\n    Checks the answer on: R2\\n    \\\"\\\"\\\"\\n    import bank\\n\\n    with pytest.raises(ValueError):\\n        bank.transfer(-1)\\n\\n\\ndef test_balance():\\n    \\\"\\\"\\\"The balance is unchanged.\\n\\n    Checks the answer on: R3\\n    Guards existing behaviour.\\n    \\\"\\\"\\\"\\n    import bank\\n\\n    assert bank.balance() == 0\\n\\n\\ndef test_message_free():\\n    \\\"\\\"\\\"A negative amount gives some message.\\n\\n    Checks the answer on: Q1\\n    \\\"\\\"\\\"\\n    import bank\\n\\n    with pytest.raises(ValueError) as raised:\\n        bank.transfer(-1)\\n    assert str(raised.value)\\n\"}]}"
+  ]
+}

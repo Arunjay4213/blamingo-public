@@ -1,0 +1,18 @@
+.FF.s..                                                                  [100%]
+=================================== FAILURES ===================================
+___ test_symlinked_cache_parent_outside_work_dir_is_rejected_without_writing ___
+tests/tox_env/python/virtual_env/test_bootstrap_cache_parent.py:73: in test_symlinked_cache_parent_outside_work_dir_is_rejected_without_writing
+    assert not (victim / f"{DIGEST}.lock").exists()
+E   AssertionError: assert not True
+E    +  where True = exists()
+E    +    where exists = (PosixPath('/tmp/pytest-of-unknown/pytest-0/test_symlinked_cache_parent_ou0/victim') / '228218fcf87eeefc.lock').exists
+_______ test_symlink_to_sibling_sharing_work_dir_name_prefix_is_rejected _______
+tests/tox_env/python/virtual_env/test_bootstrap_cache_parent.py:93: in test_symlink_to_sibling_sharing_work_dir_name_prefix_is_rejected
+    assert not (sibling / f"{DIGEST}.lock").exists()
+E   AssertionError: assert not True
+E    +  where True = exists()
+E    +    where exists = (PosixPath('/tmp/pytest-of-unknown/pytest-0/test_symlink_to_sibling_sharin0/work-other') / '228218fcf87eeefc.lock').exists
+=========================== short test summary info ============================
+FAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent.py::test_symlinked_cache_parent_outside_work_dir_is_rejected_without_writing
+FAILED tests/tox_env/python/virtual_env/test_bootstrap_cache_parent.py::test_symlink_to_sibling_sharing_work_dir_name_prefix_is_rejected
+2 failed, 4 passed, 1 skipped in 0.22s

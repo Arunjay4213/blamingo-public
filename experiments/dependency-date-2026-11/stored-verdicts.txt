@@ -1,0 +1,27 @@
+3990: stored Rejected(EnvFailed) [BASE=Failed/Exited/123s] key 04f23003c49197a6
+      now Rejected(EnvFailed) [BASE=Failed/Exited/121s] key b65d635c8b3ead7d
+      detail: NeedsNetwork: BASE failed with network errors: E         WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='pypi.org', port=443): Fa
+4095: stored Rejected(EnvFailed) [BASE=Failed/Exited/26s] key 760aa2913a139bda
+      now Rejected(EnvFailed) [BASE=Failed/Exited/27s] key d03aa6939852d35a
+      detail: NeedsNetwork: BASE failed with network errors: E         WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='pypi.org', port=443): Fa
+4109: stored Rejected(EnvFailed) [BASE=Failed/Exited/27s] key 760aa2913a139bda
+      now Rejected(EnvFailed) [BASE=Failed/Exited/27s] key 4684cfb591e54932
+      detail: NeedsNetwork: BASE failed with network errors: E         WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='pypi.org', port=443): Fa
+4126: stored Rejected(EnvFailed) [BASE=Failed/Exited/15s] key 9d97196a0c961584
+      now Validated [BASE=Passed/Exited/14s RED1=Failed/Exited/14s RED2=Failed/Exited/14s GOLD1=Passed/Exited/14s GOLD2=Passed/Exited/14s] key ab3b02c78136df31
+      human change at the gate: news Passed, ruff-check Passed, ruff-format Passed; fixed tests 3
+4349: stored Rejected(EnvFailed) [BASE=Failed/Exited/10s] key e6c5aa4358ccceab
+      now Rejected(EnvFailed) [BASE=Failed/Exited/11s] key 26e103fd63b8037e
+      detail: BASE Failed: touched tests fail on old code
+4401: stored Rejected(EnvFailed) [BASE=Failed/Exited/208s] key ea2e8b25ecdf9a0c
+      now Validated [BASE=Passed/Exited/209s RED1=Failed/Exited/190s RED2=Failed/Exited/184s GOLD1=Passed/Exited/190s GOLD2=Passed/Exited/217s] key 9462fa3764338945
+      human change at the gate: news Failed (HumanChangeFails), ruff-check Passed, ruff-format Passed; fixed tests 20
+4419: stored Rejected(EnvFailed) [BASE=Failed/Exited/78s] key 7769a8842d682dce
+      now Validated [BASE=Passed/Exited/94s RED1=Failed/Exited/92s RED2=Failed/Exited/84s GOLD1=Passed/Exited/91s GOLD2=Passed/Exited/95s] key d9b997d84f861b07
+      human change at the gate: news Failed (HumanChangeFails), ruff-check Passed, ruff-format Passed; fixed tests 58
+4292: stored Rejected(NotGold) [BASE=Passed/Exited/7s RED1=Failed/Exited/7s RED2=Failed/Exited/7s GOLD1=Failed/Exited/7s GOLD2=Failed/Exited/7s] key e6c5aa4358ccceab
+      now Validated [BASE=Passed/Exited/7s RED1=Failed/Exited/7s RED2=Failed/Exited/7s GOLD1=Passed/Exited/7s GOLD2=Passed/Exited/7s] key 8d499317ba77c6ab
+      human change at the gate: news Passed, ruff-check Passed, ruff-format Passed; fixed tests 5
+4277: stored Rejected(NotRed) [BASE=Passed/Exited/6s RED1=Passed/Exited/7s RED2=Passed/Exited/7s] key e6c5aa4358ccceab
+      now Rejected(NotRed) [BASE=Passed/Exited/6s RED1=Passed/Exited/7s RED2=Passed/Exited/7s] key 8d499317ba77c6ab
+      detail: new tests pass on old code

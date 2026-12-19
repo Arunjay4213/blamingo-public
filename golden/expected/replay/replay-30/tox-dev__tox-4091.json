@@ -1,0 +1,756 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 40875,
+   "prompt_sha256": "f83aa77a5349b88f76fc59ed67d98ed2198cb8781152ede2ed5cecf1ae632ddc",
+   "reply_sha256": "39b2296f198e115f49d60913b65d8dcc7c645c82348ebeb6e1cd8cabcf4f0331"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 6425,
+   "prompt_sha256": "9fa82b8585b4fdb15e2754239243e751e9c83a6aaef7a004911be969fa4636c4",
+   "reply_sha256": "91db70daf43babbfeddcd238b66fe3df05307e2e1de91b0bf6a58c2c6136bc53"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 94980,
+   "prompt_sha256": "dca84dd94a9295cc253804f92db084b49823523799b8e395235ba1ebd007ae33",
+   "reply_sha256": "b6a196b6e8fb2cab3e811b1c66835118e37377264f37d38e409af184ba64ba7d"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 94980,
+   "prompt_sha256": "dca84dd94a9295cc253804f92db084b49823523799b8e395235ba1ebd007ae33",
+   "reply_sha256": "f6ca7b4d88f23b37758f34126d1c0762d407c015f36359e844d6dd484becfb7d"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 94980,
+   "prompt_sha256": "dca84dd94a9295cc253804f92db084b49823523799b8e395235ba1ebd007ae33",
+   "reply_sha256": "a5109d62348278c4379002a1008d626623a5c792f9114485ffe15219e8a3d30f"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 7912,
+   "prompt_sha256": "5c25e4386b5159c6620ee4be9ba0e0ef8d3b8fec73c72a040a0c411ead0c90de",
+   "reply_sha256": "63033be20f4973c32fe29722bdaec3e3494c0774a63ca1df0479d9341c18bbc7"
+  },
+  {
+   "call": "stand_in",
+   "prompt_chars": 3876,
+   "prompt_sha256": "96176190bc645728d68e8b92361ae8ba3b6b7224d52b2ba69fcd1bf3171e9314",
+   "reply_sha256": "ebd878683b580dcba543387dc421e62da63c0ba67fb27f0c8532b4325bbd90a0"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 139992,
+   "prompt_sha256": "abf6fd6a30eac5b642ce99b79e5b2e185beae9140313e6823ec65bc9a8635e82",
+   "reply_sha256": "6bbed2713a65fb6f4dca2596910566ae48c1cffbc365eb88c5270c4ab47ca28d"
+  }
+ ],
+ "case": {
+  "edits": {
+   "edits": [
+    {
+     "first_line": 341,
+     "kind": "Removed",
+     "last_line": 347,
+     "path": "src/tox/config/sets.py",
+     "scope": "CoreConfigSet.register_config",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 31,
+     "kind": "Removed",
+     "last_line": 31,
+     "path": "src/tox/session/cmd/run/common.py",
+     "scope": "src.tox.session.cmd.run.common",
+     "scope_kind": "Module",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 240,
+     "kind": "Removed",
+     "last_line": 240,
+     "path": "src/tox/session/cmd/run/common.py",
+     "scope": "execute",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 310,
+     "kind": "Removed",
+     "last_line": 310,
+     "path": "src/tox/session/cmd/run/common.py",
+     "scope": "_env_dirs",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 314,
+     "kind": "Removed",
+     "last_line": 314,
+     "path": "src/tox/session/cmd/run/common.py",
+     "scope": "_venv_redirect_enabled",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 315,
+     "kind": "Removed",
+     "last_line": 315,
+     "path": "src/tox/session/cmd/run/common.py",
+     "scope": "_venv_redirect_enabled",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 316,
+     "kind": "Negated",
+     "last_line": 316,
+     "path": "src/tox/session/cmd/run/common.py",
+     "scope": "_venv_redirect_enabled",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 317,
+     "kind": "Removed",
+     "last_line": 317,
+     "path": "src/tox/session/cmd/run/common.py",
+     "scope": "_venv_redirect_enabled",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 318,
+     "kind": "Negated",
+     "last_line": 318,
+     "path": "src/tox/session/cmd/run/common.py",
+     "scope": "_venv_redirect_enabled",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 319,
+     "kind": "Removed",
+     "last_line": 322,
+     "path": "src/tox/session/cmd/run/common.py",
+     "scope": "_venv_redirect_enabled",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 323,
+     "kind": "Removed",
+     "last_line": 323,
+     "path": "src/tox/session/cmd/run/common.py",
+     "scope": "_venv_redirect_enabled",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 324,
+     "kind": "Removed",
+     "last_line": 324,
+     "path": "src/tox/session/cmd/run/common.py",
+     "scope": "_venv_redirect_enabled",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 343,
+     "kind": "Removed",
+     "last_line": 343,
+     "path": "src/tox/session/cmd/run/common.py",
+     "scope": "_record_venv_redirect",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 344,
+     "kind": "Negated",
+     "last_line": 344,
+     "path": "src/tox/session/cmd/run/common.py",
+     "scope": "_record_venv_redirect",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 345,
+     "kind": "Removed",
+     "last_line": 345,
+     "path": "src/tox/session/cmd/run/common.py",
+     "scope": "_record_venv_redirect",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 23,
+     "kind": "Removed",
+     "last_line": 23,
+     "path": "src/tox/tox_env/api.py",
+     "scope": "src.tox.tox_env.api",
+     "scope_kind": "Module",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 319,
+     "kind": "Negated",
+     "last_line": 321,
+     "path": "src/tox/tox_env/api.py",
+     "scope": "ToxEnv._setup_env",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 322,
+     "kind": "Removed",
+     "last_line": 322,
+     "path": "src/tox/tox_env/api.py",
+     "scope": "ToxEnv._setup_env",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 323,
+     "kind": "Removed",
+     "last_line": 323,
+     "path": "src/tox/tox_env/api.py",
+     "scope": "ToxEnv._setup_env",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 358,
+     "kind": "Negated",
+     "last_line": 358,
+     "path": "src/tox/tox_env/api.py",
+     "scope": "ToxEnv._clean",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 23,
+     "kind": "Removed",
+     "last_line": 23,
+     "path": "src/tox/util/venv_redirect.py",
+     "scope": "venv_redirect_path",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 72,
+     "kind": "Negated",
+     "last_line": 72,
+     "path": "src/tox/util/venv_redirect.py",
+     "scope": "release_venv_redirect",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 73,
+     "kind": "Removed",
+     "last_line": 73,
+     "path": "src/tox/util/venv_redirect.py",
+     "scope": "release_venv_redirect",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 74,
+     "kind": "Removed",
+     "last_line": 74,
+     "path": "src/tox/util/venv_redirect.py",
+     "scope": "release_venv_redirect",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 75,
+     "kind": "Removed",
+     "last_line": 75,
+     "path": "src/tox/util/venv_redirect.py",
+     "scope": "release_venv_redirect",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 89,
+     "kind": "Removed",
+     "last_line": 94,
+     "path": "src/tox/util/venv_redirect.py",
+     "scope": "src.tox.util.venv_redirect",
+     "scope_kind": "Module",
+     "state": "Unnoticed"
+    }
+   ],
+   "left_out": [],
+   "not_edited": [
+    "docs/changelog/4091.bugfix.rst",
+    "docs/explanation.rst",
+    "docs/reference/config.rst",
+    "src/tox/tox.schema.json"
+   ],
+   "not_run": 0,
+   "not_valid_python": 0,
+   "noticed": 17,
+   "state": "Ran",
+   "unnoticed": 9
+  },
+  "repo": "tox-dev/tox",
+  "shape": {
+   "agreed": "Agreed",
+   "faults": [],
+   "proposed": [
+    {
+     "change": "New",
+     "kind": "function",
+     "name": "tox.util.venv_redirect.release_venv_redirect",
+     "signature": "(path: Path, is_ours: Callable[[Path], bool]) -> bool"
+    },
+    {
+     "change": "New",
+     "kind": "function",
+     "name": "tox.util.venv_redirect.venv_redirect_path",
+     "signature": "(root: Path) -> Path"
+    }
+   ],
+   "state": "Offered"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 8,
+     "usd": 0.0
+    }
+   },
+   "calls": 8,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Answered",
+     "name": "Q1",
+     "text": "The ticket offers a choice: record_venv_redirect / the venv-redirect machinery should detect that a configured tox environment's envdir collides with the .venv redirect path and skip writing the redirect file (or defer/refuse) in that case, and/or. The people of the change settled it: skip writing the redirect when an envdir collides with .venv. In their words: \"`venv_redirect` now defaults to unset, and tox then writes the redirect file unless a tox environment lives at `.venv`.\""
+    },
+    {
+     "basis": "Answered",
+     "name": "Q2",
+     "text": "The ticket offers a choice: Info._write() (and any other code path that creates an env dir) should handle the case where the target path already exists as a file left over from an unrelated feature, by either removing it first (if it recognizes it's tox's own .venv redirect) or raising a clear, actionable error instead of an unhandled FileExistsError /internal error/traceback. The people of the change settled it as none of the choices on offer. In their words: \"When a file sits where an environment should live, tox deletes it if it is a redirect file an earlier tox run wrote, which is what 4.64.x left behind for projects hit by this bug.\""
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "Do not delete it. Fail the environment with a clear message such as '<env_dir> exists and is not a directory, remove it or change env_dir', with no traceback."
+     ],
+     "topic": "Env dir path occupied by a file tox did not write"
+    },
+    {
+     "choices": [
+      "Apply the same clear failure as for a user file. Never remove a symlink automatically."
+     ],
+     "topic": "Env dir path occupied by a symlink or other non-directory"
+    },
+    {
+     "choices": [
+      "Report it as a normal environment failure ('<env>: FAIL code 1', exit code 1) instead of 'internal error' with exit code 2."
+     ],
+     "topic": "Exit code and status for the non-tox file case"
+    },
+    {
+     "choices": [
+      "Report it as a handled env failure (FAIL code 1) with a message naming the path and the OS error, not as an internal error."
+     ],
+     "topic": "Failure to remove the stale redirect file"
+    },
+    {
+     "choices": [
+      "Compare normalized absolute paths, so differences such as trailing slashes, '..' segments or a relative toxinidir still count as a collision."
+     ],
+     "topic": "How paths are compared for the collision check"
+    },
+    {
+     "choices": [
+      "Apply the same rule as normal setup: remove only a tox-written redirect file, otherwise fail with the clear error rather than silently unlinking the user's file."
+     ],
+     "topic": "Recreate (-r) when the envdir is an unrecognised file"
+    },
+    {
+     "choices": [
+      "Keep the existing rule: if .venv is a directory, leave it alone and write no redirect file."
+     ],
+     "topic": "Redirect behaviour once the .venv environment exists"
+    },
+    {
+     "choices": [
+      "Still remove a recognised tox-written redirect file that blocks the envdir, even if venv_redirect is now false, because an earlier run may have written it."
+     ],
+     "topic": "Removing a stale redirect file when venv_redirect is disabled"
+    },
+    {
+     "choices": [
+      "Skip silently at default verbosity and log a debug-level message only. No warning, because the .venv environment directory already serves editors."
+     ],
+     "topic": "Reporting the skipped redirect"
+    },
+    {
+     "choices": [
+      "Check the environment's env_dir for any path, not only .venv, so every 'exists as a file' case gives the clear error instead of a FileExistsError traceback."
+     ],
+     "topic": "Scope of the file-in-the-way check"
+    },
+    {
+     "choices": [
+      "Before creating the environment, delete a .venv file that tox wrote and proceed normally. A file counts as tox-written if it is a readable redirect file whose target is a known tox env dir or lies inside work_dir. Log the deletion at warning level, e.g. 'remove stale .venv redirect file <path>'."
+     ],
+     "topic": "Stale tox-written redirect file occupying an env dir"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [],
+     "state": "HeldAtTheSeal",
+     "told": ""
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "Sealable",
+   "files": {
+    "tests/session/cmd/test_venv_redirect_envdir_collision.py": "from __future__ import annotations\n\nfrom typing import TYPE_CHECKING\n\nif TYPE_CHECKING:\n    from tox.pytest import ToxProjectCreator\n\nPLAIN_INI = \"\"\"\n[tox]\nenvlist = fix_lint\nskipsdist = true\n\n[testenv:fix_lint]\nskip_install = true\ncommands = python -c \"print('fix_lint ran')\"\n\"\"\"\n\nCOLLIDE_INI = \"\"\"\n[tox]\nenvlist = fix_lint\nskipsdist = true\n\n[testenv:fix_lint]\nskip_install = true\ncommands = python -c \"print('fix_lint ran')\"\n\n[testenv:dev]\nskip_install = true\nenvdir = {toxinidir}/.venv\ncommands = python -c \"print('dev ran')\"\n\"\"\"\n\n\ndef test_default_writes_redirect_when_no_env_lives_at_dot_venv(tox_project: ToxProjectCreator) -> None:\n    \"\"\"With venv_redirect left unset and no environment at .venv, a run writes the .venv redirect file.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    project = tox_project({\"tox.ini\": PLAIN_INI})\n\n    outcome = project.run(\"r\", \"-e\", \"fix_lint\")\n\n    outcome.assert_success()\n    assert \"fix_lint ran\" in outcome.out\n    file = project.path / \".venv\"\n    assert file.is_file()\n    assert file.read_text(encoding=\"utf-8\").strip() == \".tox/fix_lint\"\n\n\ndef test_default_skips_redirect_when_an_env_lives_at_dot_venv(tox_project: ToxProjectCreator) -> None:\n    \"\"\"With venv_redirect left unset and an environment configured at .venv, no redirect file is written and that environment then runs.\n\n    Checks the answer on: Q1\n    \"\"\"\n    project = tox_project({\"tox.ini\": COLLIDE_INI})\n\n    first = project.run(\"r\", \"-e\", \"fix_lint\")\n\n    first.assert_success()\n    assert \"fix_lint ran\" in first.out\n    assert not (project.path / \".venv\").exists()\n\n    second = project.run(\"r\", \"-e\", \"dev\")\n\n    second.assert_success()\n    assert \"dev ran\" in second.out\n    assert (project.path / \".venv\").is_dir()\n    assert (project.path / \".venv\" / \"pyvenv.cfg\").is_file()\n\n\ndef test_env_at_dot_venv_replaces_leftover_tox_redirect_file(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A .venv redirect file left by an earlier tox run is deleted so the environment configured at .venv is created and runs.\n\n    Checks the answer on: Q2\n    \"\"\"\n    project = tox_project({\"tox.ini\": PLAIN_INI})\n    project.run(\"r\", \"-e\", \"fix_lint\").assert_success()\n    leftover = project.path / \".venv\"\n    assert leftover.is_file()\n\n    (project.path / \"tox.ini\").write_text(COLLIDE_INI, encoding=\"utf-8\")\n    outcome = project.run(\"r\", \"-e\", \"dev\")\n\n    outcome.assert_success()\n    assert \"dev ran\" in outcome.out\n    assert leftover.is_dir()\n    assert (leftover / \"pyvenv.cfg\").is_file()\n\n\ndef test_env_at_dot_venv_keeps_foreign_file(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A .venv file that points outside anything tox owns is not deleted when the environment at .venv is set up.\n\n    Checks the answer on: Q2\n    Guards existing behaviour.\n    \"\"\"\n    project = tox_project({\"tox.ini\": COLLIDE_INI})\n    foreign = project.path / \".venv\"\n    content = f\"{project.path.parent / 'elsewhere-env'}\\n\"\n    foreign.write_text(content, encoding=\"utf-8\")\n\n    project.run(\"r\", \"-e\", \"dev\")\n\n    assert foreign.is_file()\n    assert foreign.read_text(encoding=\"utf-8\") == content\n",
+    "tests/util/test_venv_redirect_release.py": "from __future__ import annotations\n\nfrom pathlib import Path\n\nfrom tox.util.venv_redirect import record_venv_redirect\n\n\ndef test_record_writes_redirect_file_at_project_root(tmp_path: Path) -> None:\n    \"\"\"Recording a redirect writes a .venv file at the project root holding the relative environment path.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    record_venv_redirect(tmp_path, tmp_path / \".tox\" / \"fix_lint\", lambda _: True)\n\n    file = tmp_path / \".venv\"\n    assert file.is_file()\n    assert file.read_text(encoding=\"utf-8\") == \".tox/fix_lint\\n\"\n\n\ndef test_venv_redirect_path_is_dot_venv_under_root(tmp_path: Path) -> None:\n    \"\"\"The redirect path of a project root is the .venv entry directly under that root.\n\n    Checks the answer on: Q1\n    \"\"\"\n    from tox.util.venv_redirect import venv_redirect_path\n\n    assert venv_redirect_path(tmp_path) == tmp_path / \".venv\"\n\n\ndef test_release_deletes_redirect_file_tox_wrote(tmp_path: Path) -> None:\n    \"\"\"A redirect file that tox wrote, sitting where an environment should live, is deleted and reported as released.\n\n    Checks the answer on: Q2\n    \"\"\"\n    from tox.util.venv_redirect import release_venv_redirect\n\n    file = tmp_path / \".venv\"\n    file.write_text(\".tox/fix_lint\\n\", encoding=\"utf-8\")\n\n    assert release_venv_redirect(file, lambda _: True) is True\n    assert not file.exists()\n\n\ndef test_release_keeps_redirect_file_not_written_by_tox(tmp_path: Path) -> None:\n    \"\"\"A redirect file whose target tox does not own is left in place and reported as not released.\n\n    Checks the answer on: Q2\n    \"\"\"\n    from tox.util.venv_redirect import release_venv_redirect\n\n    file = tmp_path / \".venv\"\n    file.write_text(\"/somewhere/else/env\\n\", encoding=\"utf-8\")\n\n    assert release_venv_redirect(file, lambda _: False) is False\n    assert file.is_file()\n    assert file.read_text(encoding=\"utf-8\") == \"/somewhere/else/env\\n\"\n\n\ndef test_release_leaves_a_directory_alone(tmp_path: Path) -> None:\n    \"\"\"A directory where an environment should live is not a redirect file, so it is kept and not reported as released.\n\n    Checks the answer on: Q2\n    \"\"\"\n    from tox.util.venv_redirect import release_venv_redirect\n\n    folder = tmp_path / \".venv\"\n    folder.mkdir()\n    (folder / \"pyvenv.cfg\").write_text(\"home = x\\n\", encoding=\"utf-8\")\n\n    assert release_venv_redirect(folder, lambda _: True) is False\n    assert folder.is_dir()\n    assert (folder / \"pyvenv.cfg\").is_file()\n"
+   },
+   "files_left_out": [
+    {
+     "path": "src/tox/tox_env/python/virtual_env/api.py",
+     "reason": "InPartForSize"
+    }
+   ],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [
+    {
+     "asked": "Settled",
+     "choice": "skip writing the redirect when an envdir collides with .venv",
+     "choices": [
+      "skip writing the redirect when an envdir collides with .venv",
+      "defer or refuse writing the redirect",
+      "fix the redirect writer and also handle it in Info._write()"
+     ],
+     "kind": "TicketOffersAChoice",
+     "name": "Q1",
+     "quote": "`venv_redirect` now defaults to unset, and tox then writes the redirect file unless a tox environment lives at `.venv`.",
+     "quote_from": [
+      "PullRequest"
+     ],
+     "said": "AChoice",
+     "topic": "The ticket offers a choice: record_venv_redirect / the venv-redirect machinery should detect that a configured tox environment's envdir collides with the .venv redirect path and skip writing the redirect file (or defer/refuse) in that case, and/or"
+    },
+    {
+     "asked": "Settled",
+     "choice": "Both: tox deletes the file if it is its own earlier redirect file, and for any other file it fails that environment with an error naming the file and leaves the file in place.",
+     "choices": [
+      "remove tox's own .venv redirect file before creating the env dir",
+      "raise a clear, actionable error instead of an internal error"
+     ],
+     "kind": "TicketOffersAChoice",
+     "name": "Q2",
+     "quote": "When a file sits where an environment should live, tox deletes it if it is a redirect file an earlier tox run wrote, which is what 4.64.x left behind for projects hit by this bug.",
+     "quote_from": [
+      "PullRequest"
+     ],
+     "said": "SomethingElse",
+     "topic": "The ticket offers a choice: Info._write() (and any other code path that creates an env dir) should handle the case where the target path already exists as a file left over from an unrelated feature, by either removing it first (if it recognizes it's tox's own .venv redirect) or raising a clear, actionable error instead of an unhandled FileExistsError /internal error/traceback."
+    },
+    {
+     "asked": "NobodySettledIt",
+     "choice": "",
+     "choices": [
+      "Do not write the redirect file when any configured tox environment, whether selected for this run or not, has an env_dir equal to <tox_root>/.venv. This applies even if that environment has not been created yet and even if venv_redirect_env pins a different environment.",
+      "Skip writing the .venv redirect file whenever any configured tox environment, whether selected for this run or not, has an env_dir equal to <tox_root>/.venv. Compare normalised absolute paths."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "When to skip writing the .venv redirect"
+    }
+   ],
+   "requirement_changes": [],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "record_venv_redirect / the venv-redirect machinery should detect that a configured tox environment's envdir collides with the .venv redirect path and skip writing the redirect file (or defer/refuse) in that case, and/or"
+    },
+    {
+     "kind": "Requirement",
+     "sentence": "Info._write() (and any other code path that creates an env dir) should handle the case where the target path already exists as a file left over from an unrelated feature, by either removing it first (if it recognizes it's tox's own .venv redirect) or raising a clear, actionable error instead of an unhandled FileExistsError /internal error/traceback."
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "tox-dev__tox-4091",
+  "tests": [
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "With venv_redirect left unset and no environment at .venv, a run writes the .venv redirect file.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/session/cmd/test_venv_redirect_envdir_collision.py::test_default_writes_redirect_when_no_env_lives_at_dot_venv"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "With venv_redirect left unset and an environment configured at .venv, no redirect file is written and that environment then runs.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/session/cmd/test_venv_redirect_envdir_collision.py::test_default_skips_redirect_when_an_env_lives_at_dot_venv"
+   },
+   {
+    "answer": "Q2",
+    "basis": "Answered",
+    "behaviour": "A .venv redirect file left by an earlier tox run is deleted so the environment configured at .venv is created and runs.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/session/cmd/test_venv_redirect_envdir_collision.py::test_env_at_dot_venv_replaces_leftover_tox_redirect_file"
+   },
+   {
+    "answer": "Q2",
+    "basis": "Answered",
+    "behaviour": "A .venv file that points outside anything tox owns is not deleted when the environment at .venv is set up.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/session/cmd/test_venv_redirect_envdir_collision.py::test_env_at_dot_venv_keeps_foreign_file"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "Recording a redirect writes a .venv file at the project root holding the relative environment path.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/util/test_venv_redirect_release.py::test_record_writes_redirect_file_at_project_root"
+   },
+   {
+    "answer": "Q1",
+    "basis": "Answered",
+    "behaviour": "The redirect path of a project root is the .venv entry directly under that root.",
+    "outcomes": {
+     "attempt-1": "Failed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/util/test_venv_redirect_release.py::test_venv_redirect_path_is_dot_venv_under_root"
+   },
+   {
+    "answer": "Q2",
+    "basis": "Answered",
+    "behaviour": "A redirect file that tox wrote, sitting where an environment should live, is deleted and reported as released.",
+    "outcomes": {
+     "attempt-1": "Failed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/util/test_venv_redirect_release.py::test_release_deletes_redirect_file_tox_wrote"
+   },
+   {
+    "answer": "Q2",
+    "basis": "Answered",
+    "behaviour": "A redirect file whose target tox does not own is left in place and reported as not released.",
+    "outcomes": {
+     "attempt-1": "Failed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/util/test_venv_redirect_release.py::test_release_keeps_redirect_file_not_written_by_tox"
+   },
+   {
+    "answer": "Q2",
+    "basis": "Answered",
+    "behaviour": "A directory where an environment should live is not a redirect file, so it is kept and not reported as released.",
+    "outcomes": {
+     "attempt-1": "Failed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/util/test_venv_redirect_release.py::test_release_leaves_a_directory_alone"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "",
+    "shape": "Has",
+    "tree": "gold",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Failed",
+    "shape": "Lacks",
+    "shape_failures": "FailedElsewhere",
+    "shape_missing": [
+     {
+      "detail": "tox.util.venv_redirect.release_venv_redirect has the parameter `env` where the agreed signature has `path`, and the agreed signature is (path: Path, is_ours: Callable[[Path], bool]) -> bool.",
+      "difference": "SignatureDiffers",
+      "name": "tox.util.venv_redirect.release_venv_redirect"
+     },
+     {
+      "detail": "tox.util.venv_redirect.venv_redirect_path is not in the change's code: the module tox.util.venv_redirect has no venv_redirect_path.",
+      "difference": "Missing",
+      "name": "tox.util.venv_redirect.venv_redirect_path"
+     }
+    ],
+    "tree": "attempt",
+    "verdict": "Failed"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "9aa6e3ef5fa501ab56532d2bc4ac2c7b0137ffbcdf87a5daa6b9f2090ff9880a",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 1,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 1,
+      "sealed": "Failed"
+     }
+    ],
+    "total": 1
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 1,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 1,
+      "sealed": "NoStatedTest"
+     }
+    ],
+    "total": 1
+   },
+   "by_ending": {
+    "Sealable": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "Ran": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 17,
+    "total": 26,
+    "unnoticed": 9
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 9,
+    "tests": 9
+   },
+   "spend": {
+    "calls": 8,
+    "usd": 0.0
+   }
+  }
+ }
+}

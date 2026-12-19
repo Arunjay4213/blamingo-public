@@ -1,0 +1,147 @@
+{
+  "task_id": "zarr-developers__zarr-python-4480",
+  "repo": "zarr-developers/zarr-python",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "StepFailed",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "outline": "Whole",
+    "files_left_out": [
+      {
+        "path": "src/zarr/core/metadata/v3.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/zarr/abc/codec.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/zarr/core/codec_pipeline.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/zarr/core/chunk_grids.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/zarr/core/array_spec.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/zarr/codecs/cast_value.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/zarr/codecs/scale_offset.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/zarr/codecs/numcodecs/_codecs.py",
+        "reason": "ForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "ReplyRefused",
+        "detail": "RequirementsRefused: requirement 2 is not a whole sentence or line of the ticket: 'The inner chunk shape \"must evenly divide the size of the shard shape\" of the shard \"to which this sharding codec is app'"
+      }
+    ],
+    "requirements": [],
+    "questions": [],
+    "assumptions": [],
+    "answers": [],
+    "requirement_changes": [],
+    "attempts": [],
+    "files": {}
+  },
+  "tests": [],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "NoSealedSuite",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "NoSealedSuite",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-2",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-5",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-6",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-8",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-9",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "NoSealedSuite"
+  },
+  "spend": {
+    "calls": 2,
+    "usd": 0.258428,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 2,
+        "usd": 0.258428
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

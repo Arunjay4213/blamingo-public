@@ -1,0 +1,10 @@
+url = "git@github.com:Arunjay4213/blamingo-demo.git"
+deploy_key = "DEMO_DEPLOY_KEY"
+runner = "split"
+image = "python:3.12-slim"
+python = "/usr/local/bin/python"
+user = "1001:118"
+import_paths = ["backend/src"]
+lock_folders = ["backend"]
+
+[environment]

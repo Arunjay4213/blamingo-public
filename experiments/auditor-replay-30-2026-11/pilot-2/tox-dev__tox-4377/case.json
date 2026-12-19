@@ -1,0 +1,416 @@
+{
+  "task_id": "tox-dev__tox-4377",
+  "repo": "tox-dev/tox",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [
+      {
+        "path": "src/tox/config/main.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/cmd_builder.py",
+        "reason": "ForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "A `.tox` that an older tox created under the same umask still fails after upgrading.",
+        "kind": "Requirement"
+      },
+      {
+        "sentence": "Its directories are `775`, the staging check rejects them, and `tox -r` does not help:",
+        "kind": "Requirement"
+      },
+      {
+        "sentence": "Tighten group write on existing tox-owned directories under the project, as #4359 did.",
+        "kind": "Example"
+      },
+      {
+        "sentence": "Or mention `rm -rf .tox` in the error message, or in the changelog, for checkouts that hit this after upgrading.",
+        "kind": "Example"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "TicketOffersAChoice",
+        "topic": "The ticket offers a choice: Or mention `rm -rf .tox` in the error message, or in the changelog, for checkouts that hit this after upgrading.",
+        "choices": [
+          "Tighten group write on existing tox-owned directories",
+          "Mention rm -rf .tox in the error message",
+          "Mention rm -rf .tox in the changelog"
+        ],
+        "asked": "Settled",
+        "said": "AChoice",
+        "choice": "Tighten group write on existing tox-owned directories",
+        "quote": "When the current user owns a group-writable work directory, package staging makes it owner-only, as a fresh `.tox` is, and removes group write from the staging directories inside it.",
+        "quote_from": [
+          "PullRequest"
+        ],
+        "name": "Q1"
+      },
+      {
+        "kind": "Example",
+        "topic": "The ticket gives this only as an example: Tighten group write on existing tox-owned directories under the project, as #4359 did.",
+        "choices": [
+          "The software must give exactly this form.",
+          "Any form that says the same is acceptable."
+        ],
+        "asked": "Settled",
+        "said": "SomethingElse",
+        "choice": "The repair goes beyond the example: it makes the work directory owner-only and removes group write from the staging directories inside it.",
+        "quote": "Removing group write alone would leave `.tox` at `755`, and the group-writable environments inside it, such as the `.pkg` build env, would stay reachable by group members.",
+        "quote_from": [
+          "PullRequest"
+        ],
+        "name": "Q2"
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Error message wording",
+        "choices": [
+          "Keep 'package staging path <path> can be changed by another account' and append a remedy: 'remove group/other write access (chmod go-w <path>) or delete the tox work directory'.",
+          "Keep 'package staging path X can be changed by another account'. When X is inside the work dir, add a hint to remove group/other write from it or delete the work dir (for example rm -rf .tox) and rerun."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "How the error is reported",
+        "choices": [
+          "Keep the current behaviour: the PermissionError still surfaces as the env's internal error, exit 2, but with the clearer message.",
+          "Report it as a normal environment failure with the message and no traceback, rather than 'internal error'. The exit code stays non-zero."
+        ],
+        "asked": "OverTheLimit",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Notice when permissions are tightened",
+        "choices": [
+          "Log at debug level, naming the path and the old and new mode. Nothing is printed at default verbosity.",
+          "Log one line per tightened directory (path, old mode and new mode), shown only in verbose mode (-v).",
+          "Log one warning per directory changed, naming the path and its old and new mode, for example 'removed group/other write permission from .../.tox (was 0o775)'."
+        ],
+        "asked": "OverTheLimit",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Which directories get tightened",
+        "choices": [
+          "Only directories on the path from work_dir down to temp_dir/package, i.e. .tox, .tox/.tmp and .tox/.tmp/package. Other existing env dirs such as .tox/py and .tox/.pkg are left untouched.",
+          "Only directories on the staging path strictly below the project root (tox_root): .tox, .tox/.tmp and .tox/.tmp/package. The project directory and its parents are never changed."
+        ],
+        "asked": "OverTheLimit",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Contents of existing staging directories",
+        "choices": [
+          "Do not change the permissions of existing files or old numbered session subdirectories inside the package staging directory. Only the directories on the path are tightened."
+        ]
+      },
+      {
+        "topic": "Directories owned by another account or by root",
+        "choices": [
+          "Never chmod them. Apply the existing check: another account's directory is rejected, and a root-owned directory is accepted unless group or other can write to it and it has no sticky bit."
+        ]
+      },
+      {
+        "topic": "Directories with the sticky bit set",
+        "choices": [
+          "Leave them unchanged; they are already accepted."
+        ]
+      },
+      {
+        "topic": "Fresh .tox creation",
+        "choices": [
+          "Unchanged: missing directories are still created as 700."
+        ]
+      },
+      {
+        "topic": "Overall fix for old 775 .tox directories",
+        "choices": [
+          "Before the staging check, tox removes group and other write permission from existing directories it manages on the staging path, so the run passes. It does not fail on them."
+        ]
+      },
+      {
+        "topic": "Recreate (-r) behaviour",
+        "choices": [
+          "No special handling for -r. The tightening happens on every run, recreate or not."
+        ]
+      },
+      {
+        "topic": "Which permission bits are changed",
+        "choices": [
+          "Clear only the group-write and other-write bits. Read and execute bits are kept, so 775 becomes 755, not 700."
+        ]
+      },
+      {
+        "topic": "Windows",
+        "choices": [
+          "No change on Windows: no permission tightening and no staging permission check, as today."
+        ]
+      },
+      {
+        "topic": "chmod failure",
+        "choices": [
+          "If tightening fails, ignore the OSError and let the staging check raise its PermissionError as before."
+        ]
+      },
+      {
+        "topic": "work_dir or temp_dir configured outside tox_root",
+        "choices": [
+          "Do not change permissions outside tox_root. Keep the existing rejection, with the improved error message."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "A `.tox` that an older tox created under the same umask still fails after upgrading."
+      },
+      {
+        "name": "R2",
+        "basis": "Stated",
+        "text": "Its directories are `775`, the staging check rejects them, and `tox -r` does not help:"
+      },
+      {
+        "name": "Q1",
+        "basis": "Answered",
+        "text": "The ticket offers a choice: Or mention `rm -rf .tox` in the error message, or in the changelog, for checkouts that hit this after upgrading. The people of the change settled it: Tighten group write on existing tox-owned directories In their words: \"When the current user owns a group-writable work directory, package staging makes it owner-only, as a fresh `.tox` is, and removes group write from the staging directories inside it.\""
+      },
+      {
+        "name": "Q2",
+        "basis": "Answered",
+        "text": "The ticket gives this only as an example: Tighten group write on existing tox-owned directories under the project, as #4359 did. The people of the change settled it as none of the choices on offer. In their words: \"Removing group write alone would leave `.tox` at `755`, and the group-writable environments inside it, such as the `.pkg` build env, would stay reachable by group members.\""
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/util/test_file_view_group_writable_work_dir.py": "from __future__ import annotations\n\nimport stat\nimport sys\nfrom pathlib import Path\n\nimport pytest\n\nfrom tox.util.file_view import create_session_view\n\npytestmark = pytest.mark.skipif(sys.platform == \"win32\", reason=\"POSIX permissions only\")\n\nPACKAGE_CONTENT = b\"demo package content\"\n\n\ndef mode_of(path: Path) -> int:\n    return stat.S_IMODE(path.stat().st_mode)\n\n\ndef make_project(tmp_path: Path) -> Path:\n    project = tmp_path / \"proj\"\n    project.mkdir()\n    project.chmod(0o775)\n    return project\n\n\ndef make_old_work_dir(project: Path, *, with_tmp: bool = True, dir_mode: int = 0o775) -> tuple[Path, Path]:\n    work = project / \".tox\"\n    work.mkdir()\n    work.chmod(dir_mode)\n    pkg_env = work / \".pkg\"\n    pkg_env.mkdir()\n    pkg_env.chmod(dir_mode)\n    dist = pkg_env / \"dist\"\n    dist.mkdir()\n    dist.chmod(dir_mode)\n    package = dist / \"demo-1.0.tar.gz\"\n    package.write_bytes(PACKAGE_CONTENT)\n    if with_tmp:\n        tmp = work / \".tmp\"\n        tmp.mkdir()\n        tmp.chmod(dir_mode)\n        staging = tmp / \"package\"\n        staging.mkdir()\n        staging.chmod(dir_mode)\n    return work, package\n\n\ndef test_group_writable_tox_from_older_tox_stages_the_package(tmp_path: Path) -> None:\n    \"\"\"A .tox whose directories are 775, as an older tox left it, lets the package be staged into a session copy.\n\n    Checks the answer on: R1\n    \"\"\"\n    project = make_project(tmp_path)\n    work, package = make_old_work_dir(project)\n    staging = work / \".tmp\" / \"package\"\n\n    result = create_session_view(package, staging, project)\n\n    assert result == staging / \"1\" / package.name\n    assert result.read_bytes() == PACKAGE_CONTENT\n\n\ndef test_group_writable_tox_without_tmp_stages_and_becomes_owner_only(tmp_path: Path) -> None:\n    \"\"\"A 775 .tox from an older tox with its .tmp removed stages the package and ends owner-only.\n\n    Checks the answer on: R1\n    \"\"\"\n    project = make_project(tmp_path)\n    work, package = make_old_work_dir(project, with_tmp=False)\n    staging = work / \".tmp\" / \"package\"\n\n    result = create_session_view(package, staging, project)\n\n    assert result.read_bytes() == PACKAGE_CONTENT\n    assert mode_of(work) == 0o700\n\n\ndef test_staging_dirs_at_775_are_accepted_on_every_run(tmp_path: Path) -> None:\n    \"\"\"With .tox, .tox/.tmp and .tox/.tmp/package all at 775, staging succeeds and keeps succeeding on a later run.\n\n    Checks the answer on: R2\n    \"\"\"\n    project = make_project(tmp_path)\n    work, package = make_old_work_dir(project)\n    staging = work / \".tmp\" / \"package\"\n\n    first = create_session_view(package, staging, project)\n    second = create_session_view(package, staging, project)\n\n    assert first == staging / \"1\" / package.name\n    assert second == staging / \"2\" / package.name\n    assert first.read_bytes() == PACKAGE_CONTENT\n    assert second.read_bytes() == PACKAGE_CONTENT\n\n\ndef test_group_writable_work_dir_is_made_owner_only(tmp_path: Path) -> None:\n    \"\"\"Staging a package makes a group-writable .tox owned by the current user owner-only, as a fresh .tox is.\n\n    Checks the answer on: Q1\n    \"\"\"\n    project = make_project(tmp_path)\n    work, package = make_old_work_dir(project)\n\n    create_session_view(package, work / \".tmp\" / \"package\", project)\n\n    assert mode_of(work) == 0o700\n\n\ndef test_group_write_is_removed_from_staging_dirs(tmp_path: Path) -> None:\n    \"\"\"Staging a package removes group write from .tox/.tmp and .tox/.tmp/package.\n\n    Checks the answer on: Q1\n    \"\"\"\n    project = make_project(tmp_path)\n    work, package = make_old_work_dir(project)\n    tmp = work / \".tmp\"\n    staging = tmp / \"package\"\n\n    create_session_view(package, staging, project)\n\n    assert not mode_of(tmp) & stat.S_IWGRP\n    assert not mode_of(staging) & stat.S_IWGRP\n    assert not mode_of(tmp) & stat.S_IWOTH\n    assert not mode_of(staging) & stat.S_IWOTH\n\n\ndef test_work_dir_is_not_left_at_755(tmp_path: Path) -> None:\n    \"\"\"After staging, .tox gives the group and others no access, so a group-writable .pkg inside it cannot be reached.\n\n    Checks the answer on: Q2\n    \"\"\"\n    project = make_project(tmp_path)\n    work, package = make_old_work_dir(project)\n\n    create_session_view(package, work / \".tmp\" / \"package\", project)\n\n    assert mode_of(work) != 0o755\n    assert not mode_of(work) & (stat.S_IRWXG | stat.S_IRWXO)\n\n\ndef test_fresh_tox_in_group_writable_project_stages_owner_only(tmp_path: Path) -> None:\n    \"\"\"In a 775 project without a .tox, staging creates .tox as owner-only and copies the package.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    project = make_project(tmp_path)\n    source_dir = tmp_path / \"dist\"\n    source_dir.mkdir()\n    package = source_dir / \"demo-1.0.tar.gz\"\n    package.write_bytes(PACKAGE_CONTENT)\n    work = project / \".tox\"\n    staging = work / \".tmp\" / \"package\"\n\n    result = create_session_view(package, staging, project)\n\n    assert result == staging / \"1\" / package.name\n    assert result.read_bytes() == PACKAGE_CONTENT\n    assert mode_of(work) == 0o700\n\n\ndef test_owner_only_tox_stages_and_stays_owner_only(tmp_path: Path) -> None:\n    \"\"\"A .tox whose directories are already owner-only stages the package and stays owner-only.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    project = make_project(tmp_path)\n    work, package = make_old_work_dir(project, dir_mode=0o700)\n    staging = work / \".tmp\" / \"package\"\n\n    result = create_session_view(package, staging, project)\n\n    assert result.read_bytes() == PACKAGE_CONTENT\n    assert mode_of(work) == 0o700\n    assert mode_of(work / \".tmp\") == 0o700\n    assert mode_of(staging) == 0o700\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/util/test_file_view_group_writable_work_dir.py::test_group_writable_tox_from_older_tox_stages_the_package",
+      "behaviour": "A .tox whose directories are 775, as an older tox left it, lets the package be staged into a session copy.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "Failed"
+      }
+    },
+    {
+      "test": "tests/util/test_file_view_group_writable_work_dir.py::test_group_writable_tox_without_tmp_stages_and_becomes_owner_only",
+      "behaviour": "A 775 .tox from an older tox with its .tmp removed stages the package and ends owner-only.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "Failed"
+      }
+    },
+    {
+      "test": "tests/util/test_file_view_group_writable_work_dir.py::test_staging_dirs_at_775_are_accepted_on_every_run",
+      "behaviour": "With .tox, .tox/.tmp and .tox/.tmp/package all at 775, staging succeeds and keeps succeeding on a later run.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "Failed"
+      }
+    },
+    {
+      "test": "tests/util/test_file_view_group_writable_work_dir.py::test_group_writable_work_dir_is_made_owner_only",
+      "behaviour": "Staging a package makes a group-writable .tox owned by the current user owner-only, as a fresh .tox is.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "Failed"
+      }
+    },
+    {
+      "test": "tests/util/test_file_view_group_writable_work_dir.py::test_group_write_is_removed_from_staging_dirs",
+      "behaviour": "Staging a package removes group write from .tox/.tmp and .tox/.tmp/package.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "Failed"
+      }
+    },
+    {
+      "test": "tests/util/test_file_view_group_writable_work_dir.py::test_work_dir_is_not_left_at_755",
+      "behaviour": "After staging, .tox gives the group and others no access, so a group-writable .pkg inside it cannot be reached.",
+      "answer": "Q2",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "Failed"
+      }
+    },
+    {
+      "test": "tests/util/test_file_view_group_writable_work_dir.py::test_fresh_tox_in_group_writable_project_stages_owner_only",
+      "behaviour": "In a 775 project without a .tox, staging creates .tox as owner-only and copies the package.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Failed",
+        "attempt-1": "Failed"
+      }
+    },
+    {
+      "test": "tests/util/test_file_view_group_writable_work_dir.py::test_owner_only_tox_stages_and_stays_owner_only",
+      "behaviour": "A .tox whose directories are already owner-only stages the package and stays owner-only.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Failed",
+        "attempt-1": "Failed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Failed"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Failed",
+      "engine_grade": "Failed"
+    }
+  ],
+  "edits": {
+    "state": "NotRunVerdictNotPassed",
+    "noticed": 0,
+    "unnoticed": 0,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [],
+    "left_out": [],
+    "not_edited": []
+  },
+  "spend": {
+    "calls": 8,
+    "usd": 1.044548,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 8,
+        "usd": 1.044548
+      }
+    }
+  }
+}

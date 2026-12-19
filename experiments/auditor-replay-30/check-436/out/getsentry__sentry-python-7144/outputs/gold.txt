@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0 -- /opt/venv/bin/python
+rootdir: /work
+configfile: pyproject.toml
+plugins: cov-7.1.0, localserver-0.10.0, forked-1.7.5, asyncio-1.4.0, timeout-2.4.0, anyio-4.14.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 2 items
+
+tests/test_span_batcher_global_limits.py::test_spans_of_separate_traces_are_sent_one_envelope_per_trace_on_flush PASSED
+tests/test_span_batcher_global_limits.py::test_spans_spread_over_many_traces_are_flushed_before_the_timed_flush FAILED
+
+=================================== FAILURES ===================================
+____ test_spans_spread_over_many_traces_are_flushed_before_the_timed_flush _____
+tests/test_span_batcher_global_limits.py:114: in test_spans_spread_over_many_traces_are_flushed_before_the_timed_flush
+    assert captured_span_count(transport) > 0
+E   assert 0 > 0
+E    +  where 0 = captured_span_count(<tests.test_span_batcher_global_limits.CapturingTransport object at 0xf90e16992710>)
+============================= slowest 5 durations ==============================
+4.51s call     tests/test_span_batcher_global_limits.py::test_spans_spread_over_many_traces_are_flushed_before_the_timed_flush
+1.12s teardown tests/test_span_batcher_global_limits.py::test_spans_spread_over_many_traces_are_flushed_before_the_timed_flush
+0.23s setup    tests/test_span_batcher_global_limits.py::test_spans_of_separate_traces_are_sent_one_envelope_per_trace_on_flush
+0.15s setup    tests/test_span_batcher_global_limits.py::test_spans_spread_over_many_traces_are_flushed_before_the_timed_flush
+0.00s call     tests/test_span_batcher_global_limits.py::test_spans_of_separate_traces_are_sent_one_envelope_per_trace_on_flush
+=========================== short test summary info ============================
+FAILED tests/test_span_batcher_global_limits.py::test_spans_spread_over_many_traces_are_flushed_before_the_timed_flush - assert 0 > 0
+ +  where 0 = captured_span_count(<tests.test_span_batcher_global_limits.CapturingTransport object at 0xf90e16992710>)
+========================= 1 failed, 1 passed in 6.12s ==========================

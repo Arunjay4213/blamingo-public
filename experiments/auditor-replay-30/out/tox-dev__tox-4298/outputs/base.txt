@@ -1,0 +1,44 @@
+..FFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_________________ test_invalid_pem_block_line_is_not_in_error __________________
+tests/config/test_set_env_file_invalid_line_redacted.py:60: in test_invalid_pem_block_line_is_not_in_error
+    assert SECRET not in message
+E   assert 'MC4CAQAwBQYDK2VwBCIEIIADr5ZLaCSDAmo69B49bEMs6v5eSe4MFQR9Z+VV7bYO' not in "invalid line 'MC4CAQAwBQYDK2VwBCIEIIADr5ZLaCSDAmo69B49bEMs6v5eSe4MFQR9Z+VV7bYO' in set_env"
+E     
+E     'MC4CAQAwBQYDK2VwBC...v5eSe4MFQR9Z+VV7bYO' is contained here:
+E       invalid line 'MC4CAQAwBQYDK2VwBCIEIIADr5ZLaCSDAmo69B49bEMs6v5eSe4MFQR9Z+VV7bYO' in set_env
+________ test_invalid_env_file_line_content_is_not_in_error[bare-value] ________
+tests/config/test_set_env_file_invalid_line_redacted.py:85: in test_invalid_env_file_line_content_is_not_in_error
+    assert bad_line not in message
+E   assert 'MC4CAQAwBQYDK2VwBCIEIIADr5ZLaCSDAmo69B49bEMs6v5eSe4MFQR9Z+VV7bYO' not in "invalid line 'MC4CAQAwBQYDK2VwBCIEIIADr5ZLaCSDAmo69B49bEMs6v5eSe4MFQR9Z+VV7bYO' in set_env"
+E     
+E     'MC4CAQAwBQYDK2VwBC...v5eSe4MFQR9Z+VV7bYO' is contained here:
+E       invalid line 'MC4CAQAwBQYDK2VwBCIEIIADr5ZLaCSDAmo69B49bEMs6v5eSe4MFQR9Z+VV7bYO' in set_env
+__ test_invalid_env_file_line_content_is_not_in_error[export-without-equals] ___
+tests/config/test_set_env_file_invalid_line_redacted.py:85: in test_invalid_env_file_line_content_is_not_in_error
+    assert bad_line not in message
+E   assert 'export MC4CAQAwBQYDK2VwBCIEIIADr5ZLaCSDAmo69B49bEMs6v5eSe4MFQR9Z+VV7bYO' not in "invalid line 'export MC4CAQAwBQYDK2VwBCIEIIADr5ZLaCSDAmo69B49bEMs6v5eSe4MFQR9Z+VV7bYO' in set_env"
+E     
+E     'export MC4CAQAwBQY...v5eSe4MFQR9Z+VV7bYO' is contained here:
+E       invalid line 'export MC4CAQAwBQYDK2VwBCIEIIADr5ZLaCSDAmo69B49bEMs6v5eSe4MFQR9Z+VV7bYO' in set_env
+_____ test_invalid_env_file_line_content_is_not_in_error[key-space-value] ______
+tests/config/test_set_env_file_invalid_line_redacted.py:85: in test_invalid_env_file_line_content_is_not_in_error
+    assert bad_line not in message
+E   assert 'API_TOKEN MC4CAQAwBQYDK2VwBCIEIIADr5ZLaCSDAmo69B49bEMs6v5eSe4MFQR9Z+VV7bYO' not in "invalid line 'API_TOKEN MC4CAQAwBQYDK2VwBCIEIIADr5ZLaCSDAmo69B49bEMs6v5eSe4MFQR9Z+VV7bYO' in set_env"
+E     
+E     'API_TOKEN MC4CAQAw...v5eSe4MFQR9Z+VV7bYO' is contained here:
+E       invalid line 'API_TOKEN MC4CAQAwBQYDK2VwBCIEIIADr5ZLaCSDAmo69B49bEMs6v5eSe4MFQR9Z+VV7bYO' in set_env
+_______________ test_invalid_env_file_line_not_in_error_on_load ________________
+tests/config/test_set_env_file_invalid_line_redacted.py:98: in test_invalid_env_file_line_not_in_error_on_load
+    assert SECRET not in str(exc_info.value)
+E   assert 'MC4CAQAwBQYDK2VwBCIEIIADr5ZLaCSDAmo69B49bEMs6v5eSe4MFQR9Z+VV7bYO' not in "invalid line 'MC4CAQAwBQYDK2VwBCIEIIADr5ZLaCSDAmo69B49bEMs6v5eSe4MFQR9Z+VV7bYO' in set_env"
+E     
+E     'MC4CAQAwBQYDK2VwBC...v5eSe4MFQR9Z+VV7bYO' is contained here:
+E       invalid line 'MC4CAQAwBQYDK2VwBCIEIIADr5ZLaCSDAmo69B49bEMs6v5eSe4MFQR9Z+VV7bYO' in set_env
+=========================== short test summary info ============================
+FAILED tests/config/test_set_env_file_invalid_line_redacted.py::test_invalid_pem_block_line_is_not_in_error
+FAILED tests/config/test_set_env_file_invalid_line_redacted.py::test_invalid_env_file_line_content_is_not_in_error[bare-value]
+FAILED tests/config/test_set_env_file_invalid_line_redacted.py::test_invalid_env_file_line_content_is_not_in_error[export-without-equals]
+FAILED tests/config/test_set_env_file_invalid_line_redacted.py::test_invalid_env_file_line_content_is_not_in_error[key-space-value]
+FAILED tests/config/test_set_env_file_invalid_line_redacted.py::test_invalid_env_file_line_not_in_error_on_load
+5 failed, 2 passed in 0.20s

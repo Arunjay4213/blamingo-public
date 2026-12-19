@@ -1,0 +1,56 @@
+[32m.[0m[31mF[0m[32m.[0m[31mF[0m[31mF[0m[31mF[0m[32m.[0m[32m.[0m[32m.[0m[31m                                                                [100%][0m
+=================================== FAILURES ===================================
+[31m[1m____________ test_empty_group_with_deleted_target_group_is_deleted _____________[0m
+[1m[31mtests/test_autoscaling/test_autoscaling_deleted_target_group.py[0m:85: in test_empty_group_with_deleted_target_group_is_deleted
+    [0mautoscaling.delete_auto_scaling_group(AutoScalingGroupName=[33m"[39;49;00m[33masg[39;49;00m[33m"[39;49;00m)[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:606: in _api_call
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._make_api_call(operation_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/context.py[0m:123: in wrapper
+    [0m[94mreturn[39;49;00m func(*args, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:1094: in _make_api_call
+    [0m[94mraise[39;49;00m error_class(parsed_response, operation_name)[90m[39;49;00m
+[1m[31mE   botocore.exceptions.ClientError: An error occurred (TargetGroupNotFound) when calling the DeleteAutoScalingGroup operation: One or more target groups not found[0m
+[31m[1m_______ test_populated_group_with_deleted_target_group_is_force_deleted ________[0m
+[1m[31mtests/test_autoscaling/test_autoscaling_deleted_target_group.py[0m:121: in test_populated_group_with_deleted_target_group_is_force_deleted
+    [0mautoscaling.delete_auto_scaling_group(AutoScalingGroupName=[33m"[39;49;00m[33masg[39;49;00m[33m"[39;49;00m, ForceDelete=[94mTrue[39;49;00m)[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:606: in _api_call
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._make_api_call(operation_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/context.py[0m:123: in wrapper
+    [0m[94mreturn[39;49;00m func(*args, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:1094: in _make_api_call
+    [0m[94mraise[39;49;00m error_class(parsed_response, operation_name)[90m[39;49;00m
+[1m[31mE   botocore.exceptions.ClientError: An error occurred (TargetGroupNotFound) when calling the DeleteAutoScalingGroup operation: One or more target groups not found[0m
+[31m[1m________ test_group_with_deleted_and_surviving_target_groups_is_deleted ________[0m
+[1m[31mtests/test_autoscaling/test_autoscaling_deleted_target_group.py[0m:140: in test_group_with_deleted_and_surviving_target_groups_is_deleted
+    [0mautoscaling.delete_auto_scaling_group(AutoScalingGroupName=[33m"[39;49;00m[33masg[39;49;00m[33m"[39;49;00m)[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:606: in _api_call
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._make_api_call(operation_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/context.py[0m:123: in wrapper
+    [0m[94mreturn[39;49;00m func(*args, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:1094: in _make_api_call
+    [0m[94mraise[39;49;00m error_class(parsed_response, operation_name)[90m[39;49;00m
+[1m[31mE   botocore.exceptions.ClientError: An error occurred (TargetGroupNotFound) when calling the DeleteAutoScalingGroup operation: One or more target groups not found[0m
+[31m[1m___________ test_surviving_target_group_remains_after_group_deletion ___________[0m
+[1m[31mtests/test_autoscaling/test_autoscaling_deleted_target_group.py[0m:158: in test_surviving_target_group_remains_after_group_deletion
+    [0mautoscaling.delete_auto_scaling_group(AutoScalingGroupName=[33m"[39;49;00m[33masg[39;49;00m[33m"[39;49;00m, ForceDelete=[94mTrue[39;49;00m)[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:606: in _api_call
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._make_api_call(operation_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/context.py[0m:123: in wrapper
+    [0m[94mreturn[39;49;00m func(*args, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:1094: in _make_api_call
+    [0m[94mraise[39;49;00m error_class(parsed_response, operation_name)[90m[39;49;00m
+[1m[31mE   botocore.exceptions.ClientError: An error occurred (TargetGroupNotFound) when calling the DeleteAutoScalingGroup operation: One or more target groups not found[0m
+[36m[1m=========================== short test summary info ============================[0m
+[31mFAILED[0m tests/test_autoscaling/test_autoscaling_deleted_target_group.py::[1mtest_empty_group_with_deleted_target_group_is_deleted[0m - botocore.exceptions.ClientError: An error occurred (TargetGroupNotFound) wh...
+[31mFAILED[0m tests/test_autoscaling/test_autoscaling_deleted_target_group.py::[1mtest_populated_group_with_deleted_target_group_is_force_deleted[0m - botocore.exceptions.ClientError: An error occurred (TargetGroupNotFound) wh...
+[31mFAILED[0m tests/test_autoscaling/test_autoscaling_deleted_target_group.py::[1mtest_group_with_deleted_and_surviving_target_groups_is_deleted[0m - botocore.exceptions.ClientError: An error occurred (TargetGroupNotFound) wh...
+[31mFAILED[0m tests/test_autoscaling/test_autoscaling_deleted_target_group.py::[1mtest_surviving_target_group_remains_after_group_deletion[0m - botocore.exceptions.ClientError: An error occurred (TargetGroupNotFound) wh...
+[31m[31m[1m4 failed[0m, [32m5 passed[0m[31m in 2.19s[0m[0m

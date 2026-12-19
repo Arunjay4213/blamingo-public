@@ -1,0 +1,188 @@
+{
+  "task_id": "tox-dev__tox-4180",
+  "image": "blamingo-env/tox-dev__tox:0f5f16d7f5e16218",
+  "written": "Done",
+  "trees": {
+    "base": {
+      "state": "Completed",
+      "detail": "cho\"\n>       assert as_paths(args[0][1:]) == [root / \"sub\" / \"a b.txt\"]\nE       AssertionError: assert [] == [PosixPath('/tmp/pytest-of-unknown/pytest-0/test_posargs_in_pattern_are_sp0/p/sub/a b.txt')]\nE         \nE         Right contains one more item: PosixPath('/tmp/pytest-of-unknown/pytest-0/test_posargs_in_pattern_are_sp0/p/sub/a b.txt')\nE         \nE         Full diff:\nE         + []\nE         - [\nE         -     PosixPath('/tmp/pytest-of-unknown/pytest-0/test_posargs_in_pattern_are_sp0/p/sub/a b.txt'),\nE         - ]\n\ntests/config/loader/toml/test_toml_replace_glob_substitution.py:345: AssertionError\n=========================== short test summary info ============================\nFAILED tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_glob_table_substitutes_pattern_and_default_as_in_ticket\nFAILED tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_pattern_is_substituted_before_globbing\nFAILED tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_list_default_is_substituted_per_element_and_spliced\nFAILED tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_string_default_is_substituted_as_single_string\nFAILED tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_circular_reference_in_pattern_is_reported\nFAILED tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_escaped_braces_in_pattern_are_literal\nFAILED tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_glob_characters_from_substituted_values_are_glob_syntax[*.txt]\nFAILED tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_glob_characters_from_substituted_values_are_glob_syntax[x?.txt]\nFAILED tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_glob_characters_from_substituted_values_are_glob_syntax[x[12].txt]\nFAILED tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_substituted_pattern_matches_are_sorted_and_space_joined\nFAILED tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_matched_paths_with_braces_are_not_substituted\nFAILED tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_nested_replace_table_as_pattern_is_resolved\nFAILED tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_nested_replace_table_in_default_is_resolved\nFAILED tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_explicit_extend_false_keeps_joined_single_argument\nFAILED tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_relative_substituted_pattern_resolves_against_tox_root\nFAILED tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_unset_env_var_in_pattern_behaves_like_plain_env_reference\nFAILED tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_unused_default_is_never_evaluated\nFAILED tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_posargs_in_pattern_are_space_joined\n18 failed, 3 passed in 0.97s\n"
+    },
+    "gold": {
+      "state": "Completed",
+      "detail": "src/tox/config/of_type.py:127: CircularChainError\n\nThe above exception was the direct cause of the following exception:\n\ntox_project = <function init_fixture.<locals>._init at 0xf1ee05903f60>\n\n    def test_unused_default_is_never_evaluated(tox_project: ToxProjectCreator) -> None:\n        \"\"\"A default that would raise a circular error is not evaluated when the pattern matches.\n    \n        Checks the answer on: When `default` is substituted\n        \"\"\"\n        toml = (\n            HEAD\n            + 'set_env = { D = \"sub\" }\\n'\n            + 'description = { replace = \"glob\", pattern = \"{env:D}/*.txt\", default = \"{description}\" }\\n'\n        )\n        project = tox_project({\"tox.toml\": toml, \"sub\": {\"x1.txt\": \"\"}})\n        outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"description\")\n        root = tox_root_of(outcome)\n>       assert Path(outcome.env_conf(\"a\")[\"description\"]) == root / \"sub\" / \"x1.txt\"\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/config/loader/toml/test_toml_replace_glob_substitution.py:331: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/tox/config/sets.py:196: in __getitem__\n    return self.load(item)\n           ^^^^^^^^^^^^^^^\nsrc/tox/config/sets.py:208: in load\n    return config_definition.__call__(self._conf, self.loaders, ConfigLoadArgs(chain, self.name, self.env_name))  # ruff:ignore[unnecessary-dunder-call]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/tox/config/of_type.py:131: in __call__\n    value = loader.load(primary_key, self.of_type, self.factory, conf, args, all_keys=alias_keys)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/tox/config/loader/api.py:190: in load\n    with _handle_bad_value(alias, args):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/contextlib.py:158: in __exit__\n    self.gen.throw(value)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nkey = 'description'\nargs = <tox.config.loader.api.ConfigLoadArgs object at 0xf1ee0589e1e0>\n\n    @contextmanager\n    def _handle_bad_value(key: str, args: ConfigLoadArgs) -> Generator[None]:\n        try:\n            yield\n        except (HandledError, MatchError, Skip):  # already reported, or control flow the callers handle\n            raise\n        except Exception as exception:  # a bad value is a user error, report it without a traceback\n            msg = f\"failed to load {args.env_name or 'core'}.{key}: {exception}\"\n>           raise HandledError(msg) from exception\nE           tox.report.HandledError: failed to load a.description: circular chain detected env.a.description\n\nsrc/tox/config/loader/api.py:301: HandledError\n=========================== short test summary info ============================\nFAILED tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_unused_default_is_never_evaluated\n1 failed, 20 passed in 0.83s\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_glob_table_substitutes_pattern_and_default_as_in_ticket",
+      "behaviour": "A TOML glob table substitutes references in its pattern and in its list default, as the INI form does.",
+      "topic": "",
+      "role": "NewBehaviour",
+      "basis": "Stated",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_pattern_is_substituted_before_globbing",
+      "behaviour": "A pattern that becomes an absolute path after substitution is globbed as that substituted path.",
+      "topic": "Order of substitution and globbing",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_list_default_is_substituted_per_element_and_spliced",
+      "behaviour": "Each element of a list default is substituted on its own and spliced as separate command arguments.",
+      "topic": "List-valued `default`",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_string_default_is_substituted_as_single_string",
+      "behaviour": "A string default is substituted and returned as one string when the pattern matches nothing.",
+      "topic": "String-valued `default`",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_circular_reference_in_pattern_is_reported",
+      "behaviour": "A pattern that refers back to the key being loaded is reported as a circular reference.",
+      "topic": "Circular references in `pattern` or `default`",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_escaped_braces_in_pattern_are_literal",
+      "behaviour": "Escaped braces in a pattern become literal braces in the globbed path.",
+      "topic": "Escaped braces in `pattern`",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_glob_characters_from_substituted_values_are_glob_syntax",
+      "behaviour": "Glob characters that come from a substituted env var act as glob syntax in the pattern.",
+      "topic": "Glob characters coming from substituted values",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_substituted_pattern_matches_are_sorted_and_space_joined",
+      "behaviour": "Matches of a substituted pattern in the non-extend form are sorted and joined with spaces.",
+      "topic": "Match ordering and joining",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_plain_pattern_matches_are_sorted_and_space_joined",
+      "behaviour": "Matches of a pattern without references in the non-extend form are sorted and joined with spaces.",
+      "topic": "Match ordering and joining",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Passed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_matched_paths_with_braces_are_not_substituted",
+      "behaviour": "A matched file path containing braces is returned verbatim and not substituted again.",
+      "topic": "Matched file paths containing braces",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_nested_replace_table_as_pattern_is_resolved",
+      "behaviour": "A nested env replace table used as the pattern is resolved before globbing.",
+      "topic": "Nested replace tables inside `pattern` or `default`",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_nested_replace_table_in_default_is_resolved",
+      "behaviour": "A nested env replace table inside a list default is resolved when the pattern matches nothing.",
+      "topic": "Nested replace tables inside `pattern` or `default`",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_no_match_and_no_default_adds_no_arguments",
+      "behaviour": "A pattern that matches nothing and has no default adds no arguments in the extend form.",
+      "topic": "No matches and no `default`",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Passed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_explicit_extend_false_keeps_joined_single_argument",
+      "behaviour": "An explicit extend of false still yields one space-joined argument after the pattern is substituted.",
+      "topic": "Other keys in the glob table",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_pattern_resolving_to_non_string_raises_invalid_pattern_error",
+      "behaviour": "A pattern that resolves to a non-string raises the same kind of error as an invalid pattern value.",
+      "topic": "Pattern that substitutes to a non-string",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Passed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_relative_substituted_pattern_resolves_against_tox_root",
+      "behaviour": "A pattern still relative after substitution is resolved against tox_root, not the working directory.",
+      "topic": "Relative patterns after substitution",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_unset_env_var_in_pattern_behaves_like_plain_env_reference",
+      "behaviour": "An unset env var in a pattern is substituted the same way as the same reference in a plain TOML string.",
+      "topic": "Unset env var without default inside `pattern`",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_unused_default_is_never_evaluated",
+      "behaviour": "A default that would raise a circular error is not evaluated when the pattern matches.",
+      "topic": "When `default` is substituted",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_replace_glob_substitution.py::test_posargs_in_pattern_are_space_joined",
+      "behaviour": "Positional arguments in a pattern are substituted as one space-joined string before globbing.",
+      "topic": "posargs inside pattern",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Passed"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+diff -ruN a/conan/internal/rest/conan_requester.py b/conan/internal/rest/conan_requester.py
+--- a/conan/internal/rest/conan_requester.py	2026-12-07 23:51:28.268168820 +0000
++++ b/conan/internal/rest/conan_requester.py	2026-12-07 23:51:36.934817039 +0000
+@@ -239,6 +239,10 @@
+         return self._call_method("post", url, **kwargs)
+ 
+     def _call_method(self, method, url, **kwargs):
++        if self._clean_system_proxy:
++            for var_name in ("http_proxy", "https_proxy", "ftp_proxy", "all_proxy", "no_proxy"):
++                os.environ.pop(var_name, None)
++                os.environ.pop(var_name.upper(), None)
+         ConanOutput(scope="HttpRequest").trace(f"{method}: {url}")
+         all_kwargs = self._add_kwargs(url, kwargs)
+         return getattr(self._http_requester, method)(url, **all_kwargs)

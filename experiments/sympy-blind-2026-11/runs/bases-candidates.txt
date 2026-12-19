@@ -1,0 +1,208 @@
+253 tasks, 157 distinct base commits
+
+== runtests.yml job code-quality, run lines: 6 distinct text(s)
+-- 94 tasks:
+python-version: '3.14'
+- run: python -m pip install --upgrade pip setuptools
+- run: pip install -r requirements-dev.txt
+run: bin/test quality
+run: ruff check sympy
+run: flake8 sympy
+run: python -We:invalid -We::SyntaxWarning -m compileall -f -q sympy/
+run: bin/test_setup.py
+- run: pip install .
+run: python bin/slotscheck
+#  run: bin/mailmap_update.py
+#  run: bin/authors_update.py
+-- 82 tasks:
+python-version: '3.14'
+- run: python -m pip install --upgrade pip setuptools
+- run: pip install -r requirements-dev.txt
+run: bin/test quality
+run: ruff check sympy
+run: python -We:invalid -We::SyntaxWarning -m compileall -f -q sympy/
+run: bin/test_setup.py
+- run: pip install .
+run: python bin/slotscheck
+#  run: bin/mailmap_update.py
+#  run: bin/authors_update.py
+-- 37 tasks:
+python-version: '3.14'
+- run: python -m pip install --upgrade pip setuptools
+- run: pip install -r requirements-dev.txt
+- run: pip install .
+run: bin/test quality
+run: ruff check sympy
+run: python -We:invalid -We::SyntaxWarning -m compileall -f -q sympy/
+run: python bin/slotscheck
+#  run: bin/mailmap_update.py
+#  run: bin/authors_update.py
+-- 32 tasks:
+python-version: '3.14'
+- run: python -m pip install --upgrade pip setuptools
+- run: pip install -r requirements-dev.txt
+- run: pip install .
+run: bin/test quality
+run: ruff check sympy
+run: python -We:invalid -We::SyntaxWarning -m compileall -f -q sympy/
+run: bin/test_setup.py
+run: python bin/slotscheck
+#  run: bin/mailmap_update.py
+#  run: bin/authors_update.py
+-- 7 tasks:
+python-version: '3.14'
+- run: python -m pip install --upgrade pip setuptools
+- run: pip install -r requirements-dev.txt
+run: bin/test quality
+run: ruff check sympy
+run: flake8 sympy
+run: python -We:invalid -We::SyntaxWarning -m compileall -f -q sympy/
+run: bin/test_setup.py
+- run: pip install .
+run: python -m slotscheck --no-strict-imports --exclude-modules "(sympy.parsing.autolev._antlr.*|sympy.parsing.latex._antlr.*|sympy.galgebra|sympy.plotting.pygletplot.*)" sympy
+#  run: bin/mailmap_update.py
+#  run: bin/authors_update.py
+-- 1 tasks:
+python-version: '3.14'
+- run: python -m pip install --upgrade pip setuptools
+- run: pip install -r requirements-dev.txt
+- run: pip install ruff
+run: bin/test quality
+run: ruff check sympy
+run: flake8 sympy
+run: python -We:invalid -We::SyntaxWarning -m compileall -f -q sympy/
+run: bin/test_setup.py
+- run: pip install slotscheck .
+run: python -m slotscheck --no-strict-imports --exclude-modules "(sympy.parsing.autolev._antlr.*|sympy.parsing.latex._antlr.*|sympy.galgebra|sympy.plotting.pygletplot.*)" sympy
+#  run: bin/mailmap_update.py
+#  run: bin/authors_update.py
+
+== runtests.yml job tests-latest, run lines: 3 distinct text(s)
+-- 174 tasks:
+python-version: '3.14'
+- run: python -m pip install --upgrade pip
+- run: pip install -r requirements-dev.txt
+- run: pytest -n auto --timeout 10 --durations=50 --durations-min=5
+-- 69 tasks:
+python-version: '3.14'
+- run: python -m pip install --upgrade pip
+- run: pip install -r requirements-dev.txt
+- run: pip install .
+- run: pytest -n auto --timeout 10 --durations=50 --durations-min=5
+-- 10 tasks:
+python-version: '3.14'
+- run: python -m pip install --upgrade pip
+- run: pip install -r requirements-dev.txt
+- run: pytest -n auto
+
+== runtests.yml job mypy, run lines: 2 distinct text(s)
+-- 252 tasks:
+python-version: '3.14'
+- run: python -m pip install --upgrade pip
+- run: pip install -r requirements-dev.txt
+run: mypy sympy
+-- 1 tasks:
+python-version: '3.14'
+- run: python -m pip install --upgrade pip
+- run: pip install mpmath mypy hypothesis
+run: mypy sympy
+
+== requirements-dev.txt: 3 distinct text(s)
+-- 151 tasks:
+mpmath
+mypy
+sphinx-lint
+pytest
+pytest-xdist
+pytest-timeout
+pytest-split
+pytest-doctestplus
+pytest-run-parallel
+hypothesis
+ruff
+slotscheck
+
+-- 101 tasks:
+mpmath
+mypy
+sphinx-lint
+pytest
+pytest-xdist
+pytest-timeout
+pytest-split
+pytest-doctestplus
+pytest-run-parallel
+hypothesis
+flake8
+flake8-comprehensions
+ruff
+slotscheck
+
+-- 1 tasks:
+mpmath
+pytest
+pytest-xdist
+pytest-timeout
+pytest-split
+pytest-doctestplus
+hypothesis
+flake8
+flake8-comprehensions
+ruff
+
+
+== pyproject.toml [tool.pytest.ini_options] addopts: 1 distinct text(s)
+-- 253 tasks:
+addopts = "-m 'not slow and not tooslow'"
+
+== bin/test_setup.py: 2 distinct text(s)
+-- 216 tasks:
+73f5aa987962
+-- 37 tasks:
+<missing>
+
+== sympy/testing/tests/test_code_quality.py: 4 distinct text(s)
+-- 206 tasks:
+9ed3bbdd8787
+-- 37 tasks:
+23629395dbee
+-- 9 tasks:
+f2384a36e1a0
+-- 1 tasks:
+6336f5080200
+
+== writing-tests.md section Code Quality Checks: 2 distinct text(s)
+-- 151 tasks:
+08e47d58b202
+-- 102 tasks:
+b7a02a9d4f18
+
+== sympy/release.py reads sympy/_version.py: 2 distinct text(s)
+-- 184 tasks:
+False
+-- 69 tasks:
+True
+
+== AGENTS.md: 3 distinct text(s)
+-- 102 tasks:
+<missing>
+-- 78 tasks:
+df4a1e6194d9
+-- 73 tasks:
+0ec53bea4f0f
+
+== CLAUDE.md: 2 distinct text(s)
+-- 151 tasks:
+336cc4fbf19b
+-- 102 tasks:
+<missing>
+
+== AGENTS.md or CLAUDE.md names `bin/test quality` / `ruff check sympy`: 2 distinct text(s)
+-- 151 tasks:
+True / True
+-- 102 tasks:
+False / False
+
+== .pre-commit-config.yaml: 1 distinct text(s)
+-- 253 tasks:
+<missing>

@@ -1,0 +1,45 @@
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4074/base/docs/changelog/4073.bugfix.rst /var/tmp/auditor-pilot/tox-dev__tox-4074/gold/docs/changelog/4073.bugfix.rst
+--- /var/tmp/auditor-pilot/tox-dev__tox-4074/base/docs/changelog/4073.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4074/gold/docs/changelog/4073.bugfix.rst	2026-11-23 03:44:38.464925776 +0000
+@@ -0,0 +1,2 @@
++Setting ``TOX_FACTOR_<label>`` to an empty value now resolves ``{factor:<label>}`` to an empty string instead of being
++ignored - by :user:`gaborbernat`.
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4074/base/docs/reference/config.rst /var/tmp/auditor-pilot/tox-dev__tox-4074/gold/docs/reference/config.rst
+--- /var/tmp/auditor-pilot/tox-dev__tox-4074/base/docs/reference/config.rst	2026-11-23 03:44:38.068164178 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4074/gold/docs/reference/config.rst	2026-11-23 03:44:38.465534490 +0000
+@@ -309,7 +309,9 @@
+ 
+ This installs ``Django61`` while still running the ``test-3.14-django50`` environment, which is useful for a one-off
+ check against a version the matrix does not list. The variable only applies to labels the configuration declares, and it
+-does not change which environments exist or what they are called.
++does not change which environments exist or what they are called. Setting the variable to an empty value still counts as
++an override, so ``{factor:<label>}`` resolves to an empty string instead of falling back to the environment's own factor
++or an inline default.
+ 
+ .. versionadded:: 4.61
+ 
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4074/base/src/tox/config/loader/replacer.py /var/tmp/auditor-pilot/tox-dev__tox-4074/gold/src/tox/config/loader/replacer.py
+--- /var/tmp/auditor-pilot/tox-dev__tox-4074/base/src/tox/config/loader/replacer.py	2026-11-23 03:44:38.070047077 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4074/gold/src/tox/config/loader/replacer.py	2026-11-23 03:44:38.465534490 +0000
+@@ -327,17 +327,17 @@
+         msg = "No label was supplied in {factor} substitution"
+         raise MatchError(msg)
+     label = args[0]
+-    default = ARG_DELIMITER.join(args[1:]) if len(args) > 1 else ""
++    default = ARG_DELIMITER.join(args[1:]) if len(args) > 1 else None
+     group = conf.factor_labels.get(label)
+     if group is None or conf_args.env_name is None:
+-        return default
+-    if override := os.environ.get(f"{_FACTOR_ENV_PREFIX}{label}"):
++        return default or ""
++    if (override := os.environ.get(f"{_FACTOR_ENV_PREFIX}{label}")) is not None:
+         return override
+     env_factors = set(conf_args.env_name.split("-"))
+     for value in group.values:
+         if value in env_factors:
+             return value
+-    return default if len(args) > 1 else group.default or ""
++    return default if default is not None else group.default or ""
+ 
+ 
+ __all__ = [

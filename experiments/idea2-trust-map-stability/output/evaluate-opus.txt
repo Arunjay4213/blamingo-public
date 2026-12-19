@@ -1,0 +1,17 @@
+Data set opus: label opus-working, 73 tasks with attempts, 2 with no Pass or Fail
+  cloud-custodian/cloud-custodian:c7n/resources            15/19  A human approves each change
+  zarr-developers/zarr-python:zarr/core                    10/16  Not ready for agents yet
+  zarr-developers/zarr-python:zarr/storage                  6/9   Not ready for agents yet
+  cloud-custodian/cloud-custodian:tools/c7n_gcp             2/5   Not ready for agents yet
+  zarr-developers/zarr-python:zarr/api                      4/5   A human approves each change
+  cloud-custodian/cloud-custodian:c7n                       3/4   Not measured, so not ready
+  cloud-custodian/cloud-custodian:c7n/filters               3/4   Not measured, so not ready
+  cloud-custodian/cloud-custodian:tools/c7n_azure           0/4   Not measured, so not ready
+  zarr-developers/zarr-python:zarr/codecs                   3/4   Not measured, so not ready
+  zarr-developers/zarr-python:zarr                          0/1   Not measured, so not ready
+  qualifying areas (>= 10 tasks): ['cloud-custodian/cloud-custodian:c7n/resources', 'zarr-developers/zarr-python:zarr/core']
+  median Spearman 1.0, undefined in 0 of 2000 splits
+  label agreement pooled 0.5375, by area {'cloud-custodian/cloud-custodian:c7n/resources': 0.6945, 'zarr-developers/zarr-python:zarr/core': 0.3805}
+  label agreement, exact hypergeometric on the same counts: {'cloud-custodian/cloud-custodian:c7n/resources': 0.6965944272445821, 'zarr-developers/zarr-python:zarr/core': 0.3916083916083916}
+  time split (descriptive): {'areas': {'cloud-custodian/cloud-custodian:c7n/resources': {'earlier': '7/9', 'later': '8/10', 'earlier_label': 'A human approves each change', 'later_label': 'A human approves each change'}, 'zarr-developers/zarr-python:zarr/core': {'earlier': '6/8', 'later': '4/8', 'earlier_label': 'A human approves each change', 'later_label': 'Not ready for agents yet'}}, 'spearman': 1.0, 'labels_same': 1}
+  VERDICT opus: {'correlation_part': 'cannot tell', 'label_part': 'fail', 'verdict': 'does not work'}

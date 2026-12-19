@@ -1,0 +1,144 @@
+name: judge
+run-name: judge ${{ inputs.task }} ${{ inputs.request }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: The task id, of sealedvault.NAME_FORM
+        required: true
+        type: string
+      request:
+        description: The request id, of sealedvault.NAME_FORM
+        required: true
+        type: string
+      head:
+        description: The full sha of the change's head commit
+        required: true
+        type: string
+      agent:
+        description: The coding agent that made the change
+        required: true
+        type: string
+      model:
+        description: The model the agent ran on
+        required: true
+        type: string
+      replies_fixture:
+        description: Empty, or a file name under fixtures/
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vault-data
+  cancel-in-progress: false
+
+jobs:
+  judge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment: vault
+    env:
+      VAULT_MAIN: ${{ github.workspace }}
+      VAULT_DATA: ${{ github.workspace }}/vault-data
+    steps:
+      - name: Check out main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check out vault-data
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: vault-data
+          path: vault-data
+      - name: Set up
+        uses: ./.github/actions/setup
+      # A wrapper state that is a normal outcome ends this step with exit 0 and ready=false, so the run is green and
+      # every step after it but the commit is skipped (issue #594).
+      - name: Check and check out the target
+        id: prepare
+        run: bash scripts/prepare.sh judge
+        env:
+          TARGET_DEPLOY_KEY: ${{ secrets.TARGET_DEPLOY_KEY }}
+          DEMO_DEPLOY_KEY: ${{ secrets.DEMO_DEPLOY_KEY }}
+          TASK: ${{ inputs.task }}
+          REQUEST: ${{ inputs.request }}
+          HEAD: ${{ inputs.head }}
+          REPLIES_FIXTURE: ${{ inputs.replies_fixture }}
+      # The image the change's code runs in, built from the base's lock files when the target names lock_folders. The
+      # cache action saves the archive at the end of a run that succeeded, as a start run does, so seal and judge load it.
+      - name: Plan the target's image
+        id: image
+        if: steps.prepare.outputs.ready == 'true'
+        run: bash scripts/build_image.sh plan judge
+        env:
+          TASK: ${{ inputs.task }}
+          REQUEST: ${{ inputs.request }}
+          HEAD: ${{ inputs.head }}
+      - name: Cache the target's image
+        if: steps.prepare.outputs.ready == 'true' && steps.image.outputs.needed == 'true'
+        continue-on-error: true
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ${{ steps.image.outputs.archive }}
+          key: ${{ steps.image.outputs.key }}
+      - name: Build the target's image
+        if: steps.prepare.outputs.ready == 'true'
+        run: bash scripts/build_image.sh build judge
+        env:
+          TASK: ${{ inputs.task }}
+          REQUEST: ${{ inputs.request }}
+          HEAD: ${{ inputs.head }}
+      # The Lean steps may fail: job-judge still runs, and its proofs end LeanMissing. Only needed=false skips Lean,
+      # so a needs_lean.sh that failed before telling still installs it. The cache holds the downloaded archive only,
+      # which install_lean.sh checks and unpacks on every run.
+      - name: Tell whether the proofs need Lean
+        id: lean
+        if: steps.prepare.outputs.ready == 'true'
+        continue-on-error: true
+        run: bash scripts/needs_lean.sh
+        env:
+          TASK: ${{ inputs.task }}
+      - name: Restore the Lean archive from the cache
+        id: lean-cache
+        if: steps.prepare.outputs.ready == 'true' && steps.lean.outputs.needed != 'false'
+        continue-on-error: true
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ${{ steps.lean.outputs.archive }}
+          key: ${{ steps.lean.outputs.key }}
+      - name: Install Lean
+        id: install-lean
+        if: steps.prepare.outputs.ready == 'true' && steps.lean.outputs.needed != 'false'
+        continue-on-error: true
+        run: bash scripts/install_lean.sh
+      - name: Save the Lean archive to the cache
+        if: steps.prepare.outputs.ready == 'true' && steps.lean.outputs.needed != 'false' && steps.lean-cache.outputs.cache-hit != 'true' && steps.install-lean.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ${{ steps.lean.outputs.archive }}
+          key: ${{ steps.lean.outputs.key }}
+      - name: job-judge
+        if: steps.prepare.outputs.ready == 'true'
+        run: bash scripts/judge.sh
+        env:
+          VAULT_PRIVATE_KEY: ${{ secrets.VAULT_PRIVATE_KEY }}
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          FOUNDRY_ENV: ${{ secrets.FOUNDRY_ENV }}
+          TASK: ${{ inputs.task }}
+          REQUEST: ${{ inputs.request }}
+          HEAD: ${{ inputs.head }}
+          AGENT: ${{ inputs.agent }}
+          MODEL: ${{ inputs.model }}
+          REPLIES_FIXTURE: ${{ inputs.replies_fixture }}
+      - name: Commit to vault-data
+        if: always()
+        run: bash scripts/commit.sh judge
+        env:
+          TASK: ${{ inputs.task }}
+          REQUEST: ${{ inputs.request }}

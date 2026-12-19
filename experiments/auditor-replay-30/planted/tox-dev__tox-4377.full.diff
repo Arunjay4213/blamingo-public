@@ -1,0 +1,230 @@
+diff --git a/docs/changelog/4376.bugfix.rst b/docs/changelog/4376.bugfix.rst
+new file mode 100644
+index 0000000..6948a5d
+--- /dev/null
++++ b/docs/changelog/4376.bugfix.rst
+@@ -0,0 +1,5 @@
++A ``.tox`` created under umask ``002`` no longer fails the package staging check. When the current user owns a
++group-writable work directory left by an older tox, tox makes it owner-only and removes group write from the staging
++directories inside it. Provisioning runs the same repair before starting the provisioned tox, which may be a release
++without it, and creates a missing work directory owner-only. Previously, such checkouts failed until ``.tox`` was
++deleted, and a fresh ``.tox`` also failed when tox provisioned itself.
+diff --git a/src/tox/provision.py b/src/tox/provision.py
+index fdf70bb..14944ac 100644
+--- a/src/tox/provision.py
++++ b/src/tox/provision.py
+@@ -22,6 +22,8 @@ from tox.plugin import impl
+ from tox.report import HandledError
+ from tox.tox_env.errors import Skip
+ from tox.tox_env.python.pip.req_file import PythonDeps
++from tox.util.file_view import PACKAGE_STAGING_DIR, repair_staging_path
++from tox.util.path import ensure_private_dir
+ from tox.util.redact import redact_argv
+ 
+ if TYPE_CHECKING:
+@@ -233,8 +235,11 @@ def run_provision(name: str, state: State) -> int:
+     tox_env: PythonRun = cast("PythonRun", state.envs[name])
+     env_python = tox_env.env_python()
+     logging.info("will run in a automatically provisioned python environment under %s", env_python)
++    core = state.conf.core
++    # the provisioned tox does the packaging and may be a release without the staging repair
++    repair_staging_path(core["temp_dir"] / PACKAGE_STAGING_DIR, core["tox_root"], core["work_dir"])
+     lock_path = tox_env.env_dir / "file.lock"
+-    lock_path.parent.mkdir(parents=True, exist_ok=True)
++    ensure_private_dir(lock_path.parent)
+     with FileLock(lock_path):
+         try:
+             return _setup_and_execute(tox_env, env_python, state)
+diff --git a/src/tox/tox_env/python/virtual_env/package/pyproject.py b/src/tox/tox_env/python/virtual_env/package/pyproject.py
+index 735b65b..429deaa 100644
+--- a/src/tox/tox_env/python/virtual_env/package/pyproject.py
++++ b/src/tox/tox_env/python/virtual_env/package/pyproject.py
+@@ -36,7 +36,7 @@ from tox.tox_env.python.package import (
+     WheelPackage,
+ )
+ from tox.tox_env.python.virtual_env.api import VirtualEnv
+-from tox.util.file_view import create_session_view
++from tox.util.file_view import PACKAGE_STAGING_DIR, create_session_view
+ from tox.util.typing_compat import override
+ 
+ from .util import dependencies_with_extras, safe_extractall
+@@ -301,12 +301,17 @@ class Pep517VenvPackager(PythonPackageToxEnv, ABC):
+             with self._pkg_lock:
+                 config_settings = self.conf["config_settings_build_sdist"]
+                 sdist = self._frontend.build_sdist(sdist_directory=self.pkg_dir, config_settings=config_settings).sdist
+-                sdist = create_session_view(sdist, self._package_temp_path, self.core["tox_root"])
++                sdist = create_session_view(
++                    sdist, self._package_temp_path, self.core["tox_root"], self.core["work_dir"]
++                )
+                 self._package_paths.add(sdist)
+                 package = SdistPackage(sdist, deps, config_settings=self.conf["config_settings_build_wheel"])
+         elif of_type == "sdist-wheel":
+             wheel = create_session_view(
+-                self._build_wheel_via_sdist(for_env), self._package_temp_path, self.core["tox_root"]
++                self._build_wheel_via_sdist(for_env),
++                self._package_temp_path,
++                self.core["tox_root"],
++                self.core["work_dir"],
+             )
+             self._package_paths.add(wheel)
+             package = WheelPackage(wheel, deps)
+@@ -331,7 +336,9 @@ class Pep517VenvPackager(PythonPackageToxEnv, ABC):
+                         metadata_directory=self.meta_folder_if_populated,
+                         config_settings=config_settings,
+                     ).wheel
+-                    wheel = create_session_view(wheel, self._package_temp_path, self.core["tox_root"])
++                    wheel = create_session_view(
++                        wheel, self._package_temp_path, self.core["tox_root"], self.core["work_dir"]
++                    )
+                     self._package_paths.add(wheel)
+                 package = (EditablePackage if of_type == "editable" else WheelPackage)(wheel, deps)
+         else:  # pragma: no cover # for when we introduce new packaging types and don't implement
+@@ -396,7 +403,7 @@ class Pep517VenvPackager(PythonPackageToxEnv, ABC):
+ 
+     @property
+     def _package_temp_path(self) -> Path:
+-        return self.core.get("temp_dir", Path) / "package"
++        return self.core.get("temp_dir", Path) / PACKAGE_STAGING_DIR
+ 
+     @override
+     def load_deps_for_env(self, for_env: EnvConfigSet) -> list[Requirement]:
+diff --git a/src/tox/util/file_view.py b/src/tox/util/file_view.py
+index 885986d..9a04a14 100644
+--- a/src/tox/util/file_view.py
++++ b/src/tox/util/file_view.py
+@@ -5,6 +5,8 @@ import os
+ import shutil
+ import stat
+ import sys
++from contextlib import ExitStack
++from dataclasses import dataclass
+ from os.path import commonpath
+ from typing import TYPE_CHECKING, Final
+ 
+@@ -14,10 +16,13 @@ if TYPE_CHECKING:
+     from pathlib import Path
+ 
+ 
+-def create_session_view(package: Path, temp_path: Path, trust_root: Path | None = None) -> Path:
++PACKAGE_STAGING_DIR: Final[str] = "package"
++
++
++def create_session_view(package: Path, temp_path: Path, trust_root: Path, work_dir: Path) -> Path:
+     if temp_path.is_symlink():
+         temp_path.unlink()
+-    ensure_private_dir(temp_path)
++    repair_staging_path(temp_path, trust_root, work_dir)
+     if sys.platform != "win32":
+         _ensure_private_staging_path(temp_path, trust_root, os.geteuid())
+     file_id: Final[int] = max((int(entry.name) for entry in temp_path.iterdir() if entry.name.isnumeric()), default=0)
+@@ -37,8 +42,87 @@ def create_session_view(package: Path, temp_path: Path, trust_root: Path | None
+     return session_package
+ 
+ 
+-def _ensure_private_staging_path(temp_path: Path, trust_root: Path | None, user_id: int) -> None:
+-    trusted_roots: Final[set[Path]] = {trust_root, trust_root.resolve()} if trust_root is not None else set()
++def repair_staging_path(temp_path: Path, trust_root: Path, work_dir: Path) -> None:
++    ensure_private_dir(temp_path)
++    if sys.platform == "win32":  # pragma: win32 cover
++        return
++    try:
++        work_parts: Final[tuple[str, ...]] = work_dir.relative_to(trust_root).parts
++        staging_parts: Final[tuple[str, ...]] = temp_path.relative_to(work_dir).parts
++    except ValueError:
++        return
++    if ".." in {*work_parts, *staging_parts}:
++        return
++
++    directory_flag: Final[int | None] = getattr(os, "O_DIRECTORY", None)
++    nofollow_flag: Final[int | None] = getattr(os, "O_NOFOLLOW", None)
++    if directory_flag is None or nofollow_flag is None:
++        return
++    flags: Final[int] = os.O_RDONLY | directory_flag | nofollow_flag
++    user_id: Final[int] = os.geteuid()
++    work_index: Final[int] = len(work_parts) - 1
++    parts: Final[tuple[str, ...]] = (*work_parts, *staging_parts)
++    directories: Final[list[_StagingDirectory]] = []
++    with ExitStack() as stack:
++        directory: int = os.open(trust_root.resolve(), flags)
++        stack.callback(os.close, directory)
++        for index, part in enumerate(parts):
++            try:
++                child = os.open(part, flags, dir_fd=directory)
++            except OSError:
++                return
++            stack.callback(os.close, child)
++            metadata: os.stat_result = os.fstat(child)
++            if (
++                metadata.st_uid != user_id
++                or metadata.st_mode & stat.S_IWOTH
++                or (index < work_index and metadata.st_mode & stat.S_IWGRP)
++            ):
++                return
++            mode: int = stat.S_IMODE(metadata.st_mode)
++            directories.append(
++                _StagingDirectory(
++                    parent_descriptor=directory,
++                    name=part,
++                    descriptor=child,
++                    path=trust_root.joinpath(*parts[: index + 1]),
++                    mode=mode,
++                    # a fresh work dir is owner-only, which also hides group-writable environments left inside it
++                    private_mode=mode if index == work_index else mode & ~stat.S_IWGRP,
++                )
++            )
++            directory = child
++
++        for entry in directories:
++            if entry.mode != entry.private_mode:
++                os.fchmod(entry.descriptor, entry.private_mode)
++        _verify_unchanged_staging_path(directories)
++
++
++@dataclass(frozen=True, slots=True, kw_only=True)
++class _StagingDirectory:
++    parent_descriptor: int
++    name: str
++    descriptor: int
++    path: Path
++    mode: int
++    private_mode: int
++
++
++def _verify_unchanged_staging_path(directories: list[_StagingDirectory]) -> None:
++    for entry in directories:
++        msg: str = f"package staging path {entry.path} can be changed by another account"
++        try:
++            current: os.stat_result = os.stat(entry.name, dir_fd=entry.parent_descriptor, follow_symlinks=False)
++        except OSError as exc:
++            raise PermissionError(msg) from exc
++        original: os.stat_result = os.fstat(entry.descriptor)
++        if (current.st_dev, current.st_ino) != (original.st_dev, original.st_ino):
++            raise PermissionError(msg)
++
++
++def _ensure_private_staging_path(temp_path: Path, trust_root: Path, user_id: int) -> None:
++    trusted_roots: Final[set[Path]] = {trust_root, trust_root.resolve()}
+     for candidate in {temp_path, temp_path.resolve()}:
+         for parent in (candidate, *candidate.parents):
+             if parent in trusted_roots:
+@@ -59,5 +143,7 @@ def _ensure_private_staging_path(temp_path: Path, trust_root: Path | None, user_
+ 
+ 
+ __all__ = [
++    "PACKAGE_STAGING_DIR",
+     "create_session_view",
++    "repair_staging_path",
+ ]
+diff --git a/src/tox/util/path.py b/src/tox/util/path.py
+index 9689b59..9e91dcd 100644
+--- a/src/tox/util/path.py
++++ b/src/tox/util/path.py
+@@ -25,7 +25,7 @@ def ensure_cachedir_tag(work_dir: Path) -> None:
+     """Ensure a ``CACHEDIR.TAG`` file exists in *work_dir* per https://bford.info/cachedir/spec.html."""
+     tag_path = work_dir / "CACHEDIR.TAG"
+     if not tag_path.exists():
+-        work_dir.mkdir(parents=True, exist_ok=True)
++        ensure_private_dir(work_dir)
+         tag_path.write_text(_CACHEDIR_TAG, encoding="utf-8")
+ 
+ 

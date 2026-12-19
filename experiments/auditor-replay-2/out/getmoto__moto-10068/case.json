@@ -1,0 +1,89 @@
+{
+  "task_id": "getmoto__moto-10068",
+  "repo": "getmoto/moto",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "NotAuditable",
+    "auditable": "RestsOnAnOutsideDocument",
+    "outside_documents": [
+      "https://docs.aws.amazon.com/transfer/latest/APIReference/API_DescribedServer.html"
+    ],
+    "outline": "ModulePaths",
+    "files_left_out": [],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [],
+    "questions": [],
+    "assumptions": [],
+    "answers": [],
+    "requirement_changes": [],
+    "attempts": [],
+    "files": {}
+  },
+  "tests": [],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "NoSealedSuite",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "NoSealedSuite",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-2",
+      "verdict": "NoSealedSuite",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "NoSealedSuite"
+  },
+  "spend": {
+    "calls": 1,
+    "usd": 0.119056,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 1,
+        "usd": 0.119056
+      }
+    }
+  },
+  "shape": {
+    "proposed": [
+      {
+        "name": "moto.transfer.types.prune_unset",
+        "kind": "function",
+        "signature": "(value: Any) -> Any",
+        "change": "New"
+      }
+    ],
+    "state": "Offered",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

@@ -1,0 +1,110 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0 -- /opt/venv/bin/python
+rootdir: /work
+configfile: pyproject.toml
+plugins: forked-1.6.0, cov-7.1.0, localserver-0.10.0, asyncio-1.4.0, timeout-2.4.0, anyio-4.14.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 8 items
+
+tests/test_top_level_trace_lifecycle_ignore_spans.py::test_default_init_does_not_enable_span_streaming PASSED
+tests/test_top_level_trace_lifecycle_ignore_spans.py::test_default_init_ignores_no_spans PASSED
+tests/test_top_level_trace_lifecycle_ignore_spans.py::test_default_options_contain_trace_lifecycle_and_ignore_spans FAILED
+tests/test_top_level_trace_lifecycle_ignore_spans.py::test_trace_lifecycle_is_accepted_by_init_and_kept_in_options FAILED
+tests/test_top_level_trace_lifecycle_ignore_spans.py::test_top_level_trace_lifecycle_stream_enables_span_streaming FAILED
+tests/test_top_level_trace_lifecycle_ignore_spans.py::test_top_level_trace_lifecycle_static_does_not_enable_span_streaming FAILED
+tests/test_top_level_trace_lifecycle_ignore_spans.py::test_ignore_spans_is_accepted_by_init_and_kept_in_options FAILED
+tests/test_top_level_trace_lifecycle_ignore_spans.py::test_top_level_ignore_spans_marks_matching_span_as_ignored FAILED
+
+=================================== FAILURES ===================================
+________ test_default_options_contain_trace_lifecycle_and_ignore_spans _________
+tests/test_top_level_trace_lifecycle_ignore_spans.py:72: in test_default_options_contain_trace_lifecycle_and_ignore_spans
+    assert "trace_lifecycle" in DEFAULT_OPTIONS
+E   AssertionError: assert 'trace_lifecycle' in {'dsn': None, 'max_breadcrumbs': 100, 'release': None, 'environment': None, 'server_name': None, 'shutdown_timeout': 2, 'integrations': [], 'in_app_include': [], 'in_app_exclude': [], 'default_integrations': True, 'dist': None, 'transport': None, 'transport_queue_size': 100, 'sample_rate': 1.0, 'send_default_pii': None, 'http_proxy': None, 'https_proxy': None, 'ignore_errors': [], 'max_request_body_size': 'medium', 'socket_options': None, 'keep_alive': None, 'before_send': None, 'before_breadcrumb': None, 'debug': None, 'attach_stacktrace': False, 'ca_certs': None, 'propagate_traces': True, 'traces_sample_rate': None, 'traces_sampler': None, 'profiles_sample_rate': None, 'profiles_sampler': None, 'profiler_mode': None, 'profile_lifecycle': 'manual', 'profile_session_sample_rate': None, 'auto_enabling_integrations': True, 'disabled_integrations': None, 'auto_session_tracking': True, 'send_client_reports': True, '_experiments': {}, 'proxy_headers': None, 'instrumenter': 'sentry', 'before_send_transaction': None, 'project_root': None, 'enable_tracing': None, 'include_local_variables': True, 'include_source_context': True, 'trace_propagation_targets': ['.*'], 'functions_to_trace': [], 'event_scrubber': None, 'max_value_length': None, 'enable_backpressure_handling': True, 'error_sampler': None, 'enable_db_query_source': True, 'db_query_source_threshold_ms': 100, 'enable_http_request_source': True, 'http_request_source_threshold_ms': 100, 'spotlight': None, 'cert_file': None, 'key_file': None, 'custom_repr': None, 'add_full_stack': False, 'max_stack_frames': 100, 'enable_logs': False, 'before_send_log': None, 'trace_ignore_status_codes': frozenset(), 'enable_metrics': True, 'before_send_metric': None, 'org_id': None, 'strict_trace_continuation': False, 'stream_gen_ai_spans': True}
+_________ test_trace_lifecycle_is_accepted_by_init_and_kept_in_options _________
+tests/test_top_level_trace_lifecycle_ignore_spans.py:81: in test_trace_lifecycle_is_accepted_by_init_and_kept_in_options
+    client = make_init(trace_lifecycle="stream")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_top_level_trace_lifecycle_ignore_spans.py:24: in make_init
+    sentry_sdk.init(
+sentry_sdk/_init_implementation.py:56: in _init
+    client = sentry_sdk.Client(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:319: in _get_options
+    raise TypeError("Unknown option %r" % (key,))
+E   TypeError: Unknown option 'trace_lifecycle'
+_________ test_top_level_trace_lifecycle_stream_enables_span_streaming _________
+tests/test_top_level_trace_lifecycle_ignore_spans.py:90: in test_top_level_trace_lifecycle_stream_enables_span_streaming
+    client = make_init(trace_lifecycle="stream", traces_sample_rate=1.0)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_top_level_trace_lifecycle_ignore_spans.py:24: in make_init
+    sentry_sdk.init(
+sentry_sdk/_init_implementation.py:56: in _init
+    client = sentry_sdk.Client(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:319: in _get_options
+    raise TypeError("Unknown option %r" % (key,))
+E   TypeError: Unknown option 'trace_lifecycle'
+_____ test_top_level_trace_lifecycle_static_does_not_enable_span_streaming _____
+tests/test_top_level_trace_lifecycle_ignore_spans.py:99: in test_top_level_trace_lifecycle_static_does_not_enable_span_streaming
+    client = make_init(trace_lifecycle="static", traces_sample_rate=1.0)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_top_level_trace_lifecycle_ignore_spans.py:24: in make_init
+    sentry_sdk.init(
+sentry_sdk/_init_implementation.py:56: in _init
+    client = sentry_sdk.Client(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:319: in _get_options
+    raise TypeError("Unknown option %r" % (key,))
+E   TypeError: Unknown option 'trace_lifecycle'
+__________ test_ignore_spans_is_accepted_by_init_and_kept_in_options ___________
+tests/test_top_level_trace_lifecycle_ignore_spans.py:109: in test_ignore_spans_is_accepted_by_init_and_kept_in_options
+    client = make_init(ignore_spans=["foo"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_top_level_trace_lifecycle_ignore_spans.py:24: in make_init
+    sentry_sdk.init(
+sentry_sdk/_init_implementation.py:56: in _init
+    client = sentry_sdk.Client(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:319: in _get_options
+    raise TypeError("Unknown option %r" % (key,))
+E   TypeError: Unknown option 'ignore_spans'
+__________ test_top_level_ignore_spans_marks_matching_span_as_ignored __________
+tests/test_top_level_trace_lifecycle_ignore_spans.py:118: in test_top_level_ignore_spans_marks_matching_span_as_ignored
+    make_init(
+tests/test_top_level_trace_lifecycle_ignore_spans.py:24: in make_init
+    sentry_sdk.init(
+sentry_sdk/_init_implementation.py:56: in _init
+    client = sentry_sdk.Client(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:510: in __init__
+    super(_Client, self).__init__(options=get_options(*args, **kwargs))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sentry_sdk/client.py:319: in _get_options
+    raise TypeError("Unknown option %r" % (key,))
+E   TypeError: Unknown option 'trace_lifecycle'
+============================= slowest 5 durations ==============================
+0.01s call     tests/test_top_level_trace_lifecycle_ignore_spans.py::test_default_init_does_not_enable_span_streaming
+0.00s setup    tests/test_top_level_trace_lifecycle_ignore_spans.py::test_default_init_does_not_enable_span_streaming
+0.00s call     tests/test_top_level_trace_lifecycle_ignore_spans.py::test_default_init_ignores_no_spans
+0.00s setup    tests/test_top_level_trace_lifecycle_ignore_spans.py::test_top_level_trace_lifecycle_static_does_not_enable_span_streaming
+0.00s setup    tests/test_top_level_trace_lifecycle_ignore_spans.py::test_top_level_trace_lifecycle_stream_enables_span_streaming
+=========================== short test summary info ============================
+FAILED tests/test_top_level_trace_lifecycle_ignore_spans.py::test_default_options_contain_trace_lifecycle_and_ignore_spans - AssertionError: assert 'trace_lifecycle' in {'dsn': None, 'max_breadcrumbs': 100, 'release': None, 'environment': None, 'server_name': None, 'shutdown_timeout': 2, 'integrations': [], 'in_app_include': [], 'in_app_exclude': [], 'default_integrations': True, 'dist': None, 'transport': None, 'transport_queue_size': 100, 'sample_rate': 1.0, 'send_default_pii': None, 'http_proxy': None, 'https_proxy': None, 'ignore_errors': [], 'max_request_body_size': 'medium', 'socket_options': None, 'keep_alive': None, 'before_send': None, 'before_breadcrumb': None, 'debug': None, 'attach_stacktrace': False, 'ca_certs': None, 'propagate_traces': True, 'traces_sample_rate': None, 'traces_sampler': None, 'profiles_sample_rate': None, 'profiles_sampler': None, 'profiler_mode': None, 'profile_lifecycle': 'manual', 'profile_session_sample_rate': None, 'auto_enabling_integrations': True, 'disabled_integrations': None, 'auto_session_tracking': True, 'send_client_reports': True, '_experiments': {}, 'proxy_headers': None, 'instrumenter': 'sentry', 'before_send_transaction': None, 'project_root': None, 'enable_tracing': None, 'include_local_variables': True, 'include_source_context': True, 'trace_propagation_targets': ['.*'], 'functions_to_trace': [], 'event_scrubber': None, 'max_value_length': None, 'enable_backpressure_handling': True, 'error_sampler': None, 'enable_db_query_source': True, 'db_query_source_threshold_ms': 100, 'enable_http_request_source': True, 'http_request_source_threshold_ms': 100, 'spotlight': None, 'cert_file': None, 'key_file': None, 'custom_repr': None, 'add_full_stack': False, 'max_stack_frames': 100, 'enable_logs': False, 'before_send_log': None, 'trace_ignore_status_codes': frozenset(), 'enable_metrics': True, 'before_send_metric': None, 'org_id': None, 'strict_trace_continuation': False, 'stream_gen_ai_spans': True}
+FAILED tests/test_top_level_trace_lifecycle_ignore_spans.py::test_trace_lifecycle_is_accepted_by_init_and_kept_in_options - TypeError: Unknown option 'trace_lifecycle'
+FAILED tests/test_top_level_trace_lifecycle_ignore_spans.py::test_top_level_trace_lifecycle_stream_enables_span_streaming - TypeError: Unknown option 'trace_lifecycle'
+FAILED tests/test_top_level_trace_lifecycle_ignore_spans.py::test_top_level_trace_lifecycle_static_does_not_enable_span_streaming - TypeError: Unknown option 'trace_lifecycle'
+FAILED tests/test_top_level_trace_lifecycle_ignore_spans.py::test_ignore_spans_is_accepted_by_init_and_kept_in_options - TypeError: Unknown option 'ignore_spans'
+FAILED tests/test_top_level_trace_lifecycle_ignore_spans.py::test_top_level_ignore_spans_marks_matching_span_as_ignored - TypeError: Unknown option 'trace_lifecycle'
+========================= 6 failed, 2 passed in 0.50s ==========================

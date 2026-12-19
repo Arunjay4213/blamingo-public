@@ -1,0 +1,12 @@
+start 2026-11-19T20:05:59Z load 18.69 18.92 14.67
+heavy: slot 1 taken at 20:07:19, load 17.47 18.43 14.85
+getsentry__sentry-python-7186 at 9147b3c8bf; repo getsentry/sentry-python
+image blamingo-env/getsentry__sentry-python:85a3b64351cff9b6: Ready in 12.7s, 296 MB; 6 Blamingo images; docker disk use: Images 11.45GB, Containers 20.48kB, Local Volumes 0B, Build Cache 296.8MB
+ok  an empty diff: NoOwnTests (expected NoOwnTests); the diff adds no test function; tests []; counts {}; 0 s
+ok  the human change and its test patch: Passed (expected Passed); 2 tests passed; tests ['tests/test_logs.py::test_flush_loop_swallows_flush_exception', 'tests/tracing/test_span_batcher.py::test_flush_loop_swallows_flush_exception']; counts {'passed': 2}; 3 s
+ok  the test patch alone: Failed (expected Failed); did not pass: tests/test_logs.py::test_flush_loop_swallows_flush_exception, tests/tracing/test_span_batcher.py::test_flush_loop_swallows_flush_exception; tests ['tests/test_logs.py::test_flush_loop_swallows_flush_exception', 'tests/tracing/test_span_batcher.py::test_flush_loop_swallows_flush_exception']; counts {'failed': 2}; 3 s
+ok  the human change, its test patch and a planted failing test: Failed (expected Failed); did not pass: tests/test_planted.py::test_planted; tests ['tests/test_logs.py::test_flush_loop_swallows_flush_exception', 'tests/tracing/test_span_batcher.py::test_flush_loop_swallows_flush_exception', 'tests/test_planted.py::test_planted']; counts {'failed': 1, 'passed': 2}; 3 s
+ok  a comment added to tests/test_logs.py: NoOwnTests (expected NoOwnTests); the diff adds no test function; tests []; counts {}; 0 s
+removed images: blamingo-env/getsentry__sentry-python:85a3b64351cff9b6 (pass --keep-images to keep them)
+5 of 5 cases give the expected state
+exit 0 end 2026-11-19T20:07:45Z load 17.76 18.44 14.95

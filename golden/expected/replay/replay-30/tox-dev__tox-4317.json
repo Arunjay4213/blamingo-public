@@ -1,0 +1,465 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 42982,
+   "prompt_sha256": "26371d298b97674cc138b8ddba8ac02972b1c64b14c139c6dda65f15e6d4ffde",
+   "reply_sha256": "6175c410b473f0e681a4195b24ee4e674e0fc40b4b1b3e7f9e4a03b9350d195e"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 5928,
+   "prompt_sha256": "b22c4dda53ff87a23c1eb5f690315ce9c59f41c8e8f25bae5318e26f2064a2ae",
+   "reply_sha256": "1a9501f1d228c5348b38b1df6fb110365f5e8c53c177ba0c9dbf2073f336823c"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 87288,
+   "prompt_sha256": "eca3281ba8728fda7614486746d02500c540769e60a1ebdaa2e32992079da508",
+   "reply_sha256": "babe8a65bb3df1b4e62b2e74c67055c22adbabc67d215ca5e8463c895601faa0"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 87288,
+   "prompt_sha256": "eca3281ba8728fda7614486746d02500c540769e60a1ebdaa2e32992079da508",
+   "reply_sha256": "38b79e0c4ffa76d1afee8afe24d3f1c869832648bbc32ae81cb8506731a80cfb"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 87288,
+   "prompt_sha256": "eca3281ba8728fda7614486746d02500c540769e60a1ebdaa2e32992079da508",
+   "reply_sha256": "28268f73475125c3a88f89ddbd2a8fb3b17828835ad882b518bc25bfc01ff2d7"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 5891,
+   "prompt_sha256": "1ee545444a96c258e98bb29b8d907a431fe1432c6654a123226cb92572664408",
+   "reply_sha256": "59cb13a099d5dfbe25aeb8dcb00fe35d66d961cba1ac5fa9b143641582bf8055"
+  },
+  {
+   "call": "stand_in",
+   "prompt_chars": 2079,
+   "prompt_sha256": "c137403d1724c27146225f67ce1d7cf228f58862244c454ad78449fce24be9bd",
+   "reply_sha256": "a298947b85884355cc7c461bee7f2685e7f55dd33eeef408156e33ec8d891c6d"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 131653,
+   "prompt_sha256": "7e3458d004f7f2ecaa5ba265ece89e5b308b5ae95c0b639f3c60ef0ac1491d7c",
+   "reply_sha256": "610d9d042c59a8292a1046710add4127cba695300c17ebdeb287e66d604f83d3"
+  }
+ ],
+ "case": {
+  "edits": {
+   "edits": [
+    {
+     "first_line": 90,
+     "kind": "Removed",
+     "last_line": 90,
+     "path": "src/tox/config/main.py",
+     "scope": "Config.pos_args",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 99,
+     "kind": "Removed",
+     "last_line": 99,
+     "path": "src/tox/config/main.py",
+     "scope": "Config._rewrite_relative_path",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 101,
+     "kind": "Removed",
+     "last_line": 101,
+     "path": "src/tox/config/main.py",
+     "scope": "Config._rewrite_relative_path",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 103,
+     "kind": "Removed",
+     "last_line": 103,
+     "path": "src/tox/config/main.py",
+     "scope": "Config._rewrite_relative_path",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 104,
+     "kind": "Negated",
+     "last_line": 104,
+     "path": "src/tox/config/main.py",
+     "scope": "Config._rewrite_relative_path",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 105,
+     "kind": "Removed",
+     "last_line": 105,
+     "path": "src/tox/config/main.py",
+     "scope": "Config._rewrite_relative_path",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 106,
+     "kind": "Removed",
+     "last_line": 106,
+     "path": "src/tox/config/main.py",
+     "scope": "Config._rewrite_relative_path",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    }
+   ],
+   "left_out": [],
+   "not_edited": [
+    "docs/changelog/4218.bugfix.rst",
+    "docs/reference/config.rst"
+   ],
+   "not_run": 0,
+   "not_valid_python": 0,
+   "noticed": 6,
+   "state": "Ran",
+   "unnoticed": 1
+  },
+  "repo": "tox-dev/tox",
+  "shape": {
+   "agreed": "NotProposed",
+   "faults": [],
+   "proposed": [],
+   "state": "NothingProposed"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 8,
+     "usd": 0.0
+    }
+   },
+   "calls": 8,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Stated",
+     "name": "R1",
+     "text": "Expected: A positional file path must remain a path operand."
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "Unchanged. It is passed through as given, and the new prefix rule does not apply to it."
+     ],
+     "topic": "Bare first value kept as a program (program_first or executable file)"
+    },
+    {
+     "choices": [
+      "Unchanged. The absolute path cannot start with '-', so no prefix is added."
+     ],
+     "topic": "Cross-drive fallback to an absolute path on Windows"
+    },
+    {
+     "choices": [
+      "Leave it untouched and do not rewrite it against change_dir. The user wrote it as an option, so it is passed through exactly as given."
+     ],
+     "topic": "Forwarded argument that itself starts with '-' and happens to name an existing file"
+    },
+    {
+     "choices": [
+      "Prefix the rewritten relative path with the current-directory marker and the platform separator (os.curdir + os.sep, so './--config=evil.cfg' on POSIX and '.\\--config=evil.cfg' on Windows). Do not switch to an absolute path or skip the rewrite."
+     ],
+     "topic": "How a rewritten path that would start with '-' is kept a path"
+    },
+    {
+     "choices": [
+      "The './' prefix also applies there, so the value is not taken as tox's '-' ignore-exit-code marker or as an option"
+     ],
+     "topic": "Rewritten path landing first in a command line"
+    },
+    {
+     "choices": [
+      "Also prefix it with './' so tox does not read it as the invert-exit-code marker."
+     ],
+     "topic": "Rewritten value in the command's program position that equals '!'"
+    },
+    {
+     "choices": [
+      "None. Rewrite silently, the same as the existing relative-path rewriting, with no warning or log message."
+     ],
+     "topic": "User-visible notice when an argument is prefixed"
+    },
+    {
+     "choices": [
+      "Only when the relative path computed against change_dir starts with '-'. Every other rewritten path keeps its current form, e.g. 'test_ok.py' or '../x'."
+     ],
+     "topic": "When the prefix is added"
+    },
+    {
+     "choices": [
+      "Use the platform separator: '.\\' on Windows and './' elsewhere, matching how relpath results are already formed."
+     ],
+     "topic": "Windows separator in the prefix"
+    },
+    {
+     "choices": [
+      "No change: positional arguments are forwarded exactly as given, including ones that start with '-'."
+     ],
+     "topic": "args_are_paths disabled or cwd equals change_dir"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [],
+     "state": "HeldAtTheSeal",
+     "told": ""
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "Sealable",
+   "files": {
+    "tests/config/test_pos_args_option_like_path.py": "from __future__ import annotations\n\nimport os\nfrom pathlib import Path\n\nimport pytest\n\nfrom tox.config.cli.parser import Parsed\nfrom tox.config.main import Config\n\nOPTION_NAME = \"--config=evil.cfg\"\n\n\n@pytest.fixture\ndef project(tmp_path: Path):\n    root = tmp_path.resolve() / \"proj\"\n    tests = root / \"tests\"\n    tests.mkdir(parents=True)\n    (tests / \"test_ok.py\").touch()\n    previous = os.getcwd()\n    os.chdir(root)\n    try:\n        yield root\n    finally:\n        os.chdir(previous)\n\n\ndef make_config(root: Path, pos_args: list[str]) -> Config:\n    return Config(\n        config_source=None,\n        options=Parsed(override=[]),\n        root=root,\n        pos_args=pos_args,\n        work_dir=root,\n        extra_envs=[],\n    )\n\n\ndef same_file(base: Path, value: str, expected: Path) -> bool:\n    return os.path.realpath(os.path.join(str(base), value)) == os.path.realpath(str(expected))\n\n\ndef test_existing_relative_path_is_rewritten_against_change_dir(project: Path) -> None:\n    \"\"\"An existing relative file path is rewritten so that it points at the same file from the change directory.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    to_path = project / \"tests\"\n    result = make_config(project, [\"tests/test_ok.py\"]).pos_args(to_path)\n    assert result is not None\n    assert result == (\"test_ok.py\",)\n\n\ndef test_missing_option_like_path_is_left_unchanged(project: Path) -> None:\n    \"\"\"A forwarded value that names no existing file reaches the command exactly as it was given.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    to_path = project / \"tests\"\n    result = make_config(project, [\"tests/test_ok.py\", f\"tests/{OPTION_NAME}\"]).pos_args(to_path)\n    assert result == (\"test_ok.py\", f\"tests/{OPTION_NAME}\")\n\n\ndef test_existing_file_with_option_like_name_stays_a_path(project: Path) -> None:\n    \"\"\"An existing file whose name looks like an option is rewritten to a value that does not start with a dash and still names that file.\n\n    Checks the answer on: R1\n    \"\"\"\n    target = project / \"tests\" / OPTION_NAME\n    target.touch()\n    to_path = project / \"tests\"\n    result = make_config(project, [\"tests/test_ok.py\", f\"tests/{OPTION_NAME}\"]).pos_args(to_path)\n    assert result is not None\n    assert len(result) == 2\n    assert same_file(to_path, result[0], project / \"tests\" / \"test_ok.py\")\n    assert not result[1].startswith(\"-\")\n    assert result[1] != OPTION_NAME\n    assert same_file(to_path, result[1], target)\n\n\ndef test_first_option_like_path_with_program_first_stays_a_path(project: Path) -> None:\n    \"\"\"An existing option-like file given first with its directory in front stays a path that does not start with a dash, also when the first value may be a program.\n\n    Checks the answer on: R1\n    \"\"\"\n    target = project / \"tests\" / \"-v\"\n    target.touch()\n    to_path = project / \"tests\"\n    for program_first in (False, True):\n        result = make_config(project, [\"tests/-v\"]).pos_args(to_path, program_first=program_first)\n        assert result is not None\n        assert len(result) == 1\n        assert not result[0].startswith(\"-\")\n        assert same_file(to_path, result[0], target)\n"
+   },
+   "files_left_out": [],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [
+    {
+     "asked": "NobodySettledIt",
+     "choice": "",
+     "choices": [
+      "Treat it like any other value starting with '-' and pass it as './-', so a tool does not read it as stdin.",
+      "Leave it unchanged as '-', the conventional stdin marker, even if a file named '-' exists"
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "Rewritten value that is exactly '-'"
+    }
+   ],
+   "requirement_changes": [],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "Expected: A positional file path must remain a path operand."
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "tox-dev__tox-4317",
+  "tests": [
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "An existing relative file path is rewritten so that it points at the same file from the change directory.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/config/test_pos_args_option_like_path.py::test_existing_relative_path_is_rewritten_against_change_dir"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "A forwarded value that names no existing file reaches the command exactly as it was given.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/config/test_pos_args_option_like_path.py::test_missing_option_like_path_is_left_unchanged"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "An existing file whose name looks like an option is rewritten to a value that does not start with a dash and still names that file.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/config/test_pos_args_option_like_path.py::test_existing_file_with_option_like_name_stays_a_path"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "An existing option-like file given first with its directory in front stays a path that does not start with a dash, also when the first value may be a program.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/config/test_pos_args_option_like_path.py::test_first_option_like_path_with_program_first_stays_a_path"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "gold",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-2",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-3",
+    "engine_grade": "Passed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "29435fbf15e27b39313952376f71b0d87be319a831f5f5c61a560de0657da91b",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 3,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 3
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 3,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 3
+   },
+   "by_ending": {
+    "Sealable": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "Ran": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 6,
+    "total": 7,
+    "unnoticed": 1
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 4,
+    "tests": 4
+   },
+   "spend": {
+    "calls": 8,
+    "usd": 0.0
+   }
+  }
+ }
+}

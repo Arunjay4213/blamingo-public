@@ -1,0 +1,34 @@
+put into `fields` by value, in the order it met them; the
+        answer's write-back makes each hold, in place, what the subject's copy holds after the request.
+        While it waits, it answers each Callback request of the subject by calling the judge's callable.
+        A Raised answer is raised as an instance of `mirror_class` for the remote class.
+        Raises SubjectBroken, and the state becomes Broken, when a line from the subject is not valid for the request
+        pending, when the subject exits, or when it closes its standard output; every later request raises it again.
+        A line is not valid also when reading it would raise any error of the judge's own, so no error the judge
+        makes while it reads what the change sent can reach the sealed test, which could catch it as the change's.
+        """
+        answer = self._exchange(kind, fields)
+        if answer["kind"] is Kind.Returned:
+            return self._interpret(lambda: self._returned(kind, fields, answer, sent))
+>       raise self._interpret(lambda: self._remote_error(answer, sent)) from None
+E       blamingo_server.github.GitHubError: GET /repos/o/r: no response: URLError: <urlopen error [Errno 111] Connection refused>
+
+~/blamingo-451-scratch/run1/main/auditor/src/blamingo_auditor/proxy.py:280: GitHubError
+=========================== short test summary info ============================
+FAILED server/tests/test_github_retry_after.py::test_429_with_retry_after_is_retried_after_the_seconds_it_gives
+FAILED server/tests/test_github_retry_after.py::test_403_with_retry_after_is_retried_after_the_seconds_it_gives
+FAILED server/tests/test_github_retry_after.py::test_retry_after_longer_than_60_seconds_waits_60_seconds
+FAILED server/tests/test_github_retry_after.py::test_retry_after_seconds_reads_a_whole_number_of_seconds
+FAILED server/tests/test_github_retry_after.py::test_retry_after_seconds_counts_an_unusable_value_as_absent[Wed, 21 Oct 2015 07:28:00 GMT]
+FAILED server/tests/test_github_retry_after.py::test_retry_after_seconds_counts_an_unusable_value_as_absent[]
+FAILED server/tests/test_github_retry_after.py::test_retry_after_seconds_counts_an_unusable_value_as_absent[-5]
+FAILED server/tests/test_github_retry_after.py::test_429_with_unusable_retry_after_waits_one_second[Wed, 21 Oct 2015 07:28:00 GMT]
+FAILED server/tests/test_github_retry_after.py::test_429_with_unusable_retry_after_waits_one_second[]
+FAILED server/tests/test_github_retry_after.py::test_429_with_unusable_retry_after_waits_one_second[-5]
+FAILED server/tests/test_github_retry_after.py::test_429_without_retry_after_waits_one_then_two_seconds
+FAILED server/tests/test_github_retry_after.py::test_503_waits_one_then_two_seconds
+FAILED server/tests/test_github_retry_after.py::test_403_without_retry_after_is_not_retried
+FAILED server/tests/test_github_retry_after.py::test_404_is_not_retried - Att...
+FAILED server/tests/test_github_retry_after.py::test_502_is_retried_until_it_succeeds
+15 failed in 46.64s
+

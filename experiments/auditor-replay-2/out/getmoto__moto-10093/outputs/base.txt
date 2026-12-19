@@ -1,0 +1,539 @@
+[32m.[0m[31mF[0m[31mF[0m[31mF[0m[31mF[0m[31m                                                                    [100%][0m
+=================================== FAILURES ===================================
+[31m[1m___________ test_second_execution_of_the_same_state_machine_succeeds ___________[0m
+[1m[31mtests/test_stepfunctions/parser/test_second_start_execution.py[0m:65: in test_second_execution_of_the_same_state_machine_succeeds
+    [0me2 = sfn.start_execution(stateMachineArn=arn, name=[33m"[39;49;00m[33mrun2[39;49;00m[33m"[39;49;00m, [96minput[39;49;00m=[33m"[39;49;00m[33m{}[39;49;00m[33m"[39;49;00m)[[90m[39;49;00m
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:606: in _api_call
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._make_api_call(operation_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/context.py[0m:123: in wrapper
+    [0m[94mreturn[39;49;00m func(*args, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:1076: in _make_api_call
+    [0mhttp, parsed_response = [96mself[39;49;00m._make_request([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:1100: in _make_request
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._endpoint.make_request(operation_model, request_dict)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:119: in make_request
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._send_request(request_dict, operation_model)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:200: in _send_request
+    [0m[94mwhile[39;49;00m [96mself[39;49;00m._needs_retry([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:360: in _needs_retry
+    [0mresponses = [96mself[39;49;00m._event_emitter.emit([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:412: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emitter.emit(aliased_event_name, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:256: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emit(event_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:239: in _emit
+    [0mresponse = handler(**kwargs)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:207: in __call__
+    [0m[94mif[39;49;00m [96mself[39;49;00m._checker(**checker_kwargs):[90m[39;49;00m
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:284: in __call__
+    [0mshould_retry = [96mself[39;49;00m._should_retry([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:307: in _should_retry
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._checker([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:363: in __call__
+    [0mchecker_response = checker([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:247: in __call__
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._check_caught_exception([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:416: in _check_caught_exception
+    [0m[94mraise[39;49;00m caught_exception[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:276: in _do_get_response
+    [0mresponses = [96mself[39;49;00m._event_emitter.emit(event_name, request=request)[90m[39;49;00m
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:412: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emitter.emit(aliased_event_name, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:256: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emit(event_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:239: in _emit
+    [0mresponse = handler(**kwargs)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/botocore_stubber.py[0m:38: in __call__
+    [0mresponse = [96mself[39;49;00m.process_request(request)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/botocore_stubber.py[0m:88: in process_request
+    [0mstatus, headers, body = method_to_execute([90m[39;49;00m
+[1m[31mmoto/core/responses.py[0m:217: in dispatch
+    [0m[94mreturn[39;49;00m [96mcls[39;49;00m()._dispatch(*args, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/responses.py[0m:393: in _dispatch
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m.call_action()[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/responses.py[0m:536: in call_action
+    [0mresponse = method()[90m[39;49;00m
+               ^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/stepfunctions/responses.py[0m:273: in start_execution
+    [0mexecution = [96mself[39;49;00m.stepfunction_backend.start_execution([90m[39;49;00m
+[1m[31mmoto/stepfunctions/parser/models.py[0m:175: in start_execution
+    [0mstate_machine_clone = copy.deepcopy(state_machine)[90m[39;49;00m
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:162: in deepcopy
+    [0my = _reconstruct(x, memo, *rv)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:259: in _reconstruct
+    [0mstate = deepcopy(state, memo)[90m[39;49;00m
+            ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:136: in deepcopy
+    [0my = copier(x, memo)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:221: in _deepcopy_dict
+    [0my[deepcopy(key, memo)] = deepcopy(value, memo)[90m[39;49;00m
+                             ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:136: in deepcopy
+    [0my = copier(x, memo)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:196: in _deepcopy_list
+    [0mappend(deepcopy(a, memo))[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:162: in deepcopy
+    [0my = _reconstruct(x, memo, *rv)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:259: in _reconstruct
+    [0mstate = deepcopy(state, memo)[90m[39;49;00m
+            ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:136: in deepcopy
+    [0my = copier(x, memo)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:221: in _deepcopy_dict
+    [0my[deepcopy(key, memo)] = deepcopy(value, memo)[90m[39;49;00m
+                             ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:162: in deepcopy
+    [0my = _reconstruct(x, memo, *rv)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:259: in _reconstruct
+    [0mstate = deepcopy(state, memo)[90m[39;49;00m
+            ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:136: in deepcopy
+    [0my = copier(x, memo)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:221: in _deepcopy_dict
+    [0my[deepcopy(key, memo)] = deepcopy(value, memo)[90m[39;49;00m
+                             ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:162: in deepcopy
+    [0my = _reconstruct(x, memo, *rv)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:259: in _reconstruct
+    [0mstate = deepcopy(state, memo)[90m[39;49;00m
+            ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:136: in deepcopy
+    [0my = copier(x, memo)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:221: in _deepcopy_dict
+    [0my[deepcopy(key, memo)] = deepcopy(value, memo)[90m[39;49;00m
+                             ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:151: in deepcopy
+    [0mrv = reductor([94m4[39;49;00m)[90m[39;49;00m
+         ^^^^^^^^^^^[90m[39;49;00m
+[1m[31mE   TypeError: cannot pickle '_thread.RLock' object[0m
+[31m[1m___ test_every_further_execution_of_a_state_machine_succeeds_with_its_output ___[0m
+[1m[31mtests/test_stepfunctions/parser/test_second_start_execution.py[0m:82: in test_every_further_execution_of_a_state_machine_succeeds_with_its_output
+    [0mexec_arn = sfn.start_execution([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:606: in _api_call
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._make_api_call(operation_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/context.py[0m:123: in wrapper
+    [0m[94mreturn[39;49;00m func(*args, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:1076: in _make_api_call
+    [0mhttp, parsed_response = [96mself[39;49;00m._make_request([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:1100: in _make_request
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._endpoint.make_request(operation_model, request_dict)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:119: in make_request
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._send_request(request_dict, operation_model)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:200: in _send_request
+    [0m[94mwhile[39;49;00m [96mself[39;49;00m._needs_retry([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:360: in _needs_retry
+    [0mresponses = [96mself[39;49;00m._event_emitter.emit([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:412: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emitter.emit(aliased_event_name, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:256: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emit(event_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:239: in _emit
+    [0mresponse = handler(**kwargs)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:207: in __call__
+    [0m[94mif[39;49;00m [96mself[39;49;00m._checker(**checker_kwargs):[90m[39;49;00m
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:284: in __call__
+    [0mshould_retry = [96mself[39;49;00m._should_retry([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:307: in _should_retry
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._checker([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:363: in __call__
+    [0mchecker_response = checker([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:247: in __call__
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._check_caught_exception([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:416: in _check_caught_exception
+    [0m[94mraise[39;49;00m caught_exception[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:276: in _do_get_response
+    [0mresponses = [96mself[39;49;00m._event_emitter.emit(event_name, request=request)[90m[39;49;00m
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:412: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emitter.emit(aliased_event_name, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:256: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emit(event_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:239: in _emit
+    [0mresponse = handler(**kwargs)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/botocore_stubber.py[0m:38: in __call__
+    [0mresponse = [96mself[39;49;00m.process_request(request)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/botocore_stubber.py[0m:88: in process_request
+    [0mstatus, headers, body = method_to_execute([90m[39;49;00m
+[1m[31mmoto/core/responses.py[0m:217: in dispatch
+    [0m[94mreturn[39;49;00m [96mcls[39;49;00m()._dispatch(*args, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/responses.py[0m:393: in _dispatch
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m.call_action()[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/responses.py[0m:536: in call_action
+    [0mresponse = method()[90m[39;49;00m
+               ^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/stepfunctions/responses.py[0m:273: in start_execution
+    [0mexecution = [96mself[39;49;00m.stepfunction_backend.start_execution([90m[39;49;00m
+[1m[31mmoto/stepfunctions/parser/models.py[0m:175: in start_execution
+    [0mstate_machine_clone = copy.deepcopy(state_machine)[90m[39;49;00m
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:162: in deepcopy
+    [0my = _reconstruct(x, memo, *rv)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:259: in _reconstruct
+    [0mstate = deepcopy(state, memo)[90m[39;49;00m
+            ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:136: in deepcopy
+    [0my = copier(x, memo)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:221: in _deepcopy_dict
+    [0my[deepcopy(key, memo)] = deepcopy(value, memo)[90m[39;49;00m
+                             ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:136: in deepcopy
+    [0my = copier(x, memo)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:196: in _deepcopy_list
+    [0mappend(deepcopy(a, memo))[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:162: in deepcopy
+    [0my = _reconstruct(x, memo, *rv)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:259: in _reconstruct
+    [0mstate = deepcopy(state, memo)[90m[39;49;00m
+            ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:136: in deepcopy
+    [0my = copier(x, memo)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:221: in _deepcopy_dict
+    [0my[deepcopy(key, memo)] = deepcopy(value, memo)[90m[39;49;00m
+                             ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:162: in deepcopy
+    [0my = _reconstruct(x, memo, *rv)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:259: in _reconstruct
+    [0mstate = deepcopy(state, memo)[90m[39;49;00m
+            ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:136: in deepcopy
+    [0my = copier(x, memo)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:221: in _deepcopy_dict
+    [0my[deepcopy(key, memo)] = deepcopy(value, memo)[90m[39;49;00m
+                             ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:162: in deepcopy
+    [0my = _reconstruct(x, memo, *rv)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:259: in _reconstruct
+    [0mstate = deepcopy(state, memo)[90m[39;49;00m
+            ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:136: in deepcopy
+    [0my = copier(x, memo)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:221: in _deepcopy_dict
+    [0my[deepcopy(key, memo)] = deepcopy(value, memo)[90m[39;49;00m
+                             ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:151: in deepcopy
+    [0mrv = reductor([94m4[39;49;00m)[90m[39;49;00m
+         ^^^^^^^^^^^[90m[39;49;00m
+[1m[31mE   TypeError: cannot pickle '_thread.RLock' object[0m
+[31m[1m________ test_second_execution_runs_the_definition_current_at_its_start ________[0m
+[1m[31mtests/test_stepfunctions/parser/test_second_start_execution.py[0m:111: in test_second_execution_runs_the_definition_current_at_its_start
+    [0me2 = sfn.start_execution(stateMachineArn=arn, name=[33m"[39;49;00m[33mrun2[39;49;00m[33m"[39;49;00m, [96minput[39;49;00m=[33m"[39;49;00m[33m{}[39;49;00m[33m"[39;49;00m)[[90m[39;49;00m
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:606: in _api_call
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._make_api_call(operation_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/context.py[0m:123: in wrapper
+    [0m[94mreturn[39;49;00m func(*args, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:1076: in _make_api_call
+    [0mhttp, parsed_response = [96mself[39;49;00m._make_request([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:1100: in _make_request
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._endpoint.make_request(operation_model, request_dict)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:119: in make_request
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._send_request(request_dict, operation_model)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:200: in _send_request
+    [0m[94mwhile[39;49;00m [96mself[39;49;00m._needs_retry([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:360: in _needs_retry
+    [0mresponses = [96mself[39;49;00m._event_emitter.emit([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:412: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emitter.emit(aliased_event_name, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:256: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emit(event_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:239: in _emit
+    [0mresponse = handler(**kwargs)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:207: in __call__
+    [0m[94mif[39;49;00m [96mself[39;49;00m._checker(**checker_kwargs):[90m[39;49;00m
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:284: in __call__
+    [0mshould_retry = [96mself[39;49;00m._should_retry([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:307: in _should_retry
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._checker([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:363: in __call__
+    [0mchecker_response = checker([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:247: in __call__
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._check_caught_exception([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:416: in _check_caught_exception
+    [0m[94mraise[39;49;00m caught_exception[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:276: in _do_get_response
+    [0mresponses = [96mself[39;49;00m._event_emitter.emit(event_name, request=request)[90m[39;49;00m
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:412: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emitter.emit(aliased_event_name, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:256: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emit(event_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:239: in _emit
+    [0mresponse = handler(**kwargs)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/botocore_stubber.py[0m:38: in __call__
+    [0mresponse = [96mself[39;49;00m.process_request(request)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/botocore_stubber.py[0m:88: in process_request
+    [0mstatus, headers, body = method_to_execute([90m[39;49;00m
+[1m[31mmoto/core/responses.py[0m:217: in dispatch
+    [0m[94mreturn[39;49;00m [96mcls[39;49;00m()._dispatch(*args, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/responses.py[0m:393: in _dispatch
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m.call_action()[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/responses.py[0m:536: in call_action
+    [0mresponse = method()[90m[39;49;00m
+               ^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/stepfunctions/responses.py[0m:273: in start_execution
+    [0mexecution = [96mself[39;49;00m.stepfunction_backend.start_execution([90m[39;49;00m
+[1m[31mmoto/stepfunctions/parser/models.py[0m:175: in start_execution
+    [0mstate_machine_clone = copy.deepcopy(state_machine)[90m[39;49;00m
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:162: in deepcopy
+    [0my = _reconstruct(x, memo, *rv)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:259: in _reconstruct
+    [0mstate = deepcopy(state, memo)[90m[39;49;00m
+            ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:136: in deepcopy
+    [0my = copier(x, memo)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:221: in _deepcopy_dict
+    [0my[deepcopy(key, memo)] = deepcopy(value, memo)[90m[39;49;00m
+                             ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:136: in deepcopy
+    [0my = copier(x, memo)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:196: in _deepcopy_list
+    [0mappend(deepcopy(a, memo))[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:162: in deepcopy
+    [0my = _reconstruct(x, memo, *rv)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:259: in _reconstruct
+    [0mstate = deepcopy(state, memo)[90m[39;49;00m
+            ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:136: in deepcopy
+    [0my = copier(x, memo)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:221: in _deepcopy_dict
+    [0my[deepcopy(key, memo)] = deepcopy(value, memo)[90m[39;49;00m
+                             ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:162: in deepcopy
+    [0my = _reconstruct(x, memo, *rv)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:259: in _reconstruct
+    [0mstate = deepcopy(state, memo)[90m[39;49;00m
+            ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:136: in deepcopy
+    [0my = copier(x, memo)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:221: in _deepcopy_dict
+    [0my[deepcopy(key, memo)] = deepcopy(value, memo)[90m[39;49;00m
+                             ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:162: in deepcopy
+    [0my = _reconstruct(x, memo, *rv)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:259: in _reconstruct
+    [0mstate = deepcopy(state, memo)[90m[39;49;00m
+            ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:136: in deepcopy
+    [0my = copier(x, memo)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:221: in _deepcopy_dict
+    [0my[deepcopy(key, memo)] = deepcopy(value, memo)[90m[39;49;00m
+                             ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:151: in deepcopy
+    [0mrv = reductor([94m4[39;49;00m)[90m[39;49;00m
+         ^^^^^^^^^^^[90m[39;49;00m
+[1m[31mE   TypeError: cannot pickle '_thread.RLock' object[0m
+[31m[1m_______ test_state_machine_keeps_all_its_executions_after_a_second_start _______[0m
+[1m[31mtests/test_stepfunctions/parser/test_second_start_execution.py[0m:137: in test_state_machine_keeps_all_its_executions_after_a_second_start
+    [0me2 = sfn.start_execution(stateMachineArn=arn, name=[33m"[39;49;00m[33mrun2[39;49;00m[33m"[39;49;00m, [96minput[39;49;00m=[33m"[39;49;00m[33m{}[39;49;00m[33m"[39;49;00m)[[90m[39;49;00m
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:606: in _api_call
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._make_api_call(operation_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/context.py[0m:123: in wrapper
+    [0m[94mreturn[39;49;00m func(*args, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:1076: in _make_api_call
+    [0mhttp, parsed_response = [96mself[39;49;00m._make_request([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/client.py[0m:1100: in _make_request
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._endpoint.make_request(operation_model, request_dict)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:119: in make_request
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._send_request(request_dict, operation_model)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:200: in _send_request
+    [0m[94mwhile[39;49;00m [96mself[39;49;00m._needs_retry([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:360: in _needs_retry
+    [0mresponses = [96mself[39;49;00m._event_emitter.emit([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:412: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emitter.emit(aliased_event_name, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:256: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emit(event_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:239: in _emit
+    [0mresponse = handler(**kwargs)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:207: in __call__
+    [0m[94mif[39;49;00m [96mself[39;49;00m._checker(**checker_kwargs):[90m[39;49;00m
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:284: in __call__
+    [0mshould_retry = [96mself[39;49;00m._should_retry([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:307: in _should_retry
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._checker([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:363: in __call__
+    [0mchecker_response = checker([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:247: in __call__
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._check_caught_exception([90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/retryhandler.py[0m:416: in _check_caught_exception
+    [0m[94mraise[39;49;00m caught_exception[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/endpoint.py[0m:276: in _do_get_response
+    [0mresponses = [96mself[39;49;00m._event_emitter.emit(event_name, request=request)[90m[39;49;00m
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:412: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emitter.emit(aliased_event_name, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:256: in emit
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._emit(event_name, kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/opt/venv/lib/python3.12/site-packages/botocore/hooks.py[0m:239: in _emit
+    [0mresponse = handler(**kwargs)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/botocore_stubber.py[0m:38: in __call__
+    [0mresponse = [96mself[39;49;00m.process_request(request)[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/botocore_stubber.py[0m:88: in process_request
+    [0mstatus, headers, body = method_to_execute([90m[39;49;00m
+[1m[31mmoto/core/responses.py[0m:217: in dispatch
+    [0m[94mreturn[39;49;00m [96mcls[39;49;00m()._dispatch(*args, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/responses.py[0m:393: in _dispatch
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m.call_action()[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/core/responses.py[0m:536: in call_action
+    [0mresponse = method()[90m[39;49;00m
+               ^^^^^^^^[90m[39;49;00m
+[1m[31mmoto/stepfunctions/responses.py[0m:273: in start_execution
+    [0mexecution = [96mself[39;49;00m.stepfunction_backend.start_execution([90m[39;49;00m
+[1m[31mmoto/stepfunctions/parser/models.py[0m:175: in start_execution
+    [0mstate_machine_clone = copy.deepcopy(state_machine)[90m[39;49;00m
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:162: in deepcopy
+    [0my = _reconstruct(x, memo, *rv)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:259: in _reconstruct
+    [0mstate = deepcopy(state, memo)[90m[39;49;00m
+            ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:136: in deepcopy
+    [0my = copier(x, memo)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:221: in _deepcopy_dict
+    [0my[deepcopy(key, memo)] = deepcopy(value, memo)[90m[39;49;00m
+                             ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:136: in deepcopy
+    [0my = copier(x, memo)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:196: in _deepcopy_list
+    [0mappend(deepcopy(a, memo))[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:162: in deepcopy
+    [0my = _reconstruct(x, memo, *rv)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:259: in _reconstruct
+    [0mstate = deepcopy(state, memo)[90m[39;49;00m
+            ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:136: in deepcopy
+    [0my = copier(x, memo)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:221: in _deepcopy_dict
+    [0my[deepcopy(key, memo)] = deepcopy(value, memo)[90m[39;49;00m
+                             ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:162: in deepcopy
+    [0my = _reconstruct(x, memo, *rv)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:259: in _reconstruct
+    [0mstate = deepcopy(state, memo)[90m[39;49;00m
+            ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:136: in deepcopy
+    [0my = copier(x, memo)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:221: in _deepcopy_dict
+    [0my[deepcopy(key, memo)] = deepcopy(value, memo)[90m[39;49;00m
+                             ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:162: in deepcopy
+    [0my = _reconstruct(x, memo, *rv)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:259: in _reconstruct
+    [0mstate = deepcopy(state, memo)[90m[39;49;00m
+            ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:136: in deepcopy
+    [0my = copier(x, memo)[90m[39;49;00m
+        ^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:221: in _deepcopy_dict
+    [0my[deepcopy(key, memo)] = deepcopy(value, memo)[90m[39;49;00m
+                             ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/usr/local/lib/python3.12/copy.py[0m:151: in deepcopy
+    [0mrv = reductor([94m4[39;49;00m)[90m[39;49;00m
+         ^^^^^^^^^^^[90m[39;49;00m
+[1m[31mE   TypeError: cannot pickle '_thread.RLock' object[0m
+[36m[1m=========================== short test summary info ============================[0m
+[31mFAILED[0m tests/test_stepfunctions/parser/test_second_start_execution.py::[1mtest_second_execution_of_the_same_state_machine_succeeds[0m - TypeError: cannot pickle '_thread.RLock' object
+[31mFAILED[0m tests/test_stepfunctions/parser/test_second_start_execution.py::[1mtest_every_further_execution_of_a_state_machine_succeeds_with_its_output[0m - TypeError: cannot pickle '_thread.RLock' object
+[31mFAILED[0m tests/test_stepfunctions/parser/test_second_start_execution.py::[1mtest_second_execution_runs_the_definition_current_at_its_start[0m - TypeError: cannot pickle '_thread.RLock' object
+[31mFAILED[0m tests/test_stepfunctions/parser/test_second_start_execution.py::[1mtest_state_machine_keeps_all_its_executions_after_a_second_start[0m - TypeError: cannot pickle '_thread.RLock' object
+[31m[31m[1m4 failed[0m, [32m1 passed[0m[31m in 2.92s[0m[0m

@@ -1,0 +1,12 @@
+.F.                                                                      [100%]
+=================================== FAILURES ===================================
+_______ test_variable_defined_by_another_thread_during_a_request_is_kept _______
+tests/unittests/client/rest/test_requester_keeps_environment.py:98: in test_variable_defined_by_another_thread_during_a_request_is_kept
+    assert os.environ.get(name) == "defined-during-request"
+E   AssertionError: assert None == 'defined-during-request'
+E    +  where None = get('CONAN_TEST_DEFINED_DURING_REQUEST')
+E    +    where get = environ({'PATH': '/opt/venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin', 'HOSTNAM...ment.py::test_variable_defined_by_another_thread_during_a_request_is_kept (call)', 'http_proxy': 'http://127.0.0.1:9'}).get
+E    +      where environ({'PATH': '/opt/venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin', 'HOSTNAM...ment.py::test_variable_defined_by_another_thread_during_a_request_is_kept (call)', 'http_proxy': 'http://127.0.0.1:9'}) = os.environ
+=========================== short test summary info ============================
+FAILED tests/unittests/client/rest/test_requester_keeps_environment.py::test_variable_defined_by_another_thread_during_a_request_is_kept
+1 failed, 2 passed in 1.59s

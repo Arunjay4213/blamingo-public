@@ -1,0 +1,66 @@
+......F.....Fs.FsF                                                       [100%]
+=================================== FAILURES ===================================
+___________ test_work_dir_outside_project_does_not_check_its_parents ___________
+tests/util/test_file_view_staging_permissions.py:138: in test_work_dir_outside_project_does_not_check_its_parents
+    result = create_session_view(package, staging, project)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/util/file_view.py:22: in create_session_view
+    _ensure_private_staging_path(temp_path, trust_root, os.geteuid())
+src/tox/util/file_view.py:58: in _ensure_private_staging_path
+    raise PermissionError(msg)
+E   PermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_work_dir_outside_project_0/shared can be changed by another account
+______________ test_rejection_names_offending_dir_owner_and_mode _______________
+tests/util/test_file_view_staging_permissions.py:259: in test_rejection_names_offending_dir_owner_and_mode
+    assert "775" in rest or "rwxrwxr-x" in rest
+E   AssertionError: assert ('775' in 'package staging path  can be changed by another account' or 'rwxrwxr-x' in 'package staging path  can be changed by another account')
+___________________ test_symlinked_staging_path_is_rejected ____________________
+tests/util/test_file_view_staging_permissions.py:333: in test_symlinked_staging_path_is_rejected
+    with pytest.raises(Exception):
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Exception
+_______________ test_rejected_staging_dir_is_a_clean_env_failure _______________
+tests/util/test_file_view_staging_permissions.py:417: in test_rejected_staging_dir_is_a_clean_env_failure
+    assert "internal error" not in output
+E   assert 'internal error' not in '.pkg: _optional_hooks> python /opt/venv/lib/python3.12/site-packages/pyproject_api/_backend.py True backend\n.pkg: build_sdist> python /opt/venv/lib/python3.12/site-packages/pyproject_api/_backend.py True backend\npy: internal error\nTraceback (most recent call last):\n  File "/work/src/tox/session/cmd/run/single.py", line 57, in _run_with_teardown\n    tox_env.setup()\n  File "/work/src/tox/tox_env/api.py", line 294, in setup\n    self._setup_with_env()\n  File "/work/src/tox/tox_env/python/runner.py", line 214, in _setup_with_env\n    super()._setup_with_env()\n  File "/work/src/tox/tox_env/runner.py", line 211, in _setup_with_env\n    self._setup_pkg()\n  File "/work/src/tox/tox_env/python/runner.py", line 142, in _setup_pkg\n    super()._setup_pkg()\n  File "/work/src/tox/tox_env/runner.py", line 234, in _setup_pkg\n    self._packages = self._build_packages()\n                     ^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/runner.py", line 236, in _build_packages\n    packages = package_env.perform_packaging(self.conf)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/package.py", line 72, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 304, in perform_packaging\n    sdist = create_session_view(sdist, self._package_temp_path, self.core["tox_root"])\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/util/file_view.py", line 22, in create_session_view\n    _ensure_private_staging_path(temp_path, trust_root, os.geteuid())\n  File "/work/src/tox/util/file_view.py", line 58, in _ensure_private_staging_path\n    raise PermissionError(msg)\nPermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_rejected_staging_dir_is_a0/p/.tox/.tmp/package can be changed by another account\n.pkg: _exit> python /opt/venv/lib/python3.12/site-packages/pyproject_api/_backend.py True backend\n  py: FAIL code 2 (0.09 seconds)\n  evaluation failed :( (0.15 seconds)\n'
+E     
+E     'internal error' is contained here:
+E       .pkg: _optional_hooks> python /opt/venv/lib/python3.12/site-packages/pyproject_api/_backend.py True backend
+E       .pkg: build_sdist> python /opt/venv/lib/python3.12/site-packages/pyproject_api/_backend.py True backend
+E       py: internal error
+E       Traceback (most recent call last):
+E         File "/work/src/tox/session/cmd/run/single.py", line 57, in _run_with_teardown
+E           tox_env.setup()
+E         File "/work/src/tox/tox_env/api.py", line 294, in setup
+E           self._setup_with_env()
+E         File "/work/src/tox/tox_env/python/runner.py", line 214, in _setup_with_env
+E           super()._setup_with_env()
+E         File "/work/src/tox/tox_env/runner.py", line 211, in _setup_with_env
+E           self._setup_pkg()
+E         File "/work/src/tox/tox_env/python/runner.py", line 142, in _setup_pkg
+E           super()._setup_pkg()
+E         File "/work/src/tox/tox_env/runner.py", line 234, in _setup_pkg
+E           self._packages = self._build_packages()
+E                            ^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/runner.py", line 236, in _build_packages
+E           packages = package_env.perform_packaging(self.conf)
+E                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/package.py", line 72, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 304, in perform_packaging
+E           sdist = create_session_view(sdist, self._package_temp_path, self.core["tox_root"])
+E                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/util/file_view.py", line 22, in create_session_view
+E           _ensure_private_staging_path(temp_path, trust_root, os.geteuid())
+E         File "/work/src/tox/util/file_view.py", line 58, in _ensure_private_staging_path
+E           raise PermissionError(msg)
+E       PermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_rejected_staging_dir_is_a0/p/.tox/.tmp/package can be changed by another account
+E       .pkg: _exit> python /opt/venv/lib/python3.12/site-packages/pyproject_api/_backend.py True backend
+E         py: FAIL code 2 (0.09 seconds)
+E         evaluation failed :( (0.15 seconds)
+=========================== short test summary info ============================
+FAILED tests/util/test_file_view_staging_permissions.py::test_work_dir_outside_project_does_not_check_its_parents
+FAILED tests/util/test_file_view_staging_permissions.py::test_rejection_names_offending_dir_owner_and_mode
+FAILED tests/util/test_file_view_staging_permissions.py::test_symlinked_staging_path_is_rejected
+FAILED tests/util/test_file_view_staging_permissions.py::test_rejected_staging_dir_is_a_clean_env_failure
+4 failed, 12 passed, 2 skipped in 0.42s

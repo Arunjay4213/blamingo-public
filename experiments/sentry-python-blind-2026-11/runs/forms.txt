@@ -1,0 +1,63 @@
+=== ruff --version
+ruff 0.17.5
+=== python -m ruff --version
+/opt/venv/bin/python: No module named ruff
+=== /opt/venv/bin/python -m ruff --version
+/opt/venv/bin/python: No module named ruff
+=== uv run ruff --version
+ruff 0.17.5
+=== mypy --version
+mypy 2.4.1 (compiled: yes)
+=== python -m mypy --version
+/opt/venv/bin/python: No module named mypy
+=== /opt/venv/bin/python -m mypy --version
+/opt/venv/bin/python: No module named mypy
+=== uv run mypy --version
+mypy 2.4.1 (compiled: yes)
+=== uv run --group typing mypy --version
+mypy 2.4.1 (compiled: yes)
+=== black --version
+bash: line 1: black: command not found
+=== python -m black --version
+/opt/venv/bin/python: No module named black
+=== typos --version
+typos-cli 1.52.2
+=== uv run typos --version
+typos-cli 1.52.2
+=== pre-commit --version
+bash: line 1: pre-commit: command not found
+=== uv run pre-commit run --all-files ruff-check
+An error has occurred: FatalError: git failed. Is it installed, and are you in a Git repository directory?
+Check the log at /tmp/.cache/pre-commit/pre-commit.log
+=== tox --version
+bash: line 1: tox: command not found
+=== uv run tox --version
+4.67.13 from /opt/ci/lib/python3.14/site-packages/tox/__init__.py
+registered plugins:
+    tox-uv-bare-1.37.7 at /opt/ci/lib/python3.14/site-packages/tox_uv/plugin.py with uv==0.13.8
+=== uv run tox -e py3.14-common -- tests/test_basics.py -k test_auto_enabling
+  cause: error resolving DNS
+  cause: failed to lookup address information: Temporary failure in name resolution
+[39m
+=== TESTPATH=tests/test_basics.py uv run tox -e py3.14-common
+  py3.14-common: FAIL code 2 (5.88 seconds)
+  evaluation failed :( (7.81 seconds)
+[39m
+=== make --version
+bash: line 1: make: command not found
+=== uv run ruff check tests sentry_sdk; echo exit=$?
+All checks passed!
+exit=0
+=== uv run ruff format --check tests sentry_sdk; echo exit=$?
+512 files already formatted
+exit=0
+=== uv run python scripts/find_raise_from_none.py; echo exit=$?
+exit=0
+=== python scripts/find_raise_from_none.py; echo exit=$?
+exit=0
+=== uv run python -m pytest --version
+/opt/ci/bin/python: No module named pytest
+=== uv run pytest --version
+pytest 9.1.1
+=== python -m pytest --version
+pytest 9.1.1

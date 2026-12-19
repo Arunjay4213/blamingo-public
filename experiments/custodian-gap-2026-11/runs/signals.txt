@@ -1,0 +1,38 @@
+signals of label opus-working on the working set of ~/blamingo-runs/cloud-custodian__cloud-custodian/v1
+  37 Validated tasks with a Graded attempt, 73 Graded attempts; model claude-opus-5-5
+  hidden tests: 49/73 (67%) attempts passed; 27/37 (73%) tasks passed at least once
+  merge gate: 69/73 (95%) attempts passed, of those with a gate result
+  hidden tests by authorship of the task: AgentWritten 8/14 attempts passed on 7 tasks; NotStated 41/59 attempts passed on 30 tasks
+  lint signals not run: pass --lint (builds an image per dependency set)
+signal         human (tasks)     agent (attempts)   agent (tasks, any attempt)  gap  no attempt has it                          an attempt lacks it
+test-function  35/37 (95%)       60/73 (82%)        31/37 (84%)                 +12  4 candidate (AgentWritten 1, NotStated 3)  5 candidate (AgentWritten 1, NotStated 4)
+test-file      37/37 (100%)      65/73 (89%)        34/37 (92%)                 +11  3 (AgentWritten 1, NotStated 2)            5 candidate (AgentWritten 1, NotStated 4)
+docs           3/37 (8%)         2/73 (3%)          1/37 (3%)                   +5   2 (NotStated 2)                            2 (NotStated 2)
+release-note   -, 37 n/a         -, 73 n/a          -, 37 n/a                   -    0                                          0
+annotated      0/35 (0%), 2 n/a  0/62 (0%), 11 n/a  0/32 (0%), 5 n/a            +0   0                                          0
+public-export  0/37 (0%)         0/73 (0%)          0/37 (0%)                   +0   0                                          0
+deprecation    0/37 (0%)         0/73 (0%)          0/37 (0%)                   +0   0                                          0
+type-stub      0/37 (0%)         0/73 (0%)          0/37 (0%)                   +0   0                                          0
+config         0/37 (0%)         0/73 (0%)          0/37 (0%)                   +0   0                                          0
+ruff-check     -, 37 n/a         -, 73 n/a          -, 37 n/a                   -    0                                          0
+ruff-format    -, 37 n/a         -, 73 n/a          -, 37 n/a                   -    0                                          0
+mypy           -, 37 n/a         -, 73 n/a          -, 37 n/a                   -    0                                          0
+
+gap: human share minus agent share of attempts, in points.
+no attempt has it: tasks where the human change has the signal and no attempt does. an attempt lacks it: tasks where the human change has it and at least one attempt does not, which also counts an agent that does it only sometimes. In brackets: those tasks by the authorship of their pull request.
+A signal is a cause candidate by a rule when that rule counts at least 4 tasks; both rules are shown and neither is chosen.
+n/a: changes with no value, left out of the share: no new function (annotated), no release-note folder in the repo config, or a lint check that did not run.
+
+  release-note: adds a file under the repo's release-note folder
+  test-file: adds or changes a file under the repo's test globs
+  test-function: adds a function named test... in a test file
+  docs: changes a file under docs/, a .rst file, or a .md file outside the release-note folder
+  annotated: every function the change adds has a type on each parameter and its return
+  public-export: changes __all__ or a public import from the package in its __init__.py
+  deprecation: adds warnings.warn, a Deprecation or FutureWarning, or a deprecated marker in source
+  type-stub: adds or changes a .pyi file or py.typed
+  config: changes pyproject.toml, setup files, a top-level config file or .github/
+  ruff-check: passes the ruff-check hook of the repo's pre-commit config
+  ruff-format: passes the ruff-format hook of the repo's pre-commit config
+  mypy: the repo's mypy hook reports no error in a file the change touches
+wrote ../experiments/custodian-gap-2026-11/runs/signals.json

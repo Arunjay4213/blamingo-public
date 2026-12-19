@@ -1,0 +1,210 @@
+{
+  "task_id": "getsentry__sentry-python-7186",
+  "ticket_source": "Issue",
+  "ticket_chars": 379,
+  "auditable": "Yes",
+  "prepare": {
+    "state": "Done",
+    "detail": "",
+    "outside_documents": [],
+    "alternatives": [],
+    "files": [
+      "sentry_sdk/_batcher.py",
+      "sentry_sdk/_log_batcher.py",
+      "sentry_sdk/_metrics_batcher.py",
+      "sentry_sdk/_span_batcher.py",
+      "sentry_sdk/utils.py",
+      "sentry_sdk/sessions.py"
+    ],
+    "files_not_in_the_repo": []
+  },
+  "notes": {
+    "chars": 155242,
+    "files_left_out_for_size": [
+      "sentry_sdk/sessions.py"
+    ]
+  },
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": 13
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": 9
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": 10
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": ""
+  },
+  "stand_in": {
+    "state": "Done",
+    "detail": ""
+  },
+  "support": {
+    "state": "Done",
+    "detail": ""
+  },
+  "narrow": {
+    "state": "Done",
+    "detail": ""
+  },
+  "follows": {
+    "state": "Done",
+    "detail": ""
+  },
+  "points": [
+    {
+      "topic": "Empty batch after all items fail",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Skip sending the envelope when every item in the batch failed to convert."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Explicit flush() calls",
+      "kind": "Agreed",
+      "choices": [
+        "Make flush() called from user or client code (for example on shutdown) also swallow and log the error instead of raising to the caller."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Failures in the capture/send step",
+      "kind": "Agreed",
+      "choices": [
+        "Also tolerate exceptions raised while handing the envelope to the transport. Log them and continue the loop; for spans, keep sending the remaining envelopes."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Fate of the failing item",
+      "kind": "Agreed",
+      "choices": [
+        "Drop the item rather than keep it in the buffer for retry, so one bad item cannot block every later flush."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Flusher thread after an exception",
+      "kind": "Agreed",
+      "choices": [
+        "Catch the exception inside each loop iteration so the background flusher thread keeps running and later batches are still sent."
+      ],
+      "basis": "Assumed",
+      "quote": "Tolerate exceptions in `_flush_loop()`",
+      "choice_before_narrowing": "Catch the exception inside each loop iteration so the background flusher thread keeps running and later batches are still sent.",
+      "choice": "Exceptions raised in the flush loop are tolerated rather than stopping the loop.",
+      "sealed": false,
+      "why": "QuoteDoesNotSupportTheChoice"
+    },
+    {
+      "topic": "How the swallowed error is reported",
+      "kind": "Agreed",
+      "choices": [
+        "Log it through the SDK's internal-error mechanism (capture_internal_exceptions, which logs \"Internal error in sentry_sdk\" with the traceback to the sentry_sdk.errors logger). Do not send it to Sentry as an event."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Item count header when items are dropped",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Set the envelope item's item_count to the number of items actually serialized, not the original buffer length."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Lost-event accounting for dropped items",
+      "kind": "Agreed",
+      "choices": [
+        "Record each dropped item as lost with reason \"internal_sdk_error\", using the batcher's data category (log_item, trace_metric or span) and quantity 1."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Scope of failure: single item vs whole batch",
+      "kind": "Disagreed",
+      "choices": [
+        "Convert items one at a time and drop only the item whose conversion raises. The rest of the batch is still sent.",
+        "Drop the whole batch, or for spans the whole bucket, that failed. Other span buckets in the same flush are still sent."
+      ],
+      "basis": "Answered",
+      "quote": "A single bad batch is now logged and swallowed.",
+      "choice_before_narrowing": "They wrap each whole `_flush()` call in `capture_internal_exceptions()`, so a failing batch is logged and swallowed rather than per item; they say nothing about other span buckets in the same flush still being sent.",
+      "choice": "When a single batch fails, its error is logged and swallowed.",
+      "sealed": true,
+      "quote_from": [
+        "PullRequest"
+      ]
+    },
+    {
+      "topic": "Span batcher partial failure",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Guard the pending-bucket flush and the periodic full flush separately. A failure in one does not skip the other, and the full-flush timer still advances."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Span segment/DSC lookup failure",
+      "kind": "RaisedBySome",
+      "choices": [
+        "If building a bucket's dynamic sampling context raises, drop that bucket, record its spans as lost, and continue with the other buckets."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Which batchers are covered",
+      "kind": "Agreed",
+      "choices": [
+        "Apply the same tolerance to the log, metrics and span batchers, including the span batcher's pending and full flushes."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Which exceptions are tolerated",
+      "kind": "Agreed",
+      "choices": [
+        "Catch any Exception subclass, including the RuntimeError from the ticket. Let BaseException (SystemExit, KeyboardInterrupt) propagate."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    }
+  ],
+  "tests": {
+    "answers": 1,
+    "attempts": [
+      {
+        "attempt": "first",
+        "state": "ReplyRefused",
+        "detail": "TestsRefused(reason=<Refusal.FaultFound: 'FaultFound'>, faults={'tests/test_batcher_flush_loop_tolerates_errors.py': (FoundFault(fault=<Fault.PrivateName: 'PrivateName'>, line=4, detail='_log_batcher'), FoundFault(fault=<Fault.PrivateName: 'PrivateName'>, line=5, detail='_metrics_batcher'))}, claim_faults=())"
+      }
+    ],
+    "files": {}
+  },
+  "seal": "Refused",
+  "usd": 1.47206
+}

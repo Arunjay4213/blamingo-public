@@ -1,0 +1,556 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 43328,
+   "prompt_sha256": "17c0bfe5cdcfd6e41b3ee7407499f56182d4a90470270a3020e7788886eb491a",
+   "reply_sha256": "37cbb758bd2075d27727f0ecac1651e93fa2eb667c90db19a44ba8a673606f82"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 6086,
+   "prompt_sha256": "4d87e3fe896e7a25eea743d4a5d176522a46634c837112afb95f1b370086b4c6",
+   "reply_sha256": "2310525cb5b68bb9d88fe84a52714a1bdf4530ef8dcdea61e7603cca666699ed"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 81380,
+   "prompt_sha256": "7ed7d471b763c833268bb44452473dd68d827eab7a9fdec303aa66fde14661d5",
+   "reply_sha256": "1faa5250fdfeade902fa4b51450b7df6ce26e4baae54870db6fb780c6adbc4ff"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 81380,
+   "prompt_sha256": "7ed7d471b763c833268bb44452473dd68d827eab7a9fdec303aa66fde14661d5",
+   "reply_sha256": "eedde34dcc6e5072a80e54b13f97ff9ad3f040bd9759847ba6375ae8eea2da6c"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 81380,
+   "prompt_sha256": "7ed7d471b763c833268bb44452473dd68d827eab7a9fdec303aa66fde14661d5",
+   "reply_sha256": "866dfe28f084ca5d0136b7117ffc86daf666b018361ce4d618b1d16843711bd5"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 7065,
+   "prompt_sha256": "c94d8f9f805d41c0992e91fb60acaa49aecdaf7624f675e36fbaa7897dc087f6",
+   "reply_sha256": "7eebcb614fd864013d46c05b2381eadb38b64ebb8bd062a79f2e6f3e4ec112aa"
+  },
+  {
+   "call": "stand_in",
+   "prompt_chars": 4661,
+   "prompt_sha256": "fdf4937750b1b2e651ea5b7aea71000cf3a8cf9da8f54bda5ed6ba0418c5ad05",
+   "reply_sha256": "105ce734f713b61fd4295aecb2db327f1bf3ba307f0d7ce76572b191368888f5"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 126274,
+   "prompt_sha256": "29134f3986d9d7b931964c5a19e204f3b5b2bf82f6b695aee036016a1741d8d3",
+   "reply_sha256": "8945a55dd6d0adae3942aa0faa536872c8c491ef3de82cf72bc903d7aaea828c"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 126699,
+   "prompt_sha256": "69c85614c35f0832eba55f05e01d471f3c8fd719d449f903d2f239d6209f9bbd",
+   "reply_sha256": "fe2d154ed50174a861cdb64d1c231e8b04c3ab18cc10460f943c3f2eedf7056f"
+  }
+ ],
+ "case": {
+  "edits": {
+   "edits": [
+    {
+     "first_line": 115,
+     "kind": "Negated",
+     "last_line": 115,
+     "path": "src/tox/config/loader/toml/__init__.py",
+     "scope": "TomlLoader.to",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 117,
+     "kind": "Removed",
+     "last_line": 117,
+     "path": "src/tox/config/loader/toml/__init__.py",
+     "scope": "TomlLoader.to",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 119,
+     "kind": "Removed",
+     "last_line": 119,
+     "path": "src/tox/config/loader/toml/__init__.py",
+     "scope": "TomlLoader.to",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 120,
+     "kind": "Removed",
+     "last_line": 120,
+     "path": "src/tox/config/loader/toml/__init__.py",
+     "scope": "TomlLoader.to",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 121,
+     "kind": "Removed",
+     "last_line": 121,
+     "path": "src/tox/config/loader/toml/__init__.py",
+     "scope": "TomlLoader.to",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 37,
+     "kind": "Removed",
+     "last_line": 37,
+     "path": "src/tox/config/loader/toml/_validate.py",
+     "scope": "validate",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 51,
+     "kind": "Removed",
+     "last_line": 51,
+     "path": "src/tox/config/loader/toml/_validate.py",
+     "scope": "validate",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 52,
+     "kind": "Negated",
+     "last_line": 52,
+     "path": "src/tox/config/loader/toml/_validate.py",
+     "scope": "validate",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 61,
+     "kind": "Removed",
+     "last_line": 61,
+     "path": "src/tox/config/loader/toml/_validate.py",
+     "scope": "validate",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 65,
+     "kind": "Removed",
+     "last_line": 65,
+     "path": "src/tox/config/loader/toml/_validate.py",
+     "scope": "validate",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 76,
+     "kind": "Removed",
+     "last_line": 76,
+     "path": "src/tox/config/loader/toml/_validate.py",
+     "scope": "validate",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 84,
+     "kind": "Negated",
+     "last_line": 84,
+     "path": "src/tox/config/loader/toml/_validate.py",
+     "scope": "_describe",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 85,
+     "kind": "Removed",
+     "last_line": 85,
+     "path": "src/tox/config/loader/toml/_validate.py",
+     "scope": "_describe",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 86,
+     "kind": "Removed",
+     "last_line": 86,
+     "path": "src/tox/config/loader/toml/_validate.py",
+     "scope": "_describe",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    }
+   ],
+   "left_out": [],
+   "not_edited": [
+    "docs/changelog/4221.bugfix.rst"
+   ],
+   "not_run": 0,
+   "not_valid_python": 0,
+   "noticed": 3,
+   "state": "Ran",
+   "unnoticed": 11
+  },
+  "repo": "tox-dev/tox",
+  "shape": {
+   "agreed": "Agreed",
+   "faults": [],
+   "proposed": [
+    {
+     "change": "New",
+     "kind": "method",
+     "name": "tox.config.loader.toml.TomlLoader.to",
+     "signature": "(self, raw: TomlTypes, of_type: type[_V] | UnionType, factory: Factory[_V]) -> _V"
+    }
+   ],
+   "state": "Offered"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 9,
+     "usd": 0.0
+    }
+   },
+   "calls": 9,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Stated",
+     "name": "R1",
+     "text": "Expected: A type error must identify the invalid setting without printing its substituted value."
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "Never print an invalid key's content either; report only its type and position."
+     ],
+     "topic": "Dictionary keys in errors"
+    },
+    {
+     "choices": [
+      "Keep listing the allowed choices, since they come from tox itself, but do not echo the given value. Use \"expected one of literal <choices>, got <actual type name>\"."
+     ],
+     "topic": "Literal mismatch message"
+    },
+    {
+     "choices": [
+      "Omit the value entirely rather than masking it with asterisks or keyword-based redaction."
+     ],
+     "topic": "Masking versus omitting"
+    },
+    {
+     "choices": [
+      "Apply the same rule: the set_env error reports only the received type name, and the empty-command error says \"attempting to parse an empty value into a command failed\" without a repr."
+     ],
+     "topic": "Other TOML errors that echo the substituted value (set_env type error, empty command parse error)"
+    },
+    {
+     "choices": [
+      "Apply the same value-free wording to errors from substitution directives that use the shared check, such as an env name, a glob default, or a ref 'of' list."
+     ],
+     "topic": "Other callers of the shared check"
+    },
+    {
+     "choices": [
+      "Unchanged. It is still reported as \"failed to load <env>.<key>: ...\" through the existing handled-error path, with the same exit code."
+     ],
+     "topic": "Prefix and exit behaviour of the error"
+    },
+    {
+     "choices": [
+      "Do not show it. The message names the setting key and the types only."
+     ],
+     "topic": "Showing the raw, unsubstituted TOML text instead"
+    },
+    {
+     "choices": [
+      "Never print the value, whether or not it was substituted, so the behaviour is consistent and needs no tracking of where a value came from."
+     ],
+     "topic": "Values that contained no substitution"
+    },
+    {
+     "choices": [
+      "Show only the Python type name of the value that was received, never the value or its repr. Example: \"failed to load deploy-as-in-ini.commands: expected list, got str\"."
+     ],
+     "topic": "What the type error shows in place of the value"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [
+      {
+       "detail": "failed to load bad-description.description",
+       "kind": "ExactLongText",
+       "subject": "tests/config/loader/toml/test_toml_type_error_no_substituted_value.py:69"
+      },
+      {
+       "detail": "failed to load bad-description.description",
+       "kind": "ExactLongText",
+       "subject": "tests/config/loader/toml/test_toml_type_error_no_substituted_value.py:79"
+      }
+     ],
+     "state": "RefusedByTheWriter",
+     "told": ""
+    },
+    {
+     "attempt": "Rewrite",
+     "faults": [],
+     "state": "HeldAtTheSeal",
+     "told": "\n\nAn earlier set of tests you wrote for this ticket was refused before it was run, for these faults. Write the tests again without them.\n- ExactLongText in tests/config/loader/toml/test_toml_type_error_no_substituted_value.py at line 69: failed to load bad-description.description\n- ExactLongText in tests/config/loader/toml/test_toml_type_error_no_substituted_value.py at line 79: failed to load bad-description.description\n"
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "SealableAfterRewrite",
+   "files": {
+    "tests/config/loader/toml/test_toml_type_error_hides_substituted_value.py": "from __future__ import annotations\n\nfrom typing import TYPE_CHECKING\n\nif TYPE_CHECKING:\n    from tox.pytest import ToxProjectCreator\n\nSECRET = \"s3cr3tQ7f2a9cZ41b8\"\n\nTOML_LIST_OF_STRINGS = f\"\"\"\nno_package = true\n\n[env.deploy-as-in-ini]\nset_env = {{ DEPLOY_TOKEN = \"{SECRET}\" }}\ncommands = [\"python deploy.py --token={{env:DEPLOY_TOKEN}}\"]\n\"\"\"\n\nTOML_PLAIN_STRING = f\"\"\"\nno_package = true\n\n[env.deploy-as-in-ini]\nset_env = {{ DEPLOY_TOKEN = \"{SECRET}\" }}\ncommands = \"python deploy.py --token={{env:DEPLOY_TOKEN}}\"\n\"\"\"\n\n\ndef _run(tox_project: ToxProjectCreator, toml: str) -> tuple[int, str]:\n    project = tox_project({\"tox.toml\": toml, \"deploy.py\": \"print('deploying')\\n\"})\n    outcome = project.run(\"r\", \"-e\", \"deploy-as-in-ini\")\n    return outcome.code, outcome.out + outcome.err\n\n\ndef test_malformed_commands_error_names_the_setting_today(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A TOML commands setting written as strings fails and the error names the environment and the setting.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    code, output = _run(tox_project, TOML_LIST_OF_STRINGS)\n    assert code != 0\n    assert \"deploy-as-in-ini\" in output\n    assert \"commands\" in output\n\n\ndef test_malformed_commands_error_does_not_print_substituted_value(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A type error for commands written as strings names the setting but does not print the value substituted into it.\n\n    Checks the answer on: R1\n    \"\"\"\n    code, output = _run(tox_project, TOML_LIST_OF_STRINGS)\n    assert code != 0\n    assert \"deploy-as-in-ini\" in output\n    assert \"commands\" in output\n    assert SECRET not in output\n\n\ndef test_commands_given_as_one_string_error_does_not_print_substituted_value(\n    tox_project: ToxProjectCreator,\n) -> None:\n    \"\"\"A type error for commands given as a single string names the setting but does not print its substituted value.\n\n    Checks the answer on: R1\n    \"\"\"\n    code, output = _run(tox_project, TOML_PLAIN_STRING)\n    assert code != 0\n    assert \"deploy-as-in-ini\" in output\n    assert \"commands\" in output\n    assert SECRET not in output\n"
+   },
+   "files_left_out": [
+    {
+     "path": "src/tox/config/loader/replacer.py",
+     "reason": "InPartForSize"
+    }
+   ],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [
+    {
+     "asked": "NobodySettledIt",
+     "choice": "",
+     "choices": [
+      "Report the innermost type mismatch only, without an index path, matching today's behaviour apart from dropping the value.",
+      "Prefix the message with the index or key path to the offending entry, e.g. \"[0]: value of type 'str' is not list\", so the user can find it without seeing the value."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "Location of the offending entry inside a nested list or dictionary"
+    },
+    {
+     "asked": "NobodySettledIt",
+     "choice": "",
+     "choices": [
+      "Use \"expected <type>, got <actual type name>\", for example \"expected bool, got str\".",
+      "Keep naming the accepted types, e.g. \"value of type 'int' is not union of str, NoneType\", without the value."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "Message wording for a plain type mismatch"
+    },
+    {
+     "asked": "NobodySettledIt",
+     "choice": "",
+     "choices": [
+      "When a command is given as a string where a list is expected, add the hint that each command must be an array of strings.",
+      "Add no extra hint. The type message already says a str was given where a list was expected."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "Hint for the INI-style command slip"
+    }
+   ],
+   "requirement_changes": [],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "Expected: A type error must identify the invalid setting without printing its substituted value."
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Answers"
+    },
+    {
+     "detail": "An earlier set of tests you wrote for this ticket was refused before it was run, for these faults. Write the tests again without them.\n- ExactLongText in tests/config/loader/toml/test_toml_type_error_no_substituted_value.py at line 69: failed to load bad-description.description\n- ExactLongText in tests/config/loader/toml/test_toml_type_error_no_substituted_value.py at line 79: failed to load bad-description.description",
+     "reader": "",
+     "state": "ReplyRefused",
+     "step": "Writing"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "tox-dev__tox-4327",
+  "tests": [
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "A TOML commands setting written as strings fails and the error names the environment and the setting.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/config/loader/toml/test_toml_type_error_hides_substituted_value.py::test_malformed_commands_error_names_the_setting_today"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "A type error for commands written as strings names the setting but does not print the value substituted into it.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/config/loader/toml/test_toml_type_error_hides_substituted_value.py::test_malformed_commands_error_does_not_print_substituted_value"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "A type error for commands given as a single string names the setting but does not print its substituted value.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/config/loader/toml/test_toml_type_error_hides_substituted_value.py::test_commands_given_as_one_string_error_does_not_print_substituted_value"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "",
+    "shape": "Has",
+    "tree": "gold",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Passed",
+    "shape": "Has",
+    "tree": "attempt",
+    "verdict": "Passed"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "3baf071ace4387c492cdebe64b1b83351f74fb6f0acee23e250da978e2229602",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 1,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 1
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 1,
+      "engine_grade": "Passed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 1
+   },
+   "by_ending": {
+    "SealableAfterRewrite": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "Ran": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 3,
+    "total": 14,
+    "unnoticed": 11
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 3,
+    "tests": 3
+   },
+   "spend": {
+    "calls": 9,
+    "usd": 0.0
+   }
+  }
+ }
+}

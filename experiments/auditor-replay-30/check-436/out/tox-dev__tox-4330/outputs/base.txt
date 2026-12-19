@@ -1,0 +1,12 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+__________ test_unset_variable_for_env_tmp_dir_does_not_clear_project __________
+tests/config/loader/test_unset_path_variable_cleanup.py:51: in test_unset_variable_for_env_tmp_dir_does_not_clear_project
+    assert (proj.path / "tox.ini").is_file()
+E   AssertionError: assert False
+E    +  where False = is_file()
+E    +    where is_file = (PosixPath('/tmp/pytest-of-unknown/pytest-0/test_unset_variable_for_env_tm0/p') / 'tox.ini').is_file
+E    +      where PosixPath('/tmp/pytest-of-unknown/pytest-0/test_unset_variable_for_env_tm0/p') = ToxProject(path=/tmp/pytest-of-unknown/pytest-0/test_unset_variable_for_env_tm0/p) at 272612451843296.path
+=========================== short test summary info ============================
+FAILED tests/config/loader/test_unset_path_variable_cleanup.py::test_unset_variable_for_env_tmp_dir_does_not_clear_project
+1 failed, 1 passed in 0.34s

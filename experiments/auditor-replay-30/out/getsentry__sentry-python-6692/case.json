@@ -1,0 +1,386 @@
+{
+  "task_id": "getsentry__sentry-python-6692",
+  "repo": "getsentry/sentry-python",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [
+      {
+        "path": "sentry_sdk/utils.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "sentry_sdk/traces.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "sentry_sdk/api.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "sentry_sdk/_span_batcher.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "sentry_sdk/client.py",
+        "reason": "ForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "Either the values should be dropped (as in: not set in the span) or be left but `null`.",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "TicketOffersAChoice",
+        "topic": "The ticket offers a choice: Either the values should be dropped (as in: not set in the span) or be left but `null`.",
+        "choices": [
+          "drop None values, not set on span",
+          "keep attribute with null value"
+        ],
+        "asked": "Settled",
+        "said": "AChoice",
+        "choice": "drop None values, not set on span",
+        "quote": "Since this is only a problem for attributes-based telemetry, I'd make the fix at the source in `_apply_user_attributes_to_telemetry`: basically, we're just missing a `None` check on this line: https://github.com/getsentry/sentry-python/blob/master/sentry_sdk/scope.py#L1756",
+        "quote_from": [
+          "Review"
+        ],
+        "name": "Q1"
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Generic set_attribute called with None",
+        "choices": [
+          "Out of scope. Keep the current behaviour for attributes users set themselves; only user-derived attributes change.",
+          "Treat None as no value: skip it rather than serializing it to the string \"None\"."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Warning or log when a None user value is skipped",
+        "choices": [
+          "Skip it silently, with no warning or debug log.",
+          "Skip silently, with no warning or error raised to the caller; at most an SDK debug-level log."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "All user fields None",
+        "choices": [
+          "Add no user.* attributes at all; the telemetry looks as if no user were set."
+        ]
+      },
+      {
+        "topic": "Attribute already present on the telemetry",
+        "choices": [
+          "Keep the existing rule that an attribute already set is never overwritten. A None user field therefore neither overrides nor removes it."
+        ]
+      },
+      {
+        "topic": "Empty strings and other falsy values (\"\" or 0)",
+        "choices": [
+          "Send them unchanged. Only None is treated as missing."
+        ]
+      },
+      {
+        "topic": "Error and transaction events' user payload",
+        "choices": [
+          "Leave it unchanged: the user dict is sent as given, so None stays null in JSON."
+        ]
+      },
+      {
+        "topic": "Fallback when the scope user has None for a key",
+        "choices": [
+          "No fallback to a user set on another scope (global, isolation or current); the user dict still replaces wholesale on merge, so that field is simply absent."
+        ]
+      },
+      {
+        "topic": "Fields covered",
+        "choices": [
+          "Treat id, username, email and ip_address the same way: any of them that is None is skipped."
+        ]
+      },
+      {
+        "topic": "Other user fields alongside None ones",
+        "choices": [
+          "Non-None fields (id, username, email, ip_address) are still applied as user.id, user.name, user.email and user.ip_address as before."
+        ]
+      },
+      {
+        "topic": "Session user data",
+        "choices": [
+          "Leave it unchanged: session updates still receive the user dict as passed."
+        ]
+      },
+      {
+        "topic": "User fields whose value is None",
+        "choices": [
+          "Leave the attribute off the telemetry entirely; do not send it as null and do not send the string \"None\"."
+        ]
+      },
+      {
+        "topic": "Which telemetry types get the fix",
+        "choices": [
+          "Apply the same rule to logs, metrics and streamed spans, since all of them receive user attributes the same way."
+        ]
+      },
+      {
+        "topic": "send_default_pii gating",
+        "choices": [
+          "Unchanged: user attributes are still only added when send_default_pii is enabled."
+        ]
+      },
+      {
+        "topic": "set_user(None) or empty dict",
+        "choices": [
+          "Unchanged: no user attributes are added to telemetry."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "Q1",
+        "basis": "Answered",
+        "text": "The ticket offers a choice: Either the values should be dropped (as in: not set in the span) or be left but `null`. The people of the change settled it: drop None values, not set on span In their words: \"Since this is only a problem for attributes-based telemetry, I'd make the fix at the source in `_apply_user_attributes_to_telemetry`: basically, we're just missing a `None` check on this line: https://github.com/getsentry/sentry-python/blob/master/sentry_sdk/scope.py#L1756\""
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/test_set_user_none_values_telemetry.py": "import pytest\n\nimport sentry_sdk\n\n\n@pytest.fixture\ndef pii_scope():\n    client = sentry_sdk.Client(send_default_pii=True)\n    with sentry_sdk.isolation_scope():\n        with sentry_sdk.new_scope() as scope:\n            scope.set_client(client)\n            yield scope\n    client.close()\n\n\ndef make_log():\n    return {\n        \"severity_text\": \"info\",\n        \"severity_number\": 9,\n        \"body\": \"hello\",\n        \"attributes\": {},\n        \"time_unix_nano\": 0,\n        \"trace_id\": None,\n        \"span_id\": None,\n    }\n\n\ndef test_user_values_that_are_set_are_applied_to_telemetry(pii_scope):\n    \"\"\"User fields with real values are copied onto the telemetry attributes.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    pii_scope.set_user(\n        {\"id\": \"42\", \"username\": \"jane\", \"email\": \"jane@example.com\", \"ip_address\": \"127.0.0.1\"}\n    )\n    log = make_log()\n    pii_scope.apply_to_telemetry(log)\n    attributes = log[\"attributes\"]\n    assert attributes[\"user.id\"] == \"42\"\n    assert attributes[\"user.name\"] == \"jane\"\n    assert attributes[\"user.email\"] == \"jane@example.com\"\n    assert attributes[\"user.ip_address\"] == \"127.0.0.1\"\n\n\ndef test_none_email_and_username_are_not_set_on_telemetry(pii_scope):\n    \"\"\"User email and username given as None are left out of the telemetry attributes.\n\n    Checks the answer on: Q1\n    \"\"\"\n    pii_scope.set_user({\"email\": None, \"username\": None})\n    log = make_log()\n    pii_scope.apply_to_telemetry(log)\n    attributes = log[\"attributes\"]\n    assert \"user.email\" not in attributes\n    assert \"user.name\" not in attributes\n\n\ndef test_none_values_dropped_while_other_values_kept(pii_scope):\n    \"\"\"Only the user fields that are None are dropped and the others are still set.\n\n    Checks the answer on: Q1\n    \"\"\"\n    pii_scope.set_user({\"id\": \"42\", \"username\": None, \"email\": \"jane@example.com\", \"ip_address\": None})\n    log = make_log()\n    pii_scope.apply_to_telemetry(log)\n    attributes = log[\"attributes\"]\n    assert attributes[\"user.id\"] == \"42\"\n    assert attributes[\"user.email\"] == \"jane@example.com\"\n    assert \"user.name\" not in attributes\n    assert \"user.ip_address\" not in attributes\n\n\ndef test_none_id_and_ip_address_are_not_set_on_telemetry(pii_scope):\n    \"\"\"User id and ip address given as None are left out of the telemetry attributes.\n\n    Checks the answer on: Q1\n    \"\"\"\n    pii_scope.set_user({\"id\": None, \"ip_address\": None, \"username\": \"jane\"})\n    log = make_log()\n    pii_scope.apply_to_telemetry(log)\n    attributes = log[\"attributes\"]\n    assert \"user.id\" not in attributes\n    assert \"user.ip_address\" not in attributes\n    assert attributes[\"user.name\"] == \"jane\"\n\n\ndef test_all_none_user_sets_no_user_attributes(pii_scope):\n    \"\"\"A user whose every field is None adds no user attributes to the telemetry.\n\n    Checks the answer on: Q1\n    \"\"\"\n    pii_scope.set_user({\"id\": None, \"username\": None, \"email\": None, \"ip_address\": None})\n    log = make_log()\n    pii_scope.apply_to_telemetry(log)\n    attributes = log[\"attributes\"]\n    for name in (\"user.id\", \"user.name\", \"user.email\", \"user.ip_address\"):\n        assert name not in attributes\n        assert \"None\" not in [str(v) for v in attributes.values() if v is None]\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/test_set_user_none_values_telemetry.py::test_user_values_that_are_set_are_applied_to_telemetry",
+      "behaviour": "User fields with real values are copied onto the telemetry attributes.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed",
+        "planted": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_set_user_none_values_telemetry.py::test_none_email_and_username_are_not_set_on_telemetry",
+      "behaviour": "User email and username given as None are left out of the telemetry attributes.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed",
+        "planted": "Failed"
+      }
+    },
+    {
+      "test": "tests/test_set_user_none_values_telemetry.py::test_none_values_dropped_while_other_values_kept",
+      "behaviour": "Only the user fields that are None are dropped and the others are still set.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed",
+        "planted": "Failed"
+      }
+    },
+    {
+      "test": "tests/test_set_user_none_values_telemetry.py::test_none_id_and_ip_address_are_not_set_on_telemetry",
+      "behaviour": "User id and ip address given as None are left out of the telemetry attributes.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed",
+        "planted": "Failed"
+      }
+    },
+    {
+      "test": "tests/test_set_user_none_values_telemetry.py::test_all_none_user_sets_no_user_attributes",
+      "behaviour": "A user whose every field is None adds no user attributes to the telemetry.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-3": "Passed",
+        "planted": "Failed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Passed",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-2",
+      "verdict": "Passed",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-3",
+      "verdict": "Passed",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "planted",
+      "verdict": "Failed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 1,
+    "unnoticed": 0,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "sentry_sdk/scope.py",
+        "scope_kind": "Function",
+        "scope": "Scope._apply_user_attributes_to_telemetry",
+        "first_line": 1758,
+        "last_line": 1760,
+        "kind": "Negated",
+        "state": "Noticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": []
+  },
+  "spend": {
+    "calls": 8,
+    "usd": 0.95878,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 8,
+        "usd": 0.95878
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

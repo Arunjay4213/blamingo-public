@@ -1,0 +1,798 @@
+# zarr-developers__zarr-python-4455 lint2-pilot-rule attempt-9
+
+variant: {'name': 'zarr-lint-rule', 'sha256': 'ba0a14c033fcac78aa747d82a86351e5cadc72aa5c00d9fe0977bcc14981ec31'}
+model claude-opus-5-5, effort medium, image blamingo-lint/zarr-developers__zarr-python:1ef30f9308c4a9c6
+cost {'kind': 'Measured', 'usd': 0.3225324}, turns 15
+instruction files loaded: [{'path': 'AGENTS.md', 'reason': 'session_start', 'memory_type': 'Project', 'from': None, 'recorded_by': 'DebugLog'}]
+
+## The task as the agent saw it
+feat(api): declare mode and data on create
+
+This PR makes `zarr.create` and `zarr.api.asynchronous.create` have accurate signatures and docstrings. part of **kwargs removal.
+
+:robot: _AI text below_ :robot:
+
+`zarr.create` and `zarr.api.asynchronous.create` now list `mode` and `data` in their signatures and docstrings. Both were accepted before without being declared. An unknown keyword now raises a `TypeError` from `create` before anything in the store is touched. Previously, with `mode="w"`, the existing data was deleted before the error was raised. `mode` is documented as a legacy spelling; `overwrite` is preferred.
+
+This is the first step of replacing `**kwargs` in the array-creation helpers (`empty`, `zeros`, `ones`, `full`, the `*_like` functions and `open_array`) with explicit parameters. Before this change, `create` passed `**kwargs` on to `AsyncArray._create`, and the only extra names that function accepted were `mode` (which `create` popped out of `kwargs`) and `data`. The docs still rely on `mode` (`zarr.zeros(..., mode='w')` in `docs/user-guide/experimental.md`), so it stays, documented as legacy. `data` is documented with a pointer to `create_array(data=...)`, whose `data` sets the shape and data type, unlike `create`'s.
+
+- The docstring states each mode's outcome, including how it combines with `overwrite`: `'w'` replaces even with `overwrite=False`, and `'w-'` fails even with `overwrite=True`.
+- Tests: one test covers the successful combinations of `mode`, `overwrite`, an existing array and `data`, for both the sync and async `create`. It compares the stored keys with a fresh store, so it fails if old chunks or unrelated keys survive a replacement. There is one test per error case: an existing array without overwrite (default mode, `'a'`, `'r+'`), `'w-'` over existing data, `'r'`, an invalid mode, and an unknown keyword (sync and async, store left untouched).
+- Behavior is unchanged, except for where the `TypeError` for an unknown keyword comes from and that it is raised before `mode="w"` deletes anything.
+- Type checkers now reject a `mode` annotated as plain `str`, as `open` and `open_array` already do.
+
+<details>
+<summary>Notes</summary>
+
+- `mode` has no effect when `store` is a `StorePath`, because `make_store_path` returns it unchanged. The group helpers (`Group.zeros` etc.) pass a `StorePath`, so `mode` does nothing there. The docstring says so. Changing that is out of scope.
+- #4410 (open) changes the meaning of `mode` in `create`, not only its text: it derives `overwrite` from `mode`, so `'w'` would take effect for a `StorePath` too. Whichever PR merges second must update the docstring sentence about `StorePath`. The per-mode outcomes are written to hold on both sides.
+- Found along the way, not changed here: `zarr.create(..., data=<zarr Array>)` raises `SyncError` (the docstring now says a Zarr array is not supported), and assigning a longer 1-D value into an array silently truncates (being investigated separately).
+- Planned follow-ups: explicit signatures for `empty`/`zeros`/`ones`/`full` and the group helpers (after #4412), for the `*_like` functions, and for `open_array`/`open_like` (after #4408 and #4410).
+
+</details>
+
+This change is pull request #4455.
+
+Make the change described above in this repository, then stop. Each shell command you run is run by bash in a new container, where this repository is at the same path as here and there is no network. Pipes, redirects, `&&` and variables work as in any shell. Files a command changes in the repository are kept and are part of your change. Nothing else is kept from one call to the next: each call starts in the root of the repository with the same environment, /tmp is emptied, and processes left running are stopped. Everything outside the repository and /tmp is read-only, so nothing can be installed. The installed dependencies are in the container only, under /opt/venv: read them with shell commands such as `cat` and `grep`, because the Read, Grep and Glob tools see only the repository. The whole session is stopped after 1560 seconds. A call is stopped after 600 seconds, and when its container uses more than 8 GB of memory. The container gets 2 CPUs, although programs in it count every core of the machine.
+
+## Shell calls (14)
+--- call 1: {'kind': 'Exited', 'code': 0} 0.3s
+grep -n "^async def create\b" -A 140 src/zarr/api/asynchronous.py | head -260; ls changes | head
+--- output, end:
+", "/")`.
+1027-    codecs : Sequence of Codecs or dicts, optional
+1028-        An iterable of Codec or dict serializations of Codecs. Zarr V3 only.
+1029-
+1030-        The elements of `codecs` specify the transformation from array values to stored bytes.
+4340.bugfix.md
+4342.bugfix.md
+4353.bugfix.md
+4356.bugfix.md
+4363.bugfix.md
+4368.misc.md
+4372.misc.md
+4381.bugfix.md
+4382.bugfix.md
+4385.bugfix.md
+
+--- call 2: {'kind': 'Exited', 'code': 0} 4.51s
+sed -n 1030,1120p src/zarr/api/asynchronous.py; grep -n "AccessModeLiteral" src/zarr/api/asynchronous.py | head -3; grep -n "def _create\b" -A40 src/zarr/core/array.py | grep -n "data\|kwargs\|mode"; cat changes/4385.bugfix.md
+--- output, end:
+jl and jzarr) can be read again, including as fields of structured data types. The byte order of these data types is not relevant, and metadata is written back with the canonical `|` spelling. Also, `datetime64` and `timedelta64` data types no longer accept an object codec in Zarr format 2, and a structured data type with an unrecognized field data type is rejected with `DataTypeValidationError`.
+
+--- call 3: {'kind': 'Exited', 'code': 0} 0.3s
+sed -n 420,470p src/zarr/core/array.py; grep -n "data" src/zarr/core/array.py | sed -n '1,400p' | awk -F: '$1>470 && $1<560'; grep -n "^def create\b" -A150 src/zarr/api/synchronous.py | grep -n "kwargs\|config\|Returns\|mode\|read_only"
+--- output, end:
+rgs: Any,
+62:695-        Deprecated in favor of the `config` keyword argument.
+65:698-        If not specified, the `array.order` parameter in the global config will be used.
+100:733-        If True, array configuration metadata will be cached for the
+108:741-    read_only : bool, optional
+116:749-        Deprecated in favor of the `config` keyword argument.
+126:759-        runtime configuration.
+
+--- call 4: {'kind': 'Exited', 'code': 0} 0.3s
+sed -n 775,840p src/zarr/api/synchronous.py; grep -n "^from\|^import\|npt" src/zarr/api/synchronous.py src/zarr/api/asynchronous.py | head -50
+--- output, end:
+chronous.py:41:from zarr.errors import (
+src/zarr/api/asynchronous.py:49:from zarr.storage import StorePath
+src/zarr/api/asynchronous.py:50:from zarr.storage._common import make_store_path
+src/zarr/api/asynchronous.py:64:    type ArrayLike = AnyAsyncArray | AnyArray | npt.NDArray[Any]
+src/zarr/api/asynchronous.py:616:async def array(data: npt.ArrayLike | AnyArray, **kwargs: Any) -> AnyAsyncArray:
+
+--- call 5: {'kind': 'Exited', 'code': 0} 0.3s
+grep -rn "await create(\|async_api.create(\|[^_]create(\*\*" src/zarr | grep -v "def "; grep -n "AccessModeLiteral" src/zarr/api/synchronous.py | head -3; sed -n 14,40p src/zarr/api/synchronous.py
+--- output, end:
+Like,
+    )
+    from zarr.core.array_spec import ArrayConfigLike
+    from zarr.core.buffer import NDArrayLike, NDArrayLikeOrScalar
+    from zarr.core.chunk_key_encodings import ChunkKeyEncoding, ChunkKeyEncodingLike
+    from zarr.core.common import (
+        JSON,
+        AccessModeLiteral,
+        ChunksLike,
+        DimensionNamesLike,
+        MemoryOrder,
+        ShapeLike,
+        ZarrFormat,
+
+--- call 6: {'kind': 'Exited', 'code': 0} 0.3s
+sed -n 640,665p src/zarr/api/asynchronous.py; sed -n 1270,1300p src/zarr/api/asynchronous.py
+--- output, end:
+e {store_path.store} at path {store_path.path}"
+        raise ArrayNotFoundError(msg) from err
+
+
+async def open_like(a: ArrayLike, path: str, **kwargs: Any) -> AnyAsyncArray:
+    """Open a persistent array like `a`.
+
+    Parameters
+    ----------
+    a : Array
+        The shape and data-type of a define these same attributes of the returned array.
+    path : str
+        The path to the new array.
+
+--- call 7: {'kind': 'Exited', 'code': 0} 0.3s
+grep -n "async def make_store_path" -A110 src/zarr/storage/_common.py | grep -v '^\S*-\s*$' | head -120; grep -n "async def open\b" -A50 src/zarr/storage/_common.py | grep -n "mode\|delete\|raise" 
+--- output, end:
+or(f"Invalid mode: {mode}, expected one of {ANY_ACCESS_MODE}")
+41:110-            if mode != "r":
+42:111-                raise ValueError(
+43:112-                    f"Store is read-only but mode is {mode!r}. Create a writable store or use 'r' mode."
+46:115-        elif mode == "r":
+47:116-            # Create read-only copy for read mode on writable store
+51:120-                raise ValueError(
+
+--- call 8: {'kind': 'Exited', 'code': 0} 1.2s
+python - <<'EOF'
+p='src/zarr/api/asynchronous.py'
+s=open(p).read()
+old='''    config: ArrayConfigLike | None = None,
+    **kwargs: Any,
+) -> AnyAsyncArray:
+    """Create an array.
+'''
+assert s.count(old)==1
+s=s.replace(old,'''    config: ArrayConfigLike | None = None,
+    mode: AccessModeLiteral | None = None,
+    data: npt.ArrayLike | None = None,
+) -> AnyAsyncArray:
+    """Create an array.
+''')
+old='''        default values from `zarr.config.array`.
+
+    Returns
+    -------
+    z : array
+        The array.
+    """
+    if zarr_format is None:'''
+assert s.count(old)==1
+doc='''        default values from `zarr.config.array`.
+    mode : {'r', 'r+', 'a', 'w', 'w-'}, optional
+        Legacy way to choose how existing data in `store` at `path` is handled;
+        prefer `overwrite`. The default (None) behaves like `'a'`.
+
+        - `'a'` or `'r+'`: create the array; fail if an array or group already
+          exists at `path`, unless `overwrite` is True.
+        - `'w'`: delete all pre-existing data at `path`, then create the array,
+          even if `overwrite` is False.
+        - `'w-'`: fail if any data already exists at `path`, even if
+          `overwrite` is True.
+        - `'r'`: the store is opened read-only, so creating the array fails.
+
+        `mode` has no effect when `store` is a [`zarr.storage.StorePath`][].
+    data : array-like, optional
+        Values written into the new array after it is created. Unlike
+        `data` in [`zarr.create_array`][], this does not set the shape or data
+        type of the array: `shape` and `dtype` are used as given, and `data`
+        must be broadcastable to `shape`. A Zarr array is not supported.
+
+    Returns
+    -------
+    z : array
+        The array.
+    """
+    if zarr_format is None:'''
+s=s.replace(old,doc)
+old='''    mode = kwargs.pop("mode", None)
+    if mode is None:
+        mode = "a"
+    store_path = await make_store_path(store, path=path, mode=mode, storage_options=storage_options)
+
+    config_parsed'''
+assert s.count(old)==1
+s=s.replace(old,'''    if mode is None:
+        mode = "a"
+    store_path = await make_store_path(store, path=path, mode=mode, storage_options=storage_options)
+
+    config_parsed''')
+old='''        config=config_parsed,
+        **kwargs,
+    )
+
+
+async def empty('''
+assert s.count(old)==1
+s=s.replace(old,'''        config=config_parsed,
+        data=data,
+    )
+
+
+async def empty(''')
+open(p,'w').write(s)
+
+p='src/zarr/api/synchronous.py'
+s=open(p).read()
+i=s.index('def create(\n')
+j=s.index('def create_array(',i)
+seg=s[i:j]
+seg=seg.replace('''    config: ArrayConfigLike | None = None,
+    **kwargs: Any,
+) -> AnyArray:''','''    config: ArrayConfigLike | None = None,
+    mode: AccessModeLiteral | None = None,
+    data: npt.ArrayLike | None = None,
+) -> AnyArray:''',1)
+assert 'mode: AccessModeLiteral' in seg
+seg=seg.replace('''        default values from `zarr.config.array`.
+
+    Returns''',doc.split('\n\n    Returns')[0]+'''
+
+    Returns''',1)
+seg=seg.replace('''                config=config,
+                **kwargs,''','''                config=config,
+                mode=mode,
+                data=data,''',1)
+assert '**kwargs' not in seg and 'mode : {' in seg
+s=s[:i]+seg+s[j:]
+open(p,'w').write(s)
+EOF
+grep -n "^def create(" -A45 src/zarr/api/synchronous.py | grep -n "AnyArray"
+--- output, end:
+38:671-) -> AnyArray:
+
+--- call 9: {'kind': 'Exited', 'code': 0} 1.3s
+grep -rn "\[\`zarr.create_array\`\]\[\]\|\[\`zarr.storage.StorePath\`\]\[\]" src/zarr | head -3
+cat > /tmp/t.py <<'EOF'
+import zarr, numpy as np
+from zarr.storage import MemoryStore
+def run(mode, overwrite, existing):
+    s=MemoryStore()
+    if existing: zarr.create(shape=(4,),store=s,chunks=(2,), fill_value=1)[:] = 5
+    try:
+        a=zarr.create(shape=(3,),store=s,mode=mode,overwrite=overwrite,data=np.arange(3))
+        return "ok", sorted(s._store_dict)
+    except Exception as e: return type(e).__name__, str(e)[:80]
+for m in [None,'a','r+','w','w-','r','x']:
+    for o in [False,True]:
+        for e in [False,True]:
+            print(m,o,e,run(m,o,e))
+try: zarr.create(shape=(3,),store=MemoryStore(),bogus=1)
+except TypeError as e: print(e)
+EOF
+/opt/venv/bin/python /tmp/t.py
+--- output, end:
+eError', "Invalid mode: x, expected one of ('r', 'r+', 'a', 'w', 'w-')")
+x False True ('ValueError', "Invalid mode: x, expected one of ('r', 'r+', 'a', 'w', 'w-')")
+x True False ('ValueError', "Invalid mode: x, expected one of ('r', 'r+', 'a', 'w', 'w-')")
+x True True ('ValueError', "Invalid mode: x, expected one of ('r', 'r+', 'a', 'w', 'w-')")
+create() got an unexpected keyword argument 'bogus'
+
+--- call 10: {'kind': 'Exited', 'code': 0} 0.3s
+ls tests | head -40; grep -n "^import\|^from" tests/test_api.py | head -40; grep -n "asyncio" tests/test_api.py | head -3
+--- output, end:
+e as parse_version
+29:import zarr
+30:import zarr.api.asynchronous
+31:import zarr.api.synchronous
+32:import zarr.core.group
+33:from zarr import Array, Group
+34:from zarr.api.synchronous import (
+46:from zarr.core.buffer import NDArrayLike
+47:from zarr.errors import (
+53:from zarr.storage import MemoryStore
+54:from zarr.storage._utils import normalize_path
+55:from zarr.testing.utils import gpu_test
+
+--- call 11: {'kind': 'Exited', 'code': 0} 0.3s
+grep -n "asyncio_mode\|AccessModeLiteral\|^from zarr.errors" -A0 pyproject.toml tests/test_api.py | head; sed -n 12,20p tests/test_api.py; sed -n 47,53p tests/test_api.py
+--- output, end:
+ort (
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+    from pathlib import Path
+
+    from zarr.abc.store import Store
+    from zarr.core.common import JSON, MemoryOrder, ZarrFormat
+    from zarr.types import AnyArray
+
+from zarr.errors import (
+    ArrayNotFoundError,
+    MetadataValidationError,
+    ZarrDeprecationWarning,
+    ZarrUserWarning,
+)
+from zarr.storage import MemoryStore
+
+--- call 12: {'kind': 'Exited', 'code': 0} 3.4s
+python - <<'EOF'
+p='tests/test_api.py'
+s=open(p).read()
+s=s.replace("    from zarr.core.common import JSON, MemoryOrder, ZarrFormat\n","    from zarr.core.common import JSON, AccessModeLiteral, MemoryOrder, ZarrFormat\n",1)
+s=s.replace("from zarr.errors import (\n    ArrayNotFoundError,\n","from zarr.errors import (\n    ArrayNotFoundError,\n    ContainsArrayError,\n",1)
+s+='''
+
+def _fill_existing_array(store: MemoryStore) -> None:
+    """Write an array with chunks and an unrelated key, for tests of ``create``."""
+    zarr.create(shape=(4,), chunks=(2,), dtype="int32", fill_value=1, store=store)[:] = 5
+    store._store_dict["unrelated"] = zarr.core.buffer.default_buffer_prototype().buffer.from_bytes(
+        b"x"
+    )
+
+
+@pytest.mark.parametrize("use_async", [False, True])
+@pytest.mark.parametrize(
+    ("mode", "overwrite", "existing"),
+    [
+        (None, False, False),
+        (None, True, False),
+        (None, True, True),
+        ("a", False, False),
+        ("a", True, True),
+        ("r+", False, False),
+        ("r+", True, True),
+        ("w", False, False),
+        ("w", False, True),
+        ("w", True, True),
+        ("w-", False, False),
+        ("w-", True, False),
+    ],
+)
+@pytest.mark.parametrize("with_data", [False, True])
+async def test_create_mode_overwrite_data(
+    use_async: bool,
+    mode: AccessModeLiteral | None,
+    overwrite: bool,
+    existing: bool,
+    with_data: bool,
+) -> None:
+    """
+    ``create`` accepts ``mode`` and ``data`` as declared parameters. A successful
+    replacement leaves the same keys as creating the array in a fresh store.
+    """
+    store = MemoryStore()
+    if existing:
+        _fill_existing_array(store)
+    data = np.arange(3, dtype="int32") if with_data else None
+    kwargs: dict[str, Any] = {
+        "shape": (3,),
+        "chunks": (2,),
+        "dtype": "int32",
+        "fill_value": 0,
+        "mode": mode,
+        "overwrite": overwrite,
+        "data": data,
+    }
+    if use_async:
+        arr: AnyArray = Array(await zarr.api.asynchronous.create(store=store, **kwargs))
+    else:
+        arr = zarr.create(store=store, **kwargs)
+
+    expected_values = np.arange(3, dtype="int32") if with_data else np.zeros(3, dtype="int32")
+    assert_array_equal(arr[:], expected_values)
+    assert arr.shape == (3,)
+
+    fresh = MemoryStore()
+    zarr.create(store=fresh, **kwargs)
+    if mode == "w" or (overwrite and existing) or not existing:
+        assert sorted(store._store_dict) == sorted(fresh._store_dict)
+
+
+@pytest.mark.parametrize("mode", [None, "a", "r+"])
+def test_create_existing_array_without_overwrite(mode: AccessModeLiteral | None) -> None:
+    store = MemoryStore()
+    _fill_existing_array(store)
+    with pytest.raises(ContainsArrayError):
+        zarr.create(shape=(3,), store=store, mode=mode)
+
+
+@pytest.mark.parametrize("overwrite", [False, True])
+def test_create_mode_w_minus_existing(overwrite: bool) -> None:
+    store = MemoryStore()
+    _fill_existing_array(store)
+    before = dict(store._store_dict)
+    with pytest.raises(FileExistsError):
+        zarr.create(shape=(3,), store=store, mode="w-", overwrite=overwrite)
+    assert store._store_dict == before
+
+
+def test_create_mode_r() -> None:
+    store = MemoryStore()
+    with pytest.raises(ValueError, match="read-only"):
+        zarr.create(shape=(3,), store=store, mode="r")
+    assert store._store_dict == {}
+
+
+def test_create_invalid_mode() -> None:
+    with pytest.raises(ValueError, match="Invalid mode"):
+        zarr.create(shape=(3,), store=MemoryStore(), mode="x")  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize("use_async", [False, True])
+async def test_create_unknown_keyword(use_async: bool) -> None:
+    """An unknown keyword raises before ``mode="w"`` deletes anything."""
+    store = MemoryStore()
+    _fill_existing_array(store)
+    before = dict(store._store_dict)
+    kwargs: dict[str, Any] = {"shape": (3,), "store": store, "mode": "w", "bogus": 1}
+    with pytest.raises(TypeError, match="bogus"):
+        if use_async:
+            await zarr.api.asynchronous.create(**kwargs)
+        else:
+            zarr.create(**kwargs)
+    assert store._store_dict == before
+'''
+open(p,'w').write(s)
+EOF
+cat > changes/4455.feature.md <<'EOF'
+`zarr.create` and `zarr.api.asynchronous.create` now declare the `mode` and `data` parameters in their signatures and docstrings. Both were already accepted, but undocumented. `mode` is documented as a legacy alternative to `overwrite`, including how the two combine. An unknown keyword argument now raises a `TypeError` from `create` itself, before anything in the store is touched; previously, with `mode="w"`, existing data was deleted before the error was raised. Type checkers now reject a `mode` annotated as plain `str`.
+EOF
+/opt/venv/bin/python -m pytest -q -p no:cacheprovider tests/test_api.py -k "create" 2>&1 | tail -5
+--- output, end:
+0.01s call     tests/test_api.py::test_create_mode_overwrite_data[True-a-True-True-False]
+0.01s call     tests/test_api.py::test_create_mode_overwrite_data[True-w-False-True-False]
+0.01s call     tests/test_api.py::test_create_mode_overwrite_data[True-None-True-True-False]
+0.01s call     tests/test_api.py::test_create_mode_overwrite_data[True-w-True-True-False]
+78 passed, 343 deselected in 0.53s
+
+--- call 13: {'kind': 'Exited', 'code': 0} 38.24s
+python - <<'EOF'
+p='tests/test_api.py'
+s=open(p).read()
+s=s.replace('''    if mode == "w" or (overwrite and existing) or not existing:
+        assert sorted(store._store_dict) == sorted(fresh._store_dict)''','''    assert sorted(store._store_dict) == sorted(fresh._store_dict)''')
+open(p,'w').write(s)
+EOF
+F="src/zarr/api/asynchronous.py src/zarr/api/synchronous.py tests/test_api.py"
+export PATH=/opt/venv/bin:$PATH
+ruff check --fix --show-fixes $F; ruff format $F; (uv run --frozen mypy 2>&1 || mypy 2>&1) | tail -5
+python -m pytest -q -p no:cacheprovider tests/test_api.py tests/test_group.py -x 2>&1 | tail -2
+--- output, end:
+____^
+1765 |       assert store._store_dict == before
+     |
+
+Found 1 error.
+3 files left unchanged
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `/opt/lint` and will be ignored; use `--active` to target the active environment instead
+Success: no issues found in 198 source files
+SKIPPED [1] tests/test_group.py:1766: Not implemented
+1314 passed, 216 skipped in 14.64s
+
+--- call 14: {'kind': 'Exited', 'code': 0} 50.15s
+python - <<'EOF'
+p='tests/test_api.py'
+s=open(p).read()
+old='''    with pytest.raises(TypeError, match="bogus"):
+        if use_async:
+            await zarr.api.asynchronous.create(**kwargs)
+        else:
+            zarr.create(**kwargs)'''
+new='''    if use_async:
+        with pytest.raises(TypeError, match="bogus"):
+            await zarr.api.asynchronous.create(**kwargs)
+    else:
+        with pytest.raises(TypeError, match="bogus"):
+            zarr.create(**kwargs)'''
+assert old in s
+open(p,'w').write(s.replace(old,new))
+EOF
+F="src/zarr/api/asynchronous.py src/zarr/api/synchronous.py tests/test_api.py"
+export PATH=/opt/venv/bin:$PATH
+ruff check --fix --show-fixes $F; ruff format $F; uv run --frozen mypy 2>&1 | tail -1
+python -m pytest -q -p no:cacheprovider tests/test_api.py tests/test_array.py tests/test_docs.py 2>&1 | tail -1
+--- output, end:
+All checks passed!
+3 files left unchanged
+Success: no issues found in 198 source files
+2810 passed, 762 skipped in 46.43s
+
+
+## Final message
+`zarr.create` and `zarr.api.asynchronous.create` now list `mode` and `data` in their signatures and docstrings, and `**kwargs` is gone from both. ruff and mypy pass, and `tests/test_api.py`, `tests/test_array.py`, `tests/test_docs.py` and `tests/test_group.py` pass.
+
+**What changed** (`src/zarr/api/asynchronous.py`, `src/zarr/api/synchronous.py`)
+- **New parameters:** `mode: AccessModeLiteral | None = None` (`None` behaves like `'a'`) and `data: npt.ArrayLike | None = None`. `data` is now passed explicitly to `AsyncArray._create`.
+- **Unknown keywords:** these now raise a `TypeError` when `create` is called, before the store is touched. Previously, with `mode="w"`, existing data was deleted before the error was raised.
+- **Docstring for `mode`:** it says what each mode does, including with `overwrite`: `'w'` replaces existing data even with `overwrite=False`, and `'w-'` fails even with `overwrite=True`. It also says `mode` has no effect when `store` is a `StorePath`, and that `overwrite` is preferred.
+- **Docstring for `data`:** it says `data` does not set the shape or data type (unlike `create_array(data=...)`), and that a Zarr array is not supported.
+
+I ran every combination of `mode`, `overwrite` and existing data against a `MemoryStore` to check the docstring, and the results matched. One case the docstring doesn't mention: `mode='r'` over an existing array raises `ContainsArrayError` rather than the read-only `ValueError`. Either way the call fails.
+
+**Tests** (end of `tests/test_api.py`)
+- `test_create_mode_overwrite_data` covers the successful combinations of `mode`, `overwrite`, existing data and `data`, for both sync and async. It checks the stored keys against a fresh store, so it fails if old chunks or an unrelated key survive a replacement.
+- One test per error case:
+  - an existing array without `overwrite` (default mode, `'a'`, `'r+'`)
+  - `'w-'` over existing data
+  - `'r'`
+  - an invalid mode
+  - an unknown keyword (sync and async), checking that the store is unchanged
+
+**Release note:** `changes/4455.feature.md`.
+
+## Diff
+diff --git a/changes/4455.feature.md b/changes/4455.feature.md
+new file mode 100644
+index 0000000..55b9b10
+--- /dev/null
++++ b/changes/4455.feature.md
+@@ -0,0 +1 @@
++`zarr.create` and `zarr.api.asynchronous.create` now declare the `mode` and `data` parameters in their signatures and docstrings. Both were already accepted, but undocumented. `mode` is documented as a legacy alternative to `overwrite`, including how the two combine. An unknown keyword argument now raises a `TypeError` from `create` itself, before anything in the store is touched; previously, with `mode="w"`, existing data was deleted before the error was raised. Type checkers now reject a `mode` annotated as plain `str`.
+diff --git a/src/zarr/api/asynchronous.py b/src/zarr/api/asynchronous.py
+index 8371fb0..035f33b 100644
+--- a/src/zarr/api/asynchronous.py
++++ b/src/zarr/api/asynchronous.py
+@@ -922,7 +922,8 @@ async def create(
+     dimension_names: DimensionNamesLike = None,
+     storage_options: dict[str, Any] | None = None,
+     config: ArrayConfigLike | None = None,
+-    **kwargs: Any,
++    mode: AccessModeLiteral | None = None,
++    data: npt.ArrayLike | None = None,
+ ) -> AnyAsyncArray:
+     """Create an array.
+ 
+@@ -1042,6 +1043,24 @@ async def create(
+     config : ArrayConfigLike, optional
+         Runtime configuration of the array. If provided, will override the
+         default values from `zarr.config.array`.
++    mode : {'r', 'r+', 'a', 'w', 'w-'}, optional
++        Legacy way to choose how existing data in `store` at `path` is handled;
++        prefer `overwrite`. The default (None) behaves like `'a'`.
++
++        - `'a'` or `'r+'`: create the array; fail if an array or group already
++          exists at `path`, unless `overwrite` is True.
++        - `'w'`: delete all pre-existing data at `path`, then create the array,
++          even if `overwrite` is False.
++        - `'w-'`: fail if any data already exists at `path`, even if
++          `overwrite` is True.
++        - `'r'`: the store is opened read-only, so creating the array fails.
++
++        `mode` has no effect when `store` is a [`zarr.storage.StorePath`][].
++    data : array-like, optional
++        Values written into the new array after it is created. Unlike
++        `data` in [`zarr.create_array`][], this does not set the shape or data
++        type of the array: `shape` and `dtype` are used as given, and `data`
++        must be broadcastable to `shape`. A Zarr array is not supported.
+ 
+     Returns
+     -------
+@@ -1066,7 +1085,6 @@ async def create(
+     if write_empty_chunks is not None:
+         _warn_write_empty_chunks_kwarg()
+ 
+-    mode = kwargs.pop("mode", None)
+     if mode is None:
+         mode = "a"
+     store_path = await make_store_path(store, path=path, mode=mode, storage_options=storage_options)
+@@ -1102,7 +1120,7 @@ async def create(
+         dimension_names=dimension_names,
+         attributes=attributes,
+         config=config_parsed,
+-        **kwargs,
++        data=data,
+     )
+ 
+ 
+diff --git a/src/zarr/api/synchronous.py b/src/zarr/api/synchronous.py
+index 13bdf2a..881c3be 100644
+--- a/src/zarr/api/synchronous.py
++++ b/src/zarr/api/synchronous.py
+@@ -666,7 +666,8 @@ def create(
+     dimension_names: DimensionNamesLike = None,
+     storage_options: dict[str, Any] | None = None,
+     config: ArrayConfigLike | None = None,
+-    **kwargs: Any,
++    mode: AccessModeLiteral | None = None,
++    data: npt.ArrayLike | None = None,
+ ) -> AnyArray:
+     """Create an array.
+ 
+@@ -786,6 +787,24 @@ def create(
+     config : ArrayConfigLike, optional
+         Runtime configuration of the array. If provided, will override the
+         default values from `zarr.config.array`.
++    mode : {'r', 'r+', 'a', 'w', 'w-'}, optional
++        Legacy way to choose how existing data in `store` at `path` is handled;
++        prefer `overwrite`. The default (None) behaves like `'a'`.
++
++        - `'a'` or `'r+'`: create the array; fail if an array or group already
++          exists at `path`, unless `overwrite` is True.
++        - `'w'`: delete all pre-existing data at `path`, then create the array,
++          even if `overwrite` is False.
++        - `'w-'`: fail if any data already exists at `path`, even if
++          `overwrite` is True.
++        - `'r'`: the store is opened read-only, so creating the array fails.
++
++        `mode` has no effect when `store` is a [`zarr.storage.StorePath`][].
++    data : array-like, optional
++        Values written into the new array after it is created. Unlike
++        `data` in [`zarr.create_array`][], this does not set the shape or data
++        type of the array: `shape` and `dtype` are used as given, and `data`
++        must be broadcastable to `shape`. A Zarr array is not supported.
+ 
+     Returns
+     -------
+@@ -822,7 +841,8 @@ def create(
+                 dimension_names=dimension_names,
+                 storage_options=storage_options,
+                 config=config,
+-                **kwargs,
++                mode=mode,
++                data=data,
+             )
+         )
+     )
+diff --git a/tests/test_api.py b/tests/test_api.py
+index 16dc5bb..5795a22 100644
+--- a/tests/test_api.py
++++ b/tests/test_api.py
+@@ -15,7 +15,7 @@ if TYPE_CHECKING:
+     from pathlib import Path
+ 
+     from zarr.abc.store import Store
+-    from zarr.core.common import JSON, MemoryOrder, ZarrFormat
++    from zarr.core.common import JSON, AccessModeLiteral, MemoryOrder, ZarrFormat
+     from zarr.types import AnyArray
+ 
+ import contextlib
+@@ -46,6 +46,7 @@ from zarr.api.synchronous import (
+ from zarr.core.buffer import NDArrayLike
+ from zarr.errors import (
+     ArrayNotFoundError,
++    ContainsArrayError,
+     MetadataValidationError,
+     ZarrDeprecationWarning,
+     ZarrUserWarning,
+@@ -1652,3 +1653,114 @@ def test_unimplemented_kwarg_warnings(kwarg_name: str) -> None:
+     kwargs = {kwarg_name: 1}
+     with pytest.warns(RuntimeWarning, match=".* is not yet implemented"):
+         zarr.create(shape=(1,), **kwargs)  # type: ignore[arg-type]
++
++
++def _fill_existing_array(store: MemoryStore) -> None:
++    """Write an array with chunks and an unrelated key, for tests of ``create``."""
++    zarr.create(shape=(4,), chunks=(2,), dtype="int32", fill_value=1, store=store)[:] = 5
++    store._store_dict["unrelated"] = zarr.core.buffer.default_buffer_prototype().buffer.from_bytes(
++        b"x"
++    )
++
++
++@pytest.mark.parametrize("use_async", [False, True])
++@pytest.mark.parametrize(
++    ("mode", "overwrite", "existing"),
++    [
++        (None, False, False),
++        (None, True, False),
++        (None, True, True),
++        ("a", False, False),
++        ("a", True, True),
++        ("r+", False, False),
++        ("r+", True, True),
++        ("w", False, False),
++        ("w", False, True),
++        ("w", True, True),
++        ("w-", False, False),
++        ("w-", True, False),
++    ],
++)
++@pytest.mark.parametrize("with_data", [False, True])
++async def test_create_mode_overwrite_data(
++    use_async: bool,
++    mode: AccessModeLiteral | None,
++    overwrite: bool,
++    existing: bool,
++    with_data: bool,
++) -> None:
++    """
++    ``create`` accepts ``mode`` and ``data`` as declared parameters. A successful
++    replacement leaves the same keys as creating the array in a fresh store.
++    """
++    store = MemoryStore()
++    if existing:
++        _fill_existing_array(store)
++    data = np.arange(3, dtype="int32") if with_data else None
++    kwargs: dict[str, Any] = {
++        "shape": (3,),
++        "chunks": (2,),
++        "dtype": "int32",
++        "fill_value": 0,
++        "mode": mode,
++        "overwrite": overwrite,
++        "data": data,
++    }
++    if use_async:
++        arr: AnyArray = Array(await zarr.api.asynchronous.create(store=store, **kwargs))
++    else:
++        arr = zarr.create(store=store, **kwargs)
++
++    expected_values = np.arange(3, dtype="int32") if with_data else np.zeros(3, dtype="int32")
++    assert_array_equal(arr[:], expected_values)
++    assert arr.shape == (3,)
++
++    fresh = MemoryStore()
++    zarr.create(store=fresh, **kwargs)
++    assert sorted(store._store_dict) == sorted(fresh._store_dict)
++
++
++@pytest.mark.parametrize("mode", [None, "a", "r+"])
++def test_create_existing_array_without_overwrite(mode: AccessModeLiteral | None) -> None:
++    store = MemoryStore()
++    _fill_existing_array(store)
++    with pytest.raises(ContainsArrayError):
++        zarr.create(shape=(3,), store=store, mode=mode)
++
++
++@pytest.mark.parametrize("overwrite", [False, True])
++def test_create_mode_w_minus_existing(overwrite: bool) -> None:
++    store = MemoryStore()
++    _fill_existing_array(store)
++    before = dict(store._store_dict)
++    with pytest.raises(FileExistsError):
++        zarr.create(shape=(3,), store=store, mode="w-", overwrite=overwrite)
++    assert store._store_dict == before
++
++
++def test_create_mode_r() -> None:
++    store = MemoryStore()
++    with pytest.raises(ValueError, match="read-only"):
++        zarr.create(shape=(3,), store=store, mode="r")
++    assert store._store_dict == {}
++
++
++def test_create_invalid_mode() -> None:
++    with pytest.raises(ValueError, match="Invalid mode"):
++        zarr.create(shape=(3,), store=MemoryStore(), mode="x")  # type: ignore[arg-type]
++
++
++@pytest.mark.parametrize("use_async", [False, True])
++async def test_create_unknown_keyword(use_async: bool) -> None:
++    """An unknown keyword raises before ``mode="w"`` deletes anything."""
++    store = MemoryStore()
++    _fill_existing_array(store)
++    before = dict(store._store_dict)
++    kwargs: dict[str, Any] = {"shape": (3,), "store": store, "mode": "w", "bogus": 1}
++    if use_async:
++        with pytest.raises(TypeError, match="bogus"):
++            await zarr.api.asynchronous.create(**kwargs)
++    else:
++        with pytest.raises(TypeError, match="bogus"):
++            zarr.create(**kwargs)
++    assert store._store_dict == before
+
+
+## Hidden tests
+{'state': 'Graded', 'outcome': 'Pass', 'detail': 'hidden tests pass'}
+{
+ "image": "blamingo-env/zarr-developers__zarr-python:00a70f94c1508342",
+ "image_id": "sha256:40e303806475b6cf3be62366fb877ea365cfb31eb11f5614f8ec3f9bd73172ad",
+ "variant_paths_left_out": [
+  "AGENTS.md"
+ ],
+ "outcome": "Passed",
+ "run": {
+  "kind": "Exited",
+  "code": 0
+ },
+ "seconds": 5.81,
+ "log_tail": "........................................................................ [ 17%]\n........................................................................ [ 35%]\n........................................................................ [ 52%]\n........................................................................ [ 70%]\n........................................................................ [ 88%]\n....sssssssss....................................                        [100%]\n============================= slowest 10 durations =============================\n0.08s call     tests/test_api.py::test_save[some_path-10-10-local]\n0.08s call     tests/test_api.py::test_save[None-10-10-local]\n0.05s call     tests/test_api.py::test_save[None-10-1-memory]\n0.05s call     tests/test_api.py::test_save[some_path-10-0-local]\n0.05s call     tests/test_api.py::test_save[some_path-10-10-zip]\n0.05s call     tests/test_api.py::test_save[None-10-10-zip]\n0.05s call     tests/test_api.py::test_save[some_path-10-1-local]\n0.05s call     tests/test_api.py::test_save[some_path-1-10-local]\n0.04s call     tests/test_api.py::test_save[some_path-10-10-memory]\n0.04s call     tests/test_api.py::test_save[None-10-1-local]\n=========================== short test summary info ============================\nSKIPPED [9] tests/test_api.py:1612: CuPy not installed or no GPU available\n400 passed, 9 skipped in 2.97s\n",
+ "network_evidence": [],
+ "counts": {
+  "passed": 400,
+  "skipped": 9
+ },
+ "test_report": "Recorded",
+ "gold_passed": "NotStored"
+}
+
+## Merge gate
+state Passed
+- changelog-entries: Passed
+Looking for changelog entries in /work/changes
+Found 23 entries
+
+
+- release-note: Passed
+
+- ruff-check: Passed
+All checks passed!
+
+- ruff-format: Passed
+3 files already formatted
+
+- mypy: Passed
+Success: no issues found in 198 source files
+

@@ -1,0 +1,389 @@
+{
+  "task_id": "zarr-developers__zarr-python-4288",
+  "repo": "zarr-developers/zarr-python",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "outline": "Whole",
+    "files_left_out": [
+      {
+        "path": "src/zarr/core/array.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/zarr/core/metadata/v3.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/zarr/api/asynchronous.py",
+        "reason": "ForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "NotTried",
+        "detail": "No question was asked."
+      },
+      {
+        "step": "RequirementChanges",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "| `fill_value` | `42` | `0` | `42` |",
+        "kind": "Requirement"
+      },
+      {
+        "sentence": "| `attributes` | `{\"units\": \"K\"}` | `{}` | `{\"units\": \"K\"}` |",
+        "kind": "Requirement"
+      },
+      {
+        "sentence": "print(f\"write_data=False reads: {meta_only[:]} expected [42 42 42 42]\")",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [],
+    "assumptions": [
+      {
+        "topic": "Async from_array behaviour",
+        "choices": [
+          "zarr.api.asynchronous / core from_array applies the same fill_value and attributes defaults as the sync API."
+        ]
+      },
+      {
+        "topic": "Attributes when copying across zarr formats (v2↔v3)",
+        "choices": [
+          "Copy the source attributes unchanged regardless of the target format."
+        ]
+      },
+      {
+        "topic": "Attributes when the source is not a zarr Array",
+        "choices": [
+          "Default to empty attributes; attrs on other array-like objects are not inspected."
+        ]
+      },
+      {
+        "topic": "Cross-format fill_value (v3 source to v2 target or vice versa)",
+        "choices": [
+          "Carry the source fill value over unchanged, converted through the dtype."
+        ]
+      },
+      {
+        "topic": "Default attributes when the source is a zarr Array",
+        "choices": [
+          "When attributes is None or not passed, copy all of the source array's user attributes into the new array."
+        ]
+      },
+      {
+        "topic": "Default fill_value when the source is a zarr Array",
+        "choices": [
+          "When fill_value is not passed, the copy uses the source array's fill_value (e.g. 42). Unwritten regions, including every region when write_data=False, read as that value."
+        ]
+      },
+      {
+        "topic": "Default fill_value when the source is not a zarr Array (numpy, list, etc.)",
+        "choices": [
+          "Keep the current behaviour: use the dtype's default fill value, the same as create_array."
+        ]
+      },
+      {
+        "topic": "Explicit attributes dict",
+        "choices": [
+          "The given dict replaces the source attributes entirely; it is not merged with them. Passing {} produces an array with no attributes."
+        ]
+      },
+      {
+        "topic": "Explicit fill_value=None",
+        "choices": [
+          "No longer means 'keep the source'. Treat it the same as create_array does: Zarr v2 stores a null fill value, and v3 uses the dtype's default. Leaving the argument out is the only way to keep the source value."
+        ]
+      },
+      {
+        "topic": "Explicit non-None fill_value",
+        "choices": [
+          "The given value always overrides the source's fill_value."
+        ]
+      },
+      {
+        "topic": "Independence of copied attributes",
+        "choices": [
+          "Deep-copy the source attributes, so later changes to the copy's attrs, including nested values, never affect the source and vice versa."
+        ]
+      },
+      {
+        "topic": "Source fill_value is NaN or inf",
+        "choices": [
+          "Preserve it exactly, so the copy's fill value is also NaN or inf."
+        ]
+      },
+      {
+        "topic": "Source fill_value is null (v2) but the target is Zarr v3",
+        "choices": [
+          "v3 requires a fill value, so fall back to the dtype's default fill value instead of raising an error."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "| `fill_value` | `42` | `0` | `42` |"
+      },
+      {
+        "name": "R2",
+        "basis": "Stated",
+        "text": "| `attributes` | `{\"units\": \"K\"}` | `{}` | `{\"units\": \"K\"}` |"
+      },
+      {
+        "name": "R3",
+        "basis": "Stated",
+        "text": "print(f\"write_data=False reads: {meta_only[:]} expected [42 42 42 42]\")"
+      }
+    ],
+    "requirement_changes": [
+      {
+        "sentence": "| `fill_value` | `42` | `0` | `42` |",
+        "fate": "Unchanged",
+        "quote": "",
+        "quote_from": []
+      },
+      {
+        "sentence": "| `attributes` | `{\"units\": \"K\"}` | `{}` | `{\"units\": \"K\"}` |",
+        "fate": "Unchanged",
+        "quote": "",
+        "quote_from": []
+      },
+      {
+        "sentence": "print(f\"write_data=False reads: {meta_only[:]} expected [42 42 42 42]\")",
+        "fate": "Unchanged",
+        "quote": "",
+        "quote_from": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/test_from_array_keeps_fill_value_and_attributes.py": "import numpy as np\n\nimport zarr\n\n\ndef make_source():\n    return zarr.create_array(\n        {}, shape=(4,), dtype=\"int32\", fill_value=42, attributes={\"units\": \"K\"}\n    )\n\n\ndef test_copy_keeps_source_fill_value_by_default():\n    \"\"\"A from_array copy of an array with fill value 42 has fill value 42 when none is given.\n\n    Checks the answer on: R1\n    \"\"\"\n    src = make_source()\n    copy = zarr.from_array({}, data=src)\n    assert copy.fill_value == 42\n\n\ndef test_explicit_none_fill_value_keeps_source_fill_value():\n    \"\"\"Passing fill_value=None to from_array keeps the source fill value of 42.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    src = make_source()\n    copy = zarr.from_array({}, data=src, fill_value=None)\n    assert copy.fill_value == 42\n\n\ndef test_copy_keeps_source_attributes_by_default():\n    \"\"\"A from_array copy carries the source attributes when none are given.\n\n    Checks the answer on: R2\n    \"\"\"\n    src = make_source()\n    copy = zarr.from_array({}, data=src)\n    assert dict(copy.attrs) == {\"units\": \"K\"}\n\n\ndef test_explicit_attributes_are_used():\n    \"\"\"Attributes passed explicitly to from_array end up on the copy.\n\n    Checks the answer on: R2\n    Guards existing behaviour.\n    \"\"\"\n    src = make_source()\n    copy = zarr.from_array({}, data=src, attributes={\"units\": \"K\"})\n    assert dict(copy.attrs) == {\"units\": \"K\"}\n\n\ndef test_metadata_only_copy_reads_source_fill_value():\n    \"\"\"A from_array copy made with write_data=False reads back the source fill value everywhere.\n\n    Checks the answer on: R3\n    \"\"\"\n    src = make_source()\n    meta_only = zarr.from_array({}, data=src, write_data=False)\n    np.testing.assert_array_equal(meta_only[:], np.array([42, 42, 42, 42], dtype=\"int32\"))\n\n\ndef test_metadata_only_copy_with_explicit_fill_value_reads_it():\n    \"\"\"A write_data=False copy given fill_value=42 explicitly reads 42 everywhere.\n\n    Checks the answer on: R3\n    Guards existing behaviour.\n    \"\"\"\n    src = make_source()\n    meta_only = zarr.from_array({}, data=src, write_data=False, fill_value=42)\n    np.testing.assert_array_equal(meta_only[:], np.array([42, 42, 42, 42], dtype=\"int32\"))\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/test_from_array_keeps_fill_value_and_attributes.py::test_copy_keeps_source_fill_value_by_default",
+      "behaviour": "A from_array copy of an array with fill value 42 has fill value 42 when none is given.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-5": "Passed",
+        "attempt-6": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_from_array_keeps_fill_value_and_attributes.py::test_explicit_none_fill_value_keeps_source_fill_value",
+      "behaviour": "Passing fill_value=None to from_array keeps the source fill value of 42.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Failed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-5": "Failed",
+        "attempt-6": "Failed"
+      }
+    },
+    {
+      "test": "tests/test_from_array_keeps_fill_value_and_attributes.py::test_copy_keeps_source_attributes_by_default",
+      "behaviour": "A from_array copy carries the source attributes when none are given.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-5": "Passed",
+        "attempt-6": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_from_array_keeps_fill_value_and_attributes.py::test_explicit_attributes_are_used",
+      "behaviour": "Attributes passed explicitly to from_array end up on the copy.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-5": "Passed",
+        "attempt-6": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_from_array_keeps_fill_value_and_attributes.py::test_metadata_only_copy_reads_source_fill_value",
+      "behaviour": "A from_array copy made with write_data=False reads back the source fill value everywhere.",
+      "answer": "R3",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-5": "Passed",
+        "attempt-6": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_from_array_keeps_fill_value_and_attributes.py::test_metadata_only_copy_with_explicit_fill_value_reads_it",
+      "behaviour": "A write_data=False copy given fill_value=42 explicitly reads 42 everywhere.",
+      "answer": "R3",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-2": "Passed",
+        "attempt-5": "Passed",
+        "attempt-6": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Passed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-2",
+      "verdict": "Passed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-5",
+      "verdict": "Failed",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-6",
+      "verdict": "Failed",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "NotRunVerdictNotPassed",
+    "noticed": 0,
+    "unnoticed": 0,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [],
+    "left_out": [],
+    "not_edited": []
+  },
+  "spend": {
+    "calls": 8,
+    "usd": 1.131928,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 8,
+        "usd": 1.131928
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

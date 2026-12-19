@@ -1,0 +1,179 @@
+{
+  "task_id": "getsentry__sentry-python-6790",
+  "image": "blamingo-env/getsentry__sentry-python:6d615c96e0a9a3a0",
+  "written": "Done",
+  "trees": {
+    "base": {
+      "state": "Completed",
+      "detail": " integrations (with default = False)\nDEBUG    sentry_sdk.errors:client.py:696 Setting SDK name to 'sentry.python'\nDEBUG    sentry_sdk.errors:continuous_profiler.py:77 [Profiling] Continuous Profiler is already setup\nDEBUG    sentry_sdk.errors:continuous_profiler.py:112 [Profiling] Setting up continuous profiler in thread mode\n_______________ test_client_without_dsn_with_flag_on_is_inactive _______________\ntests/test_data_collection_flag.py:288: in test_client_without_dsn_with_flag_on_is_inactive\n    assert not sentry_sdk.get_client().is_active()\nE   assert not True\nE    +  where True = is_active()\nE    +    where is_active = <sentry_sdk.client._Client object at 0xfd1683a722b0>.is_active\nE    +      where <sentry_sdk.client._Client object at 0xfd1683a722b0> = <function get_client at 0xfd1683c212d0>()\nE    +        where <function get_client at 0xfd1683c212d0> = sentry_sdk.get_client\n----------------- generated xml file: /blamingo-out/junit.xml ------------------\n============================= slowest 5 durations ==============================\n0.01s call     tests/test_data_collection_flag.py::test_default_keeps_ip_collection_tied_to_send_default_pii\n0.01s call     tests/test_data_collection_flag.py::test_flag_off_keeps_send_default_pii_behaviour\n0.01s call     tests/test_data_collection_flag.py::test_enabling_the_flag_through_experiments_is_logged_once_at_init\n0.00s call     tests/test_data_collection_flag.py::test_flag_on_does_not_crash_the_users_app\n0.00s call     tests/test_data_collection_flag.py::test_flag_off_ignores_data_collection_and_keeps_pii_off\n=========================== short test summary info ============================\nFAILED tests/test_data_collection_flag.py::test_enabling_the_flag_through_experiments_is_logged_once_at_init - assert 0 == 1\n +  where 0 = len([])\n +    where [] = data_collection_logs(<_pytest.logging.LogCaptureFixture object at 0xfd1683cc2e40>)\nFAILED tests/test_data_collection_flag.py::test_debug_init_with_flag_on_logs_data_collection_enabled_once - assert 0 == 1\n +  where 0 = len([])\nFAILED tests/test_data_collection_flag.py::test_flag_only_takes_effect_on_reinit - assert 0 == 1\n +  where 0 = len([])\n +    where [] = data_collection_logs(<_pytest.logging.LogCaptureFixture object at 0xfd1683bbf950>)\nFAILED tests/test_data_collection_flag.py::test_truthy_non_boolean_flag_value_turns_flag_on - assert 0 == 1\n +  where 0 = len([])\n +    where [] = data_collection_logs(<_pytest.logging.LogCaptureFixture object at 0xfd1683b47530>)\nFAILED tests/test_data_collection_flag.py::test_client_without_dsn_with_flag_on_is_inactive - assert not True\n +  where True = is_active()\n +    where is_active = <sentry_sdk.client._Client object at 0xfd1683a722b0>.is_active\n +      where <sentry_sdk.client._Client object at 0xfd1683a722b0> = <function get_client at 0xfd1683c212d0>()\n +        where <function get_client at 0xfd1683c212d0> = sentry_sdk.get_client\n========================= 5 failed, 13 passed in 0.33s =========================\n"
+    },
+    "gold": {
+      "state": "Completed",
+      "detail": "_collection` must be a dict, got 'bool'.\n----------------- generated xml file: /blamingo-out/junit.xml ------------------\n============================= slowest 5 durations ==============================\n0.01s call     tests/test_data_collection_flag.py::test_default_keeps_ip_collection_tied_to_send_default_pii\n0.01s call     tests/test_data_collection_flag.py::test_flag_defaults_to_off\n0.00s call     tests/test_data_collection_flag.py::test_flag_only_takes_effect_on_reinit\n0.00s call     tests/test_data_collection_flag.py::test_flag_is_not_enabled_without_init_option\n0.00s setup    tests/test_data_collection_flag.py::test_enabling_the_flag_through_experiments_is_logged_once_at_init\n=========================== short test summary info ============================\nFAILED tests/test_data_collection_flag.py::test_enabling_the_flag_through_experiments_is_logged_once_at_init - TypeError: `data_collection` must be a dict, got 'bool'.\nFAILED tests/test_data_collection_flag.py::test_debug_init_with_flag_on_logs_data_collection_enabled_once - TypeError: `data_collection` must be a dict, got 'bool'.\nFAILED tests/test_data_collection_flag.py::test_debug_init_with_flag_off_does_not_log_data_collection - TypeError: `data_collection` must be a dict, got 'bool'.\nFAILED tests/test_data_collection_flag.py::test_flag_off_keeps_send_default_pii_behaviour - TypeError: `data_collection` must be a dict, got 'bool'.\nFAILED tests/test_data_collection_flag.py::test_flag_on_still_attaches_non_personal_request_data - TypeError: `data_collection` must be a dict, got 'bool'.\nFAILED tests/test_data_collection_flag.py::test_flag_on_alone_does_not_collect_more_pii - TypeError: `data_collection` must be a dict, got 'bool'.\nFAILED tests/test_data_collection_flag.py::test_flag_on_derives_defaults_from_send_default_pii - TypeError: `data_collection` must be a dict, got 'bool'.\nFAILED tests/test_data_collection_flag.py::test_should_send_default_pii_unchanged_with_flag_on - TypeError: `data_collection` must be a dict, got 'bool'.\nFAILED tests/test_data_collection_flag.py::test_flag_only_takes_effect_on_reinit - TypeError: `data_collection` must be a dict, got 'bool'.\nFAILED tests/test_data_collection_flag.py::test_truthy_non_boolean_flag_value_turns_flag_on - TypeError: `data_collection` must be a dict, got 'str'.\nFAILED tests/test_data_collection_flag.py::test_falsy_non_boolean_flag_value_keeps_flag_off - TypeError: `data_collection` must be a dict, got 'int'.\nFAILED tests/test_data_collection_flag.py::test_client_without_dsn_with_flag_on_is_inactive - TypeError: `data_collection` must be a dict, got 'bool'.\nFAILED tests/test_data_collection_flag.py::test_flag_on_does_not_crash_the_users_app - TypeError: `data_collection` must be a dict, got 'bool'.\nFAILED tests/test_data_collection_flag.py::test_flag_off_ignores_data_collection_and_keeps_pii_off - TypeError: `data_collection` must be a dict, got 'bool'.\n========================= 14 failed, 4 passed in 1.52s =========================\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/test_data_collection_flag.py::test_enabling_the_flag_through_experiments_is_logged_once_at_init",
+      "behaviour": "Setting the data_collection experiment to True in init with debug on logs exactly one message about data collection.",
+      "topic": "Name and location of the flag",
+      "role": "NewBehaviour",
+      "basis": "Answered",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_debug_init_with_flag_on_logs_data_collection_enabled_once",
+      "behaviour": "With debug on and the flag on, init logs one message that data collection is enabled.",
+      "topic": "Debug logging",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_debug_init_with_flag_off_does_not_log_data_collection",
+      "behaviour": "With debug on and the flag off, init logs nothing about data collection.",
+      "topic": "Debug logging",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Passed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_flag_defaults_to_off",
+      "behaviour": "Without the experiment set, the flag is off and init logs nothing about data collection.",
+      "topic": "Default value",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Passed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_default_keeps_ip_collection_tied_to_send_default_pii",
+      "behaviour": "Without the flag, request client IP is attached only when send_default_pii is on.",
+      "topic": "Default value",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Passed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_flag_off_keeps_send_default_pii_behaviour",
+      "behaviour": "With the flag explicitly off, send_default_pii alone decides whether the client IP is attached.",
+      "topic": "Behaviour when the flag is off",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Passed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_flag_on_still_attaches_non_personal_request_data",
+      "behaviour": "With the flag on and no PII allowed, the request method is still attached to the error event.",
+      "topic": "Behaviour when the flag is on",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Passed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_flag_on_alone_does_not_collect_more_pii",
+      "behaviour": "With the flag on and send_default_pii off, the client IP is not attached.",
+      "topic": "Interaction with send_default_pii when the flag is on",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Passed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_flag_on_derives_defaults_from_send_default_pii",
+      "behaviour": "With the flag on and send_default_pii on, the client IP is attached as the derived default.",
+      "topic": "Interaction with send_default_pii when the flag is on",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Passed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_should_send_default_pii_unchanged_with_flag_on",
+      "behaviour": "With the flag on, should_send_default_pii still returns the send_default_pii setting.",
+      "topic": "should_send_default_pii() result when flag is on",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Passed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_flag_only_takes_effect_on_reinit",
+      "behaviour": "Re-initialising with the flag on after an init with it off logs the enabled message only for the new init.",
+      "topic": "Changing the flag after init",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_truthy_non_boolean_flag_value_turns_flag_on",
+      "behaviour": "A truthy non-boolean flag value turns the flag on without raising at init.",
+      "topic": "Non-boolean flag values",
+      "role": "NewBehaviour",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_falsy_non_boolean_flag_value_keeps_flag_off",
+      "behaviour": "A falsy non-boolean flag value leaves the flag off and init still succeeds.",
+      "topic": "Non-boolean flag values",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Passed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_flag_is_not_enabled_without_init_option",
+      "behaviour": "Without the init option the flag stays off, since it can only be set through init options.",
+      "topic": "Environment variable override",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Passed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_non_recording_client_does_not_send_pii",
+      "behaviour": "A NonRecordingClient reports that no default PII is sent.",
+      "topic": "Effect on clients without a DSN or on NonRecordingClient",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Passed",
+      "gold": "Passed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_client_without_dsn_with_flag_on_is_inactive",
+      "behaviour": "A client initialised without a DSN but with the flag on is inactive and sends no default PII.",
+      "topic": "Effect on clients without a DSN or on NonRecordingClient",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Failed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_flag_on_does_not_crash_the_users_app",
+      "behaviour": "With the flag on, a failing request still raises the app's own error and an event is captured.",
+      "topic": "Errors in the new logic",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Passed",
+      "gold": "Failed"
+    },
+    {
+      "test": "tests/test_data_collection_flag.py::test_flag_off_ignores_data_collection_and_keeps_pii_off",
+      "behaviour": "With the flag off and send_default_pii off, nothing personal is attached and init does not fail.",
+      "topic": "Data collection settings given while the flag is off",
+      "role": "Guard",
+      "basis": "Assumed",
+      "base": "Passed",
+      "gold": "Failed"
+    }
+  ]
+}

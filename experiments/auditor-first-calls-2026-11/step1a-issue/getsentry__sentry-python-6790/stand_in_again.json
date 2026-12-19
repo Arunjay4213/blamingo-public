@@ -1,0 +1,29 @@
+{
+  "state": "Done",
+  "detail": "",
+  "points": [
+    {
+      "topic": "Name and location of the flag",
+      "choices": [
+        "An experimental option set through init: _experiments={\"data_collection\": True}",
+        "Add a boolean experimental flag `_experiments={\"enable_data_collection\": True}` passed to sentry_sdk.init(), not a new top-level option."
+      ],
+      "readers_by_choice": {
+        "An experimental option set through init: _experiments={\"data_collection\": True}": [
+          "reader-1",
+          "reader-3"
+        ],
+        "Add a boolean experimental flag `_experiments={\"enable_data_collection\": True}` passed to sentry_sdk.init(), not a new top-level option.": [
+          "reader-2"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Disagreed",
+      "ask": "Asked",
+      "said": "AChoice",
+      "quote": "",
+      "choice": "An experimental option set through init: _experiments={\"data_collection\": True}",
+      "basis": "Answered"
+    }
+  ]
+}

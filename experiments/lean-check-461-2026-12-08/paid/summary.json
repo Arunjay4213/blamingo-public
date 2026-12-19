@@ -1,0 +1,130 @@
+{
+ "mode": "paid",
+ "auditor_commit": "45b7ae5a041eb34633d8153b5517bf203914e517",
+ "base": "30dbf67a34b71d8306ae502b63c5459134bac639",
+ "head": "5146df9738a048738d9c7afd572d1bb012d0b16b",
+ "cap_usd": "3.00",
+ "start": {
+  "state": "ReadyForAnswers",
+  "shape_state": "Offered",
+  "shape_faults": [],
+  "spend_usd": 0.530924,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "ReadingsDiffer"
+   },
+   {
+    "id": "q2",
+    "kind": "Shape"
+   }
+  ]
+ },
+ "spend_usd": "1.15204000000000003",
+ "answers": {
+  "answered_by": "lean-check-461 stand-in (Agree to the shape, no other answer)",
+  "answers": [
+   {
+    "question": "q1",
+    "no_answer": true
+   },
+   {
+    "question": "q2",
+    "choice": "q2c1"
+   }
+  ]
+ },
+ "seal": {
+  "state": "Sealed",
+  "shape_state": "Agreed",
+  "rules_state": "Chosen",
+  "rules_to_prove": [
+   {
+    "behaviour": "R2",
+    "function": "blamingo_server.github._retry_after_seconds",
+    "chosen_from": "AgreedShape"
+   }
+  ],
+  "behaviours": [
+   {
+    "name": "R1",
+    "basis": "Stated",
+    "text": "When GitHub answers 429, or 403 with a Retry-After header, the server retries after the number of seconds Retry-After gives, but never waits more than 60 seconds."
+   },
+   {
+    "name": "R2",
+    "basis": "Stated",
+    "text": "A Retry-After that is not a whole number of seconds (an HTTP date, an empty value, a negative number) counts as absent."
+   },
+   {
+    "name": "R3",
+    "basis": "Stated",
+    "text": "When there is no usable Retry-After, the server waits 1 second before its second try and 2 seconds before its third, as today."
+   },
+   {
+    "name": "R4",
+    "basis": "Stated",
+    "text": "Other statuses keep today's behaviour."
+   }
+  ],
+  "spend_usd": 0.48387600000000003,
+  "fault_kinds": null
+ },
+ "judge": {
+  "state": "Passed",
+  "verdict": "Passed",
+  "cause": "Ran",
+  "failed_behaviours": [],
+  "edits_state": "Ran",
+  "edits_run": 16,
+  "unnoticed_edits": [
+   {
+    "path": "server/src/blamingo_server/github.py",
+    "scope_kind": "Function",
+    "scope": "api_request",
+    "first_line": 238,
+    "last_line": 238,
+    "kind": "Negated"
+   },
+   {
+    "path": "server/src/blamingo_server/github.py",
+    "scope_kind": "Function",
+    "scope": "api_request",
+    "first_line": 245,
+    "last_line": 245,
+    "kind": "Negated"
+   }
+  ],
+  "proofs_state": "Tried",
+  "proofs": [
+   {
+    "behaviour": "R2",
+    "function": "blamingo_server.github._retry_after_seconds",
+    "function_state": "Tried",
+    "level": "PropertyTested",
+    "detail": "blamingo_server.github._retry_after_seconds is at PropertyTested: no proof held, and the rule held on the change's code for every generated input.",
+    "chosen_from": "AgreedShape"
+   }
+  ],
+  "proofs_spend_usd": 0.13724,
+  "spend_usd": 0.13724
+ },
+ "certificate_proofs": [
+  {
+   "chosen_from": "AgreedShape",
+   "file_sha256": "b2aaeb5985591dbbb9651ecea7491304520d0200e40ca8e9131c8b4708c1f142",
+   "level": "PropertyTested",
+   "rule": "A Retry-After that is not a whole number of seconds (an HTTP date, an empty value, a negative number) counts as absent.",
+   "state": "Rejected",
+   "strength": {
+    "counted": 0,
+    "dropped": 0,
+    "not_tried": 0,
+    "refused": 0,
+    "state": "NotReached"
+   },
+   "theorem": "blamingo_rule"
+  }
+ ],
+ "answered_yes": false
+}

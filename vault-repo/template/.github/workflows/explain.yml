@@ -1,0 +1,90 @@
+name: explain
+run-name: explain ${{ inputs.task }} ${{ inputs.request }}
+
+# Started by the vault's admin from this repo's Actions page, never by the server (issue #626).
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: The task id, such as t20261209-3, from the pull request's Blamingo-Task line
+        required: true
+        type: string
+      head:
+        description: The full sha of a head commit the judge has already judged for this task
+        required: true
+        type: string
+      request:
+        description: Leave empty; the request id is then this run's own
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vault-data
+  cancel-in-progress: false
+
+jobs:
+  explain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment: vault
+    env:
+      VAULT_MAIN: ${{ github.workspace }}
+      VAULT_DATA: ${{ github.workspace }}/vault-data
+    steps:
+      - name: Check out main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check out vault-data
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: vault-data
+          path: vault-data
+      - name: Set up
+        uses: ./.github/actions/setup
+      # It also writes the request id to GITHUB_ENV, where the steps after it find REQUEST.
+      - name: Check and check out the target
+        id: prepare
+        run: bash scripts/explain_step.sh prepare
+        env:
+          TARGET_DEPLOY_KEY: ${{ secrets.TARGET_DEPLOY_KEY }}
+          DEMO_DEPLOY_KEY: ${{ secrets.DEMO_DEPLOY_KEY }}
+          TASK: ${{ inputs.task }}
+          REQUEST: ${{ inputs.request }}
+          HEAD: ${{ inputs.head }}
+      - name: Plan the target's image
+        id: image
+        if: steps.prepare.outputs.ready == 'true'
+        run: bash scripts/explain_step.sh plan
+        env:
+          TASK: ${{ inputs.task }}
+          HEAD: ${{ inputs.head }}
+      - name: Cache the target's image
+        if: steps.prepare.outputs.ready == 'true' && steps.image.outputs.needed == 'true'
+        continue-on-error: true
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ${{ steps.image.outputs.archive }}
+          key: ${{ steps.image.outputs.key }}
+      - name: Build the target's image
+        if: steps.prepare.outputs.ready == 'true'
+        run: bash scripts/explain_step.sh build
+        env:
+          TASK: ${{ inputs.task }}
+          HEAD: ${{ inputs.head }}
+      - name: job-explain
+        if: steps.prepare.outputs.ready == 'true'
+        run: bash scripts/explain.sh
+        env:
+          VAULT_PRIVATE_KEY: ${{ secrets.VAULT_PRIVATE_KEY }}
+          TASK: ${{ inputs.task }}
+          HEAD: ${{ inputs.head }}
+      - name: Commit to vault-data
+        if: always()
+        run: bash scripts/commit.sh explain
+        env:
+          TASK: ${{ inputs.task }}

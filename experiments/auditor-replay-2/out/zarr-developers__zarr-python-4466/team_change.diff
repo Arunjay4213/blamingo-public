@@ -1,0 +1,19 @@
+diff -ruN /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4466/base/changes/4464.bugfix.md /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4466/gold/changes/4464.bugfix.md
+--- /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4466/base/changes/4464.bugfix.md	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4466/gold/changes/4464.bugfix.md	2026-12-07 23:52:47.624194536 +0000
+@@ -0,0 +1 @@
++Fixed slow reads of 0-d arrays with large fixed-length string dtypes (e.g. `|S1000000`) caused by copying the chunk data multiple times.
+diff -ruN /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4466/base/src/zarr/core/buffer/cpu.py /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4466/gold/src/zarr/core/buffer/cpu.py
+--- /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4466/base/src/zarr/core/buffer/cpu.py	2026-12-07 23:52:46.343988394 +0000
++++ /var/tmp/auditor-replay-2/zarr-developers__zarr-python-4466/gold/src/zarr/core/buffer/cpu.py	2026-12-07 23:52:47.624836399 +0000
+@@ -220,6 +220,10 @@
+         return np.asanyarray(self._data)
+ 
+     def __getitem__(self, key: Any) -> Self:
++        # a trailing Ellipsis makes numpy return a 0-d view instead of a scalar, which
++        # np.asanyarray would copy (slow for large fixed-length string dtypes)
++        if isinstance(key, tuple) and not any(k is Ellipsis for k in key):
++            key = (*key, Ellipsis)
+         return self.__class__(np.asanyarray(self._data.__getitem__(key)))
+ 
+     def __setitem__(self, key: Any, value: Any) -> None:

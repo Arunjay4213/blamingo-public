@@ -1,0 +1,437 @@
+{
+  "task_id": "conan-io__conan-20385",
+  "repo": "conan-io/conan",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "outline": "Whole",
+    "files_left_out": [],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "RequirementChanges",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "When conan downloads sources from the backup URL, I would like the original URL to be passed as a header.",
+        "kind": "Requirement"
+      },
+      {
+        "sentence": "Maybe something like `X-Resource-Original-Url: https://example.com/libfoo.tar.gz`.",
+        "kind": "Example"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "Example",
+        "topic": "The ticket gives this only as an example: Maybe something like `X-Resource-Original-Url: https://example.com/libfoo.tar.gz`.",
+        "choices": [
+          "The software must give exactly this form.",
+          "Any form that says the same is acceptable."
+        ],
+        "asked": "Settled",
+        "said": "SomethingElse",
+        "choice": "The original URLs go in an `X-Conan-Origin-Urls` header as a list of URL-quoted values separated by `, `, not in the ticket's example form.",
+        "quote": "Changelog: Feature: Pass original URLs to backup source remotes in the `X-Conan-Origin-Urls` header.",
+        "quote_from": [
+          "PullRequest"
+        ],
+        "name": "Q1"
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Header name",
+        "choices": [
+          "Use the name the ticket suggests, `X-Resource-Original-Url`.",
+          "Use `X-Conan-Origin-Url`, following the project's own naming instead of the ticket's tentative `X-Resource-Original-Url`."
+        ],
+        "asked": "Settled",
+        "said": "SomethingElse",
+        "choice": "The header is named `X-Conan-Origin-Urls` (plural), not `X-Resource-Original-Url` or `X-Conan-Origin-Url`.",
+        "quote": "Changelog: Feature: Pass original URLs to backup source remotes in the `X-Conan-Origin-Urls` header.",
+        "quote_from": [
+          "PullRequest"
+        ],
+        "name": "Q2"
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Local file: URLs",
+        "choices": [
+          "Leave `file:` URLs out of the header value; if no URLs remain, do not send the header.",
+          "Include `file:` URLs in the header value like any other URL. Do not filter them out."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Multiple mirror URLs in the recipe",
+        "choices": [
+          "Send all of the recipe's URLs in one header, in recipe order, separated by a single space.",
+          "Send every URL in the recipe's order, joined with a comma and a space (e.g. `url1, url2`), not only the first one."
+        ],
+        "asked": "OverTheLimit",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Non-ASCII characters in URLs",
+        "choices": [
+          "Percent-encode non-ASCII characters so the header value is valid ASCII.",
+          "Send the URL string exactly as written in the recipe, without normalisation or extra encoding."
+        ],
+        "asked": "OverTheLimit",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Credentials embedded in URLs",
+        "choices": [
+          "Strip any `user:password@` part from each URL before putting it in the header.",
+          "Pass them through unchanged; no stripping or redaction."
+        ],
+        "asked": "OverTheLimit",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Downloads from origin",
+        "choices": [
+          "Do not add the header when downloading directly from the original URLs."
+        ]
+      },
+      {
+        "topic": "Effect on existing error and warning messages",
+        "choices": [
+          "No change to the messages or to the not-found, authentication and fallback behaviour for backup servers."
+        ]
+      },
+      {
+        "topic": "Header value safety",
+        "choices": [
+          "If a recipe URL contains CR or LF, raise a ConanException saying the URL is invalid. Do not send a malformed header."
+        ]
+      },
+      {
+        "topic": "Metadata .json request to the backup",
+        "choices": [
+          "Send the same header on the `<sha256>.json` request as on the file request."
+        ]
+      },
+      {
+        "topic": "Recipe-provided headers on backup requests",
+        "choices": [
+          "Keep today's behaviour: recipe `headers=` are not forwarded to backup servers; only the original-URL header is added."
+        ]
+      },
+      {
+        "topic": "Upload of backup sources",
+        "choices": [
+          "Do not add the header to uploads made by `conan cache backup-upload`. Only backup downloads carry it."
+        ]
+      },
+      {
+        "topic": "When the header is sent",
+        "choices": [
+          "Send it on every download from a backup URL, with no conf option to turn it on or off."
+        ]
+      },
+      {
+        "topic": "Which backup servers receive it",
+        "choices": [
+          "Send it to every backup URL in `core.sources:download_urls` that is tried, not only the first."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "Q1",
+        "basis": "Answered",
+        "text": "The ticket gives this only as an example: Maybe something like [a wording withheld]. The people of the change settled it as none of the choices on offer. In their words: \"Changelog: Feature: Pass original URLs to backup source remotes in the `X-Conan-Origin-Urls` header.\""
+      },
+      {
+        "name": "Q2",
+        "basis": "Answered",
+        "text": "Header name The people of the change settled it as none of the choices on offer. In their words: \"Changelog: Feature: Pass original URLs to backup source remotes in the `X-Conan-Origin-Urls` header.\""
+      },
+      {
+        "name": "Q3",
+        "basis": "Answered",
+        "text": "When conan downloads sources from the backup URL, I would like the original URL to be passed as a header. The people of the change settled this otherwise. In their words: \"Changelog: Feature: Pass original URLs to backup source remotes in the `X-Conan-Origin-Urls` header.\""
+      }
+    ],
+    "requirement_changes": [
+      {
+        "sentence": "When conan downloads sources from the backup URL, I would like the original URL to be passed as a header.",
+        "fate": "Changed",
+        "quote": "Changelog: Feature: Pass original URLs to backup source remotes in the `X-Conan-Origin-Urls` header.",
+        "quote_from": [
+          "PullRequest"
+        ]
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "test/integration/test_backup_sources_origin_urls_header.py": "import hashlib\nimport json\nimport os\nimport threading\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\n\nimport pytest\n\nfrom conan.api.conan_api import ConanAPI\n\n\nCONTENT = b\"hello backup sources\"\nSHA256 = hashlib.sha256(CONTENT).hexdigest()\n\n\n@pytest.fixture\ndef backup_server():\n    recorded = []\n    meta = json.dumps({\"references\": {}, \"timestamp\": 0}).encode()\n\n    class Handler(BaseHTTPRequestHandler):\n        def do_GET(self):\n            recorded.append((self.path, self.headers))\n            if self.path == \"/backup/\" + SHA256:\n                body = CONTENT\n            elif self.path == \"/backup/\" + SHA256 + \".json\":\n                body = meta\n            else:\n                self.send_response(404)\n                self.send_header(\"Content-Length\", \"0\")\n                self.end_headers()\n                return\n            self.send_response(200)\n            self.send_header(\"Content-Length\", str(len(body)))\n            self.end_headers()\n            self.wfile.write(body)\n\n        def log_message(self, *args):\n            pass\n\n    server = HTTPServer((\"127.0.0.1\", 0), Handler)\n    thread = threading.Thread(target=server.serve_forever, daemon=True)\n    thread.start()\n    try:\n        yield server.server_address[1], recorded\n    finally:\n        server.shutdown()\n        server.server_close()\n\n\ndef run_source_with_backup(tmp_path, port, urls):\n    home = tmp_path / \"home\"\n    home.mkdir()\n    (home / \"global.conf\").write_text(\n        'core.sources:download_urls=[\"http://127.0.0.1:%d/backup/\"]\\n' % port)\n    project = tmp_path / \"project\"\n    project.mkdir()\n    conanfile = (\n        \"from conan import ConanFile\\n\"\n        \"from conan.tools.files import download\\n\"\n        \"class Pkg(ConanFile):\\n\"\n        \"    name = 'pkg'\\n\"\n        \"    version = '1.0'\\n\"\n        \"    def source(self):\\n\"\n        \"        download(self, %r, 'myfile.txt', sha256=%r)\\n\" % (urls, SHA256))\n    conanfile_path = project / \"conanfile.py\"\n    conanfile_path.write_text(conanfile)\n    api = ConanAPI(cache_folder=str(home))\n    api.local.source(str(conanfile_path))\n    return project\n\n\ndef blob_request_headers(recorded):\n    found = [headers for path, headers in recorded if path == \"/backup/\" + SHA256]\n    assert found, \"the backup server was not asked for the sources\"\n    return found[0]\n\n\ndef test_sources_are_downloaded_from_the_backup_url(tmp_path, backup_server):\n    \"\"\"Sources requested by a recipe are fetched from the configured backup URL and saved.\n\n    Checks the answer on: Q3\n    Guards existing behaviour.\n    \"\"\"\n    port, recorded = backup_server\n    url = \"http://unreachable.invalid/libfoo.tar.gz\"\n    project = run_source_with_backup(tmp_path, port, url)\n    with open(os.path.join(str(project), \"myfile.txt\"), \"rb\") as f:\n        assert f.read() == CONTENT\n    blob_request_headers(recorded)\n\n\ndef test_backup_request_carries_x_conan_origin_urls_header(tmp_path, backup_server):\n    \"\"\"The request to the backup server carries the original URL in the X-Conan-Origin-Urls header.\n\n    Checks the answer on: Q2\n    \"\"\"\n    port, recorded = backup_server\n    url = \"http://unreachable.invalid/libfoo.tar.gz\"\n    run_source_with_backup(tmp_path, port, url)\n    headers = blob_request_headers(recorded)\n    value = headers.get(\"X-Conan-Origin-Urls\")\n    assert value is not None\n    assert url in value\n\n\ndef test_backup_request_carries_all_original_mirror_urls(tmp_path, backup_server):\n    \"\"\"When the recipe gives several mirror URLs, all of them are passed to the backup server in the header.\n\n    Checks the answer on: Q3\n    \"\"\"\n    port, recorded = backup_server\n    urls = [\"http://unreachable.invalid/libfoo.tar.gz\",\n            \"http://mirror.invalid/other/libfoo.tar.gz\"]\n    run_source_with_backup(tmp_path, port, urls)\n    headers = blob_request_headers(recorded)\n    value = headers.get(\"X-Conan-Origin-Urls\")\n    assert value is not None\n    for url in urls:\n        assert url in value\n\n\ndef test_ticket_example_url_goes_in_conan_header_not_in_suggested_one(tmp_path, backup_server):\n    \"\"\"The example URL of the ticket is sent in X-Conan-Origin-Urls and not in the header the ticket suggested.\n\n    Checks the answer on: Q1\n    \"\"\"\n    port, recorded = backup_server\n    url = \"https://example.com/libfoo.tar.gz\"\n    run_source_with_backup(tmp_path, port, url)\n    headers = blob_request_headers(recorded)\n    value = headers.get(\"X-Conan-Origin-Urls\")\n    assert value is not None\n    assert url in value\n    assert headers.get(\"X-Resource-Original-Url\") is None\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "test/integration/test_backup_sources_origin_urls_header.py::test_sources_are_downloaded_from_the_backup_url",
+      "behaviour": "Sources requested by a recipe are fetched from the configured backup URL and saved.",
+      "answer": "Q3",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed",
+        "attempt-4": "Passed",
+        "attempt-7": "Passed",
+        "planted": "Passed"
+      }
+    },
+    {
+      "test": "test/integration/test_backup_sources_origin_urls_header.py::test_backup_request_carries_x_conan_origin_urls_header",
+      "behaviour": "The request to the backup server carries the original URL in the X-Conan-Origin-Urls header.",
+      "answer": "Q2",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Failed",
+        "attempt-4": "Failed",
+        "attempt-7": "Failed",
+        "planted": "Failed"
+      }
+    },
+    {
+      "test": "test/integration/test_backup_sources_origin_urls_header.py::test_backup_request_carries_all_original_mirror_urls",
+      "behaviour": "When the recipe gives several mirror URLs, all of them are passed to the backup server in the header.",
+      "answer": "Q3",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Failed",
+        "attempt-4": "Failed",
+        "attempt-7": "Failed",
+        "planted": "Failed"
+      }
+    },
+    {
+      "test": "test/integration/test_backup_sources_origin_urls_header.py::test_ticket_example_url_goes_in_conan_header_not_in_suggested_one",
+      "behaviour": "The example URL of the ticket is sent in X-Conan-Origin-Urls and not in the header the ticket suggested.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Failed",
+        "attempt-4": "Failed",
+        "attempt-7": "Failed",
+        "planted": "Failed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Failed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-4",
+      "verdict": "Failed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-7",
+      "verdict": "Failed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "planted",
+      "verdict": "Failed",
+      "engine_grade": "Failed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 4,
+    "unnoticed": 1,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "conan/internal/rest/caching_file_downloader.py",
+        "scope_kind": "Module",
+        "scope": "conan.internal.rest.caching_file_downloader",
+        "first_line": 3,
+        "last_line": 3,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/caching_file_downloader.py",
+        "scope_kind": "Function",
+        "scope": "SourcesCachingDownloader._do_download",
+        "first_line": 94,
+        "last_line": 94,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/caching_file_downloader.py",
+        "scope_kind": "Function",
+        "scope": "SourcesCachingDownloader._do_download",
+        "first_line": 94,
+        "last_line": 94,
+        "kind": "Negated",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "conan/internal/rest/caching_file_downloader.py",
+        "scope_kind": "Function",
+        "scope": "SourcesCachingDownloader._do_download",
+        "first_line": 95,
+        "last_line": 95,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "conan/internal/rest/caching_file_downloader.py",
+        "scope_kind": "Function",
+        "scope": "SourcesCachingDownloader._do_download",
+        "first_line": 113,
+        "last_line": 115,
+        "kind": "Removed",
+        "state": "Noticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": []
+  },
+  "spend": {
+    "calls": 9,
+    "usd": 0.887348,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 9,
+        "usd": 0.887348
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

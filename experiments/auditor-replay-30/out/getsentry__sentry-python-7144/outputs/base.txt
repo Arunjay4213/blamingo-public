@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0 -- /opt/venv/bin/python
+rootdir: /work
+configfile: pyproject.toml
+plugins: cov-7.1.0, localserver-0.10.0, forked-1.7.5, asyncio-1.4.0, timeout-2.4.0, anyio-4.14.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 3 items
+
+tests/test_span_batcher_global_limits.py::test_small_spans_over_a_few_traces_wait_for_an_explicit_flush PASSED
+tests/test_span_batcher_global_limits.py::test_per_trace_count_limit_still_triggers_a_flush PASSED
+tests/test_span_batcher_global_limits.py::test_many_traces_under_per_trace_limits_hit_a_global_limit FAILED
+
+=================================== FAILURES ===================================
+__________ test_many_traces_under_per_trace_limits_hit_a_global_limit __________
+tests/test_span_batcher_global_limits.py:147: in test_many_traces_under_per_trace_limits_hit_a_global_limit
+    assert reacted, (
+E   AssertionError: no global limit acted on a buffer spread over many traces
+E   assert False
+============================= slowest 5 durations ==============================
+5.13s call     tests/test_span_batcher_global_limits.py::test_many_traces_under_per_trace_limits_hit_a_global_limit
+1.00s call     tests/test_span_batcher_global_limits.py::test_small_spans_over_a_few_traces_wait_for_an_explicit_flush
+0.03s call     tests/test_span_batcher_global_limits.py::test_per_trace_count_limit_still_triggers_a_flush
+0.00s setup    tests/test_span_batcher_global_limits.py::test_small_spans_over_a_few_traces_wait_for_an_explicit_flush
+0.00s setup    tests/test_span_batcher_global_limits.py::test_per_trace_count_limit_still_triggers_a_flush
+=========================== short test summary info ============================
+FAILED tests/test_span_batcher_global_limits.py::test_many_traces_under_per_trace_limits_hit_a_global_limit - AssertionError: no global limit acted on a buffer spread over many traces
+assert False
+========================= 1 failed, 2 passed in 6.27s ==========================

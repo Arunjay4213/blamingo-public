@@ -1,0 +1,79 @@
+{
+  "grid": {
+    "observed": {
+      "rows": [
+        {
+          "datasets_without_correlation": 0,
+          "mean_of_medians": 0.22981919623983924,
+          "n_per_half": 5,
+          "share_datasets_median_at_least_pass": 0.085
+        },
+        {
+          "datasets_without_correlation": 0,
+          "mean_of_medians": 0.3442506393027061,
+          "n_per_half": 10,
+          "share_datasets_median_at_least_pass": 0.22
+        },
+        {
+          "datasets_without_correlation": 0,
+          "mean_of_medians": 0.42242157183300094,
+          "n_per_half": 15,
+          "share_datasets_median_at_least_pass": 0.43
+        },
+        {
+          "datasets_without_correlation": 0,
+          "mean_of_medians": 0.514714230226955,
+          "n_per_half": 20,
+          "share_datasets_median_at_least_pass": 0.58
+        },
+        {
+          "datasets_without_correlation": 0,
+          "mean_of_medians": 0.6345964322946037,
+          "n_per_half": 30,
+          "share_datasets_median_at_least_pass": 0.855
+        },
+        {
+          "datasets_without_correlation": 0,
+          "mean_of_medians": 0.6786811656957197,
+          "n_per_half": 40,
+          "share_datasets_median_at_least_pass": 0.935
+        },
+        {
+          "datasets_without_correlation": 0,
+          "mean_of_medians": 0.7638779524290862,
+          "n_per_half": 60,
+          "share_datasets_median_at_least_pass": 0.995
+        },
+        {
+          "datasets_without_correlation": 0,
+          "mean_of_medians": 0.8179084819408413,
+          "n_per_half": 80,
+          "share_datasets_median_at_least_pass": 0.995
+        }
+      ],
+      "smallest_n_per_half_mean_median_at_least_pass": 20,
+      "true_rates": [
+        0.5294117647058824,
+        0.4,
+        0.5833333333333334,
+        0.42857142857142855,
+        0.25,
+        0.5714285714285714,
+        0.4,
+        0.5,
+        0.625
+      ]
+    }
+  },
+  "true_rates": {
+    "cloud-custodian/cloud-custodian:c7n/resources": 0.5294117647058824,
+    "cloud-custodian/cloud-custodian:tools/c7n_gcp": 0.4,
+    "conan-io/conan:conan/api": 0.5833333333333334,
+    "conan-io/conan:conan/cli": 0.42857142857142855,
+    "conan-io/conan:conan/internal": 0.25,
+    "conan-io/conan:conan/tools": 0.5714285714285714,
+    "zarr-developers/zarr-python:zarr/api": 0.4,
+    "zarr-developers/zarr-python:zarr/core": 0.5,
+    "zarr-developers/zarr-python:zarr/storage": 0.625
+  }
+}

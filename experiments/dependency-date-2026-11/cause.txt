@@ -1,0 +1,199 @@
+heavy: slot 2 taken at 07:41:01, load 3.22 3.20 4.42
+load at start: 3.22 3.20 4.42 at 07:41:01
+Using CPython 3.12.13
+Creating virtual environment at: .venv
+   Building blamingo-engine @ file://~/blamingo-orch/.claude/worktrees/agent-a06c89496142d81cb/engine
+      Built blamingo-engine @ file://~/blamingo-orch/.claude/worktrees/agent-a06c89496142d81cb/engine
+Installed 1 package in 1ms
+tox-dev__tox-4303: base c0dff2838a, committed 2026-10-30T01:17:08Z; the config's fixed date 2026-11-18T00:00:00Z
+image blamingo-env/tox-dev__tox:e6c5aa4358ccceab: Ready in 25.3s, 380 MB; 5 Blamingo images; docker disk use: Images 13.47GB, Containers 12.29kB, Local Volumes 0B, Build Cache 3.388GB
+
+fixed date (2026-11-18T00:00:00Z), image blamingo-env/tox-dev__tox:e6c5aa4358ccceab: {'failed': 4} in 4 s
+  failed  tests.session.cmd.test_show_config::test_show_config_exception
+  failed  tests.tox_env.python.virtual_env.test_virtualenv_api::test_virtualenv_base_python_entries_whole_and_in_order
+  failed  tests.tox_env.python.virtual_env.test_virtualenv_api::test_virtualenv_default_settings
+  failed  tests.tox_env.python.virtual_env.test_virtualenv_api::test_virtualenv_flipped_settings
+  output tail:
+        
+            assert virtualenv_opt.clear is False
+            assert virtualenv_opt.system_site is True
+            assert virtualenv_opt.download is True
+            if hasattr(virtualenv_opt, "copies"):
+                assert virtualenv_opt.copies is True
+    >       assert list(dict.fromkeys(virtualenv_opt.python)) == ["<0", "py3"]
+    E       AssertionError: assert ['py3'] == ['<0', 'py3']
+    E         
+    E         At index 0 diff: 'py3' != '<0'
+    E         Right contains one more item: 'py3'
+    E         
+    E         Full diff: (-: missing in left side, +: extra in left side)
+    E           [
+    E         -     '<0',
+    E               'py3',
+    E           ]
+    
+    tests/tox_env/python/virtual_env/test_virtualenv_api.py:89: AssertionError
+    =========================== short test summary info ============================
+    FAILED tests/session/cmd/test_show_config.py::test_show_config_exception - as...
+    FAILED tests/tox_env/python/virtual_env/test_virtualenv_api.py::test_virtualenv_base_python_entries_whole_and_in_order
+    FAILED tests/tox_env/python/virtual_env/test_virtualenv_api.py::test_virtualenv_default_settings
+    FAILED tests/tox_env/python/virtual_env/test_virtualenv_api.py::test_virtualenv_flipped_settings
+    4 failed in 0.73s
+image blamingo-env/tox-dev__tox:ec74b220b03c09ad: Ready in 5.8s, 376 MB; 6 Blamingo images; docker disk use: Images 13.58GB, Containers 12.29kB, Local Volumes 0B, Build Cache 3.498GB
+
+base date (2026-10-30T01:17:08Z), image blamingo-env/tox-dev__tox:ec74b220b03c09ad: {'passed': 4} in 4 s
+  passed  tests.session.cmd.test_show_config::test_show_config_exception
+  passed  tests.tox_env.python.virtual_env.test_virtualenv_api::test_virtualenv_base_python_entries_whole_and_in_order
+  passed  tests.tox_env.python.virtual_env.test_virtualenv_api::test_virtualenv_default_settings
+  passed  tests.tox_env.python.virtual_env.test_virtualenv_api::test_virtualenv_flipped_settings
+removed images: blamingo-env/tox-dev__tox:ec74b220b03c09ad blamingo-env/tox-dev__tox:e6c5aa4358ccceab (pass --keep-images to keep them)
+
+packages that differ, of 91 at the fixed date and 92 at the base date: 15
+  anyio: 4.16.0 at the fixed date, 4.15.1 at the base date
+  argon2-cffi-bindings: 26.2.0 at the fixed date, 26.1.0 at the base date
+  cachetools: 8.0.1 at the fixed date, 7.2.7 at the base date
+  coverage: 7.17.3 at the fixed date, 7.17.0 at the base date
+  devpi-process: 1.3.3 at the fixed date, 1.3.2 at the base date
+  diff-cover: 11.0.3 at the fixed date, 11.0.0 at the base date
+  filelock: 4.2.11 at the fixed date, 4.2.4 at the base date
+  platformdirs: 4.14.7 at the fixed date, 4.14.0 at the base date
+  pyproject-api: 1.12.5 at the fixed date, 1.12.2 at the base date
+  python-dateutil: 4.0.0 at the fixed date, 3.0.0 at the base date
+  python-discovery: 1.9.5 at the fixed date, 1.6.7 at the base date
+  regex: 2026.11.15 at the fixed date, 2026.9.29 at the base date
+  six: - at the fixed date, 1.17.0 at the base date
+  tombi: 1.11.3 at the fixed date, 1.9.8 at the base date
+  virtualenv: 21.15.8 at the fixed date, 21.15.1 at the base date
+
+tox-dev__tox-3992: base 122bdb60a3, committed 2026-07-20T21:43:07Z; the config's fixed date 2026-11-18T00:00:00Z
+image blamingo-env/tox-dev__tox:04f23003c49197a6: Ready in 16.1s, 513 MB; 5 Blamingo images; docker disk use: Images 13.66GB, Containers 16.38kB, Local Volumes 0B, Build Cache 513.2MB
+
+fixed date (2026-11-18T00:00:00Z), image blamingo-env/tox-dev__tox:04f23003c49197a6: {'failed': 3} in 37 s
+  failed  tests.tox_env.python.virtual_env.package.test_package_cmd_builder::test_build_wheel_external
+  failed  tests.tox_env.python.virtual_env.package.test_package_cmd_builder::test_build_wheel_external_runs_once
+  failed  tests.tox_env.python.virtual_env.package.test_package_cmd_builder::test_run_installpkg_targz
+  output tail:
+    writing top-level names to demo.egg-info/top_level.txt
+    reading manifest file 'demo.egg-info/SOURCES.txt'
+    writing manifest file 'demo.egg-info/SOURCES.txt'
+    running check
+    creating demo-1.0.0
+    creating demo-1.0.0/demo.egg-info
+    copying files to demo-1.0.0...
+    copying README -> demo-1.0.0
+    copying pyproject.toml -> demo-1.0.0
+    copying setup.cfg -> demo-1.0.0
+    copying setup.py -> demo-1.0.0
+    copying demo.egg-info/PKG-INFO -> demo-1.0.0/demo.egg-info
+    copying demo.egg-info/SOURCES.txt -> demo-1.0.0/demo.egg-info
+    copying demo.egg-info/dependency_links.txt -> demo-1.0.0/demo.egg-info
+    copying demo.egg-info/requires.txt -> demo-1.0.0/demo.egg-info
+    copying demo.egg-info/top_level.txt -> demo-1.0.0/demo.egg-info
+    copying demo.egg-info/SOURCES.txt -> demo-1.0.0/demo.egg-info
+    Writing demo-1.0.0/setup.cfg
+    Creating tar archive
+    removing 'demo-1.0.0' (and everything under it)
+    =========================== short test summary info ============================
+    FAILED tests/tox_env/python/virtual_env/package/test_package_cmd_builder.py::test_build_wheel_external
+    FAILED tests/tox_env/python/virtual_env/package/test_package_cmd_builder.py::test_build_wheel_external_runs_once
+    FAILED tests/tox_env/python/virtual_env/package/test_package_cmd_builder.py::test_run_installpkg_targz
+    3 failed in 35.66s
+image blamingo-env/tox-dev__tox:94ad948a5cec454a: Ready in 16.2s, 489 MB; 5 Blamingo images; docker disk use: Images 10.88GB, Containers 12.29kB, Local Volumes 0B, Build Cache 489.5MB
+
+base date (2026-07-20T21:43:07Z), image blamingo-env/tox-dev__tox:94ad948a5cec454a: {'failed': 3} in 37 s
+  failed  tests.tox_env.python.virtual_env.package.test_package_cmd_builder::test_build_wheel_external
+  failed  tests.tox_env.python.virtual_env.package.test_package_cmd_builder::test_build_wheel_external_runs_once
+  failed  tests.tox_env.python.virtual_env.package.test_package_cmd_builder::test_run_installpkg_targz
+  output tail:
+    writing top-level names to demo.egg-info/top_level.txt
+    reading manifest file 'demo.egg-info/SOURCES.txt'
+    writing manifest file 'demo.egg-info/SOURCES.txt'
+    running check
+    creating demo-1.0.0
+    creating demo-1.0.0/demo.egg-info
+    copying files to demo-1.0.0...
+    copying README -> demo-1.0.0
+    copying pyproject.toml -> demo-1.0.0
+    copying setup.cfg -> demo-1.0.0
+    copying setup.py -> demo-1.0.0
+    copying demo.egg-info/PKG-INFO -> demo-1.0.0/demo.egg-info
+    copying demo.egg-info/SOURCES.txt -> demo-1.0.0/demo.egg-info
+    copying demo.egg-info/dependency_links.txt -> demo-1.0.0/demo.egg-info
+    copying demo.egg-info/requires.txt -> demo-1.0.0/demo.egg-info
+    copying demo.egg-info/top_level.txt -> demo-1.0.0/demo.egg-info
+    copying demo.egg-info/SOURCES.txt -> demo-1.0.0/demo.egg-info
+    Writing demo-1.0.0/setup.cfg
+    Creating tar archive
+    removing 'demo-1.0.0' (and everything under it)
+    =========================== short test summary info ============================
+    FAILED tests/tox_env/python/virtual_env/package/test_package_cmd_builder.py::test_build_wheel_external
+    FAILED tests/tox_env/python/virtual_env/package/test_package_cmd_builder.py::test_build_wheel_external_runs_once
+    FAILED tests/tox_env/python/virtual_env/package/test_package_cmd_builder.py::test_run_installpkg_targz
+    3 failed in 35.45s
+removed images: blamingo-env/tox-dev__tox:94ad948a5cec454a blamingo-env/tox-dev__tox:04f23003c49197a6 (pass --keep-images to keep them)
+
+packages that differ, of 128 at the fixed date and 127 at the base date: 63
+  anyio: 4.16.0 at the fixed date, 4.14.2 at the base date
+  argcomplete: 3.7.2 at the fixed date, 3.7.0 at the base date
+  argon2-cffi-bindings: 26.2.0 at the fixed date, 25.1.0 at the base date
+  build: 1.6.1 at the fixed date, 1.5.0 at the base date
+  cachetools: 8.0.1 at the fixed date, 7.1.4 at the base date
+  certifi: 2026.10.23 at the fixed date, 2026.6.17 at the base date
+  cffi: 2.1.1 at the fixed date, 2.1.0 at the base date
+  chardet: 7.7.0 at the fixed date, 7.4.3 at the base date
+  charset-normalizer: 3.5.2 at the fixed date, 3.4.9 at the base date
+  click: 8.5.1 at the fixed date, 8.4.2 at the base date
+  coverage: 7.17.3 at the fixed date, 7.15.2 at the base date
+  devpi-common: 4.1.2 at the fixed date, 4.1.1 at the base date
+  devpi-process: 1.3.3 at the fixed date, 1.1.1 at the base date
+  devpi-server: 6.21.0 at the fixed date, 6.20.3 at the base date
+  diff-cover: 11.0.3 at the fixed date, 10.3.0 at the base date
+  distlib: 0.4.4 at the fixed date, 0.4.3 at the base date
+  filelock: 4.2.11 at the fixed date, 3.31.1 at the base date
+  gitpython: 3.2.1 at the fixed date, 3.1.53 at the base date
+  hatchling: 1.33.0 at the fixed date, 1.31.0 at the base date
+  identify: 2.6.20 at the fixed date, 2.6.19 at the base date
+  idna: 3.20 at the fixed date, 3.18 at the base date
+  imagesize: 2.0.1 at the fixed date, 2.0.0 at the base date
+  iniconfig: 2.3.1 at the fixed date, 2.3.0 at the base date
+  markupsafe: 3.0.4 at the fixed date, 3.0.3 at the base date
+  nodeenv: 1.12.0 at the fixed date, 1.10.0 at the base date
+  packaging: 26.3 at the fixed date, 26.2 at the base date
+  pdm-backend: 2.5.0 at the fixed date, 2.4.9 at the base date
+  pkginfo: 2.0 at the fixed date, 1.12.1.2 at the base date
+  platformdirs: 4.14.7 at the fixed date, 4.10.1 at the base date
+  pluggy: 1.7.0 at the fixed date, 1.6.0 at the base date
+  pre-commit: 4.7.0 at the fixed date, 4.6.0 at the base date
+  pycparser: 3.12 at the fixed date, 3.0 at the base date
+  pygments: 2.21.0 at the fixed date, 2.20.0 at the base date
+  pyproject-api: 1.12.5 at the fixed date, 1.10.1 at the base date
+  pyproject-hooks: 1.3.3 at the fixed date, 1.2.0 at the base date
+  pytest: 9.2.0 at the fixed date, 9.1.1 at the base date
+  pytest-mock: 3.17.0 at the fixed date, 3.15.1 at the base date
+  python-dateutil: 4.0.0 at the fixed date, 2.9.0.post0 at the base date
+  python-discovery: 1.9.5 at the fixed date, 1.4.4 at the base date
+  regex: 2026.11.15 at the fixed date, 2026.7.19 at the base date
+  setuptools-scm: 10.3.4 at the fixed date, 10.2.0 at the base date
+  six: - at the fixed date, 1.17.0 at the base date
+  soupsieve: 4.1.1 at the fixed date, 2.9 at the base date
+  sphinx: 9.1.1 at the fixed date, 9.1.0 at the base date
+  sphinx-argparse-cli: 1.24.2 at the fixed date, 1.21.4 at the base date
+  sphinx-autodoc-typehints: 3.17.5 at the fixed date, 3.12.1 at the base date
+  sphinxcontrib-jsmath: 2.0.0 at the fixed date, 1.0.1 at the base date
+  sphinxcontrib-mermaid: 2.1.1 at the fixed date, 2.1.0 at the base date
+  time-machine: 3.6.0 at the fixed date, 3.2.0 at the base date
+  tombi: 1.11.3 at the fixed date, 1.2.4 at the base date
+  tomlkit: 0.15.2 at the fixed date, - at the base date
+  towncrier: 26.9.0 at the fixed date, 25.8.0 at the base date
+  trove-classifiers: 2026.9.21.13 at the fixed date, 2026.6.1.19 at the base date
+  truststore: 0.10.5 at the fixed date, 0.10.4 at the base date
+  ty: 0.0.105 at the fixed date, 0.0.61 at the base date
+  types-docutils: 0.23.0.20261107 at the fixed date, 0.22.3.20260712 at the base date
+  tzdata: 2026.6 at the fixed date, - at the base date
+  urllib3: 2.8.0 at the fixed date, 2.7.0 at the base date
+  vcs-versioning: 2.6.0 at the fixed date, 2.2.2 at the base date
+  virtualenv: 21.15.8 at the fixed date, 21.6.1 at the base date
+  webob: 1.8.11 at the fixed date, 1.8.10 at the base date
+  wheel: 0.48.0 at the fixed date, 0.47.0 at the base date
+  zope-interface: 8.7 at the fixed date, 8.5 at the base date
+load at end: 2.57 3.22 4.26 at 07:43:34

@@ -1,0 +1,200 @@
+{
+  "task_id": "tox-dev__tox-4345",
+  "repo": "tox-dev/tox",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "ReplyRefused",
+        "detail": "GroupingRefused: readers are in two positions of one group: ['reader-3']"
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "NotTried",
+        "detail": "No question was asked."
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "Expected: tox should reject a bootstrap cache parent that resolves outside the work directory before creating a lock or environment there.",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [],
+    "assumptions": [],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "Expected: tox should reject a bootstrap cache parent that resolves outside the work directory before creating a lock or environment there."
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/tox_env/python/virtual_env/test_bootstrap_parent_outside_work_dir.py": "from __future__ import annotations\n\nimport os\nfrom pathlib import Path\n\nimport pytest\n\nfrom tox.tox_env.errors import Fail\nfrom tox.tox_env.python.virtual_env.subprocess_adapter import ensure_bootstrap\n\n\ndef _make_redirected_parent(tmp_path: Path, *, relative: bool) -> tuple[Path, Path]:\n    work_dir = tmp_path / \"parent-work\"\n    victim = tmp_path / \"parent-victim\"\n    work_dir.mkdir()\n    victim.mkdir()\n    link = work_dir / \".virtualenv-bootstrap\"\n    target = Path(\"..\") / \"parent-victim\" if relative else victim\n    try:\n        os.symlink(target, link, target_is_directory=True)\n    except (OSError, NotImplementedError) as exc:  # pragma: no cover - platform without link support\n        pytest.skip(f\"cannot create directory link: {exc}\")\n    assert link.resolve() == victim.resolve()\n    return work_dir, victim\n\n\ndef test_bootstrap_parent_linked_outside_work_dir_is_rejected_without_writing_there(tmp_path: Path) -> None:\n    \"\"\"A bootstrap cache parent that links outside the work directory is refused and nothing is written at its target.\n\n    Checks the answer on: R1\n    \"\"\"\n    work_dir, victim = _make_redirected_parent(tmp_path, relative=False)\n\n    with pytest.raises(Exception):  # noqa: B017, PT011\n        ensure_bootstrap(work_dir, \"virtualenv<20.22.0\")\n\n    assert list(victim.iterdir()) == []\n\n\ndef test_bootstrap_parent_relative_link_outside_work_dir_is_rejected_without_writing_there(tmp_path: Path) -> None:\n    \"\"\"A bootstrap cache parent that is a relative link resolving outside the work directory is refused untouched.\n\n    Checks the answer on: R1\n    \"\"\"\n    work_dir, victim = _make_redirected_parent(tmp_path, relative=True)\n\n    with pytest.raises(Exception):  # noqa: B017, PT011\n        ensure_bootstrap(work_dir, \"virtualenv\")\n\n    assert list(victim.iterdir()) == []\n    assert not any(p.suffix == \".lock\" for p in victim.rglob(\"*\"))\n\n\ndef test_invalid_spec_with_redirected_parent_fails_without_writing(tmp_path: Path) -> None:\n    \"\"\"An invalid virtualenv spec is refused before anything is written, even with a redirected cache parent.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    work_dir, victim = _make_redirected_parent(tmp_path, relative=False)\n\n    with pytest.raises(Fail):\n        ensure_bootstrap(work_dir, \"not-virtualenv\")\n\n    assert list(victim.iterdir()) == []\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/tox_env/python/virtual_env/test_bootstrap_parent_outside_work_dir.py::test_bootstrap_parent_linked_outside_work_dir_is_rejected_without_writing_there",
+      "behaviour": "A bootstrap cache parent that links outside the work directory is refused and nothing is written at its target.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/virtual_env/test_bootstrap_parent_outside_work_dir.py::test_bootstrap_parent_relative_link_outside_work_dir_is_rejected_without_writing_there",
+      "behaviour": "A bootstrap cache parent that is a relative link resolving outside the work directory is refused untouched.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/virtual_env/test_bootstrap_parent_outside_work_dir.py::test_invalid_spec_with_redirected_parent_fails_without_writing",
+      "behaviour": "An invalid virtualenv spec is refused before anything is written, even with a redirected cache parent.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Passed",
+      "engine_grade": "Passed"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 2,
+    "unnoticed": 1,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "src/tox/tox_env/python/virtual_env/subprocess_adapter.py",
+        "scope_kind": "Function",
+        "scope": "ensure_bootstrap",
+        "first_line": 219,
+        "last_line": 219,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/subprocess_adapter.py",
+        "scope_kind": "Function",
+        "scope": "ensure_bootstrap",
+        "first_line": 220,
+        "last_line": 220,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/subprocess_adapter.py",
+        "scope_kind": "Function",
+        "scope": "ensure_bootstrap",
+        "first_line": 221,
+        "last_line": 221,
+        "kind": "Removed",
+        "state": "Noticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": [
+      "docs/changelog/+bootstrap-parent-link.bugfix.rst",
+      "docs/explanation.rst",
+      "docs/reference/config.rst"
+    ]
+  },
+  "spend": {
+    "calls": 7,
+    "usd": 0.604004,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 7,
+        "usd": 0.604004
+      }
+    }
+  }
+}

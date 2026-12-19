@@ -1,0 +1,19 @@
+start 2026-11-19T02:53:02Z; load 29.74 23.88 18.11; free on /   92G
+xarray/core/indexes.py:1032: error: Incompatible return value type (got "CategoricalIndex[Any]", expected "T_PDIndex")  [return-value]
+xarray/core/indexes.py:1032: note: Error code "return-value" not covered by "type: ignore[attr-defined]" comment
+xarray/core/variable.py:86: error: Unused "type: ignore" comment  [unused-ignore]
+xarray/core/coordinates.py: note: In member "to_index" of class "AbstractCoordinates":
+xarray/core/coordinates.py:176: error: Need type annotation for "level_list" (hint: "level_list: list[<type>] = ...")  [var-annotated]
+xarray/core/coordinates.py:177: error: Need type annotation for "names" (hint: "names: list[<type>] = ...")  [var-annotated]
+xarray/core/coordinates.py:186: error: Incompatible types in assignment (expression has type "list[Index[Any]]", variable has type "FrozenList[Index[Any]]")  [assignment]
+xarray/tests/test_duck_array_ops.py:70: error: Unused "type: ignore" comment  [unused-ignore]
+xarray/tests/test_duck_array_ops.py:76: error: Unused "type: ignore" comment  [unused-ignore]
+xarray/tests/test_dataset.py:5782: error: Unused "type: ignore" comment  [unused-ignore]
+xarray/tests/test_variable.py:2888: error: Unused "type: ignore" comment  [unused-ignore]
+xarray/tests/test_variable.py:2893: error: Unused "type: ignore" comment  [unused-ignore]
+xarray/tests/test_variable.py:3298: error: Unused "type: ignore" comment  [unused-ignore]
+xarray/tests/test_variable.py:3303: error: Unused "type: ignore" comment  [unused-ignore]
+Found 15 errors in 7 files (checked 204 source files)
+exit 1, 85 s
+peak memory 1533 MiB
+end 2026-11-19T02:54:28Z; load 35.60 27.06 19.73

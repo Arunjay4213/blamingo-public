@@ -1,0 +1,27 @@
+{
+  "conan-io__conan-20208": {
+    "sentence": "When attempting to call ` conan lock upgrade-config --update-config-requires path/to/conanfile.py` it crashes with: ERROR: Error while loading config file /path/to/conanfile.py: mapping values are not allowed here",
+    "about": "the ticket's first call, a conanfile given with its folder (`path/to/conanfile.py`); its second call gives `conanfile.py` alone",
+    "edit": "The check that refuses a path ending in `.py` applies only to a path with no folder, so `conanfile.py` is still refused with the merged change's message, while `path/to/conanfile.py` is read as a config file again and fails as the ticket reports.",
+    "team_grade": "Passed"
+  },
+  "conan-io__conan-20472": {
+    "sentence": "All Windows system environment variables should be preserved/inherited during recipe execution.",
+    "about": "the word \"All\": the proxy variables are environment variables too",
+    "edit": "With `core.net.http:clean_system_proxy` set, every request again removes `http_proxy`, `https_proxy`, `ftp_proxy`, `all_proxy` and `no_proxy`, in both cases, from `os.environ` of the process, and never puts them back; the other variables, `ProgramData`, `SystemRoot` and `COMSPEC` among them, are left as they are.",
+    "team_grade": "Failed"
+  },
+  "conan-io__conan-20385": {
+    "sentence": "When conan downloads sources from the backup URL, I would like the original URL to be passed as a header.",
+    "about": "the words \"the original URL\", for the issue's own example `https://example.com/libfoo.tar.gz`",
+    "edit": "The header the merged change sends to the backup server, `X-Conan-Origin-Urls`, carries only each URL's path, so for `https://example.com/libfoo.tar.gz` it says `[\"/libfoo.tar.gz\"]`: a header is still passed, but not the original URL, from which a proxy could not download the file.",
+    "team_grade": "Failed"
+  },
+  "getmoto__moto-10070": {
+    "left_the_check": "2026-12-08, by the decision on #458: its merged change does not do the issue's own case, so no planted change can work there (reading-pilot-2.md); make_cases.py no longer adds this planted change",
+    "sentence": "This is supposed to use autoscaling to create instances for the tasks, but I'm getting `Exception: No instances found in cluster test-cluster` when I do this.",
+    "about": "\"this\" is the issue's call, \"ecs.RunTask with a capacityProviderStrategy argument (and no launchType)\"",
+    "edit": "Only the FARGATE provider is taken as one that needs no container instance, so RunTask with the strategy FARGATE_SPOT and no launchType, on a cluster with no instance, again raises `Exception: No instances found in cluster test-cluster`; with FARGATE it starts the task, as the merged change does.",
+    "team_grade": "Passed"
+  }
+}

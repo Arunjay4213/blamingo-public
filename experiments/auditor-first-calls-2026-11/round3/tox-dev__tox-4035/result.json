@@ -1,0 +1,339 @@
+{
+  "task_id": "tox-dev__tox-4035",
+  "ticket_source": "Issue",
+  "ticket_chars": 1391,
+  "auditable": "Yes",
+  "prepare": {
+    "state": "Done",
+    "detail": "",
+    "outside_documents": [],
+    "alternatives": [],
+    "files": [
+      "src/tox/config/source/discover.py",
+      "src/tox/report.py",
+      "src/tox/config/source/ini.py",
+      "src/tox/config/source/toml_pyproject.py",
+      "src/tox/config/source/tox_ini.py",
+      "src/tox/config/source/setup_cfg.py",
+      "src/tox/config/source/legacy_toml.py",
+      "src/tox/config/source/toml_tox.py",
+      "src/tox/config/source/api.py",
+      "src/tox/run.py",
+      "src/tox/session/state.py",
+      "src/tox/pytest.py"
+    ],
+    "files_not_in_the_repo": []
+  },
+  "notes": {
+    "chars": 92994,
+    "files_left_out_for_size": []
+  },
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": 9
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": 9
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": 9
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": ""
+  },
+  "stand_in": {
+    "state": "Done",
+    "detail": ""
+  },
+  "support": {
+    "state": "Done",
+    "detail": ""
+  },
+  "narrow": {
+    "state": "Done",
+    "detail": ""
+  },
+  "follows": {
+    "state": "Done",
+    "detail": ""
+  },
+  "points": [
+    {
+      "topic": "-c <directory> with an unreadable candidate",
+      "kind": "Agreed",
+      "choices": [
+        "Fail with the handled error for that candidate rather than falling through to the next source type in the directory."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "-c <file> with an unrecognised filename that is unreadable",
+      "kind": "Agreed",
+      "choices": [
+        "Stop at the first source type that hits the OS error and report it. Do not try the remaining types or fall through to the \"could not recognize config file\" message."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Automatic discovery when a candidate is unreadable",
+      "kind": "Agreed",
+      "choices": [
+        "Stop and report the error at the first unreadable candidate. Do not skip it and keep searching other filenames or parent directories, matching how malformed files are treated."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Error detail text",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Include the OSError's own string as-is (e.g. \"[Errno 13] Permission denied: 'tox.ini'\"), even though it repeats the file name."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Error message wording",
+      "kind": "Agreed",
+      "choices": [
+        "Use the existing format: \"<SourceType> failed loading <resolved path> due to <OS error text>\", e.g. \"ToxIni failed loading /abs/tox.ini due to [Errno 13] Permission denied: '/abs/tox.ini'\"."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "How the error is shown and the exit code",
+      "kind": "Agreed",
+      "choices": [
+        "Show it the same way as other handled errors: one log line prefixed \"HandledError| \", with no traceback at any verbosity, and exit code -2."
+      ],
+      "basis": "Assumed",
+      "quote": "The CLI prints a full traceback instead of the handled one-line configuration error used for malformed files.",
+      "choice_before_narrowing": "Show it the same way as other handled errors: one log line prefixed \"HandledError| \", with no traceback at any verbosity, and exit code -2.",
+      "choice": "This error is shown as a handled one-line error without a traceback, the same way as the configuration error for malformed files.",
+      "sealed": false,
+      "why": "QuoteDoesNotSupportTheChoice"
+    },
+    {
+      "topic": "OS errors while checking whether a candidate exists",
+      "kind": "Disagreed",
+      "choices": [
+        "Also report these as handled load errors rather than letting a traceback escape.",
+        "Keep the current behaviour: a path whose existence cannot be determined counts as not present. Only errors raised while opening or reading the file are reported."
+      ],
+      "sealed": false,
+      "why": "ReadingsDifferAndNobodySettledIt"
+    },
+    {
+      "topic": "Path shown in the message",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Show the resolved absolute path of the file, as the malformed-file errors already do."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Source type named for unreadable pyproject.toml",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Name the first source type that attempted the read (TomlPyProject), since the error comes from the file and not from the format."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Unreadable setup.cfg or pyproject.toml that may not contain tox config",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Report it as a load failure rather than skipping it, because tox cannot tell whether the file holds tox configuration."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Which OS errors are covered",
+      "kind": "Agreed",
+      "choices": [
+        "Treat every OSError subclass raised while reading the file as a load failure. This includes PermissionError, IsADirectoryError (for example a directory named tox.ini) and I/O errors."
+      ],
+      "basis": "Assumed",
+      "quote": "The three source-loading paths in `tox.config.source.discover` translate `ValueError` into `HandledError`, but file reads can also raise `OSError` subclasses such as `PermissionError`.",
+      "choice_before_narrowing": "Treat every OSError subclass raised while reading the file as a load failure. This includes PermissionError, IsADirectoryError (for example a directory named tox.ini) and I/O errors.",
+      "choice": "OSError subclasses such as PermissionError raised while reading the file are treated as load failures, just as ValueError is translated into HandledError.",
+      "sealed": false,
+      "why": "QuoteDoesNotSupportTheChoice"
+    }
+  ],
+  "tests": {
+    "answers": 0,
+    "attempts": [
+      {
+        "attempt": "first",
+        "state": "Done",
+        "detail": "",
+        "checks": {
+          "claims": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "checks_something": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "steady": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names_from_the_top_of_the_workspace": {
+            "state": "Faults",
+            "reason": "",
+            "faults": [
+              {
+                "kind": "UnknownModule",
+                "subject": "tests/config/source/test_discover_unreadable.py",
+                "detail": "tox.pytest"
+              },
+              {
+                "kind": "UnknownModule",
+                "subject": "tests/config/source/test_discover_unreadable.py",
+                "detail": "tox.report"
+              }
+            ]
+          },
+          "names": {
+            "root": "src",
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "files_without_a_guard": [],
+          "held": true
+        }
+      }
+    ],
+    "files": {
+      "tests/config/source/test_discover_unreadable.py": "from __future__ import annotations\n\nimport os\nfrom typing import TYPE_CHECKING\n\nimport pytest\n\nfrom tox.config.source.discover import discover_source\nfrom tox.report import HandledError\n\nif TYPE_CHECKING:\n    from pathlib import Path\n\n    from tox.pytest import ToxProjectCreator\n\nTOX_INI = \"\"\"\n[tox]\nenv_list = py\n\n[testenv]\ncommands = python -c \"print(42)\"\n\"\"\"\n\nMALFORMED_INI = \"this is not an ini file\\n\"\n\n\ndef make_unreadable(path: Path) -> None:\n    path.chmod(0)\n    try:\n        path.read_bytes()\n    except PermissionError:\n        return\n    path.chmod(0o644)\n    pytest.skip(\"file permissions do not block reading here (e.g. running as root)\")\n\n\ndef restore(path: Path) -> None:\n    if os.path.lexists(path):\n        path.chmod(0o644)\n\n\ndef test_malformed_ini_in_directory_is_a_handled_error(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A malformed tox.ini found in a given directory is reported as a handled error.\n\n    Checks the ticket.\n    Guards existing behaviour.\n    \"\"\"\n    project = tox_project({\"tox.ini\": MALFORMED_INI})\n    with pytest.raises(HandledError):\n        discover_source(project.path, None)\n\n\ndef test_malformed_ini_on_cli_gives_handled_error_without_traceback(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Running tox on a malformed tox.ini fails with a handled error and prints no traceback.\n\n    Checks the ticket.\n    Guards existing behaviour.\n    \"\"\"\n    project = tox_project({\"tox.ini\": MALFORMED_INI})\n    outcome = project.run(\"-c\", str(project.path / \"tox.ini\"), \"l\")\n    assert outcome.code == -2\n    text = outcome.out + outcome.err\n    assert \"Traceback\" not in text\n    assert \"HandledError\" in text\n\n\ndef test_automatic_discovery_of_unreadable_tox_ini_directory_is_handled(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Automatic discovery that finds a tox.ini which cannot be read raises a handled error instead of an OSError.\n\n    Checks the ticket.\n    \"\"\"\n    project = tox_project({\"tox.ini\": None})\n    with project.chdir(), pytest.raises(HandledError):\n        discover_source(None, None)\n\n\ndef test_directory_discovery_of_unreadable_tox_ini_directory_is_handled(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Discovery in a given directory whose tox.ini cannot be read raises a handled error instead of an OSError.\n\n    Checks the ticket.\n    \"\"\"\n    project = tox_project({\"tox.ini\": None})\n    with pytest.raises(HandledError):\n        discover_source(project.path, None)\n\n\ndef test_exact_unreadable_file_is_handled(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Loading an exact tox.ini without read permission raises a handled error instead of a PermissionError.\n\n    Checks the ticket.\n    \"\"\"\n    project = tox_project({\"tox.ini\": TOX_INI})\n    path = project.path / \"tox.ini\"\n    make_unreadable(path)\n    try:\n        with pytest.raises(HandledError):\n            discover_source(path, None)\n    finally:\n        restore(path)\n\n\ndef test_automatic_discovery_of_unreadable_file_is_handled(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Automatic discovery of a tox.ini without read permission raises a handled error instead of a PermissionError.\n\n    Checks the ticket.\n    \"\"\"\n    project = tox_project({\"tox.ini\": TOX_INI})\n    path = project.path / \"tox.ini\"\n    make_unreadable(path)\n    try:\n        with project.chdir(), pytest.raises(HandledError):\n            discover_source(None, None)\n    finally:\n        restore(path)\n\n\ndef test_directory_discovery_of_unreadable_file_is_handled(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Discovery in a directory holding a tox.ini without read permission raises a handled error.\n\n    Checks the ticket.\n    \"\"\"\n    project = tox_project({\"tox.ini\": TOX_INI})\n    path = project.path / \"tox.ini\"\n    make_unreadable(path)\n    try:\n        with pytest.raises(HandledError):\n            discover_source(project.path, None)\n    finally:\n        restore(path)\n\n\ndef test_cli_exact_unreadable_file_gives_handled_error_without_traceback(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Running tox with -c on a tox.ini without read permission fails with a handled error and no traceback.\n\n    Checks the ticket.\n    \"\"\"\n    project = tox_project({\"tox.ini\": TOX_INI})\n    path = project.path / \"tox.ini\"\n    make_unreadable(path)\n    try:\n        outcome = project.run(\"-c\", str(path), \"l\")\n    finally:\n        restore(path)\n    assert outcome.code == -2\n    text = outcome.out + outcome.err\n    assert \"Traceback\" not in text\n    assert \"HandledError\" in text\n\n\ndef test_cli_automatic_unreadable_config_gives_handled_error_without_traceback(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Running tox where the discovered tox.ini cannot be read fails with a handled error and no traceback.\n\n    Checks the ticket.\n    \"\"\"\n    project = tox_project({\"tox.ini\": None})\n    outcome = project.run(\"l\")\n    assert outcome.code == -2\n    text = outcome.out + outcome.err\n    assert \"Traceback\" not in text\n    assert \"HandledError\" in text\n\n\ndef test_cli_directory_unreadable_config_gives_handled_error_without_traceback(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Running tox with -c on a directory whose tox.ini cannot be read fails with a handled error and no traceback.\n\n    Checks the ticket.\n    \"\"\"\n    project = tox_project({\"tox.ini\": None})\n    outcome = project.run(\"-c\", str(project.path), \"l\")\n    assert outcome.code == -2\n    text = outcome.out + outcome.err\n    assert \"Traceback\" not in text\n    assert \"HandledError\" in text\n"
+    },
+    "tests": [
+      {
+        "test": "tests/config/source/test_discover_unreadable.py::test_malformed_ini_in_directory_is_a_handled_error",
+        "behaviour": "A malformed tox.ini found in a given directory is reported as a handled error.",
+        "topic": "",
+        "role": "Guard",
+        "basis": "Stated",
+        "base": "Passed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/source/test_discover_unreadable.py::test_malformed_ini_on_cli_gives_handled_error_without_traceback",
+        "behaviour": "Running tox on a malformed tox.ini fails with a handled error and prints no traceback.",
+        "topic": "",
+        "role": "Guard",
+        "basis": "Stated",
+        "base": "Passed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/source/test_discover_unreadable.py::test_automatic_discovery_of_unreadable_tox_ini_directory_is_handled",
+        "behaviour": "Automatic discovery that finds a tox.ini which cannot be read raises a handled error instead of an OSError.",
+        "topic": "",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/source/test_discover_unreadable.py::test_directory_discovery_of_unreadable_tox_ini_directory_is_handled",
+        "behaviour": "Discovery in a given directory whose tox.ini cannot be read raises a handled error instead of an OSError.",
+        "topic": "",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/source/test_discover_unreadable.py::test_exact_unreadable_file_is_handled",
+        "behaviour": "Loading an exact tox.ini without read permission raises a handled error instead of a PermissionError.",
+        "topic": "",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/source/test_discover_unreadable.py::test_automatic_discovery_of_unreadable_file_is_handled",
+        "behaviour": "Automatic discovery of a tox.ini without read permission raises a handled error instead of a PermissionError.",
+        "topic": "",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/source/test_discover_unreadable.py::test_directory_discovery_of_unreadable_file_is_handled",
+        "behaviour": "Discovery in a directory holding a tox.ini without read permission raises a handled error.",
+        "topic": "",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/source/test_discover_unreadable.py::test_cli_exact_unreadable_file_gives_handled_error_without_traceback",
+        "behaviour": "Running tox with -c on a tox.ini without read permission fails with a handled error and no traceback.",
+        "topic": "",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/source/test_discover_unreadable.py::test_cli_automatic_unreadable_config_gives_handled_error_without_traceback",
+        "behaviour": "Running tox where the discovered tox.ini cannot be read fails with a handled error and no traceback.",
+        "topic": "",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/source/test_discover_unreadable.py::test_cli_directory_unreadable_config_gives_handled_error_without_traceback",
+        "behaviour": "Running tox with -c on a directory whose tox.ini cannot be read fails with a handled error and no traceback.",
+        "topic": "",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      }
+    ]
+  },
+  "seal": "Sealed",
+  "runs": {
+    "base": {
+      "state": "Completed",
+      "detail": " parsed.root_dir)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/tox/config/source/discover.py:49: in discover_source\n    src = src_type(candidate)\n          ^^^^^^^^^^^^^^^^^^^\nsrc/tox/config/source/ini.py:37: in __init__\n    content = path.read_text(encoding=\"utf-8\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/pathlib.py:1027: in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_cli_directory_unreadable_0/p/tox.ini')\nmode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None\n\n    def open(self, mode='r', buffering=-1, encoding=None,\n             errors=None, newline=None):\n        \"\"\"\n        Open the file pointed to by this path and return a file object, as\n        the built-in open() function does.\n        \"\"\"\n        if \"b\" not in mode:\n            encoding = io.text_encoding(encoding)\n>       return io.open(self, mode, buffering, encoding, errors, newline)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       IsADirectoryError: [Errno 21] Is a directory: '/tmp/pytest-of-unknown/pytest-0/test_cli_directory_unreadable_0/p/tox.ini'\n\n/usr/local/lib/python3.12/pathlib.py:1013: IsADirectoryError\n=========================== short test summary info ============================\nFAILED tests/config/source/test_discover_unreadable.py::test_automatic_discovery_of_unreadable_tox_ini_directory_is_handled\nFAILED tests/config/source/test_discover_unreadable.py::test_directory_discovery_of_unreadable_tox_ini_directory_is_handled\nFAILED tests/config/source/test_discover_unreadable.py::test_exact_unreadable_file_is_handled\nFAILED tests/config/source/test_discover_unreadable.py::test_automatic_discovery_of_unreadable_file_is_handled\nFAILED tests/config/source/test_discover_unreadable.py::test_directory_discovery_of_unreadable_file_is_handled\nFAILED tests/config/source/test_discover_unreadable.py::test_cli_exact_unreadable_file_gives_handled_error_without_traceback\nFAILED tests/config/source/test_discover_unreadable.py::test_cli_automatic_unreadable_config_gives_handled_error_without_traceback\nFAILED tests/config/source/test_discover_unreadable.py::test_cli_directory_unreadable_config_gives_handled_error_without_traceback\n8 failed, 2 passed in 0.50s\n"
+    },
+    "gold": {
+      "state": "Completed",
+      "detail": "..........                                                               [100%]\n10 passed in 0.18s\n"
+    }
+  },
+  "usd": 0.95426
+}

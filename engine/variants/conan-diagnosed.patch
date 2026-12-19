@@ -1,0 +1,12 @@
+diff --git a/AGENTS.md b/AGENTS.md
+new file mode 100644
+index 0000000..31baf12
+--- /dev/null
++++ b/AGENTS.md
+@@ -0,0 +1,6 @@
++# Instructions for agents working on Conan
++
++## Running tests
++- Tests use pytest. Run them with the test command named in the task, passing pytest arguments such as a test file or `path::test_name`.
++- `-s` shows output that pytest otherwise captures.
++- Some tests need external tools such as CMake or Ninja, which `test/conftest.py` and an optional `conftest_user.py` configure.

@@ -1,0 +1,268 @@
+{
+ "files": 30,
+ "totals": {
+  "calls": 241.0,
+  "responses": 241.0,
+  "input_tokens": 5422545.0,
+  "output_tokens": 438116.0,
+  "usd": 30.452500000000008,
+  "prompt_chars": 13867070.0,
+  "shared_prefix_chars": 5830595.0
+ },
+ "by_step": {
+  "reading": {
+   "calls": 90.0,
+   "responses": 90.0,
+   "input_tokens": 2594232.0,
+   "output_tokens": 134424.0,
+   "usd": 13.065408000000001,
+   "prompt_chars": 7012458.0,
+   "shared_prefix_chars": 4674972.0
+  },
+  "writing": {
+   "calls": 39.0,
+   "responses": 39.0,
+   "input_tokens": 1979741.0,
+   "output_tokens": 251748.0,
+   "usd": 12.953924000000002,
+   "prompt_chars": 4973930.0,
+   "shared_prefix_chars": 1154915.0
+  },
+  "prepare": {
+   "calls": 30.0,
+   "responses": 30.0,
+   "input_tokens": 669661.0,
+   "output_tokens": 7364.0,
+   "usd": 2.8259239999999997,
+   "prompt_chars": 1470880.0,
+   "shared_prefix_chars": 0.0
+  },
+  "grouping": {
+   "calls": 30.0,
+   "responses": 30.0,
+   "input_tokens": 84958.0,
+   "output_tokens": 30862.0,
+   "usd": 0.9570720000000001,
+   "prompt_chars": 211737.0,
+   "shared_prefix_chars": 0.0
+  },
+  "requirements": {
+   "calls": 30.0,
+   "responses": 30.0,
+   "input_tokens": 59994.0,
+   "output_tokens": 6112.0,
+   "usd": 0.3622160000000001,
+   "prompt_chars": 122650.0,
+   "shared_prefix_chars": 510.0
+  },
+  "stand_in": {
+   "calls": 22.0,
+   "responses": 22.0,
+   "input_tokens": 33959.0,
+   "output_tokens": 7606.0,
+   "usd": 0.28795600000000005,
+   "prompt_chars": 75415.0,
+   "shared_prefix_chars": 198.0
+  }
+ },
+ "by_case": {
+  "auditor-replay-30/out/getsentry__sentry-python-7868": {
+   "calls": 9.0,
+   "usd": 1.5321479999999998,
+   "input_tokens": 278612.0,
+   "output_tokens": 20885.0
+  },
+  "auditor-replay-30/out/getsentry__sentry-python-7144": {
+   "calls": 9.0,
+   "usd": 1.4780119999999999,
+   "input_tokens": 247588.0,
+   "output_tokens": 24383.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4326": {
+   "calls": 9.0,
+   "usd": 1.47066,
+   "input_tokens": 228175.0,
+   "output_tokens": 27898.0
+  },
+  "auditor-replay-30/out/getsentry__sentry-python-7422": {
+   "calls": 8.0,
+   "usd": 1.381952,
+   "input_tokens": 273118.0,
+   "output_tokens": 14474.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4334": {
+   "calls": 9.0,
+   "usd": 1.273804,
+   "input_tokens": 221186.0,
+   "output_tokens": 19453.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4279": {
+   "calls": 9.0,
+   "usd": 1.234424,
+   "input_tokens": 233416.0,
+   "output_tokens": 15038.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4327": {
+   "calls": 9.0,
+   "usd": 1.231388,
+   "input_tokens": 208017.0,
+   "output_tokens": 19966.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4332": {
+   "calls": 8.0,
+   "usd": 1.110588,
+   "input_tokens": 180277.0,
+   "output_tokens": 19474.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-3948": {
+   "calls": 8.0,
+   "usd": 1.100896,
+   "input_tokens": 168689.0,
+   "output_tokens": 21307.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4091": {
+   "calls": 8.0,
+   "usd": 1.085152,
+   "input_tokens": 182428.0,
+   "output_tokens": 17772.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4316": {
+   "calls": 9.0,
+   "usd": 1.057884,
+   "input_tokens": 158186.0,
+   "output_tokens": 21257.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4377": {
+   "calls": 8.0,
+   "usd": 1.026032,
+   "input_tokens": 180413.0,
+   "output_tokens": 15219.0
+  },
+  "auditor-replay-30/out/getsentry__sentry-python-6821": {
+   "calls": 7.0,
+   "usd": 1.007272,
+   "input_tokens": 209188.0,
+   "output_tokens": 8526.0
+  },
+  "auditor-replay-30/out/getsentry__sentry-python-6757": {
+   "calls": 8.0,
+   "usd": 1.00646,
+   "input_tokens": 188265.0,
+   "output_tokens": 12670.0
+  },
+  "auditor-replay-30/out/getsentry__sentry-python-8215": {
+   "calls": 7.0,
+   "usd": 0.993804,
+   "input_tokens": 197331.0,
+   "output_tokens": 10224.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4345": {
+   "calls": 9.0,
+   "usd": 0.993264,
+   "input_tokens": 151421.0,
+   "output_tokens": 19379.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4213": {
+   "calls": 7.0,
+   "usd": 0.9832559999999999,
+   "input_tokens": 173604.0,
+   "output_tokens": 14442.0
+  },
+  "auditor-replay-30/out/getsentry__sentry-python-6692": {
+   "calls": 8.0,
+   "usd": 0.95878,
+   "input_tokens": 201365.0,
+   "output_tokens": 7666.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4172": {
+   "calls": 7.0,
+   "usd": 0.90466,
+   "input_tokens": 158260.0,
+   "output_tokens": 13581.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4342": {
+   "calls": 7.0,
+   "usd": 0.9015519999999999,
+   "input_tokens": 179888.0,
+   "output_tokens": 9100.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4317": {
+   "calls": 8.0,
+   "usd": 0.8804639999999999,
+   "input_tokens": 172911.0,
+   "output_tokens": 9441.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4319": {
+   "calls": 8.0,
+   "usd": 0.8684959999999999,
+   "input_tokens": 161269.0,
+   "output_tokens": 11171.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4330": {
+   "calls": 8.0,
+   "usd": 0.832052,
+   "input_tokens": 161043.0,
+   "output_tokens": 9394.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4298": {
+   "calls": 8.0,
+   "usd": 0.7912959999999999,
+   "input_tokens": 163014.0,
+   "output_tokens": 6962.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4328": {
+   "calls": 8.0,
+   "usd": 0.7900799999999999,
+   "input_tokens": 146140.0,
+   "output_tokens": 10276.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4185": {
+   "calls": 8.0,
+   "usd": 0.7750279999999999,
+   "input_tokens": 135257.0,
+   "output_tokens": 11700.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4048": {
+   "calls": 7.0,
+   "usd": 0.727932,
+   "input_tokens": 122883.0,
+   "output_tokens": 11820.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4259": {
+   "calls": 7.0,
+   "usd": 0.725772,
+   "input_tokens": 108018.0,
+   "output_tokens": 14685.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4322": {
+   "calls": 8.0,
+   "usd": 0.6868080000000001,
+   "input_tokens": 126992.0,
+   "output_tokens": 8942.0
+  },
+  "auditor-replay-30/out/tox-dev__tox-4388": {
+   "calls": 8.0,
+   "usd": 0.642584,
+   "input_tokens": 105591.0,
+   "output_tokens": 11011.0
+  }
+ },
+ "prefix_shared_with_an_earlier_prompt_of_the_case": {
+  "prompt_chars": 13867070,
+  "shared_chars": 5830595,
+  "input_tokens": 5422545,
+  "shared_tokens_estimate": 2190882.7841752027
+ },
+ "exact_repeats_of_step_and_prompt": {
+  "calls": 60,
+  "usd": 8.707752000000001,
+  "input_tokens": 1729488,
+  "examples": [],
+  "same_record": {
+   "reading": {
+    "calls": 60,
+    "usd": 8.707752000000001
+   }
+  }
+ }
+}

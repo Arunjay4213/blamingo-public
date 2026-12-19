@@ -1,0 +1,391 @@
+{
+  "task_id": "getmoto__moto-10093",
+  "repo": "getmoto/moto",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "SealableAfterRewrite",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "outline": "ModulePaths",
+    "files_left_out": [
+      {
+        "path": "moto/stepfunctions/parser/asl/component/state/exec/state_task/service/state_task_service_sfn.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "moto/stepfunctions/parser/provider.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "moto/stepfunctions/responses.py",
+        "reason": "ForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "RequirementChanges",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "ReplyRefused",
+        "detail": "An earlier set of tests you wrote for this ticket was refused before it was run, for these faults. Write the tests again without them.\n- AnswerNotNamed on R3"
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "`run2` reaches `SUCCEEDED`, same as `run1`.",
+        "kind": "Requirement"
+      },
+      {
+        "sentence": "This also makes the `arn:aws:states:::states:startExecution.sync[:2]` service integration unusable (a parent SM starting a child SM triggers a second `start_execution` on the backend), but the bug is more general — it happens for **any** second `StartExecution` on a state machine that has already run.",
+        "kind": "Requirement"
+      },
+      {
+        "sentence": "The intent of the `deepcopy` (per the comment just above it) is to snapshot the state machine definition so per-execution mutations don't leak back.",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "TicketOffersAChoice",
+        "topic": "The ticket offers a choice: Exclude `executions` (and the live worker/env state) from the copy — e.g. a `__deepcopy__` that copies definition fields but not the runtime `executions`, or temporarily detach `executions` around the copy.",
+        "choices": [
+          "custom __deepcopy__ that skips executions",
+          "temporarily detach executions around the deepcopy",
+          "snapshot only the definition/config instead of the whole object"
+        ],
+        "asked": "Settled",
+        "said": "SomethingElse",
+        "choice": "They pre-seed the deepcopy memo so the clone gets an empty `executions` list, leaving the original object untouched instead of temporarily detaching it or writing a custom __deepcopy__.",
+        "quote": "The fix pre-seeds the deepcopy memo so the `executions` list is replaced by an empty list in the clone instead of being traversed: the clone only acts as a snapshot of the state machine definition for the new execution, so the runtime executions (and their live threads/locks) don't belong in it.",
+        "quote_from": [
+          "PullRequest"
+        ],
+        "name": "Q1"
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "StartExecution without a name",
+        "choices": [
+          "Leave the current behaviour unchanged in this fix.",
+          "Generate a random UUID name, as the non-parser backend does, so repeated unnamed starts do not collide or produce ':None' ARNs."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Definition used by a running execution after UpdateStateMachine",
+        "choices": [
+          "A running execution keeps using the definition and role it started with. Later updates only affect executions started afterwards."
+        ]
+      },
+      {
+        "topic": "Error reporting if a snapshot still cannot be made",
+        "choices": [
+          "No fallback error path. The fix removes the 500; no new error type is introduced."
+        ]
+      },
+      {
+        "topic": "Invalid JSON input on a repeat execution",
+        "choices": [
+          "Still rejected with InvalidExecutionInput, and no execution is recorded."
+        ]
+      },
+      {
+        "topic": "Nested startExecution.sync / .sync:2 integration",
+        "choices": [
+          "A parent machine that starts a child machine works on every run, including when the child or parent has run before. The child executions appear under the child state machine."
+        ]
+      },
+      {
+        "topic": "Repeated StartExecution on a state machine that has already run",
+        "choices": [
+          "Every later StartExecution with a new name succeeds and runs to its own final status, the same as the first one, with no 500 error."
+        ]
+      },
+      {
+        "topic": "Reusing an existing execution name",
+        "choices": [
+          "Unchanged. The same name and input while still RUNNING returns the existing execution; a different input or a finished execution raises ExecutionAlreadyExists."
+        ]
+      },
+      {
+        "topic": "Starting a machine when other machines in the same account and region have executions",
+        "choices": [
+          "The start succeeds. The snapshot shares the backend reference instead of copying it, so other machines' live executions are never traversed."
+        ]
+      },
+      {
+        "topic": "Starting by a version ARN more than once",
+        "choices": [
+          "The same fix applies, so repeated executions of a published version also succeed."
+        ]
+      },
+      {
+        "topic": "Starting while an earlier execution is still RUNNING",
+        "choices": [
+          "The start succeeds and both executions run independently, even when the earlier one is mid-flight or waiting on a task token."
+        ]
+      },
+      {
+        "topic": "What the per-execution snapshot contains",
+        "choices": [
+          "It contains the definition and configuration (name, arn, definition, roleArn, type, logging, tracing) as they were at start time. Its executions list starts empty and it shares the backend, tags and aliases rather than copying them."
+        ]
+      },
+      {
+        "topic": "Where new executions are listed",
+        "choices": [
+          "Each execution is still added to the original state machine, so ListExecutions and DescribeExecution show all runs, including earlier ones, with their statuses."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "`run2` reaches `SUCCEEDED`, same as `run1`."
+      },
+      {
+        "name": "R2",
+        "basis": "Stated",
+        "text": "This also makes the `arn:aws:states:::states:startExecution.sync[:2]` service integration unusable (a parent SM starting a child SM triggers a second `start_execution` on the backend), but the bug is more general — it happens for **any** second `StartExecution` on a state machine that has already run."
+      },
+      {
+        "name": "R3",
+        "basis": "Stated",
+        "text": "The intent of the `deepcopy` (per the comment just above it) is to snapshot the state machine definition so per-execution mutations don't leak back."
+      },
+      {
+        "name": "Q1",
+        "basis": "Answered",
+        "text": "The ticket offers a choice: Exclude [a wording withheld] (and the live worker/env state) from the copy — e.g. a [a wording withheld] that copies definition fields but not the runtime [a wording withheld], or temporarily detach [a wording withheld] around the copy. The people of the change settled it as none of the choices on offer. In their words: \"The fix pre-seeds the deepcopy memo so the `executions` list is replaced by an empty list in the clone instead of being traversed: the clone only acts as a snapshot of the state machine definition for the new execution, so the runtime executions (and their live threads/locks) don't belong in it.\""
+      }
+    ],
+    "requirement_changes": [
+      {
+        "sentence": "`run2` reaches `SUCCEEDED`, same as `run1`.",
+        "fate": "Unchanged",
+        "quote": "",
+        "quote_from": []
+      },
+      {
+        "sentence": "This also makes the `arn:aws:states:::states:startExecution.sync[:2]` service integration unusable (a parent SM starting a child SM triggers a second `start_execution` on the backend), but the bug is more general — it happens for **any** second `StartExecution` on a state machine that has already run.",
+        "fate": "Unchanged",
+        "quote": "",
+        "quote_from": []
+      },
+      {
+        "sentence": "The intent of the `deepcopy` (per the comment just above it) is to snapshot the state machine definition so per-execution mutations don't leak back.",
+        "fate": "Unchanged",
+        "quote": "",
+        "quote_from": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "RefusedByTheWriter",
+        "told": "",
+        "faults": [
+          {
+            "kind": "AnswerNotNamed",
+            "subject": "R3",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "attempt": "Rewrite",
+        "state": "HeldAtTheSeal",
+        "told": "\n\nAn earlier set of tests you wrote for this ticket was refused before it was run, for these faults. Write the tests again without them.\n- AnswerNotNamed on R3\n",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/test_stepfunctions/parser/test_second_start_execution.py": "import json\nimport time\n\nimport boto3\n\nfrom moto import mock_aws\n\nREGION = \"us-east-1\"\nROLE_ARN = \"arn:aws:iam::123456789012:role/sfn\"\nPARSER_CONFIG = {\"stepfunctions\": {\"execute_state_machine\": True}}\n\n\ndef pass_definition(result=None):\n    state = {\"Type\": \"Pass\", \"End\": True}\n    if result is not None:\n        state[\"Result\"] = result\n    return json.dumps({\"StartAt\": \"P\", \"States\": {\"P\": state}})\n\n\ndef wait_for_end(client, execution_arn, timeout=15):\n    deadline = time.time() + timeout\n    while True:\n        desc = client.describe_execution(executionArn=execution_arn)\n        if desc[\"status\"] != \"RUNNING\" or time.time() > deadline:\n            return desc\n        time.sleep(0.1)\n\n\ndef make_client():\n    return boto3.client(\"stepfunctions\", region_name=REGION)\n\n\n@mock_aws(config=PARSER_CONFIG)\ndef test_first_execution_of_a_state_machine_succeeds():\n    \"\"\"The first execution of a new state machine reaches SUCCEEDED.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    sfn = make_client()\n    arn = sfn.create_state_machine(\n        name=\"sm\", roleArn=ROLE_ARN, definition=pass_definition()\n    )[\"stateMachineArn\"]\n    e1 = sfn.start_execution(stateMachineArn=arn, name=\"run1\", input=\"{}\")[\n        \"executionArn\"\n    ]\n    assert wait_for_end(sfn, e1)[\"status\"] == \"SUCCEEDED\"\n\n\n@mock_aws(config=PARSER_CONFIG)\ndef test_second_execution_of_the_same_state_machine_succeeds():\n    \"\"\"A second execution of a state machine that already ran reaches SUCCEEDED like the first.\n\n    Checks the answer on: R1\n    \"\"\"\n    sfn = make_client()\n    arn = sfn.create_state_machine(\n        name=\"sm\", roleArn=ROLE_ARN, definition=pass_definition()\n    )[\"stateMachineArn\"]\n    e1 = sfn.start_execution(stateMachineArn=arn, name=\"run1\", input=\"{}\")[\n        \"executionArn\"\n    ]\n    assert wait_for_end(sfn, e1)[\"status\"] == \"SUCCEEDED\"\n\n    e2 = sfn.start_execution(stateMachineArn=arn, name=\"run2\", input=\"{}\")[\n        \"executionArn\"\n    ]\n    assert wait_for_end(sfn, e2)[\"status\"] == \"SUCCEEDED\"\n\n\n@mock_aws(config=PARSER_CONFIG)\ndef test_every_further_execution_of_a_state_machine_succeeds_with_its_output():\n    \"\"\"Each later execution of a state machine that has already run succeeds and gives the defined output.\n\n    Checks the answer on: R2\n    \"\"\"\n    sfn = make_client()\n    arn = sfn.create_state_machine(\n        name=\"sm\", roleArn=ROLE_ARN, definition=pass_definition({\"v\": \"A\"})\n    )[\"stateMachineArn\"]\n    for name in [\"run1\", \"run2\", \"run3\"]:\n        exec_arn = sfn.start_execution(\n            stateMachineArn=arn, name=name, input=json.dumps({\"n\": name})\n        )[\"executionArn\"]\n        desc = wait_for_end(sfn, exec_arn)\n        assert desc[\"status\"] == \"SUCCEEDED\"\n        assert json.loads(desc[\"output\"]) == {\"v\": \"A\"}\n\n\n@mock_aws(config=PARSER_CONFIG)\ndef test_second_execution_runs_the_definition_current_at_its_start():\n    \"\"\"A second execution started after a definition update runs the new definition while the first keeps its own output.\n\n    Checks the answer on: R3\n    \"\"\"\n    sfn = make_client()\n    arn = sfn.create_state_machine(\n        name=\"sm\", roleArn=ROLE_ARN, definition=pass_definition({\"v\": \"A\"})\n    )[\"stateMachineArn\"]\n    e1 = sfn.start_execution(stateMachineArn=arn, name=\"run1\", input=\"{}\")[\n        \"executionArn\"\n    ]\n    d1 = wait_for_end(sfn, e1)\n    assert d1[\"status\"] == \"SUCCEEDED\"\n    assert json.loads(d1[\"output\"]) == {\"v\": \"A\"}\n\n    sfn.update_state_machine(\n        stateMachineArn=arn, definition=pass_definition({\"v\": \"B\"})\n    )\n\n    e2 = sfn.start_execution(stateMachineArn=arn, name=\"run2\", input=\"{}\")[\n        \"executionArn\"\n    ]\n    d2 = wait_for_end(sfn, e2)\n    assert d2[\"status\"] == \"SUCCEEDED\"\n    assert json.loads(d2[\"output\"]) == {\"v\": \"B\"}\n\n    d1_again = sfn.describe_execution(executionArn=e1)\n    assert d1_again[\"status\"] == \"SUCCEEDED\"\n    assert json.loads(d1_again[\"output\"]) == {\"v\": \"A\"}\n\n\n@mock_aws(config=PARSER_CONFIG)\ndef test_state_machine_keeps_all_its_executions_after_a_second_start():\n    \"\"\"After a second execution the state machine still lists both the first and the second execution.\n\n    Checks the answer on: Q1\n    \"\"\"\n    sfn = make_client()\n    arn = sfn.create_state_machine(\n        name=\"sm\", roleArn=ROLE_ARN, definition=pass_definition()\n    )[\"stateMachineArn\"]\n    e1 = sfn.start_execution(stateMachineArn=arn, name=\"run1\", input=\"{}\")[\n        \"executionArn\"\n    ]\n    assert wait_for_end(sfn, e1)[\"status\"] == \"SUCCEEDED\"\n    e2 = sfn.start_execution(stateMachineArn=arn, name=\"run2\", input=\"{}\")[\n        \"executionArn\"\n    ]\n    assert wait_for_end(sfn, e2)[\"status\"] == \"SUCCEEDED\"\n\n    listed = sfn.list_executions(stateMachineArn=arn)[\"executions\"]\n    assert sorted(e[\"name\"] for e in listed) == [\"run1\", \"run2\"]\n    assert sfn.describe_execution(executionArn=e1)[\"status\"] == \"SUCCEEDED\"\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/test_stepfunctions/parser/test_second_start_execution.py::test_first_execution_of_a_state_machine_succeeds",
+      "behaviour": "The first execution of a new state machine reaches SUCCEEDED.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-2": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_stepfunctions/parser/test_second_start_execution.py::test_second_execution_of_the_same_state_machine_succeeds",
+      "behaviour": "A second execution of a state machine that already ran reaches SUCCEEDED like the first.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-2": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_stepfunctions/parser/test_second_start_execution.py::test_every_further_execution_of_a_state_machine_succeeds_with_its_output",
+      "behaviour": "Each later execution of a state machine that has already run succeeds and gives the defined output.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-2": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_stepfunctions/parser/test_second_start_execution.py::test_second_execution_runs_the_definition_current_at_its_start",
+      "behaviour": "A second execution started after a definition update runs the new definition while the first keeps its own output.",
+      "answer": "R3",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-2": "Passed"
+      }
+    },
+    {
+      "test": "tests/test_stepfunctions/parser/test_second_start_execution.py::test_state_machine_keeps_all_its_executions_after_a_second_start",
+      "behaviour": "After a second execution the state machine still lists both the first and the second execution.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-2": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-2",
+      "verdict": "Passed",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 1,
+    "unnoticed": 0,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "moto/stepfunctions/parser/models.py",
+        "scope_kind": "Function",
+        "scope": "StepFunctionsParserBackend.start_execution",
+        "first_line": 182,
+        "last_line": 188,
+        "kind": "Removed",
+        "state": "Noticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": []
+  },
+  "spend": {
+    "calls": 10,
+    "usd": 1.433664,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 10,
+        "usd": 1.433664
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

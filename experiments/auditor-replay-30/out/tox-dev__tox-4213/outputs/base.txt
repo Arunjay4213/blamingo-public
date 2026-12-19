@@ -1,0 +1,454 @@
+..FFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+______ test_package_env_honours_its_own_skip_missing_interpreters_setting ______
+tests/tox_env/python/test_package_env_missing_interpreter.py:70: in test_package_env_honours_its_own_skip_missing_interpreters_setting
+    assert "KeyError" not in output
+E   assert 'KeyError' not in 'a: internal error\nTraceback (most recent call last):\n  File "/work/src/tox/session/cmd/run/single.py", line 57, in _run_with_teardown\n    tox_env.setup()\n  File "/work/src/tox/tox_env/api.py", line 286, in setup\n    self._setup_with_env()\n  File "/work/src/tox/tox_env/python/runner.py", line 205, in _setup_with_env\n    super()._setup_with_env()\n  File "/work/src/tox/tox_env/runner.py", line 211, in _setup_with_env\n    self._setup_pkg()\n  File "/work/src/tox/tox_env/python/runner.py", line 141, in _setup_pkg\n    super()._setup_pkg()\n  File "/work/src/tox/tox_env/runner.py", line 234, in _setup_pkg\n    self._packages = self._build_packages()\n                     ^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/runner.py", line 227, in _build_packages\n    packages = package_env.perform_packaging(self.conf)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 281, in perform_packaging\n    self.setup()\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/api.py", line 285, in setup\n    self._setup_env()\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 231, in _setup_env\n    super()._setup_env()\n  File "/work/src/tox/tox_env/python/package.py", line 66, in _setup_env\n    super()._setup_env()\n  File "/work/src/tox/tox_env/python/api.py", line 357, in _setup_env\n    self.ensure_python_env()\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/api.py", line 361, in ensure_python_env\n    conf = self.python_cache()\n           ^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/virtual_env/api.py", line 113, in python_cache\n    base = super().python_cache()\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/api.py", line 399, in python_cache\n    "version_info": list(self.base_python.version_info),\n                         ^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/package.py", line 69, in __getattribute__\n    obj = object.__getattribute__(self, name)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/api.py", line 415, in base_python\n    if self.conf["skip_missing_interpreters"]:\n       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/config/sets.py", line 196, in __getitem__\n    return self.load(item)\n           ^^^^^^^^^^^^^^^\n  File "/work/src/tox/config/sets.py", line 207, in load\n    config_definition = self._defined[item]\n                        ~~~~~~~~~~~~~^^^^^^\nKeyError: \'skip_missing_interpreters\'\n  a: FAIL code 2 (0.02 seconds)\n  evaluation failed :( (0.04 seconds)\n'
+E     
+E     'KeyError' is contained here:
+E       a: internal error
+E       Traceback (most recent call last):
+E         File "/work/src/tox/session/cmd/run/single.py", line 57, in _run_with_teardown
+E           tox_env.setup()
+E         File "/work/src/tox/tox_env/api.py", line 286, in setup
+E           self._setup_with_env()
+E         File "/work/src/tox/tox_env/python/runner.py", line 205, in _setup_with_env
+E           super()._setup_with_env()
+E         File "/work/src/tox/tox_env/runner.py", line 211, in _setup_with_env
+E           self._setup_pkg()
+E         File "/work/src/tox/tox_env/python/runner.py", line 141, in _setup_pkg
+E           super()._setup_pkg()
+E         File "/work/src/tox/tox_env/runner.py", line 234, in _setup_pkg
+E           self._packages = self._build_packages()
+E                            ^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/runner.py", line 227, in _build_packages
+E           packages = package_env.perform_packaging(self.conf)
+E                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 281, in perform_packaging
+E           self.setup()
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/api.py", line 285, in setup
+E           self._setup_env()
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 231, in _setup_env
+E           super()._setup_env()
+E         File "/work/src/tox/tox_env/python/package.py", line 66, in _setup_env
+E           super()._setup_env()
+E         File "/work/src/tox/tox_env/python/api.py", line 357, in _setup_env
+E           self.ensure_python_env()
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/api.py", line 361, in ensure_python_env
+E           conf = self.python_cache()
+E                  ^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/virtual_env/api.py", line 113, in python_cache
+E           base = super().python_cache()
+E                  ^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/api.py", line 399, in python_cache
+E           "version_info": list(self.base_python.version_info),
+E                                ^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/package.py", line 69, in __getattribute__
+E           obj = object.__getattribute__(self, name)
+E                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/api.py", line 415, in base_python
+E           if self.conf["skip_missing_interpreters"]:
+E              ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/config/sets.py", line 196, in __getitem__
+E           return self.load(item)
+E                  ^^^^^^^^^^^^^^^
+E         File "/work/src/tox/config/sets.py", line 207, in load
+E           config_definition = self._defined[item]
+E                               ~~~~~~~~~~~~~^^^^^^
+E       KeyError: 'skip_missing_interpreters'
+E     ? ++++++++
+E         a: FAIL code 2 (0.02 seconds)
+E         evaluation failed :( (0.04 seconds)
+___________ test_package_env_missing_base_python_fails_with_message ____________
+tests/tox_env/python/test_package_env_missing_interpreter.py:85: in test_package_env_missing_base_python_fails_with_message
+    assert "KeyError" not in output
+E   assert 'KeyError' not in 'a: internal error\nTraceback (most recent call last):\n  File "/work/src/tox/session/cmd/run/single.py", line 57, in _run_with_teardown\n    tox_env.setup()\n  File "/work/src/tox/tox_env/api.py", line 286, in setup\n    self._setup_with_env()\n  File "/work/src/tox/tox_env/python/runner.py", line 205, in _setup_with_env\n    super()._setup_with_env()\n  File "/work/src/tox/tox_env/runner.py", line 211, in _setup_with_env\n    self._setup_pkg()\n  File "/work/src/tox/tox_env/python/runner.py", line 141, in _setup_pkg\n    super()._setup_pkg()\n  File "/work/src/tox/tox_env/runner.py", line 234, in _setup_pkg\n    self._packages = self._build_packages()\n                     ^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/runner.py", line 227, in _build_packages\n    packages = package_env.perform_packaging(self.conf)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 281, in perform_packaging\n    self.setup()\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/api.py", line 285, in setup\n    self._setup_env()\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 231, in _setup_env\n    super()._setup_env()\n  File "/work/src/tox/tox_env/python/package.py", line 66, in _setup_env\n    super()._setup_env()\n  File "/work/src/tox/tox_env/python/api.py", line 357, in _setup_env\n    self.ensure_python_env()\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/api.py", line 361, in ensure_python_env\n    conf = self.python_cache()\n           ^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/virtual_env/api.py", line 113, in python_cache\n    base = super().python_cache()\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/api.py", line 399, in python_cache\n    "version_info": list(self.base_python.version_info),\n                         ^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/package.py", line 69, in __getattribute__\n    obj = object.__getattribute__(self, name)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/api.py", line 415, in base_python\n    if self.conf["skip_missing_interpreters"]:\n       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/config/sets.py", line 196, in __getitem__\n    return self.load(item)\n           ^^^^^^^^^^^^^^^\n  File "/work/src/tox/config/sets.py", line 207, in load\n    config_definition = self._defined[item]\n                        ~~~~~~~~~~~~~^^^^^^\nKeyError: \'skip_missing_interpreters\'\n  a: FAIL code 2 (0.02 seconds)\n  evaluation failed :( (0.04 seconds)\n'
+E     
+E     'KeyError' is contained here:
+E       a: internal error
+E       Traceback (most recent call last):
+E         File "/work/src/tox/session/cmd/run/single.py", line 57, in _run_with_teardown
+E           tox_env.setup()
+E         File "/work/src/tox/tox_env/api.py", line 286, in setup
+E           self._setup_with_env()
+E         File "/work/src/tox/tox_env/python/runner.py", line 205, in _setup_with_env
+E           super()._setup_with_env()
+E         File "/work/src/tox/tox_env/runner.py", line 211, in _setup_with_env
+E           self._setup_pkg()
+E         File "/work/src/tox/tox_env/python/runner.py", line 141, in _setup_pkg
+E           super()._setup_pkg()
+E         File "/work/src/tox/tox_env/runner.py", line 234, in _setup_pkg
+E           self._packages = self._build_packages()
+E                            ^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/runner.py", line 227, in _build_packages
+E           packages = package_env.perform_packaging(self.conf)
+E                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 281, in perform_packaging
+E           self.setup()
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/api.py", line 285, in setup
+E           self._setup_env()
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 231, in _setup_env
+E           super()._setup_env()
+E         File "/work/src/tox/tox_env/python/package.py", line 66, in _setup_env
+E           super()._setup_env()
+E         File "/work/src/tox/tox_env/python/api.py", line 357, in _setup_env
+E           self.ensure_python_env()
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/api.py", line 361, in ensure_python_env
+E           conf = self.python_cache()
+E                  ^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/virtual_env/api.py", line 113, in python_cache
+E           base = super().python_cache()
+E                  ^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/api.py", line 399, in python_cache
+E           "version_info": list(self.base_python.version_info),
+E                                ^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/package.py", line 69, in __getattribute__
+E           obj = object.__getattribute__(self, name)
+E                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/api.py", line 415, in base_python
+E           if self.conf["skip_missing_interpreters"]:
+E              ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/config/sets.py", line 196, in __getitem__
+E           return self.load(item)
+E                  ^^^^^^^^^^^^^^^
+E         File "/work/src/tox/config/sets.py", line 207, in load
+E           config_definition = self._defined[item]
+E                               ~~~~~~~~~~~~~^^^^^^
+E       KeyError: 'skip_missing_interpreters'
+E     ? ++++++++
+E         a: FAIL code 2 (0.02 seconds)
+E         evaluation failed :( (0.04 seconds)
+_________ test_package_env_missing_base_python_skips_with_core_setting _________
+tests/tox_env/python/test_package_env_missing_interpreter.py:97: in test_package_env_missing_base_python_skips_with_core_setting
+    assert "KeyError" not in output
+E   assert 'KeyError' not in 'a: internal error\nTraceback (most recent call last):\n  File "/work/src/tox/session/cmd/run/single.py", line 57, in _run_with_teardown\n    tox_env.setup()\n  File "/work/src/tox/tox_env/api.py", line 286, in setup\n    self._setup_with_env()\n  File "/work/src/tox/tox_env/python/runner.py", line 205, in _setup_with_env\n    super()._setup_with_env()\n  File "/work/src/tox/tox_env/runner.py", line 211, in _setup_with_env\n    self._setup_pkg()\n  File "/work/src/tox/tox_env/python/runner.py", line 141, in _setup_pkg\n    super()._setup_pkg()\n  File "/work/src/tox/tox_env/runner.py", line 234, in _setup_pkg\n    self._packages = self._build_packages()\n                     ^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/runner.py", line 227, in _build_packages\n    packages = package_env.perform_packaging(self.conf)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 281, in perform_packaging\n    self.setup()\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/api.py", line 285, in setup\n    self._setup_env()\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 231, in _setup_env\n    super()._setup_env()\n  File "/work/src/tox/tox_env/python/package.py", line 66, in _setup_env\n    super()._setup_env()\n  File "/work/src/tox/tox_env/python/api.py", line 357, in _setup_env\n    self.ensure_python_env()\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/api.py", line 361, in ensure_python_env\n    conf = self.python_cache()\n           ^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/virtual_env/api.py", line 113, in python_cache\n    base = super().python_cache()\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/api.py", line 399, in python_cache\n    "version_info": list(self.base_python.version_info),\n                         ^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/package.py", line 69, in __getattribute__\n    obj = object.__getattribute__(self, name)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/api.py", line 415, in base_python\n    if self.conf["skip_missing_interpreters"]:\n       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/config/sets.py", line 196, in __getitem__\n    return self.load(item)\n           ^^^^^^^^^^^^^^^\n  File "/work/src/tox/config/sets.py", line 207, in load\n    config_definition = self._defined[item]\n                        ~~~~~~~~~~~~~^^^^^^\nKeyError: \'skip_missing_interpreters\'\n  a: FAIL code 2 (0.02 seconds)\n  evaluation failed :( (0.04 seconds)\n'
+E     
+E     'KeyError' is contained here:
+E       a: internal error
+E       Traceback (most recent call last):
+E         File "/work/src/tox/session/cmd/run/single.py", line 57, in _run_with_teardown
+E           tox_env.setup()
+E         File "/work/src/tox/tox_env/api.py", line 286, in setup
+E           self._setup_with_env()
+E         File "/work/src/tox/tox_env/python/runner.py", line 205, in _setup_with_env
+E           super()._setup_with_env()
+E         File "/work/src/tox/tox_env/runner.py", line 211, in _setup_with_env
+E           self._setup_pkg()
+E         File "/work/src/tox/tox_env/python/runner.py", line 141, in _setup_pkg
+E           super()._setup_pkg()
+E         File "/work/src/tox/tox_env/runner.py", line 234, in _setup_pkg
+E           self._packages = self._build_packages()
+E                            ^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/runner.py", line 227, in _build_packages
+E           packages = package_env.perform_packaging(self.conf)
+E                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 281, in perform_packaging
+E           self.setup()
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/api.py", line 285, in setup
+E           self._setup_env()
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 231, in _setup_env
+E           super()._setup_env()
+E         File "/work/src/tox/tox_env/python/package.py", line 66, in _setup_env
+E           super()._setup_env()
+E         File "/work/src/tox/tox_env/python/api.py", line 357, in _setup_env
+E           self.ensure_python_env()
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/api.py", line 361, in ensure_python_env
+E           conf = self.python_cache()
+E                  ^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/virtual_env/api.py", line 113, in python_cache
+E           base = super().python_cache()
+E                  ^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/api.py", line 399, in python_cache
+E           "version_info": list(self.base_python.version_info),
+E                                ^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/package.py", line 69, in __getattribute__
+E           obj = object.__getattribute__(self, name)
+E                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/api.py", line 415, in base_python
+E           if self.conf["skip_missing_interpreters"]:
+E              ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/config/sets.py", line 196, in __getitem__
+E           return self.load(item)
+E                  ^^^^^^^^^^^^^^^
+E         File "/work/src/tox/config/sets.py", line 207, in load
+E           config_definition = self._defined[item]
+E                               ~~~~~~~~~~~~~^^^^^^
+E       KeyError: 'skip_missing_interpreters'
+E     ? ++++++++
+E         a: FAIL code 2 (0.02 seconds)
+E         evaluation failed :( (0.04 seconds)
+___________ test_package_env_missing_base_python_skips_with_cli_flag ___________
+tests/tox_env/python/test_package_env_missing_interpreter.py:112: in test_package_env_missing_base_python_skips_with_cli_flag
+    assert "KeyError" not in output
+E   assert 'KeyError' not in 'a: internal error\nTraceback (most recent call last):\n  File "/work/src/tox/session/cmd/run/single.py", line 57, in _run_with_teardown\n    tox_env.setup()\n  File "/work/src/tox/tox_env/api.py", line 286, in setup\n    self._setup_with_env()\n  File "/work/src/tox/tox_env/python/runner.py", line 205, in _setup_with_env\n    super()._setup_with_env()\n  File "/work/src/tox/tox_env/runner.py", line 211, in _setup_with_env\n    self._setup_pkg()\n  File "/work/src/tox/tox_env/python/runner.py", line 141, in _setup_pkg\n    super()._setup_pkg()\n  File "/work/src/tox/tox_env/runner.py", line 234, in _setup_pkg\n    self._packages = self._build_packages()\n                     ^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/runner.py", line 227, in _build_packages\n    packages = package_env.perform_packaging(self.conf)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 281, in perform_packaging\n    self.setup()\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/api.py", line 285, in setup\n    self._setup_env()\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 231, in _setup_env\n    super()._setup_env()\n  File "/work/src/tox/tox_env/python/package.py", line 66, in _setup_env\n    super()._setup_env()\n  File "/work/src/tox/tox_env/python/api.py", line 357, in _setup_env\n    self.ensure_python_env()\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/api.py", line 361, in ensure_python_env\n    conf = self.python_cache()\n           ^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/virtual_env/api.py", line 113, in python_cache\n    base = super().python_cache()\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/api.py", line 399, in python_cache\n    "version_info": list(self.base_python.version_info),\n                         ^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/package.py", line 69, in __getattribute__\n    obj = object.__getattribute__(self, name)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/api.py", line 415, in base_python\n    if self.conf["skip_missing_interpreters"]:\n       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/config/sets.py", line 196, in __getitem__\n    return self.load(item)\n           ^^^^^^^^^^^^^^^\n  File "/work/src/tox/config/sets.py", line 207, in load\n    config_definition = self._defined[item]\n                        ~~~~~~~~~~~~~^^^^^^\nKeyError: \'skip_missing_interpreters\'\n  a: FAIL code 2 (0.02 seconds)\n  evaluation failed :( (0.04 seconds)\n'
+E     
+E     'KeyError' is contained here:
+E       a: internal error
+E       Traceback (most recent call last):
+E         File "/work/src/tox/session/cmd/run/single.py", line 57, in _run_with_teardown
+E           tox_env.setup()
+E         File "/work/src/tox/tox_env/api.py", line 286, in setup
+E           self._setup_with_env()
+E         File "/work/src/tox/tox_env/python/runner.py", line 205, in _setup_with_env
+E           super()._setup_with_env()
+E         File "/work/src/tox/tox_env/runner.py", line 211, in _setup_with_env
+E           self._setup_pkg()
+E         File "/work/src/tox/tox_env/python/runner.py", line 141, in _setup_pkg
+E           super()._setup_pkg()
+E         File "/work/src/tox/tox_env/runner.py", line 234, in _setup_pkg
+E           self._packages = self._build_packages()
+E                            ^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/runner.py", line 227, in _build_packages
+E           packages = package_env.perform_packaging(self.conf)
+E                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 281, in perform_packaging
+E           self.setup()
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/api.py", line 285, in setup
+E           self._setup_env()
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 231, in _setup_env
+E           super()._setup_env()
+E         File "/work/src/tox/tox_env/python/package.py", line 66, in _setup_env
+E           super()._setup_env()
+E         File "/work/src/tox/tox_env/python/api.py", line 357, in _setup_env
+E           self.ensure_python_env()
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/api.py", line 361, in ensure_python_env
+E           conf = self.python_cache()
+E                  ^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/virtual_env/api.py", line 113, in python_cache
+E           base = super().python_cache()
+E                  ^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/api.py", line 399, in python_cache
+E           "version_info": list(self.base_python.version_info),
+E                                ^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/package.py", line 69, in __getattribute__
+E           obj = object.__getattribute__(self, name)
+E                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/api.py", line 415, in base_python
+E           if self.conf["skip_missing_interpreters"]:
+E              ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/config/sets.py", line 196, in __getitem__
+E           return self.load(item)
+E                  ^^^^^^^^^^^^^^^
+E         File "/work/src/tox/config/sets.py", line 207, in load
+E           config_definition = self._defined[item]
+E                               ~~~~~~~~~~~~~^^^^^^
+E       KeyError: 'skip_missing_interpreters'
+E     ? ++++++++
+E         a: FAIL code 2 (0.02 seconds)
+E         evaluation failed :( (0.04 seconds)
+_______ test_package_env_missing_default_base_python_fails_with_message ________
+tests/tox_env/python/test_package_env_missing_interpreter.py:127: in test_package_env_missing_default_base_python_fails_with_message
+    assert "KeyError" not in output
+E   assert 'KeyError' not in 'a: internal error\nTraceback (most recent call last):\n  File "/work/src/tox/session/cmd/run/single.py", line 57, in _run_with_teardown\n    tox_env.setup()\n  File "/work/src/tox/tox_env/api.py", line 286, in setup\n    self._setup_with_env()\n  File "/work/src/tox/tox_env/python/runner.py", line 205, in _setup_with_env\n    super()._setup_with_env()\n  File "/work/src/tox/tox_env/runner.py", line 211, in _setup_with_env\n    self._setup_pkg()\n  File "/work/src/tox/tox_env/python/runner.py", line 141, in _setup_pkg\n    super()._setup_pkg()\n  File "/work/src/tox/tox_env/runner.py", line 234, in _setup_pkg\n    self._packages = self._build_packages()\n                     ^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/runner.py", line 227, in _build_packages\n    packages = package_env.perform_packaging(self.conf)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 281, in perform_packaging\n    self.setup()\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/api.py", line 285, in setup\n    self._setup_env()\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 231, in _setup_env\n    super()._setup_env()\n  File "/work/src/tox/tox_env/python/package.py", line 66, in _setup_env\n    super()._setup_env()\n  File "/work/src/tox/tox_env/python/api.py", line 357, in _setup_env\n    self.ensure_python_env()\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/api.py", line 361, in ensure_python_env\n    conf = self.python_cache()\n           ^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/virtual_env/api.py", line 113, in python_cache\n    base = super().python_cache()\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/api.py", line 399, in python_cache\n    "version_info": list(self.base_python.version_info),\n                         ^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/package.py", line 69, in __getattribute__\n    obj = object.__getattribute__(self, name)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/api.py", line 415, in base_python\n    if self.conf["skip_missing_interpreters"]:\n       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/config/sets.py", line 196, in __getitem__\n    return self.load(item)\n           ^^^^^^^^^^^^^^^\n  File "/work/src/tox/config/sets.py", line 207, in load\n    config_definition = self._defined[item]\n                        ~~~~~~~~~~~~~^^^^^^\nKeyError: \'skip_missing_interpreters\'\n  a: FAIL code 2 (0.02 seconds)\n  evaluation failed :( (0.04 seconds)\n'
+E     
+E     'KeyError' is contained here:
+E       a: internal error
+E       Traceback (most recent call last):
+E         File "/work/src/tox/session/cmd/run/single.py", line 57, in _run_with_teardown
+E           tox_env.setup()
+E         File "/work/src/tox/tox_env/api.py", line 286, in setup
+E           self._setup_with_env()
+E         File "/work/src/tox/tox_env/python/runner.py", line 205, in _setup_with_env
+E           super()._setup_with_env()
+E         File "/work/src/tox/tox_env/runner.py", line 211, in _setup_with_env
+E           self._setup_pkg()
+E         File "/work/src/tox/tox_env/python/runner.py", line 141, in _setup_pkg
+E           super()._setup_pkg()
+E         File "/work/src/tox/tox_env/runner.py", line 234, in _setup_pkg
+E           self._packages = self._build_packages()
+E                            ^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/runner.py", line 227, in _build_packages
+E           packages = package_env.perform_packaging(self.conf)
+E                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 281, in perform_packaging
+E           self.setup()
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/api.py", line 285, in setup
+E           self._setup_env()
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 231, in _setup_env
+E           super()._setup_env()
+E         File "/work/src/tox/tox_env/python/package.py", line 66, in _setup_env
+E           super()._setup_env()
+E         File "/work/src/tox/tox_env/python/api.py", line 357, in _setup_env
+E           self.ensure_python_env()
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/api.py", line 361, in ensure_python_env
+E           conf = self.python_cache()
+E                  ^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/virtual_env/api.py", line 113, in python_cache
+E           base = super().python_cache()
+E                  ^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/api.py", line 399, in python_cache
+E           "version_info": list(self.base_python.version_info),
+E                                ^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/package.py", line 69, in __getattribute__
+E           obj = object.__getattribute__(self, name)
+E                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/api.py", line 415, in base_python
+E           if self.conf["skip_missing_interpreters"]:
+E              ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/config/sets.py", line 196, in __getitem__
+E           return self.load(item)
+E                  ^^^^^^^^^^^^^^^
+E         File "/work/src/tox/config/sets.py", line 207, in load
+E           config_definition = self._defined[item]
+E                               ~~~~~~~~~~~~~^^^^^^
+E       KeyError: 'skip_missing_interpreters'
+E     ? ++++++++
+E         a: FAIL code 2 (0.02 seconds)
+E         evaluation failed :( (0.04 seconds)
+________ test_package_env_missing_default_base_python_skips_when_asked _________
+tests/tox_env/python/test_package_env_missing_interpreter.py:139: in test_package_env_missing_default_base_python_skips_when_asked
+    assert "KeyError" not in output
+E   assert 'KeyError' not in 'a: internal error\nTraceback (most recent call last):\n  File "/work/src/tox/session/cmd/run/single.py", line 57, in _run_with_teardown\n    tox_env.setup()\n  File "/work/src/tox/tox_env/api.py", line 286, in setup\n    self._setup_with_env()\n  File "/work/src/tox/tox_env/python/runner.py", line 205, in _setup_with_env\n    super()._setup_with_env()\n  File "/work/src/tox/tox_env/runner.py", line 211, in _setup_with_env\n    self._setup_pkg()\n  File "/work/src/tox/tox_env/python/runner.py", line 141, in _setup_pkg\n    super()._setup_pkg()\n  File "/work/src/tox/tox_env/runner.py", line 234, in _setup_pkg\n    self._packages = self._build_packages()\n                     ^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/runner.py", line 227, in _build_packages\n    packages = package_env.perform_packaging(self.conf)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 281, in perform_packaging\n    self.setup()\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/api.py", line 285, in setup\n    self._setup_env()\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 231, in _setup_env\n    super()._setup_env()\n  File "/work/src/tox/tox_env/python/package.py", line 66, in _setup_env\n    super()._setup_env()\n  File "/work/src/tox/tox_env/python/api.py", line 357, in _setup_env\n    self.ensure_python_env()\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/api.py", line 361, in ensure_python_env\n    conf = self.python_cache()\n           ^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/package.py", line 51, in _func\n    return meth(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/virtual_env/api.py", line 113, in python_cache\n    base = super().python_cache()\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/api.py", line 399, in python_cache\n    "version_info": list(self.base_python.version_info),\n                         ^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/package.py", line 69, in __getattribute__\n    obj = object.__getattribute__(self, name)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/python/api.py", line 415, in base_python\n    if self.conf["skip_missing_interpreters"]:\n       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/config/sets.py", line 196, in __getitem__\n    return self.load(item)\n           ^^^^^^^^^^^^^^^\n  File "/work/src/tox/config/sets.py", line 207, in load\n    config_definition = self._defined[item]\n                        ~~~~~~~~~~~~~^^^^^^\nKeyError: \'skip_missing_interpreters\'\n  a: FAIL code 2 (0.02 seconds)\n  evaluation failed :( (0.04 seconds)\n'
+E     
+E     'KeyError' is contained here:
+E       a: internal error
+E       Traceback (most recent call last):
+E         File "/work/src/tox/session/cmd/run/single.py", line 57, in _run_with_teardown
+E           tox_env.setup()
+E         File "/work/src/tox/tox_env/api.py", line 286, in setup
+E           self._setup_with_env()
+E         File "/work/src/tox/tox_env/python/runner.py", line 205, in _setup_with_env
+E           super()._setup_with_env()
+E         File "/work/src/tox/tox_env/runner.py", line 211, in _setup_with_env
+E           self._setup_pkg()
+E         File "/work/src/tox/tox_env/python/runner.py", line 141, in _setup_pkg
+E           super()._setup_pkg()
+E         File "/work/src/tox/tox_env/runner.py", line 234, in _setup_pkg
+E           self._packages = self._build_packages()
+E                            ^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/runner.py", line 227, in _build_packages
+E           packages = package_env.perform_packaging(self.conf)
+E                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 281, in perform_packaging
+E           self.setup()
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/api.py", line 285, in setup
+E           self._setup_env()
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/virtual_env/package/pyproject.py", line 231, in _setup_env
+E           super()._setup_env()
+E         File "/work/src/tox/tox_env/python/package.py", line 66, in _setup_env
+E           super()._setup_env()
+E         File "/work/src/tox/tox_env/python/api.py", line 357, in _setup_env
+E           self.ensure_python_env()
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/api.py", line 361, in ensure_python_env
+E           conf = self.python_cache()
+E                  ^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/package.py", line 51, in _func
+E           return meth(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/virtual_env/api.py", line 113, in python_cache
+E           base = super().python_cache()
+E                  ^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/api.py", line 399, in python_cache
+E           "version_info": list(self.base_python.version_info),
+E                                ^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/package.py", line 69, in __getattribute__
+E           obj = object.__getattribute__(self, name)
+E                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/tox_env/python/api.py", line 415, in base_python
+E           if self.conf["skip_missing_interpreters"]:
+E              ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/work/src/tox/config/sets.py", line 196, in __getitem__
+E           return self.load(item)
+E                  ^^^^^^^^^^^^^^^
+E         File "/work/src/tox/config/sets.py", line 207, in load
+E           config_definition = self._defined[item]
+E                               ~~~~~~~~~~~~~^^^^^^
+E       KeyError: 'skip_missing_interpreters'
+E     ? ++++++++
+E         a: FAIL code 2 (0.02 seconds)
+E         evaluation failed :( (0.04 seconds)
+=========================== short test summary info ============================
+FAILED tests/tox_env/python/test_package_env_missing_interpreter.py::test_package_env_honours_its_own_skip_missing_interpreters_setting
+FAILED tests/tox_env/python/test_package_env_missing_interpreter.py::test_package_env_missing_base_python_fails_with_message
+FAILED tests/tox_env/python/test_package_env_missing_interpreter.py::test_package_env_missing_base_python_skips_with_core_setting
+FAILED tests/tox_env/python/test_package_env_missing_interpreter.py::test_package_env_missing_base_python_skips_with_cli_flag
+FAILED tests/tox_env/python/test_package_env_missing_interpreter.py::test_package_env_missing_default_base_python_fails_with_message
+FAILED tests/tox_env/python/test_package_env_missing_interpreter.py::test_package_env_missing_default_base_python_skips_when_asked
+6 failed, 2 passed in 0.67s

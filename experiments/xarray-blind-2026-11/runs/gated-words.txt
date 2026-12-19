@@ -1,0 +1,32 @@
+15 of 91 Validated statements have a line that names a gated tool or its run
+11362:
+    - Full `xarray/tests/test_range_index.py` suite passes (27 passed); module doctests pass; `ruff check`/`ruff format` clean.
+11477:
+    - `ruff check` and `ruff format --check` on the touched files report the same
+11525:
+    Tools: Claude Code. I asked it to special-case sets in `isin` as suggested in the issue, then reviewed the change and ran the isin tests and pre-commit locally.
+11586:
+    - `uv run pre-commit run --files xarray/core/dataset.py xarray/tests/test_dataset.py doc/whats-new.rst`: passed
+11643:
+    Prompt: Fix pydata/xarray#10106 with a focused regression test, preserve the PR template, and run relevant tests and lint.
+11685:
+    uv run pre-commit run --files xarray/indexes/range_index.py xarray/tests/test_range_index.py doc/whats-new.rst
+11714:
+    The latest reviewed commit is `6992d31`, including automated pre-commit formatting.
+    - `pre-commit.ci`
+11724:
+    Prompt: Implement the remaining "Small cleanups" from #11721, add regression tests, and run the relevant tests and lint checks.
+11736:
+    - Applicable Python/RST pre-commit hooks and `git diff --check`: passed.
+11766:
+    Tools: Claude Code (Claude Opus 5.5). I asked it to find a beginner-friendly open task in #11721, implement the `FacetGrid.axes` removal following the pattern of #11742, and run the plotting tests (`pytest xarray/tests/t
+11793:
+    The regression covers raw and compiled patterns for variable-width strings, Unicode and bytes, including optional groups and unmatched values. The entire string-accessor test module passed locally (265 tests), as did Ruf
+11797:
+    - Ruff checks/formatting on the six changed files and diff whitespace checks passed.
+11808:
+    Regression and nearby stacking tests pass, as do the configured pre-commit hooks. The local type check reports the same errors on the unchanged base.
+11824:
+    All 72 tests in `test_coding.py` pass, along with pre-commit checks relevant to the changed file. The earlier implementation also passed the related coding and NetCDF/SciPy backend suite (2399 passed, 58 skipped, 18 xfai
+11900:
+    Tests: new `test_rolling_argminmax_ties_with_padding` (bool, float and int64 cases; rolling and cumulative; numbagg on and off). It fails on `main` and passes now. The whole `xarray/tests/test_rolling.py` passes (3675 pa

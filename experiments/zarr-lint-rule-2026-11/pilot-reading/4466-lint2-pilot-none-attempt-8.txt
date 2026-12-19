@@ -1,0 +1,180 @@
+# zarr-developers__zarr-python-4466 lint2-pilot-none attempt-8
+
+variant: {'name': 'none'}
+model claude-opus-5-5, effort medium, image blamingo-lint/zarr-developers__zarr-python:af7658ad3e03e5ee
+cost {'kind': 'Measured', 'usd': 0.055872399999999996}, turns 6
+instruction files loaded: []
+
+## The task as the agent saw it
+fix: avoid copying 0-d chunk data when indexing CPU NDBuffers
+
+## Summary
+
+Fixes #4464.
+
+`CpuNDBuffer.__getitem__` with `()` (or an all-int tuple) returns a numpy scalar, which `np.asanyarray` then copies. For large fixed-length bytes dtypes that copy is slow. Appending `...` to tuple keys returns a 0-d view instead.
+
+Benchmark from the issue (0-d `|S1000000`): 1884 us -> 431 us.
+
+## For reviewers
+
+Behavior should be unchanged: only tuple keys without an `Ellipsis` get one appended, and that only changes scalar results into 0-d views. Ellipsis is checked by identity since keys can contain arrays.
+
+## The issue this pull request closes (#4464): Reading 0-d fixed-length bytes arrays (|S<n>) is ~2.5x slower than equally sized uint8 arrays
+
+Reading a scalar (0-d) fixed-length bytes array, as commonly used in zarr format v2 data to store
+encoded blobs (e.g. JPEG/PNG images), is significantly slower than reading the same number of bytes from a
+1-d `uint8` array:
+
+```python
+import time
+import numpy as np
+import zarr
+
+g = zarr.group(zarr_format=2)
+blob = g.create_array("blob", data=np.asarray(b"x" * 1_000_000), compressors=None)  # |S1000000, shape ()
+u8 = g.create_array("u8", data=np.frombuffer(b"x" * 1_000_000, dtype=np.uint8), compressors=None)
+
+def bench(name, f, n=300):
+    f()
+    t = time.perf_counter()
+    for _ in range(n):
+        f()
+    print(f"{name:25s} {1e6 * (time.perf_counter() - t) / n:8.1f} us")
+
+bench("0-d |S1000000 blob[()]", lambda: blob[()])
+bench("1-d uint8 u8[...]", lambda: u8[...])
+```
+
+zarr-python 3.4.0, numpy 2.5.3, Python 3.12:
+
+```
+0-d |S1000000 blob[()]       1809.7 us
+1-d uint8 u8[...]             739.8 us
+```
+
+(zarr-python 2.18 reads the same 0-d array in ~20 us + I/O)
+
+Profiling shows the time is spent copying the payload multiple times:
+`CpuNDBuffer.__getitem__` (`np.asanyarray(self._data.__getitem__(key))`), `CpuNDBuffer.__setitem__` into the
+output buffer, and `NDBuffer.as_scalar()` (`self.as_numpy_array()[()]`). For a 0-d fixed-length bytes dtype each of
+these creates a new copy of the full item.
+
+A fast path for complete chunk reads of 0-d arrays (returning the decoded chunk directly instead of copying it into a
+freshly allocated output buffer) would likely remove most of this overhead.
+
+This change is pull request #4466.
+
+Make the change described above in this repository, then stop. Each shell command you run is run by bash in a new container, where this repository is at the same path as here and there is no network. Pipes, redirects, `&&` and variables work as in any shell. Files a command changes in the repository are kept and are part of your change. Nothing else is kept from one call to the next: each call starts in the root of the repository with the same environment, /tmp is emptied, and processes left running are stopped. Everything outside the repository and /tmp is read-only, so nothing can be installed. The installed dependencies are in the container only, under /opt/venv: read them with shell commands such as `cat` and `grep`, because the Read, Grep and Glob tools see only the repository. The whole session is stopped after 1560 seconds. A call is stopped after 600 seconds, and when its container uses more than 8 GB of memory. The container gets 2 CPUs, although programs in it count every core of the machine.
+
+## Shell calls (3)
+--- call 1: {'kind': 'Exited', 'code': 0} 14.92s
+ls changes | head; /opt/venv/bin/python -m pytest -q -x tests/test_buffer.py tests/test_indexing.py -p no:cacheprovider 2>&1 | tail -3
+--- output, end:
+4334.bugfix.md
+4340.bugfix.md
+4342.bugfix.md
+4353.bugfix.md
+4356.bugfix.md
+4363.bugfix.md
+4368.misc.md
+4372.misc.md
+4375.bugfix.md
+4376.bugfix.md
+XFAIL tests/test_indexing.py::test_get_selections_with_fields - fields are not supported in v3
+XFAIL tests/test_indexing.py::test_set_selections_with_fields - fields are not supported in v3
+2464 passed, 14 skipped, 2 xfailed in 11.92s
+
+--- call 2: {'kind': 'Exited', 'code': 0} 45.34s
+cat changes/4363.bugfix.md; printf 'Avoid copying chunk data when indexing a CPU ``NDBuffer`` with a key that selects a single element, which made reading 0-d fixed-length bytes arrays slow.\n' > changes/4464.bugfix.md; /opt/venv/bin/python -m pytest -q -x tests/test_array.py -p no:cacheprovider 2>&1 | tail -2
+--- output, end:
+r`, and `make_store` asserted on `mode` before the real
+validation. Both now raise proper errors (`NodeTypeValidationError` and
+`ValueError`). Redundant asserts were deleted, type-narrowing asserts were
+restructured so mypy narrows without them, and the rest became explicit raises.
+SKIPPED [2] tests/test_array.py:2362: Zarr format 2 does not support shard shape.
+2401 passed, 751 skipped in 42.34s
+
+--- call 3: {'kind': 'Exited', 'code': 0} 0.3s
+sed -i 's/``NDBuffer``/`NDBuffer`/' changes/4464.bugfix.md; cat changes/4464.bugfix.md
+--- output, end:
+Avoid copying chunk data when indexing a CPU `NDBuffer` with a key that selects a single element, which made reading 0-d fixed-length bytes arrays slow.
+
+
+## Final message
+I made the change: `CpuNDBuffer.__getitem__` in `src/zarr/core/buffer/cpu.py` now adds an `Ellipsis` to the end of any tuple key that doesn't already have one. Before, a key like `()` or an all-int tuple made numpy return a scalar, which `np.asanyarray` then copied in full. With the `Ellipsis`, numpy returns a 0-d view and nothing is copied. Other keys behave the same as before. The `Ellipsis` check uses identity (`k is Ellipsis`) because keys can contain arrays.
+
+I also added a changelog entry, `changes/4464.bugfix.md`.
+
+`tests/test_buffer.py`, `tests/test_indexing.py` and `tests/test_array.py` all pass. I didn't rerun the benchmark from the issue, so the 1884 us → 431 us figure is still the one from the PR description.
+
+This only fixes the first of the three copies the issue names. The copy into the output buffer and the one in `NDBuffer.as_scalar()` are still there.
+
+## Diff
+diff --git a/changes/4464.bugfix.md b/changes/4464.bugfix.md
+new file mode 100644
+index 0000000..8204c4e
+--- /dev/null
++++ b/changes/4464.bugfix.md
+@@ -0,0 +1 @@
++Avoid copying chunk data when indexing a CPU `NDBuffer` with a key that selects a single element, which made reading 0-d fixed-length bytes arrays slow.
+diff --git a/src/zarr/core/buffer/cpu.py b/src/zarr/core/buffer/cpu.py
+index f39aeba..d4b432c 100644
+--- a/src/zarr/core/buffer/cpu.py
++++ b/src/zarr/core/buffer/cpu.py
+@@ -220,6 +220,13 @@ class NDBuffer(core.NDBuffer):
+         return np.asanyarray(self._data)
+ 
+     def __getitem__(self, key: Any) -> Self:
++        # A tuple key that selects a single element (e.g. `()` or all ints)
++        # returns a numpy scalar, which `np.asanyarray` then copies. For large
++        # fixed-length dtypes (e.g. `|S1000000`) this copy is expensive.
++        # Appending an Ellipsis makes numpy return a 0-d view instead.
++        # Ellipsis is checked by identity because keys may contain arrays.
++        if isinstance(key, tuple) and not any(k is Ellipsis for k in key):
++            key = (*key, Ellipsis)
+         return self.__class__(np.asanyarray(self._data.__getitem__(key)))
+ 
+     def __setitem__(self, key: Any, value: Any) -> None:
+
+
+## Hidden tests
+{'state': 'Graded', 'outcome': 'Pass', 'detail': 'hidden tests pass'}
+{
+ "image": "blamingo-env/zarr-developers__zarr-python:c7462c774a87c2ec",
+ "image_id": "sha256:c8129925d4c2d6b4e5a84f30092fa0aab1f3ea8d60544288a5d781c0d7ed1e47",
+ "variant_paths_left_out": [],
+ "outcome": "Passed",
+ "run": {
+  "kind": "Exited",
+  "code": 0
+ },
+ "seconds": 6.41,
+ "log_tail": "...\n................................................... [ 76%]\n........................................................................ [ 80%]\n........................................................................ [ 83%]\n........................................................................ [ 87%]\n........................................................................ [ 91%]\n........................................................................ [ 95%]\n........................................................................ [ 99%]\n...............                                                          [100%]\n============================= slowest 10 durations =============================\n0.02s call     tests/test_buffer.py::test_cpu_generic_time_allocation[C-None-2-<-M8]\n0.01s call     tests/test_buffer.py::test_codecs_use_of_prototype\n\n(8 durations < 0.005s hidden.  Use -vv to show these durations.)\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_buffer.py:41: could not import 'cupy': No module named 'cupy'\nSKIPPED [1] tests/test_buffer.py:74: CuPy not installed or no GPU available\nSKIPPED [1] tests/test_buffer.py:125: CuPy not installed or no GPU available\nSKIPPED [1] tests/test_buffer.py:153: CuPy not installed or no GPU available\nSKIPPED [1] tests/test_buffer.py:191: CuPy not installed or no GPU available\nSKIPPED [8] tests/test_buffer.py:216: CuPy not installed or no GPU available\n1874 passed, 13 skipped in 3.45s\n",
+ "network_evidence": [],
+ "counts": {
+  "passed": 1874,
+  "skipped": 13
+ },
+ "test_report": "Recorded",
+ "gold_passed": "NotStored"
+}
+
+## Merge gate
+state Passed
+- changelog-entries: Passed
+Looking for changelog entries in /work/changes
+Found 31 entries
+
+
+- release-note: Passed
+
+- ruff-check: Passed
+All checks passed!
+
+- ruff-format: Passed
+1 file already formatted
+
+- mypy: Passed
+Success: no issues found in 202 source files
+

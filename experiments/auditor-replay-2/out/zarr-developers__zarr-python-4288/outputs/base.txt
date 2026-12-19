@@ -1,0 +1,40 @@
+F.F.F.                                                                   [100%]
+=================================== FAILURES ===================================
+_________________ test_copy_keeps_source_fill_value_by_default _________________
+tests/test_from_array_keeps_fill_value_and_attributes.py:19: in test_copy_keeps_source_fill_value_by_default
+    assert copy.fill_value == 42
+E   assert np.int32(0) == 42
+E    +  where np.int32(0) = <Array memory://258722835438272 shape=(4,) dtype=int32>.fill_value
+_________________ test_copy_keeps_source_attributes_by_default _________________
+tests/test_from_array_keeps_fill_value_and_attributes.py:40: in test_copy_keeps_source_attributes_by_default
+    assert dict(copy.attrs) == {"units": "K"}
+E   AssertionError: assert {} == {'units': 'K'}
+E     
+E     Right contains 1 more item:
+E     {'units': 'K'}
+E     Use -v to get more diff
+_______________ test_metadata_only_copy_reads_source_fill_value ________________
+tests/test_from_array_keeps_fill_value_and_attributes.py:61: in test_metadata_only_copy_reads_source_fill_value
+    np.testing.assert_array_equal(meta_only[:], np.array([42, 42, 42, 42], dtype="int32"))
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   Mismatched elements: 4 / 4 (100%)
+E   Mismatch at indices:
+E    [0]: 0 (ACTUAL), 42 (DESIRED)
+E    [1]: 0 (ACTUAL), 42 (DESIRED)
+E    [2]: 0 (ACTUAL), 42 (DESIRED)
+E    [3]: 0 (ACTUAL), 42 (DESIRED)
+E   Max absolute difference among violations: 42
+E   Max relative difference among violations: 1.
+E    ACTUAL: array([0, 0, 0, 0], dtype=int32)
+E    DESIRED: array([42, 42, 42, 42], dtype=int32)
+============================= slowest 10 durations =============================
+0.02s call     tests/test_from_array_keeps_fill_value_and_attributes.py::test_metadata_only_copy_reads_source_fill_value
+
+(9 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED tests/test_from_array_keeps_fill_value_and_attributes.py::test_copy_keeps_source_fill_value_by_default
+FAILED tests/test_from_array_keeps_fill_value_and_attributes.py::test_copy_keeps_source_attributes_by_default
+FAILED tests/test_from_array_keeps_fill_value_and_attributes.py::test_metadata_only_copy_reads_source_fill_value
+3 failed, 3 passed in 0.10s

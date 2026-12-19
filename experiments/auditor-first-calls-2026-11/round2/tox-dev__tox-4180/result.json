@@ -1,0 +1,344 @@
+{
+  "task_id": "tox-dev__tox-4180",
+  "ticket_source": "Issue",
+  "ticket_chars": 1073,
+  "auditable": "Yes",
+  "prepare": {
+    "state": "Done",
+    "detail": "",
+    "outside_documents": [],
+    "alternatives": [],
+    "files": [
+      "src/tox/config/loader/toml/_replace.py",
+      "src/tox/config/loader/replacer.py",
+      "src/tox/config/loader/toml/__init__.py",
+      "src/tox/config/loader/ini/replace.py",
+      "src/tox/config/loader/api.py",
+      "src/tox/config/loader/toml/_api.py"
+    ],
+    "files_not_in_the_repo": []
+  },
+  "notes": {
+    "chars": 93909,
+    "files_left_out_for_size": []
+  },
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": 11
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": 10
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": 12
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": ""
+  },
+  "stand_in": {
+    "state": "Done",
+    "detail": ""
+  },
+  "support": {
+    "state": "Done",
+    "detail": ""
+  },
+  "points": [
+    {
+      "topic": "Escaping in pattern and default",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Apply standard tox backslash escaping: `\\{`, `\\}`, `\\:`, `\\[` and `\\]` become literal characters before globbing. Other backslashes, such as Windows path separators, are kept."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Glob characters coming from a substituted value",
+      "kind": "Agreed",
+      "choices": [
+        "Treat glob metacharacters (such as `*`) inside a substituted value as active, matching the INI behaviour."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Glob in core config (no env context)",
+      "kind": "RaisedBySome",
+      "choices": [
+        "No string substitution is applied, as with other directives in core config. The pattern and default are used literally."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Inside set_env (deferred substitution)",
+      "kind": "Disagreed",
+      "choices": [
+        "Keep the current set_env behaviour: glob values there are not substituted early, so references to sibling set_env keys do not trigger circular-reference errors.",
+        "Always substitute the pattern immediately, because globbing needs the final string. The default follows the normal set_env rule and stays deferred, so it is resolved when the variable is read."
+      ],
+      "sealed": true,
+      "basis": "Answered",
+      "choice": "Inside set_env the glob table is turned into a deferred `{glob:PATTERN:DEFAULT}` expression, so both pattern and default are substituted when the value is read and can see sibling set_env keys.",
+      "quote": "There the glob table now becomes a `{glob:PATTERN:DEFAULT}` expression, the same way the `env` table becomes `{env:NAME:DEFAULT}`, so `pattern = \"{env:D}/*.txt\"` with `D` set in the same `set_env` matches as it does in INI.",
+      "said": "SomethingElse"
+    },
+    {
+      "topic": "Matched file paths",
+      "kind": "Agreed",
+      "choices": [
+        "Return matched paths as they are, without running substitution on them, even if a filename contains braces."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Pattern that resolves to empty",
+      "kind": "Agreed",
+      "choices": [
+        "Raise the existing 'No pattern was supplied in glob replacement' error when the pattern is empty after substitution."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Reference chain isolation",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Resolve pattern and default with their own copy of the reference chain, so env references in them cannot falsely trigger circular-chain errors in neighbouring entries."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Relative vs absolute pattern",
+      "kind": "Agreed",
+      "choices": [
+        "Decide whether the pattern is relative after substitution. A pattern that resolves to an absolute path is used as is; a relative one is joined to tox_root."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Substituting `default`",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Resolve references in `default`. In the list form each element is resolved; in the string form the whole string is resolved."
+      ],
+      "sealed": true,
+      "basis": "Assumed",
+      "choice": "Resolve references in `default`. In the list form each element is resolved; in the string form the whole string is resolved.",
+      "quote": "In TOML, a `{ replace = \"glob\" }` table passes `pattern` and `default` through unchanged, while the INI form `{glob:PATTERN:DEFAULT}` substitutes both."
+    },
+    {
+      "topic": "Substituting `pattern`",
+      "kind": "Agreed",
+      "choices": [
+        "Resolve all references in `pattern` (env, tox_root, other keys, nested replace tables) before globbing, as the INI `{glob:...}` form does."
+      ],
+      "sealed": true,
+      "basis": "Assumed",
+      "choice": "Resolve all references in `pattern` (env, tox_root, other keys, nested replace tables) before globbing, as the INI `{glob:...}` form does.",
+      "quote": "In TOML, a `{ replace = \"glob\" }` table passes `pattern` and `default` through unchanged, while the INI form `{glob:PATTERN:DEFAULT}` substitutes both."
+    },
+    {
+      "topic": "Type validation of default",
+      "kind": "Agreed",
+      "choices": [
+        "Keep the existing type rules after substitution: a list is required when `extend = true`, and a string otherwise. A mismatch raises the same validation error as today."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Unresolvable references in pattern/default",
+      "kind": "Agreed",
+      "choices": [
+        "Leave unknown references as literal text, the same as other TOML string substitution, rather than raising an error."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "When `default` is evaluated",
+      "kind": "Agreed",
+      "choices": [
+        "Resolve `default` only when the glob finds no matches. A broken reference in an unused default then does not cause an error."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    }
+  ],
+  "tests": {
+    "state": "Done",
+    "detail": "",
+    "answers": 3,
+    "files": {
+      "tests/config/loader/test_toml_glob_substitution.py": "from __future__ import annotations\n\nfrom pathlib import Path\nfrom typing import TYPE_CHECKING\n\nif TYPE_CHECKING:\n    from tox.pytest import ToxProjectCreator\n\n\ndef _same(left: str, right: Path) -> bool:\n    return Path(left).resolve() == right.resolve()\n\n\ndef _commands(tox_project: ToxProjectCreator, toml: str, files: dict[str, str] | None = None):\n    project = tox_project({\"tox.toml\": toml, **(files or {})})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"commands\")\n    return project, [cmd.args for cmd in outcome.env_conf(\"a\")[\"commands\"]]\n\n\ndef test_ticket_example_substitutes_pattern_and_default(tox_project: ToxProjectCreator) -> None:\n    \"\"\"The ticket's example resolves the env reference in pattern and the tox_root reference in default.\n\n    Checks the ticket.\n    \"\"\"\n    toml = \"\"\"\n[env.a]\npackage = \"skip\"\nset_env = { D = \"sub\" }\ncommands = [\n  [\"echo\", { replace = \"glob\", pattern = \"{env:D}/*.txt\", extend = true }],\n  [\"echo\", { replace = \"glob\", pattern = \"nomatch/*.txt\", default = [\"{tox_root}\"], extend = true }],\n]\n\"\"\"\n    project, cmds = _commands(tox_project, toml, {\"sub/x1.txt\": \"\"})\n    assert len(cmds) == 2\n    assert cmds[0][0] == \"echo\"\n    assert len(cmds[0]) == 2\n    assert _same(cmds[0][1], project.path / \"sub\" / \"x1.txt\")\n    assert cmds[1][0] == \"echo\"\n    assert len(cmds[1]) == 2\n    assert _same(cmds[1][1], project.path)\n\n\ndef test_pattern_with_tox_root_reference_matches(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A glob pattern that starts with a tox_root reference finds the files below the project root.\n\n    Checks the answer on: Substituting `pattern`\n    \"\"\"\n    toml = \"\"\"\n[env.a]\npackage = \"skip\"\ncommands = [\n  [\"echo\", { replace = \"glob\", pattern = \"{tox_root}/sub/*.txt\", extend = true }],\n]\n\"\"\"\n    project, cmds = _commands(tox_project, toml, {\"sub/x1.txt\": \"\"})\n    assert len(cmds) == 1\n    assert len(cmds[0]) == 2\n    assert _same(cmds[0][1], project.path / \"sub\" / \"x1.txt\")\n\n\ndef test_pattern_with_other_key_reference_matches(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A glob pattern that references another key of the environment uses that key's value before globbing.\n\n    Checks the answer on: Substituting `pattern`\n    \"\"\"\n    toml = \"\"\"\n[env.a]\npackage = \"skip\"\ndescription = \"sub\"\ncommands = [\n  [\"echo\", { replace = \"glob\", pattern = \"{description}/*.txt\", extend = true }],\n]\n\"\"\"\n    project, cmds = _commands(tox_project, toml, {\"sub/x1.txt\": \"\"})\n    assert len(cmds) == 1\n    assert len(cmds[0]) == 2\n    assert _same(cmds[0][1], project.path / \"sub\" / \"x1.txt\")\n\n\ndef test_pattern_given_as_nested_replace_table_matches(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A glob pattern given as a nested env replace table is resolved to its string before globbing.\n\n    Checks the answer on: Substituting `pattern`\n    \"\"\"\n    toml = \"\"\"\n[env.a]\npackage = \"skip\"\nset_env = { PAT = \"sub/*.txt\" }\ncommands = [\n  [\"echo\", { replace = \"glob\", pattern = { replace = \"env\", name = \"PAT\" }, extend = true }],\n]\n\"\"\"\n    project, cmds = _commands(tox_project, toml, {\"sub/x1.txt\": \"\"})\n    assert len(cmds) == 1\n    assert len(cmds[0]) == 2\n    assert _same(cmds[0][1], project.path / \"sub\" / \"x1.txt\")\n\n\ndef test_pattern_string_form_joins_matches(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A glob table without extend whose pattern holds an env reference yields the matched path as a string.\n\n    Checks the answer on: Substituting `pattern`\n    \"\"\"\n    toml = \"\"\"\n[env.a]\npackage = \"skip\"\nset_env = { D = \"sub\" }\ndescription = { replace = \"glob\", pattern = \"{env:D}/*.txt\" }\n\"\"\"\n    project = tox_project({\"tox.toml\": toml, \"sub/x1.txt\": \"\"})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"description\")\n    description = outcome.env_conf(\"a\")[\"description\"]\n    assert _same(description, project.path / \"sub\" / \"x1.txt\")\n\n\ndef test_plain_pattern_still_matches(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A glob pattern with no references keeps matching files relative to the project root.\n\n    Checks the answer on: Substituting `pattern`\n    Guards existing behaviour.\n    \"\"\"\n    toml = \"\"\"\n[env.a]\npackage = \"skip\"\ncommands = [\n  [\"echo\", { replace = \"glob\", pattern = \"sub/*.txt\", extend = true }],\n]\n\"\"\"\n    project, cmds = _commands(tox_project, toml, {\"sub/x1.txt\": \"\"})\n    assert len(cmds) == 1\n    assert len(cmds[0]) == 2\n    assert _same(cmds[0][1], project.path / \"sub\" / \"x1.txt\")\n\n\ndef test_default_list_form_resolves_each_element(tox_project: ToxProjectCreator) -> None:\n    \"\"\"Each element of a list default is resolved when the glob matches nothing.\n\n    Checks the answer on: Substituting `default`\n    \"\"\"\n    toml = \"\"\"\n[env.a]\npackage = \"skip\"\nset_env = { D = \"sub\" }\ncommands = [\n  [\"echo\", { replace = \"glob\", pattern = \"nomatch/*.txt\", default = [\"{tox_root}\", \"{env:D}\"], extend = true }],\n]\n\"\"\"\n    project, cmds = _commands(tox_project, toml)\n    assert len(cmds) == 1\n    assert len(cmds[0]) == 3\n    assert cmds[0][0] == \"echo\"\n    assert _same(cmds[0][1], project.path)\n    assert cmds[0][2] == \"sub\"\n\n\ndef test_default_string_form_resolves_whole_string(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A string default is resolved as a whole when the glob matches nothing.\n\n    Checks the answer on: Substituting `default`\n    \"\"\"\n    toml = \"\"\"\n[env.a]\npackage = \"skip\"\nset_env = { D = \"sub\" }\ndescription = { replace = \"glob\", pattern = \"nomatch/*.txt\", default = \"{env:D}-x\" }\n\"\"\"\n    project = tox_project({\"tox.toml\": toml})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"description\")\n    assert outcome.env_conf(\"a\")[\"description\"] == \"sub-x\"\n\n\ndef test_default_string_form_resolves_tox_root(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A string default holding a tox_root reference becomes the project root path when nothing matches.\n\n    Checks the answer on: Substituting `default`\n    \"\"\"\n    toml = \"\"\"\n[env.a]\npackage = \"skip\"\ndescription = { replace = \"glob\", pattern = \"nomatch/*.txt\", default = \"{tox_root}/fallback\" }\n\"\"\"\n    project = tox_project({\"tox.toml\": toml})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"description\")\n    assert _same(outcome.env_conf(\"a\")[\"description\"], project.path / \"fallback\")\n\n\ndef test_set_env_glob_pattern_sees_sibling_key(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A glob table inside set_env resolves a reference to a sibling set_env key in its pattern when read.\n\n    Checks the answer on: Inside set_env (deferred substitution)\n    \"\"\"\n    toml = \"\"\"\n[env.a]\npackage = \"skip\"\nset_env = { D = \"sub\", G = { replace = \"glob\", pattern = \"{env:D}/*.txt\" } }\n\"\"\"\n    project = tox_project({\"tox.toml\": toml, \"sub/x1.txt\": \"\"})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"set_env\")\n    value = outcome.env_conf(\"a\")[\"set_env\"].load(\"G\")\n    assert _same(value, project.path / \"sub\" / \"x1.txt\")\n\n\ndef test_set_env_glob_pattern_with_tox_root(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A glob table inside set_env resolves a tox_root reference in its pattern when read.\n\n    Checks the answer on: Inside set_env (deferred substitution)\n    \"\"\"\n    toml = \"\"\"\n[env.a]\npackage = \"skip\"\nset_env = { G = { replace = \"glob\", pattern = \"{tox_root}/sub/*.txt\" } }\n\"\"\"\n    project = tox_project({\"tox.toml\": toml, \"sub/x1.txt\": \"\"})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"set_env\")\n    value = outcome.env_conf(\"a\")[\"set_env\"].load(\"G\")\n    assert _same(value, project.path / \"sub\" / \"x1.txt\")\n"
+    },
+    "tests": [
+      {
+        "test": "tests/config/loader/test_toml_glob_substitution.py::test_ticket_example_substitutes_pattern_and_default",
+        "behaviour": "The ticket's example resolves the env reference in pattern and the tox_root reference in default.",
+        "topic": "",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Failed"
+      },
+      {
+        "test": "tests/config/loader/test_toml_glob_substitution.py::test_pattern_with_tox_root_reference_matches",
+        "behaviour": "A glob pattern that starts with a tox_root reference finds the files below the project root.",
+        "topic": "Substituting `pattern`",
+        "role": "NewBehaviour",
+        "basis": "Assumed",
+        "base": "Failed",
+        "gold": "Failed"
+      },
+      {
+        "test": "tests/config/loader/test_toml_glob_substitution.py::test_pattern_with_other_key_reference_matches",
+        "behaviour": "A glob pattern that references another key of the environment uses that key's value before globbing.",
+        "topic": "Substituting `pattern`",
+        "role": "NewBehaviour",
+        "basis": "Assumed",
+        "base": "Failed",
+        "gold": "Failed"
+      },
+      {
+        "test": "tests/config/loader/test_toml_glob_substitution.py::test_pattern_given_as_nested_replace_table_matches",
+        "behaviour": "A glob pattern given as a nested env replace table is resolved to its string before globbing.",
+        "topic": "Substituting `pattern`",
+        "role": "NewBehaviour",
+        "basis": "Assumed",
+        "base": "Failed",
+        "gold": "Failed"
+      },
+      {
+        "test": "tests/config/loader/test_toml_glob_substitution.py::test_pattern_string_form_joins_matches",
+        "behaviour": "A glob table without extend whose pattern holds an env reference yields the matched path as a string.",
+        "topic": "Substituting `pattern`",
+        "role": "NewBehaviour",
+        "basis": "Assumed",
+        "base": "Failed",
+        "gold": "Failed"
+      },
+      {
+        "test": "tests/config/loader/test_toml_glob_substitution.py::test_plain_pattern_still_matches",
+        "behaviour": "A glob pattern with no references keeps matching files relative to the project root.",
+        "topic": "Substituting `pattern`",
+        "role": "Guard",
+        "basis": "Assumed",
+        "base": "Failed",
+        "gold": "Failed"
+      },
+      {
+        "test": "tests/config/loader/test_toml_glob_substitution.py::test_default_list_form_resolves_each_element",
+        "behaviour": "Each element of a list default is resolved when the glob matches nothing.",
+        "topic": "Substituting `default`",
+        "role": "NewBehaviour",
+        "basis": "Assumed",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/loader/test_toml_glob_substitution.py::test_default_string_form_resolves_whole_string",
+        "behaviour": "A string default is resolved as a whole when the glob matches nothing.",
+        "topic": "Substituting `default`",
+        "role": "NewBehaviour",
+        "basis": "Assumed",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/loader/test_toml_glob_substitution.py::test_default_string_form_resolves_tox_root",
+        "behaviour": "A string default holding a tox_root reference becomes the project root path when nothing matches.",
+        "topic": "Substituting `default`",
+        "role": "NewBehaviour",
+        "basis": "Assumed",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/config/loader/test_toml_glob_substitution.py::test_set_env_glob_pattern_sees_sibling_key",
+        "behaviour": "A glob table inside set_env resolves a reference to a sibling set_env key in its pattern when read.",
+        "topic": "Inside set_env (deferred substitution)",
+        "role": "NewBehaviour",
+        "basis": "Answered",
+        "base": "Failed",
+        "gold": "Failed"
+      },
+      {
+        "test": "tests/config/loader/test_toml_glob_substitution.py::test_set_env_glob_pattern_with_tox_root",
+        "behaviour": "A glob table inside set_env resolves a tox_root reference in its pattern when read.",
+        "topic": "Inside set_env (deferred substitution)",
+        "role": "NewBehaviour",
+        "basis": "Answered",
+        "base": "Failed",
+        "gold": "Failed"
+      }
+    ]
+  },
+  "seal": {
+    "state": "FaultsFound",
+    "claims": {
+      "state": "Held",
+      "reason": "",
+      "faults": []
+    },
+    "names": {
+      "state": "Faults",
+      "reason": "",
+      "faults": [
+        {
+          "kind": "UnknownModule",
+          "subject": "tests/config/loader/test_toml_glob_substitution.py",
+          "detail": "tox.pytest"
+        }
+      ]
+    },
+    "checks_something": {
+      "state": "Faults",
+      "reason": "",
+      "faults": [
+        {
+          "kind": "GuardDoesNotPass",
+          "subject": "tests/config/loader/test_toml_glob_substitution.py::test_plain_pattern_still_matches",
+          "detail": "Failed"
+        }
+      ]
+    },
+    "steady": {
+      "state": "Held",
+      "reason": "",
+      "faults": []
+    },
+    "names_from_the_import_root": {
+      "root": "src",
+      "state": "Held",
+      "faults": []
+    }
+  },
+  "runs": {
+    "base": {
+      "state": "Completed",
+      "detail": "ase, files)\nsrc/tox/pytest.py:165: in _setup_files\n    at_path.write_text(textwrap.dedent(value), encoding=\"utf-8\")\n/usr/local/lib/python3.12/pathlib.py:1047: in write_text\n    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_set_env_glob_pattern_with0/p/sub/x1.txt')\nmode = 'w', buffering = -1, encoding = 'utf-8', errors = None, newline = None\n\n    def open(self, mode='r', buffering=-1, encoding=None,\n             errors=None, newline=None):\n        \"\"\"\n        Open the file pointed to by this path and return a file object, as\n        the built-in open() function does.\n        \"\"\"\n        if \"b\" not in mode:\n            encoding = io.text_encoding(encoding)\n>       return io.open(self, mode, buffering, encoding, errors, newline)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-unknown/pytest-0/test_set_env_glob_pattern_with0/p/sub/x1.txt'\n\n/usr/local/lib/python3.12/pathlib.py:1013: FileNotFoundError\n=========================== short test summary info ============================\nFAILED tests/config/loader/test_toml_glob_substitution.py::test_ticket_example_substitutes_pattern_and_default\nFAILED tests/config/loader/test_toml_glob_substitution.py::test_pattern_with_tox_root_reference_matches\nFAILED tests/config/loader/test_toml_glob_substitution.py::test_pattern_with_other_key_reference_matches\nFAILED tests/config/loader/test_toml_glob_substitution.py::test_pattern_given_as_nested_replace_table_matches\nFAILED tests/config/loader/test_toml_glob_substitution.py::test_pattern_string_form_joins_matches\nFAILED tests/config/loader/test_toml_glob_substitution.py::test_plain_pattern_still_matches\nFAILED tests/config/loader/test_toml_glob_substitution.py::test_default_list_form_resolves_each_element\nFAILED tests/config/loader/test_toml_glob_substitution.py::test_default_string_form_resolves_whole_string\nFAILED tests/config/loader/test_toml_glob_substitution.py::test_default_string_form_resolves_tox_root\nFAILED tests/config/loader/test_toml_glob_substitution.py::test_set_env_glob_pattern_sees_sibling_key\nFAILED tests/config/loader/test_toml_glob_substitution.py::test_set_env_glob_pattern_with_tox_root\n11 failed in 0.67s\n"
+    },
+    "gold": {
+      "state": "Completed",
+      "detail": " _ _ _ _ _ _ _ _ _ \nsrc/tox/pytest.py:422: in _init\n    return ToxProject(files, base, prj_path or tmp_path / \"p\", capfd, monkeypatch, mocker)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/tox/pytest.py:146: in __init__\n    self._setup_files(self.path, base, files)\nsrc/tox/pytest.py:165: in _setup_files\n    at_path.write_text(textwrap.dedent(value), encoding=\"utf-8\")\n/usr/local/lib/python3.12/pathlib.py:1047: in write_text\n    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_set_env_glob_pattern_with0/p/sub/x1.txt')\nmode = 'w', buffering = -1, encoding = 'utf-8', errors = None, newline = None\n\n    def open(self, mode='r', buffering=-1, encoding=None,\n             errors=None, newline=None):\n        \"\"\"\n        Open the file pointed to by this path and return a file object, as\n        the built-in open() function does.\n        \"\"\"\n        if \"b\" not in mode:\n            encoding = io.text_encoding(encoding)\n>       return io.open(self, mode, buffering, encoding, errors, newline)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-unknown/pytest-0/test_set_env_glob_pattern_with0/p/sub/x1.txt'\n\n/usr/local/lib/python3.12/pathlib.py:1013: FileNotFoundError\n=========================== short test summary info ============================\nFAILED tests/config/loader/test_toml_glob_substitution.py::test_ticket_example_substitutes_pattern_and_default\nFAILED tests/config/loader/test_toml_glob_substitution.py::test_pattern_with_tox_root_reference_matches\nFAILED tests/config/loader/test_toml_glob_substitution.py::test_pattern_with_other_key_reference_matches\nFAILED tests/config/loader/test_toml_glob_substitution.py::test_pattern_given_as_nested_replace_table_matches\nFAILED tests/config/loader/test_toml_glob_substitution.py::test_pattern_string_form_joins_matches\nFAILED tests/config/loader/test_toml_glob_substitution.py::test_plain_pattern_still_matches\nFAILED tests/config/loader/test_toml_glob_substitution.py::test_set_env_glob_pattern_sees_sibling_key\nFAILED tests/config/loader/test_toml_glob_substitution.py::test_set_env_glob_pattern_with_tox_root\n8 failed, 3 passed in 0.67s\n"
+    }
+  },
+  "usd": 1.016152
+}

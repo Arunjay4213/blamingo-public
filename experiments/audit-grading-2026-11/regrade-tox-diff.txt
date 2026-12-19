@@ -1,0 +1,16 @@
+opus-working: gate Passed 78/94 as stored, 82/94 regraded (Failed 12)
+pilot-none: gate Passed 8/10 as stored, 8/10 regraded (Failed 2)
+pilot-rule: gate Passed 9/10 as stored, 9/10 regraded (Failed 1)
+attempts whose gate changed: 9
+   4049 opus-working attempt-1 Failed ['ruff-check', 'ruff-format'] Failed ['ruff-check']
+   4120 opus-working attempt-1 Failed ['ruff-check', 'ruff-format'] Failed ['ruff-check']
+   4120 pilot-none attempt-2 Failed ['ruff-check', 'ruff-format'] Failed ['ruff-check']
+   4213 opus-working attempt-1 Failed ['ruff-check'] Passed []
+   4267 opus-working attempt-1 Failed ['ruff-check', 'ruff-format'] Failed ['ruff-check']
+   4269 opus-working attempt-1 Failed ['ruff-format'] Passed []
+   4279 opus-working attempt-1 Failed ['ruff-check', 'ruff-format'] Passed []
+   4289 opus-working attempt-1 Failed ['ruff-check', 'ruff-format'] Failed ['ruff-check']
+   4404 opus-working attempt-1 Failed ['ruff-format'] Passed []
+checks dropped, by side, check and reason:
+   1 after news HumanChangeFails
+   1 before news HumanChangeFails

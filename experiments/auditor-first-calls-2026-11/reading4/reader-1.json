@@ -1,0 +1,161 @@
+{
+  "tickets": [
+    {
+      "task_id": "getsentry__sentry-python-6450",
+      "failed_before_for_another_reason": [],
+      "would_pass_on_a_wrong_change": [],
+      "tests_checking_something_unstated": [],
+      "listed_and_not_a_requirement": [
+        "R1 'BUG: Baggage.from_incoming_header silently drops sentry items when baggage values contain '=' characters' is the ticket's title and describes the fault as it is today. The requirement is only implied by negating it."
+      ],
+      "requirements_left_out": [
+        "The reproduce line states the acceptance check outright: `assert b.sentry_items == {'release': 'v1.0==1', 'trace_id': 'abc123'}` for the header 'sentry-release=v1.0==1,sentry-trace_id=abc123'. This is the ticket's only statement of the expected result, and it is not listed as a requirement."
+      ],
+      "wrong_kind": [
+        "The 'For example, the header ... produces {'trace_id': 'abc123'} instead of {'release': 'v1.0==1', 'trace_id': 'abc123'}' sentence is marked Example, but the reproduce command asserts exactly that output, so it is the required result, not one possible form. The question it raised ('exactly this form' or 'any form that says the same') does not fit a dict equality, and the dict has only one form."
+      ],
+      "asked_by_the_ticket_and_not_tested": [],
+      "built_and_not_asked": [
+        "Third-party (non-sentry) baggage items whose values contain '=' are now kept in third_party_items. Before the change they were also dropped, because the split raised before the sentry-prefix check. The ticket asks only about sentry items. This side effect is harmless but has no test."
+      ],
+      "other": [
+        "All three NewBehaviour tests failed before the change at their own assertion on sentry_items (for example 'assert {'trace_id': 'abc123'} == {'release': '...id': 'abc123'}'). Each also raised an ERROR at teardown ('sentry_sdk/tracing_utils.py:722: in from_incoming_header ... ValueError: too many values to unpack (expected 2, got 4)'). That error comes from the repo's tests/conftest.py, which re-raises exceptions swallowed by capture_internal_exceptions. It is the same missing behaviour, not a separate fault, and it disappears on the merged change.",
+        "The example was marked Example with 'NobodySettledIt', and the rule says such an example gets no test. Yet test_ticket_example_keeps_release_with_equals_in_value tests exactly that header and output under R1. Here that is the right call, because the reproduce assertion makes it the requirement. But it shows that the Example labelling and the test writer disagree, and the rule was not applied.",
+        "In the points given no test, the line 'Third-party items whose values contain '=' ... as already happens for other third-party items' is false about today's code: before the change, those items are dropped too.",
+        "The tests are sound and tight for this one-line fix. Lazy alternatives fail them: taking parts[1] or parts[-1], rsplit, rstrip('='), or fixing only the ticket's header (test 3 uses 'YWJjZA==' and test 4 uses 'a=b=c' in the middle position)."
+      ]
+    },
+    {
+      "task_id": "tox-dev__tox-4321",
+      "failed_before_for_another_reason": [],
+      "would_pass_on_a_wrong_change": [],
+      "tests_checking_something_unstated": [],
+      "listed_and_not_a_requirement": [],
+      "requirements_left_out": [],
+      "wrong_kind": [],
+      "asked_by_the_ticket_and_not_tested": [
+        "The ticket's own scenario uses package = wheel and checks what pip installs (the install_package_deps argv and 'pip check'). The test for R1 uses package = sdist and calls the internal pkg_env.load_deps_for_env, so neither the wheel path nor the dependencies actually installed into the run environment are checked.",
+        "Static dependencies that depend on extras (resolve_extras_static with a non-empty extras set) taken from the packaging env's package_root are not checked. Only a plain dependency list is used."
+      ],
+      "built_and_not_asked": [
+        "The editable-legacy install path changes from tox_root to the packaging env's root (EditableLegacyPackage(self.root, deps)). The ticket never mentions editable-legacy. This also changes behaviour for users who set package_root only in [tox], where the ticket's mismatch does not exist: their editable-legacy install now points at package_root instead of tox_root.",
+        "docs/reference/config.rst is reworded to say that a packaging env may set its own package_root, and that pylock and dependency_groups keep using the core package_root.",
+        "A changelog entry, docs/changelog/4234.bugfix.rst."
+      ],
+      "other": [
+        "Q1 (the editable-legacy install path) is settled only by a quote from the pull request text, which is the team's description of its own merged change and does not exist before the work. Three of the five tests (two NewBehaviour, one Guard) rest on Q1. In a real use before any code is written, this question could not have been settled this way. This is a leak of the answer into the tests, and the builders should not count these tests as derived from the ticket.",
+        "There is a contradiction inside the reading. The point 'Package root identical in [tox] and [testenv:.pkg]' chose 'No visible change in behaviour or output'. But test_editable_legacy_installs_from_core_package_root (NewBehaviour, failed before) asserts a visible change in exactly that setup: editable-legacy moves from tox_root to the [tox] package_root.",
+        "Every test drives tox internals (outcome.state.envs, load_deps_for_env, perform_packaging, teardown, EditableLegacyPackage.path). A correct fix that reshapes these methods would fail the tests for a reason unrelated to behaviour.",
+        "All three NewBehaviour tests failed before the change at their own behaviour assertion: ['workspace-dep==2.0'] == ['service-dep==1.0'], and editable path '/p' == '/p/service'. Both Guards passed. The first sealing attempt was refused because Q1 was not named and its topic was unknown, and the rewrite passed."
+      ]
+    },
+    {
+      "task_id": "tox-dev__tox-4333",
+      "failed_before_for_another_reason": [],
+      "would_pass_on_a_wrong_change": [
+        {
+          "test": "tests/config/cli/test_install_pkg_env_var_relative_path.py::test_install_pkg_env_var_relative_path_is_made_absolute_for_run",
+          "which_change": "A change that normalises TOX_INSTALL_PKG only in the 'run' (and legacy) subparser. The env var would still stay relative for run-parallel ('p') and exec, which also take --installpkg. No test covers those commands."
+        },
+        {
+          "test": "tests/config/cli/test_install_pkg_env_var_relative_path.py::test_install_pkg_env_var_matches_installpkg_flag",
+          "which_change": "The same change as above, which fixes only run and legacy and leaves run-parallel and exec unfixed."
+        },
+        {
+          "test": "tests/config/cli/test_install_pkg_env_var_relative_path.py::test_install_pkg_env_var_relative_path_is_made_absolute_for_legacy",
+          "which_change": "The same change as above, which fixes only run and legacy and leaves run-parallel and exec unfixed."
+        }
+      ],
+      "tests_checking_something_unstated": [
+        {
+          "test": "tests/config/cli/test_install_pkg_env_var_relative_path.py::test_install_pkg_env_var_relative_path_is_made_absolute_for_run",
+          "reason": "R1 says only that the path inspected must be the path installed. The test requires the parsed option value (options.parsed.install_pkg) to be absolute at parse time. A fix that kept the value relative but made inspection and installation resolve it from the same invocation directory would meet R1 and fail this test. The Mechanism section hints at this fix, but it does not require it."
+        },
+        {
+          "test": "tests/config/cli/test_install_pkg_env_var_relative_path.py::test_install_pkg_env_var_matches_installpkg_flag",
+          "reason": "Like the test above, it asserts Path(env_value).is_absolute() on the parsed option, which is an implementation choice and not what R1 states."
+        },
+        {
+          "test": "tests/config/cli/test_install_pkg_env_var_relative_path.py::test_install_pkg_env_var_relative_path_is_made_absolute_for_legacy",
+          "reason": "Like the test above, it requires the parsed option to be absolute rather than requiring inspection and installation to name the same file."
+        }
+      ],
+      "listed_and_not_a_requirement": [],
+      "requirements_left_out": [],
+      "wrong_kind": [],
+      "asked_by_the_ticket_and_not_tested": [
+        "R1 itself, as stated: no test checks which file tox inspects (hashes) or which path it passes to pip. All tests stop at argument parsing. The planted wheel in the test set-up is never read or installed, so the ticket's scenario (journal hash of one file, pip installs another) is never observed.",
+        "TOX_INSTALL_PKG with commands other than run and legacy that accept --installpkg (run-parallel, exec)."
+      ],
+      "built_and_not_asked": [
+        "Relative install_pkg values from the user configuration file are normalised too (the ticket names only TOX_INSTALL_PKG). No test covers this.",
+        "file: URI values in the env var go through the flag's URI conversion (normalize_default reuses _resolve_path). This has no test.",
+        "__all__ in src/tox/config/cli/parser.py changes from a tuple to a list, which is unrelated to the ticket.",
+        "Docs in docs/reference/config.rst and a changelog entry, docs/changelog/4224.bugfix.rst."
+      ],
+      "other": [
+        "All three NewBehaviour tests failed before the change at their own behaviour assertion, 'assert path.is_absolute()', with the parsed value PosixPath('../dist/demo-1.0-py3-none-any.whl'). This is the missing behaviour, not a set-up fault.",
+        "checks_before_sealing.json records that the first attempt ran and its checks did not hold ('checks_held': false), but it gives no reason. A reader cannot tell what was wrong with the first set or what the rewrite changed.",
+        "The tests run get_options in a subprocess and never change directory, so they check the precondition (an absolute value) rather than the failure mode (a directory change between inspection and install). This is acceptable as a unit check, but no test reproduces the bug as a user meets it."
+      ]
+    },
+    {
+      "task_id": "tox-dev__tox-4436",
+      "failed_before_for_another_reason": [],
+      "would_pass_on_a_wrong_change": [
+        {
+          "test": "tests/tox_env/python/pip/test_use_feature_names.py::test_requirements_file_inprocess_build_deps_reaches_pip",
+          "which_change": "Replacing the choices list with pip 26.3's current names (fast-deps, inprocess-build-deps, venv-isolation, truststore, no-binary-enable-wheel-cache, build-constraint) instead of removing the check. Only test_parser_reads_any_feature_name[some-future-feature] and test_unknown_feature_name_is_left_for_pip catch this, so the set as a whole does."
+        },
+        {
+          "test": "tests/tox_env/python/pip/test_use_feature_names.py::test_deps_referencing_requirements_file_with_inprocess_build_deps",
+          "which_change": "The same updated hard-coded list. The whole set still catches it through the two unknown-name tests."
+        },
+        {
+          "test": "tests/tox_env/python/pip/test_use_feature_names.py::test_inline_deps_truststore_reaches_pip",
+          "which_change": "The same updated hard-coded list. The whole set still catches it through the two unknown-name tests."
+        },
+        {
+          "test": "tests/tox_env/python/pip/test_use_feature_names.py::test_inline_deps_inprocess_build_deps_reaches_pip",
+          "which_change": "The same updated hard-coded list. The whole set still catches it through the two unknown-name tests."
+        },
+        {
+          "test": "tests/tox_env/python/pip/test_use_feature_names.py::test_requirements_file_truststore_reaches_pip",
+          "which_change": "The same updated hard-coded list. The whole set still catches it through the two unknown-name tests."
+        },
+        {
+          "test": "tests/tox_env/python/pip/test_use_feature_names.py::test_parser_reads_any_feature_name[venv-isolation]",
+          "which_change": "The same updated hard-coded list. The same holds for the [no-binary-enable-wheel-cache] and [build-constraint] cases."
+        }
+      ],
+      "tests_checking_something_unstated": [
+        {
+          "test": "tests/tox_env/python/pip/test_use_feature_names.py::test_parser_reads_any_feature_name[some-future-feature]",
+          "reason": "R3 says tox 'doesn't need to' check names, not that it must not. A fix that checks names against the pip installed in the environment would meet the ticket and fail this test. This is the most likely reading, but it is a reading."
+        },
+        {
+          "test": "tests/tox_env/python/pip/test_use_feature_names.py::test_unknown_feature_name_is_left_for_pip",
+          "reason": "Same as above: it requires that a name pip does not know is passed through unchanged, which goes one step beyond 'doesn't need to check them'."
+        }
+      ],
+      "listed_and_not_a_requirement": [
+        "R1 '`--use-feature` in deps or a requirements file rejects feature names that pip accepts' is the title and describes the fault as it is today.",
+        "R3 'The valid names depend on the pip version installed ... so tox doesn't need to check them.' is from the Cause section: it is a reason. It is still the only sentence in the ticket that describes the fix, so using it is defensible."
+      ],
+      "requirements_left_out": [],
+      "wrong_kind": [],
+      "asked_by_the_ticket_and_not_tested": [
+        "The ticket's reproduction, 'tox r -e py' with '-r requirements.txt' succeeding at config evaluation, is never run. All tests stop at tox's requirement parser and the as_root_args output, so nothing checks that the config evaluation step itself no longer fails.",
+        "'2020-resolver' (the ticket notes that the list is out of sync 'in both directions') is never checked to be passed through unchanged for pip to judge."
+      ],
+      "built_and_not_asked": [
+        "Only a changelog entry, docs/changelog/4435.bugfix.rst, beyond the one-line removal of choices. Nothing else."
+      ],
+      "other": [
+        "Every NewBehaviour test failed before the change with 'ValueError: argument --use-feature: invalid choice: ... (choose from 2020-resolver, fast-deps)' raised from src/tox/tox_env/python/pip/req/args.py:45. That is the rejection the ticket describes, so the failures are on the missing behaviour, not on set-up.",
+        "test_unknown_feature_name_is_left_for_pip has a second half (inline 'venv-isolation') that has nothing to do with unknown names and repeats a parametrised case. It is harmless but mislabelled.",
+        "Overall, a sound and well-targeted set for a one-line fix."
+      ]
+    }
+  ]
+}

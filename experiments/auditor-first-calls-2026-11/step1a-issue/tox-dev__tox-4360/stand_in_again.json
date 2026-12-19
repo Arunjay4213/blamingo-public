@@ -1,0 +1,77 @@
+{
+  "state": "Done",
+  "detail": "",
+  "points": [
+    {
+      "topic": "Error message",
+      "choices": [
+        "Keep the existing 'package staging path <path> can be changed by another account' wording and append the offending directory's owner and mode.",
+        "Keep 'package staging path <path> can be changed by another account', and add the offending directory with its owner and mode plus a hint to fix its permissions or remove it."
+      ],
+      "readers_by_choice": {
+        "Keep the existing 'package staging path <path> can be changed by another account' wording and append the offending directory's owner and mode.": [
+          "reader-2"
+        ],
+        "Keep 'package staging path <path> can be changed by another account', and add the offending directory with its owner and mode plus a hint to fix its permissions or remove it.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-1"
+      ],
+      "kind": "Disagreed",
+      "ask": "Asked",
+      "said": "Nothing",
+      "quote": "",
+      "choice": "Keep 'package staging path <path> can be changed by another account', and add the offending directory with its owner and mode plus a hint to fix its permissions or remove it.",
+      "basis": "Assumed"
+    },
+    {
+      "topic": "Existing group/world-writable staging dirs left by earlier runs",
+      "choices": [
+        "If a directory on the staging path is owned by the current user but group- or world-writable, quietly remove the group and other write bits and carry on instead of failing.",
+        "If the directory is owned by the current user but is group- or world-writable (e.g. from a previous run under umask 002), silently tighten it to 0700 and continue instead of failing."
+      ],
+      "readers_by_choice": {
+        "If a directory on the staging path is owned by the current user but group- or world-writable, quietly remove the group and other write bits and carry on instead of failing.": [
+          "reader-1",
+          "reader-2"
+        ],
+        "If the directory is owned by the current user but is group- or world-writable (e.g. from a previous run under umask 002), silently tighten it to 0700 and continue instead of failing.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [],
+      "kind": "Disagreed",
+      "ask": "Asked",
+      "said": "SomethingElse",
+      "quote": "Existing directories keep their permissions.",
+      "choice": "Existing directories left by earlier runs are not tightened; their permissions are left unchanged.",
+      "basis": "Answered"
+    },
+    {
+      "topic": "Which directories get tightened",
+      "choices": [
+        "Only directories below the tox root on the way to the staging path (the work dir such as `.tox`, then `.tmp`, then `package`). Only the group and other write bits are removed; read and execute bits are left alone.",
+        "Accept group-writable ancestors between the trust root and the staging path, such as .tox created under umask 002, when the current user owns them. Leave their mode unchanged; only the staging directories tox owns for packaging are forced private."
+      ],
+      "readers_by_choice": {
+        "Only directories below the tox root on the way to the staging path (the work dir such as `.tox`, then `.tmp`, then `package`). Only the group and other write bits are removed; read and execute bits are left alone.": [
+          "reader-1"
+        ],
+        "Accept group-writable ancestors between the trust root and the staging path, such as .tox created under umask 002, when the current user owns them. Leave their mode unchanged; only the staging directories tox owns for packaging are forced private.": [
+          "reader-3"
+        ]
+      },
+      "silent_readers": [
+        "reader-2"
+      ],
+      "kind": "Disagreed",
+      "ask": "Asked",
+      "said": "SomethingElse",
+      "quote": "The fix creates missing work, temporary, and staging directories with owner-only access.",
+      "choice": "Only missing work, temporary and staging directories are affected: tox creates them owner-only, and existing directories are not modified.",
+      "basis": "Answered"
+    }
+  ]
+}

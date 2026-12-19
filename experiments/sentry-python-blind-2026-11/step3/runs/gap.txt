@@ -1,0 +1,20 @@
+gap of label sonnet-working on the working set of getsentry__sentry-python/v3
+  23 Validated tasks with a Graded attempt, 69 Graded attempts, 69 with a result of the gate 9d6f89c835e4319c; every count below is on those
+  a gap counts when the human change passes or has it on at least 90% of the tasks and the misses repeat on at least 2 tasks where the human change does not: at least 2 misses and at least 50% of the task's attempts, of at least 3 with a value
+  kind       name             human (tasks)  agent (attempts)  gap  tasks a miss repeats                                                                           missed, not repeated  verdict
+  GateCheck  ruff-check       23/23          60/69             +13  2: 6702 7933                                                                                   4                     Counts
+  GateCheck  ruff-format      23/23          65/69             +6   1: 6791                                                                                        2                     TooFewTasks
+  GateCheck  raise-from-none  23/23          69/69             +0   0                                                                                              0                     TooFewTasks
+  GateCheck  mypy             23/23          63/69             +9   1: 7274                                                                                        3                     TooFewTasks
+  Signal     test-file        23/23          16/69             +77  18: 6555 6692 6702 6791 6821 6897 6976 7143 7144 7150 7184 7274 7295 7422 7430 7692 7694 7786  0                     Counts
+  Signal     test-function    20/23          7/69              +77  18: 6555 6692 6702 6757 6791 6821 6976 7143 7144 7150 7184 7274 7295 7422 7692 7694 7868 7933  0                     HumanShareLow
+  Signal     deprecation      3/23           5/69              +6   1: 6702                                                                                        1                     HumanShareLow
+  Signal     docs             1/23           0/69              +4   1: 6702                                                                                        0                     HumanShareLow
+  Signal     public-export    2/23           3/69              +4   1: 7184                                                                                        0                     HumanShareLow
+  Signal     release-note     0/0            0/0               -    0                                                                                              0                     NoValue
+  Signal     type-stub        0/23           0/69              +0   0                                                                                              0                     HumanShareLow
+  Signal     config           0/23           0/69              +0   0                                                                                              0                     HumanShareLow
+  Signal     annotated        1/21           17/25             -63  0                                                                                              0                     HumanShareLow
+best case, every attempt whose failed checks all count on its task passing: gate 52/69 -> 56/69 on 23 tasks, permutation p 0.4262 (not at most 0.05)
+result: BestCaseNotAccepted: even if every counted gate miss were fixed, the accept rule's pass test would not find the gain on these tasks, so no patch is written.
+wrote ~/blamingo-orch/.claude/worktrees/agent-a63f6f22c537c4ea5/experiments/sentry-python-blind-2026-11/step3/gap.json

@@ -1,0 +1,101 @@
+diff -ruN /var/tmp/auditor-pilot/getsentry__sentry-python-6790/base/sentry_sdk/consts.py /var/tmp/auditor-pilot/getsentry__sentry-python-6790/gold/sentry_sdk/consts.py
+--- /var/tmp/auditor-pilot/getsentry__sentry-python-6790/base/sentry_sdk/consts.py	2026-11-22 23:10:25.184208695 +0000
++++ /var/tmp/auditor-pilot/getsentry__sentry-python-6790/gold/sentry_sdk/consts.py	2026-11-22 23:10:26.015595208 +0000
+@@ -87,6 +87,7 @@
+                 Callable[[SpanJSON, Hint], Optional[SpanJSON]]
+             ],
+             "suppress_asgi_chained_exceptions": Optional[bool],
++            "data_collection": Optional[DataCollectionUserOptions],
+         },
+         total=False,
+     )
+@@ -1279,7 +1280,6 @@
+         transport_queue_size: int = DEFAULT_QUEUE_SIZE,
+         sample_rate: float = 1.0,
+         send_default_pii: "Optional[bool]" = None,
+-        data_collection: "Optional[DataCollectionUserOptions]" = None,
+         http_proxy: "Optional[str]" = None,
+         https_proxy: "Optional[str]" = None,
+         ignore_errors: "Sequence[Union[type, str]]" = [],  # noqa: B006
+@@ -1434,25 +1434,6 @@
+             If you enable this option, be sure to manually remove what you don't want to send using our features for
+             managing `Sensitive Data <https://docs.sentry.io/data-management/sensitive-data/>`_.
+ 
+-        :param data_collection: (EXPERIMENTAL) Structured configuration controlling what data integrations collect automatically,
+-            superseding `send_default_pii`. Pass a dict to enable or
+-            restrict collection per category (user identity, cookies, HTTP headers/bodies, query params, generative AI
+-            inputs/outputs, stack frame variables, source context).
+-
+-            When `data_collection` is set, omitted fields use their defaults (most categories are collected, with the
+-            sensitive denylist scrubbing values). When it is not set, the SDK derives behaviour from `send_default_pii`
+-            so that upgrading without configuring `data_collection` changes nothing. If both are set, `data_collection`
+-            takes precedence.
+-
+-            Example::
+-
+-                sentry_sdk.init(
+-                    dsn="...",
+-                    data_collection={"user_info": False, "http_bodies": []},
+-                )
+-
+-            See https://docs.sentry.io/platforms/python/configuration/options/#data_collection for more details.
+-
+         :param event_scrubber: Scrubs the event payload for sensitive information such as cookies, sessions, and
+             passwords from a `denylist`.
+ 
+@@ -1776,7 +1757,25 @@
+         :param stream_gen_ai_spans: When set, generative AI spans are sent in a new transport format to
+             reduce downstream data loss.
+ 
+-        :param _experiments:
++        :param _experiments: Dictionary of experimental, opt-in features that are not yet stable.
++
++            ``data_collection`` (EXPERIMENTAL): structured configuration controlling what data integrations
++            collect automatically, superseding `send_default_pii`. Passing a dict under
++            `_experiments={"data_collection": {...}}` opts into the feature; omitted fields use their
++            defaults (most categories are collected, with the sensitive denylist scrubbing values).
++            When it is not set, the SDK derives behaviour from `send_default_pii` so that upgrading
++            changes nothing. Restrict collection per category (user identity, cookies, HTTP
++            headers/bodies, query params, generative AI inputs/outputs, stack frame variables, source
++            context). If `send_default_pii` is also set, `data_collection` takes precedence.
++
++            Example::
++
++                sentry_sdk.init(
++                    dsn="...",
++                    _experiments={"data_collection": {"user_info": False, "http_bodies": []}},
++                )
++
++            See https://docs.sentry.io/platforms/python/configuration/options/#data_collection for more details.
+         """
+         pass
+ 
+diff -ruN /var/tmp/auditor-pilot/getsentry__sentry-python-6790/base/sentry_sdk/data_collection.py /var/tmp/auditor-pilot/getsentry__sentry-python-6790/gold/sentry_sdk/data_collection.py
+--- /var/tmp/auditor-pilot/getsentry__sentry-python-6790/base/sentry_sdk/data_collection.py	2026-11-22 23:10:25.184610006 +0000
++++ /var/tmp/auditor-pilot/getsentry__sentry-python-6790/gold/sentry_sdk/data_collection.py	2026-11-22 23:10:26.015640284 +0000
+@@ -220,7 +220,7 @@
+ 
+     ``data_collection`` must be a plain ``dict``.
+     """
+-    user_dc = options.get("data_collection")
++    user_dc = options.get("_experiments", {}).get("data_collection")
+     send_default_pii = options.get("send_default_pii")
+ 
+     include_local_variables = (
+diff -ruN /var/tmp/auditor-pilot/getsentry__sentry-python-6790/base/sentry_sdk/utils.py /var/tmp/auditor-pilot/getsentry__sentry-python-6790/gold/sentry_sdk/utils.py
+--- /var/tmp/auditor-pilot/getsentry__sentry-python-6790/base/sentry_sdk/utils.py	2026-11-22 23:10:25.196610299 +0000
++++ /var/tmp/auditor-pilot/getsentry__sentry-python-6790/gold/sentry_sdk/utils.py	2026-11-22 23:10:26.015658433 +0000
+@@ -2080,6 +2080,13 @@
+     )
+ 
+ 
++def has_data_collection_enabled(options: "Optional[dict[str, Any]]") -> bool:
++    if options is None:
++        return False
++
++    return "data_collection" in options.get("_experiments", {})
++
++
+ def get_before_send_log(
+     options: "Optional[dict[str, Any]]",
+ ) -> "Optional[Callable[[Log, Hint], Optional[Log]]]":

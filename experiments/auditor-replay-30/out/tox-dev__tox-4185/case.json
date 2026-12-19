@@ -1,0 +1,834 @@
+{
+  "task_id": "tox-dev__tox-4185",
+  "repo": "tox-dev/tox",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "`NOPE_TRAIL` is not set anywhere, so the default should be used:",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Variable name ending in a backslash",
+        "choices": [
+          "Treat it the same way, so the expression still resolves and the literal {env:...} text never leaks into the variable.",
+          "Leave unchanged and out of scope. Environment variable names with backslashes are not a supported case for this fix."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "glob directive default ending in a backslash inside set_env",
+        "choices": [
+          "Apply the same handling so the default resolves rather than leaking the literal {glob:...} text.",
+          "Leave glob behaviour unchanged in this fix. The ticket scopes the bug to the env directive."
+        ],
+        "asked": "Settled",
+        "said": "AChoice",
+        "choice": "Apply the same handling so the default resolves rather than leaking the literal {glob:...} text.",
+        "quote": "That removes the escaping code #4180 needed for its pattern and default, and fixes a glob default ending in a backslash.",
+        "quote_from": [
+          "PullRequest"
+        ],
+        "name": "Q1"
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Contexts outside set_env (commands, other keys)",
+        "choices": [
+          "No change: these already resolve the env directive directly and keep their current results."
+        ]
+      },
+      {
+        "topic": "Default consisting of a single backslash",
+        "choices": [
+          "Resolve to a single backslash, not '{env:NOPE_BARE:}' and not an empty string."
+        ]
+      },
+      {
+        "topic": "Default ending in an even run of backslashes",
+        "choices": [
+          "Leave the current behaviour unchanged: every backslash is kept as written."
+        ]
+      },
+      {
+        "topic": "Default ending in an odd run of backslashes and the variable unset",
+        "choices": [
+          "Use the default verbatim, with every trailing backslash kept: 'C:\\tools\\' gives C:\\tools\\, and '\\\\\\' (three backslashes) gives three backslashes."
+        ]
+      },
+      {
+        "topic": "Default produced by a nested directive (e.g. an `if` or `ref`) that ends in a backslash",
+        "choices": [
+          "Handle it like a literal default: the resolved text keeps its trailing backslashes."
+        ]
+      },
+      {
+        "topic": "Empty default or omitted default",
+        "choices": [
+          "Unchanged: resolves to an empty string when the variable is unset."
+        ]
+      },
+      {
+        "topic": "Reading the variable from another set_env key via {env:TRAIL}",
+        "choices": [
+          "Returns the same value with the trailing backslash, matching what the command environment sees."
+        ]
+      },
+      {
+        "topic": "Trailing backslash after a substitution in the default (e.g. '{env:X}\\')",
+        "choices": [
+          "The inner substitution still resolves, and the trailing backslash appears after its result only when the default is used."
+        ]
+      },
+      {
+        "topic": "Trailing backslash when the variable IS set",
+        "choices": [
+          "Return the variable's value exactly as set, with no stray backslash added. The proposed fix moves the backslash after the closing brace, which would append it to a set value as well. The backslash must therefore be emitted only when the default is used."
+        ]
+      },
+      {
+        "topic": "Unparseable expression fallback",
+        "choices": [
+          "Never put the raw {env:...} text into the variable for any default string. Every default round-trips to its exact value."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "`NOPE_TRAIL` is not set anywhere, so the default should be used:"
+      },
+      {
+        "name": "Q1",
+        "basis": "Answered",
+        "text": "glob directive default ending in a backslash inside set_env The people of the change settled it: Apply the same handling so the default resolves rather than leaking the literal {glob:...} text. In their words: \"That removes the escaping code #4180 needed for its pattern and default, and fixes a glob default ending in a backslash.\""
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/config/loader/toml/test_toml_set_env_trailing_backslash.py": "from __future__ import annotations\n\nfrom typing import TYPE_CHECKING\n\nif TYPE_CHECKING:\n    from tox.pytest import ToxProjectCreator\n\n\ndef load_set_env_value(tox_project: ToxProjectCreator, entry: str, key: str) -> str:\n    toml = 'env_list = [\"a\"]\\n[env_run_base]\\n' + entry + \"\\n\"\n    project = tox_project({\"tox.toml\": toml})\n    outcome = project.run(\"c\", \"-e\", \"a\", \"-k\", \"set_env\")\n    outcome.assert_success()\n    set_env = outcome.env_conf(\"a\")[\"set_env\"]\n    return set_env.load(key)\n\n\ndef test_env_default_ending_in_backslash_is_used(tox_project: ToxProjectCreator) -> None:\n    \"\"\"An unset env variable with a default ending in one backslash resolves to that default in set_env.\n\n    Checks the answer on: R1\n    \"\"\"\n    entry = r\"\"\"set_env.TRAIL = { replace = \"env\", name = \"NOPE_TRAIL_TOX_4183_X\", default = 'C:\\tools\\' }\"\"\"\n    assert load_set_env_value(tox_project, entry, \"TRAIL\") == \"C:\\\\tools\\\\\"\n\n\ndef test_env_default_of_a_lone_backslash_is_used(tox_project: ToxProjectCreator) -> None:\n    \"\"\"An unset env variable whose default is a single backslash resolves to that backslash in set_env.\n\n    Checks the answer on: R1\n    \"\"\"\n    entry = r\"\"\"set_env.BARE = { replace = \"env\", name = \"NOPE_BARE_TOX_4183_X\", default = '\\' }\"\"\"\n    assert load_set_env_value(tox_project, entry, \"BARE\") == \"\\\\\"\n\n\ndef test_env_default_ending_in_three_backslashes_is_used(tox_project: ToxProjectCreator) -> None:\n    \"\"\"An unset env variable with a default ending in three backslashes resolves to that exact default.\n\n    Checks the answer on: R1\n    \"\"\"\n    entry = r\"\"\"set_env.THREE = { replace = \"env\", name = \"NOPE_THREE_TOX_4183_X\", default = 'a\\\\\\' }\"\"\"\n    assert load_set_env_value(tox_project, entry, \"THREE\") == \"a\\\\\\\\\\\\\"\n\n\ndef test_env_default_without_trailing_backslash_is_used(tox_project: ToxProjectCreator) -> None:\n    \"\"\"An unset env variable with a default holding backslashes but not ending in one resolves to that default.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    entry = r\"\"\"set_env.TRAIL = { replace = \"env\", name = \"NOPE_TRAIL_TOX_4183_X\", default = 'C:\\tools\\x' }\"\"\"\n    assert load_set_env_value(tox_project, entry, \"TRAIL\") == \"C:\\\\tools\\\\x\"\n\n\ndef test_glob_default_ending_in_backslash_is_used(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A glob with no match and a default ending in a backslash resolves to that default in set_env.\n\n    Checks the answer on: Q1\n    \"\"\"\n    entry = r\"\"\"set_env.G = { replace = \"glob\", pattern = \"no-such-file-tox-4183-*.none\", default = 'C:\\tools\\' }\"\"\"\n    assert load_set_env_value(tox_project, entry, \"G\") == \"C:\\\\tools\\\\\"\n\n\ndef test_glob_default_of_a_lone_backslash_is_used(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A glob with no match and a default of a single backslash resolves to that backslash in set_env.\n\n    Checks the answer on: Q1\n    \"\"\"\n    entry = r\"\"\"set_env.G = { replace = \"glob\", pattern = \"no-such-file-tox-4183-*.none\", default = '\\' }\"\"\"\n    assert load_set_env_value(tox_project, entry, \"G\") == \"\\\\\"\n\n\ndef test_glob_default_without_trailing_backslash_is_used(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A glob with no match and a default not ending in a backslash resolves to that default in set_env.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    entry = r\"\"\"set_env.G = { replace = \"glob\", pattern = \"no-such-file-tox-4183-*.none\", default = 'C:\\tools\\x' }\"\"\"\n    assert load_set_env_value(tox_project, entry, \"G\") == \"C:\\\\tools\\\\x\"\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/config/loader/toml/test_toml_set_env_trailing_backslash.py::test_env_default_ending_in_backslash_is_used",
+      "behaviour": "An unset env variable with a default ending in one backslash resolves to that default in set_env.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_set_env_trailing_backslash.py::test_env_default_of_a_lone_backslash_is_used",
+      "behaviour": "An unset env variable whose default is a single backslash resolves to that backslash in set_env.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_set_env_trailing_backslash.py::test_env_default_ending_in_three_backslashes_is_used",
+      "behaviour": "An unset env variable with a default ending in three backslashes resolves to that exact default.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_set_env_trailing_backslash.py::test_env_default_without_trailing_backslash_is_used",
+      "behaviour": "An unset env variable with a default holding backslashes but not ending in one resolves to that default.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_set_env_trailing_backslash.py::test_glob_default_ending_in_backslash_is_used",
+      "behaviour": "A glob with no match and a default ending in a backslash resolves to that default in set_env.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_set_env_trailing_backslash.py::test_glob_default_of_a_lone_backslash_is_used",
+      "behaviour": "A glob with no match and a default of a single backslash resolves to that backslash in set_env.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_set_env_trailing_backslash.py::test_glob_default_without_trailing_backslash_is_used",
+      "behaviour": "A glob with no match and a default not ending in a backslash resolves to that default in set_env.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Passed",
+      "shape": "Has"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Passed",
+      "engine_grade": "Failed",
+      "shape": "Lacks",
+      "shape_missing": [
+        {
+          "name": "tox.config.loader.replacer.Replacer.expand",
+          "difference": "SignatureDiffers",
+          "detail": "tox.config.loader.replacer.Replacer.expand annotates the parameter `value` as `str` where it is agreed as `str | MatchExpression`, and the agreed signature is (self, value: str | MatchExpression) -> str."
+        },
+        {
+          "name": "tox.config.loader.replacer.find_replace_expr",
+          "difference": "SignatureDiffers",
+          "detail": "tox.config.loader.replacer.find_replace_expr annotates the parameter `value` as `str` where it is agreed as `str | MatchExpression`, and the agreed signature is (value: str | MatchExpression) -> MatchArg."
+        },
+        {
+          "name": "tox.config.loader.replacer.replace",
+          "difference": "SignatureDiffers",
+          "detail": "tox.config.loader.replacer.replace annotates the parameter `value` as `str` where it is agreed as `str | MatchExpression`, and the agreed signature is (conf: Config, reference: ReplaceReference, value: str | MatchExpression, args: ConfigLoadArgs, depth: int=0) -> str."
+        },
+        {
+          "name": "tox.config.loader.replacer.replace_command_lines",
+          "difference": "SignatureDiffers",
+          "detail": "tox.config.loader.replacer.replace_command_lines annotates the parameter `value` as `str` where it is agreed as `str | MatchExpression`, and the agreed signature is (conf: Config, reference: ReplaceReference, value: str | MatchExpression, args: ConfigLoadArgs) -> str."
+        },
+        {
+          "name": "tox.config.loader.replacer.replace_once",
+          "difference": "SignatureDiffers",
+          "detail": "tox.config.loader.replacer.replace_once annotates the parameter `value` as `str` where it is agreed as `str | MatchExpression`, and the agreed signature is (conf: Config, reference: ReplaceReference, value: str | MatchExpression, args: ConfigLoadArgs) -> str."
+        }
+      ],
+      "shape_failures": "NoSealedFailure"
+    }
+  ],
+  "edits": {
+    "state": "Ran",
+    "noticed": 18,
+    "unnoticed": 32,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [
+      {
+        "path": "src/tox/config/loader/ini/__init__.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.config.loader.ini",
+        "first_line": 10,
+        "last_line": 10,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/ini/__init__.py",
+        "scope_kind": "Function",
+        "scope": "IniLoader.build",
+        "first_line": 87,
+        "last_line": 87,
+        "kind": "Negated",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/ini/__init__.py",
+        "scope_kind": "Function",
+        "scope": "IniLoader.build",
+        "first_line": 88,
+        "last_line": 88,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/ini/__init__.py",
+        "scope_kind": "Function",
+        "scope": "IniLoader.build.replacer",
+        "first_line": 94,
+        "last_line": 94,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/ini/__init__.py",
+        "scope_kind": "Function",
+        "scope": "IniLoader.build.replacer",
+        "first_line": 94,
+        "last_line": 94,
+        "kind": "Negated",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/ini/__init__.py",
+        "scope_kind": "Function",
+        "scope": "IniLoader.build.replacer",
+        "first_line": 96,
+        "last_line": 96,
+        "kind": "Negated",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/ini/__init__.py",
+        "scope_kind": "Function",
+        "scope": "IniLoader.build.replacer",
+        "first_line": 97,
+        "last_line": 97,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/ini/__init__.py",
+        "scope_kind": "Function",
+        "scope": "IniLoader.build.replacer",
+        "first_line": 98,
+        "last_line": 98,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/ini/__init__.py",
+        "scope_kind": "Function",
+        "scope": "IniLoader.build.replacer",
+        "first_line": 98,
+        "last_line": 98,
+        "kind": "Negated",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/ini/__init__.py",
+        "scope_kind": "Function",
+        "scope": "IniLoader.build.replacer",
+        "first_line": 99,
+        "last_line": 99,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/ini/__init__.py",
+        "scope_kind": "Function",
+        "scope": "IniLoader.build.replacer",
+        "first_line": 100,
+        "last_line": 100,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/ini/replace.py",
+        "scope_kind": "Function",
+        "scope": "ReplaceReferenceIni._resolve_section_proxy",
+        "first_line": 80,
+        "last_line": 84,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "find_replace_expr",
+        "first_line": 70,
+        "last_line": 70,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/replacer.py",
+        "scope_kind": "Function",
+        "scope": "find_replace_expr",
+        "first_line": 71,
+        "last_line": 71,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/toml/__init__.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.config.loader.toml",
+        "first_line": 10,
+        "last_line": 10,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/toml/__init__.py",
+        "scope_kind": "Function",
+        "scope": "TomlLoader.build",
+        "first_line": 81,
+        "last_line": 81,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/toml/_api.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.config.loader.toml._api",
+        "first_line": 5,
+        "last_line": 5,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/toml/_api.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.config.loader.toml._api",
+        "first_line": 11,
+        "last_line": 13,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/toml/_replace.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.config.loader.toml._replace",
+        "first_line": 12,
+        "last_line": 21,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/toml/_replace.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.config.loader.toml._replace",
+        "first_line": 34,
+        "last_line": 34,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/toml/_replace.py",
+        "scope_kind": "Function",
+        "scope": "Unroll._replace_env",
+        "first_line": 128,
+        "last_line": 128,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/toml/_replace.py",
+        "scope_kind": "Function",
+        "scope": "Unroll._replace_env",
+        "first_line": 129,
+        "last_line": 129,
+        "kind": "Negated",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/toml/_replace.py",
+        "scope_kind": "Function",
+        "scope": "Unroll._replace_env",
+        "first_line": 131,
+        "last_line": 131,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/toml/_replace.py",
+        "scope_kind": "Function",
+        "scope": "Unroll._replace_env",
+        "first_line": 134,
+        "last_line": 134,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/toml/_replace.py",
+        "scope_kind": "Function",
+        "scope": "Unroll._replace_glob",
+        "first_line": 142,
+        "last_line": 142,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/loader/toml/_replace.py",
+        "scope_kind": "Function",
+        "scope": "_parse_arg",
+        "first_line": 185,
+        "last_line": 185,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/loader/toml/_replace.py",
+        "scope_kind": "Function",
+        "scope": "_parse_arg",
+        "first_line": 185,
+        "last_line": 185,
+        "kind": "Negated",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.config.set_env",
+        "first_line": 12,
+        "last_line": 12,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "Replacer.__call__",
+        "first_line": 22,
+        "last_line": 22,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.config.set_env",
+        "first_line": 26,
+        "last_line": 26,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Class",
+        "scope": "SetEnvEntry",
+        "first_line": 32,
+        "last_line": 32,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.config.set_env",
+        "first_line": 46,
+        "last_line": 51,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv.__init__",
+        "first_line": 69,
+        "last_line": 69,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv.__init__",
+        "first_line": 75,
+        "last_line": 75,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv.__init__",
+        "first_line": 78,
+        "last_line": 78,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv.__init__",
+        "first_line": 79,
+        "last_line": 79,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._keep_text",
+        "first_line": 94,
+        "last_line": 94,
+        "kind": "Negated",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._keep_text",
+        "first_line": 95,
+        "last_line": 95,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._keep_text",
+        "first_line": 96,
+        "last_line": 96,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._keep_text",
+        "first_line": 97,
+        "last_line": 97,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._parse_list",
+        "first_line": 145,
+        "last_line": 150,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._parse_dict",
+        "first_line": 158,
+        "last_line": 158,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._resolve_replacements",
+        "first_line": 253,
+        "last_line": 253,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._resolve_replacements",
+        "first_line": 268,
+        "last_line": 270,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._merge_entries",
+        "first_line": 308,
+        "last_line": 308,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Function",
+        "scope": "SetEnv._expand",
+        "first_line": 371,
+        "last_line": 371,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/set_env.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.config.set_env",
+        "first_line": 427,
+        "last_line": 433,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      },
+      {
+        "path": "src/tox/config/sets.py",
+        "scope_kind": "Module",
+        "scope": "src.tox.config.sets",
+        "first_line": 11,
+        "last_line": 11,
+        "kind": "Removed",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/sets.py",
+        "scope_kind": "Function",
+        "scope": "EnvConfigSet.register_config.set_env_factory.is_valid_value",
+        "first_line": 378,
+        "last_line": 378,
+        "kind": "Negated",
+        "state": "Noticed"
+      },
+      {
+        "path": "src/tox/config/sets.py",
+        "scope_kind": "Function",
+        "scope": "EnvConfigSet.register_config.set_env_factory.is_valid_value",
+        "first_line": 381,
+        "last_line": 381,
+        "kind": "Removed",
+        "state": "Unnoticed"
+      }
+    ],
+    "left_out": [],
+    "not_edited": [
+      "docs/changelog/4184.bugfix.rst"
+    ]
+  },
+  "spend": {
+    "calls": 8,
+    "usd": 0.7750279999999999,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 8,
+        "usd": 0.7750279999999999
+      }
+    }
+  },
+  "shape": {
+    "proposed": [
+      {
+        "name": "tox.config.loader.replacer.Replacer.expand",
+        "kind": "method",
+        "signature": "(self, value: str | MatchExpression) -> str",
+        "change": "Changed"
+      },
+      {
+        "name": "tox.config.loader.replacer.find_replace_expr",
+        "kind": "function",
+        "signature": "(value: str | MatchExpression) -> MatchArg",
+        "change": "Changed"
+      },
+      {
+        "name": "tox.config.loader.replacer.replace",
+        "kind": "function",
+        "signature": "(conf: Config, reference: ReplaceReference, value: str | MatchExpression, args: ConfigLoadArgs, depth: int=0) -> str",
+        "change": "Changed"
+      },
+      {
+        "name": "tox.config.loader.replacer.replace_command_lines",
+        "kind": "function",
+        "signature": "(conf: Config, reference: ReplaceReference, value: str | MatchExpression, args: ConfigLoadArgs) -> str",
+        "change": "Changed"
+      },
+      {
+        "name": "tox.config.loader.replacer.replace_once",
+        "kind": "function",
+        "signature": "(conf: Config, reference: ReplaceReference, value: str | MatchExpression, args: ConfigLoadArgs) -> str",
+        "change": "Changed"
+      }
+    ],
+    "state": "Offered",
+    "faults": [],
+    "agreed": "Agreed"
+  }
+}

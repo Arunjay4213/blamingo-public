@@ -1,0 +1,311 @@
+{
+  "task_id": "getsentry__sentry-python-7295",
+  "ticket_source": "Issue",
+  "ticket_chars": 300,
+  "auditable": "Yes",
+  "prepare": {
+    "state": "Done",
+    "detail": "",
+    "outside_documents": [],
+    "alternatives": [],
+    "files": [
+      "sentry_sdk/tracing_utils.py",
+      "sentry_sdk/data_collection.py",
+      "sentry_sdk/utils.py",
+      "sentry_sdk/scope.py",
+      "sentry_sdk/consts.py",
+      "sentry_sdk/tracing.py",
+      "sentry_sdk/ai/utils.py",
+      "sentry_sdk/client.py",
+      "sentry_sdk/traces.py"
+    ],
+    "files_not_in_the_repo": []
+  },
+  "notes": {
+    "writer_chars": 140526,
+    "reading_chars": 70548,
+    "files_left_out_for_size": [
+      "sentry_sdk/utils.py",
+      "sentry_sdk/scope.py",
+      "sentry_sdk/consts.py",
+      "sentry_sdk/tracing.py",
+      "sentry_sdk/ai/utils.py",
+      "sentry_sdk/client.py",
+      "sentry_sdk/traces.py"
+    ]
+  },
+  "requirements": {
+    "state": "Done",
+    "detail": "",
+    "listed": [
+      {
+        "sentence": "Update underlying helper methods for `create_span_decorator` in tracing_utils.py to respect data collection settings",
+        "kind": "Requirement",
+        "name": "R1"
+      }
+    ]
+  },
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": 14
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": 13
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": 12
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": "",
+    "points": 13
+  },
+  "assumptions_given_no_test": [
+    {
+      "topic": "Default (non-AI) template",
+      "choice": "No change; no input or output data is recorded, whatever the settings."
+    },
+    {
+      "topic": "How suppressed data appears",
+      "choice": "The attribute is left off the span entirely. It is not replaced with a '[Filtered]' placeholder."
+    },
+    {
+      "topic": "Inputs and outputs configured differently",
+      "choice": "Gate them independently: for example, inputs off and outputs on still records the tool output."
+    },
+    {
+      "topic": "Prompt and system_prompt messages (gen_ai.request.messages) when gen_ai.inputs is off",
+      "choice": "Omit gen_ai.request.messages entirely for the AI chat, agent and tool templates."
+    },
+    {
+      "topic": "Prompt and system_prompt messages when data collection is not enabled (legacy mode)",
+      "choice": "Keep today's behaviour and record the messages regardless of send_default_pii, so existing users see no change."
+    },
+    {
+      "topic": "Request parameters (model, agent name, max_tokens, temperature, top_p, top_k, penalties)",
+      "choice": "Always record them, regardless of the gen_ai settings, because they are configuration rather than user content."
+    },
+    {
+      "topic": "Response content for chat and agent templates",
+      "choice": "Do not start capturing any new output content; only the existing tool output is gated."
+    },
+    {
+      "topic": "Span name and op derived from the template",
+      "choice": "Unchanged by data collection settings; for example, 'chat {model}' is still used."
+    },
+    {
+      "topic": "Tool input (gen_ai.tool.input repr of args/kwargs)",
+      "choice": "With data collection enabled, record it only when gen_ai.inputs is true. In legacy mode, keep requiring send_default_pii."
+    },
+    {
+      "topic": "Tool output (gen_ai.tool.output repr of the result)",
+      "choice": "With data collection enabled, record it only when gen_ai.outputs is true. In legacy mode, keep requiring send_default_pii."
+    },
+    {
+      "topic": "User-provided attributes passed to the decorator",
+      "choice": "Always set them as given, with no filtering by data collection."
+    },
+    {
+      "topic": "When the settings are read",
+      "choice": "Read the client options on each call of the decorated function, not once at decoration time."
+    },
+    {
+      "topic": "Which setting governs the decorator's input data",
+      "choice": "When data collection is enabled, the gen_ai.inputs setting decides whether user-supplied inputs are recorded, and send_default_pii is ignored for these fields."
+    }
+  ],
+  "stand_in": {
+    "state": "NotTried",
+    "detail": "nothing to ask"
+  },
+  "questions": [],
+  "tests": {
+    "answers": 1,
+    "attempts": [
+      {
+        "attempt": "first",
+        "state": "Done",
+        "detail": "",
+        "checks": {
+          "claims": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "checks_something": {
+            "state": "Faults",
+            "reason": "",
+            "faults": [
+              {
+                "kind": "GuardDoesNotPass",
+                "subject": "tests/tracing/test_span_decorator_data_collection.py::test_chat_span_keeps_operation_name_when_gen_ai_inputs_collection_disabled",
+                "detail": "Failed"
+              },
+              {
+                "kind": "GuardDoesNotPass",
+                "subject": "tests/tracing/test_span_decorator_data_collection.py::test_tool_span_with_send_default_pii_records_input_and_output",
+                "detail": "Failed"
+              }
+            ]
+          },
+          "steady": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names_from_the_top_of_the_workspace": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names": {
+            "root": ".",
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "files_without_a_guard": [],
+          "held": false,
+          "tests_that_name_no_sentence": []
+        }
+      },
+      {
+        "attempt": "rewrite",
+        "state": "Done",
+        "detail": "",
+        "checks": {
+          "claims": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "checks_something": {
+            "state": "Faults",
+            "reason": "",
+            "faults": [
+              {
+                "kind": "GuardDoesNotPass",
+                "subject": "tests/tracing/test_span_decorator_data_collection.py::test_chat_span_keeps_operation_name_when_gen_ai_inputs_collection_disabled",
+                "detail": "Failed"
+              },
+              {
+                "kind": "GuardDoesNotPass",
+                "subject": "tests/tracing/test_span_decorator_data_collection.py::test_tool_span_with_send_default_pii_records_input_and_output",
+                "detail": "Failed"
+              }
+            ]
+          },
+          "steady": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names_from_the_top_of_the_workspace": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names": {
+            "root": ".",
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "files_without_a_guard": [],
+          "held": false,
+          "tests_that_name_no_sentence": []
+        }
+      }
+    ],
+    "files": {
+      "tests/tracing/test_span_decorator_data_collection.py": "import asyncio\n\nimport sentry_sdk\nfrom sentry_sdk.consts import OP, SPANDATA, SPANTEMPLATE\n\n\ndef _span_with_op(events, op):\n    transactions = [e for e in events if e.get(\"type\") == \"transaction\"]\n    assert len(transactions) == 1\n    spans = [s for s in transactions[0].get(\"spans\", []) if s.get(\"op\") == op]\n    assert len(spans) == 1\n    return spans[0]\n\n\ndef _init_with_gen_ai(sentry_init, inputs, outputs):\n    sentry_init(\n        traces_sample_rate=1.0,\n        _experiments={\"data_collection\": {\"gen_ai\": {\"inputs\": inputs, \"outputs\": outputs}}},\n    )\n\n\ndef test_tool_span_with_send_default_pii_records_input_and_output(\n    sentry_init, capture_events\n):\n    \"\"\"A tool span records its input and output when send_default_pii is on and no data collection is set.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    sentry_init(traces_sample_rate=1.0, send_default_pii=True)\n    events = capture_events()\n\n    @sentry_sdk.trace(template=SPANTEMPLATE.AI_TOOL)\n    def lookup_weather(city):\n        return \"sunny-result-xyz\"\n\n    with sentry_sdk.start_transaction(name=\"tx\"):\n        lookup_weather(city=\"vienna-input-abc\")\n\n    span = _span_with_op(events, OP.GEN_AI_EXECUTE_TOOL)\n    data = span.get(\"data\", {})\n    assert \"vienna-input-abc\" in data[SPANDATA.GEN_AI_TOOL_INPUT]\n    assert \"sunny-result-xyz\" in data[SPANDATA.GEN_AI_TOOL_OUTPUT]\n\n\ndef test_chat_span_keeps_operation_name_when_gen_ai_inputs_collection_disabled(\n    sentry_init, capture_events\n):\n    \"\"\"A chat span still carries its chat operation name when gen_ai inputs collection is off.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    _init_with_gen_ai(sentry_init, inputs=False, outputs=False)\n    events = capture_events()\n\n    @sentry_sdk.trace(template=SPANTEMPLATE.AI_CHAT)\n    def chat(model, prompt):\n        return \"answer\"\n\n    with sentry_sdk.start_transaction(name=\"tx\"):\n        chat(model=\"some-model\", prompt=\"secret prompt text\")\n\n    span = _span_with_op(events, OP.GEN_AI_CHAT)\n    assert span.get(\"data\", {}).get(SPANDATA.GEN_AI_OPERATION_NAME) == \"chat\"\n\n\ndef test_chat_span_omits_prompt_messages_when_gen_ai_inputs_collection_disabled(\n    sentry_init, capture_events\n):\n    \"\"\"A chat span does not record the prompt as request messages when gen_ai inputs collection is off.\n\n    Checks the answer on: R1\n    \"\"\"\n    _init_with_gen_ai(sentry_init, inputs=False, outputs=True)\n    events = capture_events()\n\n    @sentry_sdk.trace(template=SPANTEMPLATE.AI_CHAT)\n    def chat(model, prompt):\n        return \"answer\"\n\n    with sentry_sdk.start_transaction(name=\"tx\"):\n        chat(model=\"some-model\", prompt=\"secret prompt text\")\n\n    span = _span_with_op(events, OP.GEN_AI_CHAT)\n    data = span.get(\"data\", {})\n    assert SPANDATA.GEN_AI_REQUEST_MESSAGES not in data\n    assert \"secret prompt text\" not in repr(data)\n\n\ndef test_agent_span_omits_system_prompt_when_gen_ai_inputs_collection_disabled(\n    sentry_init, capture_events\n):\n    \"\"\"An agent span does not record the system prompt when gen_ai inputs collection is off.\n\n    Checks the answer on: R1\n    \"\"\"\n    _init_with_gen_ai(sentry_init, inputs=False, outputs=True)\n    events = capture_events()\n\n    @sentry_sdk.trace(template=SPANTEMPLATE.AI_AGENT)\n    def run_agent(system_prompt):\n        return \"done\"\n\n    with sentry_sdk.start_transaction(name=\"tx\"):\n        run_agent(system_prompt=\"hidden system instructions\")\n\n    span = _span_with_op(events, OP.GEN_AI_INVOKE_AGENT)\n    data = span.get(\"data\", {})\n    assert SPANDATA.GEN_AI_REQUEST_MESSAGES not in data\n    assert \"hidden system instructions\" not in repr(data)\n\n\ndef test_tool_span_records_input_when_gen_ai_inputs_collection_enabled(\n    sentry_init, capture_events\n):\n    \"\"\"A tool span records its input when gen_ai inputs collection is on, even without send_default_pii.\n\n    Checks the answer on: R1\n    \"\"\"\n    _init_with_gen_ai(sentry_init, inputs=True, outputs=False)\n    events = capture_events()\n\n    @sentry_sdk.trace(template=SPANTEMPLATE.AI_TOOL)\n    def lookup_weather(city):\n        return \"sunny-result-xyz\"\n\n    with sentry_sdk.start_transaction(name=\"tx\"):\n        lookup_weather(city=\"vienna-input-abc\")\n\n    span = _span_with_op(events, OP.GEN_AI_EXECUTE_TOOL)\n    data = span.get(\"data\", {})\n    assert \"vienna-input-abc\" in data.get(SPANDATA.GEN_AI_TOOL_INPUT, \"\")\n    assert SPANDATA.GEN_AI_TOOL_OUTPUT not in data\n\n\ndef test_tool_span_records_output_when_gen_ai_outputs_collection_enabled(\n    sentry_init, capture_events\n):\n    \"\"\"A tool span records its output but not its input when only gen_ai outputs collection is on.\n\n    Checks the answer on: R1\n    \"\"\"\n    _init_with_gen_ai(sentry_init, inputs=False, outputs=True)\n    events = capture_events()\n\n    @sentry_sdk.trace(template=SPANTEMPLATE.AI_TOOL)\n    def lookup_weather(city):\n        return \"sunny-result-xyz\"\n\n    with sentry_sdk.start_transaction(name=\"tx\"):\n        lookup_weather(city=\"vienna-input-abc\")\n\n    span = _span_with_op(events, OP.GEN_AI_EXECUTE_TOOL)\n    data = span.get(\"data\", {})\n    assert \"sunny-result-xyz\" in data.get(SPANDATA.GEN_AI_TOOL_OUTPUT, \"\")\n    assert SPANDATA.GEN_AI_TOOL_INPUT not in data\n\n\ndef test_async_tool_span_records_input_and_output_when_gen_ai_collection_enabled(\n    sentry_init, capture_events\n):\n    \"\"\"An async tool span records input and output when gen_ai inputs and outputs collection are on.\n\n    Checks the answer on: R1\n    \"\"\"\n    _init_with_gen_ai(sentry_init, inputs=True, outputs=True)\n    events = capture_events()\n\n    @sentry_sdk.trace(template=SPANTEMPLATE.AI_TOOL)\n    async def lookup_weather(city):\n        return \"sunny-result-xyz\"\n\n    with sentry_sdk.start_transaction(name=\"tx\"):\n        asyncio.run(lookup_weather(city=\"vienna-input-abc\"))\n\n    span = _span_with_op(events, OP.GEN_AI_EXECUTE_TOOL)\n    data = span.get(\"data\", {})\n    assert \"vienna-input-abc\" in data.get(SPANDATA.GEN_AI_TOOL_INPUT, \"\")\n    assert \"sunny-result-xyz\" in data.get(SPANDATA.GEN_AI_TOOL_OUTPUT, \"\")\n"
+    },
+    "tests": [
+      {
+        "test": "tests/tracing/test_span_decorator_data_collection.py::test_tool_span_with_send_default_pii_records_input_and_output",
+        "behaviour": "A tool span records its input and output when send_default_pii is on and no data collection is set.",
+        "topic": "R1",
+        "role": "Guard",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Failed"
+      },
+      {
+        "test": "tests/tracing/test_span_decorator_data_collection.py::test_chat_span_keeps_operation_name_when_gen_ai_inputs_collection_disabled",
+        "behaviour": "A chat span still carries its chat operation name when gen_ai inputs collection is off.",
+        "topic": "R1",
+        "role": "Guard",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Failed"
+      },
+      {
+        "test": "tests/tracing/test_span_decorator_data_collection.py::test_chat_span_omits_prompt_messages_when_gen_ai_inputs_collection_disabled",
+        "behaviour": "A chat span does not record the prompt as request messages when gen_ai inputs collection is off.",
+        "topic": "R1",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Failed"
+      },
+      {
+        "test": "tests/tracing/test_span_decorator_data_collection.py::test_agent_span_omits_system_prompt_when_gen_ai_inputs_collection_disabled",
+        "behaviour": "An agent span does not record the system prompt when gen_ai inputs collection is off.",
+        "topic": "R1",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Failed"
+      },
+      {
+        "test": "tests/tracing/test_span_decorator_data_collection.py::test_tool_span_records_input_when_gen_ai_inputs_collection_enabled",
+        "behaviour": "A tool span records its input when gen_ai inputs collection is on, even without send_default_pii.",
+        "topic": "R1",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Failed"
+      },
+      {
+        "test": "tests/tracing/test_span_decorator_data_collection.py::test_tool_span_records_output_when_gen_ai_outputs_collection_enabled",
+        "behaviour": "A tool span records its output but not its input when only gen_ai outputs collection is on.",
+        "topic": "R1",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Failed"
+      },
+      {
+        "test": "tests/tracing/test_span_decorator_data_collection.py::test_async_tool_span_records_input_and_output_when_gen_ai_collection_enabled",
+        "behaviour": "An async tool span records input and output when gen_ai inputs and outputs collection are on.",
+        "topic": "R1",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Failed"
+      }
+    ]
+  },
+  "seal": "Refused",
+  "runs": {
+    "base": {
+      "state": "Completed",
+      "detail": "_ai_collection_enabled\n    span = _span_with_op(events, OP.GEN_AI_EXECUTE_TOOL)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/tracing/test_span_decorator_data_collection.py:11: in _span_with_op\n    assert len(spans) == 1\nE   assert 0 == 1\nE    +  where 0 = len([])\n----------------- generated xml file: /blamingo-out/junit.xml ------------------\n============================= slowest 5 durations ==============================\n0.23s call     tests/tracing/test_span_decorator_data_collection.py::test_tool_span_with_send_default_pii_records_input_and_output\n0.17s call     tests/tracing/test_span_decorator_data_collection.py::test_agent_span_omits_system_prompt_when_gen_ai_inputs_collection_disabled\n0.17s call     tests/tracing/test_span_decorator_data_collection.py::test_chat_span_keeps_operation_name_when_gen_ai_inputs_collection_disabled\n0.17s call     tests/tracing/test_span_decorator_data_collection.py::test_chat_span_omits_prompt_messages_when_gen_ai_inputs_collection_disabled\n0.17s call     tests/tracing/test_span_decorator_data_collection.py::test_tool_span_records_input_when_gen_ai_inputs_collection_enabled\n=========================== short test summary info ============================\nFAILED tests/tracing/test_span_decorator_data_collection.py::test_tool_span_with_send_default_pii_records_input_and_output - assert 0 == 1\n +  where 0 = len([])\nFAILED tests/tracing/test_span_decorator_data_collection.py::test_chat_span_keeps_operation_name_when_gen_ai_inputs_collection_disabled - assert 0 == 1\n +  where 0 = len([])\nFAILED tests/tracing/test_span_decorator_data_collection.py::test_chat_span_omits_prompt_messages_when_gen_ai_inputs_collection_disabled - assert 0 == 1\n +  where 0 = len([])\nFAILED tests/tracing/test_span_decorator_data_collection.py::test_agent_span_omits_system_prompt_when_gen_ai_inputs_collection_disabled - assert 0 == 1\n +  where 0 = len([])\nFAILED tests/tracing/test_span_decorator_data_collection.py::test_tool_span_records_input_when_gen_ai_inputs_collection_enabled - assert 0 == 1\n +  where 0 = len([])\nFAILED tests/tracing/test_span_decorator_data_collection.py::test_tool_span_records_output_when_gen_ai_outputs_collection_enabled - assert 0 == 1\n +  where 0 = len([])\nFAILED tests/tracing/test_span_decorator_data_collection.py::test_async_tool_span_records_input_and_output_when_gen_ai_collection_enabled - assert 0 == 1\n +  where 0 = len([])\n============================== 7 failed in 1.46s ===============================\n"
+    },
+    "gold": {
+      "state": "Completed",
+      "detail": "en_gen_ai_collection_enabled\n    span = _span_with_op(events, OP.GEN_AI_EXECUTE_TOOL)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/tracing/test_span_decorator_data_collection.py:11: in _span_with_op\n    assert len(spans) == 1\nE   assert 0 == 1\nE    +  where 0 = len([])\n----------------- generated xml file: /blamingo-out/junit.xml ------------------\n============================= slowest 5 durations ==============================\n0.23s call     tests/tracing/test_span_decorator_data_collection.py::test_tool_span_with_send_default_pii_records_input_and_output\n0.17s call     tests/tracing/test_span_decorator_data_collection.py::test_chat_span_keeps_operation_name_when_gen_ai_inputs_collection_disabled\n0.17s call     tests/tracing/test_span_decorator_data_collection.py::test_tool_span_records_output_when_gen_ai_outputs_collection_enabled\n0.17s call     tests/tracing/test_span_decorator_data_collection.py::test_chat_span_omits_prompt_messages_when_gen_ai_inputs_collection_disabled\n0.17s call     tests/tracing/test_span_decorator_data_collection.py::test_tool_span_records_input_when_gen_ai_inputs_collection_enabled\n=========================== short test summary info ============================\nFAILED tests/tracing/test_span_decorator_data_collection.py::test_tool_span_with_send_default_pii_records_input_and_output - assert 0 == 1\n +  where 0 = len([])\nFAILED tests/tracing/test_span_decorator_data_collection.py::test_chat_span_keeps_operation_name_when_gen_ai_inputs_collection_disabled - assert 0 == 1\n +  where 0 = len([])\nFAILED tests/tracing/test_span_decorator_data_collection.py::test_chat_span_omits_prompt_messages_when_gen_ai_inputs_collection_disabled - assert 0 == 1\n +  where 0 = len([])\nFAILED tests/tracing/test_span_decorator_data_collection.py::test_agent_span_omits_system_prompt_when_gen_ai_inputs_collection_disabled - assert 0 == 1\n +  where 0 = len([])\nFAILED tests/tracing/test_span_decorator_data_collection.py::test_tool_span_records_input_when_gen_ai_inputs_collection_enabled - assert 0 == 1\n +  where 0 = len([])\nFAILED tests/tracing/test_span_decorator_data_collection.py::test_tool_span_records_output_when_gen_ai_outputs_collection_enabled - assert 0 == 1\n +  where 0 = len([])\nFAILED tests/tracing/test_span_decorator_data_collection.py::test_async_tool_span_records_input_and_output_when_gen_ai_collection_enabled - assert 0 == 1\n +  where 0 = len([])\n============================== 7 failed in 1.47s ===============================\n"
+    }
+  },
+  "usd": 1.302992
+}

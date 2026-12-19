@@ -1,0 +1,346 @@
+{
+  "task_id": "tox-dev__tox-3948",
+  "repo": "tox-dev/tox",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [
+      {
+        "path": "src/tox/tox_env/api.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/tox/tox_env/python/virtual_env/package/pyproject.py",
+        "reason": "ForSize"
+      },
+      {
+        "path": "src/tox/config/sets.py",
+        "reason": "ForSize"
+      }
+    ],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "With regard to fixes, I *think* the best suggestion is to forbid setting `constraints` at the same time as the `constrain_package_deps` / `use_frozen_constraints` or ignore the latter if the former is set (likely with a warning).",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "TicketOffersAChoice",
+        "topic": "The ticket offers a choice: With regard to fixes, I *think* the best suggestion is to forbid setting `constraints` at the same time as the `constrain_package_deps` / `use_frozen_constraints` or ignore the latter if the former is set (likely with a warning).",
+        "choices": [
+          "Raise an error when constraints is combined with constrain_package_deps/use_frozen_constraints",
+          "Ignore constrain_package_deps/use_frozen_constraints when constraints is set, likely with a warning"
+        ],
+        "asked": "Settled",
+        "said": "AChoice",
+        "choice": "Ignore constrain_package_deps/use_frozen_constraints when constraints is set, likely with a warning",
+        "quote": "When the `constraints` config option is set, tox will skip generating/applying the auto-generated constraints file and log a warning that `constrain_package_deps` is being ignored.",
+        "quote_from": [
+          "IssueComment"
+        ],
+        "name": "Q1"
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Recreate behaviour when the options are toggled",
+        "choices": [
+          "Keep the current behaviour: changing the configured constraint options or constraint files still recreates the env, even when the options are being ignored.",
+          "Do not recreate the environment when the ignored flags change while `constraints` is set. Record their effective (disabled) values in the install cache."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Warning message text",
+        "choices": [
+          "\"constrain_package_deps and use_frozen_constraints are ignored because constraints is set; the constraints file already applies to package dependencies\", prefixed with the env name like other env logs.",
+          "\"constrain_package_deps (and use_frozen_constraints) ignored because constraints is set; constraints already apply to package dependencies\". Mention use_frozen_constraints only if it is also enabled. Prefix with the env name, as other env messages are."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      },
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "When the warning fires",
+        "choices": [
+          "Only when `constraints` is non-empty and `constrain_package_deps` is true. `use_frozen_constraints` alone has no effect today, so it does not trigger a warning.",
+          "Warn only if at least one of `constrain_package_deps` / `use_frozen_constraints` is true while `constraints` is set. `use_frozen_constraints` alone (no effect anyway) also gets the warning when true."
+        ],
+        "asked": "OverTheLimit",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Config display",
+        "choices": [
+          "`tox config` keeps showing the values the user configured for `constrain_package_deps` and `use_frozen_constraints`. The override is only reported through the runtime warning."
+        ]
+      },
+      {
+        "topic": "Forbid or ignore when `constraints` is combined with `constrain_package_deps`",
+        "choices": [
+          "Do not error. When `constraints` is non-empty, ignore `constrain_package_deps` and `use_frozen_constraints` and log a warning; the env still runs."
+        ]
+      },
+      {
+        "topic": "Generated env constraints file",
+        "choices": [
+          "While the conflict applies, do not write `<envdir>/constraints.txt` and do not freeze installed deps."
+        ]
+      },
+      {
+        "topic": "Leftover constraints file from an earlier run",
+        "choices": [
+          "Never pass `-c<envdir>/constraints.txt` while `constraints` is set, even if the file is left over from an earlier run."
+        ]
+      },
+      {
+        "topic": "Merging deps-only pins into the constraints",
+        "choices": [
+          "Do not merge `deps` pins with the user constraints file (YAGNI, as the ticket suggests)."
+        ]
+      },
+      {
+        "topic": "Recreation when `constraints` is added or removed",
+        "choices": [
+          "Keep the existing behaviour: changed constraints trigger a recreate, with the existing \"changed constraint(s)\" message."
+        ]
+      },
+      {
+        "topic": "Scope across package types",
+        "choices": [
+          "Apply the same rule wherever package_deps are installed, including the `deps-only` package type and editable or wheel packages. The package itself is still installed without constraints."
+        ]
+      },
+      {
+        "topic": "Warning level and frequency",
+        "choices": [
+          "Log at WARNING level, once per environment per tox invocation, at the point deps are installed."
+        ]
+      },
+      {
+        "topic": "What counts as `constraints` being set",
+        "choices": [
+          "Only the tox `constraints` option with at least one entry. An empty value, `-c` lines inside `deps`, and the PIP_CONSTRAINT environment variable do not count."
+        ]
+      },
+      {
+        "topic": "install_package_deps command line",
+        "choices": [
+          "Contains only the user's `-c <constraints file>` once, with no duplicate tox-generated `-c`."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "Q1",
+        "basis": "Answered",
+        "text": "The ticket offers a choice: With regard to fixes, I *think* the best suggestion is to forbid setting `constraints` at the same time as the `constrain_package_deps` / `use_frozen_constraints` or ignore the latter if the former is set (likely with a warning). The people of the change settled it: Ignore constrain_package_deps/use_frozen_constraints when constraints is set, likely with a warning In their words: \"When the `constraints` config option is set, tox will skip generating/applying the auto-generated constraints file and log a warning that `constrain_package_deps` is being ignored.\""
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/tox_env/python/pip/test_pip_constraints_option_conflict.py": "from __future__ import annotations\n\nfrom pathlib import Path\nfrom typing import TYPE_CHECKING, Any\n\nif TYPE_CHECKING:\n    from tox.pytest import ToxProjectCreator\n\nPYPROJECT = \"\"\"\\\n[build-system]\nrequires = [\"hatchling\"]\nbuild-backend = \"hatchling.build\"\n\n[project]\nname = \"foo\"\nversion = \"0.1.0\"\ndependencies = [\"requests\"]\n\"\"\"\n\nCONSTRAINTS = \"packaging==24.2\\nrequests==2.31.0\\n\"\n\n\ndef make_ini(*, user_constraints: bool, constrain: bool, frozen: bool = False) -> str:\n    lines = [\"[testenv]\", \"package = deps-only\", \"deps =\", \"    packaging\"]\n    if user_constraints:\n        lines.append(\"constraints = constraints.txt\")\n    lines.append(f\"constrain_package_deps = {'true' if constrain else 'false'}\")\n    if frozen:\n        lines.append(\"use_frozen_constraints = true\")\n    return \"\\n\".join(lines) + \"\\n\"\n\n\ndef run_project(tox_project: ToxProjectCreator, ini: str, *, with_constraints_file: bool = True) -> Any:\n    files = {\"tox.ini\": ini, \"pyproject.toml\": PYPROJECT}\n    if with_constraints_file:\n        files[\"constraints.txt\"] = CONSTRAINTS\n    proj = tox_project(files)\n    seen: list[Any] = []\n\n    def handle(request: Any) -> int:\n        seen.append(request)\n        return 0\n\n    proj.patch_execute(handle)\n    result = proj.run(\"r\", \"-e\", \"py\")\n    return proj, result, seen\n\n\ndef commands_for(seen: list[Any], run_id: str) -> list[list[str]]:\n    return [list(request.cmd) for request in seen if request.run_id == run_id]\n\n\ndef constraint_targets(cmd: list[str], root: Path) -> list[Path]:\n    targets: list[str] = []\n    for at, arg in enumerate(cmd):\n        if arg in {\"-c\", \"--constraint\"} and at + 1 < len(cmd):\n            targets.append(cmd[at + 1])\n        elif arg.startswith(\"--constraint=\"):\n            targets.append(arg[len(\"--constraint=\") :])\n        elif arg.startswith(\"-c\") and len(arg) > 2:\n            targets.append(arg[2:])\n    result: list[Path] = []\n    for target in targets:\n        path = Path(target)\n        if not path.is_absolute():\n            path = root / path\n        result.append(path.resolve())\n    return result\n\n\ndef option_warning_lines(result: Any) -> list[str]:\n    text = f\"{result.out}\\n{result.err}\"\n    return [line for line in text.splitlines() if \"constrain_package_deps\" in line]\n\n\ndef test_user_constraints_applied_once_to_package_deps(tox_project: ToxProjectCreator) -> None:\n    \"\"\"With constraints and constrain_package_deps both set, the package deps install uses only the user constraints file once.\n\n    Checks the answer on: Q1\n    \"\"\"\n    proj, result, seen = run_project(tox_project, make_ini(user_constraints=True, constrain=True))\n    result.assert_success()\n    package_deps = commands_for(seen, \"install_package_deps\")\n    assert len(package_deps) == 1\n    assert \"requests\" in package_deps[0]\n    targets = constraint_targets(package_deps[0], proj.path)\n    assert targets == [(proj.path / \"constraints.txt\").resolve()]\n\n\ndef test_auto_file_not_written_when_user_constraints_set(tox_project: ToxProjectCreator) -> None:\n    \"\"\"With constraints and constrain_package_deps both set, no generated constraints file is written in the env dir.\n\n    Checks the answer on: Q1\n    \"\"\"\n    proj, result, _ = run_project(tox_project, make_ini(user_constraints=True, constrain=True))\n    result.assert_success()\n    assert not (proj.path / \".tox\" / \"py\" / \"constraints.txt\").exists()\n\n\ndef test_warning_logged_when_user_constraints_set(tox_project: ToxProjectCreator) -> None:\n    \"\"\"With constraints and constrain_package_deps both set, tox warns that constrain_package_deps is being ignored.\n\n    Checks the answer on: Q1\n    \"\"\"\n    _, result, _ = run_project(tox_project, make_ini(user_constraints=True, constrain=True))\n    result.assert_success()\n    lines = [line for line in option_warning_lines(result) if \"ignor\" in line.lower()]\n    assert lines\n\n\ndef test_frozen_mode_skipped_when_user_constraints_set(tox_project: ToxProjectCreator) -> None:\n    \"\"\"With constraints set and use_frozen_constraints on, no frozen constraints file is made or passed to the package deps install.\n\n    Checks the answer on: Q1\n    \"\"\"\n    proj, result, seen = run_project(tox_project, make_ini(user_constraints=True, constrain=True, frozen=True))\n    result.assert_success()\n    assert not (proj.path / \".tox\" / \"py\" / \"constraints.txt\").exists()\n    package_deps = commands_for(seen, \"install_package_deps\")\n    assert len(package_deps) == 1\n    targets = constraint_targets(package_deps[0], proj.path)\n    assert targets == [(proj.path / \"constraints.txt\").resolve()]\n\n\ndef test_user_constraints_alone_apply_once_to_pkg_deps(tox_project: ToxProjectCreator) -> None:\n    \"\"\"With only constraints set, both installs use the user constraints file once and no generated file appears.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    proj, result, seen = run_project(tox_project, make_ini(user_constraints=True, constrain=False))\n    result.assert_success()\n    user_file = (proj.path / \"constraints.txt\").resolve()\n    deps = commands_for(seen, \"install_deps\")\n    assert len(deps) == 1\n    assert constraint_targets(deps[0], proj.path) == [user_file]\n    package_deps = commands_for(seen, \"install_package_deps\")\n    assert len(package_deps) == 1\n    assert \"requests\" in package_deps[0]\n    assert constraint_targets(package_deps[0], proj.path) == [user_file]\n    assert not (proj.path / \".tox\" / \"py\" / \"constraints.txt\").exists()\n    assert option_warning_lines(result) == []\n\n\ndef test_auto_file_still_used_without_user_constraints(tox_project: ToxProjectCreator) -> None:\n    \"\"\"With only constrain_package_deps set, the generated constraints file is written and passed to the package deps install.\n\n    Checks the answer on: Q1\n    Guards existing behaviour.\n    \"\"\"\n    proj, result, seen = run_project(\n        tox_project, make_ini(user_constraints=False, constrain=True), with_constraints_file=False\n    )\n    result.assert_success()\n    env_file = proj.path / \".tox\" / \"py\" / \"constraints.txt\"\n    assert env_file.exists()\n    assert \"packaging\" in env_file.read_text()\n    package_deps = commands_for(seen, \"install_package_deps\")\n    assert len(package_deps) == 1\n    assert constraint_targets(package_deps[0], proj.path) == [env_file.resolve()]\n    assert option_warning_lines(result) == []\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/tox_env/python/pip/test_pip_constraints_option_conflict.py::test_user_constraints_applied_once_to_package_deps",
+      "behaviour": "With constraints and constrain_package_deps both set, the package deps install uses only the user constraints file once.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/pip/test_pip_constraints_option_conflict.py::test_auto_file_not_written_when_user_constraints_set",
+      "behaviour": "With constraints and constrain_package_deps both set, no generated constraints file is written in the env dir.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/pip/test_pip_constraints_option_conflict.py::test_warning_logged_when_user_constraints_set",
+      "behaviour": "With constraints and constrain_package_deps both set, tox warns that constrain_package_deps is being ignored.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/pip/test_pip_constraints_option_conflict.py::test_frozen_mode_skipped_when_user_constraints_set",
+      "behaviour": "With constraints set and use_frozen_constraints on, no frozen constraints file is made or passed to the package deps install.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/pip/test_pip_constraints_option_conflict.py::test_user_constraints_alone_apply_once_to_pkg_deps",
+      "behaviour": "With only constraints set, both installs use the user constraints file once and no generated file appears.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/tox_env/python/pip/test_pip_constraints_option_conflict.py::test_auto_file_still_used_without_user_constraints",
+      "behaviour": "With only constrain_package_deps set, the generated constraints file is written and passed to the package deps install.",
+      "answer": "Q1",
+      "basis": "Answered",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Passed",
+      "engine_grade": "Passed",
+      "shape": "NotChecked"
+    }
+  ],
+  "edits": {
+    "state": "NotRunVerdictNotPassed",
+    "noticed": 0,
+    "unnoticed": 0,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [],
+    "left_out": [],
+    "not_edited": []
+  },
+  "spend": {
+    "calls": 8,
+    "usd": 1.100896,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 8,
+        "usd": 1.100896
+      }
+    }
+  },
+  "shape": {
+    "proposed": [],
+    "state": "NothingProposed",
+    "faults": [],
+    "agreed": "NotProposed"
+  }
+}

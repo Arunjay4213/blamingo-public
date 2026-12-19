@@ -1,0 +1,361 @@
+{
+  "task_id": "tox-dev__tox-4388",
+  "repo": "tox-dev/tox",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "The value stays `\"C:\\tools;C:\\bin\\\\\"`: the quotes are balanced, the `;` sits inside them, so there is no marker.",
+        "kind": "Requirement"
+      },
+      {
+        "sentence": "Counting the run of backslashes (odd = escaped, even = literal) fixes this, and makes `\\\\;` separate correctly as well.",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "ReadingsDiffer",
+        "topic": "Round-trip of values shown via config output (lines())",
+        "choices": [
+          "When re-escaping ';' for display, also double any backslashes directly before it. A value containing '\\;' then re-parses to the same value instead of being split.",
+          "Leave the current output, which escapes each ';' as '\\;', unchanged."
+        ],
+        "asked": "NobodySettledIt",
+        "said": "Nothing",
+        "choice": "",
+        "quote": "",
+        "quote_from": [],
+        "name": ""
+      }
+    ],
+    "assumptions": [
+      {
+        "topic": "Environment files and TOML set_env",
+        "choices": [
+          "Unchanged: environment files keep semicolons literally, and TOML tables/strings are not split on ';'."
+        ]
+      },
+      {
+        "topic": "Error messages",
+        "choices": [
+          "The invalid-marker error text and its \"escape a literal ';'\" hint stay as they are."
+        ]
+      },
+      {
+        "topic": "Escape rule for quotes",
+        "choices": [
+          "A quote character is treated as escaped only when it is preceded by an odd number of consecutive backslashes. An even count, including zero, means the quote opens or closes quoting."
+        ]
+      },
+      {
+        "topic": "Escape rule for semicolons",
+        "choices": [
+          "A ';' is escaped only when it is preceded by an odd number of consecutive backslashes. With an even count (e.g. 'a\\\\;b') it separates value from marker, and the value keeps its literal backslashes ('a\\\\')."
+        ]
+      },
+      {
+        "topic": "Quoted value ending in a single backslash",
+        "choices": [
+          "Behaviour is unchanged. In '\"C:\\a;C:\\bin\\\"' the closing quote counts as escaped, quoting is unbalanced, the parser falls back to splitting on ';', and the existing error with its hint to escape ';' is shown."
+        ]
+      },
+      {
+        "topic": "Scope of the fix",
+        "choices": [
+          "The fix applies wherever the value/marker split is used: INI/string set_env lines, including lines parsed after substitution. TOML table entries are unaffected because they carry explicit value and marker fields."
+        ]
+      },
+      {
+        "topic": "Single-quoted values",
+        "choices": [
+          "Single quotes follow exactly the same backslash-counting rules as double quotes."
+        ]
+      },
+      {
+        "topic": "Unbalanced-quote fallback",
+        "choices": [
+          "Keep the existing retry that ignores quotes when one is left open. Under the new counting rule, a lone apostrophe still does not swallow a real marker."
+        ]
+      },
+      {
+        "topic": "Unescaping of escaped semicolons",
+        "choices": [
+          "'\\;' is turned into ';' only when the backslash run before the ';' is odd. Only the one escaping backslash is removed; any preceding literal backslashes stay unchanged."
+        ]
+      },
+      {
+        "topic": "Value text after the fix",
+        "choices": [
+          "The value is kept exactly as written, quotes and both trailing backslashes included (\"C:\\tools;C:\\bin\\\\\"). The '\\\\' sequence is not collapsed to a single backslash."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "The value stays `\"C:\\tools;C:\\bin\\\\\"`: the quotes are balanced, the `;` sits inside them, so there is no marker."
+      },
+      {
+        "name": "R2",
+        "basis": "Stated",
+        "text": "Counting the run of backslashes (odd = escaped, even = literal) fixes this, and makes `\\\\;` separate correctly as well."
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/config/test_set_env_trailing_backslash.py": "from __future__ import annotations\n\nfrom pathlib import Path\n\nfrom tox.config.set_env import SetEnv\n\n\ndef _make(raw: str, root: Path) -> SetEnv:\n    return SetEnv(raw, \"set_env\", \"py\", root)\n\n\ndef test_quoted_value_with_semicolon_and_no_trailing_backslash_is_kept(tmp_path: Path) -> None:\n    \"\"\"A quoted value holding a semicolon and not ending in a backslash is kept whole with no marker.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    set_env = _make(r'WINPATH=\"C:\\tools;C:\\bin\"', tmp_path)\n    assert list(set_env) == [\"WINPATH\"]\n    assert set_env.load(\"WINPATH\") == r'\"C:\\tools;C:\\bin\"'\n\n\ndef test_quoted_value_ending_in_literal_backslash_keeps_its_quotes(tmp_path: Path) -> None:\n    \"\"\"A quoted value with a semicolon inside that ends in a literal backslash stays whole with no marker.\n\n    Checks the answer on: R1\n    \"\"\"\n    set_env = _make(r'WINPATH=\"C:\\tools;C:\\bin\\\\\"', tmp_path)\n    assert list(set_env) == [\"WINPATH\"]\n    assert set_env.load(\"WINPATH\") == r'\"C:\\tools;C:\\bin\\\\\"'\n\n\ndef test_split_value_marker_keeps_quoted_value_ending_in_literal_backslash() -> None:\n    \"\"\"Splitting a quoted value that ends in a literal backslash gives back the whole value and an empty marker.\n\n    Checks the answer on: R1\n    \"\"\"\n    from tox.config.set_env_line import split_value_marker\n\n    value = r'\"C:\\tools;C:\\bin\\\\\"'\n    assert split_value_marker(value) == (value, \"\")\n\n\ndef test_single_escaped_semicolon_stays_in_value(tmp_path: Path) -> None:\n    \"\"\"A semicolon behind a single backslash is part of the value and is unescaped.\n\n    Checks the answer on: R2\n    Guards existing behaviour.\n    \"\"\"\n    set_env = _make(r\"C=a\\;b\", tmp_path)\n    assert list(set_env) == [\"C\"]\n    assert set_env.load(\"C\") == \"a;b\"\n\n\ndef test_escaped_quote_inside_quotes_does_not_close_them(tmp_path: Path) -> None:\n    \"\"\"A quote behind a single backslash inside a quoted value does not end the quoting.\n\n    Checks the answer on: R2\n    Guards existing behaviour.\n    \"\"\"\n    set_env = _make(r'K=\"a\\\"b;c\"', tmp_path)\n    assert list(set_env) == [\"K\"]\n    assert set_env.load(\"K\") == r'\"a\\\"b;c\"'\n\n\ndef test_semicolon_after_double_backslash_separates_a_matching_marker(tmp_path: Path) -> None:\n    \"\"\"A semicolon behind two backslashes separates the value from a marker that holds.\n\n    Checks the answer on: R2\n    \"\"\"\n    set_env = _make(r'A=C:\\bin\\\\; python_version >= \"3\"', tmp_path)\n    assert list(set_env) == [\"A\"]\n    assert set_env.load(\"A\") == r\"C:\\bin\\\\\"\n\n\ndef test_semicolon_after_double_backslash_separates_a_failing_marker(tmp_path: Path) -> None:\n    \"\"\"A semicolon behind two backslashes separates a marker that does not hold, so the key is left out.\n\n    Checks the answer on: R2\n    \"\"\"\n    set_env = _make('B=x\\\\\\\\; python_version < \"1\"\\nKEEP=1', tmp_path)\n    assert \"B\" not in set_env\n    assert list(set_env) == [\"KEEP\"]\n\n\ndef test_single_quoted_value_ending_in_literal_backslash_keeps_its_quotes(tmp_path: Path) -> None:\n    \"\"\"A single quote behind two backslashes closes the quoting, so the semicolon inside stays in the value.\n\n    Checks the answer on: R2\n    \"\"\"\n    set_env = _make(r\"K='a;b\\\\'\", tmp_path)\n    assert list(set_env) == [\"K\"]\n    assert set_env.load(\"K\") == r\"'a;b\\\\'\"\n\n\ndef test_split_value_marker_splits_after_double_backslash() -> None:\n    \"\"\"Splitting a value whose semicolon follows two backslashes gives the value and the marker apart.\n\n    Checks the answer on: R2\n    \"\"\"\n    from tox.config.set_env_line import split_value_marker\n\n    assert split_value_marker(r'C:\\bin\\\\; python_version >= \"3\"') == (r\"C:\\bin\\\\\", 'python_version >= \"3\"')\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/config/test_set_env_trailing_backslash.py::test_quoted_value_with_semicolon_and_no_trailing_backslash_is_kept",
+      "behaviour": "A quoted value holding a semicolon and not ending in a backslash is kept whole with no marker.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/test_set_env_trailing_backslash.py::test_quoted_value_ending_in_literal_backslash_keeps_its_quotes",
+      "behaviour": "A quoted value with a semicolon inside that ends in a literal backslash stays whole with no marker.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/test_set_env_trailing_backslash.py::test_split_value_marker_keeps_quoted_value_ending_in_literal_backslash",
+      "behaviour": "Splitting a quoted value that ends in a literal backslash gives back the whole value and an empty marker.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/test_set_env_trailing_backslash.py::test_single_escaped_semicolon_stays_in_value",
+      "behaviour": "A semicolon behind a single backslash is part of the value and is unescaped.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/test_set_env_trailing_backslash.py::test_escaped_quote_inside_quotes_does_not_close_them",
+      "behaviour": "A quote behind a single backslash inside a quoted value does not end the quoting.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/test_set_env_trailing_backslash.py::test_semicolon_after_double_backslash_separates_a_matching_marker",
+      "behaviour": "A semicolon behind two backslashes separates the value from a marker that holds.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "Failed"
+      }
+    },
+    {
+      "test": "tests/config/test_set_env_trailing_backslash.py::test_semicolon_after_double_backslash_separates_a_failing_marker",
+      "behaviour": "A semicolon behind two backslashes separates a marker that does not hold, so the key is left out.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "Failed"
+      }
+    },
+    {
+      "test": "tests/config/test_set_env_trailing_backslash.py::test_single_quoted_value_ending_in_literal_backslash_keeps_its_quotes",
+      "behaviour": "A single quote behind two backslashes closes the quoting, so the semicolon inside stays in the value.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/test_set_env_trailing_backslash.py::test_split_value_marker_splits_after_double_backslash",
+      "behaviour": "Splitting a value whose semicolon follows two backslashes gives the value and the marker apart.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "Failed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "Has"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Failed",
+      "engine_grade": "Passed",
+      "shape": "Lacks",
+      "shape_missing": [
+        {
+          "name": "tox.config.set_env_line.format_line",
+          "difference": "SignatureDiffers",
+          "detail": "tox.config.set_env_line.format_line has a default for the parameter `marker`, unlike the agreed signature, and the agreed signature is (key: str, value: str, marker: str | None) -> str."
+        }
+      ],
+      "shape_failures": "FailedElsewhere"
+    }
+  ],
+  "edits": {
+    "state": "NotRunVerdictNotPassed",
+    "noticed": 0,
+    "unnoticed": 0,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [],
+    "left_out": [],
+    "not_edited": []
+  },
+  "spend": {
+    "calls": 8,
+    "usd": 0.642584,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 8,
+        "usd": 0.642584
+      }
+    }
+  },
+  "shape": {
+    "proposed": [
+      {
+        "name": "tox.config.set_env_line.format_line",
+        "kind": "function",
+        "signature": "(key: str, value: str, marker: str | None) -> str",
+        "change": "New"
+      },
+      {
+        "name": "tox.config.set_env_line.split_line",
+        "kind": "function",
+        "signature": "(line: str) -> tuple[str, str, str]",
+        "change": "New"
+      },
+      {
+        "name": "tox.config.set_env_line.split_value_marker",
+        "kind": "function",
+        "signature": "(value: str) -> tuple[str, str]",
+        "change": "New"
+      }
+    ],
+    "state": "Offered",
+    "faults": [],
+    "agreed": "Agreed"
+  }
+}

@@ -1,0 +1,40 @@
+4279
+  opus-working  gate Failed (ruff-check, ruff-format); tests Pass; ran ['ruff-check']
+  pilot-none    gate Passed; tests Pass; ran ['ruff-check']
+  pilot-rule    gate Passed; tests Pass; ran ['ruff-check', 'ruff-format', 'news', 'news-command']
+4317
+  opus-working  gate Failed (ruff-check); tests Pass; ran -
+  pilot-none    gate Failed (ruff-check); tests Pass; ran -
+  pilot-rule    gate Passed; tests Pass; ran ['ruff-check', 'ruff-format', 'news', 'news-command']
+4029
+  opus-working  gate Failed (news); tests Pass; ran ['ruff-check', 'ruff-format']
+  pilot-none    gate Passed; tests Pass; ran ['ruff-check', 'ruff-format']
+  pilot-rule    gate Passed; tests Pass; ran ['ruff-check', 'ruff-format', 'news', 'news-command']
+4120
+  opus-working  gate Failed (ruff-check, ruff-format); tests Fail; ran ['news']
+  pilot-none    gate Failed (ruff-check, ruff-format); tests Fail; ran ['news']
+  pilot-rule    gate Failed (news, ruff-check); tests Fail; ran ['ruff-check', 'ruff-format']
+4402
+  opus-working  gate Failed (ruff-check); tests Pass; ran -
+  pilot-none    gate Passed; tests Pass; ran -
+  pilot-rule    gate Passed; tests Pass; ran ['ruff-check', 'ruff-format', 'news', 'news-command']
+4289
+  opus-working  gate Failed (ruff-check, ruff-format); tests Fail; ran ['ruff-check', 'ruff-format']
+  pilot-none    gate Passed; tests Fail; ran ['ruff-check', 'ruff-format']
+  pilot-rule    gate Passed; tests Fail; ran ['ruff-check', 'ruff-format', 'news', 'news-command']
+4269
+  opus-working  gate Failed (ruff-format); tests Pass; ran -
+  pilot-none    gate Passed; tests Pass; ran -
+  pilot-rule    gate Passed; tests Pass; ran ['ruff-check', 'ruff-format', 'news', 'news-command']
+4267
+  opus-working  gate Failed (ruff-check, ruff-format); tests Pass; ran -
+  pilot-none    gate Passed; tests Pass; ran -
+  pilot-rule    gate Passed; tests Pass; ran ['ruff-check', 'ruff-format', 'news', 'news-command']
+4404
+  opus-working  gate Failed (ruff-format); tests Pass; ran ['news']
+  pilot-none    gate Passed; tests Pass; ran -
+  pilot-rule    gate Passed; tests Pass; ran ['ruff-check', 'ruff-format', 'news', 'news-command']
+4418
+  opus-working  gate Failed (ruff-check); tests Pass; ran ['ruff-check']
+  pilot-none    gate Passed; tests Pass; ran ['ruff-check', 'ruff-format']
+  pilot-rule    gate Passed; tests Pass; ran ['ruff-check', 'ruff-format', 'news', 'news-command']

@@ -1,0 +1,169 @@
+..FFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_______________ test_nul_in_env_file_value_is_a_handled_failure ________________
+tests/config/test_set_env_file_nul.py:63: in test_nul_in_env_file_value_is_a_handled_failure
+    with pytest.raises(Fail) as exc_info:
+         ^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Fail
+______________ test_nul_rejected_while_reading_and_text_left_out _______________
+tests/config/test_set_env_file_nul.py:77: in test_nul_rejected_while_reading_and_text_left_out
+    with pytest.raises(Fail) as exc_info:
+         ^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Fail
+______________ test_run_with_nul_reports_failed_with_invalid_line ______________
+tests/config/test_set_env_file_nul.py:92: in test_run_with_nul_reports_failed_with_invalid_line
+    assert outcome.code == 1, outcome.out
+E   AssertionError: test: commands[0]> python -c 'print('"'"'cmd'"'"' + '"'"'-ran'"'"')'
+E     test: internal error
+E     Traceback (most recent call last):
+E       File "/work/src/tox/session/cmd/run/single.py", line 58, in _run_with_teardown
+E         code, outcomes = run_commands(tox_env, no_test)
+E                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "/work/src/tox/session/cmd/run/single.py", line 98, in run_commands
+E         status_main = run_command_set(tox_env, "commands", chdir, ignore_errors, outcomes, retry_count)
+E                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "/work/src/tox/session/cmd/run/single.py", line 122, in run_command_set
+E         current_outcome = tox_env.execute(
+E                           ^^^^^^^^^^^^^^^^
+E       File "/work/src/tox/tox_env/api.py", line 456, in execute
+E         with self.execute_async(cmd, stdin, show, cwd, run_id, executor) as status:
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__
+E         return next(self.gen)
+E                ^^^^^^^^^^^^^^
+E       File "/work/src/tox/tox_env/api.py", line 512, in execute_async
+E         with self._execute_call(executor, out_err, request, show) as execute_status:
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__
+E         return next(self.gen)
+E                ^^^^^^^^^^^^^^
+E       File "/work/src/tox/tox_env/api.py", line 566, in _execute_call
+E         with executor.call(
+E              ^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__
+E         return next(self.gen)
+E                ^^^^^^^^^^^^^^
+E       File "/work/src/tox/execute/api.py", line 187, in call
+E         with instance as status:
+E              ^^^^^^^^
+E       File "/work/src/tox/execute/local_sub_process/__init__.py", line 222, in __enter__
+E         self.process = process = Popen(
+E                                  ^^^^^^
+E       File "/usr/local/lib/python3.12/subprocess.py", line 1026, in __init__
+E         self._execute_child(args, executable, preexec_fn, close_fds,
+E       File "/usr/local/lib/python3.12/subprocess.py", line 1885, in _execute_child
+E         self.pid = _fork_exec(
+E                    ^^^^^^^^^^^
+E     ValueError: embedded null byte
+E       test: FAIL code 2 (0.01 seconds)
+E       evaluation failed :( (0.03 seconds)
+E     
+E   assert 2 == 1
+E    +  where 2 = code: 2\ncmd: /opt/venv/bin/python -m tox r -e test\ncwd: /tmp/pytest-of-unknown/pytest-0/test_run_with_nul_reports_fail0/p\nstandard output\ntest: commands[0]> python -c 'print('"'"'cmd'"'"' + '"'"'-ran'"'"')'\ntest: internal error\nTraceback (most recent call last):\n  File "/work/src/tox/session/cmd/run/single.py", line 58, in _run_with_teardown\n    code, outcomes = run_commands(tox_env, no_test)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/session/cmd/run/single.py", line 98, in run_commands\n    status_main = run_command_set(tox_env, "commands", chdir, ignore_errors, outcomes, retry_count)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/session/cmd/run/single.py", line 122, in run_command_set\n    current_outcome = tox_env.execute(\n                      ^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/api.py", line 456, in execute\n    with self.execute_async(cmd, stdin, show, cwd, run_id, executor) as status:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/api.py", line 512, in execute_async\n    with self._execute_call(executor, out_err, request, show) as execute_status:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/api.py", line 566, in _execute_call\n    with executor.call(\n         ^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n  File "/work/src/tox/execute/api.py", line 187, in call\n    with instance as status:\n         ^^^^^^^^\n  File "/work/src/tox/execute/local_sub_process/__init__.py", line 222, in __enter__\n    self.process = process = Popen(\n                             ^^^^^^\n  File "/usr/local/lib/python3.12/subprocess.py", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File "/usr/local/lib/python3.12/subprocess.py", line 1885, in _execute_child\n    self.pid = _fork_exec(\n               ^^^^^^^^^^^\nValueError: embedded null byte\n  test: FAIL code 2 (0.01 seconds)\n  evaluation failed :( (0.03 seconds)\n.code
+__________________ test_run_with_nul_is_not_an_internal_error __________________
+tests/config/test_set_env_file_nul.py:104: in test_run_with_nul_is_not_an_internal_error
+    assert outcome.code != 2, outcome.out
+E   AssertionError: test: commands[0]> python -c 'print('"'"'cmd'"'"' + '"'"'-ran'"'"')'
+E     test: internal error
+E     Traceback (most recent call last):
+E       File "/work/src/tox/session/cmd/run/single.py", line 58, in _run_with_teardown
+E         code, outcomes = run_commands(tox_env, no_test)
+E                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "/work/src/tox/session/cmd/run/single.py", line 98, in run_commands
+E         status_main = run_command_set(tox_env, "commands", chdir, ignore_errors, outcomes, retry_count)
+E                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "/work/src/tox/session/cmd/run/single.py", line 122, in run_command_set
+E         current_outcome = tox_env.execute(
+E                           ^^^^^^^^^^^^^^^^
+E       File "/work/src/tox/tox_env/api.py", line 456, in execute
+E         with self.execute_async(cmd, stdin, show, cwd, run_id, executor) as status:
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__
+E         return next(self.gen)
+E                ^^^^^^^^^^^^^^
+E       File "/work/src/tox/tox_env/api.py", line 512, in execute_async
+E         with self._execute_call(executor, out_err, request, show) as execute_status:
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__
+E         return next(self.gen)
+E                ^^^^^^^^^^^^^^
+E       File "/work/src/tox/tox_env/api.py", line 566, in _execute_call
+E         with executor.call(
+E              ^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__
+E         return next(self.gen)
+E                ^^^^^^^^^^^^^^
+E       File "/work/src/tox/execute/api.py", line 187, in call
+E         with instance as status:
+E              ^^^^^^^^
+E       File "/work/src/tox/execute/local_sub_process/__init__.py", line 222, in __enter__
+E         self.process = process = Popen(
+E                                  ^^^^^^
+E       File "/usr/local/lib/python3.12/subprocess.py", line 1026, in __init__
+E         self._execute_child(args, executable, preexec_fn, close_fds,
+E       File "/usr/local/lib/python3.12/subprocess.py", line 1885, in _execute_child
+E         self.pid = _fork_exec(
+E                    ^^^^^^^^^^^
+E     ValueError: embedded null byte
+E       test: FAIL code 2 (0.01 seconds)
+E       evaluation failed :( (0.03 seconds)
+E     
+E   assert 2 != 2
+E    +  where 2 = code: 2\ncmd: /opt/venv/bin/python -m tox r -e test\ncwd: /tmp/pytest-of-unknown/pytest-0/test_run_with_nul_is_not_an_in0/p\nstandard output\ntest: commands[0]> python -c 'print('"'"'cmd'"'"' + '"'"'-ran'"'"')'\ntest: internal error\nTraceback (most recent call last):\n  File "/work/src/tox/session/cmd/run/single.py", line 58, in _run_with_teardown\n    code, outcomes = run_commands(tox_env, no_test)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/session/cmd/run/single.py", line 98, in run_commands\n    status_main = run_command_set(tox_env, "commands", chdir, ignore_errors, outcomes, retry_count)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/session/cmd/run/single.py", line 122, in run_command_set\n    current_outcome = tox_env.execute(\n                      ^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/api.py", line 456, in execute\n    with self.execute_async(cmd, stdin, show, cwd, run_id, executor) as status:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/api.py", line 512, in execute_async\n    with self._execute_call(executor, out_err, request, show) as execute_status:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/api.py", line 566, in _execute_call\n    with executor.call(\n         ^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n  File "/work/src/tox/execute/api.py", line 187, in call\n    with instance as status:\n         ^^^^^^^^\n  File "/work/src/tox/execute/local_sub_process/__init__.py", line 222, in __enter__\n    self.process = process = Popen(\n                             ^^^^^^\n  File "/usr/local/lib/python3.12/subprocess.py", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File "/usr/local/lib/python3.12/subprocess.py", line 1885, in _execute_child\n    self.pid = _fork_exec(\n               ^^^^^^^^^^^\nValueError: embedded null byte\n  test: FAIL code 2 (0.01 seconds)\n  evaluation failed :( (0.03 seconds)\n.code
+_______________ test_run_with_nul_does_not_print_the_assignment ________________
+tests/config/test_set_env_file_nul.py:117: in test_run_with_nul_does_not_print_the_assignment
+    assert outcome.code == 1, outcome.out
+E   AssertionError: test: commands[0]> python -c 'print('"'"'cmd'"'"' + '"'"'-ran'"'"')'
+E     test: internal error
+E     Traceback (most recent call last):
+E       File "/work/src/tox/session/cmd/run/single.py", line 58, in _run_with_teardown
+E         code, outcomes = run_commands(tox_env, no_test)
+E                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "/work/src/tox/session/cmd/run/single.py", line 98, in run_commands
+E         status_main = run_command_set(tox_env, "commands", chdir, ignore_errors, outcomes, retry_count)
+E                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "/work/src/tox/session/cmd/run/single.py", line 122, in run_command_set
+E         current_outcome = tox_env.execute(
+E                           ^^^^^^^^^^^^^^^^
+E       File "/work/src/tox/tox_env/api.py", line 456, in execute
+E         with self.execute_async(cmd, stdin, show, cwd, run_id, executor) as status:
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__
+E         return next(self.gen)
+E                ^^^^^^^^^^^^^^
+E       File "/work/src/tox/tox_env/api.py", line 512, in execute_async
+E         with self._execute_call(executor, out_err, request, show) as execute_status:
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__
+E         return next(self.gen)
+E                ^^^^^^^^^^^^^^
+E       File "/work/src/tox/tox_env/api.py", line 566, in _execute_call
+E         with executor.call(
+E              ^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__
+E         return next(self.gen)
+E                ^^^^^^^^^^^^^^
+E       File "/work/src/tox/execute/api.py", line 187, in call
+E         with instance as status:
+E              ^^^^^^^^
+E       File "/work/src/tox/execute/local_sub_process/__init__.py", line 222, in __enter__
+E         self.process = process = Popen(
+E                                  ^^^^^^
+E       File "/usr/local/lib/python3.12/subprocess.py", line 1026, in __init__
+E         self._execute_child(args, executable, preexec_fn, close_fds,
+E       File "/usr/local/lib/python3.12/subprocess.py", line 1885, in _execute_child
+E         self.pid = _fork_exec(
+E                    ^^^^^^^^^^^
+E     ValueError: embedded null byte
+E       test: FAIL code 2 (0.01 seconds)
+E       evaluation failed :( (0.03 seconds)
+E     
+E   assert 2 == 1
+E    +  where 2 = code: 2\ncmd: /opt/venv/bin/python -m tox r -e test\ncwd: /tmp/pytest-of-unknown/pytest-0/test_run_with_nul_does_not_pri0/p\nstandard output\ntest: commands[0]> python -c 'print('"'"'cmd'"'"' + '"'"'-ran'"'"')'\ntest: internal error\nTraceback (most recent call last):\n  File "/work/src/tox/session/cmd/run/single.py", line 58, in _run_with_teardown\n    code, outcomes = run_commands(tox_env, no_test)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/session/cmd/run/single.py", line 98, in run_commands\n    status_main = run_command_set(tox_env, "commands", chdir, ignore_errors, outcomes, retry_count)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/work/src/tox/session/cmd/run/single.py", line 122, in run_command_set\n    current_outcome = tox_env.execute(\n                      ^^^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/api.py", line 456, in execute\n    with self.execute_async(cmd, stdin, show, cwd, run_id, executor) as status:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/api.py", line 512, in execute_async\n    with self._execute_call(executor, out_err, request, show) as execute_status:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n  File "/work/src/tox/tox_env/api.py", line 566, in _execute_call\n    with executor.call(\n         ^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n  File "/work/src/tox/execute/api.py", line 187, in call\n    with instance as status:\n         ^^^^^^^^\n  File "/work/src/tox/execute/local_sub_process/__init__.py", line 222, in __enter__\n    self.process = process = Popen(\n                             ^^^^^^\n  File "/usr/local/lib/python3.12/subprocess.py", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File "/usr/local/lib/python3.12/subprocess.py", line 1885, in _execute_child\n    self.pid = _fork_exec(\n               ^^^^^^^^^^^\nValueError: embedded null byte\n  test: FAIL code 2 (0.01 seconds)\n  evaluation failed :( (0.03 seconds)\n.code
+=========================== short test summary info ============================
+FAILED tests/config/test_set_env_file_nul.py::test_nul_in_env_file_value_is_a_handled_failure
+FAILED tests/config/test_set_env_file_nul.py::test_nul_rejected_while_reading_and_text_left_out
+FAILED tests/config/test_set_env_file_nul.py::test_run_with_nul_reports_failed_with_invalid_line
+FAILED tests/config/test_set_env_file_nul.py::test_run_with_nul_is_not_an_internal_error
+FAILED tests/config/test_set_env_file_nul.py::test_run_with_nul_does_not_print_the_assignment
+5 failed, 2 passed in 0.38s

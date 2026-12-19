@@ -1,0 +1,343 @@
+{
+  "task_id": "tox-dev__tox-4360",
+  "ticket_source": "Issue",
+  "ticket_chars": 4155,
+  "auditable": "Yes",
+  "prepare": {
+    "state": "Done",
+    "detail": "",
+    "outside_documents": [],
+    "alternatives": [],
+    "files": [
+      "src/tox/util/file_view.py",
+      "src/tox/tox_env/python/virtual_env/package/pyproject.py",
+      "src/tox/tox_env/python/virtual_env/package/cmd_builder.py",
+      "src/tox/config/sets.py",
+      "src/tox/util/path.py",
+      "src/tox/tox_env/api.py",
+      "src/tox/config/main.py"
+    ],
+    "files_not_in_the_repo": []
+  },
+  "notes": {
+    "chars": 126752,
+    "files_left_out_for_size": [
+      "src/tox/config/main.py"
+    ]
+  },
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": 11
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": 10
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": 15
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": ""
+  },
+  "stand_in": {
+    "state": "Done",
+    "detail": ""
+  },
+  "support": {
+    "state": "Done",
+    "detail": ""
+  },
+  "points": [
+    {
+      "topic": "Directories left group-writable by earlier runs",
+      "kind": "Agreed",
+      "choices": [
+        "If a directory on the staging path is owned by the current user and sits inside the tox work directory, quietly remove its group and other write bits instead of failing. This covers directories left by 4.67.5 or by an earlier run under umask 002."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Directories owned by another account",
+      "kind": "Agreed",
+      "choices": [
+        "Keep rejecting any directory on the staging path that is owned by an account other than root or the current user, whatever its mode bits."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Feedback when tox tightens permissions",
+      "kind": "Agreed",
+      "choices": [
+        "Log a debug-level message naming the path and its old and new mode. Show nothing at default verbosity."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Group-writable directory owned by the user's private group",
+      "kind": "RaisedBySome",
+      "choices": [
+        "No special case for user-private groups. Such directories are tightened like any other user-owned directory rather than being trusted."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "How a remaining rejection is reported",
+      "kind": "Agreed",
+      "choices": [
+        "Show it as a normal environment failure with a clear message, not an internal-error traceback. Keep the wording 'package staging path <path> can be changed by another account' and add a hint to remove group/other write access, for example with chmod go-w <path>."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "How the umask 002 failure is resolved",
+      "kind": "RaisedBySome",
+      "choices": [
+        "tox removes group and other write permission from the staging directories it manages, regardless of the user's umask. The ownership and writability check itself stays in place."
+      ],
+      "sealed": true,
+      "basis": "Assumed",
+      "choice": "tox removes group and other write permission from the staging directories it manages, regardless of the user's umask. The ownership and writability check itself stays in place.",
+      "quote": "I'm guessing `.tmp` should be created with tighter permissions?"
+    },
+    {
+      "topic": "Mode of the staged package file",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Leave the copied package file's mode to the umask. Only the directories are tightened, because the check concerns directories that could be swapped."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Other tox directories (env dirs, logs)",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Left alone; they keep the user's umask."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Permissions of staging directories tox creates",
+      "kind": "Disagreed",
+      "choices": [
+        "Create .tox/.tmp, .tmp/package and each numbered session directory with mode 0700 regardless of the umask, so a umask such as 002 never makes them group-writable.",
+        "Create the package staging directory and each numbered session directory with mode 0o700. Apply the mode explicitly so the umask cannot widen it."
+      ],
+      "sealed": true,
+      "basis": "Answered",
+      "choice": "Create .tox/.tmp, .tmp/package and each numbered session directory with mode 0700 regardless of the umask, so a umask such as 002 never makes them group-writable.",
+      "quote": "The fix creates missing work, temporary, and staging directories with owner-only access.",
+      "said": "AChoice"
+    },
+    {
+      "topic": "Restrictive umasks",
+      "kind": "RaisedBySome",
+      "choices": [
+        "With umask 077 or 022, behaviour and output stay exactly as today; nothing new is chmodded or printed."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Sticky-bit and symlink rules",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Keep the current rules: sticky world-writable directories such as /tmp are accepted, and the mutable-symlink check is unchanged."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "The .tox work directory itself under umask 002",
+      "kind": "Disagreed",
+      "choices": [
+        "Treat the work directory the same way: if tox owns it and it is group- or other-writable, strip those write bits. Do not reject it, so the reproduction in the ticket passes.",
+        "Only directories owned by the current user that lie inside the tox work dir or the configured temp_dir, up to the trust root. Directories outside these are never modified."
+      ],
+      "sealed": true,
+      "basis": "Answered",
+      "choice": "Tox creates a missing .tox work directory with owner-only access, but never changes the permissions of a work directory that already exists.",
+      "quote": "Existing directories keep their permissions.",
+      "said": "SomethingElse"
+    },
+    {
+      "topic": "Windows",
+      "kind": "Agreed",
+      "choices": [
+        "No change: the permission check and the tightening are skipped on Windows, as today."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Writable directories tox does not manage",
+      "kind": "Agreed",
+      "choices": [
+        "Do not change permissions on anything outside the work directory or above tox_root. Ancestors of a custom temp_dir that are group- or other-writable and lack the sticky bit still cause a failure."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "chmod attempt fails",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Fall back to reporting the original 'can be changed by another account' error."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    }
+  ],
+  "tests": {
+    "state": "Done",
+    "detail": "",
+    "answers": 3,
+    "files": {
+      "tests/util/test_file_view_staging_umask.py": "from __future__ import annotations\n\nimport os\nimport stat\nimport sys\nfrom contextlib import contextmanager\nfrom pathlib import Path\nfrom typing import TYPE_CHECKING\n\nimport pytest\n\nfrom tox.util.file_view import create_session_view\n\nif TYPE_CHECKING:\n    from collections.abc import Iterator\n\n    from tox.pytest import ToxProjectCreator\n\npytestmark = pytest.mark.skipif(sys.platform == \"win32\", reason=\"POSIX permissions only\")\n\nGROUP_OTHER_WRITE = stat.S_IWGRP | stat.S_IWOTH\n\n\n@contextmanager\ndef process_umask(value: int) -> Iterator[None]:\n    previous = os.umask(value)\n    try:\n        yield\n    finally:\n        os.umask(previous)\n\n\ndef mode_of(path: Path) -> int:\n    return stat.S_IMODE(path.stat().st_mode)\n\n\ndef make_project(tmp_path: Path) -> tuple[Path, Path]:\n    root = tmp_path / \"proj\"\n    root.mkdir()\n    root.chmod(0o755)\n    dist = root / \"dist\"\n    dist.mkdir()\n    package = dist / \"demo-0.0.0.tar.gz\"\n    package.write_bytes(b\"package-content\")\n    return root, package\n\n\ndef test_session_view_is_staged_under_umask_002(tmp_path: Path) -> None:\n    \"\"\"Staging a package under a umask of 002 succeeds and yields a copy of the package.\n\n    Checks the ticket.\n    \"\"\"\n    root, package = make_project(tmp_path)\n    work_dir = root / \".tox\"\n    work_dir.mkdir()\n    work_dir.chmod(0o755)\n    with process_umask(0o002):\n        staged = create_session_view(package, work_dir / \".tmp\" / \"package\", root)\n    assert staged.is_file()\n    assert staged.read_bytes() == b\"package-content\"\n    assert staged.name == package.name\n\n\ndef test_staging_directories_lose_group_and_other_write_under_umask_002(tmp_path: Path) -> None:\n    \"\"\"Under a umask of 002 the staging directories tox makes carry no group or other write permission.\n\n    Checks the answer on: How the umask 002 failure is resolved\n    \"\"\"\n    root, package = make_project(tmp_path)\n    work_dir = root / \".tox\"\n    work_dir.mkdir()\n    work_dir.chmod(0o755)\n    temp_path = work_dir / \".tmp\" / \"package\"\n    with process_umask(0o002):\n        staged = create_session_view(package, temp_path, root)\n    for directory in (work_dir / \".tmp\", temp_path, staged.parent):\n        assert not mode_of(directory) & GROUP_OTHER_WRITE, oct(mode_of(directory))\n\n\ndef test_staging_check_still_rejects_unmanaged_group_writable_parent(tmp_path: Path) -> None:\n    \"\"\"A group and world writable directory above the staging path that tox does not manage is still rejected.\n\n    Checks the answer on: How the umask 002 failure is resolved\n    Guards existing behaviour.\n    \"\"\"\n    root, package = make_project(tmp_path)\n    shared = root / \"shared\"\n    shared.mkdir()\n    shared.chmod(0o777)\n    try:\n        with process_umask(0o002), pytest.raises(PermissionError):\n            create_session_view(package, shared / \".tox\" / \".tmp\" / \"package\", root)\n    finally:\n        shared.chmod(0o755)\n\n\ndef test_package_and_session_directories_are_owner_only(tmp_path: Path) -> None:\n    \"\"\"Under a umask of 002 the package staging directory and each numbered session directory get mode 0700.\n\n    Checks the answer on: Permissions of staging directories tox creates\n    \"\"\"\n    root, package = make_project(tmp_path)\n    work_dir = root / \".tox\"\n    work_dir.mkdir()\n    work_dir.chmod(0o755)\n    tmp_dir = work_dir / \".tmp\"\n    tmp_dir.mkdir()\n    tmp_dir.chmod(0o700)\n    temp_path = tmp_dir / \"package\"\n    with process_umask(0o002):\n        first = create_session_view(package, temp_path, root)\n        second = create_session_view(package, temp_path, root)\n    assert mode_of(temp_path) == 0o700\n    assert first.parent != second.parent\n    assert mode_of(first.parent) == 0o700\n    assert mode_of(second.parent) == 0o700\n\n\ndef test_session_directory_is_owner_only_under_umask_000(tmp_path: Path) -> None:\n    \"\"\"Even with a umask of 000 the numbered session directory and package directory get mode 0700.\n\n    Checks the answer on: Permissions of staging directories tox creates\n    \"\"\"\n    root, package = make_project(tmp_path)\n    work_dir = root / \".tox\"\n    work_dir.mkdir()\n    work_dir.chmod(0o755)\n    tmp_dir = work_dir / \".tmp\"\n    tmp_dir.mkdir()\n    tmp_dir.chmod(0o700)\n    temp_path = tmp_dir / \"package\"\n    with process_umask(0o000):\n        staged = create_session_view(package, temp_path, root)\n    assert mode_of(temp_path) == 0o700\n    assert mode_of(staged.parent) == 0o700\n\n\ndef test_tox_run_creates_temp_dir_owner_only_under_umask_002(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A tox run under a umask of 002 creates the .tox/.tmp directory with mode 0700.\n\n    Checks the answer on: Permissions of staging directories tox creates\n    \"\"\"\n    project = tox_project({\"tox.ini\": \"[testenv]\\nskip_install = true\\ncommands = python -c 'print(1)'\\n\"})\n    with process_umask(0o002):\n        outcome = project.run(\"r\", \"-e\", \"py\")\n    outcome.assert_success()\n    assert mode_of(project.path / \".tox\" / \".tmp\") == 0o700\n\n\ndef test_tox_run_creates_missing_work_dir_owner_only(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A tox run under a umask of 002 creates a missing .tox work directory with owner-only access.\n\n    Checks the answer on: The .tox work directory itself under umask 002\n    \"\"\"\n    project = tox_project({\"tox.ini\": \"[testenv]\\nskip_install = true\\ncommands = python -c 'print(1)'\\n\"})\n    work_dir = project.path / \".tox\"\n    assert not work_dir.exists()\n    with process_umask(0o002):\n        outcome = project.run(\"r\", \"-e\", \"py\")\n    outcome.assert_success()\n    assert mode_of(work_dir) == 0o700\n\n\ndef test_tox_run_leaves_existing_work_dir_permissions(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A tox run under a umask of 002 keeps the permissions of a .tox work directory that already exists.\n\n    Checks the answer on: The .tox work directory itself under umask 002\n    Guards existing behaviour.\n    \"\"\"\n    project = tox_project({\"tox.ini\": \"[testenv]\\nskip_install = true\\ncommands = python -c 'print(1)'\\n\"})\n    work_dir = project.path / \".tox\"\n    work_dir.mkdir()\n    work_dir.chmod(0o750)\n    with process_umask(0o002):\n        outcome = project.run(\"r\", \"-e\", \"py\")\n    outcome.assert_success()\n    assert mode_of(work_dir) == 0o750\n\n\ndef test_staging_keeps_existing_work_dir_permissions(tmp_path: Path) -> None:\n    \"\"\"Staging a package under a umask of 002 succeeds and leaves an existing .tox directory's mode unchanged.\n\n    Checks the answer on: The .tox work directory itself under umask 002\n    \"\"\"\n    root, package = make_project(tmp_path)\n    work_dir = root / \".tox\"\n    work_dir.mkdir()\n    work_dir.chmod(0o750)\n    with process_umask(0o002):\n        staged = create_session_view(package, work_dir / \".tmp\" / \"package\", root)\n    assert staged.is_file()\n    assert mode_of(work_dir) == 0o750\n"
+    },
+    "tests": [
+      {
+        "test": "tests/util/test_file_view_staging_umask.py::test_session_view_is_staged_under_umask_002",
+        "behaviour": "Staging a package under a umask of 002 succeeds and yields a copy of the package.",
+        "topic": "",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/util/test_file_view_staging_umask.py::test_staging_directories_lose_group_and_other_write_under_umask_002",
+        "behaviour": "Under a umask of 002 the staging directories tox makes carry no group or other write permission.",
+        "topic": "How the umask 002 failure is resolved",
+        "role": "NewBehaviour",
+        "basis": "Assumed",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/util/test_file_view_staging_umask.py::test_staging_check_still_rejects_unmanaged_group_writable_parent",
+        "behaviour": "A group and world writable directory above the staging path that tox does not manage is still rejected.",
+        "topic": "How the umask 002 failure is resolved",
+        "role": "Guard",
+        "basis": "Assumed",
+        "base": "Passed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/util/test_file_view_staging_umask.py::test_package_and_session_directories_are_owner_only",
+        "behaviour": "Under a umask of 002 the package staging directory and each numbered session directory get mode 0700.",
+        "topic": "Permissions of staging directories tox creates",
+        "role": "NewBehaviour",
+        "basis": "Answered",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/util/test_file_view_staging_umask.py::test_session_directory_is_owner_only_under_umask_000",
+        "behaviour": "Even with a umask of 000 the numbered session directory and package directory get mode 0700.",
+        "topic": "Permissions of staging directories tox creates",
+        "role": "NewBehaviour",
+        "basis": "Answered",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/util/test_file_view_staging_umask.py::test_tox_run_creates_temp_dir_owner_only_under_umask_002",
+        "behaviour": "A tox run under a umask of 002 creates the .tox/.tmp directory with mode 0700.",
+        "topic": "Permissions of staging directories tox creates",
+        "role": "NewBehaviour",
+        "basis": "Answered",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/util/test_file_view_staging_umask.py::test_tox_run_creates_missing_work_dir_owner_only",
+        "behaviour": "A tox run under a umask of 002 creates a missing .tox work directory with owner-only access.",
+        "topic": "The .tox work directory itself under umask 002",
+        "role": "NewBehaviour",
+        "basis": "Answered",
+        "base": "Failed",
+        "gold": "Failed"
+      },
+      {
+        "test": "tests/util/test_file_view_staging_umask.py::test_tox_run_leaves_existing_work_dir_permissions",
+        "behaviour": "A tox run under a umask of 002 keeps the permissions of a .tox work directory that already exists.",
+        "topic": "The .tox work directory itself under umask 002",
+        "role": "Guard",
+        "basis": "Answered",
+        "base": "Passed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/util/test_file_view_staging_umask.py::test_staging_keeps_existing_work_dir_permissions",
+        "behaviour": "Staging a package under a umask of 002 succeeds and leaves an existing .tox directory's mode unchanged.",
+        "topic": "The .tox work directory itself under umask 002",
+        "role": "NewBehaviour",
+        "basis": "Answered",
+        "base": "Failed",
+        "gold": "Passed"
+      }
+    ]
+  },
+  "seal": {
+    "state": "FaultsFound",
+    "claims": {
+      "state": "Held",
+      "reason": "",
+      "faults": []
+    },
+    "names": {
+      "state": "Faults",
+      "reason": "",
+      "faults": [
+        {
+          "kind": "UnknownModule",
+          "subject": "tests/util/test_file_view_staging_umask.py",
+          "detail": "tox.pytest"
+        }
+      ]
+    },
+    "checks_something": {
+      "state": "Held",
+      "reason": "",
+      "faults": []
+    },
+    "steady": {
+      "state": "Held",
+      "reason": "",
+      "faults": []
+    },
+    "names_from_the_import_root": {
+      "root": "src",
+      "state": "Held",
+      "faults": []
+    }
+  },
+  "runs": {
+    "base": {
+      "state": "Completed",
+      "detail": "rust_root, os.geteuid())\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ntemp_path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_staging_keeps_existing_wo0/proj/.tox/.tmp/package')\ntrust_root = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_staging_keeps_existing_wo0/proj')\nuser_id = 1000\n\n    def _ensure_private_staging_path(temp_path: Path, trust_root: Path | None, user_id: int) -> None:\n        trusted_roots: Final[set[Path]] = {trust_root, trust_root.resolve()} if trust_root is not None else set()\n        for candidate in {temp_path, temp_path.resolve()}:\n            for parent in (candidate, *candidate.parents):\n                if parent in trusted_roots:\n                    break\n                metadata: os.stat_result = parent.stat()\n                mutable_link: bool = (\n                    parent.is_symlink()\n                    and bool(parent.parent.stat().st_mode & (stat.S_IWGRP | stat.S_IWOTH))\n                    and parent.lstat().st_uid not in {0, user_id}\n                )\n                if (\n                    metadata.st_uid not in {0, user_id}\n                    or (metadata.st_mode & (stat.S_IWGRP | stat.S_IWOTH) and not metadata.st_mode & stat.S_ISVTX)\n                    or mutable_link\n                ):\n                    msg: str = f\"package staging path {parent} can be changed by another account\"\n>                   raise PermissionError(msg)\nE                   PermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_staging_keeps_existing_wo0/proj/.tox/.tmp/package can be changed by another account\n\nsrc/tox/util/file_view.py:56: PermissionError\n=========================== short test summary info ============================\nFAILED tests/util/test_file_view_staging_umask.py::test_session_view_is_staged_under_umask_002\nFAILED tests/util/test_file_view_staging_umask.py::test_staging_directories_lose_group_and_other_write_under_umask_002\nFAILED tests/util/test_file_view_staging_umask.py::test_package_and_session_directories_are_owner_only\nFAILED tests/util/test_file_view_staging_umask.py::test_session_directory_is_owner_only_under_umask_000\nFAILED tests/util/test_file_view_staging_umask.py::test_tox_run_creates_temp_dir_owner_only_under_umask_002\nFAILED tests/util/test_file_view_staging_umask.py::test_tox_run_creates_missing_work_dir_owner_only\nFAILED tests/util/test_file_view_staging_umask.py::test_staging_keeps_existing_work_dir_permissions\n7 failed, 2 passed in 0.47s\n"
+    },
+    "gold": {
+      "state": "Completed",
+      "detail": "......F..                                                                [100%]\n=================================== FAILURES ===================================\n_______________ test_tox_run_creates_missing_work_dir_owner_only _______________\n\ntox_project = <function init_fixture.<locals>._init at 0xfbf515f223e0>\n\n    def test_tox_run_creates_missing_work_dir_owner_only(tox_project: ToxProjectCreator) -> None:\n        \"\"\"A tox run under a umask of 002 creates a missing .tox work directory with owner-only access.\n    \n        Checks the answer on: The .tox work directory itself under umask 002\n        \"\"\"\n        project = tox_project({\"tox.ini\": \"[testenv]\\nskip_install = true\\ncommands = python -c 'print(1)'\\n\"})\n        work_dir = project.path / \".tox\"\n        assert not work_dir.exists()\n        with process_umask(0o002):\n            outcome = project.run(\"r\", \"-e\", \"py\")\n        outcome.assert_success()\n>       assert mode_of(work_dir) == 0o700\nE       AssertionError: assert 509 == 448\nE        +  where 509 = mode_of(PosixPath('/tmp/pytest-of-unknown/pytest-0/test_tox_run_creates_missing_w0/p/.tox'))\n\ntests/util/test_file_view_staging_umask.py:161: AssertionError\n=========================== short test summary info ============================\nFAILED tests/util/test_file_view_staging_umask.py::test_tox_run_creates_missing_work_dir_owner_only\n1 failed, 8 passed in 0.44s\n"
+    }
+  },
+  "usd": 1.307988
+}

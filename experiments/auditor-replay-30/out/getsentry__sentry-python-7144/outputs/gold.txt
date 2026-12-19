@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0 -- /opt/venv/bin/python
+rootdir: /work
+configfile: pyproject.toml
+plugins: cov-7.1.0, localserver-0.10.0, forked-1.7.5, asyncio-1.4.0, timeout-2.4.0, anyio-4.14.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 3 items
+
+tests/test_span_batcher_global_limits.py::test_small_spans_over_a_few_traces_wait_for_an_explicit_flush PASSED
+tests/test_span_batcher_global_limits.py::test_per_trace_count_limit_still_triggers_a_flush PASSED
+tests/test_span_batcher_global_limits.py::test_many_traces_under_per_trace_limits_hit_a_global_limit PASSED
+
+============================= slowest 5 durations ==============================
+1.00s call     tests/test_span_batcher_global_limits.py::test_small_spans_over_a_few_traces_wait_for_an_explicit_flush
+0.39s call     tests/test_span_batcher_global_limits.py::test_many_traces_under_per_trace_limits_hit_a_global_limit
+0.03s call     tests/test_span_batcher_global_limits.py::test_per_trace_count_limit_still_triggers_a_flush
+0.00s setup    tests/test_span_batcher_global_limits.py::test_small_spans_over_a_few_traces_wait_for_an_explicit_flush
+0.00s setup    tests/test_span_batcher_global_limits.py::test_many_traces_under_per_trace_limits_hit_a_global_limit
+============================== 3 passed in 1.52s ===============================

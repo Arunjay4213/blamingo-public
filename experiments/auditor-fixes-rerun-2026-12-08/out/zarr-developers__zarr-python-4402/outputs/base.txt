@@ -1,0 +1,25 @@
+FF..                                                                     [100%]
+=================================== FAILURES ===================================
+____________ test_keys_over_http_do_not_contain_the_empty_string[2] ____________
+tests/test_store/test_fsspec_http_keys.py:67: in test_keys_over_http_do_not_contain_the_empty_string
+    assert "" not in keys
+E   AssertionError: assert '' not in ['', 'a', 'b', 'g']
+____________ test_keys_over_http_do_not_contain_the_empty_string[3] ____________
+tests/test_store/test_fsspec_http_keys.py:67: in test_keys_over_http_do_not_contain_the_empty_string
+    assert "" not in keys
+E   AssertionError: assert '' not in ['', 'a', 'b', 'g']
+============================= slowest 10 durations =============================
+0.50s teardown tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_include_every_member[3]
+0.49s teardown tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[3]
+0.49s teardown tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_include_every_member[2]
+0.46s teardown tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[2]
+0.37s call     tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[2]
+0.05s call     tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_include_every_member[2]
+0.02s setup    tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[2]
+0.01s call     tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[3]
+0.01s setup    tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_include_every_member[2]
+0.01s call     tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_include_every_member[3]
+=========================== short test summary info ============================
+FAILED tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[2]
+FAILED tests/test_store/test_fsspec_http_keys.py::test_keys_over_http_do_not_contain_the_empty_string[3]
+2 failed, 2 passed in 2.53s

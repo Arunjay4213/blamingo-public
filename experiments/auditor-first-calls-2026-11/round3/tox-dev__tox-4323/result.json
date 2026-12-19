@@ -1,0 +1,383 @@
+{
+  "task_id": "tox-dev__tox-4323",
+  "ticket_source": "Issue",
+  "ticket_chars": 5729,
+  "auditable": "Yes",
+  "prepare": {
+    "state": "Done",
+    "detail": "",
+    "outside_documents": [],
+    "alternatives": [],
+    "files": [
+      "src/tox/tox_env/python/pip/req/file.py",
+      "src/tox/tox_env/python/pip/req_file.py",
+      "src/tox/tox_env/python/pip/pip_install.py",
+      "src/tox/tox_env/api.py",
+      "src/tox/tox_env/runner.py",
+      "src/tox/config/set_env.py",
+      "src/tox/tox_env/python/virtual_env/package/cmd_builder.py",
+      "src/tox/tox_env/python/virtual_env/package/pyproject.py",
+      "src/tox/tox_env/python/api.py",
+      "src/tox/config/loader/replacer.py"
+    ],
+    "files_not_in_the_repo": []
+  },
+  "notes": {
+    "chars": 122658,
+    "files_left_out_for_size": [
+      "src/tox/tox_env/runner.py",
+      "src/tox/config/set_env.py",
+      "src/tox/tox_env/python/virtual_env/package/cmd_builder.py",
+      "src/tox/tox_env/python/virtual_env/package/pyproject.py",
+      "src/tox/tox_env/python/api.py",
+      "src/tox/config/loader/replacer.py"
+    ]
+  },
+  "readings": [
+    {
+      "reader": "reader-1",
+      "state": "Done",
+      "detail": "",
+      "decisions": 13
+    },
+    {
+      "reader": "reader-2",
+      "state": "Done",
+      "detail": "",
+      "decisions": 13
+    },
+    {
+      "reader": "reader-3",
+      "state": "Done",
+      "detail": "",
+      "decisions": 11
+    }
+  ],
+  "grouping": {
+    "state": "Done",
+    "detail": ""
+  },
+  "stand_in": {
+    "state": "NotTried",
+    "detail": "nothing to ask"
+  },
+  "support": {
+    "state": "Done",
+    "detail": ""
+  },
+  "narrow": {
+    "state": "Done",
+    "detail": ""
+  },
+  "follows": {
+    "state": "Done",
+    "detail": ""
+  },
+  "points": [
+    {
+      "topic": "Config display",
+      "kind": "RaisedBySome",
+      "choices": [
+        "tox config keeps showing deps and constraints as written, with ${VAR} unexpanded; no host values appear."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Expanded values that change pip options",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Keep raising 'a requirement substitution cannot change pip options' when an expanded tox-environment value alters the option tokens."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Host variable not forwarded by pass_env",
+      "kind": "Agreed",
+      "choices": [
+        "Leave the ${VAR} text unexpanded and pass it through literally, the same as pip does for an unset variable."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Install cache when a referenced variable changes",
+      "kind": "Agreed",
+      "choices": [
+        "Keep comparing the expanded (redacted) requirement strings, so a changed pass_env or set_env value reinstalls or recreates the environment as any other requirement change does."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Nested requirement and constraint files (-r/-c inside deps or inside other files)",
+      "kind": "Agreed",
+      "choices": [
+        "Expand them with the same environment variables as the top-level deps, including any URLs that tox fetches itself."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Package environment dependency lists",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Expand using the variables of the environment whose pip performs the install."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Parsing with no tox environment available (e.g. default or standalone requirement objects)",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Do not fall back to the host environment; leave the variables unexpanded."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Redaction of expanded secret values",
+      "kind": "Agreed",
+      "choices": [
+        "Keep redacting values whose variable names look secret in error messages and in the install cache, now drawing those values from the tox-environment variables."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Remote file fetched by tox",
+      "kind": "RaisedBySome",
+      "choices": [
+        "The URL tox fetches is built from the env mapping, so a non-forwarded secret is never sent; tox requests the same literal path pip requests."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Source of values for ${VAR} expansion",
+      "kind": "Agreed",
+      "choices": [
+        "Use the tox environment's computed variables, i.e. exactly what pip is started with: pass_env matches minus disallow_pass_env, plus set_env values, the env-adjusted PATH and the exported TOX_ENV_NAME, TOX_ENV_DIR and TOX_WORK_DIR. Never read the tox host process environment directly."
+      ],
+      "basis": "Assumed",
+      "quote": "Expected: Requirements expansion must use the same environment variables that pip receives.",
+      "choice_before_narrowing": "Use the tox environment's computed variables, i.e. exactly what pip is started with: pass_env matches minus disallow_pass_env, plus set_env values, the env-adjusted PATH and the exported TOX_ENV_NAME, TOX_ENV_DIR and TOX_WORK_DIR. Never read the tox host process environment directly.",
+      "choice": "Requirements expansion uses the same environment variables that pip is started with.",
+      "sealed": false,
+      "why": "QuoteDoesNotSupportTheChoice"
+    },
+    {
+      "topic": "The constraints setting",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Use the same tox-environment variables for expansion as deps."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Tox-injected variables",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Variables tox itself sets for pip (e.g. TOX_ENV_NAME, TOX_ENV_DIR, TOX_WORK_DIR, VIRTUAL_ENV, PIP_USER, PYTHONHASHSEED, PATH) are available for expansion."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Variable name case on Windows",
+      "kind": "Agreed",
+      "choices": [
+        "Match names case-insensitively by uppercasing the environment keys, mirroring pip on Windows and tox's existing pylock handling."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Variable set to an empty string",
+      "kind": "Agreed",
+      "choices": [
+        "Keep the current behaviour: an empty value is treated as unset and ${VAR} is left literal."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Variables defined only in set_env",
+      "kind": "Agreed",
+      "choices": [
+        "Expand them in requirement lines using the set_env value, even when the host has no such variable, because pip sees them too."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Variables excluded by disallow_pass_env",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Do not expand them, since pip does not receive them."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    },
+    {
+      "topic": "Warning when a host variable is withheld",
+      "kind": "RaisedBySome",
+      "choices": [
+        "Emit no warning or error. The line silently keeps the literal ${VAR}, so no withheld value or its existence leaks into output."
+      ],
+      "sealed": false,
+      "why": "NoSentenceOfTheTicketSupportsIt"
+    }
+  ],
+  "tests": {
+    "answers": 0,
+    "attempts": [
+      {
+        "attempt": "first",
+        "state": "Done",
+        "detail": "",
+        "checks": {
+          "claims": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "checks_something": {
+            "state": "Faults",
+            "reason": "",
+            "faults": [
+              {
+                "kind": "GuardDoesNotPass",
+                "subject": "tests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py::test_passed_host_variable_is_expanded",
+                "detail": "Failed"
+              },
+              {
+                "kind": "GuardDoesNotPass",
+                "subject": "tests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py::test_unset_variable_stays_literal",
+                "detail": "Failed"
+              }
+            ]
+          },
+          "steady": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names_from_the_top_of_the_workspace": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names": {
+            "root": "src",
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "files_without_a_guard": [],
+          "held": false
+        }
+      },
+      {
+        "attempt": "rewrite",
+        "state": "Done",
+        "detail": "",
+        "checks": {
+          "claims": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "checks_something": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "steady": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names_from_the_top_of_the_workspace": {
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "names": {
+            "root": "src",
+            "state": "Held",
+            "reason": "",
+            "faults": []
+          },
+          "files_without_a_guard": [],
+          "held": true
+        }
+      }
+    ],
+    "files": {
+      "tests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py": "import os\nimport subprocess\nimport sys\nfrom pathlib import Path\n\nimport tox\n\nVAR = \"TOX_REQ_EXPANSION_DEMO_VAR\"\nTOX_SRC = str(Path(tox.__file__).resolve().parent.parent)\n\n\ndef make_project(tmp_path, extra):\n    project = tmp_path / \"project\"\n    project.mkdir()\n    ini = \"[tox]\\nno_package = true\\nenv_list = py\\n\\n[testenv]\\ndeps = -r requirements.txt\\n\"\n    if extra:\n        ini += extra + \"\\n\"\n    (project / \"tox.ini\").write_text(ini)\n    (project / \"requirements.txt\").write_text(\"--no-index\\npip\\n-r ${\" + VAR + \"}.txt\\n\")\n    return project\n\n\ndef write_nested(project, stem):\n    (project / f\"{stem}.txt\").write_text(\"pip\\n\")\n\n\ndef run_tox(project, host_value):\n    env = {k: v for k, v in os.environ.items() if not k.startswith(\"TOX_\") and k != VAR}\n    env.pop(\"PYTHONPATH\", None)\n    env[\"PYTHONPATH\"] = TOX_SRC + os.pathsep + os.environ.get(\"PYTHONPATH\", \"\")\n    if host_value is not None:\n        env[VAR] = host_value\n    return subprocess.run(\n        [sys.executable, \"-m\", \"tox\", \"run\", \"-e\", \"py\", \"-c\", str(project / \"tox.ini\")],\n        cwd=str(project),\n        env=env,\n        capture_output=True,\n        text=True,\n        timeout=600,\n    )\n\n\ndef test_passed_host_variable_is_expanded(tmp_path):\n    \"\"\"A host variable forwarded by pass_env expands in a requirements file to its host value.\n\n    Checks the ticket.\n    Guards existing behaviour.\n    \"\"\"\n    project = make_project(tmp_path, f\"pass_env = {VAR}\")\n    write_nested(project, \"passed\")\n    result = run_tox(project, \"passed\")\n    assert result.returncode == 0, result.stdout + result.stderr\n\n\ndef test_unset_variable_stays_literal(tmp_path):\n    \"\"\"A variable set nowhere stays as written in a requirements file and the literal file name is read.\n\n    Checks the ticket.\n    Guards existing behaviour.\n    \"\"\"\n    project = make_project(tmp_path, \"\")\n    write_nested(project, \"${\" + VAR + \"}\")\n    result = run_tox(project, None)\n    assert result.returncode == 0, result.stdout + result.stderr\n\n\ndef test_host_variable_not_in_pass_env_is_not_expanded(tmp_path):\n    \"\"\"A host variable that pass_env does not forward is not expanded, so the literal file name is read like pip does.\n\n    Checks the ticket.\n    \"\"\"\n    project = make_project(tmp_path, \"\")\n    write_nested(project, \"${\" + VAR + \"}\")\n    result = run_tox(project, \"hostsecret\")\n    assert result.returncode == 0, result.stdout + result.stderr\n\n\ndef test_set_env_value_is_used_for_expansion_over_host_value(tmp_path):\n    \"\"\"A value given by set_env is used for expansion instead of the host value of the same variable.\n\n    Checks the ticket.\n    \"\"\"\n    project = make_project(tmp_path, f\"set_env = {VAR}=fromsetenv\")\n    write_nested(project, \"fromsetenv\")\n    result = run_tox(project, \"hostvalue\")\n    assert result.returncode == 0, result.stdout + result.stderr\n\n\ndef test_set_env_value_is_used_when_host_lacks_variable(tmp_path):\n    \"\"\"A variable only given by set_env expands in a requirements file to its set_env value.\n\n    Checks the ticket.\n    \"\"\"\n    project = make_project(tmp_path, f\"set_env = {VAR}=fromsetenv\")\n    write_nested(project, \"fromsetenv\")\n    result = run_tox(project, None)\n    assert result.returncode == 0, result.stdout + result.stderr\n"
+    },
+    "tests": [
+      {
+        "test": "tests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py::test_passed_host_variable_is_expanded",
+        "behaviour": "A host variable forwarded by pass_env expands in a requirements file to its host value.",
+        "topic": "",
+        "role": "Guard",
+        "basis": "Stated",
+        "base": "Passed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py::test_unset_variable_stays_literal",
+        "behaviour": "A variable set nowhere stays as written in a requirements file and the literal file name is read.",
+        "topic": "",
+        "role": "Guard",
+        "basis": "Stated",
+        "base": "Passed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py::test_host_variable_not_in_pass_env_is_not_expanded",
+        "behaviour": "A host variable that pass_env does not forward is not expanded, so the literal file name is read like pip does.",
+        "topic": "",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py::test_set_env_value_is_used_for_expansion_over_host_value",
+        "behaviour": "A value given by set_env is used for expansion instead of the host value of the same variable.",
+        "topic": "",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      },
+      {
+        "test": "tests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py::test_set_env_value_is_used_when_host_lacks_variable",
+        "behaviour": "A variable only given by set_env expands in a requirements file to its set_env value.",
+        "topic": "",
+        "role": "NewBehaviour",
+        "basis": "Stated",
+        "base": "Failed",
+        "gold": "Passed"
+      }
+    ]
+  },
+  "seal": "SealedAfterRewrite",
+  "runs": {
+    "base": {
+      "state": "Completed",
+      "detail": "eps\\n  py: FAIL code 1 (0.10 seconds)\\n  evaluation failed :( (0.16 seconds)\\n\", stderr='').returncode\n\ntests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py:86: AssertionError\n_____________ test_set_env_value_is_used_when_host_lacks_variable ______________\n\ntmp_path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_set_env_value_is_used_whe0')\n\n    def test_set_env_value_is_used_when_host_lacks_variable(tmp_path):\n        \"\"\"A variable only given by set_env expands in a requirements file to its set_env value.\n    \n        Checks the ticket.\n        \"\"\"\n        project = make_project(tmp_path, f\"set_env = {VAR}=fromsetenv\")\n        write_nested(project, \"fromsetenv\")\n        result = run_tox(project, None)\n>       assert result.returncode == 0, result.stdout + result.stderr\nE       AssertionError: py: failed with Could not open requirements file /tmp/pytest-of-unknown/pytest-0/test_set_env_value_is_used_whe0/project/${TOX_REQ_EXPANSION_DEMO_VAR}.txt: [Errno 2] No such file or directory: '/tmp/pytest-of-unknown/pytest-0/test_set_env_value_is_used_whe0/project/${TOX_REQ_EXPANSION_DEMO_VAR}.txt' for tox env py within deps\nE           py: FAIL code 1 (0.10 seconds)\nE           evaluation failed :( (0.16 seconds)\nE         \nE       assert 1 == 0\nE        +  where 1 = CompletedProcess(args=['/opt/venv/bin/python', '-m', 'tox', 'run', '-e', 'py', '-c', '/tmp/pytest-of-unknown/pytest-0/test_set_env_value_is_used_whe0/project/tox.ini'], returncode=1, stdout=\"py: failed with Could not open requirements file /tmp/pytest-of-unknown/pytest-0/test_set_env_value_is_used_whe0/project/${TOX_REQ_EXPANSION_DEMO_VAR}.txt: [Errno 2] No such file or directory: '/tmp/pytest-of-unknown/pytest-0/test_set_env_value_is_used_whe0/project/${TOX_REQ_EXPANSION_DEMO_VAR}.txt' for tox env py within deps\\n  py: FAIL code 1 (0.10 seconds)\\n  evaluation failed :( (0.16 seconds)\\n\", stderr='').returncode\n\ntests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py:97: AssertionError\n=========================== short test summary info ============================\nFAILED tests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py::test_host_variable_not_in_pass_env_is_not_expanded\nFAILED tests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py::test_set_env_value_is_used_for_expansion_over_host_value\nFAILED tests/tox_env/python/pip/test_requirement_expansion_uses_tox_env.py::test_set_env_value_is_used_when_host_lacks_variable\n3 failed, 2 passed in 4.41s\n"
+    },
+    "gold": {
+      "state": "Completed",
+      "detail": ".....                                                                    [100%]\n5 passed in 5.34s\n"
+    }
+  },
+  "usd": 1.5343200000000001
+}

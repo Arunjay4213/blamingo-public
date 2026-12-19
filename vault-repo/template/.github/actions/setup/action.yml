@@ -1,0 +1,20 @@
+name: Set up
+description: Installs uv and the copy of the auditor on main, and checks the tools the scripts use.
+runs:
+  using: composite
+  steps:
+    - name: Install uv
+      uses: astral-sh/setup-uv@e92bafb6253dcd438e0484186d7669ea7a8ca1cc # v6.4.3
+      with:
+        version: "0.13.13"
+        enable-cache: false
+    - name: Install the auditor
+      shell: bash
+      run: uv sync --quiet --frozen --project "$VAULT_MAIN/auditor"
+    - name: Check the tools
+      shell: bash
+      run: |
+        for tool in git jq python3 docker; do
+          command -v "$tool" > /dev/null || { echo "$tool is missing" >&2; exit 1; }
+        done
+        python3 -c 'import tomllib'

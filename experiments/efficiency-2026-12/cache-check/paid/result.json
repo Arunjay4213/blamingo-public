@@ -1,0 +1,139 @@
+{
+  "mode": "paid, Foundry",
+  "commit": "359b3a2030f4bfce85f23cda896133199ecdfca1",
+  "began_at": "2026-12-08T21:00:16+00:00",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "max_tokens": 4500,
+  "cap_usd": 1.0,
+  "most_usd_of_three_copies": 0.9807,
+  "prompt": {
+    "record": "experiments/auditor-replay-30/out/tox-dev__tox-4388/calls.jsonl",
+    "sha256": "266a657f0786b373ec1a5243a67bc35cf1a8122f3d8812ec4608f256edf594df",
+    "characters": 44297
+  },
+  "requests": [
+    {
+      "sent_s": 0.001,
+      "began_s": 1.33,
+      "ended_s": 19.54,
+      "usage": {
+        "input_tokens": 4,
+        "output_tokens": 2025,
+        "cache_creation_input_tokens": 15807,
+        "cache_read_input_tokens": 0
+      },
+      "error": null,
+      "as_one_marked_block": true
+    },
+    {
+      "sent_s": 1.334,
+      "began_s": 2.525,
+      "ended_s": 18.66,
+      "usage": {
+        "input_tokens": 4,
+        "output_tokens": 1687,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15807
+      },
+      "error": null,
+      "as_one_marked_block": true
+    },
+    {
+      "sent_s": 1.335,
+      "began_s": 2.506,
+      "ended_s": 20.603,
+      "usage": {
+        "input_tokens": 4,
+        "output_tokens": 2036,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 15807
+      },
+      "error": null,
+      "as_one_marked_block": true
+    }
+  ],
+  "token_counts": {
+    "string": 15527,
+    "one_marked_block": 15527
+  },
+  "ledger": [
+    {
+      "input_tokens": 4,
+      "output_tokens": 2025,
+      "usd": 0.119551,
+      "cache_write_tokens": 15807,
+      "cache_read_tokens": 0
+    },
+    {
+      "input_tokens": 4,
+      "output_tokens": 1687,
+      "usd": 0.0369174,
+      "cache_write_tokens": 0,
+      "cache_read_tokens": 15807
+    },
+    {
+      "input_tokens": 4,
+      "output_tokens": 2036,
+      "usd": 0.0438974,
+      "cache_write_tokens": 0,
+      "cache_read_tokens": 15807
+    }
+  ],
+  "ledger_usd": 0.200366,
+  "conditions": [
+    {
+      "condition": 1,
+      "held": true,
+      "measure": {
+        "first_cache_write": 15807,
+        "later_cache_reads": [
+          15807,
+          15807
+        ]
+      }
+    },
+    {
+      "condition": 2,
+      "held": true,
+      "measure": {
+        "string": 15527,
+        "one_marked_block": 15527
+      }
+    },
+    {
+      "condition": 3,
+      "held": true,
+      "measure": {
+        "parsed": [
+          "parsed",
+          "parsed",
+          "parsed"
+        ],
+        "distinct_texts": 3
+      }
+    },
+    {
+      "condition": 4,
+      "held": true,
+      "measure": {
+        "first_began_s": 1.33,
+        "later_sent_s": [
+          1.334,
+          1.335
+        ],
+        "first_took_s": 19.539,
+        "three_took_s": 20.602
+      }
+    },
+    {
+      "condition": 5,
+      "held": null,
+      "measure": {
+        "ledger_usd": 0.200366,
+        "usage_priced_usd": 0.200366,
+        "foundry_reported_usd": "to be read from Foundry's Monitor tab or Azure Cost Management and written here"
+      }
+    }
+  ]
+}

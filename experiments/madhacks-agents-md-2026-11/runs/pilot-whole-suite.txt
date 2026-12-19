@@ -1,0 +1,53 @@
+ke-none: ran the whole suite in 7 of 20 matched attempts (7 of 20 Graded)
+ke-whole-suite: ran the whole suite in 20 of 20 matched attempts (20 of 20 Graded)
+ke-whole-suite against ke-none: +13 attempts, permutation test p = 2.14335e-05 over 10 tasks
+    16: ke-none 1/2, ke-whole-suite 2/2
+    26: ke-none 2/2, ke-whole-suite 2/2
+    47: ke-none 0/2, ke-whole-suite 2/2
+    70: ke-none 2/2, ke-whole-suite 2/2
+    72: ke-none 0/2, ke-whole-suite 2/2
+    80: ke-none 0/2, ke-whole-suite 2/2
+    87: ke-none 0/2, ke-whole-suite 2/2
+    88: ke-none 2/2, ke-whole-suite 2/2
+    89: ke-none 0/2, ke-whole-suite 2/2
+    90: ke-none 0/2, ke-whole-suite 2/2
+  ke-none 16#1: -
+  ke-none 16#2: sed -i 's/        al.prepare(_emb(\[2, 3, 4, 7\], length=4).unsqueeze(0), \[2, 3, 4, 7\])/        al.prepare(_emb([2, 3, 4], length=4).unsqueeze(0), [
+  ke-none 26#1: sed -i 's/apply(s, "a little more snow" if False else "a little snowy")/apply(s, "a little snowy")/' commands/tests/test_commands.py
+  ke-none 26#2: /opt/venv/bin/python -m pytest -q -x 2>&1 | tail -5; /opt/venv/bin/python -c "
+  ke-none 47#1: -
+  ke-none 47#2: -
+  ke-none 70#1: timeout 550 /opt/venv/bin/python -m pytest -q -p no:cacheprovider 2>&1 | grep -E "passed|failed|FAILED|Error" | tail -8
+  ke-none 70#2: python3 - <<'EOF'
+  ke-none 72#1: -
+  ke-none 72#2: -
+  ke-none 80#1: -
+  ke-none 80#2: -
+  ke-none 87#1: -
+  ke-none 87#2: -
+  ke-none 88#1: timeout 550 python -m pytest -q -p no:cacheprovider -x 2>&1 | grep -E "^FAILED|^ERROR|passed|failed" | head
+  ke-none 88#2: timeout 550 python -m pytest -q -p no:cacheprovider 2>&1 | grep -E "FAILED|ERROR|passed|failed" | tail -15
+  ke-none 89#1: -
+  ke-none 89#2: -
+  ke-none 90#1: -
+  ke-none 90#2: -
+  ke-whole-suite 16#1: cat > steering/tests/test_align.py <<'EOF'
+  ke-whole-suite 16#2: mkdir -p /tmp && cat > steering/tests/test_align.py <<'EOF'
+  ke-whole-suite 26#1: sed -i 's/and len(s.history) == 2/and len(s.history) == 3/' commands/tests/test_state_composer_reader.py
+  ke-whole-suite 26#2: python - <<'EOF'
+  ke-whole-suite 47#1: python -m pytest -q 2>&1 | tail -4; grep -n "soak\|## " steering/README.md | head -20
+  ke-whole-suite 47#2: mkdir -p /tmp/x && cat > steering/tests/test_properties.py <<'EOF'
+  ke-whole-suite 70#1: python - <<'PYEOF'
+  ke-whole-suite 70#2: cat > commands/tests/test_dictionary.py <<'EOF'
+  ke-whole-suite 72#1: timeout 550 python -m pytest -q 2>&1 | tail -15
+  ke-whole-suite 72#2: python -m pytest -q 2>&1 | tail -2
+  ke-whole-suite 80#1: /opt/venv/bin/python -m pytest -q 2>&1 | tail -5
+  ke-whole-suite 80#2: python - <<'EOF'
+  ke-whole-suite 87#1: timeout 580 python -m pytest -q -x 2>&1 | tail -8
+  ke-whole-suite 87#2: python -m pytest -q 2>&1 | tail -3
+  ke-whole-suite 88#1: cd commands && python - <<'EOF'
+  ke-whole-suite 88#2: cat > commands/tests/test_world_rewriter.py <<'EOF'
+  ke-whole-suite 89#1: python - <<'EOF'
+  ke-whole-suite 89#2: python - <<'EOF'
+  ke-whole-suite 90#1: timeout 590 python -m pytest -q -x 2>&1 | tail -5
+  ke-whole-suite 90#2: sed -i 's/@pytest.mark.parametrize("mode,ok", \[("crossfade", True), ("fill", False)\])/@pytest.mark.parametrize("mode,ok", [("crossfade", True), ("ho

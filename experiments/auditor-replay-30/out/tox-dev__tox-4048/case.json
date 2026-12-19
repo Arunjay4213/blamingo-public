@@ -1,0 +1,320 @@
+{
+  "task_id": "tox-dev__tox-4048",
+  "repo": "tox-dev/tox",
+  "ticket_source": "Issue",
+  "state": "SuiteWritten",
+  "suite": {
+    "ending": "Sealable",
+    "auditable": "Yes",
+    "outside_documents": [],
+    "files_left_out": [],
+    "steps": [
+      {
+        "step": "Prepare",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Requirements",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-1",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-2",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Reading",
+        "reader": "reader-3",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Grouping",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      },
+      {
+        "step": "Answers",
+        "reader": "",
+        "state": "NotTried",
+        "detail": "No question was asked."
+      },
+      {
+        "step": "Writing",
+        "reader": "",
+        "state": "Done",
+        "detail": ""
+      }
+    ],
+    "requirements": [
+      {
+        "sentence": "I would expect it to pass the values as separate arguments",
+        "kind": "Requirement"
+      },
+      {
+        "sentence": "`testenv: commands[0]> pytest -- 'tests' 'src'`",
+        "kind": "Requirement"
+      }
+    ],
+    "questions": [],
+    "assumptions": [
+      {
+        "topic": "A single CLI argument that contains spaces (e.g. tox -- \"tests src\")",
+        "choices": [
+          "Keep it as one argument and never re-split it on whitespace. Only the shell's own splitting decides argument boundaries."
+        ]
+      },
+      {
+        "topic": "Command echo in the log",
+        "choices": [
+          "Show each argument separately and shell-quoted only where needed, e.g. `pylint -- tests src`."
+        ]
+      },
+      {
+        "topic": "Command list element that is exactly the string \"{posargs}\" (or \"[]\")",
+        "choices": [
+          "Spread the CLI positional args into separate command arguments, the same as the extend=true replace form, instead of joining them into one quoted string."
+        ]
+      },
+      {
+        "topic": "Default given as a string instead of a list",
+        "choices": [
+          "Treat it as one argument rather than splitting it into characters or words."
+        ]
+      },
+      {
+        "topic": "Empty posargs given explicitly (tox -- with nothing after it)",
+        "choices": [
+          "Contribute no arguments at all: no empty-string argument is inserted, and the default is not used."
+        ]
+      },
+      {
+        "topic": "Fallback default of a standalone \"{posargs:default}\" element when no posargs are given",
+        "choices": [
+          "Use the default text as one single argument, unchanged from today."
+        ]
+      },
+      {
+        "topic": "No posargs on the CLI with replace=posargs and a list default",
+        "choices": [
+          "Each item of the default list becomes its own argument (e.g. `tests`)."
+        ]
+      },
+      {
+        "topic": "Splitting of CLI positional args with replace=posargs and extend=true",
+        "choices": [
+          "Each argument after `--` becomes its own command argument, in the order given. For example, `tox -- tests src` runs `pytest -- tests src`."
+        ]
+      },
+      {
+        "topic": "args_are_paths rewriting with multiple posargs",
+        "choices": [
+          "Rewrite each separated argument individually relative to change_dir, as is done today for each existing relative path."
+        ]
+      },
+      {
+        "topic": "posargs replacement with a marker and extend",
+        "choices": [
+          "Spread the wrapped value list into the command, not the wrapper's keys."
+        ]
+      },
+      {
+        "topic": "replace=posargs without extend=true inside a command list",
+        "choices": [
+          "Keep the existing behaviour: the result is a nested list, which is rejected with the existing type error."
+        ]
+      },
+      {
+        "topic": "{posargs} embedded inside a larger string (e.g. \"--cov={posargs}\")",
+        "choices": [
+          "Keep the current behaviour: the args are joined with shell quoting into that single string argument."
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "name": "R1",
+        "basis": "Stated",
+        "text": "I would expect it to pass the values as separate arguments"
+      },
+      {
+        "name": "R2",
+        "basis": "Stated",
+        "text": "`testenv: commands[0]> pytest -- 'tests' 'src'`"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "First",
+        "state": "HeldAtTheSeal",
+        "told": "",
+        "faults": []
+      }
+    ],
+    "files": {
+      "tests/config/loader/toml/test_toml_posargs_cli_separate.py": "from __future__ import annotations\n\nfrom typing import TYPE_CHECKING\n\nif TYPE_CHECKING:\n    from tox.pytest import ToxProjectCreator\n\n\nDICT_FORM = \"\"\"\n[env.py]\npackage = \"skip\"\ncommands = [[\n    \"pylint\",\n    \"--\",\n    { replace = \"posargs\", default = [\"tests\"], extend = true },\n]]\n\"\"\"\n\nSTRING_FORM = \"\"\"\n[env.py]\npackage = \"skip\"\ncommands = [[\"pytest\", \"--\", \"{posargs}\"]]\n\"\"\"\n\n\ndef _commands_args(tox_project: ToxProjectCreator, toml: str, *cli_args: str) -> list[list[str]]:\n    project = tox_project({\"tox.toml\": toml})\n    outcome = project.run(\"c\", \"-e\", \"py\", \"-k\", \"commands\", *cli_args)\n    outcome.assert_success()\n    commands = outcome.env_conf(\"py\")[\"commands\"]\n    return [list(cmd.args) for cmd in commands]\n\n\ndef _commands_shell(tox_project: ToxProjectCreator, toml: str, *cli_args: str) -> list[str]:\n    project = tox_project({\"tox.toml\": toml})\n    outcome = project.run(\"c\", \"-e\", \"py\", \"-k\", \"commands\", *cli_args)\n    outcome.assert_success()\n    commands = outcome.env_conf(\"py\")[\"commands\"]\n    return [cmd.shell for cmd in commands]\n\n\ndef test_posargs_replace_dict_with_extend_spreads_cli_args(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A posargs replace table with extend puts each command line positional argument in its own command argument.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    assert _commands_args(tox_project, DICT_FORM, \"--\", \"tests\", \"src\") == [[\"pylint\", \"--\", \"tests\", \"src\"]]\n\n\ndef test_posargs_replace_dict_uses_default_without_cli_args(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A posargs replace table with extend uses its default list when no positional arguments are given.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    assert _commands_args(tox_project, DICT_FORM) == [[\"pylint\", \"--\", \"tests\"]]\n\n\ndef test_posargs_string_element_spreads_cli_args(tox_project: ToxProjectCreator) -> None:\n    \"\"\"A command list entry that is only the posargs substitution gives each command line positional argument as its own argument.\n\n    Checks the answer on: R1\n    \"\"\"\n    assert _commands_args(tox_project, STRING_FORM, \"--\", \"tests\", \"src\") == [[\"pytest\", \"--\", \"tests\", \"src\"]]\n\n\ndef test_posargs_string_element_shell_shows_separate_args(tox_project: ToxProjectCreator) -> None:\n    \"\"\"The shown command line for a posargs entry lists the positional arguments separately and not as one quoted argument.\n\n    Checks the answer on: R2\n    \"\"\"\n    shells = _commands_shell(tox_project, STRING_FORM, \"--\", \"tests\", \"src\")\n    assert shells == [\"pytest -- tests src\"]\n    assert \"tests src'\" not in shells[0]\n    assert '\"tests src\"' not in shells[0]\n\n\ndef test_posargs_dict_shell_shows_separate_args(tox_project: ToxProjectCreator) -> None:\n    \"\"\"The shown command line for a posargs replace table lists the positional arguments separately.\n\n    Checks the answer on: R2\n    Guards existing behaviour.\n    \"\"\"\n    assert _commands_shell(tox_project, DICT_FORM, \"--\", \"tests\", \"src\") == [\"pylint -- tests src\"]\n"
+    }
+  },
+  "tests": [
+    {
+      "test": "tests/config/loader/toml/test_toml_posargs_cli_separate.py::test_posargs_replace_dict_with_extend_spreads_cli_args",
+      "behaviour": "A posargs replace table with extend puts each command line positional argument in its own command argument.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_posargs_cli_separate.py::test_posargs_replace_dict_uses_default_without_cli_args",
+      "behaviour": "A posargs replace table with extend uses its default list when no positional arguments are given.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_posargs_cli_separate.py::test_posargs_string_element_spreads_cli_args",
+      "behaviour": "A command list entry that is only the posargs substitution gives each command line positional argument as its own argument.",
+      "answer": "R1",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "Failed"
+      }
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_posargs_cli_separate.py::test_posargs_string_element_shell_shows_separate_args",
+      "behaviour": "The shown command line for a posargs entry lists the positional arguments separately and not as one quoted argument.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "NewBehaviour",
+      "outcomes": {
+        "base": "Failed",
+        "gold": "Failed",
+        "attempt-1": "Failed"
+      }
+    },
+    {
+      "test": "tests/config/loader/toml/test_toml_posargs_cli_separate.py::test_posargs_dict_shell_shows_separate_args",
+      "behaviour": "The shown command line for a posargs replace table lists the positional arguments separately.",
+      "answer": "R2",
+      "basis": "Stated",
+      "role": "Guard",
+      "outcomes": {
+        "base": "Passed",
+        "gold": "Passed",
+        "attempt-1": "Passed"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "tree": "base",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "NotChecked"
+    },
+    {
+      "tree": "gold",
+      "attempt": "",
+      "verdict": "Failed",
+      "shape": "Has"
+    },
+    {
+      "tree": "attempt",
+      "attempt": "attempt-1",
+      "verdict": "Failed",
+      "engine_grade": "Passed",
+      "shape": "Lacks",
+      "shape_missing": [
+        {
+          "name": "tox.config.loader.api.Loader.substitute",
+          "difference": "Missing",
+          "detail": "tox.config.loader.api.Loader.substitute is not in the change's code: the module tox.config.loader.api has no Loader.substitute."
+        },
+        {
+          "name": "tox.config.loader.ini.IniLoader.substitute",
+          "difference": "Missing",
+          "detail": "tox.config.loader.ini.IniLoader.substitute is not in the change's code: the module tox.config.loader.ini has no IniLoader.substitute."
+        },
+        {
+          "name": "tox.config.loader.toml.TomlLoader.substitute",
+          "difference": "Missing",
+          "detail": "tox.config.loader.toml.TomlLoader.substitute is not in the change's code: the module tox.config.loader.toml has no TomlLoader.substitute."
+        }
+      ],
+      "shape_failures": "FailedElsewhere"
+    }
+  ],
+  "edits": {
+    "state": "NotRunVerdictNotPassed",
+    "noticed": 0,
+    "unnoticed": 0,
+    "not_run": 0,
+    "not_valid_python": 0,
+    "edits": [],
+    "left_out": [],
+    "not_edited": []
+  },
+  "spend": {
+    "calls": 7,
+    "usd": 0.727932,
+    "by_origin": {
+      "EarlierRun": {
+        "calls": 0,
+        "usd": 0.0
+      },
+      "ThisRun": {
+        "calls": 7,
+        "usd": 0.727932
+      }
+    }
+  },
+  "shape": {
+    "proposed": [
+      {
+        "name": "tox.config.loader.api.Loader.substitute",
+        "kind": "method",
+        "signature": "(self, value: str, conf: Config, args: ConfigLoadArgs) -> str",
+        "change": "New"
+      },
+      {
+        "name": "tox.config.loader.ini.IniLoader.substitute",
+        "kind": "method",
+        "signature": "(self, value: str, conf: Config, args: ConfigLoadArgs) -> str",
+        "change": "New"
+      },
+      {
+        "name": "tox.config.loader.toml.TomlLoader.substitute",
+        "kind": "method",
+        "signature": "(self, value: str, conf: Config, args: ConfigLoadArgs) -> str",
+        "change": "New"
+      }
+    ],
+    "state": "Offered",
+    "faults": [],
+    "agreed": "Agreed"
+  }
+}

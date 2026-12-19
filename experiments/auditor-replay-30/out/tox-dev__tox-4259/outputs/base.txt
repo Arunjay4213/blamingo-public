@@ -1,0 +1,20 @@
+....FF.                                                                  [100%]
+=================================== FAILURES ===================================
+_ test_secret_flag_name_with_newline_before_keyword_is_masked_by_redact_value __
+tests/util/test_redact_newline_before_secret.py:64: in test_secret_flag_name_with_newline_before_keyword_is_masked_by_redact_value
+    assert redact_value("--prod\n-token", SECRET) == "*" * len(SECRET)
+E   AssertionError: assert '0f3c9a7d5e2b4c81a6d0e9f7b3c5a1d2' == '********************************'
+E     
+E     - ********************************
+E     + 0f3c9a7d5e2b4c81a6d0e9f7b3c5a1d2
+_ test_secret_name_with_several_newlines_before_keyword_is_masked_by_redact_value _
+tests/util/test_redact_newline_before_secret.py:72: in test_secret_name_with_several_newlines_before_keyword_is_masked_by_redact_value
+    assert redact_value("stage\nprod\nDEPLOY_API_KEY", SECRET) == "*" * len(SECRET)
+E   AssertionError: assert '0f3c9a7d5e2b4c81a6d0e9f7b3c5a1d2' == '********************************'
+E     
+E     - ********************************
+E     + 0f3c9a7d5e2b4c81a6d0e9f7b3c5a1d2
+=========================== short test summary info ============================
+FAILED tests/util/test_redact_newline_before_secret.py::test_secret_flag_name_with_newline_before_keyword_is_masked_by_redact_value
+FAILED tests/util/test_redact_newline_before_secret.py::test_secret_name_with_several_newlines_before_keyword_is_masked_by_redact_value
+2 failed, 5 passed in 0.19s

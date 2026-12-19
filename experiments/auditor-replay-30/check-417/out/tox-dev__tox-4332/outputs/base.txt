@@ -1,0 +1,11 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+______________ test_symlinked_meta_dir_does_not_empty_its_target _______________
+tests/tox_env/python/virtual_env/package/test_pyproject_meta_dir_symlink.py:68: in test_symlinked_meta_dir_does_not_empty_its_target
+    assert (data / "notes.txt").is_file()
+E   AssertionError: assert False
+E    +  where False = is_file()
+E    +    where is_file = (PosixPath('/tmp/pytest-of-unknown/pytest-0/test_symlinked_meta_dir_does_n0/root-data') / 'notes.txt').is_file
+=========================== short test summary info ============================
+FAILED tests/tox_env/python/virtual_env/package/test_pyproject_meta_dir_symlink.py::test_symlinked_meta_dir_does_not_empty_its_target
+1 failed, 1 passed in 1.41s

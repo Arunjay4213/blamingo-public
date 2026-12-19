@@ -1,0 +1,29 @@
+FF..F.                                                                   [100%]
+=================================== FAILURES ===================================
+_____ test_build_order_of_recipe_with_update_resolves_newer_remote_version _____
+tests/test_graph_build_order_update.py:60: in test_build_order_of_recipe_with_update_resolves_newer_remote_version
+    assert all(v == NEWER for v in versions), versions
+E   AssertionError: ['1.0']
+E   assert False
+E    +  where False = all(<generator object test_build_order_of_recipe_with_update_resolves_newer_remote_version.<locals>.<genexpr> at 0xe761407f3100>)
+__________ test_build_order_of_recipe_matches_graph_info_with_update ___________
+tests/test_graph_build_order_update.py:76: in test_build_order_of_recipe_matches_graph_info_with_update
+    assert set(order_versions) == set(info_versions)
+E   AssertionError: assert {'1.0'} == {'1.1'}
+E     
+E     Extra items in the left set:
+E     '1.0'
+E     Extra items in the right set:
+E     '1.1'
+E     Use -v to get more diff
+____ test_build_order_of_requires_with_update_resolves_newer_remote_version ____
+tests/test_graph_build_order_update.py:114: in test_build_order_of_requires_with_update_resolves_newer_remote_version
+    assert all(v == NEWER for v in versions), versions
+E   AssertionError: ['1.0']
+E   assert False
+E    +  where False = all(<generator object test_build_order_of_requires_with_update_resolves_newer_remote_version.<locals>.<genexpr> at 0xe7614079db10>)
+=========================== short test summary info ============================
+FAILED tests/test_graph_build_order_update.py::test_build_order_of_recipe_with_update_resolves_newer_remote_version
+FAILED tests/test_graph_build_order_update.py::test_build_order_of_recipe_matches_graph_info_with_update
+FAILED tests/test_graph_build_order_update.py::test_build_order_of_requires_with_update_resolves_newer_remote_version
+3 failed, 3 passed in 2.44s

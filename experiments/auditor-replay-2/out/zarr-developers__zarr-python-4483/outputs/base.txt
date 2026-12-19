@@ -1,0 +1,26 @@
+FF.                                                                      [100%]
+=================================== FAILURES ===================================
+________ test_forked_child_reads_two_chunks_after_parent_used_the_pool _________
+tests/test_fused_pipeline_fork.py:74: in test_forked_child_reads_two_chunks_after_parent_used_the_pool
+    assert result == ("ok", expected)
+E   AssertionError: assert ('timeout', None) == ('ok', 37900)
+E     
+E     At index 0 diff: 'timeout' != 'ok'
+E     Use -v to get more diff
+________ test_forked_child_writes_two_chunks_after_parent_used_the_pool ________
+tests/test_fused_pipeline_fork.py:92: in test_forked_child_writes_two_chunks_after_parent_used_the_pool
+    assert result == ("ok", "written")
+E   AssertionError: assert ('timeout', None) == ('ok', 'written')
+E     
+E     At index 0 diff: 'timeout' != 'ok'
+E     Use -v to get more diff
+============================= slowest 10 durations =============================
+30.08s call     tests/test_fused_pipeline_fork.py::test_forked_child_reads_two_chunks_after_parent_used_the_pool
+30.05s call     tests/test_fused_pipeline_fork.py::test_forked_child_writes_two_chunks_after_parent_used_the_pool
+0.03s call     tests/test_fused_pipeline_fork.py::test_forked_child_reads_two_chunks_with_one_worker
+
+(6 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED tests/test_fused_pipeline_fork.py::test_forked_child_reads_two_chunks_after_parent_used_the_pool
+FAILED tests/test_fused_pipeline_fork.py::test_forked_child_writes_two_chunks_after_parent_used_the_pool
+2 failed, 1 passed in 60.23s (0:01:00)

@@ -1,0 +1,49 @@
+F.FF.                                                                    [100%]
+=================================== FAILURES ===================================
+_______________ test_pkg_env_package_root_supplies_dependencies ________________
+tests/tox_env/python/virtual_env/package/test_package_root_deps_and_install_path.py:115: in test_pkg_env_package_root_supplies_dependencies
+    assert deps == ["service-dep==1.0"]
+E   AssertionError: assert ['workspace-dep==2.0'] == ['service-dep==1.0']
+E     
+E     At index 0 diff: 'workspace-dep==2.0' != 'service-dep==1.0'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E     -     'service-dep==1.0',
+E     ?       ^^^^        ^
+E     +     'workspace-dep==2.0',
+E     ?      ++++ ^^        ^
+E       ]
+___________ test_editable_legacy_installs_from_pkg_env_package_root ____________
+tests/tox_env/python/virtual_env/package/test_package_root_deps_and_install_path.py:137: in test_editable_legacy_installs_from_pkg_env_package_root
+    assert Path(packages[0].path).resolve() == (project.path / "service").resolve()
+E   AssertionError: assert PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_0/p') == PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_0/p/service')
+E    +  where PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_0/p') = resolve()
+E    +    where resolve = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_0/p').resolve
+E    +      where PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_0/p') = Path(PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_0/p'))
+E    +        where PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_0/p') = <tox.tox_env.python.package.EditableLegacyPackage object at 0xf175a1f49880>.path
+E    +  and   PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_0/p/service') = resolve()
+E    +    where resolve = (PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_0/p') / 'service').resolve
+E    +      where PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_0/p') = ToxProject(path=/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_0/p) at 265487526833008.path
+----------------------------- Captured stdout call -----------------------------
+ROOT: _optional_hooks /tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_0/p/service> python /opt/venv/lib/python3.12/site-packages/pyproject_api/_backend.py True backend
+ROOT: get_requires_for_build_sdist /tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_0/p/service> python /opt/venv/lib/python3.12/site-packages/pyproject_api/_backend.py True backend
+_____________ test_editable_legacy_installs_from_core_package_root _____________
+tests/tox_env/python/virtual_env/package/test_package_root_deps_and_install_path.py:149: in test_editable_legacy_installs_from_core_package_root
+    assert Path(packages[0].path).resolve() == (project.path / "service").resolve()
+E   AssertionError: assert PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p') == PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p/service')
+E    +  where PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p') = resolve()
+E    +    where resolve = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p').resolve
+E    +      where PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p') = Path(PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p'))
+E    +        where PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p') = <tox.tox_env.python.package.EditableLegacyPackage object at 0xf175a3287950>.path
+E    +  and   PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p/service') = resolve()
+E    +    where resolve = (PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p') / 'service').resolve
+E    +      where PosixPath('/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p') = ToxProject(path=/tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p) at 265487526886000.path
+----------------------------- Captured stdout call -----------------------------
+ROOT: _optional_hooks /tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p/service> python /opt/venv/lib/python3.12/site-packages/pyproject_api/_backend.py True backend
+ROOT: get_requires_for_build_sdist /tmp/pytest-of-unknown/pytest-0/test_editable_legacy_installs_1/p/service> python /opt/venv/lib/python3.12/site-packages/pyproject_api/_backend.py True backend
+=========================== short test summary info ============================
+FAILED tests/tox_env/python/virtual_env/package/test_package_root_deps_and_install_path.py::test_pkg_env_package_root_supplies_dependencies
+FAILED tests/tox_env/python/virtual_env/package/test_package_root_deps_and_install_path.py::test_editable_legacy_installs_from_pkg_env_package_root
+FAILED tests/tox_env/python/virtual_env/package/test_package_root_deps_and_install_path.py::test_editable_legacy_installs_from_core_package_root
+3 failed, 2 passed in 1.26s

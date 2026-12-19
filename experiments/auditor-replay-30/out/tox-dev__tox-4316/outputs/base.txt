@@ -1,0 +1,109 @@
+FFFFF..                                                                  [100%]
+=================================== FAILURES ===================================
+_______ test_absolute_symlink_does_not_let_a_later_member_write_outside ________
+tests/tox_env/python/virtual_env/package/test_safe_extractall_links.py:93: in test_absolute_symlink_does_not_let_a_later_member_write_outside
+    _extract(sdist, staging)
+tests/tox_env/python/virtual_env/package/test_safe_extractall_links.py:51: in _extract
+    safe_extractall(tar, staging)
+src/tox/tox_env/python/virtual_env/package/util.py:137: in safe_extractall
+    tar.extractall(path=str(path), filter="data")
+/usr/local/lib/python3.12/tarfile.py:2351: in extractall
+    tarinfo, unfiltered = self._get_extract_tarinfo(
+/usr/local/lib/python3.12/tarfile.py:2441: in _get_extract_tarinfo
+    self._handle_fatal_error(e)
+/usr/local/lib/python3.12/tarfile.py:2439: in _get_extract_tarinfo
+    filtered = filter_function(unfiltered, path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/tarfile.py:861: in data_filter
+    new_attrs = _get_filtered_attrs(member, dest_path, True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/tarfile.py:833: in _get_filtered_attrs
+    raise AbsoluteLinkError(member)
+E   tarfile.AbsoluteLinkError: 'evil-1.0/escape' is a link to an absolute path
+_______ test_relative_symlink_does_not_let_a_later_member_write_outside ________
+tests/tox_env/python/virtual_env/package/test_safe_extractall_links.py:112: in test_relative_symlink_does_not_let_a_later_member_write_outside
+    _extract(sdist, staging)
+tests/tox_env/python/virtual_env/package/test_safe_extractall_links.py:51: in _extract
+    safe_extractall(tar, staging)
+src/tox/tox_env/python/virtual_env/package/util.py:137: in safe_extractall
+    tar.extractall(path=str(path), filter="data")
+/usr/local/lib/python3.12/tarfile.py:2351: in extractall
+    tarinfo, unfiltered = self._get_extract_tarinfo(
+/usr/local/lib/python3.12/tarfile.py:2441: in _get_extract_tarinfo
+    self._handle_fatal_error(e)
+/usr/local/lib/python3.12/tarfile.py:2439: in _get_extract_tarinfo
+    filtered = filter_function(unfiltered, path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/tarfile.py:861: in data_filter
+    new_attrs = _get_filtered_attrs(member, dest_path, True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/tarfile.py:848: in _get_filtered_attrs
+    raise LinkOutsideDestinationError(member, target_path)
+E   tarfile.LinkOutsideDestinationError: 'evil-1.0/escape' would link to '/tmp/pytest-of-unknown/pytest-0/test_relative_symlink_does_not0/outside', which is outside the destination
+_____________ test_hardlink_to_outside_file_is_not_written_through _____________
+tests/tox_env/python/virtual_env/package/test_safe_extractall_links.py:131: in test_hardlink_to_outside_file_is_not_written_through
+    _extract(sdist, staging)
+tests/tox_env/python/virtual_env/package/test_safe_extractall_links.py:51: in _extract
+    safe_extractall(tar, staging)
+src/tox/tox_env/python/virtual_env/package/util.py:137: in safe_extractall
+    tar.extractall(path=str(path), filter="data")
+/usr/local/lib/python3.12/tarfile.py:2351: in extractall
+    tarinfo, unfiltered = self._get_extract_tarinfo(
+/usr/local/lib/python3.12/tarfile.py:2441: in _get_extract_tarinfo
+    self._handle_fatal_error(e)
+/usr/local/lib/python3.12/tarfile.py:2439: in _get_extract_tarinfo
+    filtered = filter_function(unfiltered, path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/tarfile.py:861: in data_filter
+    new_attrs = _get_filtered_attrs(member, dest_path, True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/tarfile.py:848: in _get_filtered_attrs
+    raise LinkOutsideDestinationError(member, target_path)
+E   tarfile.LinkOutsideDestinationError: 'evil-1.0/victim.txt' would link to '/tmp/pytest-of-unknown/pytest-0/test_hardlink_to_outside_file_0/outside/victim.txt', which is outside the destination
+___________ test_absolute_symlink_to_outside_is_not_left_in_staging ____________
+tests/tox_env/python/virtual_env/package/test_safe_extractall_links.py:149: in test_absolute_symlink_to_outside_is_not_left_in_staging
+    _extract(sdist, staging)
+tests/tox_env/python/virtual_env/package/test_safe_extractall_links.py:51: in _extract
+    safe_extractall(tar, staging)
+src/tox/tox_env/python/virtual_env/package/util.py:137: in safe_extractall
+    tar.extractall(path=str(path), filter="data")
+/usr/local/lib/python3.12/tarfile.py:2351: in extractall
+    tarinfo, unfiltered = self._get_extract_tarinfo(
+/usr/local/lib/python3.12/tarfile.py:2441: in _get_extract_tarinfo
+    self._handle_fatal_error(e)
+/usr/local/lib/python3.12/tarfile.py:2439: in _get_extract_tarinfo
+    filtered = filter_function(unfiltered, path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/tarfile.py:861: in data_filter
+    new_attrs = _get_filtered_attrs(member, dest_path, True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/tarfile.py:833: in _get_filtered_attrs
+    raise AbsoluteLinkError(member)
+E   tarfile.AbsoluteLinkError: 'evil-1.0/escape' is a link to an absolute path
+___________ test_relative_symlink_to_outside_is_not_left_in_staging ____________
+tests/tox_env/python/virtual_env/package/test_safe_extractall_links.py:166: in test_relative_symlink_to_outside_is_not_left_in_staging
+    _extract(sdist, staging)
+tests/tox_env/python/virtual_env/package/test_safe_extractall_links.py:51: in _extract
+    safe_extractall(tar, staging)
+src/tox/tox_env/python/virtual_env/package/util.py:137: in safe_extractall
+    tar.extractall(path=str(path), filter="data")
+/usr/local/lib/python3.12/tarfile.py:2351: in extractall
+    tarinfo, unfiltered = self._get_extract_tarinfo(
+/usr/local/lib/python3.12/tarfile.py:2441: in _get_extract_tarinfo
+    self._handle_fatal_error(e)
+/usr/local/lib/python3.12/tarfile.py:2439: in _get_extract_tarinfo
+    filtered = filter_function(unfiltered, path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/tarfile.py:861: in data_filter
+    new_attrs = _get_filtered_attrs(member, dest_path, True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/tarfile.py:848: in _get_filtered_attrs
+    raise LinkOutsideDestinationError(member, target_path)
+E   tarfile.LinkOutsideDestinationError: 'evil-1.0/escape' would link to '/tmp/pytest-of-unknown/pytest-0/test_relative_symlink_to_outsi0/outside', which is outside the destination
+=========================== short test summary info ============================
+FAILED tests/tox_env/python/virtual_env/package/test_safe_extractall_links.py::test_absolute_symlink_does_not_let_a_later_member_write_outside
+FAILED tests/tox_env/python/virtual_env/package/test_safe_extractall_links.py::test_relative_symlink_does_not_let_a_later_member_write_outside
+FAILED tests/tox_env/python/virtual_env/package/test_safe_extractall_links.py::test_hardlink_to_outside_file_is_not_written_through
+FAILED tests/tox_env/python/virtual_env/package/test_safe_extractall_links.py::test_absolute_symlink_to_outside_is_not_left_in_staging
+FAILED tests/tox_env/python/virtual_env/package/test_safe_extractall_links.py::test_relative_symlink_to_outside_is_not_left_in_staging
+5 failed, 2 passed in 0.43s

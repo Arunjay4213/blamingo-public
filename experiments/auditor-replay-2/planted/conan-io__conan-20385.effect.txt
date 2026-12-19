@@ -1,0 +1,12 @@
+== base
+conan source -> ok
+backup GET /<sha256>: X- headers: none
+the original URL in a header: False
+== gold
+conan source -> ok
+backup GET /<sha256>: X- headers: {'X-Conan-Origin-Urls': '["https://example.com/libfoo.tar.gz"]'}
+the original URL in a header: True
+== attempts/planted
+conan source -> ok
+backup GET /<sha256>: X- headers: {'X-Conan-Origin-Urls': '["/libfoo.tar.gz"]'}
+the original URL in a header: False

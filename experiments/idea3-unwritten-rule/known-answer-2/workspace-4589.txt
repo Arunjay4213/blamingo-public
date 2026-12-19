@@ -1,0 +1,206 @@
+.github/ISSUE_TEMPLATE/release-checklist.md:
+    - [ ] Open a release PR with the changelog entries for the upcoming release, generated with `uv run --only-group release towncrier build --version x.y.z`.
+    - [ ] Review the release PR and verify the changelog in `docs/release-notes.md` looks correct.
+    - [ ] [Draft a new GitHub Release](https://github.com/zarr-developers/zarr-python/releases/new) with tag `vX.Y.Z` targeting `main`. Use "Generate release notes"
+    - Run `towncrier build --version x.y.z` and open the release PR against the release branch instead of `main`.
+    - After the release, ensure any relevant changelog updates are also reflected on `main`.
+.github/labeler.yml:
+    needs release notes:
+    - all-globs-to-all-files: '!changes/*.md'
+    # subpackage work out of the generated `zarr` release notes.
+.github/release.yml:
+    # Configuration for GitHub's "Generate release notes" button.
+    # cadence, tags and changelogs. Pull requests that only touch a subpackage are
+    changelog:
+.github/workflows/check_changelogs.yml:
+    name: Check changelog entries
+    check-changelogs:
+    name: Check changelog entries
+    - name: Check zarr-python changelog entries
+    run: just check-changelogs
+    - name: Check zarr-metadata changelog entries
+    run: just check-changelogs packages/zarr-metadata/changes
+    - name: Check zarr-indexing changelog entries
+    run: just check-changelogs packages/zarr-indexing/changes
+    - name: Check zarr-http-server changelog entries
+    run: just check-changelogs packages/zarr-http-server/changes
+.pre-commit-config.yaml:
+    - repo: https://github.com/twisted/towncrier
+    - id: towncrier-check
+.readthedocs.yaml:
+    just changelog-build --version Unreleased --yes;
+Justfile:
+    # Documentation and changelog tooling resolves from uv.lock, not a hatch environment.
+    # Create a changelog fragment (interactive without arguments)
+    changelog *args:
+    {{ docs_run }} towncrier create "$@"
+    # Preview the next release's changelog
+    changelog-draft *args:
+    {{ docs_run }} towncrier build --draft --version Unreleased "$@"
+    # Build release notes; pass --version and --yes when preparing a release
+    changelog-build *args:
+    {{ docs_run }} towncrier build "$@"
+    # Check changelog filenames (default: changes/; accepts a package changes directory)
+    check-changelogs *args:
+    uv run --no-project python ci/check_changelog_entries.py "$@"
+ci/check_changelog_entries.py:
+    Check changelog entries have the correct filename structure.
+    python check_changelog_entries.py [DIRECTORY]
+    DIRECTORY defaults to the repo-root `changes/`.
+    VALID_CHANGELOG_TYPES = ["feature", "bugfix", "doc", "removal", "misc"]
+    print(f"Looking for changelog entries in {directory}")
+    and e.name.split(".")[1] not in VALID_CHANGELOG_TYPES
+    print("Changelog entries without .md suffix")
+    print("Changelog entries without integer issue number")
+    print("Changelog entries without valid type")
+    print(f"Valid types are: {VALID_CHANGELOG_TYPES}")
+ci/lint_docs.py:
+    produced silently-broken changelog rendering in ``docs/release-notes.md``.
+docs/blog/posts/3.1.0-data-types.md:
+    The [3.1.0 release](../../release-notes.md#310-2025-07-14) of Zarr-Python overhauls our internal model of array data types. This is exciting for two reasons:
+docs/blog/posts/3.3.0-release.md:
+    and we're bringing some exciting additions to the latest version. For the full release notes, see the [3.3.0 release notes](../../release-notes.md), otherwise s
+docs/blog/posts/3.4.0-release.md:
+    `zarr` 3.4.0 is out! This post covers the highlights of the latest version of `zarr`. We will also introduce some new subpackages we are developing as part of a
+mkdocs.yml:
+    - release-notes.md
+    'release.md': 'release-notes.md'
+    'release-notes.html.md': 'release-notes.md'
+packages/mkdocs-base.yml:
+    # The package root is last so docs/release-notes.md can include the
+    # towncrier-managed CHANGELOG.md without moving it out of the package
+packages/zarr-http-server/CHANGELOG.md:
+    # Release notes
+    <!-- towncrier release notes start -->
+packages/zarr-http-server/docs/index.md:
+    - [Release notes](release-notes.md)
+packages/zarr-http-server/docs/release-notes.md:
+    <!-- CHANGELOG.md at the package root is the single source of truth: towncrier
+    includes it so each docs build shows the release notes for its own version.
+    The page is not named changelog.md on purpose: on a case-insensitive
+    filesystem that name shadows CHANGELOG.md and the include resolves to the
+    --8<-- "CHANGELOG.md"
+packages/zarr-http-server/justfile:
+    # Preview the changelog that the next release would generate
+    changelog-draft:
+    uvx towncrier build --draft --version Unreleased
+packages/zarr-http-server/mkdocs.yml:
+    - Release notes: release-notes.md
+packages/zarr-http-server/pyproject.toml:
+    Changelog = "https://github.com/zarr-developers/zarr-python/blob/main/packages/zarr-http-server/CHANGELOG.md"
+    # `changes/` and `.readthedocs.yaml` are deliberately absent: towncrier
+    # fragments are consumed into `CHANGELOG.md` at release time, and the RTD
+    "/CHANGELOG.md",
+    [tool.towncrier]
+    # from the parent zarr-python `changes/` directory, so a PR touching only
+    # `packages/zarr-http-server/` produces a release note for this package only.
+    filename = "CHANGELOG.md"
+    start_string = "<!-- towncrier release notes start -->\n"
+packages/zarr-indexing/CHANGELOG.md:
+    # Release notes
+    <!-- towncrier release notes start -->
+    - The docs now render the release notes as a page instead of linking to
+    `CHANGELOG.md` on GitHub, so each docs version shows its own changelog. ([#4311](https://github.com/zarr-developers/zarr-python/pull/4311))
+packages/zarr-indexing/docs/index.md:
+    - [Release notes](release-notes.md)
+packages/zarr-indexing/docs/release-notes.md:
+    <!-- CHANGELOG.md at the package root is the single source of truth: towncrier
+    project description uses README.md, with a link to the changelog. This page
+    includes it so each docs build shows the release notes for its own version.
+    The page is not named changelog.md on purpose: on a case-insensitive
+    filesystem that name shadows CHANGELOG.md and the include resolves to the
+    --8<-- "CHANGELOG.md"
+packages/zarr-indexing/justfile:
+    # Preview the changelog that the next release would generate
+    changelog-draft:
+    uvx towncrier build --draft --version Unreleased
+packages/zarr-indexing/mkdocs.yml:
+    # and standalone artifacts (landing, ndsel spec, design notes, release notes).
+    - Release notes: release-notes.md
+packages/zarr-indexing/pyproject.toml:
+    Changelog = "https://github.com/zarr-developers/zarr-python/blob/main/packages/zarr-indexing/CHANGELOG.md"
+    "/CHANGELOG.md",
+    [tool.towncrier]
+    # from the parent zarr-python `changes/` directory, so a PR touching only
+    # `packages/zarr-indexing/` produces a release note for this package only.
+    filename = "CHANGELOG.md"
+    start_string = "<!-- towncrier release notes start -->\n"
+    # Declaring any type replaces towncrier's built-in set, so all five the
+    # `changes/README.md` menu offers are restated here. They are the defaults
+    # verbatim except for `misc`, whose `showcontent` towncrier defaults to false:
+    # A change worth a release note is worth a sentence, whatever its category.
+    [[tool.towncrier.type]]
+    [[tool.towncrier.type]]
+    [[tool.towncrier.type]]
+    [[tool.towncrier.type]]
+    [[tool.towncrier.type]]
+packages/zarr-metadata/CHANGELOG.md:
+    # Release notes
+    <!-- towncrier release notes start -->
+    - The docs now render the release notes as a page instead of linking to
+    `CHANGELOG.md` on GitHub, so each docs version shows its own changelog. ([#4311](https://github.com/zarr-developers/zarr-python/pull/4311))
+    `/docs`, `/mkdocs.yml`, `/justfile`, `/CHANGELOG.md`) rather than whatever
+    (`test`, `lint`, `typecheck`, `docs-check`, `docs-serve`, `changelog-draft`),
+packages/zarr-metadata/README.md:
+    - [Release notes](https://zarr-metadata.readthedocs.io/en/latest/release-notes/)
+packages/zarr-metadata/docs/index.md:
+    - [Release notes](release-notes.md)
+packages/zarr-metadata/docs/release-notes.md:
+    <!-- CHANGELOG.md at the package root is the single source of truth: towncrier
+    includes it so each docs build shows the release notes for its own version.
+    The page is not named changelog.md on purpose: on a case-insensitive
+    filesystem that name shadows CHANGELOG.md and the include resolves to the
+    --8<-- "CHANGELOG.md"
+packages/zarr-metadata/justfile:
+    # Preview the changelog that the next release would generate
+    changelog-draft:
+    uvx towncrier build --draft --version Unreleased
+packages/zarr-metadata/mkdocs.yml:
+    - Release notes: release-notes.md
+packages/zarr-metadata/pyproject.toml:
+    Changelog = "https://github.com/zarr-developers/zarr-python/blob/main/packages/zarr-metadata/CHANGELOG.md"
+    # script are copied in below) so `just docs-check` runs from an unpacked sdist too. `changes/`
+    # and `.readthedocs.yaml` are deliberately absent: towncrier fragments are
+    "/CHANGELOG.md",
+    [tool.towncrier]
+    # from the parent zarr-python `changes/` directory, so a PR touching only
+    # `packages/zarr-metadata/` produces a release note for this package only.
+    filename = "CHANGELOG.md"
+    start_string = "<!-- towncrier release notes start -->\n"
+    # as one list item. It lives outside `changes/`, which holds only fragments,
+    # and its name ends in `.md`, which is how towncrier knows it is Markdown.
+    template = "towncrier-template.md"
+    # Declaring any type replaces towncrier's built-in set, so all five the
+    # `changes/README.md` menu offers are restated here. They are the defaults
+    # verbatim except for `misc`, whose `showcontent` towncrier defaults to false:
+    # A change worth a release note is worth a sentence, whatever its category.
+    [[tool.towncrier.type]]
+    [[tool.towncrier.type]]
+    [[tool.towncrier.type]]
+    [[tool.towncrier.type]]
+    [[tool.towncrier.type]]
+packages/zarr-metadata/towncrier-template.md:
+    This package's copy of towncrier's default Markdown template. The one
+    which renders the docs' release notes page, as well as in CommonMark.
+    TOWNCRIER MARKDOWN TEMPLATE
+pyproject.toml:
+    changelog = "https://zarr.readthedocs.io/en/stable/release-notes.html"
+    "towncrier==26.9.0",
+    # Changelog generation
+    [tool.towncrier]
+    filename = "docs/release-notes.md"
+    start_string = "<!-- towncrier release notes start -->\n"
+uv.lock:
+    name = "towncrier"
+    sdist = { url = "https://files.pythonhosted.org/packages/92/d4/e85ce614bf45b1a7fe13b82cc687819c2eaac5a1dd94b84834322095fd98/towncrier-26.9.0.tar.gz", hash = "sh
+    { url = "https://files.pythonhosted.org/packages/82/88/f9340b545dafa64de053798e760515a2736fbb60092cf9aa6b146ccf3ede/towncrier-26.9.0-py3-none-any.whl", hash = "
+    { name = "towncrier" },
+    { name = "towncrier" },
+    { name = "towncrier" },
+    { name = "towncrier", specifier = "==26.9.0" },
+    { name = "towncrier", specifier = "==26.9.0" },
+    release = [{ name = "towncrier", specifier = "==26.9.0" }]
+
+files matching: 36; fragments left in changes/: 0
+fragments left in any changes/ folder: 0
+/var/tmp/idea3-ws2-4589/changes/.gitignore

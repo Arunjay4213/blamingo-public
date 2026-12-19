@@ -1,0 +1,75 @@
+.FF.                                                                     [100%]
+=================================== FAILURES ===================================
+___________ test_ticket_example_mixed_oindex_write_stores_the_values ___________
+tests/test_oindex_mixed_int_sharding.py:41: in test_ticket_example_mixed_oindex_write_stores_the_values
+    a.oindex[np.array([3, 1, 2]), 1, np.array([0, 2])] = np.arange(6, dtype="int32").reshape(3, 2)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/zarr/core/indexing.py:1022: in __setitem__
+    return self.array.set_orthogonal_selection(
+src/zarr/core/array.py:3234: in set_orthogonal_selection
+    return sync(
+src/zarr/core/sync.py:156: in sync
+    raise return_result
+src/zarr/core/sync.py:116: in _runner
+    return await coro
+           ^^^^^^^^^^
+src/zarr/core/array.py:1607: in _set_selection
+    return await _set_selection(
+src/zarr/core/array.py:5667: in _set_selection
+    await codec_pipeline.write(
+src/zarr/core/codec_pipeline.py:855: in write
+    await concurrent_map(
+src/zarr/core/common.py:132: in concurrent_map
+    return await asyncio.gather(*concurrent_iter(items, func, limit))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/zarr/core/common.py:122: in run
+    return await func(*item)
+           ^^^^^^^^^^^^^^^^^
+src/zarr/core/codec_pipeline.py:801: in write_batch
+    select_chunk_value(value, out_selection, drop_axes),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/zarr/core/chunk_utils.py:126: in select_chunk_value
+    ndim = chunk_value.ndim + len(drop_axes)
+           ^^^^^^^^^^^^^^^^
+E   AttributeError: 'NDBuffer' object has no attribute 'ndim'
+_________ test_value_with_integer_axis_dropped_is_written_per_element __________
+tests/test_oindex_mixed_int_sharding.py:59: in test_value_with_integer_axis_dropped_is_written_per_element
+    a.oindex[idx0, 1, idx2] = value
+    ^^^^^^^^^^^^^^^^^^^^^^^
+src/zarr/core/indexing.py:1022: in __setitem__
+    return self.array.set_orthogonal_selection(
+src/zarr/core/array.py:3234: in set_orthogonal_selection
+    return sync(
+src/zarr/core/sync.py:156: in sync
+    raise return_result
+src/zarr/core/sync.py:116: in _runner
+    return await coro
+           ^^^^^^^^^^
+src/zarr/core/array.py:1607: in _set_selection
+    return await _set_selection(
+src/zarr/core/array.py:5667: in _set_selection
+    await codec_pipeline.write(
+src/zarr/core/codec_pipeline.py:855: in write
+    await concurrent_map(
+src/zarr/core/common.py:132: in concurrent_map
+    return await asyncio.gather(*concurrent_iter(items, func, limit))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/zarr/core/common.py:122: in run
+    return await func(*item)
+           ^^^^^^^^^^^^^^^^^
+src/zarr/core/codec_pipeline.py:801: in write_batch
+    select_chunk_value(value, out_selection, drop_axes),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/zarr/core/chunk_utils.py:126: in select_chunk_value
+    ndim = chunk_value.ndim + len(drop_axes)
+           ^^^^^^^^^^^^^^^^
+E   AttributeError: 'NDBuffer' object has no attribute 'ndim'
+============================= slowest 10 durations =============================
+0.02s call     tests/test_oindex_mixed_int_sharding.py::test_full_write_on_the_sharded_array_reads_back
+0.01s call     tests/test_oindex_mixed_int_sharding.py::test_value_of_same_size_but_unrelated_shape_is_refused
+
+(8 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED tests/test_oindex_mixed_int_sharding.py::test_ticket_example_mixed_oindex_write_stores_the_values
+FAILED tests/test_oindex_mixed_int_sharding.py::test_value_with_integer_axis_dropped_is_written_per_element
+2 failed, 2 passed in 0.36s

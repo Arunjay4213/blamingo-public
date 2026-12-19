@@ -1,0 +1,450 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 122378,
+   "prompt_sha256": "8c72132d79fa938ec193a55631a592dc0111a5a9678a57599b581ee6022ffee7",
+   "reply_sha256": "bf43dc208b6302a3f4ab05fff1cffd731834b59c1ae395c29f24f10318ea858c"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 4816,
+   "prompt_sha256": "acc724f799fb3611c9d76378982f6a3301ce14f0410f257172dfdfc9194f803b",
+   "reply_sha256": "aa394f04f16aefb4d866d15901d6b63d38aef9da663c3a58bcf250270455ad01"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 94359,
+   "prompt_sha256": "37be9b13cc3713340d638ddfcd37f648e2d9a43e6f454b98bc56b2845522635e",
+   "reply_sha256": "88eef2449ebb92d304304faec646471851543890084ccc21942a9998b56b34a1"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 94359,
+   "prompt_sha256": "37be9b13cc3713340d638ddfcd37f648e2d9a43e6f454b98bc56b2845522635e",
+   "reply_sha256": "52997c43bd3abdfe6caafc01f4474674cdad37cb3a7d370414b3d095817f4805"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 94359,
+   "prompt_sha256": "37be9b13cc3713340d638ddfcd37f648e2d9a43e6f454b98bc56b2845522635e",
+   "reply_sha256": "06b900f1f3e0af830e5f5692e5e0634622bb6197d7a24577105414a01b1aa9eb"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 5753,
+   "prompt_sha256": "db6cd5bb01df3440e9f57f013043db2fbe2912b4f1b06cc08c0bb9900ef31bf9",
+   "reply_sha256": "ca76a20aa5e1cb0cd8a1aa1896909d8c5b164a398e9d28f0237419888f2e7e72"
+  },
+  {
+   "call": "stand_in_requirements",
+   "prompt_chars": 3164,
+   "prompt_sha256": "a9656a97cf7031cfa080cbde0d8c75934054f06029333de065176dce219c77d7",
+   "reply_sha256": "5b507d62d81944e496f3cfbecf577967ab71c6afc0a1848373fa139f0de6174e"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 219306,
+   "prompt_sha256": "311dd690500802a5311449f69f1b5fb3efec56441020fde0f9f1717dc67a55f1",
+   "reply_sha256": "31e5bf10c9dacf50d156dfdf018d0c73138755f96bac8b9608ea128b9e8c6ab6"
+  },
+  {
+   "call": "writing",
+   "error": "RepliesUsedUp: the replies file <repo>/golden/inputs/replay/replay-2/replies/zarr-developers__zarr-python-4385.json has no text left for the call writing",
+   "prompt_chars": 221419,
+   "prompt_sha256": "049a85692bf41c0994d229f6980b5515111cf19e67711f779d73af08d054c215"
+  }
+ ],
+ "case": {
+  "edits": {
+   "state": "NoSealedSuite"
+  },
+  "repo": "zarr-developers/zarr-python",
+  "shape": {
+   "agreed": "Agreed",
+   "faults": [],
+   "proposed": [
+    {
+     "change": "New",
+     "kind": "function",
+     "name": "zarr.core.dtype.common.check_dtype_spec_no_object_codec_v2",
+     "signature": "(data: object) -> TypeGuard[DTypeConfig_V2[DTypeName_V2, None]]"
+    }
+   ],
+   "state": "Offered"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 9,
+     "usd": 0.0
+    }
+   },
+   "calls": 9,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Stated",
+     "name": "R1",
+     "text": "Support opening >u1 dtype"
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "Also accept \"<b1\" and \">b1\" as bool, alongside \"|b1\"."
+     ],
+     "topic": "1-byte boolean byte-order variants"
+    },
+    {
+     "choices": [
+      "Also accept \"<i1\" and \">i1\" as int8, alongside \"|i1\"."
+     ],
+     "topic": "1-byte signed integer byte-order variants"
+    },
+    {
+     "choices": [
+      "Map it to the v3 name 'uint8', with no endianness setting needed for one-byte values."
+     ],
+     "topic": "Converting an array opened with '>u1' to Zarr v3"
+    },
+    {
+     "choices": [
+      "Normalise to the canonical \"|u1\" / \"|i1\" / \"|b1\" rather than keeping the \">\" or \"<\" prefix from the original file."
+     ],
+     "topic": "Dtype name written back when metadata is re-saved"
+    },
+    {
+     "choices": [
+      "Report the plain numpy uint8 (or int8/bool) with no byte order, the same as for \"|u1\"; byte order is meaningless for 1-byte types."
+     ],
+     "topic": "Dtype reported by the opened array"
+    },
+    {
+     "choices": [
+      "They are the same data type: equal dtypes, equal fill-value handling, and identical decoded data."
+     ],
+     "topic": "Equality between arrays declared as '>u1' and '|u1'"
+    },
+    {
+     "choices": [
+      "List every accepted v2 spelling for the type, not only the first one."
+     ],
+     "topic": "Error message for an unmatched 1-byte name"
+    },
+    {
+     "choices": [
+      "Read it with the normal uint8 rules (integers, whole-number floats, integer strings), and default to 0 when it is missing."
+     ],
+     "topic": "Fill value for these arrays"
+    },
+    {
+     "choices": [
+      "Still reject a name like '>u1' when object_codec_id is not None, as is done today for '|u1'."
+     ],
+     "topic": "One-byte names paired with an object codec"
+    },
+    {
+     "choices": [
+      "Do not accept native-order (\"=u1\") or prefix-less (\"u1\") spellings; they still fail with the existing 'No Zarr data type found' error."
+     ],
+     "topic": "Other spellings of 1-byte types"
+    },
+    {
+     "choices": [
+      "Accept \"|u1\", \"<u1\" and \">u1\" as uint8; all three must open and read correctly."
+     ],
+     "topic": "Which 1-byte unsigned names open in Zarr v2 metadata"
+    },
+    {
+     "choices": [
+      "Leave it unchanged: v3 names such as \"uint8\" and \"int8\" carry no byte order."
+     ],
+     "topic": "Zarr v3 behaviour"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [
+      {
+       "detail": "zarr.core.dtype.common.check_dtype_spec_no_object_codec_v2",
+       "kind": "FailsOnlyAtNewNames",
+       "subject": ""
+      }
+     ],
+     "state": "RefusedAtTheSeal",
+     "told": ""
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "StepFailed",
+   "files": {
+    "tests/test_open_big_endian_u1.py": "import json\n\nimport numpy as np\n\nimport zarr\nfrom zarr.core.buffer.cpu import Buffer\nfrom zarr.core.dtype import get_data_type_from_json\nfrom zarr.core.dtype.npy.int import UInt8\nfrom zarr.storage import MemoryStore\n\nU1_SPEC = {\"name\": \">u1\", \"object_codec_id\": None}\n\n\ndef make_v2_u1_store() -> MemoryStore:\n    zarray = {\n        \"zarr_format\": 2,\n        \"shape\": [4],\n        \"chunks\": [4],\n        \"dtype\": \">u1\",\n        \"compressor\": None,\n        \"fill_value\": 0,\n        \"order\": \"C\",\n        \"filters\": None,\n    }\n    contents = {\n        \".zarray\": Buffer.from_bytes(json.dumps(zarray).encode(\"utf-8\")),\n        \"0\": Buffer.from_bytes(bytes([1, 2, 3, 255])),\n    }\n    return MemoryStore(store_dict=contents)\n\n\ndef test_v2_array_with_big_endian_u1_dtype_opens_and_reads_values():\n    \"\"\"A Zarr v2 array whose metadata gives the dtype as >u1 opens as an 8-bit unsigned array with its stored values.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    store = make_v2_u1_store()\n    arr = zarr.open_array(store)\n    assert arr.dtype == np.dtype(\"uint8\")\n    np.testing.assert_array_equal(arr[:], np.array([1, 2, 3, 255], dtype=\"uint8\"))\n\n\ndef test_big_endian_u1_v2_json_matches_the_uint8_data_type():\n    \"\"\"The v2 dtype JSON for >u1 without an object codec resolves to the 8-bit unsigned integer data type.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    dtype = get_data_type_from_json(dict(U1_SPEC), zarr_format=2)\n    assert dtype == UInt8()\n    assert dtype.to_native_dtype() == np.dtype(\"uint8\")\n\n\ndef test_check_dtype_spec_no_object_codec_v2_accepts_big_endian_u1_spec():\n    \"\"\"The v2 dtype spec check without object codec accepts the >u1 spec with no object codec.\n\n    Checks the answer on: R1\n    \"\"\"\n    from zarr.core.dtype.common import check_dtype_spec_no_object_codec_v2\n\n    assert check_dtype_spec_no_object_codec_v2(dict(U1_SPEC)) is True\n\n\ndef test_check_dtype_spec_no_object_codec_v2_rejects_spec_with_object_codec():\n    \"\"\"The v2 dtype spec check without object codec rejects a >u1 spec that carries an object codec id.\n\n    Checks the answer on: R1\n    \"\"\"\n    from zarr.core.dtype.common import check_dtype_spec_no_object_codec_v2\n\n    assert check_dtype_spec_no_object_codec_v2({\"name\": \">u1\", \"object_codec_id\": \"vlen-utf8\"}) is False\n"
+   },
+   "files_left_out": [
+    {
+     "path": "src/zarr/core/dtype/wrapper.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "src/zarr/core/dtype/__init__.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "src/zarr/core/dtype/npy/bytes.py",
+     "reason": "ForSize"
+    },
+    {
+     "path": "src/zarr/core/metadata/v2.py",
+     "reason": "ForSize"
+    }
+   ],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [],
+   "requirement_changes": [
+    {
+     "fate": "Unchanged",
+     "quote": "",
+     "quote_from": [],
+     "sentence": "Support opening >u1 dtype"
+    }
+   ],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "Support opening >u1 dtype"
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "No question was asked.",
+     "reader": "",
+     "state": "NotTried",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "RequirementChanges"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    },
+    {
+     "detail": "RepliesUsedUp: the replies file <repo>/golden/inputs/replay/replay-2/replies/zarr-developers__zarr-python-4385.json has no text left for the call writing",
+     "reader": "",
+     "state": "CallFailed",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "zarr-developers__zarr-python-4385",
+  "tests": [
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "A Zarr v2 array whose metadata gives the dtype as >u1 opens as an 8-bit unsigned array with its stored values.",
+    "role": "Guard",
+    "test": "tests/test_open_big_endian_u1.py::test_v2_array_with_big_endian_u1_dtype_opens_and_reads_values"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "The v2 dtype JSON for >u1 without an object codec resolves to the 8-bit unsigned integer data type.",
+    "role": "Guard",
+    "test": "tests/test_open_big_endian_u1.py::test_big_endian_u1_v2_json_matches_the_uint8_data_type"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "The v2 dtype spec check without object codec accepts the >u1 spec with no object codec.",
+    "role": "NewBehaviour",
+    "test": "tests/test_open_big_endian_u1.py::test_check_dtype_spec_no_object_codec_v2_accepts_big_endian_u1_spec"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "The v2 dtype spec check without object codec rejects a >u1 spec that carries an object codec id.",
+    "role": "NewBehaviour",
+    "test": "tests/test_open_big_endian_u1.py::test_check_dtype_spec_no_object_codec_v2_rejects_spec_with_object_codec"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "",
+    "shape": "Has",
+    "tree": "gold",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Failed",
+    "shape": "Lacks",
+    "shape_missing": [
+     {
+      "detail": "zarr.core.dtype.common.check_dtype_spec_no_object_codec_v2 is not in the change's code: the module zarr.core.dtype.common has no check_dtype_spec_no_object_codec_v2.",
+      "difference": "Missing",
+      "name": "zarr.core.dtype.common.check_dtype_spec_no_object_codec_v2"
+     }
+    ],
+    "tree": "attempt",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "attempt-2",
+    "engine_grade": "Failed",
+    "shape": "Lacks",
+    "shape_missing": [
+     {
+      "detail": "zarr.core.dtype.common.check_dtype_spec_no_object_codec_v2 is not in the change's code: the module zarr.core.dtype.common has no check_dtype_spec_no_object_codec_v2.",
+      "difference": "Missing",
+      "name": "zarr.core.dtype.common.check_dtype_spec_no_object_codec_v2"
+     }
+    ],
+    "tree": "attempt",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "attempt-5",
+    "engine_grade": "Failed",
+    "shape": "Has",
+    "tree": "attempt",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "attempt-6",
+    "engine_grade": "Failed",
+    "shape": "Has",
+    "tree": "attempt",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "attempt-8",
+    "engine_grade": "Failed",
+    "shape": "Has",
+    "tree": "attempt",
+    "verdict": "NoSealedSuite"
+   },
+   {
+    "attempt": "attempt-9",
+    "engine_grade": "Failed",
+    "shape": "Has",
+    "tree": "attempt",
+    "verdict": "NoSealedSuite"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "18edc263a7cf464bd3ee08464c4ba019e7702f6796c8dfc4a84038ea8a90f92f",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 6,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 2,
+      "sealed": "NoSealedSuite"
+     }
+    ],
+    "total": 6
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 6,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 2,
+      "sealed": "NoSealedSuite"
+     }
+    ],
+    "total": 6
+   },
+   "by_ending": {
+    "StepFailed": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "NoSealedSuite": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 0,
+    "total": 0,
+    "unnoticed": 0
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 0,
+    "tests": 0
+   },
+   "spend": {
+    "calls": 9,
+    "usd": 0.0
+   }
+  }
+ }
+}

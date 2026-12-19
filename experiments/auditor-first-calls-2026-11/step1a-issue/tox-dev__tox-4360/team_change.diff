@@ -1,0 +1,111 @@
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4360/base/docs/changelog/4360.bugfix.rst /var/tmp/auditor-pilot/tox-dev__tox-4360/gold/docs/changelog/4360.bugfix.rst
+--- /var/tmp/auditor-pilot/tox-dev__tox-4360/base/docs/changelog/4360.bugfix.rst	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4360/gold/docs/changelog/4360.bugfix.rst	2026-11-22 23:10:22.738550435 +0000
+@@ -0,0 +1,2 @@
++Package builds now work under umasks such as ``0002`` because tox creates new staging directories and missing parents
++with owner-only access. Existing directories keep their permissions.
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4360/base/docs/reference/config.rst /var/tmp/auditor-pilot/tox-dev__tox-4360/gold/docs/reference/config.rst
+--- /var/tmp/auditor-pilot/tox-dev__tox-4360/base/docs/reference/config.rst	2026-11-22 23:10:22.282433835 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4360/gold/docs/reference/config.rst	2026-11-22 23:10:22.739817357 +0000
+@@ -634,7 +634,8 @@
+ 
+     If this directory is a symlink inside :ref:`work_dir`, tox replaces the link with a directory. A configured path
+     outside :ref:`work_dir` may remain a symlink. On POSIX, package staging rejects a path that another account can
+-    rename based on its ownership and permissions at validation time.
++    rename based on its ownership and permissions at validation time. If package staging needs new work, temporary or
++    staging directories, tox creates them with owner-only access. Existing directories keep their permissions.
+ 
+ .. conf::
+     :keys: venv_redirect
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4360/base/src/tox/tox_env/api.py /var/tmp/auditor-pilot/tox-dev__tox-4360/gold/src/tox/tox_env/api.py
+--- /var/tmp/auditor-pilot/tox-dev__tox-4360/base/src/tox/tox_env/api.py	2026-11-22 23:10:22.288996981 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4360/gold/src/tox/tox_env/api.py	2026-11-22 23:10:22.739817357 +0000
+@@ -18,7 +18,7 @@
+ from tox.report import HandledError
+ from tox.tox_env.errors import Fail, Recreate, Skip
+ from tox.tox_env.info import Info
+-from tox.util.path import ensure_cachedir_tag, ensure_empty_dir, ensure_gitignore
++from tox.util.path import ensure_cachedir_tag, ensure_empty_dir, ensure_gitignore, ensure_private_dir
+ from tox.util.redact import redact_value
+ from tox.util.typing_compat import override
+ from tox.util.venv_redirect import forget_venv_redirect, release_venv_redirect
+@@ -373,7 +373,7 @@
+         temp_dir: Final[Path] = self.core.get("temp_dir", Path)
+         if self.core.get("work_dir", Path) in temp_dir.parents and temp_dir.is_symlink():
+             temp_dir.unlink()
+-        temp_dir.mkdir(parents=True, exist_ok=True)
++        ensure_private_dir(temp_dir)
+         ensure_cachedir_tag(self.core["work_dir"])
+         ensure_gitignore(self.core.get("work_dir", Path))
+ 
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4360/base/src/tox/tox_env/package.py /var/tmp/auditor-pilot/tox-dev__tox-4360/gold/src/tox/tox_env/package.py
+--- /var/tmp/auditor-pilot/tox-dev__tox-4360/base/src/tox/tox_env/package.py	2026-11-22 23:10:22.288996981 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4360/gold/src/tox/tox_env/package.py	2026-11-22 23:10:22.739899234 +0000
+@@ -11,6 +11,7 @@
+ 
+ from filelock import BaseFileLock, FileLock
+ 
++from tox.util.path import ensure_private_dir
+ from tox.util.typing_compat import override
+ 
+ from .api import ToxEnv, ToxEnvCreateArgs
+@@ -78,7 +79,7 @@
+         env_dir: Final[Path] = self.conf.get("env_dir", Path)
+         self._file_lock = FileLock(env_dir / "file.lock")
+         if not env_dir.is_symlink():
+-            env_dir.mkdir(parents=True, exist_ok=True)
++            ensure_private_dir(env_dir)
+         self.conf.add_config(
+             keys=["package_root", "setupdir"],
+             of_type=Path,
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4360/base/src/tox/util/file_view.py /var/tmp/auditor-pilot/tox-dev__tox-4360/gold/src/tox/util/file_view.py
+--- /var/tmp/auditor-pilot/tox-dev__tox-4360/base/src/tox/util/file_view.py	2026-11-22 23:10:22.291007260 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4360/gold/src/tox/util/file_view.py	2026-11-22 23:10:22.739899234 +0000
+@@ -8,6 +8,8 @@
+ from os.path import commonpath
+ from typing import TYPE_CHECKING, Final
+ 
++from tox.util.path import ensure_private_dir
++
+ if TYPE_CHECKING:
+     from pathlib import Path
+ 
+@@ -15,12 +17,12 @@
+ def create_session_view(package: Path, temp_path: Path, trust_root: Path | None = None) -> Path:
+     if temp_path.is_symlink():
+         temp_path.unlink()
+-    temp_path.mkdir(parents=True, exist_ok=True)
++    ensure_private_dir(temp_path)
+     if sys.platform != "win32":
+         _ensure_private_staging_path(temp_path, trust_root, os.geteuid())
+     file_id: Final[int] = max((int(entry.name) for entry in temp_path.iterdir() if entry.name.isnumeric()), default=0)
+     session_dir: Final[Path] = temp_path / str(file_id + 1)
+-    session_dir.mkdir()
++    session_dir.mkdir(mode=0o700)
+     session_package: Final[Path] = session_dir / package.name
+ 
+     with package.open("rb") as source, session_package.open("xb") as target:
+diff -ruN /var/tmp/auditor-pilot/tox-dev__tox-4360/base/src/tox/util/path.py /var/tmp/auditor-pilot/tox-dev__tox-4360/gold/src/tox/util/path.py
+--- /var/tmp/auditor-pilot/tox-dev__tox-4360/base/src/tox/util/path.py	2026-11-22 23:10:22.291007260 +0000
++++ /var/tmp/auditor-pilot/tox-dev__tox-4360/gold/src/tox/util/path.py	2026-11-22 23:10:22.739928616 +0000
+@@ -29,6 +29,14 @@
+         tag_path.write_text(_CACHEDIR_TAG, encoding="utf-8")
+ 
+ 
++def ensure_private_dir(path: Path) -> None:
++    try:
++        path.mkdir(mode=0o700, exist_ok=True)
++    except FileNotFoundError:
++        ensure_private_dir(path.parent)
++        path.mkdir(mode=0o700, exist_ok=True)
++
++
+ def ensure_empty_dir(path: Path, except_filename: str | None = None) -> None:
+     if path.is_symlink():
+         path.unlink()
+@@ -112,4 +120,5 @@
+     "ensure_cachedir_tag",
+     "ensure_empty_dir",
+     "ensure_gitignore",
++    "ensure_private_dir",
+ ]

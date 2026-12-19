@@ -1,0 +1,114 @@
+# One of the five repos of issue #226, step 2 (experiments/xarray-blind-2026-11/README.md). Every key is required; see
+# engine/README.md, section Contracts. Mine window: 2026-06-01 to 2026-11-18. Read from the repo's CI (ci.yaml,
+# ci-additional.yaml), pixi.toml, pyproject.toml and contributing guide at the base commits, on a Linux VM on 2026-11-19.
+base_image = "python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"
+# g++: at some bases' dates a package had no linux aarch64 wheel yet and builds from source (cartopy 0.25.0 at the base
+# of task 11067, 2026-07-30); conda-forge gives CI binaries.
+system_packages = ["g++"]
+# CI and the developer setup use pixi environments from conda-forge, solved when CI runs (pixi.lock is not committed).
+# The engine installs from PyPI instead: what pyproject.toml gives a uv user (the project's dependencies, every extra,
+# and the `dev` group, whose `xarray[complete,types]` is the project itself and is left out), plus the packages of
+# CI's test environment (pixi features test, backends, accel, numba, dask, viz, extras) that pyproject.toml does not
+# list, by their PyPI names. Resolved as of the base commit's own date (`{base_date}`, issue #245), as CI solved its
+# environment when it ran then; so each base commit gets its own image. No pre-releases, as conda-forge's main channel
+# has none: without the rule uv took the newest numpy and then a numba beta or release candidate that supports it
+# (numba 0.63.0b1, 0.67.0rc1) at 9 of 53 bases, and BASE failed 476 and 744 tests at two of them with AttributeErrors
+# from numba (tasks 11430 and 11461, 2026-11-19), where conda would have taken an older numpy. Left out: iris (scitools-iris),
+# whose cf-units has no wheel for linux aarch64 and does not build without udunits2 (2026-11-19), so the iris
+# conversion tests skip. Added: tzdata, which conda-forge's Python carries; the base image's zoneinfo lacks the legacy
+# names such as US/Pacific, so without it four test files did not collect (2026-11-19, task 11900).
+dependency_files = ["pyproject.toml"]
+# xarray is imported from the checkout. It finds its dask chunk manager by its own entry point
+# (`xarray.chunkmanagers`), so the install also writes the metadata of a distribution `xarray` with the entry points
+# of the base's pyproject.toml and no code, at 9999, the version xarray gives itself when it is not installed.
+install_command = ["{python}", "-c", '''
+import pathlib, re, subprocess, sys, sysconfig, tomllib
+p = tomllib.loads(pathlib.Path("pyproject.toml").read_text())
+project = p["project"]
+itself = re.compile(r"xarray\b", re.IGNORECASE)
+reqs = [*project["dependencies"], *(r for rs in project.get("optional-dependencies", {}).values() for r in rs),
+        *(r for r in p.get("dependency-groups", {}).get("dev", []) if isinstance(r, str))]
+ci_test_env = ["pint", "array-api-strict", "numexpr", "jax", "rasterio", "boto3", "aiobotocore", "toolz",
+               "pytest!=9.1.0", "tzdata"]
+reqs = [r for r in reqs if not itself.match(r)] + ci_test_env
+pathlib.Path("/tmp/requirements.txt").write_text("\n".join(reqs) + "\n")
+subprocess.run(["uv", "pip", "install", "--quiet", "--python", sys.executable, *"--exclude-newer {base_date}".split(),
+                "--prerelease=disallow", "-r", "/tmp/requirements.txt"], check=True)
+dist = pathlib.Path(sysconfig.get_paths()["purelib"]) / "xarray-9999.dist-info"
+dist.mkdir()
+(dist / "METADATA").write_text("Metadata-Version: 2.1\nName: xarray\nVersion: 9999\n")
+(dist / "INSTALLER").write_text("uv\n")
+groups = project.get("entry-points", {})
+(dist / "entry_points.txt").write_text(
+    "".join("[" + g + "]\n" + "".join(k + " = " + v + "\n" for k, v in eps.items()) for g, eps in groups.items()))
+''']
+install_env = {}
+# Two xdist workers, one per CPU of the container: CI runs every test cell with xdist (`-n 4`).
+test_command = ["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "-n", "2", "{test_files}"]
+# `pytest -n auto xarray/tests properties` at 2 CPUs in the image of task 11900: 23,143 passed, 0 failed, in 833 s, a
+# peak of 6.7 GiB and 571 processes (2026-11-19, with a load average of 10 to 29 from other work on a Linux VM). So a call
+# has 1.5 times that, rounded up to a minute, and an attempt 900 s plus three such runs.
+test_timeout_seconds = 1260
+attempt_timeout_seconds = 3420
+validate_timeout_seconds = 1200
+# The suite skips network, flaky and mypy tests unless asked (conftest.py: --run-network-tests, --run-flaky,
+# --run-mypy), as CI's main test cells do.
+env = { PYTHONPATH = "{checkout}" }
+# The whole suite's peak is 6.7 GiB, and 8 GB is the most three attempts at once can each use on a Linux VM. Its 571
+# processes went past 512, the limit of the first measurement.
+container_memory = "8g"
+container_tmp = "1g"
+container_cpus = 2
+container_pids = 1024
+# The tests live inside the package (xarray/tests/) and in properties/ (Hypothesis tests), as `testpaths` says.
+test_globs = ["xarray/tests/*", "properties/*"]
+runnable_test_globs = ["xarray/tests/test_*.py", "xarray/tests/*/test_*.py", "properties/test_*.py"]
+source_globs = ["xarray/*"]
+# The root conftest.py, which pytest loads without a test naming it: its options (--run-network-tests and others) and
+# markers.
+test_support_globs = ["conftest.py"]
+testing_folders = []
+prompt_source = "pr_and_issue"
+public_json_sources = []
+unsupported_globs = []
+# The install is resolved from pyproject.toml at image build, so a change to it gets its own image.
+reject_dependency_changes = false
+checkout_files = {}
+exclude = []
+base_branches = ["main"]
+skipped_tests_allowed = true
+# Release notes are one shared file, doc/whats-new.rst, not a folder of fragments.
+release_note_folder = ""
+lint_install_command = []
+bare_system_packages = []
+offline_files = []
+offline_source_command = []
+
+# Merge gate (engine/README.md, section Merge gate; experiments/xarray-blind-2026-11/README.md). Each check is read from
+# the base commit's own files, which change over the window (experiments/xarray-blind-2026-11/hook_defs.py).
+
+# The repo's ruff hooks, run by pre-commit.ci on every pull request (the config's `ci:` key), on the changed files with
+# the ruff the base's rev pins (0.15.15 to 0.17.3 over the Candidate bases, all tags). The first `ruff-check` hook has
+# `--fix --show-fixes`, run here as its check form; from 2026-10-21 a second entry of the same id (alias
+# ruff-check-docstring-sections, `--preview --select D420,DOC102,DOC202,DOC402`) runs with its own args too, as part
+# of `ruff-check` (#249). pre-commit.ci pushes a commit that fixes what ruff can fix (the config's `ci:` key), so the
+# gate judges the change after those fixes (decision 181).
+[[gate]]
+name = "ruff-check"
+source = ".pre-commit-config.yaml, hook ruff-check of astral-sh/ruff-pre-commit, run by pre-commit.ci"
+hook = "ruff-check"
+config_paths = [".pre-commit-config.yaml", "pyproject.toml"]
+
+[[gate]]
+name = "ruff-format"
+source = ".pre-commit-config.yaml, hook ruff-format of astral-sh/ruff-pre-commit, run by pre-commit.ci"
+hook = "ruff-format"
+config_paths = [".pre-commit-config.yaml", "pyproject.toml"]
+
+# Not a check: CI's jobs Mypy and Mypy 3.12 (ci-additional.yaml, `python -m mypy` in the pixi environments
+# test-py315-with-typing and test-py312-with-typing). mypy itself is pinned by the base, but the packages it reads
+# (numpy, pandas, pandas-stubs, the type stubs) are solved when CI runs, since pixi.lock is not committed, and before
+# 2026-09-28 the stubs came from `--install-types` over the network. At the base of task 11900, where CI was green,
+# mypy 2.4.1 reports 15 errors in this image (pandas-stubs 3.1.0); with pixi.toml's cap pandas-stubs<=2.3.3.251219
+# resolved by uv, numpy falls to 2.3.5 and it reports 4; only pandas-stubs 2.3.3.251219 beside numpy 2.5.5 is clean
+# (experiments/xarray-blind-2026-11/README.md). So no image holds a base's CI environment, as with tox's `type` env.

@@ -1,0 +1,878 @@
+{
+ "calls": [
+  {
+   "call": "prepare",
+   "prompt_chars": 71492,
+   "prompt_sha256": "1f350bc76d7ffb07a75852066eda9c8685005de11baa3b0fe2b894061b87d35c",
+   "reply_sha256": "4b21428e0dc4276475cb35f0fc8d4784e12977d34fb70fb9804a4877a2c7ad05"
+  },
+  {
+   "call": "requirements",
+   "prompt_chars": 1893,
+   "prompt_sha256": "a37bc1a975fa2a01589793ec7ba8b1bfb2503cdc1d4ba5a1696a1b8215fe9b4d",
+   "reply_sha256": "636800becff783e72fb98913de107ea737e51937f83b973cc6d33df348a72957"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 90803,
+   "prompt_sha256": "7dc1e38ca71a9aefeaa9b27d683c6e95eb79c12a9d796ca50594cab6c01fea30",
+   "reply_sha256": "26f8ec274f92ccb471e6d6f5cf729628598b84d27a75ca8489cad5fd7f376fbe"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 90803,
+   "prompt_sha256": "7dc1e38ca71a9aefeaa9b27d683c6e95eb79c12a9d796ca50594cab6c01fea30",
+   "reply_sha256": "b7b29d68104ff23cb10cd59cd16bdd5b593c11823673bf30da3defd961be0aa1"
+  },
+  {
+   "call": "reading",
+   "prompt_chars": 90803,
+   "prompt_sha256": "7dc1e38ca71a9aefeaa9b27d683c6e95eb79c12a9d796ca50594cab6c01fea30",
+   "reply_sha256": "9553bb2a0dc0dc64da5f4e07024b72d65e8f9988440d626c3354fa936166b9cc"
+  },
+  {
+   "call": "grouping",
+   "prompt_chars": 8336,
+   "prompt_sha256": "14c4a30a48095cf0de28571c92341e4e0492e376ea3cab348afef6095437933d",
+   "reply_sha256": "44f9ac2ce2375aa47a68ddf802956f011b4a0c5b7324f9be2b863ab53e54f086"
+  },
+  {
+   "call": "stand_in",
+   "prompt_chars": 6713,
+   "prompt_sha256": "08fefe81ff2cdc42ec305a3ce70923c98b089fb3db1ecccaf7d523509b0fa9a5",
+   "reply_sha256": "993d52052dec7cc5bb3a79ae1a65aa04d0ae615ed58ae22b25f6ad84d70e6d42"
+  },
+  {
+   "call": "writing",
+   "prompt_chars": 168002,
+   "prompt_sha256": "d7dded2404d841248925cae1d088439828cd08f4cc0aa77f04ec455c6efad64f",
+   "reply_sha256": "75b07542055acab22ee066f9c94b2349d674622f44c52a8e55ba4a37b41d25b9"
+  }
+ ],
+ "case": {
+  "edits": {
+   "edits": [
+    {
+     "first_line": 600,
+     "kind": "Negated",
+     "last_line": 600,
+     "path": "sentry_sdk/scope.py",
+     "scope": "Scope.get_traceparent",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 620,
+     "kind": "Negated",
+     "last_line": 620,
+     "path": "sentry_sdk/scope.py",
+     "scope": "Scope.get_baggage",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 633,
+     "kind": "Negated",
+     "last_line": 635,
+     "path": "sentry_sdk/scope.py",
+     "scope": "Scope.get_trace_context",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 704,
+     "kind": "Negated",
+     "last_line": 706,
+     "path": "sentry_sdk/scope.py",
+     "scope": "Scope.iter_trace_propagation_headers",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 1303,
+     "kind": "Removed",
+     "last_line": 1311,
+     "path": "sentry_sdk/scope.py",
+     "scope": "Scope.start_streamed_span",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 1322,
+     "kind": "Negated",
+     "last_line": 1322,
+     "path": "sentry_sdk/scope.py",
+     "scope": "Scope.start_streamed_span",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 1323,
+     "kind": "Removed",
+     "last_line": 1334,
+     "path": "sentry_sdk/scope.py",
+     "scope": "Scope.start_streamed_span",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 1353,
+     "kind": "Removed",
+     "last_line": 1359,
+     "path": "sentry_sdk/scope.py",
+     "scope": "Scope.start_streamed_span",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 1362,
+     "kind": "Removed",
+     "last_line": 1368,
+     "path": "sentry_sdk/scope.py",
+     "scope": "Scope.start_streamed_span",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 1387,
+     "kind": "Negated",
+     "last_line": 1387,
+     "path": "sentry_sdk/scope.py",
+     "scope": "Scope._update_sample_rate",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 504,
+     "kind": "Negated",
+     "last_line": 504,
+     "path": "sentry_sdk/traces.py",
+     "scope": "StreamedSpan._to_traceparent",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 506,
+     "kind": "Negated",
+     "last_line": 506,
+     "path": "sentry_sdk/traces.py",
+     "scope": "StreamedSpan._to_traceparent",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 511,
+     "kind": "Removed",
+     "last_line": 511,
+     "path": "sentry_sdk/traces.py",
+     "scope": "StreamedSpan._to_traceparent",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 513,
+     "kind": "Removed",
+     "last_line": 513,
+     "path": "sentry_sdk/traces.py",
+     "scope": "StreamedSpan._to_traceparent",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 612,
+     "kind": "Removed",
+     "last_line": 616,
+     "path": "sentry_sdk/traces.py",
+     "scope": "NoOpStreamedSpan",
+     "scope_kind": "Class",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 631,
+     "kind": "Removed",
+     "last_line": 631,
+     "path": "sentry_sdk/traces.py",
+     "scope": "NoOpStreamedSpan.__init__",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 633,
+     "kind": "Removed",
+     "last_line": 633,
+     "path": "sentry_sdk/traces.py",
+     "scope": "NoOpStreamedSpan.__init__",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 634,
+     "kind": "Removed",
+     "last_line": 634,
+     "path": "sentry_sdk/traces.py",
+     "scope": "NoOpStreamedSpan.__init__",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 636,
+     "kind": "Removed",
+     "last_line": 636,
+     "path": "sentry_sdk/traces.py",
+     "scope": "NoOpStreamedSpan.__init__",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 637,
+     "kind": "Removed",
+     "last_line": 637,
+     "path": "sentry_sdk/traces.py",
+     "scope": "NoOpStreamedSpan.__init__",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 638,
+     "kind": "Removed",
+     "last_line": 638,
+     "path": "sentry_sdk/traces.py",
+     "scope": "NoOpStreamedSpan.__init__",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 639,
+     "kind": "Removed",
+     "last_line": 639,
+     "path": "sentry_sdk/traces.py",
+     "scope": "NoOpStreamedSpan.__init__",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 640,
+     "kind": "Removed",
+     "last_line": 640,
+     "path": "sentry_sdk/traces.py",
+     "scope": "NoOpStreamedSpan.__init__",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 641,
+     "kind": "Removed",
+     "last_line": 641,
+     "path": "sentry_sdk/traces.py",
+     "scope": "NoOpStreamedSpan.__init__",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 739,
+     "kind": "Removed",
+     "last_line": 739,
+     "path": "sentry_sdk/traces.py",
+     "scope": "NoOpStreamedSpan.sampled",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 750,
+     "kind": "Removed",
+     "last_line": 755,
+     "path": "sentry_sdk/traces.py",
+     "scope": "NoOpStreamedSpan._get_trace_context",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 667,
+     "kind": "Removed",
+     "last_line": 667,
+     "path": "sentry_sdk/tracing_utils.py",
+     "scope": "PropagationContext._fill_sample_rand",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 694,
+     "kind": "Negated",
+     "last_line": 694,
+     "path": "sentry_sdk/tracing_utils.py",
+     "scope": "PropagationContext._sample_rate",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 695,
+     "kind": "Removed",
+     "last_line": 695,
+     "path": "sentry_sdk/tracing_utils.py",
+     "scope": "PropagationContext._sample_rate",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 697,
+     "kind": "Removed",
+     "last_line": 697,
+     "path": "sentry_sdk/tracing_utils.py",
+     "scope": "PropagationContext._sample_rate",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 867,
+     "kind": "Negated",
+     "last_line": 867,
+     "path": "sentry_sdk/tracing_utils.py",
+     "scope": "Baggage.populate_from_segment",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 868,
+     "kind": "Removed",
+     "last_line": 868,
+     "path": "sentry_sdk/tracing_utils.py",
+     "scope": "Baggage.populate_from_segment",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 881,
+     "kind": "Negated",
+     "last_line": 884,
+     "path": "sentry_sdk/tracing_utils.py",
+     "scope": "Baggage.populate_from_segment",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 885,
+     "kind": "Removed",
+     "last_line": 885,
+     "path": "sentry_sdk/tracing_utils.py",
+     "scope": "Baggage.populate_from_segment",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 1556,
+     "kind": "Removed",
+     "last_line": 1556,
+     "path": "sentry_sdk/tracing_utils.py",
+     "scope": "_make_sampling_decision",
+     "scope_kind": "Function",
+     "state": "Noticed"
+    },
+    {
+     "first_line": 1559,
+     "kind": "Removed",
+     "last_line": 1559,
+     "path": "sentry_sdk/tracing_utils.py",
+     "scope": "_make_sampling_decision",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 1586,
+     "kind": "Negated",
+     "last_line": 1586,
+     "path": "sentry_sdk/tracing_utils.py",
+     "scope": "_make_sampling_decision",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 1587,
+     "kind": "Removed",
+     "last_line": 1587,
+     "path": "sentry_sdk/tracing_utils.py",
+     "scope": "_make_sampling_decision",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 1589,
+     "kind": "Removed",
+     "last_line": 1589,
+     "path": "sentry_sdk/tracing_utils.py",
+     "scope": "_make_sampling_decision",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 1599,
+     "kind": "Removed",
+     "last_line": 1599,
+     "path": "sentry_sdk/tracing_utils.py",
+     "scope": "_make_sampling_decision",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    },
+    {
+     "first_line": 1607,
+     "kind": "Removed",
+     "last_line": 1607,
+     "path": "sentry_sdk/tracing_utils.py",
+     "scope": "_make_sampling_decision",
+     "scope_kind": "Function",
+     "state": "Unnoticed"
+    }
+   ],
+   "left_out": [],
+   "not_edited": [],
+   "not_run": 0,
+   "not_valid_python": 0,
+   "noticed": 18,
+   "state": "Ran",
+   "unnoticed": 23
+  },
+  "repo": "getsentry/sentry-python",
+  "shape": {
+   "agreed": "NotProposed",
+   "faults": [
+    {
+     "detail": "The signature of sentry_sdk.traces.NoOpStreamedSpan is longer than 300 characters.",
+     "fault": "SignatureTooLong",
+     "name": "sentry_sdk.traces.NoOpStreamedSpan"
+    }
+   ],
+   "proposed": [
+    {
+     "change": "Changed",
+     "kind": "class",
+     "name": "sentry_sdk.traces.NoOpStreamedSpan",
+     "signature": "(self, segment: 'Optional[StreamedSpan]'=None, trace_id: 'Optional[str]'=None, parent_span_id: 'Optional[str]'=None, parent_sampled: 'Optional[bool]'=None, baggage: 'Optional[Baggage]'=None, sampled: 'Optional[bool]'=False, unsampled_reason: 'Optional[str]'=None, scope: 'Optional[sentry_sdk.Scope]'=None, sample_rand: 'Optional[float]'=None, sample_rate: 'Optional[float]'=None) -> None"
+    }
+   ],
+   "state": "HasFaults"
+  },
+  "spend": {
+   "by_origin": {
+    "EarlierRun": {
+     "calls": 0,
+     "usd": 0.0
+    },
+    "ThisRun": {
+     "calls": 8,
+     "usd": 0.0
+    }
+   },
+   "calls": 8,
+   "usd": 0.0
+  },
+  "state": "SuiteWritten",
+  "suite": {
+   "answers": [
+    {
+     "basis": "Stated",
+     "name": "R1",
+     "text": "When a no op streamed span is active, use it to populate propagation headers."
+    },
+    {
+     "basis": "Stated",
+     "name": "R2",
+     "text": "Only use propagation context if tracing is disabled."
+    }
+   ],
+   "assumptions": [
+    {
+     "choices": [
+      "Send the propagation context's dynamic sampling context with `sentry-sampled=false`, keeping trace_id, sample_rand and sample_rate (where known) and the other existing sentry items."
+     ],
+     "topic": "Baggage from an active no-op streamed span"
+    },
+    {
+     "choices": [
+      "Inherit the parent's trace_id and unsampled decision, so headers from a nested no-op span match the segment's trace."
+     ],
+     "topic": "Child no-op spans under an unsampled parent"
+    },
+    {
+     "choices": [
+      "Leave unchanged; keep using the propagation context's trace context for events."
+     ],
+     "topic": "Error/event trace context while a no-op span is active"
+    },
+    {
+     "choices": [
+      "If incoming baggage is frozen (we are not the head SDK), propagate it unchanged and do not inject `sentry-sampled`."
+     ],
+     "topic": "Frozen incoming baggage"
+    },
+    {
+     "choices": [
+      "Use it to build the headers in the same way as an active no-op streamed span."
+     ],
+     "topic": "No-op span passed explicitly via the `span` argument"
+    },
+    {
+     "choices": [
+      "Treat them like other unsampled no-op spans and propagate an explicit unsampled decision."
+     ],
+     "topic": "No-op spans from ignored-span filtering"
+    },
+    {
+     "choices": [
+      "Leave unchanged; keep falling back to the propagation context."
+     ],
+     "topic": "Non-streaming mode with a legacy NoOpSpan active"
+    },
+    {
+     "choices": [
+      "Still emit no headers and keep the existing deprecation warning, regardless of the no-op span."
+     ],
+     "topic": "Propagate_traces disabled"
+    },
+    {
+     "choices": [
+      "Use the sample_rate computed by the sampling decision, as already written into the propagation context baggage."
+     ],
+     "topic": "Sample rate in baggage after a negative sampling decision"
+    },
+    {
+     "choices": [
+      "Keep falling back to the propagation context as today."
+     ],
+     "topic": "Streaming mode, tracing enabled, no active span at all"
+    },
+    {
+     "choices": [
+      "Use the trace_id from the active propagation context, so the trace stays continuous with any incoming trace."
+     ],
+     "topic": "Trace id carried by a no-op segment span"
+    },
+    {
+     "choices": [
+      "Keep using the propagation context, leaving the sampling decision deferred (no sampled flag)."
+     ],
+     "topic": "Tracing disabled (no sample rate or sampler)"
+    },
+    {
+     "choices": [
+      "Return the no-op span's unsampled traceparent and baggage when it is active in streaming mode, consistent with the outgoing headers."
+     ],
+     "topic": "get_traceparent and get_baggage public APIs"
+    },
+    {
+     "choices": [
+      "Emit `<trace_id>-<span_id>-0` so the downstream service sees an explicit unsampled decision instead of a deferred one."
+     ],
+     "topic": "sentry-trace header from an active no-op streamed span"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": "First",
+     "faults": [],
+     "state": "HeldAtTheSeal",
+     "told": ""
+    }
+   ],
+   "auditable": "Yes",
+   "ending": "Sealable",
+   "files": {
+    "tests/tracing/test_noop_streamed_span_propagation.py": "import sentry_sdk\nfrom sentry_sdk.traces import NoOpStreamedSpan, start_span\nfrom sentry_sdk.tracing_utils import has_span_streaming_enabled\n\n\nSTREAM_EXPERIMENTS = {\"trace_lifecycle\": \"stream\"}\n\n\ndef _headers():\n    return dict(sentry_sdk.get_current_scope().iter_trace_propagation_headers())\n\n\ndef test_setup_noop_streamed_span_is_active_and_headers_are_emitted(sentry_init):\n    \"\"\"In stream mode with a zero sample rate an unsampled no op span is active and a sentry-trace header is emitted.\n\n    Checks the answer on: R1\n    Guards existing behaviour.\n    \"\"\"\n    sentry_init(traces_sample_rate=0.0, _experiments=STREAM_EXPERIMENTS)\n    assert has_span_streaming_enabled(sentry_sdk.get_client().options)\n\n    with start_span(name=\"segment\"):\n        scope = sentry_sdk.get_current_scope()\n        assert isinstance(scope.streamed_span, NoOpStreamedSpan)\n        headers = _headers()\n        assert \"sentry-trace\" in headers\n        assert headers[\"sentry-trace\"]\n\n\ndef test_iter_propagation_headers_carry_unsampled_flag_from_noop_span(sentry_init):\n    \"\"\"When a no op streamed span is active, the sentry-trace header marks the trace as unsampled instead of deferring.\n\n    Checks the answer on: R1\n    \"\"\"\n    sentry_init(traces_sample_rate=0.0, _experiments=STREAM_EXPERIMENTS)\n\n    with start_span(name=\"segment\"):\n        assert isinstance(\n            sentry_sdk.get_current_scope().streamed_span, NoOpStreamedSpan\n        )\n        sentry_trace = _headers()[\"sentry-trace\"]\n\n    parts = sentry_trace.split(\"-\")\n    assert len(parts) == 3\n    assert len(parts[0]) == 32\n    assert len(parts[1]) == 16\n    assert parts[2] == \"0\"\n\n\ndef test_get_traceparent_carries_unsampled_flag_from_noop_span(sentry_init):\n    \"\"\"When a no op streamed span is active, get_traceparent returns a traceparent with the unsampled flag.\n\n    Checks the answer on: R1\n    \"\"\"\n    sentry_init(traces_sample_rate=0.0, _experiments=STREAM_EXPERIMENTS)\n\n    with start_span(name=\"segment\"):\n        traceparent = sentry_sdk.get_traceparent()\n\n    assert traceparent is not None\n    parts = traceparent.split(\"-\")\n    assert len(parts) == 3\n    assert parts[2] == \"0\"\n\n\ndef test_tracing_enabled_noop_span_does_not_use_propagation_context(sentry_init):\n    \"\"\"With tracing enabled in stream mode and a no op span active, the sentry-trace header is not the propagation context one.\n\n    Checks the answer on: R2\n    \"\"\"\n    sentry_init(traces_sample_rate=0.0, _experiments=STREAM_EXPERIMENTS)\n\n    with start_span(name=\"segment\"):\n        scope = sentry_sdk.get_current_scope()\n        propagation_traceparent = (\n            scope.get_active_propagation_context().to_traceparent()\n        )\n        sentry_trace = _headers()[\"sentry-trace\"]\n\n    assert sentry_trace != propagation_traceparent\n\n\ndef test_tracing_disabled_uses_propagation_context(sentry_init):\n    \"\"\"With tracing disabled in stream mode, the sentry-trace header comes from the propagation context.\n\n    Checks the answer on: R2\n    Guards existing behaviour.\n    \"\"\"\n    sentry_init(_experiments=STREAM_EXPERIMENTS)\n\n    scope = sentry_sdk.get_current_scope()\n    expected = scope.get_active_propagation_context().to_traceparent()\n    assert _headers()[\"sentry-trace\"] == expected\n\n\ndef test_tracing_disabled_with_span_started_uses_propagation_context(sentry_init):\n    \"\"\"With tracing disabled in stream mode, even inside a started span the sentry-trace header comes from the propagation context.\n\n    Checks the answer on: R2\n    Guards existing behaviour.\n    \"\"\"\n    sentry_init(_experiments=STREAM_EXPERIMENTS)\n\n    with start_span(name=\"segment\"):\n        scope = sentry_sdk.get_current_scope()\n        expected = scope.get_active_propagation_context().to_traceparent()\n        assert _headers()[\"sentry-trace\"] == expected\n        assert sentry_sdk.get_traceparent() == expected\n"
+   },
+   "files_left_out": [
+    {
+     "path": "sentry_sdk/traces.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "sentry_sdk/tracing_utils.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "sentry_sdk/tracing.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "sentry_sdk/integrations/stdlib.py",
+     "reason": "InPartForSize"
+    },
+    {
+     "path": "sentry_sdk/api.py",
+     "reason": "ForSize"
+    }
+   ],
+   "outline": "Whole",
+   "outside_documents": [],
+   "overruled_assumptions": [],
+   "questions": [
+    {
+     "asked": "NobodySettledIt",
+     "choice": "",
+     "choices": [
+      "Give the no-op span the same precedence as a real span and emit its headers.",
+      "Keep the current precedence: when an external propagation context is registered and no real span is active, emit no SDK headers and leave outgoing propagation to the external propagator."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "External (OTel) propagation context registered while a no-op streamed span is active"
+    },
+    {
+     "asked": "NobodySettledIt",
+     "choice": "",
+     "choices": [
+      "Generate a fresh random span_id for the no-op span and use it as the parent id in outgoing headers.",
+      "Use the no-op span's own span id if it has one. Otherwise fall back to the propagation context's span id.",
+      "Use the propagation context's span id rather than generating a new random id per no-op span, so it matches the span id on error events."
+     ],
+     "kind": "ReadingsDiffer",
+     "name": "",
+     "quote": "",
+     "quote_from": [],
+     "said": "Nothing",
+     "topic": "Span id carried by a no-op span"
+    }
+   ],
+   "requirement_changes": [],
+   "requirements": [
+    {
+     "kind": "Requirement",
+     "sentence": "When a no op streamed span is active, use it to populate propagation headers."
+    },
+    {
+     "kind": "Requirement",
+     "sentence": "Only use propagation context if tracing is disabled."
+    }
+   ],
+   "steps": [
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Prepare"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Requirements"
+    },
+    {
+     "detail": "",
+     "reader": "reader-1",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-2",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "reader-3",
+     "state": "Done",
+     "step": "Reading"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Grouping"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Answers"
+    },
+    {
+     "detail": "",
+     "reader": "",
+     "state": "Done",
+     "step": "Writing"
+    }
+   ]
+  },
+  "task_id": "getsentry__sentry-python-6757",
+  "tests": [
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "In stream mode with a zero sample rate an unsampled no op span is active and a sentry-trace header is emitted.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/tracing/test_noop_streamed_span_propagation.py::test_setup_noop_streamed_span_is_active_and_headers_are_emitted"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "When a no op streamed span is active, the sentry-trace header marks the trace as unsampled instead of deferring.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/tracing/test_noop_streamed_span_propagation.py::test_iter_propagation_headers_carry_unsampled_flag_from_noop_span"
+   },
+   {
+    "answer": "R1",
+    "basis": "Stated",
+    "behaviour": "When a no op streamed span is active, get_traceparent returns a traceparent with the unsampled flag.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/tracing/test_noop_streamed_span_propagation.py::test_get_traceparent_carries_unsampled_flag_from_noop_span"
+   },
+   {
+    "answer": "R2",
+    "basis": "Stated",
+    "behaviour": "With tracing enabled in stream mode and a no op span active, the sentry-trace header is not the propagation context one.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Failed",
+     "gold": "Passed"
+    },
+    "role": "NewBehaviour",
+    "test": "tests/tracing/test_noop_streamed_span_propagation.py::test_tracing_enabled_noop_span_does_not_use_propagation_context"
+   },
+   {
+    "answer": "R2",
+    "basis": "Stated",
+    "behaviour": "With tracing disabled in stream mode, the sentry-trace header comes from the propagation context.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/tracing/test_noop_streamed_span_propagation.py::test_tracing_disabled_uses_propagation_context"
+   },
+   {
+    "answer": "R2",
+    "basis": "Stated",
+    "behaviour": "With tracing disabled in stream mode, even inside a started span the sentry-trace header comes from the propagation context.",
+    "outcomes": {
+     "attempt-1": "Passed",
+     "attempt-2": "Passed",
+     "attempt-3": "Passed",
+     "base": "Passed",
+     "gold": "Passed"
+    },
+    "role": "Guard",
+    "test": "tests/tracing/test_noop_streamed_span_propagation.py::test_tracing_disabled_with_span_started_uses_propagation_context"
+   }
+  ],
+  "ticket_source": "Issue",
+  "trees": [
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "base",
+    "verdict": "Failed"
+   },
+   {
+    "attempt": "",
+    "shape": "NotChecked",
+    "tree": "gold",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-1",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-2",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   },
+   {
+    "attempt": "attempt-3",
+    "engine_grade": "Failed",
+    "shape": "NotChecked",
+    "tree": "attempt",
+    "verdict": "Passed"
+   }
+  ]
+ },
+ "exit_status": 0,
+ "replies_sha256": "699ee1f4ec30235a4eeb9285f15cb18c6e54b83e7ea2600dc99ebbb9800c5eea",
+ "report": {
+  "left_out": [],
+  "state": "Replayed",
+  "totals": {
+   "attempts": {
+    "table": [
+     {
+      "attempts": 3,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 3
+   },
+   "attempts_stated_only": {
+    "table": [
+     {
+      "attempts": 3,
+      "engine_grade": "Failed",
+      "failed_only_at_the_shape": 0,
+      "lacking_shape": 0,
+      "sealed": "Passed"
+     }
+    ],
+    "total": 3
+   },
+   "by_ending": {
+    "Sealable": 1
+   },
+   "cases": 1,
+   "edits": {
+    "cases": {
+     "Ran": 1
+    },
+    "not_run": 0,
+    "not_valid_python": 0,
+    "noticed": 18,
+    "total": 41,
+    "unnoticed": 23
+   },
+   "merged_change": {
+    "not_passed": 0,
+    "not_run": 0,
+    "passed": 6,
+    "tests": 6
+   },
+   "spend": {
+    "calls": 8,
+    "usd": 0.0
+   }
+  }
+ }
+}

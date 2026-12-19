@@ -1,0 +1,67 @@
+FF.FFFF.F                                                                [100%]
+=================================== FAILURES ===================================
+_________________ test_session_view_is_staged_under_umask_002 __________________
+tests/util/test_file_view_staging_umask.py:58: in test_session_view_is_staged_under_umask_002
+    staged = create_session_view(package, work_dir / ".tmp" / "package", root)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/util/file_view.py:20: in create_session_view
+    _ensure_private_staging_path(temp_path, trust_root, os.geteuid())
+src/tox/util/file_view.py:56: in _ensure_private_staging_path
+    raise PermissionError(msg)
+E   PermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_session_view_is_staged_un0/proj/.tox/.tmp/package can be changed by another account
+_____ test_staging_directories_lose_group_and_other_write_under_umask_002 ______
+tests/util/test_file_view_staging_umask.py:75: in test_staging_directories_lose_group_and_other_write_under_umask_002
+    staged = create_session_view(package, temp_path, root)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/util/file_view.py:20: in create_session_view
+    _ensure_private_staging_path(temp_path, trust_root, os.geteuid())
+src/tox/util/file_view.py:56: in _ensure_private_staging_path
+    raise PermissionError(msg)
+E   PermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_staging_directories_lose_0/proj/.tox/.tmp/package can be changed by another account
+_____________ test_package_and_session_directories_are_owner_only ______________
+tests/util/test_file_view_staging_umask.py:111: in test_package_and_session_directories_are_owner_only
+    first = create_session_view(package, temp_path, root)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/util/file_view.py:20: in create_session_view
+    _ensure_private_staging_path(temp_path, trust_root, os.geteuid())
+src/tox/util/file_view.py:56: in _ensure_private_staging_path
+    raise PermissionError(msg)
+E   PermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_package_and_session_direc0/proj/.tox/.tmp/package can be changed by another account
+_____________ test_session_directory_is_owner_only_under_umask_000 _____________
+tests/util/test_file_view_staging_umask.py:133: in test_session_directory_is_owner_only_under_umask_000
+    staged = create_session_view(package, temp_path, root)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/util/file_view.py:20: in create_session_view
+    _ensure_private_staging_path(temp_path, trust_root, os.geteuid())
+src/tox/util/file_view.py:56: in _ensure_private_staging_path
+    raise PermissionError(msg)
+E   PermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_session_directory_is_owne0/proj/.tox/.tmp/package can be changed by another account
+___________ test_tox_run_creates_temp_dir_owner_only_under_umask_002 ___________
+tests/util/test_file_view_staging_umask.py:147: in test_tox_run_creates_temp_dir_owner_only_under_umask_002
+    assert mode_of(project.path / ".tox" / ".tmp") == 0o700
+E   AssertionError: assert 509 == 448
+E    +  where 509 = mode_of(((PosixPath('/tmp/pytest-of-unknown/pytest-0/test_tox_run_creates_temp_dir_0/p') / '.tox') / '.tmp'))
+E    +    where PosixPath('/tmp/pytest-of-unknown/pytest-0/test_tox_run_creates_temp_dir_0/p') = ToxProject(path=/tmp/pytest-of-unknown/pytest-0/test_tox_run_creates_temp_dir_0/p) at 256147315737424.path
+_______________ test_tox_run_creates_missing_work_dir_owner_only _______________
+tests/util/test_file_view_staging_umask.py:161: in test_tox_run_creates_missing_work_dir_owner_only
+    assert mode_of(work_dir) == 0o700
+E   AssertionError: assert 509 == 448
+E    +  where 509 = mode_of(PosixPath('/tmp/pytest-of-unknown/pytest-0/test_tox_run_creates_missing_w0/p/.tox'))
+_______________ test_staging_keeps_existing_work_dir_permissions _______________
+tests/util/test_file_view_staging_umask.py:190: in test_staging_keeps_existing_work_dir_permissions
+    staged = create_session_view(package, work_dir / ".tmp" / "package", root)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tox/util/file_view.py:20: in create_session_view
+    _ensure_private_staging_path(temp_path, trust_root, os.geteuid())
+src/tox/util/file_view.py:56: in _ensure_private_staging_path
+    raise PermissionError(msg)
+E   PermissionError: package staging path /tmp/pytest-of-unknown/pytest-0/test_staging_keeps_existing_wo0/proj/.tox/.tmp/package can be changed by another account
+=========================== short test summary info ============================
+FAILED tests/util/test_file_view_staging_umask.py::test_session_view_is_staged_under_umask_002
+FAILED tests/util/test_file_view_staging_umask.py::test_staging_directories_lose_group_and_other_write_under_umask_002
+FAILED tests/util/test_file_view_staging_umask.py::test_package_and_session_directories_are_owner_only
+FAILED tests/util/test_file_view_staging_umask.py::test_session_directory_is_owner_only_under_umask_000
+FAILED tests/util/test_file_view_staging_umask.py::test_tox_run_creates_temp_dir_owner_only_under_umask_002
+FAILED tests/util/test_file_view_staging_umask.py::test_tox_run_creates_missing_work_dir_owner_only
+FAILED tests/util/test_file_view_staging_umask.py::test_staging_keeps_existing_work_dir_permissions
+7 failed, 2 passed in 0.46s

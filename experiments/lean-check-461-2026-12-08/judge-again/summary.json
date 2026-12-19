@@ -1,0 +1,72 @@
+{
+ "mode": "judge-again",
+ "auditor_commit": "42b2242a9f04760b06600746be7277e091a4857f",
+ "first_run": "/var/tmp/lean-check-461/paid",
+ "head": "5146df9738a048738d9c7afd572d1bb012d0b16b",
+ "attempts_used_before": 1,
+ "max_attempts": 5,
+ "cap_usd": "1.00",
+ "spend_before_usd": "1.15204000000000003",
+ "judge_spend_usd": "0.331040",
+ "judge": {
+  "state": "Passed",
+  "verdict": "Passed",
+  "cause": "Ran",
+  "attempts_used": 2,
+  "attempts_left": 3,
+  "edits_state": "Ran",
+  "edits_run": 16,
+  "proofs_state": "Tried",
+  "proofs": [
+   {
+    "behaviour": "R2",
+    "function": "blamingo_server.github._retry_after_seconds",
+    "function_state": "Tried",
+    "level": "PropertyTested",
+    "detail": "blamingo_server.github._retry_after_seconds is at PropertyTested: no proof held, and the rule held on the change's code for every generated input.",
+    "steps": {
+     "translation": "Translated",
+     "statement": "Accepted",
+     "search": "Found",
+     "comparison": "Same",
+     "property_check": "Held",
+     "strength": "NotMeasured"
+    },
+    "tries": {
+     "translation": 1,
+     "statement": 1,
+     "proof": 3
+    },
+    "chosen_from": "AgreedShape"
+   }
+  ],
+  "proofs_spend_usd": 0.33104,
+  "proofs_record": "Kept",
+  "spend_usd": 0.33104
+ },
+ "certificate_proofs": [
+  {
+   "chosen_from": "AgreedShape",
+   "file_sha256": "30c451858734c59cbdd67c7512f780106392836a8cced61db6f2e5002d4fc267",
+   "level": "PropertyTested",
+   "rule": "A Retry-After that is not a whole number of seconds (an HTTP date, an empty value, a negative number) counts as absent.",
+   "state": "Proved",
+   "strength": {
+    "counted": 0,
+    "dropped": 40,
+    "not_tried": 72,
+    "refused": 0,
+    "state": "NotMeasured"
+   },
+   "theorem": "blamingo_rule"
+  }
+ ],
+ "over_the_cap": false,
+ "proof_records": {
+  "state": "Read",
+  "attempts": [
+   2
+  ]
+ },
+ "proved": false
+}

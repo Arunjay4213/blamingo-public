@@ -1,0 +1,33 @@
+{
+  "task_id": "tox-dev__tox-4333",
+  "attempt": "attempt-1",
+  "model": "claude-opus-5-5",
+  "engine_grade": "Passed",
+  "state": "Completed",
+  "tests": [
+    {
+      "test": "tests/config/cli/test_install_pkg_env_var_relative_path.py::test_installpkg_flag_relative_path_is_resolved_against_current_directory",
+      "role": "Guard",
+      "basis": "Stated",
+      "on_the_attempt": "Passed"
+    },
+    {
+      "test": "tests/config/cli/test_install_pkg_env_var_relative_path.py::test_install_pkg_env_var_relative_path_is_made_absolute_for_run",
+      "role": "NewBehaviour",
+      "basis": "Stated",
+      "on_the_attempt": "Passed"
+    },
+    {
+      "test": "tests/config/cli/test_install_pkg_env_var_relative_path.py::test_install_pkg_env_var_matches_installpkg_flag",
+      "role": "NewBehaviour",
+      "basis": "Stated",
+      "on_the_attempt": "Passed"
+    },
+    {
+      "test": "tests/config/cli/test_install_pkg_env_var_relative_path.py::test_install_pkg_env_var_relative_path_is_made_absolute_for_legacy",
+      "role": "NewBehaviour",
+      "basis": "Stated",
+      "on_the_attempt": "Passed"
+    }
+  ]
+}

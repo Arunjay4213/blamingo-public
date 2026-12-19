@@ -1,0 +1,125 @@
+.FF.                                                                     [100%]
+=================================== FAILURES ===================================
+___________ test_ticket_example_mixed_oindex_write_stores_the_values ___________
+tests/test_oindex_mixed_int_sharding.py:41: in test_ticket_example_mixed_oindex_write_stores_the_values
+    a.oindex[np.array([3, 1, 2]), 1, np.array([0, 2])] = np.arange(6, dtype="int32").reshape(3, 2)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/zarr/core/indexing.py:1022: in __setitem__
+    return self.array.set_orthogonal_selection(
+src/zarr/core/array.py:3234: in set_orthogonal_selection
+    return sync(
+src/zarr/core/sync.py:156: in sync
+    raise return_result
+src/zarr/core/sync.py:116: in _runner
+    return await coro
+           ^^^^^^^^^^
+src/zarr/core/array.py:1607: in _set_selection
+    return await _set_selection(
+src/zarr/core/array.py:5667: in _set_selection
+    await codec_pipeline.write(
+src/zarr/core/codec_pipeline.py:849: in write
+    await concurrent_map(
+src/zarr/core/common.py:132: in concurrent_map
+    return await asyncio.gather(*concurrent_iter(items, func, limit))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/zarr/core/common.py:122: in run
+    return await func(*item)
+           ^^^^^^^^^^^^^^^^^
+src/zarr/core/codec_pipeline.py:796: in write_batch
+    await self.encode_partial_batch(
+src/zarr/core/codec_pipeline.py:749: in encode_partial_batch
+    await self.array_bytes_codec.encode_partial(batch_info)
+src/zarr/abc/codec.py:308: in encode_partial
+    await concurrent_map(
+src/zarr/core/common.py:132: in concurrent_map
+    return await asyncio.gather(*concurrent_iter(items, func, limit))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/zarr/core/common.py:122: in run
+    return await func(*item)
+           ^^^^^^^^^^^^^^^^^
+src/zarr/codecs/sharding.py:1394: in _encode_partial_single
+    await self._get_inner_pipeline(shard_spec).write(
+src/zarr/core/codec_pipeline.py:849: in write
+    await concurrent_map(
+src/zarr/core/common.py:132: in concurrent_map
+    return await asyncio.gather(*concurrent_iter(items, func, limit))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/zarr/core/common.py:122: in run
+    return await func(*item)
+           ^^^^^^^^^^^^^^^^^
+src/zarr/core/codec_pipeline.py:804: in write_batch
+    await _async_write_fallback(self, list(batch_info), value, drop_axes)
+src/zarr/core/codec_pipeline.py:439: in _async_write_fallback
+    _merge_chunk_array(
+src/zarr/core/chunk_utils.py:161: in _merge_chunk_array
+    chunk_array[chunk_selection] = chunk_value
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/zarr/core/buffer/cpu.py:191: in __setitem__
+    self._data.__setitem__(key, value)
+E   ValueError: shape mismatch: value array of shape (1,2) could not be broadcast to indexing result of shape (1,)
+_________ test_value_with_integer_axis_dropped_is_written_per_element __________
+tests/test_oindex_mixed_int_sharding.py:59: in test_value_with_integer_axis_dropped_is_written_per_element
+    a.oindex[idx0, 1, idx2] = value
+    ^^^^^^^^^^^^^^^^^^^^^^^
+src/zarr/core/indexing.py:1022: in __setitem__
+    return self.array.set_orthogonal_selection(
+src/zarr/core/array.py:3234: in set_orthogonal_selection
+    return sync(
+src/zarr/core/sync.py:156: in sync
+    raise return_result
+src/zarr/core/sync.py:116: in _runner
+    return await coro
+           ^^^^^^^^^^
+src/zarr/core/array.py:1607: in _set_selection
+    return await _set_selection(
+src/zarr/core/array.py:5667: in _set_selection
+    await codec_pipeline.write(
+src/zarr/core/codec_pipeline.py:849: in write
+    await concurrent_map(
+src/zarr/core/common.py:132: in concurrent_map
+    return await asyncio.gather(*concurrent_iter(items, func, limit))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/zarr/core/common.py:122: in run
+    return await func(*item)
+           ^^^^^^^^^^^^^^^^^
+src/zarr/core/codec_pipeline.py:796: in write_batch
+    await self.encode_partial_batch(
+src/zarr/core/codec_pipeline.py:749: in encode_partial_batch
+    await self.array_bytes_codec.encode_partial(batch_info)
+src/zarr/abc/codec.py:308: in encode_partial
+    await concurrent_map(
+src/zarr/core/common.py:132: in concurrent_map
+    return await asyncio.gather(*concurrent_iter(items, func, limit))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/zarr/core/common.py:122: in run
+    return await func(*item)
+           ^^^^^^^^^^^^^^^^^
+src/zarr/codecs/sharding.py:1394: in _encode_partial_single
+    await self._get_inner_pipeline(shard_spec).write(
+src/zarr/core/codec_pipeline.py:849: in write
+    await concurrent_map(
+src/zarr/core/common.py:132: in concurrent_map
+    return await asyncio.gather(*concurrent_iter(items, func, limit))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/zarr/core/common.py:122: in run
+    return await func(*item)
+           ^^^^^^^^^^^^^^^^^
+src/zarr/core/codec_pipeline.py:804: in write_batch
+    await _async_write_fallback(self, list(batch_info), value, drop_axes)
+src/zarr/core/codec_pipeline.py:439: in _async_write_fallback
+    _merge_chunk_array(
+src/zarr/core/chunk_utils.py:161: in _merge_chunk_array
+    chunk_array[chunk_selection] = chunk_value
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/zarr/core/buffer/cpu.py:191: in __setitem__
+    self._data.__setitem__(key, value)
+E   ValueError: shape mismatch: value array of shape (1,2) could not be broadcast to indexing result of shape (1,)
+============================= slowest 10 durations =============================
+0.02s call     tests/test_oindex_mixed_int_sharding.py::test_full_write_on_the_sharded_array_reads_back
+0.01s call     tests/test_oindex_mixed_int_sharding.py::test_value_of_same_size_but_unrelated_shape_is_refused
+
+(8 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED tests/test_oindex_mixed_int_sharding.py::test_ticket_example_mixed_oindex_write_stores_the_values
+FAILED tests/test_oindex_mixed_int_sharding.py::test_value_with_integer_axis_dropped_is_written_per_element
+2 failed, 2 passed in 0.48s
